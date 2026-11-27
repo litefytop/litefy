@@ -17,11 +17,11 @@
 - 默认 `initialSortDirection=asc`；排序双模：`sort` 为 `undefined` 时非受控（内部态），`null` 表示无排序；点击表头按 `初始方向 → 反向 → null` 循环，非受控才落内部态，始终回调 `onSortChange(next)`
 - 排序执行：取该列 `compare`，缺省按字段值 `>` 比较，`desc` 交换入参；排序列不在 `columns` 中或缺省时不排序；`data` 不被原地修改
 - 表头 `th scope="col"`：有排序时输出 `aria-sort=ascending|descending`，另带 `data-align` / `data-sortable` / `data-sorted`；图标 `ArrowUpDown` / `ArrowUp` / `ArrowDown` 带 `aria-hidden` 与 `data-active`
-- 行 key：`selectable` 且传 `rowKey` 时行 React key 取 `rowKey`，否则 `getKey?.(row, i) ?? i`
+- 行 key：行身份单一由 `rowKey?: (row: T) => string` 提供，行 React key 与选择键同源——React key 取 `rowKey?.(row) ?? i`，选择键取 `rowKey?.(row) ?? String(i)`；`getKey` 不再存在（2026-11-27 合并：与选择键是同一概念，双 prop 互相兜底且 selectable 下渲染键也优先 rowKey，保留语义更准的 rowKey，与 List/Masonry 的项级 `getKey` 分域并存）
 - 空态：`rows` 为空时渲染单行 `td colSpan={全列数}`，内容 `empty ?? (loading ? "Loading..." : "No data")`
 - 行选择（`selectable: true` 时启用，默认 `false` 零感知）：
   - 列首注入选择列（内部键 `__selection`，不参与排序、不参与 span 权重分宽，固定 44px 方形列；复选框选中态不触发表头点击）
-  - `rowKey(row)` 提供选择键；缺省回退 `String(getKey?.(row, i) ?? i)`
+  - `rowKey(row)` 提供选择键；缺省回退 `String(i)`
   - 选中为 `string[]`（选择键集合）：`selected` 受控，或 `defaultSelected`（默认 `[]`）非受控；`onSelectionChange(next)` 两种模式都回调
   - 页内统计：`data` 全键中命中数 `selectedOnPage`；`allSelected` 要求本页非空且全中，`someSelected` 为部分命中
   - 表头 `Checkbox`：`checked = allSelected || someSelected`，部分命中以 `indicator={<Minus />}` 三态；`aria-label` 取 `selectAllLabel`（默认 "Select all on this page"）

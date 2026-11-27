@@ -171,14 +171,14 @@ export function drawCrosshair(ctx: CanvasRenderingContext2D, frame: PlotFrame, x
         ctx.fill();
     }
 }
-export function drawSelection(ctx: CanvasRenderingContext2D, frame: PlotFrame, startPx: number, endPx: number, accent: string) {
+export function drawSelection(ctx: CanvasRenderingContext2D, frame: PlotFrame, startPx: number, endPx: number, hover: string) {
     const start = Math.min(startPx, endPx);
     const end = Math.max(startPx, endPx);
     if (end - start <= 2)
         return;
-    fillWith(ctx, accent, 0.08);
+    fillWith(ctx, hover, 0.08);
     ctx.fillRect(start, frame.top, end - start, frame.plotHeight);
-    strokeWith(ctx, accent, 0.5);
+    strokeWith(ctx, hover, 0.5);
     ctx.lineWidth = 1;
     for (const edge of [start, end]) {
         const x = Math.round(edge) + 0.5;

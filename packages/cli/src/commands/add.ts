@@ -17,14 +17,13 @@ export interface AddOptions {
   overwrite?: boolean;
   yes?: boolean;
   all?: boolean;
-  style?: string;
-  iconLibrary?: string;
 }
 
 interface LitefyConfig {
   version?: string;
   sourceRoot?: string;
   scheme?: string;
+  iconLibrary?: string;
   components: {
     path: string;
     installed: string[];
@@ -62,19 +61,25 @@ export function entryFileUrls(entry: RegistryEntry): string[] {
 export type Registry = Record<string, RegistryEntry>;
 
 async function add(selectNames: string[], options: AddOptions): Promise<void> {
-  // 样式安装：litefy add style <scheme> [-a]
-  if (selectNames[0] === "style") {
-    const scheme = selectNames[1] ?? configScheme(process.cwd()) ?? "minimal";
-    return styleInstall(scheme, options);
+  if (!selectNames.length) {
+    logger.error("Nothing to add. Pass component names to install.");
+    return;
   }
-  logger.step(`Preparing to add: ${selectNames.join(", ")}`);
+  // `style` 不是指令：方案只在 init 交互选定，add 不提供任何安装/切换入口。
+  if (selectNames[0] === "style") {
+    logger.error('"style" is not a command. The style scheme is picked during "litefy init".');
+    return;
+  }
+  if (selectNames.length) logger.step(`Preparing to add: ${selectNames.join(", ")}`);
 
   const cwd = process.cwd();
   const configPath = path.join(cwd, "litefy.json");
 
   if (!(await fs.pathExists(configPath))) {
     logger.info("litefy.json not found, running init automatically...");
-    await init({ yes: true });
+    // Init is stepwise interactive (icon library → scheme): these are project-wide
+    // one-time picks, so they must be answered even when add carries -y.
+    await init({});
   }
 
   const config = (await fs.readJson(configPath)) as LitefyConfig;
@@ -86,6 +91,8 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
       path: path.posix.join(path.posix.dirname(config.components.path), "skins"),
       installed: [],
     };
+  // Old configs predate the icon-library field: default to the lucide adapter.
+  const iconLibrary = config.iconLibrary ?? "lucide";
   const registry: Registry = await loadRegistry();
 
   const targetDirFor = (entry: RegistryEntry) =>
@@ -117,13 +124,13 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
       logger.error(`Not found in registry: ${raw}`);
       continue;
     }
-    // Direct `icons` installs honor --icon-library the same way dependence
-    // resolution does (ui/components.md contract).
-    if (name === "icons" && options.iconLibrary && options.iconLibrary !== "lucide") {
-      const adapterKey = `icons/${options.iconLibrary}`;
+    // Direct `icons` installs resolve through the project-wide pick stored in
+    // litefy.json (set during init) — the icon library is not an add option.
+    if (name === "icons" && iconLibrary !== "lucide") {
+      const adapterKey = `icons/${iconLibrary}`;
       if (!registry[adapterKey]) {
         logger.error(
-          `Icon library "${options.iconLibrary}" not found in registry (entry ${adapterKey}). Available: ${
+          `Icon library "${iconLibrary}" not found in registry (entry ${adapterKey}). Available: ${
             Object.keys(registry)
               .filter((key) => key.startsWith("icons/"))
               .map((key) => key.slice("icons/".length))
@@ -138,12 +145,13 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
     processed.add(name);
 
     const entry = registry[name];
-    // `-i` installs an icon adapter explicitly: its landing file `icons.tsx` is
-    // overwritable without --overwrite (ui/components.md contract). Bare `icons`
-    // installs (dependence resolution without -i) keep skip-if-exists so a
+    // The project-wide icon adapter lands as `icons.tsx` and is overwritable
+    // without --overwrite: litefy.json pins this project to that adapter, so
+    // re-syncing it is expected (ui/components.md contract). Bare lucide installs
+    // (dependence resolution without a pinned library) keep skip-if-exists so a
     // hand-written adapter is never clobbered.
     const entryOptions =
-      options.iconLibrary && (name === "icons" || name.startsWith("icons/"))
+      iconLibrary !== "lucide" && (name === "icons" || name.startsWith("icons/"))
         ? { ...options, overwrite: true }
         : options;
     const result = await addSingle(name, entry, targetDirFor(entry), cwd, entryOptions);
@@ -167,17 +175,15 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
 
     for (const dep of entry.dependence ?? []) {
       if (processed.has(dep)) continue;
-      // Icon adapters: `icons` resolves to `icons/<lib>` when an alternative
-      // library is requested (ui/components.md contract). The file lands as
-      // `icons.tsx` either way, so skeleton imports stay untouched.
+      // Icon adapters: `icons` resolves to the library pinned in litefy.json at
+      // init (ui/components.md contract). The file lands as `icons.tsx` either
+      // way, so skeleton imports stay untouched.
       const depName =
-        dep === "icons" && options.iconLibrary && options.iconLibrary !== "lucide"
-          ? `icons/${options.iconLibrary}`
-          : dep;
+        dep === "icons" && iconLibrary !== "lucide" ? `icons/${iconLibrary}` : dep;
       if (!registry[depName]) {
         if (depName !== dep) {
           logger.error(
-            `Icon library "${options.iconLibrary}" not found in registry (entry ${depName}). Available: ${Object.keys(registry)
+            `Icon library "${iconLibrary}" not found in registry (entry ${depName}). Available: ${Object.keys(registry)
               .filter((key) => key.startsWith("icons/"))
               .map((key) => key.slice("icons/".length))
               .join(", ") || "(none)"}`,
@@ -201,36 +207,26 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
   const skinsIndex = path.resolve(cwd, config.skins.path, "index.ts");
   await writeSkinBarrelIndex(skinsIndex, config.skins.installed);
 
-  if (options.style) config.scheme = options.style;
   if (changed) config.version = packageJson.version;
   await fs.writeJson(configPath, config, { spaces: 2 });
 
   await installNpmDependencies(registry, processed, cwd, options);
 
-  // 方案已在配置中（-s 选定或此前 add style 设定）→ 每次 add 自动整包同步样式
+  // 方案已在配置中（init 选定）→ 每次 add 自动整包同步样式
   if (config.scheme) {
     try {
       await styleInstall(config.scheme, options);
     } catch (error) {
       logger.warn(
-        `Style sync failed: ${error instanceof Error ? error.message : String(error)} — run "litefy add style ${config.scheme}" manually.`,
+        `Style sync failed: ${error instanceof Error ? error.message : String(error)} — run "litefy init" again after removing litefy.json to repick.`,
       );
     }
   } else {
     logger.info(
-      "Skeletons have no styles. Pick a scheme: litefy add <component> -s minimal (or litefy add style minimal).",
+      "Skeletons are headless. The style scheme is picked during litefy init only — remove litefy.json and re-run init to choose one.",
     );
   }
   logger.success("Process finished.");
-}
-
-function configScheme(cwdDir: string): string | undefined {
-  try {
-    const config = fs.readJsonSync(path.join(cwdDir, "litefy.json")) as LitefyConfig;
-    return config.scheme;
-  } catch {
-    return undefined;
-  }
 }
 
 /** npm 依赖：按本次安装的 registry 条目收集 dependencies（外部包），去重后入 package.json。 */

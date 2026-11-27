@@ -9,23 +9,26 @@ description: Reads and subscribes to the system's reduced motion preference; it 
 
 ## Usage
 
-Returns the raw system `prefers-reduced-motion` value, updating automatically on change.
+Returns the raw system `prefers-reduced-motion` value, updating automatically on change — for state display, diagnostics, or deciding your own pause strategy.
 
-<ComponentPreview name="use-reduced-motion-basic" />
+```tsx
+import { useReducedMotion } from "@/ui";
+
+function Pulse() {
+  const reduced = useReducedMotion();
+
+  return <div className={reduced ? "animate-none" : "motion-safe:animate-pulse"} />;
+}
+```
 
 ## API Reference
 
 ### useReducedMotion
 
-```ts
-function useReducedMotion(): boolean
-```
+Takes no arguments, reads no in-app setting, and offers no override option; apps that need to override the system preference should do it through an in-app motion setting — see [useMotionPreference](/en/docs/utils/use-motion-preference).
 
-- Takes no arguments, reads no in-app setting, and offers no override option.
-- `true`: the user prefers reduced motion; callers can pause non-essential animations, reduce movement, or show an explanation.
-- `false`: no reduced-motion request; it does not mean an animation is currently playing.
-- On the server and during first hydration it returns `true`; after mounting it uses the browser's actual preference, so no animation plays while the preference is unknown.
-- Subscribes to the media query's `change` event via `useSyncExternalStore` and cleans up the listener on unmount.
-- The hook touches no storage, depends on no skin, ships no hint copy, changes no system setting, and does not control animations directly.
+#### Returns
 
-Animation components such as Banner and `useSpin` use the `reduced` value from [useMotionPreference](/en/docs/utils/use-motion-preference); this hook suits state display, diagnostics, or deciding your own pause strategy. Apps that need to override the system preference should do it through an in-app motion setting, not by treating this detection as a system setting switch.
+| Member  | Type      | Description                                                                                                                                                              |
+| ------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| return  | `boolean` | `true`: the user prefers reduced motion; callers can pause non-essential animations, reduce movement, or show an explanation. `false`: no reduced-motion request; it does not mean an animation is currently playing. On the server and during first hydration it returns `true`; after mounting it uses the browser's actual preference. Subscribes to the media query's `change` event via `useSyncExternalStore` and cleans up on unmount |

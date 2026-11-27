@@ -27,7 +27,7 @@ export default function Demo() {
     <Table
       zebra
       data={tasks}
-      getKey={(row) => row.title}
+      rowKey={(row) => row.title}
       columns={[
         { key: "title", header: "Task", span: 3 },
         { key: "owner", header: "Owner" },

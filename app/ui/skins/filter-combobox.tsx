@@ -1,4 +1,4 @@
-﻿import { FilterCombobox as FilterComboboxHeadless } from "@/ui";
+import { FilterCombobox as FilterComboboxHeadless } from "@/ui";
 import {
   buttonDisabledTextFaceClasses,
   buttonTextFaceClasses,
@@ -68,7 +68,7 @@ const panelClasses = cn(
   "flex h-[min(24rem,calc(100vh_-_3rem))] flex-col space-y-1",
 );
 
-// 输入区与列表区与 cmd 同款：容器不带背景色（透明，融进面板），高亮用 accent
+// 输入区与列表区与 cmd 同款：容器不带背景色（透明，融进面板），高亮用 hover
 const barLayoutClasses =
   "flex min-h-field min-w-0 flex-wrap items-center gap-1 rounded-md px-2 py-1";
 const barDisabledClasses = cn(

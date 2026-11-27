@@ -3,9 +3,9 @@
 // 规则 1 字面性：24 枚色板令牌只答字面色值——hex 或 oklch 三元组；color-mix()、alpha 斜杠、
 //         指向另一枚色板令牌的 var() 都算衍生，报错；border 是机制值通道（第 24 条豁免），只核图形可见性
 // 规则 2 成套（含补全律）：每枚背景档必须有它的配对前景档，缺档直接报错（不再静默跳过）；
-//         实测 ≥4.5:1 为 AA 硬下限，-accent 悬停档与静置档共用主体 -fg，两档都核
-// 规则 3 车道可辨：悬停档必须看得见——accent 对每枚静止背景 OKLab 距离 ≥0.08；
-//         同族深化 <role> → <role>-accent ≥0.06；彩色方案 accent 彩度 C ≥0.08，中性方案改核明度步 ≥8 个 L 点
+//         实测 ≥4.5:1 为 AA 硬下限，-hover 悬停档与静置档共用主体 -fg，两档都核
+// 规则 3 车道可辨：悬停档必须看得见——hover 对每枚静止背景 OKLab 距离 ≥0.08；
+//         同族深化 <role> → <role>-hover ≥0.06；彩色方案 hover 彩度 C ≥0.08，中性方案改核明度步 ≥8 个 L 点
 // 规则 4 禁用档：disabled 始终保持中性灰（彩度 C ≤0.02，不随表面档走）；禁用填充沉向静态背景是
 //         预期语义，对三档静态背景与悬停档都不设门禁阈值（用户定 2026-11-26），错开一阶由
 //         elevation.md 禁用档判据与各案 design.md 实测记录约束；
@@ -21,13 +21,13 @@ const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..", "app", "ui
 const PALETTE = [
   "background", "foreground",
   "surface", "surface-fg",
-  "accent", "accent-fg",
+  "hover", "hover-fg",
   "border",
-  "primary", "primary-fg", "primary-accent",
-  "danger", "danger-fg", "danger-accent",
-  "info", "info-fg", "info-accent",
-  "success", "success-fg", "success-accent",
-  "warning", "warning-fg", "warning-accent",
+  "primary", "primary-fg", "primary-hover",
+  "danger", "danger-fg", "danger-hover",
+  "info", "info-fg", "info-hover",
+  "success", "success-fg", "success-hover",
+  "warning", "warning-fg", "warning-hover",
   "disabled", "disabled-fg",
 ];
 
@@ -35,22 +35,22 @@ const PALETTE = [
 const RAISED = "surface-raised";
 const RAISED_FG = "surface-raised-fg";
 
-// 背景档 → 配对前景档（补全律的正方清单；-accent 档由主体 -fg 兼任配对）
+// 背景档 → 配对前景档（补全律的正方清单；-hover 档由主体 -fg 兼任配对）
 const PARTNER = new Map([
   ["background", "foreground"],
   ["surface", "surface-fg"],
   [RAISED, RAISED_FG],
-  ["accent", "accent-fg"],
+  ["hover", "hover-fg"],
   ["primary", "primary-fg"],
-  ["primary-accent", "primary-fg"],
+  ["primary-hover", "primary-fg"],
   ["danger", "danger-fg"],
-  ["danger-accent", "danger-fg"],
+  ["danger-hover", "danger-fg"],
   ["info", "info-fg"],
-  ["info-accent", "info-fg"],
+  ["info-hover", "info-fg"],
   ["success", "success-fg"],
-  ["success-accent", "success-fg"],
+  ["success-hover", "success-fg"],
   ["warning", "warning-fg"],
-  ["warning-accent", "warning-fg"],
+  ["warning-hover", "warning-fg"],
   ["disabled", "disabled-fg"],
 ]);
 
@@ -70,11 +70,11 @@ const KIND = new Map([
 // 违规登记（方案名 → { literal: 令牌名[], pair: "背景档"[], lane: "车道名"[], reason }）
 const EXEMPT = new Map([
   ["flat-minimal", {
-    literal: [], pair: [], lane: ["primary×primary-accent"],
+    literal: [], pair: [], lane: ["primary×primary-hover"],
     reason: "未迁移（本轮只落 neo-brutalist）：品牌深化档 39.1 → 37.9 亦只作边框级深化，迁移该案时按新阈值复核",
   }],
   ["neon-gradient", {
-    literal: [], pair: [], lane: ["danger×danger-accent"],
+    literal: [], pair: [], lane: ["danger×danger-hover"],
     reason: "语义单档（两档画布同值）：危险块静置 #f87171 → 悬停 #fb7185 的深化步仅 0.027（同为浅红，靠彩度而非明度区分），本案渐变轨尚在实验，迁移时按新阈值复核",
   }],
 ]);
@@ -266,12 +266,12 @@ for (const scheme of schemes) {
         }
       }
     };
-    if (vars.has("accent")) {
-      checkLanes("accent");
+    if (vars.has("hover")) {
+      checkLanes("hover");
       if (kind === "chromatic") {
-        const c = chroma(rgbOf(vars, "accent"));
-        if (c < CHROMA_FLOOR && !exempt.lane.includes("accent-chroma")) {
-          problems.push(`${scheme}/index.css [${tier[0]}] 规则3 彩色方案 --accent 彩度 C ${c}，低于 ${CHROMA_FLOOR}（悬停档不许答成近中性深色）`);
+        const c = chroma(rgbOf(vars, "hover"));
+        if (c < CHROMA_FLOOR && !exempt.lane.includes("hover-chroma")) {
+          problems.push(`${scheme}/index.css [${tier[0]}] 规则3 彩色方案 --hover 彩度 C ${c}，低于 ${CHROMA_FLOOR}（悬停档不许答成近中性深色）`);
         }
       }
     }
@@ -286,11 +286,11 @@ for (const scheme of schemes) {
       }
     }
     for (const role of ROLES) {
-      if (!vars.has(role) || !vars.has(`${role}-accent`)) continue;
-      const key = `${role}×${role}-accent`;
+      if (!vars.has(role) || !vars.has(`${role}-hover`)) continue;
+      const key = `${role}×${role}-hover`;
       if (exempt.lane.includes(key)) continue;
       const from = rgbOf(vars, role);
-      const to = rgbOf(vars, `${role}-accent`);
+      const to = rgbOf(vars, `${role}-hover`);
       if (!from || !to) continue;
       const de = deltaE(from, to);
       if (de < FAMILY_DE) {

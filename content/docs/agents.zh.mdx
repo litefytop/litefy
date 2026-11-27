@@ -16,11 +16,11 @@ Litefy 为 AI 编码助手准备了一组机器可读文档，按关注点拆分
 Litefy 不是项目脚手架，不会创建页面或路由。先在现有项目中准备 **React 19+、TypeScript、Tailwind CSS 4**，再执行以下命令：
 
 ```bash
-npx litefy@latest init -y
-npx litefy@latest add button input card -s minimal
+npx litefy@latest init
+npx litefy@latest add button input card
 ```
 
-第一条命令生成 `litefy.json`、`ui/litefy` 目录与聚合导出；第二条安装按钮、输入框、卡片及依赖，并选定 `minimal` 方案。方案是项目级选择，后续用 `-s` 切换，不混用。
+第一条命令按逐步交互完成初始化：先选图标库（lucide / tabler / phosphor），再选风格方案（minimal / neo-brutalist / neon-gradient / flat-minimal，或选「暂不」= 纯 headless），生成 `litefy.json`、`ui/litefy` 目录与聚合导出；第二条安装按钮、输入框、卡片及依赖。图标库与方案是 init 一次性选定、写入配置的项目级决定，add 不能改、也不混用方案。
 
 在你的 Tailwind CSS 入口中先导入 Tailwind，再导入 Litefy 样式表：
 
@@ -41,7 +41,7 @@ import { Button, Input, Card } from "@/ui/litefy/skins";
 
 - **`/{lang}/llms.txt`**——文档导航索引：全部页面与组件的链接。中文 `/zh/llms.txt`，英文 `/en/llms.txt`。
 - **`/{lang}/llms-full.txt`**——组件全文文档：props、行为说明与示例。中文 `/zh/llms-full.txt`，英文 `/en/llms-full.txt`。适用所有项目。
-- **`design.md`**——皮肤专属的设计语言文件：颜色、排版、间距、交互状态。皮肤项目附加：[minimal](https://cdn.jsdelivr.net/gh/litefytop/litefy@40515e8a9b66bd56f09ae263e970df1033067dfb/app/ui/schemes/minimal/design.md) · [neo-brutalist](https://cdn.jsdelivr.net/gh/litefytop/litefy@40515e8a9b66bd56f09ae263e970df1033067dfb/app/ui/schemes/neo-brutalist/design.md) · [flat-minimal](https://cdn.jsdelivr.net/gh/litefytop/litefy@40515e8a9b66bd56f09ae263e970df1033067dfb/app/ui/schemes/flat-minimal/design.md) · [neon-gradient](https://cdn.jsdelivr.net/gh/litefytop/litefy@40515e8a9b66bd56f09ae263e970df1033067dfb/app/ui/schemes/neon-gradient/design.md)。
+- **`design.md`**——皮肤专属的设计语言文件：颜色、排版、间距、交互状态。皮肤项目附加：[minimal](https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/minimal/design.md) · [neo-brutalist](https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/neo-brutalist/design.md) · [flat-minimal](https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/flat-minimal/design.md) · [neon-gradient](https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/neon-gradient/design.md)。
 
 ## 消费规则
 

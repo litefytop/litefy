@@ -2,8 +2,8 @@
 
 1. 画布与浮层：`bg-background`、透明背景与 `bg-surface-raised` 上的正文、次要文字、说明、占位文字、图标一律读 `foreground`；层级靠字号、字重与间距表达，不把 `surface-fg` 当通用弱化文字色。
 2. 表面填充：实际铺 `bg-surface`（含方案渐变填充）的容器必须显式或经父容器继承 `surface-fg`；嵌套换回 `bg-background` / `bg-surface-raised` 时必须重新继承或显式改回 `foreground`。
-3. 状态填充：`bg-primary` / `bg-accent` / `bg-<status>` 及其 `-accent` 悬停档分别配 `text-primary-fg` / `text-accent-fg` / `text-<status>-fg`；换背景档就在同串写上新档的配对前景（`hover:bg-accent` 带 `hover:text-accent-fg`）——同一枚 `-fg` 对静置背景与 `-accent` 两档都过 AA，日/夜两档不必再切文字色，成套律由令牌层保证（`ui/schemes.md` 第 24 条）。
-4. 独立语义前景：不落在对应状态块内的文字、图标与边框统一挂 `text-<status>-independent` / `border-<status>-independent`；该角色是状态令牌的机制别名，不占色板槽位，由各方案按实际背景取值（minimal / flat-minimal / neo-brutalist 夜档读 `<status>-accent`、neon-gradient 夜档读 `<status>`、日档读同族 800 档字面，见 `ui/schemes.md` 第 3 条）。状态块内文字仍只用 `text-<status>-fg`。
+3. 状态填充：`bg-primary` / `bg-hover` / `bg-<status>` 及其 `-hover` 悬停档分别配 `text-primary-fg` / `text-hover-fg` / `text-<status>-fg`；换背景档就在同串写上新档的配对前景（`hover:bg-hover` 带 `hover:text-hover-fg`）——同一枚 `-fg` 对静置背景与 `-hover` 两档都过 AA，日/夜两档不必再切文字色，成套律由令牌层保证（`ui/schemes.md` 第 24 条）。
+4. 独立语义前景：不落在对应状态块内的文字、图标与边框统一挂 `text-<status>-independent` / `border-<status>-independent`；该角色是状态令牌的机制别名，不占色板槽位，由各方案按实际背景取值（minimal / flat-minimal / neo-brutalist 夜档读 `<status>-hover`、neon-gradient 夜档读 `<status>`、日档读同族 800 档字面，见 `ui/schemes.md` 第 3 条）。状态块内文字仍只用 `text-<status>-fg`。
 5. 删除槽位：业务层不使用已删除的 `text-on-surface`；表面文字统一写 `text-surface-fg`。
 6. 代码块：Shiki 代码本身继续读亮暗主题；行号与普通注释读 `foreground`，增删行的 `+` / `-` 读 `success` / `danger`，不用表面文字色或状态前景色直接落在画布上。neon-gradient 背景三档随日/夜分档（`ui/schemes.md` 第 16 条），代码车道与其它方案一样按 `.dark` 类走共享 `app/styles/shiki.css`，站点层入口不再强制钉暗档。
 7. 外壳与工具页：文档跳转链接聚焦时铺 `bg-surface` 必须配 `text-surface-fg`；HomeShell 页脚根与子文字都读 `surface-fg`，hover 不切回画布白字；颜色工具的画布标签与说明读 `foreground`，结果条整条铺 `bg-surface text-surface-fg`，条内按钮保留自己的背景与前景配对。

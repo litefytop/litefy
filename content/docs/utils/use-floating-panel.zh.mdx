@@ -9,43 +9,39 @@ description: 锚定面板的原生 popover 生命周期 —— 显隐同步、�
 
 ## 用法
 
-`popover="manual"` 面板的完整生命周期：开关、外点关闭与焦点恢复。
+锚定面板的原生 popover 生命周期：用 `open` 同步面板显隐，外点按下时关闭（排除锚点），并在开关前后保存与恢复焦点。
 
 ```tsx
-import { useRef, useState } from "react";
 import { useFloatingPanel } from "@/ui";
 
-function MyPanel() {
-  const [open, setOpen] = useState(false);
+function Popover({ open, onOpenChange }) {
   const panelRef = useRef<HTMLDivElement>(null);
-
-  useFloatingPanel({
-    open,
-    panelRef,
-    onOpenChange: setOpen,
-    restoreFocus: true,
-  });
+  const anchorRef = useRef<HTMLButtonElement>(null);
+  useFloatingPanel({ open, panelRef, anchorRef, onOpenChange });
 
   return (
-    <div ref={panelRef} popover="manual">
-      
-    </div>
+    <>
+      <button ref={anchorRef} data-anchor-name="trigger">触发器</button>
+      <div ref={panelRef} popover="manual" data-float-anchor="trigger" />
+    </>
   );
 }
 ```
 
 ## API 参考
 
-### 选项（`UseFloatingPanelOptions`）
+### useFloatingPanel
 
-| Option         | Type                                    | Description                                  |
+#### 选项
+
+| 属性           | 类型                                    | 说明                                       |
 | :------------- | :-------------------------------------- | :------------------------------------------- |
 | `open`         | `boolean`                               | 面板是否应当显示                                     |
 | `panelRef`     | `React.RefObject<HTMLElement \| null>`  | 面板元素的 ref（即 `popover="manual"` 元素）           |
 | `onOpenChange` | `(open: boolean) => void`               | 外部按下请求关闭时以 `false` 回调                        |
-| `anchorRef`    | `React.RefObject<HTMLElement \| null>`  | 该元素内的按下不算外部（例如触发器）                           |
-| `restoreFocus` | `boolean`                               | 关闭时若焦点丢失，恢复到打开前聚焦的元素，默认 `false`              |
-| `focusOnOpen`  | `boolean`                               | 打开时将焦点移入面板第一个可聚焦元素（或面板），默认 `false`           |
+| `anchorRef`    | `React.RefObject<HTMLElement \| null>`  | 该元素内的按下不算外部（例如触发器）                     |
+| `restoreFocus` | `boolean`                               | 关闭时若焦点丢失，恢复到打开前聚焦的元素，默认 `false`      |
+| `focusOnOpen`  | `boolean`                               | 打开时将焦点移入面板第一个可聚焦元素（或面板），默认 `false`  |
 
 ### 浮动定位（`data-float-*`）
 
@@ -68,6 +64,4 @@ function MyPanel() {
 4. 写入 `position: fixed` 与取整后的 `left` / `top`。
 5. `showFloatingPanel` 先把面板停在 `-9999px`，调用 `showPopover()` 之后再定位，所以面板不会有一帧画在错位置。
 
-`useFloatingPosition(panelRef, watch)` 在面板 `toggle` 到打开时重新定位，之后跟随 `scroll` 与 `resize`——这两类事件经 `requestAnimationFrame` 合帧后再定位；面板关闭期间什么都不跑。`watch` 装的是面板自己的定位取值，改了就会重新定位已打开的面板。
-
-外点关闭读的是同一对属性：按下落在面板 `data-float-anchor` 所指元素内部，不算外点。
+`useFloatingPosition(panelRef, watch)` 在面板 `toggle` 到打开时重新定位，之后跟随 `scroll` 与 `resize`——这两类事件经 `requestAnimationFrame` 合帧后再定位；面板关闭期间什么都不跑。`watch` 装的是面板自己的定位取值，改了就会重新定位已打开的面板。外点关闭读的是同一对属性：按下落在面板 `data-float-anchor` 所指元素内部，不算外点。

@@ -16,7 +16,7 @@ function promptOf(zh: boolean): string {
 - 安装：先执行 npx litefy@latest init -y，再执行 npx litefy@latest add button input card -s minimal。方案在项目级选定，不混用。
 - 样式入口先写 @import "tailwindcss";，再写 @import "@/ui/litefy/styles/index.css";。皮肤组件从 @/ui/litefy/skins 导入，例如 import { Button, Input, Card } from "@/ui/litefy/skins";。
 - 项目未接皮肤（纯 headless）：忽略一切 design.md；从 @/ui/litefy/components 导入骨架并自行写样式；纯样式组件（无 headless 版）不可用。
-- 项目使用皮肤（minimal / neo-brutalist / neon-gradient / flat-minimal）：附加读取 https://cdn.jsdelivr.net/gh/litefytop/litefy@40515e8a9b66bd56f09ae263e970df1033067dfb/app/ui/schemes/<方案名>/design.md，视觉 token 与类名以它为准。
+- 项目使用皮肤（minimal / neo-brutalist / neon-gradient / flat-minimal）：附加读取 https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/<方案名>/design.md，视觉 token 与类名以它为准。
 - 生成契约：组合 Litefy 组件而非手写 HTML + Tailwind；只用语义 Token（bg-background、text-primary…）；复合成品与低层零件二选一，不得混用。`
     : `You will work with Litefy UI through its machine-readable docs. Consumption rules:
 - Read https://litefy.top/en/llms.txt for the doc map and https://litefy.top/en/llms-full.txt for component props, behavior and examples.
@@ -24,7 +24,7 @@ function promptOf(zh: boolean): string {
 - Install: run npx litefy@latest init -y, then npx litefy@latest add button input card -s minimal. Pick one scheme per project; do not mix schemes.
 - In your stylesheet entry, write @import "tailwindcss"; before @import "@/ui/litefy/styles/index.css";. Import skinned components from @/ui/litefy/skins, for example import { Button, Input, Card } from "@/ui/litefy/skins";.
 - Headless project (no skin installed): ignore every design.md, import skeletons from @/ui/litefy/components and write your own styles; style-only components are unavailable.
-- Skinned project (minimal / neo-brutalist / neon-gradient / flat-minimal): additionally read https://cdn.jsdelivr.net/gh/litefytop/litefy@40515e8a9b66bd56f09ae263e970df1033067dfb/app/ui/schemes/<scheme>/design.md; visual tokens and class names follow it.
+- Skinned project (minimal / neo-brutalist / neon-gradient / flat-minimal): additionally read https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/<scheme>/design.md; visual tokens and class names follow it.
 - Generation contract: compose Litefy components instead of hand-written HTML + Tailwind; use semantic tokens only; pick either composite components or low-level parts, never both.`;
 }
 

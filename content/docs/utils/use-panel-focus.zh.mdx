@@ -9,40 +9,39 @@ description: Picker 面板的真实焦点键盘接线 —— ArrowDown / ArrowUp
 
 ## 用法
 
-真实可聚焦面板的焦点管理：方向键在面板首尾元素间移动。
+Picker 面板的真实焦点键盘接线：把 `handleKeyDown` 接到 Picker 的 `onKeyDown` 上，`ArrowDown` / `ArrowUp` 会将焦点移入面板的第一个或最后一个可聚焦元素。
 
 ```tsx
-import { Picker, usePanelFocus } from "@/ui";
+import { usePanelFocus } from "@/ui";
 
-function PanelPicker() {
-  const [open, setOpen] = useState(false);
+function Picker({ open }: { open: boolean }) {
   const panelRef = useRef<HTMLDivElement>(null);
-  const handlePanelArrowKeys = usePanelFocus({ open, panelRef });
+  const { handleKeyDown } = usePanelFocus({ open, panelRef });
 
   return (
-    <Picker
-      open={open}
-      onOpenChange={setOpen}
-      panelRef={panelRef}
-      onKeyDown={handlePanelArrowKeys}
-    >
-      
-    </Picker>
+    <>
+      <input onKeyDown={handleKeyDown} />
+      <div ref={panelRef}>{/* 真实可聚焦控件 */}</div>
+    </>
   );
 }
 ```
 
 ## API 参考
 
-### 选项（`UsePanelFocusOptions`）
+### usePanelFocus
 
-| Option     | Type                                     | Description                                     |
-| :--------- | :--------------------------------------- | :---------------------------------------------- |
-| `open`     | `boolean`                                | Picker 面板是否打开                                   |
-| `panelRef` | `React.RefObject<HTMLElement \| null>`   | 面板元素的 ref（即 Picker 的 `panelRef`）                |
+#### 选项
 
-### 返回值
+| 属性       | 类型                                   | 说明                                     |
+| :--------- | :------------------------------------- | :---------------------------------------- |
+| `open`     | `boolean`                              | Picker 面板是否打开                       |
+| `panelRef` | `React.RefObject<HTMLElement \| null>` | 面板元素的 ref（即 Picker 的 `panelRef`）    |
 
-| Member          | Type                                                  | Description                                              |
-| :-------------- | :---------------------------------------------------- | :------------------------------------------------------- |
+#### 返回值
+
+| 成员            | 类型                                                 | 说明                                                |
+| :-------------- | :---------------------------------------------------- | :------------------------------------------------------ |
 | `handleKeyDown` | `(e: React.KeyboardEvent<HTMLInputElement>) => void`  | 接到 Picker 的 `onKeyDown` 上；`ArrowDown` → 第一个元素，`ArrowUp` → 最后一个；面板内无可聚焦元素时回落到面板本身 |
+
+面板渲染的是高亮虚拟列表而非真实可聚焦控件时，请改用 [useCombobox](/zh/docs/utils/use-combobox)。

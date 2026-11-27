@@ -1,4 +1,4 @@
-﻿import { Menu as MenuHeadless } from "@/ui";
+import { Menu as MenuHeadless } from "@/ui";
 import type { MenuProps } from "@/ui";
 import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
 import { popoverWidthClasses } from "./popover";
@@ -24,7 +24,7 @@ const itemButtonClasses = cn(
   itemButtonPressClasses,
   itemButtonSubClasses,
   "cursor-pointer data-has-sub:cursor-default " +
-    "hover:bg-accent hover:text-accent-fg data-active:bg-accent data-active:text-accent-fg",
+    "hover:bg-hover hover:text-hover-fg data-active:bg-hover data-active:text-hover-fg",
 );
 
 const itemButtonDisabledClasses = cn(

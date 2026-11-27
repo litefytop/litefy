@@ -6,6 +6,8 @@ import { buttonVariants, chipBase, chipVariants, cn } from "@/ui/skins";
 import { AppearancePanel } from "../components/appearance-panel";
 import { StyleMenu } from "../components/style-select";
 import { BareNotFound } from "../components/bare-not-found";
+import { CopySwatch, useTokenRaw } from "../components/copy-swatch";
+import { PaletteSection } from "../components/palette-section";
 import { SiteSkinProvider } from "@/components/site-skin";
 import { siteSkin } from "@/components/site-skin-bundle";
 import { findStyleTemplate } from "../lib/style-templates";
@@ -34,7 +36,7 @@ const tpl = findStyleTemplate("flat-minimal");
 export const meta: MetaFunction = ({ params }) => {
   const lang = params.lang === "zh" ? "zh" : "en";
   const name = lang === "zh" ? `${tpl?.name.zh}方案` : `${tpl?.name.en} Style`;
-  return [{ title: `${name} — Litefy UI` }, { name: "robots", content: "noindex" }];
+  return [{ title: `${name} — Litefy UI` }];
 };
 
 const SECTION = "scroll-mt-16 border-b border-border px-4 py-12 md:px-6 md:py-16 lg:px-8 lg:py-20";
@@ -49,24 +51,24 @@ const TOKENS: { token: string; zh: string; en: string }[] = [
   { token: "--foreground", zh: "正文文字", en: "Body text" },
   { token: "--surface", zh: "次要容器", en: "Secondary surface" },
   { token: "--surface-fg", zh: "表面文字", en: "Surface text" },
-  { token: "--accent", zh: "强调背景", en: "Accent fill" },
-  { token: "--accent-fg", zh: "强调文字", en: "Accent text" },
+  { token: "--hover", zh: "强调背景", en: "Accent fill" },
+  { token: "--hover-fg", zh: "强调文字", en: "Accent text" },
   { token: "--border", zh: "边框描边", en: "Border stroke" },
   { token: "--primary", zh: "品牌色", en: "Brand" },
   { token: "--primary-fg", zh: "品牌文字", en: "Brand text" },
-  { token: "--primary-accent", zh: "品牌深化档", en: "Brand pressed" },
+  { token: "--primary-hover", zh: "品牌深化档", en: "Brand pressed" },
   { token: "--danger", zh: "危险静置", en: "Danger rest" },
   { token: "--danger-fg", zh: "危险文字", en: "Danger text" },
-  { token: "--danger-accent", zh: "危险悬停", en: "Danger hover" },
+  { token: "--danger-hover", zh: "危险悬停", en: "Danger hover" },
   { token: "--info", zh: "信息静置", en: "Info rest" },
   { token: "--info-fg", zh: "信息文字", en: "Info text" },
-  { token: "--info-accent", zh: "信息悬停", en: "Info hover" },
+  { token: "--info-hover", zh: "信息悬停", en: "Info hover" },
   { token: "--success", zh: "成功静置", en: "Success rest" },
   { token: "--success-fg", zh: "成功文字", en: "Success text" },
-  { token: "--success-accent", zh: "成功悬停", en: "Success hover" },
+  { token: "--success-hover", zh: "成功悬停", en: "Success hover" },
   { token: "--warning", zh: "警示静置", en: "Warning rest" },
   { token: "--warning-fg", zh: "警示文字", en: "Warning text" },
-  { token: "--warning-accent", zh: "警示悬停", en: "Warning hover" },
+  { token: "--warning-hover", zh: "警示悬停", en: "Warning hover" },
 ];
 
 const COPY: Record<
@@ -74,9 +76,10 @@ const COPY: Record<
   {
     brand: string;
     home: string;
+    copied: string;
     docs: string;
     nav: { palette: string; laws: string; type: string; rules: string; more: string };
-    hero: { eyebrow: string; cta1: string; cta2: string; stats: [string, string][] };
+    hero: { eyebrow: string; cta1: string; cta2: string; stats: [string, string][]; ramp: string; rampDesc: string };
     palette: {
       eyebrow: string;
       title: string;
@@ -142,6 +145,7 @@ const COPY: Record<
   zh: {
     brand: "FLAT MINIMAL",
     home: "主页",
+    copied: "已复制",
     docs: "文档",
     nav: { palette: "色盘", laws: "交互", type: "排版", rules: "规则", more: "导航" },
     hero: {
@@ -154,17 +158,19 @@ const COPY: Record<
         ["0", "阴影层级"],
         ["22", "语义令牌"],
       ],
+      ramp: "实时色阶",
+      rampDesc: "品牌色可切换——描边、圆角与零阴影锁定不变。选一档，下方色卡全部重绘。",
     },
     palette: {
       eyebrow: "01 — 色盘",
       title: "颜色总览",
-      lead: "冷白画布、浅天蓝表面、深天蓝品牌。22 枚语义令牌：画布、表面、品牌与禁用档亮暗各一套，语义四族日夜同值——色块实时读取当前档位的令牌值，切换外观，整页重绘。颜色永远携带含义，说不出它标的是哪种状态或动作，它就不该出现。",
+      lead: "冷白画布、浅天蓝表面，品牌色可随时切换。22 枚语义令牌：画布、表面、禁用档亮暗各一套，品牌与悬停档走实时色阶，语义四族日夜同值——色块读取当前令牌值，切换外观或品牌，整页重绘。颜色永远携带含义，说不出它标的是哪种状态或动作，它就不该出现。",
       pairs: "前景 / 背景对比对",
       pairLabels: [
         ["品牌文字 压 品牌色", "primary-fg / primary"],
         ["正文 压 画布", "foreground / background"],
         ["次级文字 压 表面", "surface-fg / surface"],
-        ["强调文字 压 强调背景", "accent-fg / accent"],
+        ["强调文字 压 强调背景", "hover-fg / hover"],
       ],
     },
     laws: {
@@ -174,8 +180,8 @@ const COPY: Record<
       items: [
         {
           tag: "法则 01 — 悬停只换色",
-          code: "hover:bg-accent hover:text-accent-fg motion-frame",
-          desc: "可点条目悬停吃 accent 背景档并写它的配对前景，品牌件吃 primary-accent 深化档。不位移、不升阴影——没有阴影可升。",
+          code: "hover:bg-hover hover:text-hover-fg motion-frame",
+          desc: "可点条目悬停吃 hover 背景档并写它的配对前景，品牌件吃 primary-hover 深化档。不位移、不升阴影——没有阴影可升。",
         },
         {
           tag: "法则 02 — 按压只压暗",
@@ -194,7 +200,7 @@ const COPY: Record<
         },
       ],
       hoverDemo: "悬停我",
-      hoverNote: "背景换 accent 档——没有位移，没有阴影",
+      hoverNote: "背景换 hover 档——没有位移，没有阴影",
       pressDemo: "按住我",
       pressNote: "位移 0 · 亮度 0.95——压暗不压扁",
       focusDemo: "聚焦我",
@@ -229,20 +235,20 @@ const COPY: Record<
       title: "七条识别点",
       lead: "每条识别点都是方案强制执行的令牌或属性，而不是风格手册里的口头约定——换方案，规则就换。",
       principles: [
-        { n: "01", title: "冷调蓝系", body: "sky 家族承担品牌与表面：冷白画布、浅天蓝表面、深天蓝品牌。颜色带冷静的气质，不暖、不艳。" },
+        { n: "01", title: "冷调蓝系", body: "sky 家族承担画布与表面：冷白画布、浅天蓝表面；默认深天蓝品牌，运行时可换色阶。底色冷静，不暖、不艳。" },
         { n: "02", title: "发丝边界", body: "1px 描边是唯一线宽：control / hair / frame 三档同值。边框色是前景色 14% 透明，随底色自适应亮暗。" },
         { n: "03", title: "全直角", body: "半径阶梯每一档答 0px，含 pill 与 disc。共享代码写来的 rounded-lg 在这里得到直角——切换方案改变的是观感，不是丢失。" },
         { n: "04", title: "零阴影", body: "所有阴影角色答 none，层级只靠边界线、表面阶梯与留白。唯一豁免是选中双环——它是环，不是阴影。" },
         { n: "05", title: "边界建层级", body: "画布 → 表面 → 浮层三级表面阶梯，浮层一律带框。禁止用阴影或透明度补深度。" },
         { n: "06", title: "颜色带语义", body: "状态四族成套取用：静置背景、悬停档、文字色一一对应。状态色只用于状态，不作装饰、不当层级。" },
-        { n: "07", title: "克制", body: "动效只换色与淡入淡出，无位移、无弹跳、无戏剧化登场。品牌色稀缺：一屏一个主操作。" },
+        { n: "07", title: "克制", body: "动效只换色与淡入淡出，无位移、无弹跳、无戏剧化登场。品牌色稀缺：一屏一个主操作；换色阶只动品牌与悬停档，骨架不动。" },
       ],
       doTitle: "要做",
       dontTitle: "别做",
       do: [
         "border-hair border-border——1px 发丝描边",
         "rounded-none——全直角",
-        "hover:bg-accent hover:text-accent-fg——悬停写 accent 对",
+        "hover:bg-hover hover:text-hover-fg——悬停写 hover 对",
         "active:crush——按压位移 0 + 压暗 5%",
         "focus-visible:focus-ring——2px 实线焦点环",
         "motion-frame duration-sm——120ms 令牌时长",
@@ -268,7 +274,7 @@ const COPY: Record<
         { title: "高密度信息", body: "44px 命中区与紧凑字阶并存，一屏放下更多行，每一行仍然点得准、读得清。" },
         { title: "状态一眼分明", body: "语义四族日夜同值，静置、悬停、文字三档成套——错误与成功绝不含糊。" },
         { title: "键盘全通路", body: "焦点环从不消失，Tab 顺序即视觉顺序，指针能做的键盘都能做。" },
-        { title: "日夜两档成立", body: "亮暗两套令牌各自手工调校，暗档品牌反转为亮天蓝配深字，来回切换无破相。" },
+        { title: "日夜两档成立", body: "亮暗两套令牌各自手工调校，默认暗档品牌反转为亮天蓝配深字；换色阶后两档各自配对，来回切换无破相。" },
         { title: "打印恒白底", body: "打印车道接管 color-scheme，纸面恒白底黑字——报表与单据不费碳粉。" },
         { title: "无阴影层级", body: "边界线、表面阶梯与留白建立全部纵深，投影为零——界面干净，渲染也干净。" },
       ],
@@ -284,6 +290,7 @@ const COPY: Record<
   en: {
     brand: "FLAT MINIMAL",
     home: "Home",
+    copied: "Copied",
     docs: "Docs",
     nav: { palette: "Palette", laws: "Interaction", type: "Type", rules: "Rules", more: "Navigate" },
     hero: {
@@ -296,17 +303,20 @@ const COPY: Record<
         ["0", "Shadow levels"],
         ["22", "Semantic tokens"],
       ],
+      ramp: "Live ramps",
+      rampDesc:
+        "The brand ramp is switchable — strokes, corners and zero shadows stay locked. Pick one, every swatch below repaints.",
     },
     palette: {
       eyebrow: "01 — Palette",
       title: "Colour wall",
-      lead: "Cool-white canvas, pale-sky surfaces, deep-sky brand. Twenty-two semantic tokens: the canvas, surface, brand and disabled steps are authored per tier, the four status families answer the same values in both modes — every swatch reads the live token value, so switching appearance repaints the whole page. Colour always carries meaning: if you cannot name the state or action it marks, it should not be there.",
+      lead: "Cool-white canvas, pale-sky surfaces, and a brand you can switch at runtime. Twenty-two semantic tokens: the canvas, surface and disabled steps are authored per tier, brand and hover ride live ramps, the four status families answer the same values in both modes — every swatch reads the live token value, so switching appearance or brand repaints the whole page. Colour always carries meaning: if you cannot name the state or action it marks, it should not be there.",
       pairs: "Foreground / background pairs",
       pairLabels: [
         ["Brand text on brand", "primary-fg / primary"],
         ["Body on canvas", "foreground / background"],
         ["Secondary on surface", "surface-fg / surface"],
-        ["Accent text on accent", "accent-fg / accent"],
+        ["Accent text on hover", "hover-fg / hover"],
       ],
     },
     laws: {
@@ -316,8 +326,8 @@ const COPY: Record<
       items: [
         {
           tag: "Law 01 — Hover shifts colour",
-          code: "hover:bg-accent hover:text-accent-fg motion-frame",
-          desc: "Clickable rows take the accent background tier on hover with the text colour unchanged; brand controls take the primary-accent step. No movement, no shadow lift — there is no shadow to lift.",
+          code: "hover:bg-hover hover:text-hover-fg motion-frame",
+          desc: "Clickable rows take the hover background tier on hover with the text colour unchanged; brand controls take the primary-hover step. No movement, no shadow lift — there is no shadow to lift.",
         },
         {
           tag: "Law 02 — Press darkens only",
@@ -336,7 +346,7 @@ const COPY: Record<
         },
       ],
       hoverDemo: "Hover me",
-      hoverNote: "Background steps to accent — no movement, no shadow",
+      hoverNote: "Background steps to hover — no movement, no shadow",
       pressDemo: "Press me",
       pressNote: "Translate 0 · brightness 0.95 — darkens, never flattens",
       focusDemo: "Focus me",
@@ -371,20 +381,20 @@ const COPY: Record<
       title: "Seven identity marks",
       lead: "Every mark is a token or attribute the scheme enforces — not a note in a style guide. Change the scheme, change the rule.",
       principles: [
-        { n: "01", title: "Cool sky family", body: "The sky family carries brand and surface: cool-white canvas, pale-sky surfaces, deep-sky brand. Calm, never warm, never loud." },
+        { n: "01", title: "Cool sky family", body: "The sky family carries the canvas and surface: cool-white canvas, pale-sky surfaces, with a deep-sky brand by default that you can re-ramp at runtime. Calm, never warm, never loud." },
         { n: "02", title: "Hairline boundaries", body: "1px is the only stroke: control / hair / frame answer the same value. Border colour is foreground at 14%, adapting to whatever sits beneath." },
         { n: "03", title: "Square everywhere", body: "Every radius step answers 0px, pills and discs included. A shared rounded-lg arrives here as a square corner — switching schemes changes looks, never availability." },
         { n: "04", title: "Zero shadow", body: "Every shadow role answers none; hierarchy rides boundaries, surface steps and whitespace alone. The only exemption is the flat selection ring — a ring, not a shadow." },
         { n: "05", title: "Boundaries build depth", body: "Canvas → surface → raised overlay: three surface steps, every overlay framed. Depth is never patched in with shadow or opacity." },
         { n: "06", title: "Colour carries meaning", body: "The four status families are taken as sets: rest fill, hover step, text colour in pairs. Status colour is for status — never decoration, never hierarchy." },
-        { n: "07", title: "Restraint", body: "Motion is colour shifts and fades only — no displacement, no bounce, no dramatic entrances. Brand stays scarce: one primary action per screen." },
+        { n: "07", title: "Restraint", body: "Motion is colour shifts and fades only — no displacement, no bounce, no dramatic entrances. Brand stays scarce: one primary action per screen. Re-ramping moves only brand and hover, never the skeleton." },
       ],
       doTitle: "DO",
       dontTitle: "DON'T",
       do: [
         "border-hair border-border — 1px hairline strokes",
         "rounded-none — square corners always",
-        "hover:bg-accent hover:text-accent-fg — hover writes the accent pair",
+        "hover:bg-hover hover:text-hover-fg — hover writes the hover pair",
         "active:crush — press at translate 0 + 5% darker",
         "focus-visible:focus-ring — 2px solid focus outline",
         "motion-frame duration-sm — 120ms token timing",
@@ -410,7 +420,7 @@ const COPY: Record<
         { title: "Dense by design", body: "44px hit targets coexist with a compact type ladder: more rows per screen, every row still precise to click and clear to read." },
         { title: "Unambiguous states", body: "Four status families, one authored set for both modes — rest, hover and text in pairs. Error and success never blur together." },
         { title: "Keyboard complete", body: "The focus ring never vanishes, Tab order is visual order, and everything a pointer can do the keyboard can do." },
-        { title: "Two authored tiers", body: "Light and dark are hand-tuned token sets; the dark brand inverts to bright sky with dark ink. Toggle back and forth — nothing breaks." },
+        { title: "Two authored tiers", body: "Light and dark are hand-tuned token sets; the default dark brand inverts to bright sky with dark ink, and every ramp pairs itself in both tiers. Toggle back and forth — nothing breaks." },
         { title: "Print stays white", body: "The print lane takes over color-scheme: paper output is always white with black ink — reports and forms save toner." },
         { title: "Depth without shadow", body: "Boundaries, surface steps and whitespace carry all the depth. Zero drop shadows — a clean interface and a clean render." },
       ],
@@ -469,16 +479,16 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
   };
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-surface text-surface-fg">
-      <div className="flex h-14 items-center gap-2 px-4 md:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 w-full max-w-320 items-center gap-2 px-4 md:px-6 lg:px-8">
         <Link
           to={`/flat/${lang}/docs`}
-          className="flex shrink-0 items-center gap-2 no-underline"
+          className="flex shrink-0 items-center no-underline"
           title={t.docs}
         >
-          <span className="flex size-8 items-center justify-center bg-primary text-sm font-bold text-primary-fg">
-            C
+          <span className="flex items-center border border-border text-sm font-bold tracking-tight">
+            <span className="bg-primary px-2 py-1 text-primary-fg">FLAT</span>
+            <span className="max-sm:hidden bg-background px-2 py-1 text-foreground">MINIMAL</span>
           </span>
-          <span className="text-sm font-bold tracking-tight max-sm:hidden">{t.brand}</span>
         </Link>
         <NavBar
           items={[...NAV_ANCHORS]}
@@ -509,7 +519,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
             }
           />
           <Link
-            to={`/${lang}`}
+            to={`/flat/${lang}`}
             aria-label={t.home}
             title={t.home}
             data-pure-icon="true"
@@ -533,6 +543,13 @@ function Hero({ t, lang }: { t: T; lang: Lang }) {
             {lang === "zh" ? tpl?.name.zh : tpl?.name.en}
           </h1>
           <p className={LEAD}>{lang === "zh" ? tpl?.desc.zh : tpl?.desc.en}</p>
+          <div className="border border-border bg-background p-4">
+            <h2 className="text-sm font-semibold">{t.hero.ramp}</h2>
+            <p className="mt-1 text-xs text-foreground">{t.hero.rampDesc}</p>
+            <div className="mt-3">
+              <PaletteSection palettes={tpl?.palettes ?? []} lang={lang} />
+            </div>
+          </div>
           <div className="flex flex-wrap gap-2">
             <Link to={`/flat/${lang}/docs/overview`} className={buttonVariants.primary}>
               {t.hero.cta1}
@@ -587,11 +604,12 @@ function SectionHead({
 
 function PaletteBlock({ t, lang }: { t: T; lang: Lang }) {
   const p = t.palette;
+  const raws = useTokenRaw(TOKENS);
   const pairs = [
     "bg-primary text-primary-fg",
     "bg-background text-foreground",
     "bg-surface text-surface-fg",
-    "bg-accent text-accent-fg",
+    "bg-hover text-hover-fg",
   ];
   return (
     <section id="palette" className={SECTION}>
@@ -599,16 +617,22 @@ function PaletteBlock({ t, lang }: { t: T; lang: Lang }) {
         <SectionHead eyebrow={p.eyebrow} title={p.title} lead={p.lead} />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
           {TOKENS.map(({ token, ...roles }) => (
-            <div key={token} className="border border-border bg-background">
-              <div
-                className="h-14 border-b border-border"
+            <CopySwatch
+              key={token}
+              value={raws[token] ?? ""}
+              copiedLabel={t.copied}
+              className="flex flex-col items-stretch border border-border bg-background"
+            >
+              <span
+                aria-hidden="true"
+                className="block h-14 border-b border-border"
                 style={{ backgroundColor: `var(${token})` }}
               />
-              <div className="flex flex-col gap-0.5 p-2">
+              <span className="flex flex-col gap-0.5 p-2">
                 <code className="truncate font-mono text-xs">{token}</code>
                 <span className="text-xs text-foreground">{roles[lang]}</span>
-              </div>
-            </div>
+              </span>
+            </CopySwatch>
           ))}
         </div>
         <div className="flex flex-col gap-3">
@@ -650,7 +674,7 @@ function LawsBlock({ t }: { t: T }) {
                   <>
                     <button
                       type="button"
-                      className="cursor-pointer border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground motion-frame hover:bg-accent hover:text-accent-fg focus-visible:focus-ring"
+                      className="cursor-pointer border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground motion-frame hover:bg-hover hover:text-hover-fg focus-visible:focus-ring"
                     >
                       {l.hoverDemo}
                     </button>
@@ -695,7 +719,7 @@ function LawsBlock({ t }: { t: T }) {
                         {l.calmTrack}
                       </span>
                       <div className="group relative h-8 overflow-hidden border border-border bg-background">
-                        <div className="absolute inset-y-0 left-0 w-full origin-left scale-x-0 bg-accent transition-transform duration-sm ease-frame group-hover:scale-x-100" />
+                        <div className="absolute inset-y-0 left-0 w-full origin-left scale-x-0 bg-hover transition-transform duration-sm ease-frame group-hover:scale-x-100" />
                       </div>
                     </div>
                     <div>
@@ -703,7 +727,7 @@ function LawsBlock({ t }: { t: T }) {
                         {l.bounceTrack}
                       </span>
                       <div className="group relative h-8 overflow-hidden border border-border bg-background">
-                        <div className="absolute inset-y-0 left-0 w-full origin-left scale-x-0 bg-accent transition-transform duration-500 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-x-100" />
+                        <div className="absolute inset-y-0 left-0 w-full origin-left scale-x-0 bg-hover transition-transform duration-500 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-x-100" />
                       </div>
                     </div>
                     <p className="text-center text-xs text-foreground">{l.trackNote}</p>

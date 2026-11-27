@@ -51,6 +51,42 @@ function langOf(path: string): string {
   return path.endsWith(".tsx") ? "tsx" : "ts";
 }
 
+/* raw 源码按路径加载并缓存，二次进入零闪烁（blueprint: site/widgets/source.md） */
+function useRawCode(path: string): string {
+  const [code, setCode] = useState("");
+  const codeRef = useRef("");
+
+  useEffect(() => {
+    if (!path) return;
+    const cached = codeCache.get(path);
+    if (cached) {
+      if (codeRef.current !== cached) {
+        codeRef.current = cached;
+        setCode(cached);
+      }
+      return;
+    }
+    let alive = true;
+    if (codeRef.current !== "") {
+      codeRef.current = "";
+      setCode("");
+    }
+    rawFiles[path]().then((source) => {
+      codeCache.set(path, source);
+      if (alive) {
+        codeRef.current = source;
+        setCode(source);
+      }
+      return undefined;
+    });
+    return () => {
+      alive = false;
+    };
+  }, [path]);
+
+  return code;
+}
+
 interface SourceProps {
   name: string;
   className?: string;
@@ -65,38 +101,9 @@ export function FileSource({ paths, className }: FileSourceProps) {
   const { Button, cn } = useSiteSkin();
   const zh = (useParams<{ lang?: string }>().lang ?? siteDefaultLanguage) === "zh";
   const [picked, setPicked] = useState("");
-  const [code, setCode] = useState("");
-  const codeRef = useRef("");
   const [previewing, setPreviewing] = useState(false);
   const active = paths.includes(picked) ? picked : paths[0] ?? "";
-
-  useEffect(() => {
-    if (!active) return;
-    const cached = codeCache.get(active);
-    if (cached) {
-      if (codeRef.current !== cached) {
-        codeRef.current = cached;
-        setCode(cached);
-      }
-      return;
-    }
-    let alive = true;
-    if (codeRef.current !== "") {
-      codeRef.current = "";
-      setCode("");
-    }
-    rawFiles[active]().then((source) => {
-      codeCache.set(active, source);
-      if (alive) {
-        codeRef.current = source;
-        setCode(source);
-      }
-      return undefined;
-    });
-    return () => {
-      alive = false;
-    };
-  }, [active]);
+  const code = useRawCode(active);
 
   const groups = [
     { label: zh ? "无样式骨架" : "Headless", files: paths.filter((p) => p.includes("/components/") || p.includes("/utils/")) },
@@ -175,6 +182,44 @@ export function FileSource({ paths, className }: FileSourceProps) {
           <CodeStage lang={langOf(active)} code={code} className="h-full! aspect-auto!" />
         ) : (
           <div className="p-4 text-sm text-foreground">{hint}</div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+interface CodeSourceProps {
+  path: string;
+  className?: string;
+}
+
+/* 单文件直接态：无列表、无返回钮，定高窗口单内滚，无切换抖动（blueprint: site/widgets/source.md） */
+export function CodeSource({ path, className }: CodeSourceProps) {
+  const { cn } = useSiteSkin();
+  const zh = (useParams<{ lang?: string }>().lang ?? siteDefaultLanguage) === "zh";
+  const code = useRawCode(path);
+
+  if (!path) {
+    return (
+      <div className={cn("not-typography p-4 text-sm text-foreground", className)}>
+        {zh ? "没有可展示的源码" : "No source to show"}
+      </div>
+    );
+  }
+
+  return (
+    <div className={cn("not-typography flex h-128 flex-col", className)}>
+      <div className="flex items-center border-b border-border p-3">
+        <p className="flex items-center gap-2 font-mono text-xs text-foreground">
+          <FileCode className="size-4 shrink-0" aria-hidden />
+          {path.slice(UI_ROOT.length)}
+        </p>
+      </div>
+      <div className="min-h-0 min-w-0 flex-1 overflow-hidden p-3">
+        {code ? (
+          <CodeStage lang={langOf(path)} code={code} className="h-full! aspect-auto!" />
+        ) : (
+          <div className="p-4 text-sm text-foreground">{zh ? "加载中…" : "Loading…"}</div>
         )}
       </div>
     </div>

@@ -40,26 +40,26 @@
 
   /* Brand and semantic families — one saturated neon set for both tiers
      (blueprint `ui/schemes.md` 第 16 条); `.dark` does not restate them. */
-  --accent: #f472b6; /* pink-400 */
-  --accent-fg: #0f0a1e;
+  --hover: #f472b6; /* pink-400 */
+  --hover-fg: #0f0a1e;
   --primary: #c084fc; /* purple-500 */
-  --primary-accent: #ec4899; /* pink-500 — the hover paint */
+  --primary-hover: #ec4899; /* pink-500 — the hover paint */
   --primary-fg: #0f0a1e; /* deep ink: white reads only 1.8:1 on the cyan-400 flow stop */
 
   /* Semantic four — the hover step is the same family one shade deeper, and the
      block ink stays the deep `#0f0a1e`. */
   --danger: #f87171;
   --danger-fg: #0f0a1e;
-  --danger-accent: #fb7185;
+  --danger-hover: #fb7185;
   --info: #38bdf8;
   --info-fg: #0f0a1e;
-  --info-accent: #0ea5e9;
+  --info-hover: #0ea5e9;
   --success: #22c55e;
   --success-fg: #0f0a1e;
-  --success-accent: #4ade80;
+  --success-hover: #4ade80;
   --warning: #fbbf24;
   --warning-fg: #0f0a1e;
-  --warning-accent: #d97706;
+  --warning-hover: #d97706;
 
   /* Independent status text answers the canvas it sits on: the neon stops read
      1.55–2.68 on the pale canvas, so the day tier answers the same hue families
@@ -82,22 +82,22 @@
   --scrollbar-thumb-hover: linear-gradient(180deg, #be185d, #0e7490);
 
   /* Fill lane (blueprint rule 4) — values come from design.md `gradients` YAML.
-     Brand, accent and the semantic families answer the neon set in both tiers;
+     Brand, hover and the semantic families answer the neon set in both tiers;
      only the surface fill re-depths with the canvas. The brand fill keeps the
      cyclic to-r flow at 200% size; hover slides position. --fill-background
      stays undeclared: the canvas is solid. */
   --fill-primary: linear-gradient(90deg, #22d3ee, #ec4899, #22d3ee);
-  --fill-primary-accent: var(--fill-primary);
+  --fill-primary-hover: var(--fill-primary);
   --fill-surface: linear-gradient(135deg, #e9d5ff, #fbcfe8, #fecdd3);
-  --fill-accent: linear-gradient(135deg, #f472b6, #a855f7);
+  --fill-hover: linear-gradient(135deg, #f472b6, #a855f7);
   --fill-danger: linear-gradient(135deg, #ec4899, #fb7185, #ef4444);
-  --fill-danger-accent: linear-gradient(135deg, #ef4444, #fb7185, #ec4899);
+  --fill-danger-hover: linear-gradient(135deg, #ef4444, #fb7185, #ec4899);
   --fill-success: linear-gradient(135deg, #22d3ee, #14b8a6, #22c55e);
-  --fill-success-accent: linear-gradient(135deg, #22c55e, #14b8a6, #22d3ee);
+  --fill-success-hover: linear-gradient(135deg, #22c55e, #14b8a6, #22d3ee);
   --fill-warning: linear-gradient(135deg, #facc15, #4ade80, #22d3ee);
-  --fill-warning-accent: linear-gradient(135deg, #22d3ee, #4ade80, #facc15);
+  --fill-warning-hover: linear-gradient(135deg, #22d3ee, #4ade80, #facc15);
   --fill-info: linear-gradient(135deg, #22d3ee, #3b82f6);
-  --fill-info-accent: linear-gradient(135deg, #3b82f6, #22d3ee);
+  --fill-info-hover: linear-gradient(135deg, #3b82f6, #22d3ee);
 
   /* Glows have no physical basis on a light canvas — same-family coloured soft
      shadows instead: pink for controls, purple for cards, both deepen on hover.
@@ -215,23 +215,23 @@
   --color-disabled-fg: var(--disabled-fg);
   --color-surface-raised: var(--surface-raised);
   --color-surface-raised-fg: var(--surface-raised-fg);
-  --color-accent: var(--accent);
-  --color-accent-fg: var(--accent-fg);
+  --color-hover: var(--hover);
+  --color-hover-fg: var(--hover-fg);
   --color-primary: var(--primary);
-  --color-primary-accent: var(--primary-accent);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-fg: var(--primary-fg);
   --color-danger-fg: var(--danger-fg);
   --color-info-fg: var(--info-fg);
   --color-warning-fg: var(--warning-fg);
   --color-success-fg: var(--success-fg);
   --color-danger: var(--danger);
-  --color-danger-accent: var(--danger-accent);
+  --color-danger-hover: var(--danger-hover);
   --color-info: var(--info);
-  --color-info-accent: var(--info-accent);
+  --color-info-hover: var(--info-hover);
   --color-success: var(--success);
-  --color-success-accent: var(--success-accent);
+  --color-success-hover: var(--success-hover);
   --color-warning: var(--warning);
-  --color-warning-accent: var(--warning-accent);
+  --color-warning-hover: var(--warning-hover);
   --color-danger-independent: var(--text-danger-independent);
   --color-info-independent: var(--text-info-independent);
   --color-success-independent: var(--text-success-independent);
@@ -678,9 +678,9 @@
   background-position: left center;
 }
 
-@utility bg-primary-accent {
-  background-color: var(--color-primary-accent);
-  background-image: var(--fill-primary-accent, none);
+@utility bg-primary-hover {
+  background-color: var(--color-primary-hover);
+  background-image: var(--fill-primary-hover, none);
   background-size: 200% auto;
   background-position: right center;
 }
@@ -712,9 +712,9 @@
   background-image: var(--fill-background, none);
 }
 
-@utility bg-accent {
-  background-color: var(--color-accent);
-  background-image: var(--fill-accent, none);
+@utility bg-hover {
+  background-color: var(--color-hover);
+  background-image: var(--fill-hover, none);
 }
 
 @utility bg-danger {
@@ -722,9 +722,9 @@
   background-image: var(--fill-danger, none);
 }
 
-@utility bg-danger-accent {
-  background-color: var(--color-danger-accent);
-  background-image: var(--fill-danger-accent, none);
+@utility bg-danger-hover {
+  background-color: var(--color-danger-hover);
+  background-image: var(--fill-danger-hover, none);
 }
 
 @utility bg-success {
@@ -732,9 +732,9 @@
   background-image: var(--fill-success, none);
 }
 
-@utility bg-success-accent {
-  background-color: var(--color-success-accent);
-  background-image: var(--fill-success-accent, none);
+@utility bg-success-hover {
+  background-color: var(--color-success-hover);
+  background-image: var(--fill-success-hover, none);
 }
 
 @utility bg-warning {
@@ -742,9 +742,9 @@
   background-image: var(--fill-warning, none);
 }
 
-@utility bg-warning-accent {
-  background-color: var(--color-warning-accent);
-  background-image: var(--fill-warning-accent, none);
+@utility bg-warning-hover {
+  background-color: var(--color-warning-hover);
+  background-image: var(--fill-warning-hover, none);
 }
 
 @utility bg-info {
@@ -752,9 +752,9 @@
   background-image: var(--fill-info, none);
 }
 
-@utility bg-info-accent {
-  background-color: var(--color-info-accent);
-  background-image: var(--fill-info-accent, none);
+@utility bg-info-hover {
+  background-color: var(--color-info-hover);
+  background-image: var(--fill-info-hover, none);
 }
 
 /* ⑥ Base behaviour. */

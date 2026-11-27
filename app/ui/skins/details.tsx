@@ -8,7 +8,7 @@ const summaryBaseClasses =
 const summaryTextClasses =
   "text-sm font-label leading-label tracking-label case-label [&::-webkit-details-marker]:hidden";
 const summaryHoverClasses =
-  "cursor-pointer group-not-open:hover:bg-accent group-not-open:hover:text-accent-fg focus-visible:focus-ring";
+  "cursor-pointer group-not-open:hover:bg-hover group-not-open:hover:text-hover-fg focus-visible:focus-ring";
 
 const summaryClasses = cn(summaryBaseClasses, summaryTextClasses, summaryHoverClasses);
 

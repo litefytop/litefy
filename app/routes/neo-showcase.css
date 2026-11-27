@@ -14,6 +14,11 @@
 @source "../components/appearance-panel.tsx";
 @source "../components/palette-section.tsx";
 
+/* Nav border hugs the visible items; overflow keeps the measurable full width. */
+.neo-nav-fit:not([data-overflow]) {
+  width: fit-content;
+}
+
 /* Marching-ants stripe bar under the hero top edge (from the original). */
 .brutal-march-anim {
   background-image: repeating-linear-gradient(90deg, #000 0 12px, transparent 12px 24px);

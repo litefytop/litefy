@@ -4,15 +4,32 @@ import inquirer from "inquirer";
 import logger from "../utils/logger";
 import { detectPackageManager, installDependencies, type PackageManager } from "../utils/pm";
 import { UI_BARREL_INDEX_SOURCE } from "../utils/barrel";
+import { loadRegistry } from "../utils/registry";
+import { addSingle } from "./style";
 import packageJson from "../../package.json";
+
+// Shape of the icon-adapter registry entry consumed here (structurally
+// compatible with the full RegistryEntry in add.ts, kept local to avoid an
+// import cycle between init and add).
+interface AdapterEntry {
+  type: "component";
+  url: string;
+  files?: string[];
+  installAs?: string;
+  barrel?: false;
+  dependencies?: string[];
+}
 
 interface InitOptions {
   yes?: boolean;
+  style?: string;
+  iconLibrary?: string;
 }
 
 interface LitefyConfig {
   version?: string;
   scheme?: string;
+  iconLibrary?: string;
   components: {
     path: string;
     installed: string[];
@@ -33,7 +50,7 @@ interface LitefyConfig {
 
 const DEFAULT_PARENT = "./src";
 const UI_FIXED_SUB = path.join("ui", "litefy");
-const DEPENDENCIES = ["react", "react-dom"];
+const BASE_DEPENDENCIES = ["react", "react-dom"];
 
 async function writeLitefyConfig(cwd: string, config: LitefyConfig) {
   const configPath = path.join(cwd, "litefy.json");
@@ -53,38 +70,100 @@ async function init(options: InitOptions): Promise<void> {
     return;
   }
 
+  // Flags short-circuit the matching prompt: the project-wide picks (icon
+  // library, scheme) happen at init only — interactively or via flags. Both
+  // flags are validated up front so a typo never half-creates a project.
+  const registry = await loadRegistry();
+
+  let flagIconLibrary = options.iconLibrary;
+  if (flagIconLibrary !== undefined && flagIconLibrary !== "lucide" && !registry[`icons/${flagIconLibrary}`]) {
+    logger.error(
+      `Icon library "${flagIconLibrary}" not found in registry. Available: ${
+        ["lucide", ...Object.keys(registry)
+          .filter((key) => key.startsWith("icons/"))
+          .map((key) => key.slice("icons/".length))].join(", ")
+      }`,
+    );
+    return;
+  }
+
+  let flagScheme: string | undefined; // "" = explicitly headless via --style none
+  if (options.style !== undefined) {
+    if (options.style === "none") {
+      flagScheme = "";
+    } else if (options.style === "") {
+      logger.error('Style scheme must be a scheme name, "none" for headless, or omitted to prompt.');
+      return;
+    } else if (!registry[`style/${options.style}/preset`] && !registry[`style/${options.style}/base`]) {
+      logger.error(
+        `Style scheme "${options.style}" not found in registry. Available: ${
+          Object.keys(registry)
+            .filter((key) => key.startsWith("style/") && key.endsWith("/preset"))
+            .map((key) => key.slice("style/".length, -"/preset".length))
+            .join(", ") || "(none)"
+        } — or pass "none" for headless.`,
+      );
+      return;
+    } else {
+      flagScheme = options.style;
+    }
+  }
+
   let parentPath: string;
   let scheme: string | undefined;
+  let iconLibrary: string;
 
   if (options.yes) {
     parentPath = DEFAULT_PARENT;
+    iconLibrary = flagIconLibrary ?? "lucide";
+    scheme = flagScheme || undefined;
   } else {
-    const answers = await inquirer.prompt<{
-      parentPath: string;
-      scheme: string;
-    }>([
-      {
-        type: "input",
-        name: "parentPath",
-        message: "Litefy parent directory (ui/litefy will be created inside):",
-        default: DEFAULT_PARENT,
-      },
-      {
+    // Stepwise prompts: icon library first, then parent dir, then the style
+    // scheme (headless allowed). A provided flag skips its own question.
+    const questions: Record<string, unknown>[] = [];
+    if (flagIconLibrary === undefined) {
+      questions.push({
+        type: "list",
+        name: "iconLibrary",
+        message: "Icon library (the adapter lands as components/icons.tsx):",
+        choices: [
+          { name: "lucide (default, zero npm dependencies)", value: "lucide" },
+          { name: "tabler", value: "tabler" },
+          { name: "phosphor", value: "phosphor" },
+        ],
+        default: "lucide",
+      });
+    }
+    questions.push({
+      type: "input",
+      name: "parentPath",
+      message: "Litefy parent directory (ui/litefy will be created inside):",
+      default: DEFAULT_PARENT,
+    });
+    if (flagScheme === undefined) {
+      questions.push({
         type: "list",
         name: "scheme",
-        message: "Style scheme (project-wide, can be switched later with -s):",
+        message: "Style scheme (project-wide, picked once here — add cannot change it):",
         choices: [
           { name: "minimal", value: "minimal" },
           { name: "neo-brutalist", value: "neo-brutalist" },
           { name: "neon-gradient", value: "neon-gradient" },
           { name: "flat-minimal", value: "flat-minimal" },
-          { name: "None (headless — skeletons only, add styles later)", value: "" },
+          { name: "None (headless — skeletons only)", value: "" },
         ],
         default: "minimal",
-      },
-    ]);
+      });
+    }
+    const answers = await inquirer.prompt<{
+      iconLibrary?: string;
+      parentPath: string;
+      scheme?: string;
+    }>(questions);
+    iconLibrary = flagIconLibrary ?? answers.iconLibrary ?? "lucide";
     parentPath = answers.parentPath;
-    scheme = answers.scheme || undefined;
+    scheme = flagScheme ?? answers.scheme ?? undefined;
+    scheme = scheme || undefined;
   }
 
   const uiRoot = path.join(parentPath, UI_FIXED_SUB);
@@ -96,6 +175,7 @@ async function init(options: InitOptions): Promise<void> {
   const config: LitefyConfig = {
     version: packageJson.version,
     scheme,
+    iconLibrary,
     components: {
       path: componentsPath,
       installed: [],
@@ -118,6 +198,9 @@ async function init(options: InitOptions): Promise<void> {
 
   await writeLitefyConfig(cwd, config);
   logger.success(`Generated ${configPath}`);
+  if (iconLibrary !== "lucide") {
+    logger.info(`Icon library set to ${iconLibrary} — the ${iconLibrary} adapter installs below.`);
+  }
   if (scheme) logger.info(`Scheme set to ${scheme} — every add syncs its index.css automatically.`);
 
   const baseDir = path.dirname(path.resolve(cwd, componentsPath));
@@ -139,6 +222,27 @@ async function init(options: InitOptions): Promise<void> {
   await fs.ensureFile(skinIndex);
   logger.info("Created components/index.ts, utils/index.ts & skins/index.ts barrel skeletons");
 
+  // A non-lucide choice made here installs the adapter now: it lands as the same
+  // components/icons.tsx (overwritable — this is the project-wide pick), so later
+  // component adds resolve the `icons` dependence to it and imports stay untouched.
+  let pmDependencies = [...BASE_DEPENDENCIES];
+  if (iconLibrary !== "lucide") {
+    const adapterKey = `icons/${iconLibrary}`;
+    const adapterEntry = registry[adapterKey] as AdapterEntry | undefined;
+    if (adapterEntry) {
+      const result = await addSingle(adapterKey, adapterEntry, componentsPath, cwd, {
+        overwrite: true,
+      });
+      if (result.ok && !config.components.installed.includes(adapterKey)) {
+        config.components.installed.push(adapterKey);
+        await writeLitefyConfig(cwd, config);
+      }
+      pmDependencies.push(...(adapterEntry.dependencies ?? []));
+    } else {
+      logger.warn(`Icon adapter "${adapterKey}" not found in registry, staying on lucide.`);
+    }
+  }
+
   let pm = await detectPackageManager(cwd);
   if (!options.yes) {
     const res = await inquirer.prompt<{ selectedPm: PackageManager }>([
@@ -155,14 +259,14 @@ async function init(options: InitOptions): Promise<void> {
 
   logger.info(`Using package manager: ${pm}`);
 
-  logger.step(`Installing ${DEPENDENCIES.join(", ")} with ${pm}...`);
+  logger.step(`Installing ${pmDependencies.join(", ")} with ${pm}...`);
   try {
-    await installDependencies(pm, DEPENDENCIES);
+    await installDependencies(pm, pmDependencies);
     logger.success("Dependencies installed successfully!");
   } catch (error) {
     logger.error(error instanceof Error ? error.message : String(error));
     logger.warn("Dependency installation failed, please install manually.");
-    logger.info(`  ${pm} add ${DEPENDENCIES.join(" ")}`);
+    logger.info(`  ${pm} add ${pmDependencies.join(" ")}`);
   }
 
   // A scheme picked here travels in litefy.json: every later add syncs its index.css.
@@ -173,18 +277,18 @@ async function init(options: InitOptions): Promise<void> {
       await styleInstall(scheme, options);
     } catch (error) {
       logger.warn(
-        `Style install failed: ${error instanceof Error ? error.message : String(error)} — run "litefy add style ${scheme}" manually.`,
+        `Style install failed: ${error instanceof Error ? error.message : String(error)} — run "litefy init" again after removing litefy.json to repick.`,
       );
     }
   } else {
     logger.info(
-      "Headless for now. Pick a scheme anytime: litefy add style minimal (or litefy add <component> -s minimal).",
+      "Headless for now. A scheme is picked during litefy init only — remove litefy.json and re-run init to choose one.",
     );
   }
 
   await fs.ensureDir(stylesPath);
   logger.success(
-    `Initialized ${stylesPath} — "litefy add style <scheme>" writes its index.css entry there.`,
+    `Initialized ${stylesPath} — the picked scheme's index.css entry lives there.`,
   );
 
   const cssImportPath = "@/ui/litefy/styles/index.css";

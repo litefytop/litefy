@@ -3,6 +3,7 @@ import { createFilledIcon, createIcon } from "../ui/components/icons";
 export {
   ArrowLeft,
   ArrowRight,
+  ArrowUpDown,
   Calendar,
   Check,
   ChevronDown,

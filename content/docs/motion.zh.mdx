@@ -43,7 +43,12 @@ Banner 读取两者合并后的结果：系统报告 `reduce` 或应用内设为
 
 ### 系统设置
 
-网页只能读取偏好，不能替你修改操作系统，本站也不维护各系统版本的设置路径。确实要从系统层面恢复动画时，在系统设置中搜索“动画”或“减少动态效果”——Windows 是开启动画效果，macOS 是关闭减少动态效果，方向相反。具体位置见 [MDN：prefers-reduced-motion](https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)。
+网页只能读取偏好，不能替你修改操作系统，各系统版本的具体路径也可能不同。确实要从系统层面恢复动画时，在系统设置中搜索“动画”或“减少动态效果”。移动端常见路径：
+
+- **iOS**：设置 → 辅助功能 → 动态效果 → 关闭**减弱动态效果**。
+- **Android**：设置 → 无障碍 → 关闭**移除动画**（部分厂商叫**减弱动画**或**减弱动态效果**，命名略有差异）。
+
+桌面端则是 Windows 开启动画效果，macOS 关闭减少动态效果，方向相反。具体位置见 [MDN：prefers-reduced-motion](https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)。
 
 ## 设置改变后仍然不动
 

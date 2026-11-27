@@ -9,17 +9,24 @@ description: Pull image files out of a clipboard event as previewable attachment
 
 ## Usage
 
-Extract the image files carried by a clipboard event. Returns one entry per image with a session object URL for preview; everything that is not an image is skipped. The consumer owns the URL lifecycle — revoke it with `URL.revokeObjectURL` when the preview is discarded.
+Pulls image files out of a clipboard event as previewable attachments — pairs with Prompt Bar's `onPaste`; each item carries the file, its name and a session preview URL the consumer must revoke.
+
+```tsx
+import { extractImageFiles } from "@/ui";
+
+function onPaste(e: React.ClipboardEvent) {
+  const images = extractImageFiles(e.clipboardData);
+  images.forEach(({ name, url, file }) => addAttachment({ name, previewUrl: url, file }));
+}
+```
 
 ## API Reference
 
 ### extractImageFiles
 
-```ts
-function extractImageFiles(dataTransfer: DataTransfer | null): ExtractedImageFile[]
-```
+Accepts a `DataTransfer` (or `null`, which is a safe no-op returning `[]`) and returns one `ExtractedImageFile` per image found.
 
-#### ExtractedImageFile
+#### Returns
 
 | Property | Type | Description |
 |------|------|-------------|

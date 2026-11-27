@@ -9,17 +9,29 @@ description: A headless pagination state hook with looping, dynamic totals and c
 
 ## Usage
 
-Basic pagination with navigation controls and a page indicator.
+A headless pagination state hook: pair it with the [Pagination](/en/docs/component/pagination) component or with your own navigation controls.
 
-<ComponentPreview 
-  name="use-pagination-basic"
-/>
+```tsx
+import { usePagination } from "@/ui";
+import { Pagination } from "@/ui/skins";
+
+function Demo() {
+  const pagination = usePagination({ base: 1, total: 12 });
+
+  return (
+    <Pagination
+      page={pagination.index}
+      totalPages={12}
+      onPageChange={pagination.goTo}
+      summary={`Showing ${(pagination.index - 1) * 10 + 1}–${pagination.index * 10} items`}
+    />
+  );
+}
+```
 
 ## API Reference
 
 ### usePagination
-
-A headless pagination state hook that manages the paging logic; pair it with your own navigation controls (see the demo above).
 
 #### Parameters
 
@@ -32,13 +44,15 @@ A headless pagination state hook that manages the paging logic; pair it with you
 
 #### Returns
 
-- `index`: Current page number (starts at `base`)
-- `total`: Current total page count
-- `setIndex(page | (prevPage) => page)`: Set the page directly or with an updater; it is normalized into the valid range
-- `goTo(page)`: Go to a specific page
-- `next()`: Next page
-- `previous()`: Previous page
-- `toFirst()`: Back to the first page (`base`)
-- `toEnd()`: Jump to the last page
-- `isFirst`: `true` when on the first page (always `false` when `loop` is enabled)
-- `isEnd`: `true` when on the last page (always `false` when `loop` is enabled)
+| Member     | Type                                           | Description                                                                       |
+| ---------- | ---------------------------------------------- | --------------------------------------------------------------------------------- |
+| `index`    | `number`                                       | Current page number (starts at `base`)                                             |
+| `total`    | `number`                                       | Current total page count                                                           |
+| `setIndex` | `(page: number \| (prevPage: number) => number) => void` | Set the page directly or with an updater; normalized into the valid range |
+| `goTo`     | `(page: number) => void`                       | Go to a specific page                                                              |
+| `next`     | `() => void`                                   | Next page                                                                          |
+| `previous` | `() => void`                                   | Previous page                                                                      |
+| `toFirst`  | `() => void`                                   | Back to the first page (`base`)                                                    |
+| `toEnd`    | `() => void`                                   | Jump to the last page                                                              |
+| `isFirst`  | `boolean`                                      | `true` when on the first page (always `false` when `loop` is enabled)              |
+| `isEnd`    | `boolean`                                      | `true` when on the last page (always `false` when `loop` is enabled)               |

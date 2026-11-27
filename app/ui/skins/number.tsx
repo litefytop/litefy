@@ -1,4 +1,4 @@
-﻿import {
+import {
   NumberField as NumberFieldHeadless,
   NumberInput as NumberInputHeadless,
   type NumberFieldProps,
@@ -14,7 +14,7 @@ export type { NumberFieldProps, NumberInputProps } from "@/ui";
 const valueLayoutClasses =
   "peer min-w-0 flex-1 self-stretch border-0 bg-surface px-3 text-left text-surface-fg";
 const valueFaceClasses =
-  "rounded-(--radius-field-inner) shadow-recess " +
+  "rounded-(--radius-field-inner) " +
   "text-sm leading-5 font-field text-inherit outline-none";
 const valueStateClasses =
   "placeholder:text-surface-fg selection:bg-primary selection:text-primary-fg " +
@@ -81,7 +81,7 @@ const stepperLayoutClasses = cn(
 
 const stepperClasses = cn(
   stepperLayoutClasses,
-  "cursor-pointer bg-transparent text-inherit hover:bg-accent hover:text-accent-fg active:crush focus:outline-none",
+  "cursor-pointer bg-transparent text-inherit hover:bg-hover hover:text-hover-fg active:crush focus:outline-none",
 );
 
 const stepperDisabledClasses = cn(
@@ -93,7 +93,7 @@ const stepperDisabledClasses = cn(
 const stepperIconClasses = "size-4";
 
 const fieldValueBaseClasses =
-  "w-control border-0 bg-surface text-center text-surface-fg rounded-none shadow-recess";
+  "w-control border-0 bg-surface text-center text-surface-fg rounded-none";
 const fieldValueTextClasses =
   "text-sm leading-5 font-field tabular-nums outline-none peer";
 const fieldValueStateClasses =

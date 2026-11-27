@@ -38,7 +38,7 @@ export default function Demo() {
     <div className="w-full items-center">
       <Table
         data={tasks}
-        getKey={(row) => row.title}
+        rowKey={(row) => row.title}
         columns={[
           { key: "title", header: "Task", sortable: true, span: 2 },
           { key: "summary", header: "Summary", collapse: true, span: 4 },

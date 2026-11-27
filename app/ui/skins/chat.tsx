@@ -1,4 +1,4 @@
-﻿import { Chat as ChatHeadless } from "@/ui";
+import { Chat as ChatHeadless } from "@/ui";
 import type { ChatProps } from "@/ui";
 import { cn, mergeSlots } from "../utils/cn";
 import { buttonInlineClasses, buttonVariants } from "./button";
@@ -32,7 +32,7 @@ const contentClasses =
   "flex max-w-full flex-col gap-y-2 text-left text-sm leading-5";
 
 const contentBubbleUserClasses =
-  "rounded-xl rounded-br-sm bg-accent text-accent-fg px-3 py-2";
+  "rounded-xl rounded-br-sm bg-hover text-hover-fg px-3 py-2";
 
 const contentBubbleAssistantClasses =
   "rounded-xl rounded-bl-sm bg-surface text-surface-fg px-3 py-2";

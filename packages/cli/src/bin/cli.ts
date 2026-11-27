@@ -17,22 +17,29 @@ program
 
 program
   .command("init")
-  .description("Initialize Litefy configuration in your project (headless skeleton only — styles install via `add`)")
+  .description(
+    "Initialize Litefy configuration — pick an icon library, a parent directory, and a style scheme interactively (headless allowed)",
+  )
   .option("-y, --yes", "Skip prompts, use default values")
+  .option(
+    "-s, --style <scheme>",
+    "Pick the style scheme non-interactively (minimal | neo-brutalist | neon-gradient | flat-minimal | none = headless)",
+  )
+  .option("-i, --icon-library <lib>", "Pick the icon library non-interactively (lucide | tabler | phosphor)")
   .action((opts) => {
     init({
       yes: opts.yes,
+      style: opts.style,
+      iconLibrary: opts.iconLibrary,
     });
   });
 
 program
-  .command("add <components...>")
-  .description("Add components (skeletons) to your project — or a scheme stylesheet with: add style <scheme>")
+  .command("add [components...]")
+  .description("Add components (skeletons with their skins) to your project")
   .option("-o, --overwrite", "Overwrite existing files")
   .option("-y, --yes", "Skip prompts (auto-install npm dependencies)")
   .option("-a, --all", "Accepted for compatibility; styles always install the complete set")
-  .option("-s, --style <scheme>", "Pick a style scheme; its complete stylesheet re-syncs on every add afterwards")
-  .option("-i, --icon-library <lib>", "Icon adapter to install instead of the default lucide set (e.g. tabler)")
   .action(async (components: string[], opts) => {
     await add(components, opts);
   });
@@ -42,7 +49,6 @@ program
   .description("Install every component, hook, util, and style from the registry")
   .option("-o, --overwrite", "Overwrite existing files")
   .option("-y, --yes", "Skip prompts (auto-install npm dependencies)")
-  .option("-i, --icon-library <lib>", "Icon adapter to install instead of the default lucide set (e.g. tabler)")
   .action(async (opts) => {
     await install(opts);
   });

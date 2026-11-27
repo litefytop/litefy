@@ -1,3 +1,10 @@
+# Security Scan — push main / 每日定时 / 手动触发。
+# 推送前本地先行验证（免反复提交试错）：
+#   1. 依赖 CVE 门禁：pnpm audit:check（同 CI 第一个 job，需先 pnpm install）
+#   2. OSV 深扫：osv-scanner --lockfile=pnpm-lock.yaml（go install github.com/google/osv-scanner/v2/cmd/osv-scanner@latest）
+#   3. CodeQL 仅 GitHub 可跑，本地无法验证。
+# CVE 豁免走 security-allowlist.json（带过期日期），见 scripts/security-audit.mjs 头注。
+
 name: Security Scan
 
 on:

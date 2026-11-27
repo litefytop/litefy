@@ -9,44 +9,39 @@ description: Real-focus keyboard wiring for Picker panels — ArrowDown / ArrowU
 
 ## Usage
 
-When the Picker panel is built from **real focusable controls** (a calendar grid, a toolbar, a form), use `usePanelFocus`: while the panel is open, `ArrowDown` moves focus into the panel's first focusable element and `ArrowUp` into its last. Pass a ref to the panel via Picker's `panelRef` prop.
+Real-focus keyboard wiring for Picker panels: pass `handleKeyDown` to the Picker's `onKeyDown`, and `ArrowDown` / `ArrowUp` move focus into the panel's first or last focusable element.
 
 ```tsx
-import { Picker, usePanelFocus } from "@/ui";
+import { usePanelFocus } from "@/ui";
 
-function PanelPicker() {
-  const [open, setOpen] = useState(false);
+function Picker({ open }: { open: boolean }) {
   const panelRef = useRef<HTMLDivElement>(null);
-  const handlePanelArrowKeys = usePanelFocus({ open, panelRef });
+  const { handleKeyDown } = usePanelFocus({ open, panelRef });
 
   return (
-    <Picker
-      open={open}
-      onOpenChange={setOpen}
-      panelRef={panelRef}
-      onKeyDown={handlePanelArrowKeys}
-    >
-      
-    </Picker>
+    <>
+      <input onKeyDown={handleKeyDown} />
+      <div ref={panelRef}>{/* real focusable controls */}</div>
+    </>
   );
 }
 ```
 
-Keep the input's own handlers first and respect `defaultPrevented`, so consumers can still compose behavior on top. The [DatePicker](/en/docs/component/date-picker) uses this branch: typing happens with the panel closed, and once the panel is open the arrow keys hand focus to the calendar's own buttons.
-
-For **virtual-focus** panels (highlighted lists), use [`useCombobox`](/en/docs/utils/use-combobox) instead.
-
 ## API Reference
 
-### Options (`UsePanelFocusOptions`)
+### usePanelFocus
 
-| Option     | Type                                     | Description                                     |
-| :--------- | :--------------------------------------- | :---------------------------------------------- |
-| `open`     | `boolean`                                | Whether the Picker panel is open                |
-| `panelRef` | `React.RefObject<HTMLElement \| null>`   | Ref to the panel element (Picker's `panelRef`)  |
+#### Options
 
-### Returns
+| Option     | Type                                   | Description                                    |
+| :--------- | :------------------------------------- | :---------------------------------------------- |
+| `open`     | `boolean`                              | Whether the Picker panel is open                |
+| `panelRef` | `React.RefObject<HTMLElement \| null>` | Ref to the panel element (Picker's `panelRef`)  |
 
-| Member          | Type                                                  | Description                                              |
-| :-------------- | :---------------------------------------------------- | :------------------------------------------------------- |
-| `handleKeyDown` | `(e: React.KeyboardEvent<HTMLInputElement>) => void`  | Wire to Picker's `onKeyDown`; `ArrowDown` → first element, `ArrowUp` → last; falls back to the panel itself |
+#### Returns
+
+| Member          | Type                                                 | Description                                              |
+| :-------------- | :---------------------------------------------------- | :-------------------------------------------------------- |
+| `handleKeyDown` | `(e: React.KeyboardEvent<HTMLInputElement>) => void`  | Wire to Picker's `onKeyDown`; `ArrowDown` → first element, `ArrowUp` → last; falls back to the panel itself when no focusable element exists |
+
+When the panel renders a virtual list with highlight instead of real focusable controls, use [useCombobox](/en/docs/utils/use-combobox) instead.

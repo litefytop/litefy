@@ -1,4 +1,4 @@
-﻿import { Calendar as CalendarHeadless } from "@/ui";
+import { Calendar as CalendarHeadless } from "@/ui";
 import type { CalendarProps } from "@/ui";
 import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
 import { buttonVariants } from "./button";
@@ -73,7 +73,7 @@ export const calendarClasses = {
         ? cn(dayBaseClasses, "bg-primary text-primary-fg")
         : outsideMonth
           ? cn(dayBaseClasses, "bg-surface text-surface-fg")
-          : cn(dayBaseClasses, "hover:bg-accent hover:text-accent-fg"),
+          : cn(dayBaseClasses, "hover:bg-hover hover:text-hover-fg"),
 };
 
 export const calendarPartClasses = calendarClasses;

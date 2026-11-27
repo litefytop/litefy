@@ -1,4 +1,4 @@
-﻿import { Tree as TreeHeadless } from "@/ui";
+import { Tree as TreeHeadless } from "@/ui";
 import type { TreeProps } from "@/ui";
 import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
 
@@ -13,8 +13,8 @@ const itemMarkerClasses =
   "before:absolute before:inset-y-2 before:w-px before:bg-transparent" +
   " before:left-[calc(var(--spacing)_*_4_+_var(--spacing)_*_2_*_var(--litefy-depth,0)_-_var(--spacing)_*_2)]";
 const itemActiveClasses =
-  "data-[active=true]:bg-primary data-[active=true]:text-primary-fg data-[active=true]:hover:bg-primary-accent";
-const rowHoverClasses = "hover:bg-accent hover:text-accent-fg";
+  "data-[active=true]:bg-primary data-[active=true]:text-primary-fg data-[active=true]:hover:bg-primary-hover";
+const rowHoverClasses = "hover:bg-hover hover:text-hover-fg";
 
 const rowClasses =
   `relative flex min-h-control w-full min-w-0 items-center gap-x-2 ` +

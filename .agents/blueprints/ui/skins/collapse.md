@@ -1,7 +1,7 @@
 # Collapse 皮肤（app/ui/skins/collapse.tsx）
 
 1. 根框：纵向栈，`rounded-md` 圆角 + `border-frame` 描边 + `bg-surface-raised` 凸起档背景色配 `text-surface-raised-fg` 前景（可点控件面归凸起，见 `ui/schemes/elevation.md`）+ `shadow-surface` 阴影；带 `group` 标记，chevron 与面板经 `group-data-[duration=*]` 读业务时长档。
-2. 触发行：`min-h-control` 命中，两端对齐，`px-3 py-3` 内边距，`text-sm` + `control-label`；仅收起态接 hover（`aria-[expanded=false]:hover` 吃 `accent` 背景档（并写它的配对前景 `accent-fg`）——可点行法则，与菜单/列表行同源）——展开的行头不吃悬停染色；`focus-visible:focus-ring` 焦点环。
+2. 触发行：`min-h-control` 命中，两端对齐，`px-3 py-3` 内边距，`text-sm` + `control-label`；仅收起态接 hover（`aria-[expanded=false]:hover` 吃 `hover` 背景档（并写它的配对前景 `hover-fg`）——可点行法则，与菜单/列表行同源）——展开的行头不吃悬停染色；`focus-visible:focus-ring` 焦点环。
 3. chevron：`size-4`，展开转 -180°（`data-[open=true]`），时长随业务档（`duration-md` 兜底、`group-data-[duration=*]` 覆写）。
 4. 面板：`grid-template-rows` 过渡展开（`ease-frame`，时长同随业务档）。
 5. 内容体：`border-t-hair` 上分隔 + 底色方案自答 + `p-4` 内边距，`text-sm` + `leading-body` + `font-medium`。

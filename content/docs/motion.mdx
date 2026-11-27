@@ -43,7 +43,12 @@ When the in-app setting is "Follow system" and the system already allows animati
 
 ### System Settings
 
-Web pages can only read the preference; they cannot change your operating system for you, and this site does not maintain per-OS setting paths. If you truly want to restore animations at the system level, search your system settings for "animations" or "reduced motion" — on Windows you turn animation effects on, on macOS you turn Reduce Motion off; the directions are opposite. For exact locations see [MDN: prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion).
+Web pages can only read the preference; they cannot change your operating system for you, and exact paths vary across OS versions. If you truly want to restore animations at the system level, search your system settings for "animations" or "reduced motion". Common mobile paths:
+
+- **iOS**: Settings → Accessibility → Motion → turn off **Reduce Motion**.
+- **Android**: Settings → Accessibility → turn off **Remove animations** (some vendors call it **Reduce animations** or similar; the naming varies).
+
+On desktop, Windows turns animation effects on while macOS turns Reduce Motion off — the directions are opposite. For exact locations see [MDN: prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion).
 
 ## Still Not Moving After Changing Settings
 

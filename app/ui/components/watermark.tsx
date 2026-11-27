@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-export type WatermarkColor = "surface" | "surface-fg" | "primary" | "primary-fg" | "secondary" | "secondary-foreground" | "accent" | (string & Record<never, never>);
+export type WatermarkColor = "surface" | "surface-fg" | "primary" | "primary-fg" | "secondary" | "secondary-foreground" | "hover" | (string & Record<never, never>);
 const COLOR_VAR_MAP: Record<string, string> = {
     surface: "--surface",
     "surface-fg": "--surface-fg",
@@ -8,7 +8,7 @@ const COLOR_VAR_MAP: Record<string, string> = {
     "primary-fg": "--color-primary-fg",
     secondary: "--secondary",
     "secondary-foreground": "--secondary-foreground",
-    accent: "--accent",
+    hover: "--hover",
 };
 export type WatermarkRootProps = Omit<React.ComponentProps<"div">, "className"> & {
     className?: string;

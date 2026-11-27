@@ -1,4 +1,4 @@
-﻿import { Steps as StepsHeadless } from "@/ui";
+import { Steps as StepsHeadless } from "@/ui";
 import type { StepsClassNames, StepsOrientation, StepsProps } from "@/ui";
 import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
 
@@ -14,12 +14,12 @@ const markerLayoutClasses =
   "border-frame text-xs/4 font-strong [&>svg]:size-3.5";
 const markerUpcomingClasses =
   "data-[state=upcoming]:bg-transparent data-[state=upcoming]:text-inherit " +
-  "data-[state=upcoming]:hover:bg-accent";
+  "data-[state=upcoming]:hover:bg-hover";
 
 const markerClasses = cn(
   markerLayoutClasses,
   "bg-primary text-primary-fg cursor-pointer",
-  "hover:bg-primary-accent thumb-hit",
+  "hover:bg-primary-hover thumb-hit",
   markerUpcomingClasses,
 );
 

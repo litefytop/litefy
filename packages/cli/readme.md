@@ -14,40 +14,40 @@
 
 | 命令 | 做什么 | 联网 |
 |------|--------|------|
-| `litefy init` | 生成 `litefy.json`，交互选定方案（或选暂不=纯 headless），建 `ui/litefy/{components,skins,styles,utils}` 与聚合 barrel，装依赖 | 装依赖与样式表时 |
-| `litefy add <components...>` | 下载组件骨架并随装对应皮肤，解析每条 `dependence` 带出依赖；纯样式组件（callout / card / badge 等）没有骨架，直接安装皮肤文件 | 是 |
-| `litefy add style <scheme>` | 安装或切换一个风格方案的样式表（纯主题层）；最后安装的方案是 `styles/index.css` 唯一接线的方案；把它接进你自己的 Tailwind 入口（先 `@import "tailwindcss"` 再 `@import` 它），皮肤工具类由你的入口扫描生成 | 是 |
-| `litefy install` | 一次性装上 registry 的全部条目 | 是 |
+| `litefy init` | 生成 `litefy.json`，逐步交互选定：先选图标库（lucide / tabler / phosphor，lucide 默认零依赖），再选方案（minimal / neo-brutalist / neon-gradient / flat-minimal / 暂不=纯 headless），随后建 `ui/litefy/{components,skins,styles,utils}` 与聚合 barrel、装依赖；选了非 lucide 图标库时同时装对应适配器；也支持 `-s` / `-i` 参数直接选定、跳过对应提问 | 装依赖与样式表时 |
+| `litefy add [components...]` | 下载组件骨架并随装对应皮肤，解析每条 `dependence` 带出依赖；图标库与方案均以 `litefy.json` 里 init 时选定的值为准，add 不能修改；纯样式组件（callout / card / badge 等）没有骨架，直接安装皮肤文件 | 是 |
+| `litefy install` | 一次性装上 registry 的全部条目；图标库与方案同样只随 init 选定 | 是 |
 | `litefy rm <names...>` | 删除已装文件（含随装皮肤）并更新配置与导出 | 否 |
 | `litefy repair` | 以 `installed` 清单为真相源补拉缺失文件、重建导出 | 是 |
 | `litefy clean` | 修剪配置里本地已不存在的记录 | 否 |
 | `litefy uninstall` | 删除全部本地 Litefy 目录与 `litefy.json`；业务代码里手写的 import 要你自己清 | 否 |
 
-**选项**：`-y, --yes` 跳过交互并自动装 npm 依赖；`-o, --overwrite` 覆盖已存在文件；`-s, --style <scheme>` 切换方案——写入配置并重装该方案样式表；方案在 init 选定后 `add` 无需再带，混用方案不被支持（方案是项目级决定）；`-a, --all` 只为兼容保留，样式一律整套装；`-i, --icon-library <lib>`（`add` / `install`）换图标适配器——组件的图标 import 永远指向 `icons.tsx`，适配器落盘同名文件、该图标库的 npm 包自动安装；官方适配器每库一份适配表（默认 lucide 零依赖，备选 tabler、phosphor），适配表里没有对应字形的项回退 lucide 默认字形；`-i` 显式指定图标库时 `icons.tsx` 直接覆盖，不要求 `-o`；换库后建议跑一次类型检查：全部图标槽位的命名导入都要在适配器上有对应导出。
+**选项**：`-y, --yes` 跳过交互并自动装 npm 依赖（init 的图标库与方案两项即使带 `-y` 也必须回答，是项目级一次性决定；单独 `init -y` 才用默认值 lucide + 纯 headless）；`-o, --overwrite` 覆盖已存在文件；`-a, --all` 只为兼容保留，样式一律整套装。图标库与方案没有 add/install 选项：两者只在 `litefy init` 选定（先图标库后方案，方案允许「暂不」），写入 `litefy.json` 后续安装照此执行；init 另带 `-s, --style <scheme>`（`none` = 纯 headless）与 `-i, --icon-library <lib>`，带参跳过对应提问并在安装前校验取值（非法方案 / 图标库直接报错列出可用项，不半途建项目），配合 `-y` 可全无人值守；组件的图标 import 永远指向 `icons.tsx`，选了非 lucide 库时 init 即装对应适配器（落盘同名文件、该图标库的 npm 包自动装，后续 add 解析 `icons` 依赖时直接同步该适配器、已存在也覆盖不要求 `-o`）；官方适配器每库一份适配表（默认 lucide 零依赖，备选 tabler、phosphor），适配表里没有对应字形的项回退 lucide 默认字形；换库须删掉 `litefy.json` 重新 `init`，建议随后跑一次类型检查：全部图标槽位的命名导入都要在适配器上有对应导出。
 
-未 `init` 直接 `add` 会自动走初始化。`litefy.json` 的路径字段不要手改；自行挪目录要同步改导入路径，CLI 不替你改写。
+未 `init` 直接 `add` / `install` 会先自动走初始化（逐步交互：先选图标库，再选方案，允许不用方案）。`litefy.json` 的路径字段不要手改；自行挪目录要同步改导入路径，CLI 不替你改写。
 
 ## litefy.json
 
 四层各自记 `path` 与 `installed`，导出文件由 CLI 整份重写。默认父目录 `./src`，即 `./src/ui/litefy/components`、`…/skins`、`…/utils`、`…/styles`；样式表按别名 `@/ui/litefy/styles/index.css` 接进你的 Tailwind 入口，皮肤从 `@/ui/litefy/skins` 引用（与骨架分桶，避免成品名互相遮蔽）。
 
-根 `version` 是项目共享的 Litefy 版本，与 npm 包版本一致。`init` 创建配置时写入；`add` 成功安装或覆盖资源、`add style` 成功安装样式、`repair` 成功恢复文件时更新。`rm` 与 `clean` 不改变该版本，旧配置缺少 `version` 时仍可继续使用。
+根 `scheme` 是项目选定的风格方案：只在 `litefy init` 交互选定（或选「暂不」= 纯 headless）时写入，add 不能改；每次 `add` 按它自动整包同步该方案样式表。根 `iconLibrary` 是项目选定的图标库（lucide / tabler / phosphor），同样只在 init 选定，add 照它解析 `icons` 依赖；旧配置缺少 `iconLibrary` 时按 lucide 继续可用。根 `version` 是项目共享的 Litefy 版本，与 npm 包版本一致：`init` 创建配置时写入；`add` 成功安装或覆盖资源、`repair` 成功恢复文件时更新。`rm` 与 `clean` 不改变该版本，旧配置缺少任一字段时仍可继续使用，后续写入配置时补齐。
 
 ## 可装资源
 
 条目逐名等于 `packages/cli/registry.json`，文档不参与判定。
 
-- 组件 66：条目附 `skin` 字段，`add` 时骨架与皮肤一起落位
-- 纯样式皮肤 6：`badge` `callout` `card` `cn` `slots` `color-swatch`（无骨架，安装即皮肤文件本体）
+- 组件 73：条目附 `skin` 字段，`add` 时骨架与皮肤一起落位
+- 图标适配器 3：`icons`（默认 lucide）与 `icons/tabler`、`icons/phosphor`，均落盘同名 `icons.tsx`、不进 barrel，只随 `-i, --icon-library` 选项安装
+- 纯样式皮肤 5：`badge` `callout` `card` `color-swatch` `paper`（无骨架，安装即皮肤文件本体）
 - 钩子 17：`use-chart-palette` `use-combobox` `use-drag` `use-floating-panel` `use-image-status` `use-load-more` `use-motion-preference` `use-pagination` `use-panel-focus` `use-reduced-motion` `use-remote-pagination` `use-remote-sort` `use-scroll-spy` `use-spin` `use-theme` `use-upload-monitor` `use-virtual-scroll`
-- 工具 8：`chart-kit` `chart-paint` `date-math` `floating-position` `is-icon-only` `lock-page-scroll` `scheme-duration` `trap-tab-key`
-- 样式表 4：`style/minimal/base` `style/minimal/preset` `style/neo-brutalist/base` `style/neo-brutalist/preset`
+- 工具 11：`chart-kit` `chart-paint` `cn` `combobox-query` `date-math` `extract-image-files` `filter-query` `floating-position` `is-icon-only` `scheme-duration` `trap-tab-key`
+- 样式表 8：每案两条 `style/<scheme>/base` 与 `style/<scheme>/preset`（同一份 `index.css`，整包交付）——minimal / neo-brutalist / neon-gradient / flat-minimal
 
 方案以整体为单位安装：不存在按组件拆分的样式条目。组件条目即「骨架 + 皮肤」成对交付，控件上的类按该方案 `design.md` 的规定生效。
 
 ## 拉取来源
 
-`add` / `install` / `repair` / `style` 从 jsDelivr 按需取源码文件；`registry.json` 与离线兜底的 `sources/` 随 CLI 一起打包，没有后端服务。`rm` / `clean` / `uninstall` 全程离线。
+`add` / `install` / `repair` 从 jsDelivr 按需取源码文件；`registry.json` 与离线兜底的 `sources/` 随 CLI 一起打包，没有后端服务。`rm` / `clean` / `uninstall` 全程离线。
 
 ## License
 

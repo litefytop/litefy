@@ -1,4 +1,4 @@
-﻿import { Toc as TocHeadless } from "@/ui";
+import { Toc as TocHeadless } from "@/ui";
 import type { TocProps } from "@/ui";
 import { cn, mergeSlots } from "../utils/cn";
 
@@ -20,11 +20,11 @@ const scrollClasses =
 const listClasses = "flex flex-col text-inherit";
 
 const itemClasses =
-  "block py-1 ps-3 data-[depth=1]:control-label data-[depth=2]:control-label hover:bg-accent hover:text-accent-fg " +
+  "block py-1 ps-3 data-[depth=1]:control-label data-[depth=2]:control-label hover:bg-hover hover:text-hover-fg " +
   "data-[depth=3]:ps-6 data-[depth=4]:ps-9 data-[depth=5]:ps-12 data-[depth=6]:ps-15";
 
 const itemActiveFill =
-  "data-active:bg-primary data-active:text-primary-fg data-active:hover:bg-primary-accent";
+  "data-active:bg-primary data-active:text-primary-fg data-active:hover:bg-primary-hover";
 
 const itemActiveLine = "data-active:text-foreground";
 
@@ -43,7 +43,7 @@ const statusFixedClasses =
 const statusBoxClasses = "p-2 px-3 rounded-xl border-frame border-border";
 const statusFaceClasses =
   "bg-surface-raised text-surface-raised-fg text-xs/4 font-field " +
-  "cursor-pointer hover:bg-accent hover:text-accent-fg focus-visible:focus-ring";
+  "cursor-pointer hover:bg-hover hover:text-hover-fg focus-visible:focus-ring";
 
 const statusClasses = cn(statusFixedClasses, statusBoxClasses, statusFaceClasses);
 

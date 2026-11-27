@@ -11,24 +11,24 @@ colors:
   disabled-fg: 'oklch(43.9% 0 none)'
   surface-raised: '#ffffff'
   surface-raised-fg: '#000000'
-  accent: 'oklch(90.5% 0.182 98.111)'
-  accent-fg: '#000000'
+  hover: 'oklch(90.5% 0.182 98.111)'
+  hover-fg: '#000000'
   border: '#000000'
   primary: 'oklch(52.5% 0.223 3.958)'
   primary-fg: '#ffffff'
-  primary-accent: 'oklch(40.8% 0.153 2.432)'
+  primary-hover: 'oklch(40.8% 0.153 2.432)'
   danger-fg: 'oklch(39.6% 0.141 25.723)'
   danger: 'oklch(80.8% 0.114 19.571)'
-  danger-accent: 'oklch(88.5% 0.062 18.334)'
+  danger-hover: 'oklch(88.5% 0.062 18.334)'
   info-fg: 'oklch(37.9% 0.146 265.522)'
   info: 'oklch(80.9% 0.105 251.813)'
-  info-accent: 'oklch(88.2% 0.059 254.128)'
+  info-hover: 'oklch(88.2% 0.059 254.128)'
   warning-fg: 'oklch(42.1% 0.095 57.708)'
   warning: 'oklch(90.5% 0.182 98.111)'
-  warning-accent: 'oklch(94.5% 0.129 101.54)'
+  warning-hover: 'oklch(94.5% 0.129 101.54)'
   success-fg: 'oklch(39.3% 0.095 152.535)'
   success: 'oklch(87.1% 0.15 154.449)'
-  success-accent: 'oklch(92.5% 0.084 155.995)'
+  success-hover: 'oklch(92.5% 0.084 155.995)'
   dark-background: '#000000'
   dark-foreground: '#ffffff'
   dark-surface: 'oklch(52.5% 0.223 3.958)'
@@ -37,12 +37,12 @@ colors:
   dark-disabled-fg: 'oklch(70.8% 0 none)'
   dark-surface-raised: 'oklch(20.5% 0 none)'
   dark-surface-raised-fg: '#ffffff'
-  dark-accent: 'oklch(90.5% 0.182 98.111)'
-  dark-accent-fg: '#000000'
+  dark-hover: 'oklch(90.5% 0.182 98.111)'
+  dark-hover-fg: '#000000'
   dark-border: '#ffffff'
   dark-primary: 'oklch(89.7% 0.196 126.665)'
   dark-primary-fg: '#000000'
-  dark-primary-accent: 'oklch(76.8% 0.233 130.85)'
+  dark-primary-hover: 'oklch(76.8% 0.233 130.85)'
 typography:
   sans:
     fontFamily: 'Inter, system-ui, sans-serif'
@@ -192,8 +192,8 @@ recess:
 
 ## Colors
 
-1. 面积预算 **6 / 3 / 1**：结构（文字、描边与硬阴影，日黑字黑边、夜白字白边）占 6，表面与状态（日间 `surface` 的 lime、`accent` 的 yellow；夜间 `surface` 换成粉、`accent` 仍是那枚黄）占 3，品牌（`primary` 的 CTA 与选中，日粉夜绿）占 1。彩色全部取 Tailwind v4 色板具名档位：pink-700 / pink-900 / lime-300 / lime-500 / yellow-300 加语义四族的 200 / 300 档；**夜间不新造色相**，只做两件事——画布与前景反转（`background` 纯黑、`foreground` 与 `border` 纯白），表面与品牌色相对调（夜的 `primary` 用日 `surface` 那枚绿、夜的 `surface` 用日 `primary` 那枚粉）；`accent` 悬停档日夜同值，永远是那枚亮黄配黑字。夜间硬阴影随 `foreground` 转白。实测：夜白描边对画布 / 表面粉 / 浮层为 21.00 / 6.11 / 17.91，夜间品牌黑字与其悬停黑字 16.12 / 10.69，夜间表面白字 6.11，黄面黑字日夜同值 15.91。运行期换色梯见本节第 5 条，取色纪律不变。
-2. 色板 24 枚加一枚浮层成对槽（`surface-raised` / `surface-raised-fg`），亮暗各一套（构成与数值见 YAML）。后缀语法全系统一致：背景色不带后缀，文字色加 `-fg`，`-accent` 是悬停背景档，配对由主体 `-fg` 兼任；`@theme` 映射一一对应，此外没有任何颜色槽位；焦点环是方案机制值，由 `index.css` 派生。成套、禁衍生、状态档配对与车道可辨按 `ui/schemes.md` 第 24 条：每枚背景配一枚前景，同一枚 `-fg` 对静置背景与 `-accent` 档都实测 ≥4.5:1，皮肤换底就换该档配对前景；本案色板逐枚字面定色，`color-mix()` 与透明斜杠不出现。
+1. 面积预算 **6 / 3 / 1**：结构（文字、描边与硬阴影，日黑字黑边、夜白字白边）占 6，表面与状态（日间 `surface` 的 lime、`hover` 的 yellow；夜间 `surface` 换成粉、`hover` 仍是那枚黄）占 3，品牌（`primary` 的 CTA 与选中，日粉夜绿）占 1。彩色全部取 Tailwind v4 色板具名档位：pink-700 / pink-900 / lime-300 / lime-500 / yellow-300 加语义四族的 200 / 300 档；**夜间不新造色相**，只做两件事——画布与前景反转（`background` 纯黑、`foreground` 与 `border` 纯白），表面与品牌色相对调（夜的 `primary` 用日 `surface` 那枚绿、夜的 `surface` 用日 `primary` 那枚粉）；`hover` 悬停档日夜同值，永远是那枚亮黄配黑字。夜间硬阴影随 `foreground` 转白。实测：夜白描边对画布 / 表面粉 / 浮层为 21.00 / 6.11 / 17.91，夜间品牌黑字与其悬停黑字 16.12 / 10.69，夜间表面白字 6.11，黄面黑字日夜同值 15.91。运行期换色梯见本节第 5 条，取色纪律不变。
+2. 色板 24 枚加一枚浮层成对槽（`surface-raised` / `surface-raised-fg`），亮暗各一套（构成与数值见 YAML）。后缀语法全系统一致：背景色不带后缀，文字色加 `-fg`，`-hover` 是悬停背景档，配对由主体 `-fg` 兼任；`@theme` 映射一一对应，此外没有任何颜色槽位；焦点环是方案机制值，由 `index.css` 派生。成套、禁衍生、状态档配对与车道可辨按 `ui/schemes.md` 第 24 条：每枚背景配一枚前景，同一枚 `-fg` 对静置背景与 `-hover` 档都实测 ≥4.5:1，皮肤换底就换该档配对前景；本案色板逐枚字面定色，`color-mix()` 与透明斜杠不出现。
 3. 逐 token 去处：
 
    1. `background` — 日间暖纸 `oklch(96% 0.014 85)`、夜间纯黑 `#000000` 画布：页面底层与主内容区的静止背景。卡片、输入框与浮层不共用它——内容容器与浮层读成对槽 `surface-raised`（日纯白 / 夜 `oklch(20.5% 0 none)`）。
@@ -202,30 +202,30 @@ recess:
    4. `surface-fg` — `surface` 背景上的表面文字与图标（日纯黑 16.12 / 夜纯白 6.11，实测值）；画布与透明背景读 `foreground`，浮层读 `surface-raised-fg`；禁用态文字统一读 `disabled-fg`。
    5. `surface-raised` — 内容容器与浮层背景（日纯白 / 夜近黑 `oklch(20.5% 0 none)`，对夜画布道距 0.205）：与 `background` 分层的机制槽，成对律照第 24 条走。
    6. `surface-raised-fg` — 浮层与内容容器上的文字与图标（日黑 21.00 / 夜白 17.91，实测值）；浮层不再借 `foreground` 定字色。
-   7. `accent` — 亮黄 yellow-300 `oklch(90.5% 0.182 98.111)`，**日夜同值固定**：任何可交互表面的悬停背景、输入框聚焦填充、空槽骨架填充。夜间不得转中性档——它是夜档唯一的行为强调面（道距：对画布 0.923 / 对表面粉 0.483 / 对浮层 0.723，实测值）。没有品牌含义，不能替代 `primary`。
-   8. `accent-fg` — `accent` 背景上的文字色，日夜同为纯黑，对黄面 15.91（实测值）；任何落到黄面的文字与图标都读它，不继承 `foreground`。
-   9. `border` — 全局唯一描边色（日间纯黑 / 夜间纯白）：2px 恒定承重描边、分隔线与控件边界；夜档对画布、表面粉与浮层为 21.00 / 6.11 / 17.91（实测值），压黄悬停面只有 1.32——黄面内的描边改读 `accent-fg`（见本节第 4 条边界）。
+   7. `hover` — 亮黄 yellow-300 `oklch(90.5% 0.182 98.111)`，**日夜同值固定**：任何可交互表面的悬停背景、输入框聚焦填充、空槽骨架填充。夜间不得转中性档——它是夜档唯一的行为强调面（道距：对画布 0.923 / 对表面粉 0.483 / 对浮层 0.723，实测值）。没有品牌含义，不能替代 `primary`。
+   8. `hover-fg` — `hover` 背景上的文字色，日夜同为纯黑，对黄面 15.91（实测值）；任何落到黄面的文字与图标都读它，不继承 `foreground`。
+   9. `border` — 全局唯一描边色（日间纯黑 / 夜间纯白）：2px 恒定承重描边、分隔线与控件边界；夜档对画布、表面粉与浮层为 21.00 / 6.11 / 17.91（实测值），压黄悬停面只有 1.32——黄面内的描边改读 `hover-fg`（见本节第 4 条边界）。
    10. `primary` — 品牌背景：日间粉 pink-700 `oklch(52.5% 0.223 3.958)`、夜间酸橙绿 lime-300 `oklch(89.7% 0.196 126.665)`，与 `surface` 对调：CTA、选中态、选区、卡片悬停的阴影色、进度填充；不用作正文颜色。
-   11. `primary-fg` — `primary` 背景上的文字色，随品牌档走：日档白（压粉 6.11）、夜档黑（压绿 16.12），实测值；两档对各自 `-accent` 也达标（9.69 / 10.69）。
-   12. `primary-accent` — 品牌同族加深档：日 pink-900 `oklch(40.8% 0.153 2.432)`、夜 lime-500 `oklch(76.8% 0.233 130.85)`（道距 0.136 / 0.135，实测值）：primary 按钮悬停 / 按压；其他交互面仍读 `accent`。悬停方向与语义四族一致——静置→悬停同族换一档，配对前景不换。
-   13. `danger-fg` — `danger` 与 `danger-accent` 背景上的文字色（red-900 `oklch(39.6% 0.141 25.723)`，日夜同值，对两档 5.24 / 6.94，实测值）；独立错误文字、图标与边框挂 `text-danger-independent` / `border-danger-independent`，亮档读 `danger-fg`、暗档读 `danger-accent`。
+   11. `primary-fg` — `primary` 背景上的文字色，随品牌档走：日档白（压粉 6.11）、夜档黑（压绿 16.12），实测值；两档对各自 `-hover` 也达标（9.69 / 10.69）。
+   12. `primary-hover` — 品牌同族加深档：日 pink-900 `oklch(40.8% 0.153 2.432)`、夜 lime-500 `oklch(76.8% 0.233 130.85)`（道距 0.136 / 0.135，实测值）：primary 按钮悬停 / 按压；其他交互面仍读 `hover`。悬停方向与语义四族一致——静置→悬停同族换一档，配对前景不换。
+   13. `danger-fg` — `danger` 与 `danger-hover` 背景上的文字色（red-900 `oklch(39.6% 0.141 25.723)`，日夜同值，对两档 5.24 / 6.94，实测值）；独立错误文字、图标与边框挂 `text-danger-independent` / `border-danger-independent`，亮档读 `danger-fg`、暗档读 `danger-hover`。
    14. `danger` — 错误块静置背景（red-300 `oklch(80.8% 0.114 19.571)`，日夜同值）。
-   15. `danger-accent` — 错误块的悬停背景（red-200 `oklch(88.5% 0.062 18.334)`，日夜同值）：语义四族两档共用一套值，静置→悬停同族减淡一档，块上文字始终是那枚 900 深字；暗档独立状态文字也读这一档（保持背景档冻结前的夜档文字亮度）。
-   16. `info-fg` — `info` 与 `info-accent` 背景上的文字色（blue-900，日夜同值）；独立信息文字、图标与边框挂 `text-info-independent` / `border-info-independent`，亮档读 `info-fg`、暗档读 `info-accent`；正文链接同法。
+   15. `danger-hover` — 错误块的悬停背景（red-200 `oklch(88.5% 0.062 18.334)`，日夜同值）：语义四族两档共用一套值，静置→悬停同族减淡一档，块上文字始终是那枚 900 深字；暗档独立状态文字也读这一档（保持背景档冻结前的夜档文字亮度）。
+   16. `info-fg` — `info` 与 `info-hover` 背景上的文字色（blue-900，日夜同值）；独立信息文字、图标与边框挂 `text-info-independent` / `border-info-independent`，亮档读 `info-fg`、暗档读 `info-hover`；正文链接同法。
    17. `info` — 信息块静置背景（blue-300，日夜同值）。
-   18. `info-accent` — 信息块的悬停背景（blue-200，日夜同值）。
-   19. `warning-fg` — `warning` 与 `warning-accent` 背景上的文字色（yellow-900，日夜同值）；独立警示文字、图标与边框挂 `text-warning-independent` / `border-warning-independent`，亮档读 `warning-fg`、暗档读 `warning-accent`。
+   18. `info-hover` — 信息块的悬停背景（blue-200，日夜同值）。
+   19. `warning-fg` — `warning` 与 `warning-hover` 背景上的文字色（yellow-900，日夜同值）；独立警示文字、图标与边框挂 `text-warning-independent` / `border-warning-independent`，亮档读 `warning-fg`、暗档读 `warning-hover`。
    20. `warning` — 警示块静置背景（yellow-300，日夜同值）。
-   21. `warning-accent` — 警示块的悬停背景（yellow-200，日夜同值）。
-   22. `success-fg` — `success` 与 `success-accent` 背景上的文字色（green-900，日夜同值）；独立成功文字、图标与边框挂 `text-success-independent` / `border-success-independent`，亮档读 `success-fg`、暗档读 `success-accent`。
+   21. `warning-hover` — 警示块的悬停背景（yellow-200，日夜同值）。
+   22. `success-fg` — `success` 与 `success-hover` 背景上的文字色（green-900，日夜同值）；独立成功文字、图标与边框挂 `text-success-independent` / `border-success-independent`，亮档读 `success-fg`、暗档读 `success-hover`。
    23. `success` — 成功块静置背景（green-300，日夜同值）。
-   24. `success-accent` — 成功块的悬停背景（green-200，日夜同值）。
+   24. `success-hover` — 成功块的悬停背景（green-200，日夜同值）。
    25. `disabled` — 禁用控件背景色；四案同答固定中性灰（亮档灰 200 档 92.2，暗档灰 800 档 26.9，用户定 2026-11-26 下沉改档），不随本案身份色表面档变化；与静态三档不再设道距要求，沉向背景是禁用的预期语义；与悬停档错开一阶（亮 92.2 对 yellow-300 ΔE 0.183、暗 26.9 对 90.5 ΔE 0.661）。
    26. `disabled-fg` — 禁用控件文字、图标与边框色；与 `disabled` 保持可读对比（本案亮 6.19:1、暗 5.83:1）。
 
-4. 对比度：文字、图标与边框按实际背景配对，普通文字在亮、暗两档满足 WCAG AA（≥ 4.5:1）。成套与状态档配对按 `ui/schemes.md` 第 24 条：同一枚 `-fg` 对该角色的静置背景与 `-accent` 档两档都达标，皮肤换哪档背景就写那档的配对前景（`hover:bg-accent hover:text-accent-fg`），日夜同串不分叉。日档成套实测 5.24–21.00，夜档同一套值（语义四族背景日夜同值，其余角色夜档另表）。日 `foreground` 压画布 18.69、`surface-fg` 压 lime 16.12、`accent-fg` 压 yellow 15.91、`primary-fg` 压粉与其悬停档 6.11 / 9.69、浮层 21.00、禁用 6.20；夜 `foreground` 压黑 21.00、`surface-fg` 压粉 6.11、`primary-fg` 压绿与其悬停档 16.12 / 10.69、浮层白字 17.91、禁用 5.83，`accent-fg` 对黄面两档同为 15.91。悬停道距实测（OKLab）：日 0.177 / 0.095 / 0.205、夜 0.923 / 0.483 / 0.723（画布 / 表面 / 浮层 → `accent`），品牌同族加深 0.136 / 0.135。独立状态文字、图标与边框挂 `text-<status>-independent` / `border-<status>-independent`，亮档读 `<status>-fg`、暗档读 `<status>-accent`（背景档冻结后夜档文字亮度不变：danger 14.49 / info 14.76 / success 17.35 / warning 18.04 压纯黑画布，压 `accent` 黄面 1.08–1.14）；状态块及其悬停背景上的文字读对应 `<status>-fg`。语义四族背景日夜同值，同一枚 `<status>-fg` 压静置与悬停两档实测 danger 5.24 / 6.94、info 5.74 / 7.31、success 6.49 / 7.49、warning 6.57 / 7.47（实测值）。两条边界（黄面专属）：夜间白描边压黄面 1.32、夜间独立状态文字压黄面 1.08–1.14——凡落到 `accent` 面的描边与彩色文字，同串改读 `accent-fg` 的黑（`hover:border-accent-fg`），黄面内不并存第二种前景。
+4. 对比度：文字、图标与边框按实际背景配对，普通文字在亮、暗两档满足 WCAG AA（≥ 4.5:1）。成套与状态档配对按 `ui/schemes.md` 第 24 条：同一枚 `-fg` 对该角色的静置背景与 `-hover` 档两档都达标，皮肤换哪档背景就写那档的配对前景（`hover:bg-hover hover:text-hover-fg`），日夜同串不分叉。日档成套实测 5.24–21.00，夜档同一套值（语义四族背景日夜同值，其余角色夜档另表）。日 `foreground` 压画布 18.69、`surface-fg` 压 lime 16.12、`hover-fg` 压 yellow 15.91、`primary-fg` 压粉与其悬停档 6.11 / 9.69、浮层 21.00、禁用 6.20；夜 `foreground` 压黑 21.00、`surface-fg` 压粉 6.11、`primary-fg` 压绿与其悬停档 16.12 / 10.69、浮层白字 17.91、禁用 5.83，`hover-fg` 对黄面两档同为 15.91。悬停道距实测（OKLab）：日 0.177 / 0.095 / 0.205、夜 0.923 / 0.483 / 0.723（画布 / 表面 / 浮层 → `hover`），品牌同族加深 0.136 / 0.135。独立状态文字、图标与边框挂 `text-<status>-independent` / `border-<status>-independent`，亮档读 `<status>-fg`、暗档读 `<status>-hover`（背景档冻结后夜档文字亮度不变：danger 14.49 / info 14.76 / success 17.35 / warning 18.04 压纯黑画布，压 `hover` 黄面 1.08–1.14）；状态块及其悬停背景上的文字读对应 `<status>-fg`。语义四族背景日夜同值，同一枚 `<status>-fg` 压静置与悬停两档实测 danger 5.24 / 6.94、info 5.74 / 7.31、success 6.49 / 7.49、warning 6.57 / 7.47（实测值）。两条边界（黄面专属）：夜间白描边压黄面 1.32、夜间独立状态文字压黄面 1.08–1.14——凡落到 `hover` 面的描边与彩色文字，同串改读 `hover-fg` 的黑（`hover:border-hover-fg`），黄面内不并存第二种前景。
 
-5. 运行期换色梯（蓝图 `ui/schemes.md` 第 23 条，用户定 2026-11-26）：开 `[data-brand]` 与 `[data-accent]` 两梯，值住 `index.css` 的 ramp 块。brand 梯 14 档（default + 13 色相）：日档 `--primary` 复用 minimal 日档同名值（深色阶，白字），`--primary-accent` 按 oklch L×0.82 深化派生；夜档答 300 → 500 档深化对（黑字），default 档夜答 lime-300 / lime-500（与 `:root` / `.dark` 同值）。`--primary-fg` 恒白 / 黑，不随档变。accent 梯 12 档（default yellow-300 + 11 色相）：300 档高彩阶 + 黑字，日夜同值；indigo（彩度 C 0.065 < 0.08）与 lime（与日间身份表面同值，道距 0）不进梯。成套实测（临时脚本逐档核算，实测值）：brand 日档白字对静置与 `-accent` 两档最低 4.96 / 7.46，夜档黑字最低 4.59 / 4.77，同族道距最低 0.061；accent 梯黑字最低 8.83，车道道距日 / 夜最低 0.095 / 0.289。锁件：`--background`、`--foreground`、`--border`、`--stroke`、`--shadow-brutal-*`、`--radius-*` 与 `--surface` 身份色不随梯动（第 26 条签名不开放换色）。
+5. 运行期换色梯（蓝图 `ui/schemes.md` 第 23 条，用户定 2026-11-26）：只开 `[data-brand]` 一梯，值住 `index.css` 的 ramp 块；`--hover` / `--hover-fg` 由 `:root` / `.dark` 单源作答。brand 梯 14 档（default + 13 色相）：日档 `--primary` 复用 minimal 日档同名值（深色阶，白字），`--primary-hover` 按 oklch L×0.82 深化派生；夜档答 300 → 500 档深化对（黑字），default 档夜答 lime-300 / lime-500（与 `:root` / `.dark` 同值）。`--primary-fg` 恒白 / 黑，不随档变。成套实测（临时脚本逐档核算，实测值）：brand 日档白字对静置与 `-hover` 两档最低 4.96 / 7.46，夜档黑字最低 4.59 / 4.77，同族道距最低 0.061。锁件：`--background`、`--foreground`、`--border`、`--stroke`、`--shadow-brutal-*`、`--radius-*` 与 `--surface` 身份色不随梯动（第 26 条签名不开放换色）。
 
 ## Typography
 
@@ -275,7 +275,7 @@ recess:
    | `shadow-brutal-2`    | 2px                        | 透明背景色角色 hover 时补回的第一档 |
    | `shadow-brutal-4`    | 4px                        | 静止承重面（按钮、卡片、输入外壳）  |
    | `shadow-brutal-6`    | 6px                        | hover 与 focus 的抬升一档           |
-   | `shadow-accent-6`    | 6px，色为 `primary`        | 可点卡片的 hover 阴影换色           |
+   | `shadow-hover-6`    | 6px，色为 `primary`        | 可点卡片的 hover 阴影换色           |
    | `shadow-none`        | 清零                       | 按下（Physical Crushing）与禁用     |
 
 2. `--shadow-*` 默认命名空间被整档删除，`shadow-sm|md|lg|xl|2xl` 与 `drop-shadow-*` 在本车道根本不生成。透明背景色角色要取消上一档必须写 `shadow-none`。
@@ -295,13 +295,13 @@ recess:
    | 状态     | 皮肤写的角色                                                                                            | 本方案答的值                                                   |
    | -------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
    | Default  | `border-control`（按钮）/ `border-frame`（卡片）+ `shadow-frame` / `shadow-block` + 静止面背景色        | `--stroke` 2px 恒定；硬阴影 4px 档                              |
-   | Hover    | 背景色**硬切**：primary 按钮换 `primary-accent`，其余交互面换 `accent` 背景档（文字色保持静置那一枚）；阴影升一档 + `hover:lift`       | 阴影 6px 档；`--translate-lift` 0rem——hover 不位移（平移会把停在边缘的指针移出盒子，hover 反复抖动），位移通道只留按压 crush |
+   | Hover    | 背景色**硬切**：primary 按钮换 `primary-hover`，其余交互面换 `hover` 背景档（文字色保持静置那一枚）；阴影升一档 + `hover:lift`       | 阴影 6px 档；`--translate-lift` 0rem——hover 不位移（平移会把停在边缘的指针移出盒子，hover 反复抖动），位移通道只留按压 crush |
    | Active   | `active:crush active:shadow-frame-active`                                                               | 位移等于静止阴影偏移并清零：`--translate-crush` 0.25rem 恒定 |
    | Focus    | `focus-visible:focus-ring`；输入族由外壳背景色洪泛回答                                                  | 2px 硬描边 + 阴影 6px 档                                       |
    | Disabled | 皮肤独立禁用类串：`bg-disabled`、`text-disabled-fg`、`cursor-not-allowed`、`shadow-frame-disabled` | 使用禁用背景色与禁用文字色，阴影清零                         |
 
 2. 动效：时长三档 `--duration-sm` 0ms（颜色）/ `--duration-md` 150ms（位移与阴影）/ `--duration-lg` 200ms（进出场），缓动统一 `ease-out`。transition 列表**只允许位移与阴影**（`motion-frame` 只携带这三项）；禁止 `transition-all`；禁止 opacity 过渡或半透明染色代替背景色硬切。`prefers-reduced-motion` 与 `data-motion` 开关在 `index.css` 的 `@layer base` 收口，业务动效用 `motion-safe:` 前缀。
-3. 可点条目的交互态全库走两枚共享 token，组件不得另设：悬停吃 `accent` 背景档并写它的配对前景（`hover:bg-accent hover:text-accent-fg`——成套律见 `ui/schemes.md` 第 24 条），选中 / 激活吃 `primary` 对（`bg-primary text-primary-fg`），填充行悬停留在同族换 `primary-accent` 档、不落 `accent`（配对前景对静置与悬停日 6.11 / 9.69、夜 16.12 / 10.69，实测值）——菜单项、列表行、树行、下拉选项、命令行、标签页、分段项、日历格、表格行、TOC 项一视同仁；键盘高亮（`data-highlighted`）与指针悬停同观感；两档背景色硬切实心色，不做透明染色。
+3. 可点条目的交互态全库走两枚共享 token，组件不得另设：悬停吃 `hover` 背景档并写它的配对前景（`hover:bg-hover hover:text-hover-fg`——成套律见 `ui/schemes.md` 第 24 条），选中 / 激活吃 `primary` 对（`bg-primary text-primary-fg`），填充行悬停留在同族换 `primary-hover` 档、不落 `hover`（配对前景对静置与悬停日 6.11 / 9.69、夜 16.12 / 10.69，实测值）——菜单项、列表行、树行、下拉选项、命令行、标签页、分段项、日历格、表格行、TOC 项一视同仁；键盘高亮（`data-highlighted`）与指针悬停同观感；两档背景色硬切实心色，不做透明染色。
 4. 按钮档位按同排内容选，不按好看选：同排同优先级不许出现 `bg-primary`；次高 outline（`bg-background text-foreground` + 硬阴影）；danger 只标危险动作（`bg-danger text-danger-fg`）；同排有文字读数用文字角色（透明背景色、文字色恒 `foreground`，hover 加下划线、不换色不换底）；同排无文字也不分优先级默认 outline。基准串正本 `app/ui/skins/button.tsx`，写角色名不写字面量。
 5. 骨架脉冲：走核心模板 `animate-pulse`，本方案在 `@theme` 把 `--animate-pulse` 重答为硬两档切 opacity（0–49% 全亮、50–100% 0.85，linear——本语言没有渐变洗色）；**必须配 `motion-safe:` 前缀**。
 6. 共享皮肤层写的语义档：`shadow-faint` / `shadow-subtle` = `shadow-brutal-2`、`shadow-base` = `shadow-brutal-4`；`shadow-elevated` = `shadow-brutal-6`、`shadow-surface` = `shadow-brutal-4`（恒定，不随断点翻倍）；`shadow-hint` = `none`（轻提示例外：Tooltip / Toast 只有描边、不带阴影）；`border-hair` / `border-frame` / `border-control` 都读 `--stroke`（恒 2px）；字重三角色 `font-field` / `font-emphasis` / `font-strong` = 700 / 700 / 900，标签字体档 `font-label` = mono 族 + `font-strong`；`line-cap` / `line-join` 答 `butt` / `miter`（SVG 初始值——本方案的线切平）。
@@ -309,8 +309,8 @@ recess:
 8. 未迁移组件档位短条（随各组件重构迁入其皮肤蓝图）：
 
    1. Card：`rounded-lg` + `border-frame` + `p-panel` + `background`/`foreground` + `shadow-block`；可点卡再接 `hover:lift` / `active:crush` / `hover:shadow-block-hover`；静态卡禁一切 hover 动效。
-   2. 输入族：外壳承重（边框 + 硬阴影 + `min-h-control`），内层输入元素 `bg-surface` 凹槽档（本案 `--surface` 日酸橙绿 / 夜粉，文字随档读 `surface-fg`）、`border-0 outline-none`；聚焦 = 外壳背景色整壳换 `accent` 配 `accent-fg`；`invalid` 在亮档换 `danger-fg`、暗档换 `danger`，不复用默认焦点。
-   3. 行内状态标签：半档底色不承重、无阴影；基准底色 `surface` 配 `surface-fg`，primary 档底色 `--primary`，状态变体填语义背景色档，文字统一取对应 `<status>-fg`；独立状态文字、图标与边框挂 `text-<status>-independent` / `border-<status>-independent`，亮档读 `<status>-fg`、暗档读 `<status>-accent`。
+   2. 输入族：外壳承重（边框 + 硬阴影 + `min-h-control`），内层输入元素 `bg-surface` 凹槽档（本案 `--surface` 日酸橙绿 / 夜粉，文字随档读 `surface-fg`）、`border-0 outline-none`；聚焦 = 外壳背景色整壳换 `hover` 配 `hover-fg`；`invalid` 在亮档换 `danger-fg`、暗档换 `danger`，不复用默认焦点。
+   3. 行内状态标签：半档底色不承重、无阴影；基准底色 `surface` 配 `surface-fg`，primary 档底色 `--primary`，状态变体填语义背景色档，文字统一取对应 `<status>-fg`；独立状态文字、图标与边框挂 `text-<status>-independent` / `border-<status>-independent`，亮档读 `<status>-fg`、暗档读 `<status>-hover`。
 
 9. SwipeActions 行体为方角轨道面（同 Banner），不用圆角（全直角宪法）。
 10. 组容器凹陷（recess）：凹陷不设独立色档——第四档「井」随三档阶梯撤销（用户定 2026-11-25），旧 `--padding-well` 删除（答 0，删后无位移）、`--shadow-recess` 答 `none`——字段族内区与 Segment 凹陷道平涂 `surface` 同一档身份色（日酸橙绿 / 夜粉，本案没有比画布更深的中性档）、全直角、无拟态阴影，靠对画布的色相差自辨；轨道族（Slider 槽 / Progress / Meter / MeterGroup 未填充底 / Steps 连接线）自 2026-11-26 改读 `border` 对比线（日黑 / 夜白），细轨靠对比发声、不吃身份色；选中项衬底读 `primary`（取值以皮肤蓝图 `ui/skins/segment-group.md` 为准）。

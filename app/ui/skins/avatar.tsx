@@ -8,11 +8,11 @@ const rootClasses =
 const imageClasses = "size-full object-cover";
 
 const fallbackClasses =
-  "flex size-full items-center justify-center bg-accent p-3 text-base control-label text-accent-fg";
+  "flex size-full items-center justify-center bg-hover p-3 text-base control-label text-hover-fg";
 
-const skeletonDefaultClasses = "block size-full bg-accent motion-safe:animate-pulse";
+const skeletonDefaultClasses = "block size-full bg-hover motion-safe:animate-pulse";
 
-const fallbackDefaultClasses = "block size-full bg-accent";
+const fallbackDefaultClasses = "block size-full bg-hover";
 
 export function Avatar({ className, classNames, skeleton, fallback, ...props }: AvatarProps) {
   return (

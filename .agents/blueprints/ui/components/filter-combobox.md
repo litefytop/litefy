@@ -44,3 +44,10 @@
 - 槽位：`{ root; trigger; triggerLabel; panel; bar; prefix; chipRemove; input; draft; hint; hintKeys; hintKey; footer; list; option; optionLabel; optionDetail; submit; cancel; clear; status; error }`；骨架零样式（`chipRemove` 专指条件行行尾移除钮，无独立 chip 槽）
 - 全部用户可见文案走 `texts` 契约（见 `combobox-query` 蓝图），组件不内置 i18n 运行时与语言包；动态切换语言 = 宿主替换 `texts` 对象；trigger 文案含 `triggerText`（默认 `Filter`）与 `triggerCountText`（默认 `{count} filters`）；提示行文案含 `enterSelectText`（默认 `Select`）/ `escHintText`（默认 `Cancel`）/ `enterEditText`（默认 `Edit`）/ `deleteHintText`（默认 `Delete`）/ `spaceSearchText`（默认 `Search fields`）
 - 不做：括号分组、AND/OR 切换、保存视图、异步字段搜索、多日期格式解析、SQL/DSL 拼接——组件只收集并结构化值（`FilterRule[]` / `toFilterParams`），如何拼进 SQL、DSL 或 ORM 由消费方二次封装
+
+## 表格筛选唯一入口（约定，用户定 2026-11-27）
+
+- 本组件是表格筛选的**唯一入口**，独立使用：不做常用筛选控件行、不做更多筛选展开器、不进表单、不设外部重置 / 查询按钮——trigger 悬在表格上方即为全部筛选 UI
+- 重置走面板内 clear（RotateCcw 清空全部规则）；高频字段靠 `fields` 的 `aliases` 缩短输入路径
+- 控件形态配合：cell 变体仅限 list/settings 行；普通表单垂直 label——筛选区不再有独立控件形态
+- 未来扩展口：`FilterRule[]` / `toFilterParams` 值契约在数据层与其他筛选形态可组合，新形态不推翻本约定

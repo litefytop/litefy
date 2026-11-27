@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import * as React from "react";
 import {
@@ -18,6 +18,7 @@ import { PaletteSection } from "../components/palette-section";
 import { AppearancePanel } from "../components/appearance-panel";
 import { StyleMenu } from "../components/style-select";
 import { BareNotFound } from "../components/bare-not-found";
+import { CopySwatch, useTokenRaw } from "../components/copy-swatch";
 import { SiteSkinProvider } from "@/components/site-skin";
 import { siteSkin } from "@/components/site-skin-bundle";
 
@@ -42,6 +43,7 @@ const COPY: Record<
   Lang,
   {
     home: string;
+    copied: string;
     hero: { eyebrow: string; cta: string; cta2: string; ramp: string; rampDesc: string };
     nav: {
       palette: string;
@@ -121,6 +123,7 @@ const COPY: Record<
 > = {
   en: {
     home: "Home",
+    copied: "Copied",
     hero: {
       eyebrow: "// style scheme",
       cta: "View components",
@@ -190,7 +193,7 @@ const COPY: Record<
           demo: "lift",
           cta: "Hover me",
           title: "Hover lifts half a step",
-          body: "hover:lift raises the box by half a spacing step and the fill deepens to primary-accent. Static surfaces never move.",
+          body: "hover:lift raises the box by half a spacing step and the fill deepens to primary-hover. Static surfaces never move.",
         },
         {
           n: "02",
@@ -252,7 +255,7 @@ const COPY: Record<
         },
         {
           title: "Dividers are hairlines",
-          body: "One 1px border at --border (accent at 50%). No double rules, no shadow-as-border.",
+          body: "One 1px border at --border (hover at 50%). No double rules, no shadow-as-border.",
         },
         {
           title: "Focus is a ring plus a halo",
@@ -287,6 +290,7 @@ const COPY: Record<
   },
   zh: {
     home: "主页",
+    copied: "已复制",
     hero: {
       eyebrow: "// 风格方案",
       cta: "查看组件",
@@ -355,7 +359,7 @@ const COPY: Record<
           demo: "lift",
           cta: "悬停我",
           title: "悬停上移半步",
-          body: "hover:lift 把盒子上移半个间距步，填充加深到 primary-accent。静态表面永不移动。",
+          body: "hover:lift 把盒子上移半个间距步，填充加深到 primary-hover。静态表面永不移动。",
         },
         {
           n: "02",
@@ -411,7 +415,7 @@ const COPY: Record<
         { title: "手工调校对比度", body: "浅深两套令牌各自成立；状态色日夜同值，静置与悬停两档配对都过 AA。" },
         {
           title: "分隔只用细线",
-          body: "1px 的 --border（accent 50%）。不加双线，也不用阴影当边框。",
+          body: "1px 的 --border（hover 50%）。不加双线，也不用阴影当边框。",
         },
         {
           title: "焦点是环加光晕",
@@ -460,7 +464,7 @@ export function meta({ params }: { params: { lang?: string; slug?: string } }) {
   const lang = params.lang === "zh" ? "zh" : "en";
   const tpl = findStyleTemplate(params.slug);
   const t = tpl ? templateTitle(tpl, lang) : "Template";
-  return [{ title: `${t} — Litefy UI` }, { name: "robots", content: "noindex" }];
+  return [{ title: `${t} — Litefy UI` }];
 }
 
 export default function ShowcaseRoute() {
@@ -518,44 +522,56 @@ function TemplateScene({
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <header className="flex h-14 items-center gap-2 px-4 md:px-6 lg:px-8 sticky top-0 z-40 border-b bg-surface text-surface-fg">
-        <NavBar
-          items={[...BLOCKS]}
-          getKey={(id) => id}
-          more={t.nav.more}
-          renderItem={(id) => (
-            <a href={`#${id}`} title={t.navTitle[id]} className={textLinkClass}>
-              {t.nav[id]}
-            </a>
-          )}
-        />
-        <div className="flex shrink-0 ms-auto items-center gap-1">
-          <StyleMenu lang={lang} />
-          <AppearancePanel lang={lang} />
-          <Button
-            type="button"
-            onClick={switchLang}
-            aria-label={otherLang === "en" ? "Switch to English" : "切换到中文"}
-            title={otherLang === "en" ? "Switch to English" : "切换到中文"}
-            data-variant="outline"
-            className="shrink-0"
-            icon={
-              otherLang === "en" ? (
-                <Letters className="size-4" aria-hidden />
-              ) : (
-                <Languages className="size-4" aria-hidden />
-              )
-            }
-          />
+      <header className="sticky top-0 z-40 border-b bg-surface text-surface-fg">
+        <div className="mx-auto flex h-14 w-full max-w-320 items-center gap-2 px-4 md:px-6 lg:px-8">
           <Link
-            to={homeHref}
-            aria-label={t.home}
-            title={t.home}
-            data-pure-icon="true"
-            className={cn(outlineLinkClass, "pure-icon", "shrink-0")}
+            to={`/${lang}/docs`}
+            className="flex shrink-0 items-center no-underline"
+            title={t.footer.docs}
           >
-            <House className="size-4" aria-hidden />
+            <span className="flex items-center rounded-sm border border-border text-xs font-bold tracking-tight">
+              <span className="bg-foreground px-2 py-1 text-background">SOFT</span>
+              <span className="max-sm:hidden bg-primary px-2 py-1 text-primary-fg">MINIMAL</span>
+            </span>
           </Link>
+          <NavBar
+            items={[...BLOCKS]}
+            getKey={(id) => id}
+            more={t.nav.more}
+            renderItem={(id) => (
+              <a href={`#${id}`} title={t.navTitle[id]} className={textLinkClass}>
+                {t.nav[id]}
+              </a>
+            )}
+          />
+          <div className="flex shrink-0 ms-auto items-center gap-1">
+            <StyleMenu lang={lang} />
+            <AppearancePanel lang={lang} />
+            <Button
+              type="button"
+              onClick={switchLang}
+              aria-label={otherLang === "en" ? "Switch to English" : "切换到中文"}
+              title={otherLang === "en" ? "Switch to English" : "切换到中文"}
+              data-variant="outline"
+              className="shrink-0"
+              icon={
+                otherLang === "en" ? (
+                  <Letters className="size-4" aria-hidden />
+                ) : (
+                  <Languages className="size-4" aria-hidden />
+                )
+              }
+            />
+            <Link
+              to={homeHref}
+              aria-label={t.home}
+              title={t.home}
+              data-pure-icon="true"
+              className={cn(outlineLinkClass, "pure-icon", "shrink-0")}
+            >
+              <House className="size-4" aria-hidden />
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -648,6 +664,7 @@ function SectionHead({ eyebrow, title, desc }: { eyebrow: string; title: string;
 
 function PaletteBlock({ tpl, lang }: { tpl: StyleTemplate; lang: Lang }) {
   const t = COPY[lang].palette;
+  const raws = useTokenRaw(TOKENS);
   return (
     <section
       id="palette"
@@ -660,12 +677,19 @@ function PaletteBlock({ tpl, lang }: { tpl: StyleTemplate; lang: Lang }) {
           <h3 className="text-sm font-medium">{t.semantic}</h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
             {TOKENS.map(({ token, ...roles }) => (
-              <span
+              <CopySwatch
                 key={token}
+                value={raws[token] ?? ""}
+                copiedLabel={COPY[lang].copied}
                 className="h-14 rounded-sm border"
-                title={`${token} · ${roles[lang]}`}
-                style={{ backgroundColor: `var(${token})` }}
-              />
+              >
+                <span
+                  aria-hidden="true"
+                  className="block size-full"
+                  style={{ backgroundColor: `var(${token})` }}
+                />
+                <span className="sr-only">{`${token} · ${roles[lang]}`}</span>
+              </CopySwatch>
             ))}
           </div>
         </Card>
@@ -730,7 +754,7 @@ function TokensBlock({ tpl, lang }: { tpl: StyleTemplate; lang: Lang }) {
           {tpl.palettes.map((cfg) => (
             <Card key={cfg.storageKey} className="flex flex-col gap-3">
               <h3 className="text-sm font-medium">{t.ramp}</h3>
-              <code className="text-xs text-primary-accent">{cfg.attr}</code>
+              <code className="text-xs text-primary-hover">{cfg.attr}</code>
               <div className="flex flex-wrap gap-1">
                 {cfg.options.map((o) => (
                   <code key={o.name} className="text-xs text-foreground">
@@ -884,7 +908,7 @@ function DemoBrick({ demo, cta }: { demo: DemoKind; cta: string }) {
   return (
     <button
       type="button"
-      className="flex h-11 w-full cursor-pointer items-center justify-center rounded-pill bg-primary text-sm text-primary-fg motion-frame hover:lift hover:bg-primary-accent focus-visible:focus-ring"
+      className="flex h-11 w-full cursor-pointer items-center justify-center rounded-pill bg-primary text-sm text-primary-fg motion-frame hover:lift hover:bg-primary-hover focus-visible:focus-ring"
     >
       {cta}
     </button>

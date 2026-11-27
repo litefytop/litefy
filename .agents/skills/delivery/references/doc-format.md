@@ -2,8 +2,9 @@
 
 1. 文件与语言：组件页 `content/docs/component/<name>.mdx`（英文）+ `<name>.zh.mdx`（中文），utils 在 `content/docs/utils/`；frontmatter 与章节标题各自写各自的语言。双语正本与同步机制见 i18n-gate.md，本文件只管格式
 2. 变体所有外观共用一个 demo：`<ComponentPreview name="variants" />`，对应 `app/demos/<name>/variants.tsx`
-3. 用法节首个 demo 前只允许一行概括：一句话、单段落，demo 已表达的观感与交互不复述、不逐条列举；机制细节（键盘、朗读、内部时钟、兼容性理由）归 API 参考与数据属性表格；额外能力（如 loading）自成小节，一行说明 + demo；文风参考 shadcn。本条由 `scripts/check-doc-format.mjs` 门禁化（组件域：中文正本全查 ≤ 100 字符、英文只查白名单内 ≤ 200 字符；utils 为存量欠账暂不门禁），挂 `types:check` 与 prebuild，违规即失败
+3. 用法节首个 demo 前只允许一行概括：一句话、单段落，demo 已表达的观感与交互不复述、不逐条列举；机制细节（键盘、朗读、内部时钟、兼容性理由）归 API 参考与数据属性表格；额外能力（如 loading）自成小节，一行说明 + demo；文风参考 shadcn。本条由 `scripts/check-doc-format.mjs` 门禁化（组件域：中文正本全查 ≤ 100 字符、英文只查白名单内 ≤ 200 字符；utils 域不适用，其用法节规则见第 5 条），挂 `types:check` 与 prebuild，违规即失败
 4. 属性描述表三列：属性、类型、说明；不设默认值列，有真实默认值的行把默认值并入说明列末尾（中文「，默认 X」、英文 ", defaults to X"），缺省行不写默认值
+5. utils 文档统一模板（三节缺一不可，与组件文档同构）：`## 安装` 首行必须是 `<Installation name="与文件名一致" />`，不允许裸 npx 代码块；`## 用法` 为一行概括 + **恰好 1 个可复制代码块**（不展示效果，禁止 `<ComponentPreview>`），函数集合类（如 chart-kit）例外：可按场景分多个 `###` 小节，每个小节一行说明 + 恰好 1 个代码块；`## API 参考` 内 hook 用参数/返回值表格，纯函数集合用按场景分组的多张表格（名称 | 签名 | 说明），单函数用「一句说明 + `// =>` 标注真实输出的示例」。全文任意两个代码块之间必须有文字（示例输出用注释写进同一块），否则合并为一个。与组件配对的实时演示归该组件的文档（如 usePagination → Pagination、useUploadMonitor → Upload）。本条由 `scripts/check-doc-format.mjs` 门禁化，挂 `types:check` 与 prebuild，违规即失败
 
 ```markdown
 ---

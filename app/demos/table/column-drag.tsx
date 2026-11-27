@@ -31,7 +31,7 @@ export default function Demo() {
       columnOrder={order}
       onColumnsChange={setOrder}
       data={tasks}
-      getKey={(row) => row.title}
+      rowKey={(row) => row.title}
       columns={[
         { key: "title", header: "Task", sortable: true, span: 3 },
         { key: "owner", header: "Owner", sortable: true },

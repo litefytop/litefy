@@ -28,9 +28,10 @@
    5. 浮层车道——popover 类内容按内容取宽，统一 `max-w-[min(20rem,calc(100vw_-_1rem))]`，不设固定最小宽；锚定字段的浮层可精确同宽。Dialog 默认 `max-w-[28rem]` 并受 stage 宽度让位；Drawer 主轴使用 `w-full` / `h-full` 加 20 / 24 / 32rem 固定上限与 `min-w-0` / `min-h-0`，窄视口自动收缩。
    6. 定档车道——固定形态控件、Toc 固定栏、纸张与内部结构尺寸使用 `--spacing` 数字乘道；控件级小容器取 11 的倍数，容器级取 16 的倍数。`min-w-control`、`min-w-11` 与 `size-*` 属于内部稳定尺寸，不作通用根最小宽。
    7. 消费方只在需要改变语义默认值时覆盖，不重复添加默认档位；宽度 prop 提供运行期值时可用内联样式，组件必须允许后写的 `style` 覆盖。
+   8. 宽度稳定律（用户定 2026-11-27）——文档流中控件的宽度、高度一律固定档位，禁止内容驱动的自适应宽度：选中文案、计数文案、徽标数字变化不得改变控件自身宽度（父级定档 + 控件内 truncate 兜底），避免行内换行与重绘重排；trigger 型控件文案随状态变化时必须处于定宽容器内。
 17. 光学修正写成可计算式，不靠目测：几何对齐不等于视觉对齐，嵌套圆角是最常见的一处。
    1. 同心圆角：内圆角 = 外圆角 − 外件内边距 − 外件边框宽，由方案派生令牌作答——各案 `:root` 静态派生（`--radius-field-inner` / `--radius-recess-inner`，契约见蓝图 `ui/schemes.md` 第 9 条），皮肤只经 `rounded-(--令牌)` 引用（角位用 `rounded-s-(--令牌)` 一类侧变体），类串内不写 calc 任意值；`max(0px,…)` 钳位写在令牌定义内，无圆角方案（neo-brutalist 全档 `--radius-*: 0px`）自然归零，不为补偿另立令牌；方案 CSS 内间距写 `var(--spacing)*N` 乘法，新容器壳按同式补对应派生令牌
    2. 只有确实嵌套的两层写这条式子（面板里的卡片、输入区里的附件块）；同层并列件各取自己的圆角档，不做补偿
    3. 图标与文字同排时按视觉重心对齐（`items-center` 是几何居中，字形基线与图标外框不等高时由皮肤给图标盒定档补差），不靠消费方塞 margin
 18. 相连堆叠的条目不各自带阴影：整组投影只归外根容器，条目间用分隔线分界；要每件独立投影就断开相连（留白或间距），不让阴影投进相邻件（手风琴先例，2026-11-22）。
-19. 状态档成对书写：换背景档就在同串写上新档的配对前景——`hover:bg-accent` 必带 `hover:text-accent-fg`，`data-[active]:bg-primary` 必带 `data-[active]:text-primary-fg`，`data-[highlighted=true]:bg-accent` 同理；同一枚 `-fg` 对静置背景与 `-accent` 悬停档都过 AA，所以日/夜两档不必再切文字色。填充态留在同族 `-accent` 档、跨角色换底与继承文字的两条边界皆见蓝图 `ui/schemes.md` 第 24 条，门禁 `scripts/check-color-pairs.mjs` 逐案核。
+19. 状态档成对书写：换背景档就在同串写上新档的配对前景——`hover:bg-hover` 必带 `hover:text-hover-fg`，`data-[active]:bg-primary` 必带 `data-[active]:text-primary-fg`，`data-[highlighted=true]:bg-hover` 同理；同一枚 `-fg` 对静置背景与 `-hover` 悬停档都过 AA，所以日/夜两档不必再切文字色。填充态留在同族 `-hover` 档、跨角色换底与继承文字的两条边界皆见蓝图 `ui/schemes.md` 第 24 条，门禁 `scripts/check-color-pairs.mjs` 逐案核。

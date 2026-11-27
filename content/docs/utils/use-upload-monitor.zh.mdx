@@ -9,17 +9,14 @@ description: 基于 XMLHttpRequest 监控文件上传进度，支持中止与删
 
 ## 用法
 
-与 Upload 解耦的上传 hook，基于 `XMLHttpRequest`。
-
-<ComponentPreview
-  name="upload-basic"
-/>
+与 Upload 解耦的上传 hook，基于 `XMLHttpRequest`；实时示例见 [Upload](/zh/docs/component/upload) 文档。
 
 ```tsx
 import { Upload, useUploadMonitor } from "@/ui";
 
 function Demo() {
   const upload = useUploadMonitor({ action: "/api/upload" });
+
   return (
     <Upload
       multiple
@@ -34,13 +31,9 @@ function Demo() {
 
 ### useUploadMonitor
 
-```ts
-function useUploadMonitor(options: UseUploadMonitorOptions): UseUploadMonitorResult
-```
+#### 选项
 
-#### UseUploadMonitorOptions
-
-| 属性                | 类型                       | 描述                             |
+| 属性              | 类型                       | 说明                             |
 | ----------------- | ------------------------ | ------------------------------ |
 | `action`          | `string`                 | 上传地址；以 `POST` 方式发送             |
 | `fieldName`       | `string`                 | 文件在 FormData 中的字段名，默认 `"file"` |
@@ -48,20 +41,13 @@ function useUploadMonitor(options: UseUploadMonitorOptions): UseUploadMonitorRes
 | `withCredentials` | `boolean`                | 跨域请求是否携带凭据                     |
 | `data`            | `Record<string, string>` | 附加到 FormData 的额外字段             |
 
-#### UseUploadMonitorResult
+#### 返回值
 
-| 属性 | 类型 | 描述 |
-|------|------|------|
-| `fileList` | `UploadMonitorItem[]` | 条目列表，包含 `{ uid, file, status, progress }` |
-| `acceptFiles` | `(items: UploadItem[]) => void` | 接收 Upload 输出的条目并开始上传 |
-| `removeItem` | `(uid: string) => void` | 中止对应请求并移除条目 |
-| `clearAll` | `() => void` | 中止全部请求并清空列表 |
+| 属性          | 类型                              | 说明                                          |
+| ------------- | --------------------------------- | ---------------------------------------------- |
+| `fileList`    | `UploadMonitorItem[]`             | 条目列表（见下）                                  |
+| `acceptFiles` | `(items: UploadItem[]) => void`   | 接收 Upload 输出的条目并开始上传                    |
+| `removeItem`  | `(uid: string) => void`           | 中止对应请求并移除条目                              |
+| `clearAll`    | `() => void`                      | 中止全部请求并清空列表                              |
 
-#### UploadMonitorItem
-
-| 属性 | 类型 | 描述 |
-|------|------|------|
-| `uid` | `string` | 唯一标识，与 Upload 条目对应 |
-| `file` | `File` | 正在上传的文件 |
-| `status` | `'pending' \| 'uploading' \| 'success' \| 'error'` | 上传生命周期状态 |
-| `progress` | `number` | 上传百分比，`0` – `100` |
+每个 `UploadMonitorItem` 携带 `uid`（与 Upload 条目对应的唯一标识）、`file`（正在上传的文件）、`status`（`'pending' | 'uploading' | 'success' | 'error'`）与 `progress`（`0`–`100`）。

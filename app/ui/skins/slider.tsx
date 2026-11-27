@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { Slider as SliderHeadless } from "@/ui";
 import type { SliderProps } from "@/ui";
 import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
@@ -23,8 +23,8 @@ const cellThumbLayoutClasses =
     "absolute block touch-none rounded-pill outline-none motion-frame";
 const cellThumbHorizontalLayoutClasses = cn(cellThumbLayoutClasses, "h-control w-6");
 const cellThumbVerticalLayoutClasses = cn(cellThumbLayoutClasses, "w-control h-6");
-const cellThumbHorizontalClasses = cn(cellThumbHorizontalLayoutClasses, "cursor-grab active:cursor-grabbing active:bg-accent focus-visible:focus-ring thumb-hit");
-const cellThumbVerticalClasses = cn(cellThumbVerticalLayoutClasses, "cursor-grab active:cursor-grabbing active:bg-accent focus-visible:focus-ring thumb-hit");
+const cellThumbHorizontalClasses = cn(cellThumbHorizontalLayoutClasses, "cursor-grab active:cursor-grabbing active:bg-hover focus-visible:focus-ring thumb-hit");
+const cellThumbVerticalClasses = cn(cellThumbVerticalLayoutClasses, "cursor-grab active:cursor-grabbing active:bg-hover focus-visible:focus-ring thumb-hit");
 const cellThumbHorizontalDisabledClasses = cn(cellThumbHorizontalLayoutClasses, "cursor-not-allowed bg-disabled");
 const cellThumbVerticalDisabledClasses = cn(cellThumbVerticalLayoutClasses, "cursor-not-allowed bg-disabled");
 
@@ -48,7 +48,7 @@ const defaultThumbLayoutClasses =
 const defaultThumbClasses = cn(
     defaultThumbLayoutClasses,
     "cursor-grab active:cursor-grabbing bg-surface-raised",
-    "active:bg-accent focus-visible:focus-ring thumb-hit",
+    "active:bg-hover focus-visible:focus-ring thumb-hit",
 );
 const defaultThumbDisabledClasses = cn(
     defaultThumbLayoutClasses,

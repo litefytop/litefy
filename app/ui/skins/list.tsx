@@ -1,4 +1,4 @@
-﻿import { List as ListHeadless, Order as OrderHeadless } from "@/ui";
+import { List as ListHeadless, Order as OrderHeadless } from "@/ui";
 import type { ListProps, OrderProps } from "@/ui";
 import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
 
@@ -23,7 +23,7 @@ const itemBaseClasses =
   "px-3 py-snug border-b-hair border-border text-sm leading-5 font-field text-foreground " +
   "cursor-pointer last:border-b-0";
 export const listOptionHoverClasses =
-  "hover:bg-accent hover:text-accent-fg data-[highlighted=true]:bg-accent data-[highlighted=true]:text-accent-fg";
+  "hover:bg-hover hover:text-hover-fg data-[highlighted=true]:bg-hover data-[highlighted=true]:text-hover-fg";
 
 const itemClasses = cn(itemBaseClasses, listOptionHoverClasses);
 

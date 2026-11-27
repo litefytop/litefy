@@ -17,7 +17,7 @@ Litefy is not a project scaffold — use it inside an existing React app. The on
 
 ### init
 
-Initialize your project: generate the `litefy.json` config file, create the `ui/litefy` directory structure with its aggregate barrel files, and install the dependencies. `init` prepares headless skeletons only; select and install a skin with `add <component> -s <scheme>` or `add style <scheme>`. Running `add` before initialization triggers the initialization flow automatically.
+Initialize your project: generate the `litefy.json` config file, create the `ui/litefy` directory structure with its aggregate barrel files, and install the dependencies. An interactive prompt picks the style scheme (minimal / neo-brutalist / neon-gradient / flat-minimal, or "None" = pure headless): picking one writes it into the config and installs that scheme's stylesheet right away, and every later `add` re-syncs the stylesheet as a whole; "None" can be filled in anytime with `add -s <scheme>`. Running `add` before initialization triggers the initialization flow automatically.
 
 > ⚠️ Do not manually modify the path fields in `litefy.json`. If you relocate these directories yourself, update your import paths to match; the CLI will not rewrite them for you.
 
@@ -50,27 +50,27 @@ Initialize your project: generate the `litefy.json` config file, create the `ui/
 
 ### add
 
-Download component skeletons, their matching skins, hooks and utils in batch, automatically resolve each entry's `dependence` (detected by scanning every template's relative imports at build time), install the resolved npm dependencies, and update the aggregate exports. Once a style scheme is picked (`-s`, or a previous `add style`), every `add` also re-syncs that scheme's complete stylesheet.
+Download component skeletons, their matching skins, hooks and utils in batch, automatically resolve each entry's `dependence` (detected by scanning every template's relative imports at build time), install the resolved npm dependencies, and update the aggregate exports. Once a style scheme is picked (`-s`, or interactively at `init`), every `add` also re-syncs that scheme's complete stylesheet. With no component names and just `-s <scheme>`, `add` installs (or switches) the scheme stylesheet only — `style` is not a command; scheme styles are installed exclusively through the `-s` flag.
 
 <Tabs items={["npm", "yarn", "pnpm", "bun"]}>
   <Tab value="npm">
     ```bash
-    npx litefy@latest add <components...>
+    npx litefy@latest add [components...]
     ```
   </Tab>
   <Tab value="yarn">
     ```bash
-    yarn dlx litefy@latest add <components...>
+    yarn dlx litefy@latest add [components...]
     ```
   </Tab>
   <Tab value="pnpm">
     ```bash
-    pnpm dlx litefy@latest add <components...>
+    pnpm dlx litefy@latest add [components...]
     ```
   </Tab>
   <Tab value="bun">
     ```bash
-    bunx --bun litefy@latest add <components...>
+    bunx --bun litefy@latest add [components...]
     ```
   </Tab>
 </Tabs>
@@ -79,45 +79,14 @@ Download component skeletons, their matching skins, hooks and utils in batch, au
 
 - `-o, --overwrite`: Force overwrite existing files
 - `-y, --yes`: Skip interactive prompts (auto-install npm dependencies)
-- `-s, --style <scheme>`: Pick the style scheme; its complete stylesheet re-syncs on every add
+- `-s, --style <scheme>`: Pick or switch the style scheme — rewrites the config and reinstalls that scheme's stylesheet; with no component names (`add -s minimal`) it installs the stylesheet only; once a scheme is picked at `init`, `add` needs no flag
+- `-i, --icon-library <lib>`: Swap the icon adapter (e.g. `tabler`, `phosphor`) — component icon imports always point at `icons.tsx`; the adapter lands as a same-named file and the library's npm package installs automatically. With an explicit `-i`, `icons.tsx` is overwritten without requiring `-o`
 
-### style
-
-Install (or switch) a style scheme. `init` prepares skeletons only; `add style <scheme>` installs or switches the stylesheet, and the last-installed scheme is the only one wired into `styles/index.css`.
-
-The installer writes the scheme's **single stylesheet** — `index.css`: tokens, the `@layer base` block, the `@theme` mapping, `@custom-variant` roles and `@utility` primitives — into the styles directory. That file is a pure theme layer, not a standalone entry: import it into your own Tailwind CSS entry after `@import "tailwindcss"`; your entry's scan generates the utilities. A scheme installs as a whole, with no per-component style entries. `add` installs each component's utility classes into `ui/litefy/skins/` alongside its skeleton, so you do not write them by hand.
-
-<Tabs items={["npm", "yarn", "pnpm", "bun"]}>
-  <Tab value="npm">
-    ```bash
-    npx litefy@latest add style minimal
-    ```
-  </Tab>
-  <Tab value="yarn">
-    ```bash
-    yarn dlx litefy@latest add style minimal
-    ```
-  </Tab>
-  <Tab value="pnpm">
-    ```bash
-    pnpm dlx litefy@latest add style minimal
-    ```
-  </Tab>
-  <Tab value="bun">
-    ```bash
-    bunx --bun litefy@latest add style minimal
-    ```
-  </Tab>
-</Tabs>
-
-**Options**
-
-- `-o, --overwrite`: Force overwrite existing files
-- `-y, --yes`: Skip interactive prompts
+`-s` writes the scheme's **single stylesheet** — `index.css`: tokens, the `@layer base` block, the `@theme` mapping, `@custom-variant` roles and `@utility` primitives — into the styles directory. That file is a pure theme layer, not a standalone entry: import it into your own Tailwind CSS entry after `@import "tailwindcss"`; your entry's scan generates the utilities. A scheme installs as a whole, with no per-component style entries. `add` installs each component's utility classes into `ui/litefy/skins/` alongside its skeleton, so you do not write them by hand.
 
 ### install
 
-Install **all** registry entries — every component, hook and util — in one go; useful to pull the full library locally. Delegates to `add`, so dependencies are resolved and exports are updated the same way.
+Install **all** registry entries — every component, hook, util and stylesheet — in one go; useful to pull the full library locally. Delegates to `add`, so dependencies are resolved and exports are updated the same way. A bare `install` skips the icon adapter entries (`icons/*` only take effect via `-i`).
 
 <Tabs items={["npm", "yarn", "pnpm", "bun"]}>
   <Tab value="npm">
@@ -146,6 +115,7 @@ Install **all** registry entries — every component, hook and util — in one g
 
 - `-o, --overwrite`: Force overwrite existing component files
 - `-y, --yes`: Skip interactive prompts
+- `-i, --icon-library <lib>`: Swap the icon adapter (default lucide, zero dependencies; also tabler and phosphor) — same semantics as `add`
 
 ### rm
 
@@ -254,6 +224,17 @@ Completely uninstall: delete all Litefy local files and `litefy.json`. Hand-writ
     ```
   </Tab>
 </Tabs>
+
+## litefy.json
+
+The config has four layers — `components` / `skins` / `utils` / `styles` — each recording its `path` and the `installed` manifest, with aggregate exports rewritten wholesale by the CLI. The default parent directory is `./src`, i.e. `./src/ui/litefy/components`, `…/skins`, `…/utils`, `…/styles`; the stylesheet is wired into your Tailwind entry by the alias `@/ui/litefy/styles/index.css`, and skins are imported from `@/ui/litefy/skins` (kept in a separate bucket from skeletons so exported names never shadow each other).
+
+Two root-level fields:
+
+- `scheme`: the style scheme picked for the project. Written by the `init` prompt (or "None" = pure headless), rewritten when `-s` switches the scheme; every `add` re-syncs that scheme's stylesheet as a whole
+- `version`: the Litefy version shared across the project, matching the npm package version. Written when `init` creates the config; updated when `add` installs or overwrites assets (including styles via `-s`), and when `repair` restores files; `rm` and `clean` leave it untouched
+
+Older configs missing either field keep working; the fields are backfilled on the next config write.
 
 ## Manual installation
 

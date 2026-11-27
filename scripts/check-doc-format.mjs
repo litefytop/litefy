@@ -10,6 +10,12 @@ import { join } from "node:path";
 // 硬约束 2：demo 根容器按 references/demo-format.md 容器节组织——
 // 根元素为普通 DOM 元素时 className 必须带居中令牌（items-center / justify-center / mx-auto），
 // 铺满舞台的根（h-full + w-full）与直接返回组件的 demo 豁免。
+//
+// 硬约束 3：utils 文档统一模板（规则正本：references/doc-format.md 第 5 条）——
+// a) 禁止 <ComponentPreview>，工具函数没有 live demo，配对用法演示归组件文档；
+// b) 用法节必须存在，且恰好包含 1 个可复制代码块；
+// c) 全文任意两个代码块之间必须有文字，否则合并为一个；
+// d) 安装节首行必须是 <Installation name="与文件名一致" />，不允许裸 npx 代码块。
 
 const LIMITS = { zh: 100, en: 200 };
 const docsDir = join(process.cwd(), "content", "docs");
@@ -80,9 +86,88 @@ for (const dir of readdirSync(demosDir)) {
   }
 }
 
+// utils 文档统一模板：安装 → 用法（一行概括 + 恰好 1 个可复制代码块）→ API 参考；
+// 全文任意两个代码块之间必须有文字，否则合并为一个。
+for (const f of readdirSync(join(docsDir, "utils"))) {
+  if (!f.endsWith(".mdx")) continue;
+  const file = join(docsDir, "utils", f);
+  const text = readFileSync(file, "utf8");
+  if (/^\s*<ComponentPreview/mu.test(text)) {
+    failures.push(`${file}：utils 文档禁止 <ComponentPreview>——工具函数不配 live demo，配对用法演示归组件文档`);
+  }
+  const slug = f.replace(/\.mdx$/u, "").replace(/\.zh$/u, "");
+  const isZh = f.endsWith(".zh.mdx");
+  const heading = isZh ? "## 安装" : "## Installation";
+  const usageHeading = isZh ? "## 用法" : "## Usage";
+  const apiHeading = isZh ? "## API 参考" : "## API Reference";
+  const lines = text.split("\n");
+  const idx = lines.findIndex((l) => l.trim() === heading);
+  const first = idx === -1 ? null : lines.slice(idx + 1).find((l) => l.trim())?.trim();
+  const expected = `<Installation name="${slug}" />`;
+  if (first !== expected) {
+    failures.push(`${file}：安装节首行必须是 ${expected}（实际为 ${first ?? "缺失"}）`);
+  }
+  // 用法节：默认恰好 1 个代码块；多用法格式（chart-kit 一类函数集合）也合法——
+  // 每个代码块各自处于一个独立的 ### 小节，且小节标题与围栏之间有一行说明文字
+  const usageStart = lines.findIndex((l) => l.trim() === usageHeading);
+  if (usageStart === -1) {
+    failures.push(`${file}：缺少用法节（${usageHeading}）`);
+  } else {
+    const usageEnd = lines.findIndex((l, i) => i > usageStart && l.trim() === apiHeading);
+    const usageLines = lines.slice(usageStart + 1, usageEnd === -1 ? lines.length : usageEnd);
+    const fenceCount = usageLines.filter((l) => l.trim().startsWith("```")).length;
+    if (fenceCount !== 2) {
+      let ok = true;
+      let lastHeadingAt = -1;
+      let sawTextAfterHeading = false;
+      let openPending = false;
+      for (const [i, l] of usageLines.entries()) {
+        const t = l.trim();
+        if (/^###\s/u.test(t)) {
+          lastHeadingAt = i;
+          sawTextAfterHeading = false;
+          openPending = false;
+        } else if (t.startsWith("```")) {
+          if (!openPending) {
+            openPending = true;
+            if (lastHeadingAt === -1 || !sawTextAfterHeading) {
+              ok = false;
+              break;
+            }
+          } else {
+            openPending = false;
+          }
+        } else if (t && lastHeadingAt !== -1) {
+          sawTextAfterHeading = true;
+        }
+      }
+      if (!ok) {
+        failures.push(
+          `${file}：用法节必须恰好包含 1 个代码块，或采用多用法格式（每个代码块各自处于一个 ### 小节且小节内有一行说明文字）`,
+        );
+      }
+    }
+  }
+  // 全文任意两个代码块之间必须有文字（标题、表格、段落都算），否则合并为一个
+  let state = "outside";
+  let closeAt = -1;
+  for (let i = 0; i < lines.length; i++) {
+    if (!lines[i].trim().startsWith("```")) continue;
+    if (state === "outside") {
+      if (closeAt !== -1 && !lines.slice(closeAt + 1, i).some((l) => l.trim())) {
+        failures.push(`${file}：第 ${closeAt + 1} 行与第 ${i + 1} 行的两个代码块之间没有文字——应合并为一个代码块`);
+      }
+      state = "inside";
+    } else {
+      state = "outside";
+      closeAt = i;
+    }
+  }
+}
+
 if (failures.length) {
   console.error(failures.join("\n"));
   console.error(`\n✗ 文档格式门禁：${failures.length} 处违规`);
   process.exit(1);
 }
-console.log("✓ 文档格式门禁：用法节一行概括与 demo 居中全部合规");
+console.log("✓ 文档格式门禁：用法节一行概括、demo 居中与 utils 统一模板全部合规");

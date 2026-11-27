@@ -29,14 +29,6 @@ for (const [path, mod] of Object.entries(
   metaBySection.set(path.split("/").at(-2)!, mod.default);
 }
 
-const EXCLUDED_FOLDERS = new Set([
-  "virtual-scroll",
-  "use-drag",
-  "use-pagination",
-  "use-remote-pagination",
-  "use-theme",
-]);
-
 function titleize(value: string) {
   return value
     .split("-")
@@ -61,7 +53,7 @@ function buildWallItems(demoModules: DemoLoaders): WallItem[] {
   return Object.entries(demoModules)
     .filter(([path]) => {
       const folder = folderOf(path);
-      return path.endsWith("/basic.tsx") && !EXCLUDED_FOLDERS.has(folder) && !folder.startsWith("use-");
+      return path.endsWith("/basic.tsx") && !folder.startsWith("use-");
     })
     .toSorted(([a], [b]) => a.localeCompare(b))
     .map(([path, loader]) => {
@@ -120,9 +112,9 @@ function useNearViewport<T extends HTMLElement>(rootMargin: string, initial = fa
 function DemoSkeleton() {
   return (
     <div className="flex flex-col items-center gap-2 w-full max-w-64">
-      <div className="block rounded-md bg-accent motion-safe:animate-pulse h-6 w-2/3" />
-      <div className="block rounded-md bg-accent motion-safe:animate-pulse h-2 w-full" />
-      <div className="block rounded-md bg-accent motion-safe:animate-pulse h-2 w-3/4" />
+      <div className="block rounded-md bg-hover motion-safe:animate-pulse h-6 w-2/3" />
+      <div className="block rounded-md bg-hover motion-safe:animate-pulse h-2 w-full" />
+      <div className="block rounded-md bg-hover motion-safe:animate-pulse h-2 w-3/4" />
     </div>
   );
 }
@@ -230,10 +222,10 @@ function WallCard({
     >
       <Link
         to={toSchemeHref(pathname, item.href(locale))}
-        className="group flex items-center justify-between rounded-t-[inherit] px-4 py-2 border-b text-sm font-medium transition-colors hover:bg-accent hover:text-accent-fg"
+        className="group flex items-center justify-between rounded-t-[inherit] px-4 py-2 border-b text-sm font-medium transition-colors hover:bg-hover hover:text-hover-fg"
       >
         <span>{item.title(locale)}</span>
-        <ArrowUpRight className="opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 size-3.5 text-foreground group-hover:text-accent-fg" />
+        <ArrowUpRight className="opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 size-3.5 text-foreground group-hover:text-hover-fg" />
       </Link>
       <div className="relative h-64 overflow-hidden rounded-b-[inherit] p-6">
         <DemoErrorBoundary locale={locale}>

@@ -27,8 +27,8 @@ const merge = createCn({
         "brutal-6",
         "brutal-8",
         "brutal-12",
-        "accent-6",
-        "accent-12",
+        "hover-6",
+        "hover-12",
       ],
       width: ["xs", "sm", "md", "lg", "xl", "2xl"],
       spacing: [

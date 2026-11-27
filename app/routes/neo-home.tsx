@@ -16,7 +16,6 @@ export function meta({ params }: { params: { lang?: string } }) {
   return [
     { title: t.title },
     { name: "description", content: t.description },
-    { name: "robots", content: "noindex, follow" },
     ...socialMeta({ title: t.title, description: t.description, url, locale }),
   ];
 }

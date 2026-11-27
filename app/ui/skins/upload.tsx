@@ -1,4 +1,4 @@
-﻿import { Upload as UploadHeadless } from "@/ui";
+import { Upload as UploadHeadless } from "@/ui";
 import type { UploadProps } from "@/ui";
 import { cn, mergeSlots } from "../utils/cn";
 
@@ -14,7 +14,7 @@ const dropzoneClasses = cn(
   dropzoneBaseClasses,
   dropzoneFaceClasses,
   "cursor-pointer bg-surface-raised text-surface-raised-fg focus-visible:focus-ring " +
-  "[&:is(:hover,[data-dragging])]:bg-accent [&:is(:hover,[data-dragging])]:text-accent-fg",
+  "[&:is(:hover,[data-dragging])]:bg-hover [&:is(:hover,[data-dragging])]:text-hover-fg",
 );
 
 const dropzoneDisabledClasses = cn(

@@ -24,10 +24,10 @@ const actionContentClasses =
   "group-active/action:scale-[0.97] motion-reduce:group-active/action:scale-100";
 
 const actionBaseClasses = cn(actionLayoutClasses, "cursor-pointer focus-visible:focus-ring");
-const actionPrimaryClasses = cn(actionBaseClasses, "bg-primary text-primary-fg hover:bg-primary-accent");
-const actionInfoClasses = cn(actionBaseClasses, "bg-info text-info-fg hover:bg-info-accent");
-const actionSuccessClasses = cn(actionBaseClasses, "bg-success text-success-fg hover:bg-success-accent");
-const actionWarningClasses = cn(actionBaseClasses, "bg-warning text-warning-fg hover:bg-warning-accent");
+const actionPrimaryClasses = cn(actionBaseClasses, "bg-primary text-primary-fg hover:bg-primary-hover");
+const actionInfoClasses = cn(actionBaseClasses, "bg-info text-info-fg hover:bg-info-hover");
+const actionSuccessClasses = cn(actionBaseClasses, "bg-success text-success-fg hover:bg-success-hover");
+const actionWarningClasses = cn(actionBaseClasses, "bg-warning text-warning-fg hover:bg-warning-hover");
 const actionClassesByTone = {
   primary: actionPrimaryClasses,
   info: actionInfoClasses,
@@ -46,7 +46,7 @@ const commitLayoutClasses =
 
 const commitClasses = cn(
   commitLayoutClasses,
-  "cursor-pointer text-inherit hover:bg-danger-accent hover:text-danger-fg focus-visible:focus-ring",
+  "cursor-pointer text-inherit hover:bg-danger-hover hover:text-danger-fg focus-visible:focus-ring",
 );
 
 const commitDisabledClasses = cn(
@@ -75,7 +75,7 @@ const hintClasses =
 const toggleClasses =
   "sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-1/2 focus-visible:h-6 " +
   "focus-visible:-translate-y-1/2 focus-visible:rounded-pill focus-visible:px-2.5 " +
-  "focus-visible:text-xs focus-visible:bg-accent focus-visible:text-accent-fg focus-visible:focus-ring text-foreground";
+  "focus-visible:text-xs focus-visible:bg-hover focus-visible:text-hover-fg focus-visible:focus-ring text-foreground";
 const toggleDisabledClasses = "sr-only cursor-not-allowed text-disabled-fg";
 
 const liveClasses = "sr-only";

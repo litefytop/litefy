@@ -9,43 +9,39 @@ description: Native popover lifecycle for anchored panels — show/hide sync, ou
 
 ## Usage
 
-The full lifecycle of a `popover="manual"` panel: show/hide, outside-press close and focus restore.
+Native popover lifecycle for anchored panels: sync the panel's visibility with `open`, close on outside press while excluding the anchor, and save/restore focus around open and close.
 
 ```tsx
-import { useRef, useState } from "react";
 import { useFloatingPanel } from "@/ui";
 
-function MyPanel() {
-  const [open, setOpen] = useState(false);
+function Popover({ open, onOpenChange }) {
   const panelRef = useRef<HTMLDivElement>(null);
-
-  useFloatingPanel({
-    open,
-    panelRef,
-    onOpenChange: setOpen,
-    restoreFocus: true,
-  });
+  const anchorRef = useRef<HTMLButtonElement>(null);
+  useFloatingPanel({ open, panelRef, anchorRef, onOpenChange });
 
   return (
-    <div ref={panelRef} popover="manual">
-      
-    </div>
+    <>
+      <button ref={anchorRef} data-anchor-name="trigger">Trigger</button>
+      <div ref={panelRef} popover="manual" data-float-anchor="trigger" />
+    </>
   );
 }
 ```
 
 ## API Reference
 
-### Options (`UseFloatingPanelOptions`)
+### useFloatingPanel
+
+#### Options
 
 | Option         | Type                                    | Description                                                                                      |
 | :------------- | :-------------------------------------- | :----------------------------------------------------------------------------------------------- |
-| `open`         | `boolean`                               | Whether the panel should be shown                                                                |
-| `panelRef`     | `React.RefObject<HTMLElement \| null>`  | Ref to the panel element (the `popover="manual"` element)                                        |
-| `onOpenChange` | `(open: boolean) => void`               | Called with `false` when an outside press requests a close                                       |
-| `anchorRef`    | `React.RefObject<HTMLElement \| null>`  | Presses inside this element do not count as outside (e.g. the trigger)                           |
-| `restoreFocus` | `boolean`                               | On close, if focus was lost, restore it to the element focused before open, defaults to `false`  |
-| `focusOnOpen`  | `boolean`                               | On open, move focus into the panel's first focusable element (or the panel), defaults to `false` |
+| `open`         | `boolean`                               | Whether the panel should be shown                                                                 |
+| `panelRef`     | `React.RefObject<HTMLElement \| null>`  | Ref to the panel element (the `popover="manual"` element)                                          |
+| `onOpenChange` | `(open: boolean) => void`               | Called with `false` when an outside press requests a close                                         |
+| `anchorRef`    | `React.RefObject<HTMLElement \| null>`  | Presses inside this element do not count as outside (e.g. the trigger)                             |
+| `restoreFocus` | `boolean`                               | On close, if focus was lost, restore it to the element focused before open, defaults to `false`    |
+| `focusOnOpen`  | `boolean`                               | On open, move focus into the panel's first focusable element (or the panel), defaults to `false`   |
 
 ### Float positioning (`data-float-*`)
 
@@ -68,6 +64,4 @@ Placement runs in the order below and writes only the panel's own inline style:
 4. Writes `position: fixed` and the rounded `left` / `top`.
 5. `showFloatingPanel` parks the panel at `-9999px` first and positions it after calling `showPopover()`, so the panel never paints a frame in the wrong place.
 
-`useFloatingPosition(panelRef, watch)` repositions when the panel `toggle`s to open, then follows `scroll` and `resize` — both event types are coalesced through `requestAnimationFrame` before repositioning; nothing runs while the panel is closed. `watch` carries the panel's own placement values — change them and an open panel is repositioned.
-
-The outside-press close reads the same pair of attributes: a press inside the element named by the panel's `data-float-anchor` is not an outside press.
+`useFloatingPosition(panelRef, watch)` repositions when the panel `toggle`s to open, then follows `scroll` and `resize` — both event types are coalesced through `requestAnimationFrame` before repositioning; nothing runs while the panel is closed. `watch` carries the panel's own placement values — change them and an open panel is repositioned. The outside-press close reads the same pair of attributes: a press inside the element named by the panel's `data-float-anchor` is not an outside press.

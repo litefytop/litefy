@@ -9,17 +9,14 @@ description: Monitor file upload progress with XMLHttpRequest, with abort and re
 
 ## Usage
 
-An upload hook decoupled from Upload, built on `XMLHttpRequest`.
-
-<ComponentPreview
-  name="upload-basic"
-/>
+An upload hook decoupled from Upload, built on `XMLHttpRequest`; a live demo is shown in the [Upload](/en/docs/component/upload) docs.
 
 ```tsx
 import { Upload, useUploadMonitor } from "@/ui";
 
 function Demo() {
   const upload = useUploadMonitor({ action: "/api/upload" });
+
   return (
     <Upload
       multiple
@@ -34,11 +31,7 @@ function Demo() {
 
 ### useUploadMonitor
 
-```ts
-function useUploadMonitor(options: UseUploadMonitorOptions): UseUploadMonitorResult
-```
-
-#### UseUploadMonitorOptions
+#### Options
 
 | Property          | Type                     | Description                                            |
 | ----------------- | ------------------------ | ------------------------------------------------------ |
@@ -48,20 +41,13 @@ function useUploadMonitor(options: UseUploadMonitorOptions): UseUploadMonitorRes
 | `withCredentials` | `boolean`                | Whether cross-origin requests carry credentials        |
 | `data`            | `Record<string, string>` | Extra fields appended to the FormData                  |
 
-#### UseUploadMonitorResult
+#### Returns
 
-| Property | Type | Description |
-|------|------|-------------|
-| `fileList` | `UploadMonitorItem[]` | The item list, each with `{ uid, file, status, progress }` |
-| `acceptFiles` | `(items: UploadItem[]) => void` | Receives the items emitted by Upload and starts uploading |
-| `removeItem` | `(uid: string) => void` | Aborts the matching request and removes the item |
-| `clearAll` | `() => void` | Aborts all requests and clears the list |
+| Property      | Type                              | Description                                              |
+| ------------- | --------------------------------- | --------------------------------------------------------- |
+| `fileList`    | `UploadMonitorItem[]`             | The item list (see below)                                  |
+| `acceptFiles` | `(items: UploadItem[]) => void`   | Receives the items emitted by Upload and starts uploading   |
+| `removeItem`  | `(uid: string) => void`           | Aborts the matching request and removes the item            |
+| `clearAll`    | `() => void`                      | Aborts all requests and clears the list                     |
 
-#### UploadMonitorItem
-
-| Property | Type | Description |
-|------|------|-------------|
-| `uid` | `string` | Unique id matching the Upload item |
-| `file` | `File` | The file being uploaded |
-| `status` | `'pending' \| 'uploading' \| 'success' \| 'error'` | Upload lifecycle state |
-| `progress` | `number` | Upload percentage, `0` – `100` |
+Each `UploadMonitorItem` carries `uid` (unique id matching the Upload item), `file` (the `File` being uploaded), `status` (`'pending' | 'uploading' | 'success' | 'error'`) and `progress` (`0`–`100`).

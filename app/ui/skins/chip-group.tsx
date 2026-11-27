@@ -14,8 +14,7 @@ const moreClasses = "inline-flex shrink-0";
 
 export const chipBase = cn(
   "inline-flex min-h-5 items-center gap-1 rounded-sm border-control border-border px-2",
-  "text-xs leading-4 tracking-label case-label whitespace-nowrap no-underline",
-  "[&:is(a,button)]:min-h-control",
+  "text-xs leading-4 whitespace-nowrap no-underline",
 );
 
 export const chipVariants = {

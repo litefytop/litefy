@@ -10,16 +10,16 @@
   --fill-background: none;
   --fill-surface: none;
   --fill-primary: none;
-  --fill-primary-accent: none;
-  --fill-accent: none;
+  --fill-primary-hover: none;
+  --fill-hover: none;
   --fill-danger: none;
-  --fill-danger-accent: none;
+  --fill-danger-hover: none;
   --fill-info: none;
-  --fill-info-accent: none;
+  --fill-info-hover: none;
   --fill-success: none;
-  --fill-success-accent: none;
+  --fill-success-hover: none;
   --fill-warning: none;
-  --fill-warning-accent: none;
+  --fill-warning-hover: none;
 
   --swipe-action-w: 4rem;
 
@@ -31,13 +31,13 @@
   --disabled-fg: oklch(43.9% 0.066 243.157);
   --surface-raised: oklch(100% 0 0);
   --surface-raised-fg: var(--foreground);
-  --accent: oklch(82.8% 0.09 240.876); /* derived: brand default day hue */
-  --accent-fg: oklch(29.4% 0.066 243.157);
+  --hover: oklch(82.8% 0.09 240.876); /* derived: brand default day hue */
+  --hover-fg: oklch(29.4% 0.066 243.157);
   --border: color-mix(in oklab, var(--foreground) 14%, transparent);
 
   --primary: oklch(39.1% 0.09 240.876);
   --primary-fg: oklch(99.2% 0.005 236);
-  --primary-accent: oklch(37.9% 0.078 243.435);
+  --primary-hover: oklch(37.9% 0.078 243.435);
   --focus-outline: 2px solid var(--primary);
   --focus-offset: 2px;
   --focus-outline-danger: 2px solid var(--danger-fg);
@@ -71,16 +71,16 @@
 
   --danger-fg: oklch(39.6% 0.141 25.723);
   --danger: oklch(80.8% 0.114 19.571);
-  --danger-accent: oklch(88.5% 0.062 18.334);
+  --danger-hover: oklch(88.5% 0.062 18.334);
   --info-fg: oklch(37.9% 0.146 265.522);
   --info: oklch(80.9% 0.105 251.813);
-  --info-accent: oklch(88.2% 0.059 254.128);
+  --info-hover: oklch(88.2% 0.059 254.128);
   --success-fg: oklch(39.3% 0.095 152.535);
   --success: oklch(87.1% 0.15 154.449);
-  --success-accent: oklch(92.5% 0.084 155.995);
+  --success-hover: oklch(92.5% 0.084 155.995);
   --warning-fg: oklch(42.1% 0.095 57.708);
   --warning: oklch(90.5% 0.182 98.111);
-  --warning-accent: oklch(94.5% 0.129 101.54);
+  --warning-hover: oklch(94.5% 0.129 101.54);
 
   --text-danger-independent: var(--danger-fg);
   --text-info-independent: var(--info-fg);
@@ -117,26 +117,26 @@
   --disabled-fg: oklch(70.8% 0.058 230.902);
   --surface-raised: oklch(29.4% 0.066 243.157);
   --surface-raised-fg: var(--foreground);
-  --accent: oklch(37.9% 0.078 237.323); /* derived: brand default night hue */
-  --accent-fg: oklch(90.1% 0.058 230.902);
+  --hover: oklch(37.9% 0.078 237.323); /* derived: brand default night hue */
+  --hover-fg: oklch(90.1% 0.058 230.902);
   --border: color-mix(in oklab, var(--foreground) 14%, transparent);
 
   /* Dark-mode brand inversion (design.md Colors §4): deep sky on the navy canvas
      drops under the 3:1 non-text floor, so the brand reads bright sky + dark ink. */
   --primary: oklch(68.5% 0.169 237.323);
   --primary-fg: oklch(16.5% 0.03 243);
-  --primary-accent: oklch(74.6% 0.16 232.661);
+  --primary-hover: oklch(74.6% 0.16 232.661);
   --focus-outline-danger: 2px solid var(--danger);
 
-  --text-danger-independent: var(--danger-accent);
-  --text-info-independent: var(--info-accent);
-  --text-success-independent: var(--success-accent);
-  --text-warning-independent: var(--warning-accent);
+  --text-danger-independent: var(--danger-hover);
+  --text-info-independent: var(--info-hover);
+  --text-success-independent: var(--success-hover);
+  --text-warning-independent: var(--warning-hover);
 }
 
 /* Runtime brand ramp (blueprint rule 5). Tiers answer --primary /
-   --primary-accent only; --primary-fg stays single-sourced above. Day: primary
-   reuses the minimal day stop, accent deepens by oklch L×0.82 (the 800 stops
+   --primary-hover only; --primary-fg stays single-sourced above. Day: primary
+   reuses the minimal day stop, hover deepens by oklch L×0.82 (the 800 stops
    fall short of the ≥0.06 deepening lane). Night: the minimal dark pair
    verbatim — a lightening hover, same direction as this scheme's own default.
    Every tier measured ≥4.5:1 with a ≥0.06 lane distance — see design.md for
@@ -144,184 +144,184 @@
 
 [data-brand="default"] {
   --primary: oklch(39.1% 0.09 240.876);
-  --primary-accent: oklch(37.9% 0.078 243.435);
-  --accent: oklch(82.8% 0.09 240.876);
+  --primary-hover: oklch(37.9% 0.078 243.435);
+  --hover: oklch(82.8% 0.09 240.876);
 }
 
 .dark [data-brand="default"],
 .dark[data-brand="default"] {
   --primary: oklch(68.5% 0.169 237.323);
-  --primary-accent: oklch(74.6% 0.16 232.661);
-  --accent: oklch(37.9% 0.078 237.323);
+  --primary-hover: oklch(74.6% 0.16 232.661);
+  --hover: oklch(37.9% 0.078 237.323);
 }
 
 [data-brand="amber"] {
   --primary: oklch(55.5% 0.163 48.998);
-  --primary-accent: oklch(45.5% 0.163 48.998);
-  --accent: oklch(82.8% 0.09 48.998);
+  --primary-hover: oklch(45.5% 0.163 48.998);
+  --hover: oklch(82.8% 0.09 48.998);
 }
 
 .dark [data-brand="amber"],
 .dark[data-brand="amber"] {
   --primary: oklch(76.9% 0.188 70.08);
-  --primary-accent: oklch(82.8% 0.189 84.429);
-  --accent: oklch(37.9% 0.078 70.08);
+  --primary-hover: oklch(82.8% 0.189 84.429);
+  --hover: oklch(37.9% 0.078 70.08);
 }
 
 [data-brand="cyan"] {
   --primary: oklch(49.7% 0.105 223.128);
-  --primary-accent: oklch(40.8% 0.105 223.128);
-  --accent: oklch(82.8% 0.09 223.128);
+  --primary-hover: oklch(40.8% 0.105 223.128);
+  --hover: oklch(82.8% 0.09 223.128);
 }
 
 .dark [data-brand="cyan"],
 .dark[data-brand="cyan"] {
   --primary: oklch(71.5% 0.143 215.221);
-  --primary-accent: oklch(78.9% 0.154 211.53);
-  --accent: oklch(37.9% 0.078 215.221);
+  --primary-hover: oklch(78.9% 0.154 211.53);
+  --hover: oklch(37.9% 0.078 215.221);
 }
 
 [data-brand="emerald"] {
   --primary: oklch(50.8% 0.118 165.612);
-  --primary-accent: oklch(41.7% 0.118 165.612);
-  --accent: oklch(82.8% 0.09 165.612);
+  --primary-hover: oklch(41.7% 0.118 165.612);
+  --hover: oklch(82.8% 0.09 165.612);
 }
 
 .dark [data-brand="emerald"],
 .dark[data-brand="emerald"] {
   --primary: oklch(76.5% 0.177 163.223);
-  --primary-accent: oklch(84.5% 0.143 164.978);
-  --accent: oklch(37.9% 0.078 163.223);
+  --primary-hover: oklch(84.5% 0.143 164.978);
+  --hover: oklch(37.9% 0.078 163.223);
 }
 
 [data-brand="fuchsia"] {
   --primary: oklch(50.6% 0.253 323.949);
-  --primary-accent: oklch(41.5% 0.253 323.949);
-  --accent: oklch(82.8% 0.09 323.949);
+  --primary-hover: oklch(41.5% 0.253 323.949);
+  --hover: oklch(82.8% 0.09 323.949);
 }
 
 .dark [data-brand="fuchsia"],
 .dark[data-brand="fuchsia"] {
   --primary: oklch(74% 0.238 322.16);
-  --primary-accent: oklch(83.3% 0.145 321.434);
-  --accent: oklch(37.9% 0.078 322.16);
+  --primary-hover: oklch(83.3% 0.145 321.434);
+  --hover: oklch(37.9% 0.078 322.16);
 }
 
 [data-brand="indigo"] {
   --primary: oklch(45.8% 0.262 276.966);
-  --primary-accent: oklch(37.6% 0.262 276.966);
-  --accent: oklch(82.8% 0.09 276.966);
+  --primary-hover: oklch(37.6% 0.262 276.966);
+  --hover: oklch(82.8% 0.09 276.966);
 }
 
 .dark [data-brand="indigo"],
 .dark[data-brand="indigo"] {
   --primary: oklch(78.5% 0.115 274.713);
-  --primary-accent: oklch(87% 0.065 274.039);
-  --accent: oklch(37.9% 0.078 274.713);
+  --primary-hover: oklch(87% 0.065 274.039);
+  --hover: oklch(37.9% 0.078 274.713);
 }
 
 [data-brand="lime"] {
   --primary: oklch(53.2% 0.157 131.589);
-  --primary-accent: oklch(43.6% 0.157 131.589);
-  --accent: oklch(82.8% 0.09 131.589);
+  --primary-hover: oklch(43.6% 0.157 131.589);
+  --hover: oklch(82.8% 0.09 131.589);
 }
 
 .dark [data-brand="lime"],
 .dark[data-brand="lime"] {
   --primary: oklch(76.8% 0.233 130.85);
-  --primary-accent: oklch(84.1% 0.238 128.85);
-  --accent: oklch(37.9% 0.078 130.85);
+  --primary-hover: oklch(84.1% 0.238 128.85);
+  --hover: oklch(37.9% 0.078 130.85);
 }
 
 [data-brand="orange"] {
   --primary: oklch(52% 0.222 41.116);
-  --primary-accent: oklch(42.6% 0.222 41.116);
-  --accent: oklch(82.8% 0.09 41.116);
+  --primary-hover: oklch(42.6% 0.222 41.116);
+  --hover: oklch(82.8% 0.09 41.116);
 }
 
 .dark [data-brand="orange"],
 .dark[data-brand="orange"] {
   --primary: oklch(70.5% 0.213 47.604);
-  --primary-accent: oklch(75% 0.183 55.934);
-  --accent: oklch(37.9% 0.078 47.604);
+  --primary-hover: oklch(75% 0.183 55.934);
+  --hover: oklch(37.9% 0.078 47.604);
 }
 
 [data-brand="pink"] {
   --primary: oklch(52.5% 0.223 3.958);
-  --primary-accent: oklch(43.1% 0.223 3.958);
-  --accent: oklch(82.8% 0.09 3.958);
+  --primary-hover: oklch(43.1% 0.223 3.958);
+  --hover: oklch(82.8% 0.09 3.958);
 }
 
 .dark [data-brand="pink"],
 .dark[data-brand="pink"] {
   --primary: oklch(71.8% 0.202 349.761);
-  --primary-accent: oklch(82.3% 0.12 346.018);
-  --accent: oklch(37.9% 0.078 349.761);
+  --primary-hover: oklch(82.3% 0.12 346.018);
+  --hover: oklch(37.9% 0.078 349.761);
 }
 
 [data-brand="purple"] {
   --primary: oklch(47.5% 0.288 302.321);
-  --primary-accent: oklch(39% 0.288 302.321);
-  --accent: oklch(82.8% 0.09 302.321);
+  --primary-hover: oklch(39% 0.288 302.321);
+  --hover: oklch(82.8% 0.09 302.321);
 }
 
 .dark [data-brand="purple"],
 .dark[data-brand="purple"] {
   --primary: oklch(71.4% 0.203 305.504);
-  --primary-accent: oklch(82.7% 0.119 306.383);
-  --accent: oklch(37.9% 0.078 305.504);
+  --primary-hover: oklch(82.7% 0.119 306.383);
+  --hover: oklch(37.9% 0.078 305.504);
 }
 
 [data-brand="rose"] {
   --primary: oklch(51.4% 0.222 16.935);
-  --primary-accent: oklch(42.2% 0.222 16.935);
-  --accent: oklch(82.8% 0.09 16.935);
+  --primary-hover: oklch(42.2% 0.222 16.935);
+  --hover: oklch(82.8% 0.09 16.935);
 }
 
 .dark [data-brand="rose"],
 .dark[data-brand="rose"] {
   --primary: oklch(71.2% 0.194 13.428);
-  --primary-accent: oklch(81% 0.117 11.638);
-  --accent: oklch(37.9% 0.078 13.428);
+  --primary-hover: oklch(81% 0.117 11.638);
+  --hover: oklch(37.9% 0.078 13.428);
 }
 
 [data-brand="sky"] {
   --primary: oklch(48.8% 0.134 242.749);
-  --primary-accent: oklch(40% 0.134 242.749);
-  --accent: oklch(82.8% 0.09 242.749);
+  --primary-hover: oklch(40% 0.134 242.749);
+  --hover: oklch(82.8% 0.09 242.749);
 }
 
 .dark [data-brand="sky"],
 .dark[data-brand="sky"] {
   --primary: oklch(74.6% 0.16 232.661);
-  --primary-accent: oklch(82.8% 0.111 230.318);
-  --accent: oklch(37.9% 0.078 232.661);
+  --primary-hover: oklch(82.8% 0.111 230.318);
+  --hover: oklch(37.9% 0.078 232.661);
 }
 
 [data-brand="teal"] {
   --primary: oklch(51.1% 0.096 186.391);
-  --primary-accent: oklch(41.9% 0.096 186.391);
-  --accent: oklch(82.8% 0.09 186.391);
+  --primary-hover: oklch(41.9% 0.096 186.391);
+  --hover: oklch(82.8% 0.09 186.391);
 }
 
 .dark [data-brand="teal"],
 .dark[data-brand="teal"] {
   --primary: oklch(70.4% 0.14 182.503);
-  --primary-accent: oklch(77.7% 0.152 181.912);
-  --accent: oklch(37.9% 0.078 182.503);
+  --primary-hover: oklch(77.7% 0.152 181.912);
+  --hover: oklch(37.9% 0.078 182.503);
 }
 
 [data-brand="violet"] {
   --primary: oklch(54.1% 0.281 293.009);
-  --primary-accent: oklch(44.4% 0.281 293.009);
-  --accent: oklch(82.8% 0.09 293.009);
+  --primary-hover: oklch(44.4% 0.281 293.009);
+  --hover: oklch(82.8% 0.09 293.009);
 }
 
 .dark [data-brand="violet"],
 .dark[data-brand="violet"] {
   --primary: oklch(70.2% 0.183 293.541);
-  --primary-accent: oklch(81.1% 0.111 293.571);
-  --accent: oklch(37.9% 0.078 293.541);
+  --primary-hover: oklch(81.1% 0.111 293.571);
+  --hover: oklch(37.9% 0.078 293.541);
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -351,24 +351,24 @@
   --color-disabled-fg: var(--disabled-fg);
   --color-surface-raised: var(--surface-raised);
   --color-surface-raised-fg: var(--surface-raised-fg);
-  --color-accent: var(--accent);
-  --color-accent-fg: var(--accent-fg);
+  --color-hover: var(--hover);
+  --color-hover-fg: var(--hover-fg);
   --color-border: var(--border);
   --color-primary: var(--primary);
   --color-primary-fg: var(--primary-fg);
-  --color-primary-accent: var(--primary-accent);
+  --color-primary-hover: var(--primary-hover);
   --color-danger: var(--danger);
   --color-danger-fg: var(--danger-fg);
-  --color-danger-accent: var(--danger-accent);
+  --color-danger-hover: var(--danger-hover);
   --color-info: var(--info);
   --color-info-fg: var(--info-fg);
-  --color-info-accent: var(--info-accent);
+  --color-info-hover: var(--info-hover);
   --color-success: var(--success);
   --color-success-fg: var(--success-fg);
-  --color-success-accent: var(--success-accent);
+  --color-success-hover: var(--success-hover);
   --color-warning: var(--warning);
   --color-warning-fg: var(--warning-fg);
-  --color-warning-accent: var(--warning-accent);
+  --color-warning-hover: var(--warning-hover);
   --color-danger-independent: var(--text-danger-independent);
   --color-info-independent: var(--text-info-independent);
   --color-success-independent: var(--text-success-independent);
@@ -785,9 +785,9 @@
   background-image: var(--fill-primary, none);
 }
 
-@utility bg-primary-accent {
-  background-color: var(--color-primary-accent);
-  background-image: var(--fill-primary-accent, none);
+@utility bg-primary-hover {
+  background-color: var(--color-primary-hover);
+  background-image: var(--fill-primary-hover, none);
 }
 
 @utility bg-primary-solid {
@@ -795,9 +795,9 @@
   background-image: none;
 }
 
-@utility bg-accent {
-  background-color: var(--color-accent);
-  background-image: var(--fill-accent, none);
+@utility bg-hover {
+  background-color: var(--color-hover);
+  background-image: var(--fill-hover, none);
 }
 
 @utility bg-danger {
@@ -805,9 +805,9 @@
   background-image: var(--fill-danger, none);
 }
 
-@utility bg-danger-accent {
-  background-color: var(--color-danger-accent);
-  background-image: var(--fill-danger-accent, none);
+@utility bg-danger-hover {
+  background-color: var(--color-danger-hover);
+  background-image: var(--fill-danger-hover, none);
 }
 
 @utility bg-info {
@@ -815,9 +815,9 @@
   background-image: var(--fill-info, none);
 }
 
-@utility bg-info-accent {
-  background-color: var(--color-info-accent);
-  background-image: var(--fill-info-accent, none);
+@utility bg-info-hover {
+  background-color: var(--color-info-hover);
+  background-image: var(--fill-info-hover, none);
 }
 
 @utility bg-success {
@@ -825,9 +825,9 @@
   background-image: var(--fill-success, none);
 }
 
-@utility bg-success-accent {
-  background-color: var(--color-success-accent);
-  background-image: var(--fill-success-accent, none);
+@utility bg-success-hover {
+  background-color: var(--color-success-hover);
+  background-image: var(--fill-success-hover, none);
 }
 
 @utility bg-warning {
@@ -835,9 +835,9 @@
   background-image: var(--fill-warning, none);
 }
 
-@utility bg-warning-accent {
-  background-color: var(--color-warning-accent);
-  background-image: var(--fill-warning-accent, none);
+@utility bg-warning-hover {
+  background-color: var(--color-warning-hover);
+  background-image: var(--fill-warning-hover, none);
 }
 
 @layer base {

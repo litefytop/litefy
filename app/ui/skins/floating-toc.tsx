@@ -1,4 +1,4 @@
-﻿import {
+import {
   FloatingToc as FloatingTocHeadless,
   FloatingTocTrigger as FloatingTocTriggerHeadless,
   FloatingTocBar as FloatingTocBarHeadless,
@@ -29,7 +29,7 @@ const barActiveClasses = "data-active:scale-x-150 data-active:bg-primary";
 
 const itemBaseClasses =
   "block w-full text-start py-1 ps-3 pe-3 text-sm leading-5 text-foreground cursor-pointer";
-const itemHoverClasses = "hover:bg-accent hover:text-accent-fg";
+const itemHoverClasses = "hover:bg-hover hover:text-hover-fg";
 const itemActiveClasses = "data-active:font-strong data-active:text-primary";
 const itemIndentClasses =
   "data-[depth=2]:ps-6 data-[depth=3]:ps-9 data-[depth=4]:ps-12 data-[depth=5]:ps-15";

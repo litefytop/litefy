@@ -11,7 +11,6 @@ import {
 } from "./add";
 
 export { entryFileUrls, type Registry, type RegistryEntry };
-import init from "./init";
 import packageJson from "../../package.json";
 
 interface LitefyConfig {
@@ -87,9 +86,11 @@ export async function addSingle(
 export async function styleInstall(scheme: string, options: AddOptions): Promise<void> {
   const cwd = process.cwd();
   const configPath = path.join(cwd, "litefy.json");
+  // styleInstall 只由 init（配置刚写入）与 add（配置已确保）调用；走到这里仍无配置
+  // 属异常路径，直接报错——方案不再经自动 init 兜底。
   if (!(await fs.pathExists(configPath))) {
-    logger.info("litefy.json not found, running init automatically...");
-    await init({ yes: true });
+    logger.error('litefy.json not found — run "litefy init" first.');
+    return;
   }
   const config = (await fs.readJson(configPath)) as LitefyConfig;
   config.scheme = scheme;

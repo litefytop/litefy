@@ -9,19 +9,26 @@ description: 从剪贴板事件里提取可预览的图片文件——与 Prompt
 
 ## 用法
 
-从剪贴板事件的数据载体中提取图片文件，每张图返回一条记录，附带会话内预览用的对象 URL；非图片项一律跳过。URL 生命周期归调用方——预览丢弃时自行 `URL.revokeObjectURL`。
+从剪贴板事件里提取可预览的图片文件——与 Prompt Bar 的 `onPaste` 配套；每个条目携带文件、文件名与会话预览地址（用毕由调用方 revoke）。
+
+```tsx
+import { extractImageFiles } from "@/ui";
+
+function onPaste(e: React.ClipboardEvent) {
+  const images = extractImageFiles(e.clipboardData);
+  images.forEach(({ name, url, file }) => addAttachment({ name, previewUrl: url, file }));
+}
+```
 
 ## API 参考
 
 ### extractImageFiles
 
-```ts
-function extractImageFiles(dataTransfer: DataTransfer | null): ExtractedImageFile[]
-```
+接收 `DataTransfer`（传 `null` 是安全的空操作，返回 `[]`），为其中每张图片返回一个 `ExtractedImageFile`。
 
-#### ExtractedImageFile
+#### 返回值
 
-| 属性 | 类型 | 描述 |
+| 属性 | 类型 | 说明 |
 |------|------|-------------|
 | `name` | `string` | 文件名；无名粘贴位图回退 `pasted-image` |
 | `url` | `string` | `URL.createObjectURL(file)`——会话预览地址，用毕由调用方 revoke |

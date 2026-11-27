@@ -7,6 +7,7 @@ import { ShaderBackground } from "../components/shader-background";
 import { AppearancePanel } from "../components/appearance-panel";
 import { StyleMenu } from "../components/style-select";
 import { BareNotFound } from "../components/bare-not-found";
+import { CopySwatch, useTokenRaw } from "../components/copy-swatch";
 import { SiteSkinProvider } from "@/components/site-skin";
 import { siteSkin } from "@/components/site-skin-bundle";
 import { findStyleTemplate } from "../lib/style-templates";
@@ -34,7 +35,7 @@ const tpl = findStyleTemplate("neon-gradient");
 export const meta: MetaFunction = ({ params }) => {
   const lang = params.lang === "zh" ? "zh" : "en";
   const name = lang === "zh" ? `${tpl?.name.zh}方案` : `${tpl?.name.en} Style`;
-  return [{ title: `${name} — Litefy UI` }, { name: "robots", content: "noindex" }];
+  return [{ title: `${name} — Litefy UI` }];
 };
 
 const SECTION = "scroll-mt-16 border-b-control border-border px-4 py-12 md:px-6 md:py-16 lg:px-8 lg:py-20";
@@ -49,31 +50,31 @@ const TOKENS: { token: string; zh: string; en: string }[] = [
   { token: "--foreground", zh: "正文文字", en: "Body text" },
   { token: "--surface", zh: "次要容器", en: "Secondary surface" },
   { token: "--surface-fg", zh: "表面文字", en: "Surface text" },
-  { token: "--accent", zh: "强调背景", en: "Accent fill" },
-  { token: "--accent-fg", zh: "强调文字", en: "Accent text" },
+  { token: "--hover", zh: "强调背景", en: "Accent fill" },
+  { token: "--hover-fg", zh: "强调文字", en: "Accent text" },
   { token: "--border", zh: "边框描边", en: "Border stroke" },
   { token: "--primary", zh: "品牌色", en: "Brand" },
   { token: "--primary-fg", zh: "品牌文字", en: "Brand text" },
-  { token: "--primary-accent", zh: "品牌悬停档", en: "Brand hover" },
+  { token: "--primary-hover", zh: "品牌悬停档", en: "Brand hover" },
   { token: "--danger", zh: "危险静置", en: "Danger rest" },
   { token: "--danger-fg", zh: "危险文字", en: "Danger text" },
-  { token: "--danger-accent", zh: "危险悬停", en: "Danger hover" },
+  { token: "--danger-hover", zh: "危险悬停", en: "Danger hover" },
   { token: "--info", zh: "信息静置", en: "Info rest" },
   { token: "--info-fg", zh: "信息文字", en: "Info text" },
-  { token: "--info-accent", zh: "信息悬停", en: "Info hover" },
+  { token: "--info-hover", zh: "信息悬停", en: "Info hover" },
   { token: "--success", zh: "成功静置", en: "Success rest" },
   { token: "--success-fg", zh: "成功文字", en: "Success text" },
-  { token: "--success-accent", zh: "成功悬停", en: "Success hover" },
+  { token: "--success-hover", zh: "成功悬停", en: "Success hover" },
   { token: "--warning", zh: "警示静置", en: "Warning rest" },
   { token: "--warning-fg", zh: "警示文字", en: "Warning text" },
-  { token: "--warning-accent", zh: "警示悬停", en: "Warning hover" },
+  { token: "--warning-hover", zh: "警示悬停", en: "Warning hover" },
 ];
 
 const FILLS: { name: string; zh: string; en: string }[] = [
   { name: "primary", zh: "品牌循环色流", en: "Brand cyclic flow" },
-  { name: "primary-accent", zh: "品牌悬停色流", en: "Brand hover flow" },
+  { name: "primary-hover", zh: "品牌悬停色流", en: "Brand hover flow" },
   { name: "surface", zh: "表面斜向渐变", en: "Surface diagonal" },
-  { name: "accent", zh: "强调斜向渐变", en: "Accent diagonal" },
+  { name: "hover", zh: "强调斜向渐变", en: "Accent diagonal" },
   { name: "danger", zh: "危险家族渐变", en: "Danger family" },
   { name: "success", zh: "成功家族渐变", en: "Success family" },
   { name: "warning", zh: "警示家族渐变", en: "Warning family" },
@@ -85,6 +86,7 @@ const COPY: Record<
   {
     brand: string;
     home: string;
+    copied: string;
     docs: string;
     nav: { palette: string; laws: string; type: string; rules: string; more: string };
     hero: {
@@ -162,6 +164,7 @@ const COPY: Record<
   zh: {
     brand: "NEON",
     home: "主页",
+    copied: "已复制",
     docs: "文档",
     nav: { palette: "色盘", laws: "交互", type: "排版", rules: "规则", more: "导航" },
     hero: {
@@ -184,7 +187,7 @@ const COPY: Record<
         ["品牌文字 压 品牌色", "primary-fg / primary"],
         ["正文 压 画布", "foreground / background"],
         ["次级文字 压 表面", "surface-fg / surface"],
-        ["强调文字 压 强调背景", "accent-fg / accent"],
+        ["强调文字 压 强调背景", "hover-fg / hover"],
       ],
       fills: "渐变填充车道",
     },
@@ -195,7 +198,7 @@ const COPY: Record<
       items: [
         {
           tag: "法则 01 — 色流悬停",
-          code: "hover:bg-primary-accent motion-frame · 500ms",
+          code: "hover:bg-primary-hover motion-frame · 500ms",
           desc: "品牌件悬停时循环渐变从 0% 滑到 100%，500ms ease-out。不位移、不缩放——流动的是颜色，不是盒子。",
         },
         {
@@ -266,7 +269,7 @@ const COPY: Record<
       do: [
         "border-control border-border——4px 对比描边",
         "rounded-lg / rounded-pill——大圆角与全圆",
-        "hover:bg-primary-accent——循环色流 500ms",
+        "hover:bg-primary-hover——循环色流 500ms",
         "active:shadow-frame-active——按压内亮",
         "focus-visible:focus-ring——青色光晕焦点环",
         "hover:shadow-frame-hover——同族光晕加深",
@@ -308,6 +311,7 @@ const COPY: Record<
   en: {
     brand: "NEON",
     home: "Home",
+    copied: "Copied",
     docs: "Docs",
     nav: { palette: "Palette", laws: "Interaction", type: "Type", rules: "Rules", more: "Navigate" },
     hero: {
@@ -330,7 +334,7 @@ const COPY: Record<
         ["Brand text on brand", "primary-fg / primary"],
         ["Body on canvas", "foreground / background"],
         ["Secondary on surface", "surface-fg / surface"],
-        ["Accent text on accent", "accent-fg / accent"],
+        ["Accent text on hover", "hover-fg / hover"],
       ],
       fills: "Gradient fill lane",
     },
@@ -341,7 +345,7 @@ const COPY: Record<
       items: [
         {
           tag: "Law 01 — Hover flows colour",
-          code: "hover:bg-primary-accent motion-frame · 500ms",
+          code: "hover:bg-primary-hover motion-frame · 500ms",
           desc: "On hover the cyclic gradient slides from 0% to 100% over 500ms ease-out. No movement, no scaling — what flows is colour, not the box.",
         },
         {
@@ -412,7 +416,7 @@ const COPY: Record<
       do: [
         "border-control border-border — 4px contrast strokes",
         "rounded-lg / rounded-pill — large rounding and full rounds",
-        "hover:bg-primary-accent — cyclic colour flow over 500ms",
+        "hover:bg-primary-hover — cyclic colour flow over 500ms",
         "active:shadow-frame-active — press lights inward",
         "focus-visible:focus-ring — cyan haloed focus ring",
         "hover:shadow-frame-hover — same-family glow deepens",
@@ -497,17 +501,15 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
   };
   return (
     <header className="sticky top-0 z-40 border-b-control border-border bg-surface text-surface-fg">
-      <div className="flex h-14 items-center gap-2 px-4 md:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 w-full max-w-320 items-center gap-2 px-4 md:px-6 lg:px-8">
         <Link
           to={`/neon/${lang}/docs`}
-          className="flex shrink-0 items-center gap-2 no-underline"
+          className="flex shrink-0 items-center no-underline"
           title={t.docs}
         >
-          <span className="flex size-8 items-center justify-center bg-primary text-sm font-black text-primary-fg">
-            N
-          </span>
-          <span className="control-label text-sm text-surface-fg max-sm:hidden">
-            {t.brand}
+          <span className="control-label flex items-center rounded-sm border-control border-border text-sm font-black tracking-tight">
+            <span className="bg-primary px-2 py-1 text-primary-fg">NEON</span>
+            <span className="max-sm:hidden bg-background px-2 py-1 text-foreground">GRADIENT</span>
           </span>
         </Link>
         <NavBar
@@ -539,7 +541,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
             }
           />
           <Link
-            to={`/${lang}`}
+            to={`/neon/${lang}`}
             aria-label={t.home}
             title={t.home}
             data-pure-icon="true"
@@ -618,11 +620,12 @@ function SectionHead({
 
 function PaletteBlock({ t, lang }: { t: T; lang: Lang }) {
   const p = t.palette;
+  const raws = useTokenRaw(TOKENS);
   const pairs = [
     "bg-primary text-primary-fg",
     "bg-background text-foreground",
     "bg-surface text-surface-fg",
-    "bg-accent text-accent-fg",
+    "bg-hover text-hover-fg",
   ];
   return (
     <section id="palette" className={SECTION}>
@@ -630,19 +633,22 @@ function PaletteBlock({ t, lang }: { t: T; lang: Lang }) {
         <SectionHead eyebrow={p.eyebrow} title={p.title} lead={p.lead} />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
           {TOKENS.map(({ token, ...roles }) => (
-            <div
+            <CopySwatch
               key={token}
-              className="overflow-hidden rounded-md border-control border-border bg-background"
+              value={raws[token] ?? ""}
+              copiedLabel={t.copied}
+              className="flex flex-col items-stretch overflow-hidden rounded-md border-control border-border bg-background"
             >
-              <div
-                className="h-14 border-b-control border-border"
+              <span
+                aria-hidden="true"
+                className="block h-14 border-b-control border-border"
                 style={{ backgroundColor: `var(${token})` }}
               />
-              <div className="flex flex-col gap-0.5 p-2">
+              <span className="flex flex-col gap-0.5 p-2">
                 <code className="truncate font-mono text-xs">{token}</code>
                 <span className="text-xs text-foreground">{roles[lang]}</span>
-              </div>
-            </div>
+              </span>
+            </CopySwatch>
           ))}
         </div>
         <div className="flex flex-col gap-3">
@@ -691,7 +697,7 @@ function PaletteBlock({ t, lang }: { t: T; lang: Lang }) {
 const DEMO_BRAND =
   "inline-flex h-11 cursor-pointer items-center justify-center rounded-pill border-control border-border bg-primary px-6 " +
   "control-text text-primary-fg shadow-frame motion-frame " +
-  "hover:bg-primary-accent hover:shadow-frame-hover focus-visible:focus-ring";
+  "hover:bg-primary-hover hover:shadow-frame-hover focus-visible:focus-ring";
 
 /* Inset press light cannot interpolate against the outer glow, so the press
    piece keeps the 500ms colour flow but answers box-shadow 0ms: lit on press,
@@ -701,7 +707,7 @@ const DEMO_PRESS =
   "control-text text-primary-fg shadow-frame " +
   "[transition-property:color,background-color,border-color,background-position,box-shadow] " +
   "[transition-duration:300ms,300ms,300ms,500ms,0ms] ease-frame " +
-  "hover:bg-primary-accent hover:shadow-frame-hover active:shadow-frame-active focus-visible:focus-ring";
+  "hover:bg-primary-hover hover:shadow-frame-hover active:shadow-frame-active focus-visible:focus-ring";
 
 function FlowTrack({ linear, label }: { linear?: boolean; label: string }) {
   return (

@@ -1,4 +1,4 @@
-﻿import { Tabs as TabsHeadless } from "@/ui";
+import { Tabs as TabsHeadless } from "@/ui";
 import type { TabsOrientation, TabsProps } from "@/ui";
 import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
 
@@ -34,7 +34,7 @@ const triggerLayoutClasses =
 const triggerTextClasses =
   "text-sm/5 control-label text-nowrap text-foreground";
 const triggerStateClasses =
-  "data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-fg " +
+  "data-[state=inactive]:hover:bg-hover data-[state=inactive]:hover:text-hover-fg " +
   "data-[state=active]:text-primary data-[state=active]:border-b-primary";
 
 const triggerClasses = cn(
@@ -56,8 +56,8 @@ const triggerPrimaryLayoutClasses =
 const triggerPrimaryTextClasses =
   "text-sm leading-5 control-label text-nowrap";
 const triggerPrimaryInactiveClasses =
-  "data-[state=inactive]:text-foreground data-[state=inactive]:hover:bg-accent " +
-  "data-[state=inactive]:hover:text-accent-fg";
+  "data-[state=inactive]:text-foreground data-[state=inactive]:hover:bg-hover " +
+  "data-[state=inactive]:hover:text-hover-fg";
 const triggerPrimaryActiveClasses =
   "data-[state=active]:bg-primary data-[state=active]:text-primary-fg";
 

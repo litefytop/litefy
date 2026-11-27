@@ -34,7 +34,7 @@ const borderedShellClasses =
 
 const borderedCheckedBoxClasses =
   "aria-checked:border-control aria-checked:bg-primary aria-checked:text-primary-fg aria-checked:shadow-frame";
-const borderedCheckedHoverClasses = "aria-checked:hover:bg-primary-accent";
+const borderedCheckedHoverClasses = "aria-checked:hover:bg-primary-hover";
 
 const borderedItemClasses = cn(
   buttonLayoutClasses,
@@ -60,10 +60,10 @@ const wellItemLayoutClasses =
 const wellItemCornerClasses =
   "rounded-(--radius-recess-inner) motion-frame";
 const wellItemHoverClasses =
-  "hover:bg-accent hover:text-accent-fg";
+  "hover:bg-hover hover:text-hover-fg";
 const wellItemCheckedClasses =
   "aria-checked:bg-primary aria-checked:text-primary-fg aria-checked:shadow-subtle " +
-  "aria-checked:hover:bg-primary-accent";
+  "aria-checked:hover:bg-primary-hover";
 
 const wellItemClasses = cn(
   wellItemLayoutClasses,

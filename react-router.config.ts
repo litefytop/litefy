@@ -27,8 +27,9 @@ export default {
     const lanePrefixes = ["", "neo/", "flat/", "neon/"];
 
     for (const lang of languages) {
-      paths.push(`/${lang}`);
-      paths.push(`/neo/${lang}`);
+      for (const prefix of lanePrefixes) {
+        paths.push(`/${prefix}${lang}`);
+      }
     }
     for (const lang of languages) {
       for (const prefix of lanePrefixes) {

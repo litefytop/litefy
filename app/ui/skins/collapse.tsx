@@ -22,7 +22,7 @@ const triggerBaseClasses =
   "flex min-h-control items-center justify-between gap-x-2 px-3 py-3 text-left " +
   "text-sm font-label leading-label tracking-label case-label";
 const triggerHoverClasses =
-  "cursor-pointer aria-[expanded=false]:hover:bg-accent aria-[expanded=false]:hover:text-accent-fg focus-visible:focus-ring";
+  "cursor-pointer aria-[expanded=false]:hover:bg-hover aria-[expanded=false]:hover:text-hover-fg focus-visible:focus-ring";
 
 const triggerClasses = cn(triggerBaseClasses, triggerHoverClasses);
 

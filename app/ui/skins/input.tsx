@@ -28,7 +28,7 @@ const fieldGroupClassesByState = (disabled: boolean | undefined) =>
 
 const fieldInputLayoutClasses =
   "min-w-0 grow basis-0 self-stretch border-0 px-3 focus:outline-hidden " +
-  "rounded-(--radius-field-inner) shadow-recess font-field placeholder:font-field";
+  "rounded-(--radius-field-inner) font-field placeholder:font-field";
 
 export const fieldInputClasses = cn(
   fieldInputLayoutClasses,
@@ -41,12 +41,16 @@ export const fieldInputDisabledClasses = cn(
 );
 
 
-export const fieldAddonClasses = "inline-flex min-h-11 min-w-11 -my-px shrink-0 items-center justify-center px-3";
+export const fieldAddonClasses =
+  "inline-flex min-h-11 min-w-11 -my-px shrink-0 items-center justify-center px-3 " +
+  "bg-surface-raised text-surface-raised-fg";
 
 /* The trailing addon yields FIRST when the row runs out of width (suffix, then
    content, never the leading icon) — shrinkable and clipping, while the input
    area holds the leftover space via grow basis-0. */
-export const fieldTrailingClasses = "inline-flex min-h-11 min-w-11 -my-px items-center justify-center overflow-hidden px-3";
+export const fieldTrailingClasses =
+  "inline-flex min-h-11 min-w-11 -my-px items-center justify-center overflow-hidden px-3 " +
+  "bg-surface-raised text-surface-raised-fg";
 
 
 export const fieldHintClasses =

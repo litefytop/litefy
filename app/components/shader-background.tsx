@@ -89,7 +89,7 @@ void main() {
 }
 `;
 
-const COLOR_TOKENS = ["--surface", "--primary", "--primary-accent", "--info", "--accent"] as const;
+const COLOR_TOKENS = ["--surface", "--primary", "--primary-hover", "--info", "--hover"] as const;
 
 function compileShader(gl: WebGLRenderingContext, type: number, source: string) {
   const shader = gl.createShader(type);

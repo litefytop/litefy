@@ -34,8 +34,8 @@ const itemLayoutClasses =
 
 const groupItemClasses = cn(
   itemLayoutClasses,
-  "cursor-pointer text-foreground hover:bg-accent hover:text-accent-fg " +
-    "active:crush aria-pressed:bg-primary aria-pressed:text-primary-fg aria-pressed:hover:bg-primary-accent",
+  "cursor-pointer text-foreground hover:bg-hover hover:text-hover-fg " +
+    "active:crush aria-pressed:bg-primary aria-pressed:text-primary-fg aria-pressed:hover:bg-primary-hover",
 );
 const groupItemDisabledClasses = cn(
   itemLayoutClasses,

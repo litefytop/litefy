@@ -1,10 +1,13 @@
-﻿import * as React from "react";
+import * as React from "react";
 import type { LinksFunction, MetaFunction } from "react-router";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { AppearancePanel } from "../components/appearance-panel";
+import { CopySwatch, useTokenRaw } from "../components/copy-swatch";
+import { PaletteSection } from "../components/palette-section";
 import { StyleMenu } from "../components/style-select";
 import { SiteSkinProvider, useSiteSkin } from "@/components/site-skin";
 import { siteSkin } from "@/components/site-skin-bundle";
+import { findStyleTemplate } from "../lib/style-templates";
 import neoShowcaseHref from "./neo-showcase.css?url";
 import {
   ArrowLeft,
@@ -27,22 +30,15 @@ import { NavBar } from "@/ui/skins";export const links: LinksFunction = () => [
 ];
 export const meta: MetaFunction = () => [
   { title: "Neo-brutalist — Litefy UI" },
-  { name: "robots", content: "noindex" },
 ];
-// Display hexes of the scheme palette — the tokens live in ../ui/schemes/neo-brutalist/index.css;
-// keep them in sync. PRIMARY_N is the night primary sample; the other *_N constants are fixed law-card colors.
-const PINK = "#e60076"; // pink-600 — nearest to the founding #ff006e
-const GREEN = "#bbf451"; // lime-300 — nearest to the founding #ccff00
-const YELLOW = "#ffdf20"; // yellow-300 — nearest to the founding #ffff00
-const DANGER = "#a3004c"; // pink-800
-const INFO = "#005f78"; // cyan-800
-const WARNING = "#973c00"; // amber-800
-const SUCCESS = "#3c6300"; // lime-800
+// Fixed law-card demo colors only — not scheme palette values. Swatches and
+// contrast pairs read the live tokens from ../ui/schemes/neo-brutalist/index.css.
+const GREEN = "#bbf451"; // SectionHead hover on the dark laws band
 const PINK_N = "#f6339a"; // pink-500
-const PRIMARY_N = GREEN;
 const GREEN_N = "#7ccf00"; // lime-500
 const CYAN_N = "#00b8db"; // cyan-500
 const ORANGE_N = "#ff6900"; // orange-500
+const tpl = findStyleTemplate("neo-brutalist");
 const SECTION = "scroll-mt-16 border-b-4 border-border px-2 py-8 md:px-4 md:py-12";
 const HEADLINE = "typo-h1 uppercase";
 const EYEBROW = "mb-2 block typo-overline";
@@ -55,6 +51,7 @@ const COPY: Record<
     nav: string[];
     navMore: string;
     home: string;
+    copied: string;
     docs: string;
     hero: {
       badge: string;
@@ -63,12 +60,14 @@ const COPY: Record<
       cta1: string;
       cta2: string;
       stats: [string, string][];
+      ramp: string;
+      rampDesc: string;
     };
     palette: {
       eyebrow: string;
       title: string;
       lead: string;
-      swatches: { name: string; hex: string; role: string; color: string }[];
+      swatches: { token: string; role: string }[];
       pairs: { label: string; fg: string; bg: string }[];
     };
     laws: {
@@ -96,6 +95,7 @@ const COPY: Record<
     nav: ["Palette", "Laws", "Type", "Rules"],
     navMore: "Navigate",
     home: "Home",
+    copied: "Copied",
     docs: "Docs",
     hero: {
       badge: "Design System Showcase",
@@ -106,29 +106,32 @@ const COPY: Record<
       stats: [
         ["0px", "BORDER RADIUS"],
         ["4px", "BORDER WIDTH"],
-        ["8px", "SHADOW OFFSET"],
-        ["7", "COLOUR TOKENS"],
+        ["4px", "SHADOW OFFSET"],
+        ["2", "LIVE RAMPS"],
       ],
+      ramp: "Live ramps",
+      rampDesc:
+        "Brand and hover fills ride switchable ramps — strokes, shadows and the canvas stay locked. Pick one, every swatch below repaints.",
     },
     palette: {
       eyebrow: "// Color System",
       title: "PALETTE",
-      lead: "Black and white as the structural foundation. Three fill hues on a day/night ladder, four semantic stops for status. No pastels. No gradients. No neutral grays.",
+      lead: "Black strokes and a paper canvas are the fixed skeleton. Brand and hover fills ride switchable ramps; four semantic families keep their paired text. No pastels, no gradients — pick a ramp above and every swatch repaints.",
       swatches: [
-        { name: "Hot Pink", hex: "#e60076", role: "CTA / Selected", color: PINK },
-        { name: "Acid Green", hex: "#bbf451", role: "Hero / Headers / Sidebar", color: GREEN },
-        { name: "Bright Yellow", hex: "#ffdf20", role: "Hover / Focus", color: YELLOW },
-        { name: "Danger Pink", hex: "#a3004c", role: "Danger text", color: DANGER },
-        { name: "Info Cyan", hex: "#005f78", role: "Info text", color: INFO },
-        { name: "Warn Amber", hex: "#973c00", role: "Warning text", color: WARNING },
-        { name: "OK Lime", hex: "#3c6300", role: "Success text", color: SUCCESS },
-        { name: "Pure Black", hex: "#000000", role: "Borders / Text", color: "#000000" },
+        { token: "--primary", role: "CTA / Selected" },
+        { token: "--primary-hover", role: "CTA pressed" },
+        { token: "--surface", role: "Hero / Headers" },
+        { token: "--hover", role: "Hover / Focus" },
+        { token: "--danger", role: "Danger fill" },
+        { token: "--info", role: "Info fill" },
+        { token: "--success", role: "Success fill" },
+        { token: "--warning", role: "Warning fill" },
       ],
       pairs: [
-        { label: "WHITE ON PINK · DAY", fg: "#ffffff", bg: PINK },
-        { label: "BLACK ON GREEN · NIGHT", fg: "#1a1a1a", bg: PRIMARY_N },
-        { label: "BLACK ON GREEN", fg: "#000000", bg: GREEN },
-        { label: "BLACK ON YELLOW", fg: "#000000", bg: YELLOW },
+        { label: "BRAND TEXT ON BRAND", fg: "--primary-fg", bg: "--primary" },
+        { label: "SURFACE TEXT ON SURFACE", fg: "--surface-fg", bg: "--surface" },
+        { label: "ACCENT TEXT ON ACCENT", fg: "--hover-fg", bg: "--hover" },
+        { label: "BODY ON CANVAS", fg: "--foreground", bg: "--background" },
       ],
     },
     laws: {
@@ -148,7 +151,7 @@ const COPY: Record<
           tag: "Rule 02 — Brutal Snap",
           color: GREEN_N,
           dark: false,
-          code: "bg-background hover:bg-accent hover:text-accent-fg transition-[box-shadow,translate] duration-150 ease-out",
+          code: "bg-background hover:bg-hover hover:text-hover-fg transition-[box-shadow,translate] duration-150 ease-out",
           desc: "Instant hard-cut background switch on hover. NO gradients, NO opacity fade. Sharp instantaneous snap.",
           demo: "HOVER ME",
         },
@@ -164,16 +167,16 @@ const COPY: Record<
           tag: "Rule 04 — Heavy Hover",
           color: ORANGE_N,
           dark: false,
-          code: "shadow-[8px_8px_0_0_var(--color-background)] hover:shadow-[12px_12px_0_0_var(--color-primary)] hover:bg-accent hover:text-accent-fg",
+          code: "shadow-[8px_8px_0_0_var(--color-background)] hover:shadow-[12px_12px_0_0_var(--color-primary)] hover:bg-hover hover:text-hover-fg",
           desc: "Cards on hover: shadow grows one notch (8 → 12) AND switches to pink. Background snaps. Physical impact.",
           demo: "",
         },
       ],
       crushNote: "shadow-8px → active translate is exactly 8px",
-      snapNote: "Background snaps from white to acid green — no fade",
+      snapNote: "Background snaps from canvas to the hover ramp — no fade",
       cardTitle: "Project Card",
-      cardBody: "Hover — shadow goes pink + BG snaps",
-      cardNote: "Shadow grows 8px → 12px and switches from white to var(--color-primary)",
+      cardBody: "Hover — shadow takes the brand ramp + BG snaps",
+      cardNote: "Shadow grows 8px → 12px and switches from canvas to var(--color-primary)",
       spring: "Soft spring (forbidden here)",
       brutal: "Brutal ease-out 150ms",
       note: "Hover a track — the snap against the bounce",
@@ -201,12 +204,12 @@ const COPY: Record<
     rules: {
       eyebrow: "// Visual traits",
       title: "DESIGN RULES",
-      lead: "Six visual traits: thick black borders, blocky construction, stamped shadows, clashing accents, flat surfaces, raw anti-polish — each a token or attribute the scheme enforces.",
+      lead: "Six visual traits: thick black borders, blocky construction, stamped shadows, clashing hovers, flat surfaces, raw anti-polish — each a token or attribute the scheme enforces.",
       principles: [
         { n: "01", title: "BLACK STROKE", body: "Thick pure-black strokes are the structural grammar: they separate panels, controls and colour blocks, and the boundary itself is the graphic statement — the page reads as a set of placed objects." },
         { n: "02", title: "BOXY BUILD", body: "Corners stay square; components keep blunt, heavy silhouettes. Inputs, cards and buttons occupy a definite area instead of melting into the surface — mechanical and declarative, never soft." },
         { n: "03", title: "STAMPED SHADOW", body: "Shadows are hard-edged, flat and clearly offset, like a second solid shape stamped slightly out of register. Depth comes from consistent offset direction, never from darkening." },
-        { n: "04", title: "CLASHING ACCENTS", body: "Hot pink, acid lime and burnt amber hit a bright flat canvas to interrupt, signal and charge. Black strokes keep the collisions legible; colour carries a duty and never fills blank space." },
+        { n: "04", title: "CLASHING ACCENTS", body: "The brand ramp hits a bright flat canvas to interrupt, signal and charge; the canvas, strokes and the yellow hover flood stay fixed. Black strokes keep the collisions legible; colour carries a duty and never fills blank space." },
         { n: "05", title: "FLAT SURFACE", body: "No gradients, no glass translucency, no soft shading. A surface is a flat colour field; hierarchy rides on stroke, position, scale and contrast — a panel is a panel." },
         { n: "06", title: "DELIBERATE ROUGHNESS", body: "Where product design goes quiet, it goes loud; where polish tries to hide, it shows its construction. Rough is not random: alignment, copy, contrast and hierarchy stay disciplined." },
       ],
@@ -217,7 +220,7 @@ const COPY: Record<
         "shadow-brutal-4 / hover:shadow-brutal-6 — hard offset shadow, zero blur",
         "rounded-none — zero border radius always",
         "font-black for headings, sans for body",
-        "hover:bg-accent hover:text-accent-fg — hard instant colour snap",
+        "hover:bg-hover hover:text-hover-fg — hard instant colour snap",
         "active:translate-x-2 active:translate-y-2 active:shadow-none — crushing press",
         "hover:shadow-[6px_6px_0_0_var(--color-background)] — hover only deepens the shadow, without displacement",
         "transition-[box-shadow,translate] duration-150 ease-out — fast, brutal timing",
@@ -259,6 +262,7 @@ const COPY: Record<
     nav: ["色板", "法则", "文字", "规则"],
     navMore: "导航",
     home: "主页",
+    copied: "已复制",
     docs: "文档",
     hero: {
       badge: "设计系统示例",
@@ -269,29 +273,31 @@ const COPY: Record<
       stats: [
         ["0px", "圆角半径"],
         ["4px", "描边宽度"],
-        ["8px", "阴影偏移"],
-        ["7", "彩色令牌"],
+        ["4px", "阴影偏移"],
+        ["2", "实时色阶"],
       ],
+      ramp: "实时色阶",
+      rampDesc: "品牌与悬停填充走可切换的色阶——描边、阴影与画布锁定不变。选一档，下方色卡全部重绘。",
     },
     palette: {
       eyebrow: "// 色彩系统",
       title: "色板",
-      lead: "黑白承担结构。三色填充走日夜阶梯，四枚语义档承担状态。不用粉彩、不用渐变、不用中性灰。",
+      lead: "黑描边与纸色画布是锁定的骨架。品牌与悬停填充走可切换的色阶；四族语义色保留各自的配对文字。不用粉彩、不用渐变——上方选一档，色卡全部重绘。",
       swatches: [
-        { name: "野兽粉", hex: "#e60076", role: "CTA / 选中", color: PINK },
-        { name: "酸性绿", hex: "#bbf451", role: "Hero / 表头 / 侧栏", color: GREEN },
-        { name: "亮黄", hex: "#ffdf20", role: "悬停 / 聚焦", color: YELLOW },
-        { name: "危险粉", hex: "#a3004c", role: "危险文字", color: DANGER },
-        { name: "信息青", hex: "#005f78", role: "信息文字", color: INFO },
-        { name: "警示琥珀", hex: "#973c00", role: "警示文字", color: WARNING },
-        { name: "成功绿", hex: "#3c6300", role: "成功文字", color: SUCCESS },
-        { name: "纯黑", hex: "#000000", role: "描边 / 文字", color: "#000000" },
+        { token: "--primary", role: "CTA / 选中" },
+        { token: "--primary-hover", role: "品牌按压" },
+        { token: "--surface", role: "Hero / 表头" },
+        { token: "--hover", role: "悬停 / 聚焦" },
+        { token: "--danger", role: "危险填充" },
+        { token: "--info", role: "信息填充" },
+        { token: "--success", role: "成功填充" },
+        { token: "--warning", role: "警示填充" },
       ],
       pairs: [
-        { label: "白压粉 · 日", fg: "#ffffff", bg: PINK },
-        { label: "黑压绿 · 夜", fg: "#1a1a1a", bg: PRIMARY_N },
-        { label: "黑压绿", fg: "#000000", bg: GREEN },
-        { label: "黑压黄", fg: "#000000", bg: YELLOW },
+        { label: "品牌文字 压 品牌色", fg: "--primary-fg", bg: "--primary" },
+        { label: "表面文字 压 表面色", fg: "--surface-fg", bg: "--surface" },
+        { label: "强调文字 压 强调色", fg: "--hover-fg", bg: "--hover" },
+        { label: "正文 压 画布", fg: "--foreground", bg: "--background" },
       ],
     },
     laws: {
@@ -311,7 +317,7 @@ const COPY: Record<
           tag: "法则 02 — 野兽硬切",
           color: GREEN_N,
           dark: false,
-          code: "bg-background hover:bg-accent hover:text-accent-fg transition-[box-shadow,translate] duration-150 ease-out",
+          code: "bg-background hover:bg-hover hover:text-hover-fg transition-[box-shadow,translate] duration-150 ease-out",
           desc: "悬停背景色瞬间硬切。不用渐变、不用透明度淡出，切换就是切换。",
           demo: "悬停我",
         },
@@ -327,16 +333,16 @@ const COPY: Record<
           tag: "法则 04 — 重磅悬停",
           color: ORANGE_N,
           dark: false,
-          code: "shadow-[8px_8px_0_0_var(--color-background)] hover:shadow-[12px_12px_0_0_var(--color-primary)] hover:bg-accent hover:text-accent-fg",
+          code: "shadow-[8px_8px_0_0_var(--color-background)] hover:shadow-[12px_12px_0_0_var(--color-primary)] hover:bg-hover hover:text-hover-fg",
           desc: "卡片悬停：阴影升一档（8 → 12）并换成粉色。背景色硬切。物理冲击。",
           demo: "",
         },
       ],
       crushNote: "阴影 8px → 按下位移正好 8px",
-      snapNote: "背景色从白瞬间硬切到酸性绿——没有淡入",
+      snapNote: "背景色从画布瞬间硬切到悬停色阶——没有淡入",
       cardTitle: "项目卡片",
-      cardBody: "悬停——阴影转粉 + 背景色硬切",
-      cardNote: "悬停时阴影 8px → 12px，颜色从白换成 var(--color-primary)",
+      cardBody: "悬停——阴影取品牌色阶 + 背景色硬切",
+      cardNote: "悬停时阴影 8px → 12px，颜色从画布换成 var(--color-primary)",
       spring: "柔和弹簧（此处禁止）",
       brutal: "野兽 ease-out 150ms",
       note: "指针划过轨道——感受硬切与回弹的差别",
@@ -369,7 +375,7 @@ const COPY: Record<
         { n: "01", title: "黑色描边", body: "粗壮的纯黑描边是结构语法：它分开面板、控件与色块，边界本身就是图形声明，页面读起来像一组被摆放好的物体。" },
         { n: "02", title: "方正构造", body: "转角保持方正，组件保留钝重的块状轮廓。输入区、卡片、按钮明确占据一块区域，不融进周围表面——机械感与宣告感，不是柔软。" },
         { n: "03", title: "盖章式投影", body: "投影硬边、平涂、明显错位，像第二个实心形状没对准就盖在主体下方。不靠渐暗描绘纵深，靠偏移方向的一致性建立图形关系。" },
-        { n: "04", title: "冲突强调色", body: "电黄、亮粉、青蓝、酸柠撞在明亮的平涂画布上，为的是打断、信号与情绪电压。黑色描边让碰撞保持可读；色彩承担职责，不填满空白。" },
+        { n: "04", title: "冲突强调色", body: "品牌与悬停色阶撞在明亮的平涂画布上，为的是打断、信号与情绪电压；画布与描边固定不动。黑色描边让碰撞保持可读；色彩承担职责，不填满空白。" },
         { n: "05", title: "平面表面", body: "去除渐变、玻璃半透明与柔和明暗塑形。表面就是平整色域，层级靠描边、位置、尺度与对比建立——面板就是面板。" },
         { n: "06", title: "刻意粗粝", body: "别人趋于安静，它选高声量；精修试图隐身，它让构造痕迹可见。粗粝不等于随意：对齐、文案、对比与层级仍然有纪律。" },
       ],
@@ -380,7 +386,7 @@ const COPY: Record<
         "shadow-brutal-4 / hover:shadow-brutal-6——硬边位移阴影，模糊半径 0",
         "rounded-none——永远零圆角",
         "标题 font-black，正文 sans",
-        "hover:bg-accent hover:text-accent-fg——背景色瞬间硬切",
+        "hover:bg-hover hover:text-hover-fg——背景色瞬间硬切",
         "active:translate-x-2 active:translate-y-2 active:shadow-none——碾压按压",
         "hover:shadow-[6px_6px_0_0_var(--color-background)]——悬停只增重，不位移",
         "transition-[box-shadow,translate] duration-150 ease-out——快、狠、准",
@@ -427,7 +433,7 @@ export default function NeoShowcasePage() {
         <SiteHeader t={t} lang={lang === "zh" ? "zh" : "en"} />
         <main>
           <Hero t={t} lang={lang === "zh" ? "zh" : "en"} />
-          <PaletteSection t={t} />
+          <PaletteWall t={t} />
           <LawsSection t={t} />
           <TypeSection t={t} />
           <RulesSection t={t} />
@@ -454,16 +460,17 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b-4 border-border bg-background">
       <div className="mx-auto flex h-14 max-w-288 items-center gap-1 px-2 md:h-16 md:gap-2 md:px-4">
-        <Link to="/" className="flex max-sm:hidden items-center gap-0 border-2 border-border">
+        <Link to="/" className="flex shrink-0 items-center gap-0 border-2 border-border">
           <span className="bg-foreground px-1.5 py-1 text-sm font-black uppercase tracking-widest text-background md:text-base">
             {t.brand[0]}
           </span>
-          <span className="bg-primary px-1.5 py-1 text-sm font-black uppercase tracking-widest text-primary-fg md:text-base">
+          <span className="max-sm:hidden bg-primary px-1.5 py-1 text-sm font-black uppercase tracking-widest text-primary-fg md:text-base">
             {t.brand[1]}
           </span>
         </Link>
         <NavBar
-          className="gap-0 divide-x-2 divide-border border-2 border-border"
+          className="neo-nav-fit gap-0 divide-x-2 divide-border border-2 border-border"
+          styles={{ root: { gap: 0 } }}
           items={NAV_ANCHORS.map((id, i) => ({ id, label: t.nav[i] }))}
           getKey={(item) => item.id}
           more={t.navMore}
@@ -528,6 +535,11 @@ function Hero({ t, lang }: { t: T; lang: Lang }) {
           </span>
         </h1>
         <p className={`mb-4 max-w-168 ${LEAD} text-surface-fg`}>{t.hero.lead}</p>
+        <div className="mb-6 border-4 border-foreground bg-background p-3 text-foreground">
+          <h2 className="mb-1 text-sm font-black uppercase tracking-widest">{t.hero.ramp}</h2>
+          <p className="mb-3 font-mono text-xs leading-relaxed">{t.hero.rampDesc}</p>
+          <PaletteSection palettes={tpl?.palettes ?? []} lang={lang} />
+        </div>
         <div className="mb-6 flex flex-col gap-2 sm:flex-row">
           <Link to={`/neo/${lang}/docs/overview`} className={buttonVariants.primary}>
             {t.hero.cta1}
@@ -556,11 +568,11 @@ function Hero({ t, lang }: { t: T; lang: Lang }) {
     </section>
   );
 }
-function SectionHead({ eyebrow, title, lead, accent, dark }: { eyebrow: string; title: string; lead: string; accent: string; dark?: boolean }) {
+function SectionHead({ eyebrow, title, lead, hover, dark }: { eyebrow: string; title: string; lead: string; hover: string; dark?: boolean }) {
   return (
     <>
       <div className="mb-1">
-        <span className={`${EYEBROW}`} style={{ color: dark ? undefined : accent }}>
+        <span className={`${EYEBROW}`} style={{ color: dark ? undefined : hover }}>
           {eyebrow}
         </span>
         <h2 className={`${HEADLINE} mb-1 ${dark ? "text-background" : "text-foreground"}`}>
@@ -575,7 +587,12 @@ function SectionHead({ eyebrow, title, lead, accent, dark }: { eyebrow: string; 
     </>
   );
 }
-function PaletteSection({ t }: { t: T }) {
+function PaletteWall({ t }: { t: T }) {
+  const tokens = React.useMemo(
+    () => [...t.palette.swatches, ...t.palette.pairs.flatMap((p) => [{ token: p.fg }, { token: p.bg }])],
+    [t],
+  );
+  const raws = useTokenRaw(tokens);
   return (
     <section id="palette" className={SECTION}>
       <div className="mx-auto max-w-288">
@@ -583,23 +600,24 @@ function PaletteSection({ t }: { t: T }) {
           eyebrow={t.palette.eyebrow}
           title={t.palette.title}
           lead={t.palette.lead}
-          accent="var(--color-primary)"
+          hover="var(--color-primary)"
         />
         <div className="mb-4 grid grid-cols-2 border-4 border-border md:grid-cols-3 lg:grid-cols-6">
           {t.palette.swatches.map((s, i) => (
-            <div
-              key={s.hex}
-              className={`group cursor-pointer border-border ${i % 2 === 0 ? "max-lg:border-r-4" : ""} ${i < 6 ? "max-lg:border-b-4" : ""} ${(i < 5 || i === 6) ? "lg:border-r-4" : ""}`}
+            <CopySwatch
+              key={s.token}
+              value={raws[s.token] ?? ""}
+              copiedLabel={t.copied}
+              className={`border-border ${i % 2 === 0 ? "max-lg:border-r-4" : ""} ${i < 6 ? "max-lg:border-b-4" : ""} ${(i < 5 || i === 6) ? "lg:border-r-4" : ""}`}
             >
-              <div className="h-24 md:h-32" style={{ backgroundColor: s.color }} />
-              <div className="bg-background p-1.5">
-                <div className="text-xs font-black uppercase">{s.name}</div>
-                <div className="font-mono text-xs text-foreground">{s.hex}</div>
-                <div className="mt-0.5 inline-block border-2 border-border px-0.75 py-0.25 text-xs font-black uppercase">
+              <span aria-hidden="true" className="block h-24 md:h-32" style={{ backgroundColor: `var(${s.token})` }} />
+              <span className="block bg-background p-1.5">
+                <span className="block font-mono text-xs text-foreground">{s.token}</span>
+                <span className="mt-0.5 inline-block border-2 border-border px-0.75 py-0.25 text-xs font-black uppercase">
                   {s.role}
-                </div>
-              </div>
-            </div>
+                </span>
+              </span>
+            </CopySwatch>
           ))}
         </div>
         <div className="grid grid-cols-1 gap-0 border-4 border-border md:grid-cols-4">
@@ -607,7 +625,7 @@ function PaletteSection({ t }: { t: T }) {
             <div
               key={p.label}
               className={`flex flex-col gap-1 p-3 md:p-4 ${i < 3 ? "border-border md:border-r-4" : ""} ${i < 3 ? "max-md:border-b-4" : ""}`}
-              style={{ backgroundColor: p.bg, color: p.fg }}
+              style={{ backgroundColor: `var(${p.bg})`, color: `var(${p.fg})` }}
             >
               <div className="text-2xl leading-none font-black uppercase md:text-3xl">Aa</div>
               <div className="font-mono text-xs font-bold tracking-widest uppercase">{p.label}</div>
@@ -623,7 +641,7 @@ function LawsSection({ t }: { t: T }) {
   return (
     <section id="animation" className="border-b-4 border-border bg-foreground px-2 py-8 text-background md:px-4 md:py-12">
       <div className="mx-auto max-w-288">
-        <SectionHead eyebrow={l.eyebrow} title={l.title} lead={l.lead} accent={GREEN} dark />
+        <SectionHead eyebrow={l.eyebrow} title={l.title} lead={l.lead} hover={GREEN} dark />
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {l.rules.map((rule, i) => (
             <div key={rule.tag} className="h-full">
@@ -652,7 +670,7 @@ function LawsSection({ t }: { t: T }) {
                 ) : i === 1 ? (
                   <div className="flex items-center justify-center border-2 border-background/20 bg-background/5 py-3">
                     <div className="text-center">
-                      <div className="mb-2 inline-block cursor-pointer border-4 border-background bg-background px-4 py-2 text-base font-black uppercase tracking-wider text-foreground shadow-[8px_8px_0_0_var(--color-surface)] hover:bg-accent hover:text-accent-fg hover:shadow-[12px_12px_0_0_var(--color-surface)] active:translate-x-2 active:translate-y-2 active:shadow-none transition-[box-shadow,translate] duration-150 ease-out">
+                      <div className="mb-2 inline-block cursor-pointer border-4 border-background bg-background px-4 py-2 text-base font-black uppercase tracking-wider text-foreground shadow-[8px_8px_0_0_var(--color-surface)] hover:bg-hover hover:text-hover-fg hover:shadow-[12px_12px_0_0_var(--color-surface)] active:translate-x-2 active:translate-y-2 active:shadow-none transition-[box-shadow,translate] duration-150 ease-out">
                         {rule.demo}
                       </div>
                       <p className="font-mono text-xs text-background/60 uppercase">{l.snapNote}</p>
@@ -663,7 +681,7 @@ function LawsSection({ t }: { t: T }) {
                     <div className="mb-2.5">
                       <span className="mb-1 block font-mono text-xs text-background/70 uppercase">{l.brutal}</span>
                       <div className="group relative h-8 overflow-hidden border-2 border-background/20 bg-background/10">
-                        <div className="absolute top-0 bottom-0 left-0 w-full -translate-x-full border-r-2 border-background bg-accent transition-transform duration-150 ease-out group-hover:translate-x-0" />
+                        <div className="absolute top-0 bottom-0 left-0 w-full -translate-x-full border-r-2 border-background bg-hover transition-transform duration-150 ease-out group-hover:translate-x-0" />
                       </div>
                     </div>
                     <div>
@@ -677,7 +695,7 @@ function LawsSection({ t }: { t: T }) {
                 ) : (
                   <div className="flex items-center justify-center border-2 border-background/20 bg-background/5 py-3">
                     <div className="w-full px-2 text-center">
-                      <div className="mb-2 cursor-pointer border-4 border-background bg-background p-2.5 text-left text-foreground shadow-[8px_8px_0_0_var(--color-background)] transition-[box-shadow,translate] duration-150 ease-out hover:bg-accent hover:text-accent-fg hover:shadow-[12px_12px_0_0_var(--color-primary)]">
+                      <div className="mb-2 cursor-pointer border-4 border-background bg-background p-2.5 text-left text-foreground shadow-[8px_8px_0_0_var(--color-background)] transition-[box-shadow,translate] duration-150 ease-out hover:bg-hover hover:text-hover-fg hover:shadow-[12px_12px_0_0_var(--color-primary)]">
                         <div className="mb-0.5 text-sm font-black uppercase">{l.cardTitle}</div>
                         <div className="font-mono text-xs opacity-60">{l.cardBody}</div>
                       </div>
@@ -731,7 +749,7 @@ function TypeSection({ t }: { t: T }) {
   return (
     <section id="type" className={`${SECTION} bg-background`}>
       <div className="mx-auto max-w-288">
-        <SectionHead eyebrow={ty.eyebrow} title={ty.title} lead={ty.lead} accent="var(--color-primary)" />
+        <SectionHead eyebrow={ty.eyebrow} title={ty.title} lead={ty.lead} hover="var(--color-primary)" />
         <div className="mb-4 grid grid-cols-1 border-4 border-border md:grid-cols-2">
           <div className="border-border p-3 md:border-r-4 md:p-5">
             <p className="mb-3 border-b-2 border-border pb-1 typo-overline">{ty.ladder}</p>
@@ -782,7 +800,7 @@ function RulesSection({ t }: { t: T }) {
   return (
     <section id="rules" className={`${SECTION} bg-background`}>
       <div className="mx-auto max-w-288">
-        <SectionHead eyebrow={r.eyebrow} title={r.title} lead={r.lead} accent="var(--color-primary)" />
+        <SectionHead eyebrow={r.eyebrow} title={r.title} lead={r.lead} hover="var(--color-primary)" />
         <div className="mb-4 grid grid-cols-1 gap-0 border-4 border-border md:grid-cols-3">
           {r.principles.map((p, i) => (
             <div
@@ -891,9 +909,9 @@ function SiteFooter({ t, lang }: { t: T; lang: Lang }) {
   return (
     <footer className="border-t-0 bg-foreground text-background">
       <div className="flex h-3">
-        <div className="flex-1" style={{ backgroundColor: PINK }} />
-        <div className="flex-1" style={{ backgroundColor: GREEN }} />
-        <div className="flex-1" style={{ backgroundColor: YELLOW }} />
+        <div className="flex-1" style={{ backgroundColor: "var(--primary)" }} />
+        <div className="flex-1" style={{ backgroundColor: "var(--surface)" }} />
+        <div className="flex-1" style={{ backgroundColor: "var(--hover)" }} />
       </div>
       <div className="mx-auto max-w-288 px-2 pt-6 pb-5 md:px-4 md:pt-8 md:pb-7">
         <div className="mb-6 flex flex-col items-start justify-between gap-5 border-b-4 border-background/20 pb-6 md:flex-row">
@@ -908,11 +926,11 @@ function SiteFooter({ t, lang }: { t: T; lang: Lang }) {
             </div>
             <p className="font-mono text-sm leading-relaxed text-background/60">{t.footer.desc}</p>
             <div className="flex gap-1">
-              {[PINK, GREEN, YELLOW].map((color) => (
+              {["--primary", "--surface", "--hover"].map((token) => (
                 <div
-                  key={color}
+                  key={token}
                   className="size-5 border-2 border-background"
-                  style={{ backgroundColor: color }}
+                  style={{ backgroundColor: `var(${token})` }}
                 />
               ))}
             </div>

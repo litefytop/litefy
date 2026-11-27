@@ -9,69 +9,47 @@ description: Virtual-focus keyboard wiring for a Picker panel — the input keep
 
 ## Usage
 
-A combobox hook for virtual-focus panels: arrow keys move the highlight, `Enter` selects.
+Virtual-focus keyboard wiring for a Picker panel: the input keeps focus while arrow keys move the highlighted item — pass `handleKeyDown` to the Picker's `onKeyDown` and `highlightIndex` to the List.
 
 ```tsx
-import { List, Picker, useCombobox } from "@/ui";
+import { useCombobox } from "@/ui";
 
-function CountryPicker() {
-  const [open, setOpen] = useState(false);
-  const [text, setText] = useState("");
-  const filtered = countries.filter((c) => c.toLowerCase().includes(text.toLowerCase()));
-
-  const { highlightIndex, setHighlightIndex, handleKeyDown, reset } = useCombobox({
+function Picker({ open }: { open: boolean }) {
+  const combobox = useCombobox({
     open,
     items: filtered,
-    onSelect: (item) => {
-      setText(item);
-      setOpen(false);
-      reset();
-    },
+    onSelect: (item) => select(item),
   });
 
   return (
-    <Picker
-      open={open}
-      onOpenChange={(next) => {
-        setOpen(next);
-        if (!next) reset();
-      }}
-      value={text}
-      onValueChange={(next) => {
-        setText(next);
-        reset();
-      }}
-      onKeyDown={handleKeyDown}
-    >
-      <List
-        highlightIndex={highlightIndex}
-        onHighlightChange={setHighlightIndex}
-        items={filtered}
-        renderItem={(item) => item}
-      />
-    </Picker>
+    <>
+      <input onKeyDown={combobox.handleKeyDown} />
+      <List highlightIndex={combobox.highlightIndex} items={filtered} />
+    </>
   );
 }
 ```
 
 ## API Reference
 
-### Options (`UseComboboxOptions<T>`)
+### useCombobox
 
-| Option           | Type                                  | Description                                                          |
-| :--------------- | :------------------------------------ | :------------------------------------------------------------------- |
-| `open`           | `boolean`                             | Whether the Picker panel is open                                     |
-| `items`          | `T[]`                                 | The (already filtered) item list the highlight moves through         |
-| `isItemDisabled` | `(item: T) => boolean`                | Disabled items — skipped while highlighting and blocked from `Enter` |
-| `onSelect`       | `(item: T, index: number) => void`    | Fired when `Enter` is pressed on the highlighted item                |
+#### Options
 
-### Returns (`UseComboboxReturn<T>`)
+| Option           | Type                               | Description                                                          |
+| :--------------- | :--------------------------------- | :-------------------------------------------------------------------- |
+| `open`           | `boolean`                          | Whether the Picker panel is open                                      |
+| `items`          | `T[]`                              | The (already filtered) item list the highlight moves through           |
+| `isItemDisabled` | `(item: T) => boolean`             | Disabled items — skipped while highlighting and blocked from `Enter`   |
+| `onSelect`       | `(item: T, index: number) => void` | Fired when `Enter` is pressed on the highlighted item                  |
 
-| Member             | Type                                       | Description                                            |
-| :----------------- | :----------------------------------------- | :----------------------------------------------------- |
-| `highlightIndex`   | `number \| null`                           | The current highlight index (`null` before the first `ArrowDown`)             |
-| `setHighlightIndex`| `React.Dispatch<SetStateAction<number \| null>>` | Pass straight to List's `highlightIndex` / `onHighlightChange` |
-| `handleKeyDown`    | `(e: React.KeyboardEvent<HTMLInputElement>) => void` | Wire to Picker's `onKeyDown`                    |
-| `reset`            | `() => void`                               | Clears the highlight (call when the panel closes or the text changes)                     |
+#### Returns
 
-When the panel is built from **real focusable controls** (grids, forms, etc.), use [`usePanelFocus`](/en/docs/utils/use-panel-focus) instead.
+| Member              | Type                                                | Description                                                    |
+| :------------------ | :---------------------------------------------------- | :--------------------------------------------------------------- |
+| `highlightIndex`    | `number \| null`                                      | The current highlight index (`null` before the first `ArrowDown`) |
+| `setHighlightIndex` | `React.Dispatch<SetStateAction<number \| null>>`      | Pass straight to List's `highlightIndex` / `onHighlightChange`    |
+| `handleKeyDown`     | `(e: React.KeyboardEvent<HTMLInputElement>) => void`  | Wire to Picker's `onKeyDown`                                      |
+| `reset`             | `() => void`                                          | Clears the highlight (call when the panel closes or the text changes) |
+
+When the panel is built from real focusable controls (grids, forms, etc.), use [usePanelFocus](/en/docs/utils/use-panel-focus) instead.

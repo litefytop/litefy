@@ -9,28 +9,20 @@ description: Scroll-driven paging for local data — grows the visible slice as 
 
 ## Usage
 
-Local-data paging hook: the next page loads automatically as the sentinel enters the viewport.
+Scroll-driven paging for local data: attach `sentinelRef` to the element after the list and the visible slice grows automatically as the sentinel approaches the viewport.
 
 ```tsx
 import { useLoadMore } from "@/ui";
 
-function PhotoFeed({ photos }: { photos: Photo[] }) {
-  const { visibleCount, hasMore, loadMore, sentinelRef } = useLoadMore({
-    total: photos.length,
-    pageSize: 12,
-  });
-  const visible = photos.slice(0, visibleCount);
+function Feed({ items }: { items: Item[] }) {
+  const { visibleCount, hasMore, sentinelRef } = useLoadMore({ total: items.length });
 
   return (
     <>
-      {visible.map((photo) => (
-        <PhotoCard key={photo.id} photo={photo} />
+      {items.slice(0, visibleCount).map((item) => (
+        <Card key={item.id} item={item} />
       ))}
-      {hasMore ? (
-        <div ref={sentinelRef} aria-hidden style={{ height: "1px" }} />
-      ) : (
-        <p>All {photos.length} loaded</p>
-      )}
+      {hasMore && <div ref={sentinelRef} />}
     </>
   );
 }
@@ -38,23 +30,25 @@ function PhotoFeed({ photos }: { photos: Photo[] }) {
 
 ## API Reference
 
-### Options (`UseLoadMoreOptions`)
+### useLoadMore
 
-| Option         | Type                                        | Description                                                                                              |
-| :------------- | :------------------------------------------ | :------------------------------------------------------------------------------------------------------- |
-| `total`        | `number`                                    | Total number of items in the local dataset                                                               |
-| `pageSize`     | `number`                                    | Items revealed per step, defaults to `12`                                                                |
-| `initialCount` | `number`                                    | Initial visible count, defaults to `pageSize`                                                            |
-| `onLoadMore`   | `(visibleCount: number) => void`            | Called after the visible count grows                                                                     |
-| `rootMargin`   | `string`                                    | Distance from the root element at which the sentinel triggers, defaults to `"400px"`                     |
-| `enabled`      | `boolean`                                   | Set to `false` to pause automatic loading (call `loadMore` manually instead), defaults to `true`         |
-| `root`         | `React.RefObject<HTMLElement \| null>`      | Observation root; pass a scrollable element to scope loading to an inner container, defaults to viewport |
+#### Options
 
-### Returns (`UseLoadMoreReturn`)
+| Option         | Type                                   | Description                                                                                              |
+| :------------- | :------------------------------------- | :-------------------------------------------------------------------------------------------------------- |
+| `total`        | `number`                               | Total number of items in the local dataset                                                                 |
+| `pageSize`     | `number`                               | Items revealed per step, defaults to `12`                                                                   |
+| `initialCount` | `number`                               | Initial visible count, defaults to `pageSize`                                                               |
+| `onLoadMore`   | `(visibleCount: number) => void`       | Called after the visible count grows                                                                        |
+| `rootMargin`   | `string`                               | Distance from the root element at which the sentinel triggers, defaults to `"400px"`                        |
+| `enabled`      | `boolean`                              | Set to `false` to pause automatic loading (call `loadMore` manually instead), defaults to `true`            |
+| `root`         | `React.RefObject<HTMLElement \| null>` | Observation root; pass a scrollable element to scope loading to an inner container, defaults to viewport    |
 
-| Member         | Type                                     | Description                                       |
-| :------------- | :--------------------------------------- | :------------------------------------------------ |
-| `visibleCount` | `number`                                 | How many items are currently visible — slice with `items.slice(0, visibleCount)` |
-| `hasMore`      | `boolean`                                | Whether unshown data remains                      |
-| `loadMore`     | `() => void`                             | Reveal the next page manually                     |
-| `sentinelRef`  | `React.RefCallback<HTMLElement>`         | Attach to the sentinel element placed after the list |
+#### Returns
+
+| Member         | Type                             | Description                                                       |
+| :------------- | :------------------------------- | :----------------------------------------------------------------- |
+| `visibleCount` | `number`                         | How many items are currently visible — slice with `items.slice(0, visibleCount)` |
+| `hasMore`      | `boolean`                        | Whether unshown data remains                                       |
+| `loadMore`     | `() => void`                     | Reveal the next page manually                                      |
+| `sentinelRef`  | `React.RefCallback<HTMLElement>` | Attach to the sentinel element placed after the list               |

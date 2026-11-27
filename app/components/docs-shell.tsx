@@ -427,7 +427,7 @@ export function DocsShell({
         id="main-content"
         tabIndex={-1}
         data-scroll-root=""
-        className="flex min-w-0 items-start gap-6 overflow-y-auto scroll-pt-6 px-4 pt-6 pb-6 md:px-6 lg:px-8 [grid-area:main]"
+        className="flex min-w-0 items-start overflow-y-auto scroll-pt-6 py-4 px-4 md:px-6 md:py-6 lg:px-8 xl:gap-6 [grid-area:main]"
       >
         {children}
         {toc.length > 0 && (

@@ -39,7 +39,6 @@ export interface TableClassNames {
 export interface TableProps<T> extends Omit<React.ComponentProps<"div">, "className" | "ref"> {
     data: T[];
     columns: TableColumn<T>[];
-    getKey?: (row: T, index: number) => React.Key;
     sort?: SortState<T> | null;
     onSortChange?: (sort: SortState<T>) => void;
     initialSortDirection?: SortDirection;
@@ -118,7 +117,7 @@ function CollapseCell({ content, title, className }: { content: React.ReactNode;
     }, [expanded]);
     return (<button type="button" ref={ref} className={className} data-expanded={expanded || undefined} title={truncated ? title : undefined} onClick={() => setExpanded(true)}>{content}</button>);
 }
-export function Table<T extends object>({ data, columns, getKey, sort: controlledSort, onSortChange, initialSortDirection = "asc", empty, caption, headExtra, selectable = false, rowKey, selected, defaultSelected = EMPTY_SELECTION, onSelectionChange, zebra = false, virtual = false, rowHeight = DEFAULT_ROW_HEIGHT, columnDrag = false, columnOrder, defaultColumnOrder = EMPTY_ORDER, onColumnsChange, dragHandleLabel = "Reorder column", loading, selectAllLabel = "Select all on this page", rowLabel = "Select this row", className, classNames, styles, ...props }: TableProps<T>) {
+export function Table<T extends object>({ data, columns, sort: controlledSort, onSortChange, initialSortDirection = "asc", empty, caption, headExtra, selectable = false, rowKey, selected, defaultSelected = EMPTY_SELECTION, onSelectionChange, zebra = false, virtual = false, rowHeight = DEFAULT_ROW_HEIGHT, columnDrag = false, columnOrder, defaultColumnOrder = EMPTY_ORDER, onColumnsChange, dragHandleLabel = "Reorder column", loading, selectAllLabel = "Select all on this page", rowLabel = "Select this row", className, classNames, styles, ...props }: TableProps<T>) {
     const isControlled = controlledSort !== undefined;
     const [internalSort, setInternalSort] = React.useState<SortState<T>>(null);
     const sort = isControlled ? (controlledSort ?? null) : internalSort;
@@ -143,8 +142,8 @@ export function Table<T extends object>({ data, columns, getKey, sort: controlle
     const [internalSelected, setInternalSelected] = React.useState<string[]>(defaultSelected);
     const selected$ = isSelectionControlled ? selected : internalSelected;
     const selectedSet = React.useMemo(() => new Set(selected$), [selected$]);
-    const keyOf = (row: T, index: number) => rowKey ? rowKey(row) : String(getKey?.(row, index) ?? index);
-    const pageKeys = React.useMemo(() => data.map((row, index) => (rowKey ? rowKey(row) : String(getKey?.(row, index) ?? index))), [data, rowKey, getKey]);
+    const keyOf = (row: T, index: number) => rowKey ? rowKey(row) : String(index);
+    const pageKeys = React.useMemo(() => data.map((row, index) => (rowKey ? rowKey(row) : String(index))), [data, rowKey]);
     const selectedOnPage = pageKeys.filter((key) => selectedSet.has(key)).length;
     const allSelected = data.length > 0 && selectedOnPage === data.length;
     const someSelected = selectedOnPage > 0 && !allSelected;
@@ -281,7 +280,6 @@ export function Table<T extends object>({ data, columns, getKey, sort: controlle
         return (<col key={column.key} className={classNames?.col} style={{ width }}/>);
     })}
     </colgroup>);
-    const rowKeyOf = (row: T, index: number) => (selectable && rowKey ? rowKey(row) : getKey?.(row, index) ?? index);
     return (<TableRoot {...props} className={className} style={{ ...styles?.wrapper }}>
       <TableHead className={classNames?.head} style={{ minWidth: scrollMinWidth }}>
         <TableBase className={classNames?.table} style={styles?.table}>
@@ -355,7 +353,7 @@ export function Table<T extends object>({ data, columns, getKey, sort: controlle
                     </tr>) : null}
                   {visibleRows.map((row, ri) => {
             const i = startIndex + ri;
-            return (<tr key={rowKeyOf(row, i)} className={classNames?.row} data-selectable={selectable || undefined} data-zebra={zebra && i % 2 === 1 ? "odd" : undefined} onClick={selectable ? (event) => handleRowClick(event, keyOf(row, i)) : undefined}>
+            return (<tr key={keyOf(row, i)} className={classNames?.row} data-selectable={selectable || undefined} data-zebra={zebra && i % 2 === 1 ? "odd" : undefined} onClick={selectable ? (event) => handleRowClick(event, keyOf(row, i)) : undefined}>
                   {allColumns.map((column, ci) => {
                 const isSelection = selectable && ci === 0;
                 const value = column.render ? column.render(row) : String(row[column.key] ?? "");
