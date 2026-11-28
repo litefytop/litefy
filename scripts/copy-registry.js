@@ -92,7 +92,7 @@ function scanBarrelImports(filePath, exportMap, selfBase) {
 
 async function generateRegistry() {
   const registry = {};
-  const counts = { component: 0, hook: 0, util: 0, css: 0, skin: 0 };
+  const counts = { component: 0, hook: 0, util: 0, css: 0, skin: 0, asset: 0 };
 
   const compDir = path.join(srcComponentDir, "components");
   const utilDir = path.join(srcComponentDir, "utils");
@@ -352,12 +352,37 @@ async function generateRegistry() {
     }
   }
 
+  /* AI-facing distribution assets (distribution/cli.md): the skill's frontmatter
+     description carries the always-visible version line, synced here from the
+     CLI package version at build time so the CDN copy is never a placeholder. */
+  const cliPkgJson = JSON.parse(readFileSync(path.resolve(__dirname, "../packages/cli/package.json"), "utf8"));
+  const skillPath = path.resolve(__dirname, "../packages/cli/skill/SKILL.md");
+  if (existsSync(skillPath)) {
+    const skillSource = readFileSync(skillPath, "utf8");
+    const synced = skillSource.replace(/Litefy UI v\d+\.\d+\.\d+/u, `Litefy UI v${cliPkgJson.version}`);
+    if (synced !== skillSource) await fsp.writeFile(skillPath, synced);
+    registry["ai/skill"] = {
+      type: "asset",
+      url: "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/packages/cli/skill/SKILL.md",
+      installAs: "SKILL.md",
+    };
+    counts.asset += 1;
+  }
+  const changelogPath = path.resolve(__dirname, "../packages/cli/CHANGELOG.md");
+  if (existsSync(changelogPath)) {
+    registry["ai/changelog"] = {
+      type: "asset",
+      url: "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/packages/cli/CHANGELOG.md",
+    };
+    counts.asset += 1;
+  }
+
   await fsp.mkdir(path.dirname(registryRoot), { recursive: true });
   await fsp.writeFile(registryRoot, JSON.stringify(registry, null, 2) + "\n");
 
   const keys = Object.keys(registry);
   console.log(
-    `Generated registry.json, Total: ${keys.length} | components:${counts.component} | hooks:${counts.hook} | utils:${counts.util} | skins:${counts.skin} | styles:${counts.css}`,
+    `Generated registry.json, Total: ${keys.length} | components:${counts.component} | hooks:${counts.hook} | utils:${counts.util} | skins:${counts.skin} | styles:${counts.css} | assets:${counts.asset}`,
   );
 }
 

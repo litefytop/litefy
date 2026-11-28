@@ -56,7 +56,7 @@ export function DocsCodeBlock({
   return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
-export function CodeCopyButton({ code }: { code: string }) {
+export function CodeCopyButton({ code, label }: { code: string; label?: string }) {
   const { Button } = useSiteSkin();
   const params = useParams<{ lang?: string }>();
   const locale = params.lang || siteDefaultLanguage;
@@ -74,7 +74,7 @@ export function CodeCopyButton({ code }: { code: string }) {
       <Button
         data-variant="text"
         onClick={copy}
-        aria-label={locale === "zh" ? "复制代码" : "Copy code"}
+        aria-label={label || (locale === "zh" ? "复制代码" : "Copy code")}
         icon={
           copied ? (
             <Check className="size-4 text-success-independent" aria-hidden />
@@ -87,11 +87,19 @@ export function CodeCopyButton({ code }: { code: string }) {
   );
 }
 
-export function CodeSurface({ code, children }: { code: string; children: React.ReactNode }) {
+export function CodeSurface({
+  code,
+  label,
+  children,
+}: {
+  code: string;
+  label?: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className="relative not-typography min-h-[calc(var(--height-control)+var(--spacing)*2)]">
       {children}
-      <CodeCopyButton code={code} />
+      <CodeCopyButton code={code} label={label} />
     </div>
   );
 }

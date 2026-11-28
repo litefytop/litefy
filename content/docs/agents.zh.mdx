@@ -42,12 +42,25 @@ import { Button, Input, Card } from "@/ui/litefy/skins";
 - **`/{lang}/llms.txt`**——文档导航索引：全部页面与组件的链接。中文 `/zh/llms.txt`，英文 `/en/llms.txt`。
 - **`/{lang}/llms-full.txt`**——组件全文文档：props、行为说明与示例。中文 `/zh/llms-full.txt`，英文 `/en/llms-full.txt`。适用所有项目。
 - **`design.md`**——皮肤专属的设计语言文件：颜色、排版、间距、交互状态。皮肤项目附加：[minimal](https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/minimal/design.md) · [neo-brutalist](https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/neo-brutalist/design.md) · [flat-minimal](https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/flat-minimal/design.md) · [neon-gradient](https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/neon-gradient/design.md)。
+- **`.agents/skills/litefy/SKILL.md`**——随 CLI 装进工程根目录的 AI 技能：消费规则、文档入口与更新指令的稳定合集，frontmatter description 携带当前版本号常驻助手上下文。`init` 与 `install` 自动安装，`update` 随升级重写。
 
 ## 消费规则
 
 - **headless 项目**：只读结构文档（llms.txt / llms-full），忽略 design.md；纯样式组件（无 headless 版）不可用。
 - **皮肤项目**：结构文档 + 所选皮肤的 design.md；视觉 token 与类名以 design.md 为准。
 - **组件选择**：复合成品与低层零件二选一，不混用；只用 `bg-background`、`text-primary` 等语义 token，不写死颜色值。
+
+## 更新感知
+
+`init` 与 `install` 会把单文件技能装到工程 `.agents/skills/litefy/SKILL.md`（Qoder、Cursor、Codex、Gemini 等工具自动发现该目录；Claude Code 需自行复制到 `.claude/skills/`）。技能 description 常驻 AI 上下文并携带当前版本号，助手天然知道 Litefy 的存在与版本；正文给出文档入口与更新指令。
+
+用户对助手说「帮我更新 Litefy」时，更新闭环在同一个会话内完成：
+
+1. 助手按技能指引运行 `npx litefy update`；
+2. CLI 重拉已安装文件、重写技能文件，并把新旧版本之间的变更小节打印到输出——输出直接进入助手上下文；
+3. 助手按输出里的迁移清单检查受影响组件（导入、用法、类名），执行并汇报结果。
+
+还没有技能文件的项目，把更新指令写进你的 AGENTS.md 或直接告诉助手即可。
 
 ## 接入方式
 

@@ -1,0 +1,65 @@
+---
+title: Radio Card
+description: A radio card group component — an options-driven group of option cards whose arrow-key navigation comes natively from the shared name
+---
+
+## Installation
+
+<Installation name="radio-card" />
+
+## Usage
+
+A radio group in card form, rendered by `RadioCardGroup` with options sharing a `name`.
+
+<ComponentPreview name="radio-card-basic" />
+
+### Disabled
+
+Group-level `disabled` and each option's `disabled` are configured independently; the card is disabled when either is true. The input is natively disabled, the card root switches to `bg-disabled` / `text-disabled-fg` and `cursor-not-allowed` while keeping the shadow, and the indicator switches to the disabled class strings in sync.
+
+<ComponentPreview name="radio-card-disabled" />
+
+## API Reference
+
+### High-level Components
+
+Ready-to-use finished components.
+
+#### RadioCardGroup
+
+| Prop            | Type                                    | Description                                                                        |
+| --------------- | --------------------------------------- | ---------------------------------------------------------------------------------- |
+| `options`       | `RadioCardOptionConfig[]`               | The options data array                                                             |
+| `value`         | `string`                                | Controlled selected value                                                          |
+| `defaultValue`  | `string`                                | Default selected value in uncontrolled mode                                        |
+| `onValueChange` | `(value: string) => void`               | Called when the selected value changes                                             |
+| `name`          | `string`                                | Group name — also enables native arrow-key navigation between cards                |
+| `disabled`      | `boolean`                               | Disables all cards, defaults to `false`                                            |
+| `label`         | `React.ReactNode`                       | Group label rendered above the cards, serving as the group's accessible name       |
+| `className`     | `string`                                | Custom class name, applied to the container                                        |
+| `classNames`    | `{ root?; groupLabel? }`                | Custom class names for the container and the group label                           |
+| `aria-label`    | `string`                                | Accessible label for the group, used when `label` is not set                       |
+| `common`        | `{ classNames?; styles?; indicator? }`  | Common configuration applied to every card                                         |
+
+#### RadioCardOptionConfig
+
+| Field        | Type                  | Description                                                     |
+| ------------ | --------------------- | --------------------------------------------------------------- |
+| `label`      | `React.ReactNode`     | Card title                                                      |
+| `value`      | `string`              | Unique identifying value                                        |
+| `description` | `React.ReactNode`    | Card description; when omitted only the title is rendered       |
+| `disabled`   | `boolean`             | Disables this card, defaults to `false`                         |
+| `indicator`  | `React.ReactNode`     | Custom indicator content, appended inside the ring              |
+| `classNames` | `RadioCardClassNames` | Per-card part class names; take precedence over `common`        |
+| `styles`     | `RadioCardStyles`     | Per-card part styles; take precedence over `common`             |
+
+## Keyboard Interactions
+
+| Key | Description |
+| --- | --- |
+| `Tab` | Reaches the checked card in the `name` card group, or the first card when nothing is checked — native radio group behavior |
+| `ArrowRight` / `ArrowDown` | Checks the next card sharing the `name` — native, requires a shared `name` |
+| `ArrowLeft` / `ArrowUp` | Checks the previous card sharing the `name` — native, requires a shared `name` |
+| `Space` | Checks the focused card — native |
+
+The skeleton itself handles no keys.

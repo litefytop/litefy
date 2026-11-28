@@ -19,6 +19,7 @@
 | `litefy install` | 一次性装上 registry 的全部条目；图标库与方案同样只随 init 选定 | 是 |
 | `litefy rm <names...>` | 删除已装文件（含随装皮肤）并更新配置与导出 | 否 |
 | `litefy repair` | 以 `installed` 清单为真相源补拉缺失文件、重建导出 | 是 |
+| `litefy update` | 比对 `litefy.json` 版本与 registry 最新版本（`ai/changelog`）；落后则按 `installed` 清单整包重拉覆盖（不要求 `-o`）、重写 AI 技能，输出旧→新版本间的变更小节，末行提示把输出交给 AI 做迁移检查；已是最新则提示退出 | 是 |
 | `litefy clean` | 修剪配置里本地已不存在的记录 | 否 |
 | `litefy uninstall` | 删除全部本地 Litefy 目录与 `litefy.json`；业务代码里手写的 import 要你自己清 | 否 |
 
@@ -30,7 +31,11 @@
 
 四层各自记 `path` 与 `installed`，导出文件由 CLI 整份重写。默认父目录 `./src`，即 `./src/ui/litefy/components`、`…/skins`、`…/utils`、`…/styles`；样式表按别名 `@/ui/litefy/styles/index.css` 接进你的 Tailwind 入口，皮肤从 `@/ui/litefy/skins` 引用（与骨架分桶，避免成品名互相遮蔽）。
 
-根 `scheme` 是项目选定的风格方案：只在 `litefy init` 交互选定（或选「暂不」= 纯 headless）时写入，add 不能改；每次 `add` 按它自动整包同步该方案样式表。根 `iconLibrary` 是项目选定的图标库（lucide / tabler / phosphor），同样只在 init 选定，add 照它解析 `icons` 依赖；旧配置缺少 `iconLibrary` 时按 lucide 继续可用。根 `version` 是项目共享的 Litefy 版本，与 npm 包版本一致：`init` 创建配置时写入；`add` 成功安装或覆盖资源、`repair` 成功恢复文件时更新。`rm` 与 `clean` 不改变该版本，旧配置缺少任一字段时仍可继续使用，后续写入配置时补齐。
+根 `scheme` 是项目选定的风格方案：只在 `litefy init` 交互选定（或选「暂不」= 纯 headless）时写入，add 不能改；每次 `add` 按它自动整包同步该方案样式表。根 `iconLibrary` 是项目选定的图标库（lucide / tabler / phosphor），同样只在 init 选定，add 照它解析 `icons` 依赖；旧配置缺少 `iconLibrary` 时按 lucide 继续可用。根 `version` 是项目共享的 Litefy 版本，与 npm 包版本一致：`init` 创建配置时写入；`add` 成功安装或覆盖资源、`repair` 成功恢复文件时更新。`rm` 与 `clean` 不改变该版本，旧配置缺少任一字段时仍可继续使用，后续写入配置时补齐。根 `skill` 记录 AI 技能的落盘路径与版本，由 `init` / `install` 写入、`update` / `repair` 刷新，`uninstall` 连同技能目录一并删除。
+
+## AI 技能
+
+`init` 与 `install` 默认把单文件技能装到 `.agents/skills/litefy/SKILL.md`（Qoder、Cursor、Codex、Gemini 等工具自动发现该目录；Claude Code 自行复制到 `.claude/skills/`）。技能正文是给 AI 的稳定规则：先消费已安装清单、文档入口（llms.txt / 每页 .md / design.md）、以及更新指令（用户要求更新时运行 `npx litefy update` 并按输出做迁移检查）。frontmatter description 携带当前版本号，随发版由构建同步。
 
 ## 可装资源
 
@@ -47,7 +52,7 @@
 
 ## 拉取来源
 
-`add` / `install` / `repair` 从 jsDelivr 按需取源码文件；`registry.json` 与离线兜底的 `sources/` 随 CLI 一起打包，没有后端服务。`rm` / `clean` / `uninstall` 全程离线。
+`add` / `install` / `repair` / `update` 从 jsDelivr 按需取源码文件；`registry.json` 与离线兜底的 `sources/` 随 CLI 一起打包，没有后端服务。`rm` / `clean` / `uninstall` 全程离线。
 
 ## License
 

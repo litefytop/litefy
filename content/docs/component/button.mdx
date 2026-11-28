@@ -9,7 +9,7 @@ description: A grid-layout button with an icon cell and a children cell
 
 ## Usage
 
-Configuring `status` turns the button into a grid: with `icon`, both cells stay in place and swap the icon in place; without `icon`, `active` shows the status icon before the text.
+Configuring `status` switches the button to a grid: with `icon`, both cells are always present and the icon swaps in place; without `icon`, `active` shows the status icon before the text.
 
 <ComponentPreview
   name="button-status"
@@ -17,7 +17,7 @@ Configuring `status` turns the button into a grid: with `icon`, both cells stay 
 
 ## Variants
 
-Left to right: default (primary), outline, text, and danger.
+Left to right: default (primary), outlined, text, and danger.
 
 <ComponentPreview name="button-variants" />
 
@@ -33,33 +33,33 @@ Native `disabled` or `aria-disabled` switches to a separate disabled class set: 
 
 ### Button
 
-The button renders `icon` and `children` as the two cells of a grid; while `status.active` is true the icon cell swaps to `status.icon` in place. Passing only `icon` without `children` creates the icon-only form, which must include its own `aria-label` describing the action.
+The button renders `icon` and `children` as the two cells of a grid; while `status.active` is true the icon cell swaps to `status.icon` in place. Passing only `icon` without `children` gives the icon-only form, which must carry its own `aria-label` describing the action.
 
-| Prop        | Type                                          | Description                                                                                                                                                                                                                                                                                                                                               |
-| ----------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `className` | `string`                                      | Custom CSS class.                                                                                                                                                                                                                                                                                                                                         |
-| `icon`      | `React.ReactNode`                             | The icon cell, rendered before `children`; the icon size is enforced uniformly by the button (`size-4`, a fixed value per scheme on the spacing scale, never scaled on any platform)                                                                                                                                                                                                                                              |
-| `status`    | `{ icon: React.ReactNode; active: boolean }`  | Configuring it turns the button into a grid. With `icon`: both cells stay in place and the icon swaps in place; without `icon`: `active` shows `status.icon` before `children`. Display only — pass `disabled` / `aria-busy` yourself while waiting |
-| `...props`  | `React.ComponentProps<"button">`              | Supports all native button props (except `className`), such as `type`, `disabled`                                                                                                                                                                                                                                                                         |
+| Prop        | Type                                         | Description                                                                                                                                                                                                                                                                              |
+| ----------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `className` | `string`                                     | Custom CSS class.                                                                                                                                                                                                                                                                        |
+| `icon`      | `React.ReactNode`                            | The icon cell, rendered before `children`; the icon size is enforced uniformly by the button (`size-4`, a fixed value per scheme on the spacing scale, never scaled on any platform)                                                                                                     |
+| `status`    | `{ icon: React.ReactNode; active: boolean }` | Configuring it switches the button to a grid. With `icon`: both cells are always present and the icon swaps in place; without `icon`: `active` shows `status.icon` before `children`. A display-only cell — pass `disabled` / `aria-busy` yourself while waiting                         |
+| `...props`  | `React.ComponentProps<"button">`             | Supports all native button props (except `className`), such as `type`, `disabled`                                                                                                                                                                                                       |
 
 ### Atomic Components
 
 #### ButtonRoot
 
-The `<button>` itself: children carry the content, and empty children emit `data-pure-icon`. It carries no styles and no layout — compose it into your own trigger with your own classes. The square shape and zero padding are answered by the `pure-icon` utility shared across all four schemes: `Button` adds it automatically when there are no children; other wearers (a bare `a`, `Link`, or `ButtonRoot`) must add both the class and the attribute for the square shape to apply.
+The `<button>` itself: children carry the content, and empty children emit `data-pure-icon`. It carries no styles and no layout — compose it into your own trigger with your own classes. The square shape and zero padding are answered by the `pure-icon` utility, identical across all four schemes: `Button` adds it automatically when there are no children; other wearers (a bare `a`, `Link`, or `ButtonRoot`) must add both the class and the attribute for the square shape to apply.
 
 ## Keyboard Interactions
 
 | Key | Description |
 | --- | --- |
-| `Enter` / `Space` | Activates the button through the native `<button>`; the skeleton handles no keys |
-| `Tab` | Reaches the button; a `disabled` button leaves the tab order |
+| `Enter` / `Space` | Activation is handled by the native `<button>`; the skeleton takes over no keys |
+| `Tab` | Reaches the button; a `disabled` button stays out of the tab order |
 
 ## Data Attributes
 
 | Attribute | Description |
 | --- | --- |
-| `[data-variant]` | On the button — `outline` takes the outlined look, `text` the chrome-less inline look; absent means primary |
-| `[data-danger]` | On the button — for dangerous actions; switches to the danger colors and danger focus ring |
-| `[data-pure-icon]` | On the button — present when `children` is omitted; the `pure-icon` utility provides the square box (44×44 with zero padding), which `Button` adds automatically and other consumers must add directly |
-| `[data-status]` | On the button — present while `status` is configured; switches the layout to grid |
+| `[data-variant]` | On the button — `outline` takes the outlined look, `text` takes the inline look with no background color and no border; absent means primary |
+| `[data-danger]` | On the button — for dangerous actions; block variants switch to the danger background color, while the text variant only switches the semantic foreground color (red text + danger focus ring, still no background) |
+| `[data-pure-icon]` | On the button — present when `children` is omitted; the square box (44×44, zero padding) is answered by the `pure-icon` utility; `Button` adds the class automatically, other wearers write the class directly |
+| `[data-status]` | On the button — present while `status` is configured; the layout switches to grid |

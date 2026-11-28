@@ -5,6 +5,7 @@ import logger from "../utils/logger";
 import { UI_BARREL_INDEX_SOURCE } from "../utils/barrel";
 
 interface LitefyConfig {
+  skill?: { path: string };
   components: { path: string };
   utils: { path: string };
   styles: { path: string };
@@ -43,6 +44,17 @@ export async function uninstall() {
   if (await fs.pathExists(compDir)) await fs.remove(compDir);
   if (await fs.pathExists(utilDir)) await fs.remove(utilDir);
   if (await fs.pathExists(styleDir)) await fs.remove(styleDir);
+
+  // The AI skill lives outside ui/litefy (.agents/skills/litefy): remove its
+  // own folder, then let empty ancestors (.agents/skills, .agents) go too.
+  if (config.skill) {
+    const skillDir = path.dirname(path.resolve(cwd, config.skill.path));
+    if (await fs.pathExists(skillDir)) {
+      await fs.remove(skillDir);
+      logger.info(`Removed ${path.relative(cwd, skillDir)}`);
+      await removeEmptyAncestors(cwd, path.dirname(skillDir));
+    }
+  }
 
   await fs.remove(configPath);
 

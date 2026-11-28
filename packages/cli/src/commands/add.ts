@@ -43,7 +43,7 @@ interface LitefyConfig {
 }
 
 export type RegistryEntry = {
-  type: "component" | "skin" | "hook" | "util" | "css";
+  type: "component" | "skin" | "hook" | "util" | "css" | "asset";
   url: string;
   skin?: string;
   files?: string[];
@@ -145,6 +145,12 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
     processed.add(name);
 
     const entry = registry[name];
+    // Asset entries (the AI skill, the changelog) are managed by init / update
+    // themselves — they never land in the ui lanes or barrels.
+    if (entry.type === "asset") {
+      logger.error(`"${name}" is managed by Litefy (init / update) and cannot be added.`);
+      continue;
+    }
     // The project-wide icon adapter lands as `icons.tsx` and is overwritable
     // without --overwrite: litefy.json pins this project to that adapter, so
     // re-syncing it is expected (ui/components.md contract). Bare lucide installs

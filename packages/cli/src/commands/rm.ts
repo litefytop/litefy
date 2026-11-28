@@ -75,6 +75,9 @@ async function removeSingle(
   let installedArr: string[];
 
   switch (entry.type) {
+    case "asset":
+      logger.error(`"${itemName}" is managed by Litefy (init / update) and cannot be removed here.`);
+      return;
     case "component":
       relDir = config.components.path;
       installedArr = config.components.installed;

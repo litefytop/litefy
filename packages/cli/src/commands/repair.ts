@@ -4,10 +4,15 @@ import logger from "../utils/logger";
 import { getFileNameFromUrl, loadRegistry } from "../utils/registry";
 import { writeBarrelIndex } from "../utils/barrel";
 import { addSingle, entryFileUrls, type Registry, type RegistryEntry } from "./style";
+import { installSkill } from "../utils/skill";
 import packageJson from "../../package.json";
 
 interface LitefyConfig {
   version?: string;
+  skill?: {
+    path: string;
+    version: string;
+  };
   components: {
     path: string;
     installed: string[];
@@ -73,6 +78,13 @@ export async function repair() {
     logger.info(`[repair] missing file, restoring ${name}`);
     const result = await addSingle(name, entry, targetDir, cwd, { overwrite: true });
     changed ||= result.changed;
+  }
+
+  // The skill rides on its own config record, not the ui lanes: restore it
+  // when the file is gone so AI tools keep discovering it.
+  if (config.skill && !(await fs.pathExists(path.resolve(cwd, config.skill.path)))) {
+    logger.info("[repair] missing skill file, restoring");
+    await installSkill(registry, cwd, config);
   }
 
   const compIndex = path.resolve(cwd, config.components.path, "index.ts");

@@ -4,14 +4,9 @@ description: Components ship structure and behavior only; looks come from a styl
 toc: false
 ---
 
-Litefy components ship **without styles**: structure (semantic DOM), behavior (keyboard and pointer interaction) and accessibility (aria and focus management) only, with logical state exposed through `data-*` attributes. Looks come from a [style package](/en/docs/styles) or your own CSS — the skeleton makes no visual decisions for you.
+Litefy components ship **without styles**: they deliver structure (semantic DOM), behavior (keyboard and pointer interaction) and accessibility (aria and focus management), with logical state exposed through `data-*` attributes. Looks come from a [style package](/en/docs/styles) or your own custom styles — the skeleton makes no visual decisions for you.
 
-The icons every component needs to initialize live in a single adapter file, `icons.tsx`, brought in automatically with any component install — the default draws [lucide](https://lucide.dev) glyphs with zero npm dependencies. Each official adapter ships one adapter table per icon library (tabler, phosphor); switch icon libraries by picking one with `-i` — the file still lands as `icons.tsx`, component imports untouched, and the library's npm package installs itself; entries whose glyph is missing from the adapter table fall back to the lucide default glyph. You can also hand-write an adapter file with the same named exports for any library:
-
-```bash
-litefy add select -i tabler
-litefy add select -i phosphor
-```
+The icons components need to initialize are collected in a single adapter file, `icons.tsx`, brought in automatically with any component install; by default it draws [lucide](https://lucide.dev) glyphs with zero npm dependencies. Each official adapter ships one adapter table per icon library (tabler, phosphor), and the icon library is chosen interactively during `litefy init` (written to `iconLibrary` in `litefy.json`; add / install offer no way to switch, so changing the library means deleting the config and running init again). The file still lands as `icons.tsx` and component imports stay untouched, with the chosen library's npm package installed automatically; entries whose glyph is missing from the adapter table fall back to the lucide default glyph, and you can also hand-write an adapter file with the same named exports to hook up any library.
 
 ## Adapter check
 

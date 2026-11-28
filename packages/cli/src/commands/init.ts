@@ -5,6 +5,7 @@ import logger from "../utils/logger";
 import { detectPackageManager, installDependencies, type PackageManager } from "../utils/pm";
 import { UI_BARREL_INDEX_SOURCE } from "../utils/barrel";
 import { loadRegistry } from "../utils/registry";
+import { installSkill } from "../utils/skill";
 import { addSingle } from "./style";
 import packageJson from "../../package.json";
 
@@ -30,6 +31,10 @@ interface LitefyConfig {
   version?: string;
   scheme?: string;
   iconLibrary?: string;
+  skill?: {
+    path: string;
+    version: string;
+  };
   components: {
     path: string;
     installed: string[];
@@ -241,6 +246,13 @@ async function init(options: InitOptions): Promise<void> {
     } else {
       logger.warn(`Icon adapter "${adapterKey}" not found in registry, staying on lucide.`);
     }
+  }
+
+  // The AI-facing skill installs by default at init: AI tools auto-discover
+  // .agents/skills/ and its description (carrying the current version) stays
+  // in their context (distribution/cli.md).
+  if (await installSkill(registry, cwd, config)) {
+    await writeLitefyConfig(cwd, config);
   }
 
   let pm = await detectPackageManager(cwd);

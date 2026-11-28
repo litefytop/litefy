@@ -9,7 +9,7 @@ description: A collapsible filter combobox — the trigger shows only the rule c
 
 ## Usage
 
-Collapsed it is just a trigger button: placeholder text with no rules, "N filters" once rules exist; the details for editing live in the panel, no longer bounded by inline width.
+Collapsed it is just a trigger button: placeholder text when there are no conditions, "N rules" once conditions exist; the details and editing live in the panel, no longer bounded by inline width.
 
 <ComponentPreview name="filter-combobox-basic" />
 
@@ -94,7 +94,7 @@ The component **only collects and structures values**: rules are handed to the c
 | `value` / `defaultValue` | `FilterRule[]` | Controlled / uncontrolled rules, defaults to `[]` |
 | `onChange` | `(rules: FilterRule[]) => void` | Fires when rules change |
 | `texts` | `FilterComboboxTexts` | Every replaceable string, defaults to the English defaults |
-| `separators` | `string[]` | Range value separators, defaults to see above |
+| `separators` | `string[]` | Range value separators, defaults to the list above |
 | `fetcher` | `(params, signal) => Promise<unknown>` | Optional; rule changes auto-query, `AbortController` cancels in-flight requests |
 | `onResult` / `onError` | callbacks | Query callbacks; cancelled requests never call back |
 | `resultCount` | `number` | Result count, announced by screen readers only through `role="status"` |

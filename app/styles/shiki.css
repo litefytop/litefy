@@ -167,14 +167,3 @@ pre {
   height: 100%;
   overflow-y: auto;
 }
-
-/* One-line command strips (agents prompt): control-height window, and each
-   shiki line keeps clear of the copy button at the top-right corner. */
-.skill-command .shiki {
-  min-height: calc(var(--height-control) + calc(var(--spacing) * 1) * 2);
-  padding-block: calc(var(--spacing) * 3);
-}
-
-.skill-command .shiki .line {
-  padding-inline-end: calc(var(--height-control) + calc(var(--spacing) * 3));
-}

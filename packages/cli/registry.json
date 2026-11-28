@@ -875,5 +875,14 @@
     "files": [
       "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/neon-gradient/index.css"
     ]
+  },
+  "ai/skill": {
+    "type": "asset",
+    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/packages/cli/skill/SKILL.md",
+    "installAs": "SKILL.md"
+  },
+  "ai/changelog": {
+    "type": "asset",
+    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/packages/cli/CHANGELOG.md"
   }
 }

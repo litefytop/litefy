@@ -1,11 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
-import { Check, Copy } from "@/components/icons";
-import { CodeSurface, DocsCodeBlock } from "@/components/docs-codeblock";
-import { useSiteSkin } from "./site-skin";
-import { copyText } from "@/lib/clipboard";
+import { CodeSurface } from "@/components/docs-codeblock";
 import { stripSchemePrefix } from "@/lib/style-templates";
 
 function promptOf(zh: boolean): string {
@@ -29,42 +25,14 @@ function promptOf(zh: boolean): string {
 }
 
 export function AgentPrompt() {
-  const { Button } = useSiteSkin();
   const zh = stripSchemePrefix(useLocation().pathname).startsWith("/zh");
-  const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
   const prompt = promptOf(zh);
 
-  useEffect(() => {
-    if (status !== "copied") return;
-    const timer = setTimeout(() => setStatus("idle"), 2000);
-    return () => clearTimeout(timer);
-  }, [status]);
-
-  const copy = async () => {
-    setStatus(await copyText(prompt) ? "copied" : "error");
-  };
-
   return (
-    <div className="flex flex-col gap-3">
-      <CodeSurface code={prompt}>
-        <DocsCodeBlock code={prompt} lang="markdown" className="skill-command" />
-      </CodeSurface>
-      <div className="flex items-center gap-3">
-        <Button type="button" data-variant="outline" className="self-start" onClick={copy}>
-          {status === "copied" ? <Check aria-hidden /> : <Copy aria-hidden />}
-          {zh ? "复制 prompt" : "Copy prompt"}
-        </Button>
-        {status === "copied" && (
-          <p role="status" className="m-0 text-foreground text-base leading-6">
-            {zh ? "已复制。" : "Copied."}
-          </p>
-        )}
-        {status === "error" && (
-          <p role="alert" className="m-0 text-foreground text-base leading-6">
-            {zh ? "复制失败，请手动选择文本复制。" : "Copy failed. Select the text manually."}
-          </p>
-        )}
-      </div>
-    </div>
+    <CodeSurface code={prompt} label={zh ? "复制 prompt" : "Copy prompt"}>
+      <pre className="overflow-x-auto rounded-lg border border-border py-3 pe-[calc(var(--height-control)+var(--spacing)*3)] ps-4 font-mono text-[0.8125rem] leading-[1.7] text-foreground">
+        <code>{prompt}</code>
+      </pre>
+    </CodeSurface>
   );
 }

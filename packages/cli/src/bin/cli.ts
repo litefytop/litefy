@@ -9,6 +9,7 @@ import rm from "../commands/rm";
 import { repair } from "../commands/repair";
 import { clean } from "../commands/clean";
 import { uninstall } from "../commands/uninstall";
+import updateCommand from "../commands/update";
 
 program
   .name("litefy")
@@ -57,6 +58,11 @@ program
   .command("rm <names...>")
   .description("Remove specified components/hooks")
   .action(async (names: string[]) => await rm(names));
+
+program
+  .command("update")
+  .description("Update installed Litefy files to the latest registry version and refresh the AI skill")
+  .action(async () => await updateCommand());
 
 program
   .command("repair")
