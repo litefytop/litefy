@@ -13,27 +13,28 @@ export function useScrollSpy(ids: readonly string[]): string[] {
     React.useEffect(() => {
         if (ids.length === 0)
             return;
-        const readTargets = () => ids
-            .map((id) => document.getElementById(id))
-            .filter((el): el is HTMLElement => el !== null && el.getBoundingClientRect().height > 0);
+        let frame = 0;
         const compute = () => {
-            const targets = readTargets();
+            frame = 0;
+            const targets = ids
+                .map((id) => {
+                    const el = document.getElementById(id);
+                    return el ? { id, rect: el.getBoundingClientRect() } : null;
+                })
+                .filter((target): target is { id: string; rect: DOMRect } => target !== null && target.rect.height > 0);
             if (targets.length === 0) {
                 setActiveIds((prev) => prev.length === 0 ? prev : []);
                 return;
             }
             const vh = window.innerHeight;
-            const active = targets.filter((el) => {
-                const rect = el.getBoundingClientRect();
-                return rect.top >= 0 && rect.bottom <= vh;
-            });
+            const active = targets.filter(({ rect }) => rect.top >= 0 && rect.bottom <= vh);
             if (active.length === 0) {
-                let closest = null;
+                let closest: { id: string; rect: DOMRect } | null = null;
                 let min = Number.MAX_VALUE;
-                for (const el of targets) {
-                    const d = Math.abs(el.getBoundingClientRect().top);
+                for (const target of targets) {
+                    const d = Math.abs(target.rect.top);
                     if (d < min) {
-                        closest = el;
+                        closest = target;
                         min = d;
                     }
                 }
@@ -44,19 +45,25 @@ export function useScrollSpy(ids: readonly string[]): string[] {
                 return;
             }
             setActiveIds((prev) => {
-                const next = active.map((el) => el.id);
+                const next = active.map(({ id }) => id);
                 return prev.length === next.length && prev.every((v, i) => v === next[i]) ? prev : next;
             });
         };
+        const schedule = () => {
+            if (!frame)
+                frame = requestAnimationFrame(compute);
+        };
         compute();
-        window.addEventListener("scroll", compute, { passive: true, capture: true });
-        window.addEventListener("resize", compute);
-        const mounted = new ResizeObserver(compute);
+        window.addEventListener("scroll", schedule, { passive: true, capture: true });
+        window.addEventListener("resize", schedule);
+        const mounted = new ResizeObserver(schedule);
         mounted.observe(document.body);
         return () => {
-            window.removeEventListener("scroll", compute, { capture: true });
-            window.removeEventListener("resize", compute);
+            window.removeEventListener("scroll", schedule, { capture: true });
+            window.removeEventListener("resize", schedule);
             mounted.disconnect();
+            if (frame)
+                cancelAnimationFrame(frame);
         };
     }, [ids]);
     return activeIds;

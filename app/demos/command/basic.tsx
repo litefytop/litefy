@@ -41,7 +41,6 @@ const items = [
 
 export default function Demo() {
   const [open, setOpen] = React.useState(false);
-  const [lastRun, setLastRun] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -55,28 +54,18 @@ export default function Demo() {
   }, []);
 
   return (
-    <div className="flex flex-col items-center">
-      <Command
-        trigger={
-          <>
-            <Search />
-            Search commands…
-            <kbd className="kbd pointer-coarse:hidden max-sm:hidden">⌘K</kbd>
-          </>
-        }
-        items={items}
-        open={open}
-        onOpenChange={setOpen}
-        placeholder="Type a command or search…"
-        onSelect={(item) =>
-          setLastRun(typeof item.label === "string" ? item.label : (item.value ?? "Command"))
-        }
-      />
-      {lastRun && (
-        <p>
-          Last command: <span>{lastRun}</span>
-        </p>
-      )}
-    </div>
+    <Command
+      trigger={
+        <>
+          <Search />
+          Search commands…
+          <kbd className="kbd pointer-coarse:hidden max-sm:hidden">⌘K</kbd>
+        </>
+      }
+      items={items}
+      open={open}
+      onOpenChange={setOpen}
+      placeholder="Type a command or search…"
+    />
   );
 }

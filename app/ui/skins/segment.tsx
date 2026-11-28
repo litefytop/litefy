@@ -5,20 +5,16 @@ import { cn } from "../utils/cn";
 
 export type { SegmentGroupProps, SegmentOptionConfig } from "@/ui";
 
-export type SegmentGroupVariant = "borderless" | "bordered" | "well";
+export type SegmentGroupVariant = "borderless" | "bordered";
 
 const segmentLayoutClasses =
   "inline-flex min-h-control min-w-0 select-none items-center justify-center gap-x-2 " +
   "text-nowrap rounded-sm px-3";
-const segmentTextClasses = "control-text text-foreground motion-frame";
-const segmentCheckedClasses =
-  "aria-checked:bg-primary aria-checked:text-primary-fg";
-
 const segmentClasses = cn(
   segmentLayoutClasses,
   "cursor-pointer",
-  segmentTextClasses,
-  segmentCheckedClasses,
+  "control-text text-foreground motion-frame",
+  "aria-checked:bg-primary aria-checked:text-primary-fg",
 );
 
 const segmentDisabledClasses = cn(
@@ -51,34 +47,6 @@ const borderedItemDisabledClasses = cn(
 const borderlessGroupClasses =
   "grid w-fit min-w-control grid-flow-col auto-cols-fr select-none";
 
-const wellGroupClasses =
-  "grid w-fit min-w-control grid-flow-col auto-cols-fr *:min-w-0 items-center rounded-lg border-frame border-border bg-surface p-1.5 shadow-recess " +
-  "control-text text-nowrap text-surface-fg";
-
-const wellItemLayoutClasses =
-  "inline-flex min-h-control select-none items-center justify-center px-3";
-const wellItemCornerClasses =
-  "rounded-(--radius-recess-inner) motion-frame";
-const wellItemHoverClasses =
-  "hover:bg-hover hover:text-hover-fg";
-const wellItemCheckedClasses =
-  "aria-checked:bg-primary aria-checked:text-primary-fg aria-checked:shadow-subtle " +
-  "aria-checked:hover:bg-primary-hover";
-
-const wellItemClasses = cn(
-  wellItemLayoutClasses,
-  "cursor-pointer",
-  wellItemCornerClasses,
-  wellItemHoverClasses,
-  wellItemCheckedClasses,
-);
-
-const wellItemDisabledClasses = cn(
-  wellItemLayoutClasses,
-  "cursor-not-allowed bg-disabled text-disabled-fg",
-  wellItemCornerClasses,
-);
-
 function withDisabledOptions(
   options: SegmentGroupProps["options"],
   disabled: boolean | undefined,
@@ -107,15 +75,6 @@ export function SegmentGroup({ variant = "bordered", className, itemClassName, .
         {...props}
         className={cn(borderlessGroupClasses, className)}
         options={withDisabledOptions(props.options, props.disabled, segmentVariants, segmentDisabledClasses, itemClassName)}
-      />
-    );
-  }
-  if (variant === "well") {
-    return (
-      <SegmentGroupHeadless
-        {...props}
-        className={cn(wellGroupClasses, className)}
-        options={withDisabledOptions(props.options, props.disabled, wellItemClasses, wellItemDisabledClasses, itemClassName)}
       />
     );
   }

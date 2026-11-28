@@ -24,7 +24,7 @@ const centerLabelClasses =
 const centerValueClasses = "text-h3 leading-head font-strong text-foreground";
 
 const legendClasses = {
-  root: cn(chartLegendClasses, "justify-center"),
+  root: chartLegendClasses,
   ...chartLegendPartClasses,
 };
 

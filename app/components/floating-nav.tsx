@@ -115,7 +115,7 @@ export function FloatingNav({ tree }: { tree: Root }) {
   return (
     <div
       ref={rootRef}
-      className="fixed right-0 bottom-16 z-40 flex flex-col overflow-hidden rounded-l-[var(--radius-xl,0)] border border-r-0 bg-surface-raised shadow-elevated *:border-0 *:shadow-none [&>*+*]:border-t [&>*+*]:border-border"
+      className="fixed right-0 bottom-16 z-40 flex flex-col overflow-hidden rounded-l-[var(--radius-xl,0)] border border-r-0 bg-accent shadow-elevated *:border-0 *:shadow-none [&>*+*]:border-t [&>*+*]:border-border"
     >
       <Button
         data-variant="outline"

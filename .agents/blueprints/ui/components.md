@@ -8,6 +8,6 @@
 
 ## 待定项
 
-- 其余骨架图标位的通道补齐（banner X、chat 动作组、dialog / toast 状态字形映射、calendar 翻页、command 搜索、lattice-loader 标记、nav-bar、number-input、pagination、steps、table 排序、tabs 导航、thought-line、toc、transfer、tree）——通道模式与命名照本契约，逐组件补齐时同步各自组件蓝图。
+- 其余骨架图标位的通道补齐（banner X、chat 动作组、dialog / toast 状态字形映射、calendar 翻页、command 搜索、lattice-loader 标记、nav-bar、number-field、pagination、steps、table 排序、tabs 导航、thought-line、toc、transfer、tree）——通道模式与命名照本契约，逐组件补齐时同步各自组件蓝图。
 - `check-icon-adapters.mjs` 是否扩展校验适配表文件的契约全集导出（工厂与类型），当前门禁只核 `icons` / `sourceNames` 键集。
 - 适配表文件的 Lucide 回退定义与默认面的同源维护：手工拷贝、漂移由门禁键集核对兜底；是否改脚本从默认面生成待定。

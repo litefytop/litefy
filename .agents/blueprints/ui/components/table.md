@@ -26,7 +26,7 @@
   - 页内统计：`data` 全键中命中数 `selectedOnPage`；`allSelected` 要求本页非空且全中，`someSelected` 为部分命中
   - 表头 `Checkbox`：`checked = allSelected || someSelected`，部分命中以 `indicator={<Minus />}` 三态；`aria-label` 取 `selectAllLabel`（默认 "Select all on this page"）
   - 行 `Checkbox`：`checked` 取集合命中，`aria-label` 取 `rowLabel`（默认 "Select this row"）
-  - 全选切换：已全选则从值中剔除本页键（跨页选择保留），否则追加本页未选键；单行切换命中即剔除、否则追加
+  - 全选切换：页键集合与选中集合均按 `Set` 判重；已全选则从值中剔除本页键（跨页选择保留），否则追加本页未选键；单行切换命中即剔除、否则追加；批量切换保持 O(n)
   - `loading` 只影响空态文案，不接管选择
 - 禁用与键盘：排序只绑 `<th>` onClick（`th` 不可聚焦）；列拖动启用时键盘通路由拖动手柄承担（见下）；可聚焦元素为行选择复选框、拖动手柄与消费方经 `render` / `header` 渲染者
 - 行点击选中（`selectable: true` 时）：行 `<tr>` onClick 触发 `toggleRow`，复选框仍是键盘与指针的显式通路；两类点击不转选中——事件目标在选择列单元格内（避免与复选框双触发），或目标处于交互元素（`button` / `a` / `input` / `select` / `textarea` / `label` / `[role="button"]`）及 `[data-no-row-select]` 标记者内；行带 `data-selectable` 供皮肤定指针样式

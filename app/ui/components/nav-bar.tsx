@@ -31,6 +31,7 @@ export interface NavBarProps<T> extends Omit<React.ComponentProps<"nav">, "child
     classNames?: {
         root?: string;
         item?: string;
+        panelItem?: string;
         more?: string;
         chevron?: string;
         panel?: string;
@@ -38,6 +39,7 @@ export interface NavBarProps<T> extends Omit<React.ComponentProps<"nav">, "child
     styles?: {
         root?: React.CSSProperties;
         item?: React.CSSProperties;
+        panelItem?: React.CSSProperties;
         more?: React.CSSProperties;
         panel?: React.CSSProperties;
     };
@@ -115,7 +117,7 @@ export function NavBar<T>({ items, renderItem, getKey, more = "more", open, onOp
     const renderRow = (item: T, index: number) => (<div key={String(getKey?.(item, index) ?? index)} data-nav-index={index} className={classNames?.item} style={{ ...ITEM_STYLE, ...styles?.item, display: index >= shown ? "none" : undefined }}>
       {renderItem(item, index)}
     </div>);
-    const renderPanelItem = (item: T, index: number) => (<div key={String(getKey?.(item, index) ?? index)} onClick={handleSelect} className={classNames?.item} style={{ ...PANEL_ITEM_STYLE, ...styles?.item }}>
+    const renderPanelItem = (item: T, index: number) => (<div key={String(getKey?.(item, index) ?? index)} onClick={handleSelect} className={classNames?.panelItem} style={{ ...PANEL_ITEM_STYLE, ...styles?.panelItem }}>
       {renderItem(item, index)}
     </div>);
     return (<nav {...props} {...overflow} ref={setRootRef} className={[classNames?.root, className].filter(Boolean).join(" ")} style={{ ...ROOT_STYLE, ...styles?.root, ...style }}>

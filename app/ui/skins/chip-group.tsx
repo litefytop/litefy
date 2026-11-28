@@ -18,7 +18,7 @@ export const chipBase = cn(
 );
 
 export const chipVariants = {
-  surface: "bg-surface-raised text-surface-raised-fg",
+  surface: "bg-accent text-accent-fg",
   primary: "bg-primary text-primary-fg",
   outline: "bg-transparent text-foreground",
   success: "bg-success text-success-fg",

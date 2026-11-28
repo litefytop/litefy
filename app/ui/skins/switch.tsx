@@ -16,7 +16,7 @@ const trackDisabledClasses =
   "relative inline-flex shrink-0 items-center w-10 h-5 cursor-not-allowed rounded-pill border-frame border-border bg-disabled shadow-frame motion-frame";
 
 const thumbClasses =
-  "pointer-events-none inline-block size-5 translate-x-0 rounded-pill border-frame border-border bg-surface-raised shadow-faint " +
+  "pointer-events-none inline-block size-5 translate-x-0 rounded-pill border-frame border-border bg-accent shadow-faint " +
   "transition-transform duration-frame ease-frame data-[checked=true]:translate-x-5";
 
 const thumbDisabledClasses =

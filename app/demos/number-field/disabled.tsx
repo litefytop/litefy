@@ -1,11 +1,17 @@
+"use client";
+
 import { NumberField } from "@/ui/skins";
 
 export default function Demo() {
   return (
-    <div className="flex flex-col items-center">
-      <div className="flex flex-col items-center">
-        <NumberField min={1} max={99} defaultValue={1} disabled aria-label="Quantity" />
-      </div>
-    </div>
+    <NumberField
+      prefix="$"
+      suffix="USD"
+      defaultValue={2026}
+      max={999999}
+      thousands
+      disabled
+      aria-label="Amount in US dollars"
+    />
   );
 }

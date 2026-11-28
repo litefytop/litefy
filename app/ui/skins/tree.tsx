@@ -5,54 +5,33 @@ import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
 
 const depthEval =
   "[--litefy-indent:calc(var(--spacing)_*_4_+_var(--spacing)_*_2_*_var(--litefy-depth,0))]";
-const depthStart = `ps-(--litefy-indent) ${depthEval}`;
 
 const listClasses = "[--litefy-depth:0] m-0 flex w-full min-w-0 list-none flex-col p-0";
 
-const itemMarkerClasses =
-  "before:absolute before:inset-y-2 before:w-px before:bg-transparent" +
-  " before:left-[calc(var(--spacing)_*_4_+_var(--spacing)_*_2_*_var(--litefy-depth,0)_-_var(--spacing)_*_2)]";
-const itemActiveClasses =
-  "data-[active=true]:bg-primary data-[active=true]:text-primary-fg data-[active=true]:hover:bg-primary-hover";
-const rowHoverClasses = "hover:bg-hover hover:text-hover-fg";
-
 const rowClasses =
-  `relative flex min-h-control w-full min-w-0 items-center gap-x-2 ` +
-  `text-start text-sm leading-body font-field no-underline ` +
-  `focus-visible:focus-ring ` +
-  `pe-3 py-2 ${depthStart}`;
+  "relative flex min-h-control w-full min-w-0 items-center gap-x-2 " +
+  "text-start text-sm leading-body font-field no-underline " +
+  "focus-visible:focus-ring pe-3 py-2";
 
-const triggerClasses = cn(
+const rowInteractiveClasses = cn(
   rowClasses,
-  "cursor-pointer text-foreground",
-  rowHoverClasses,
+  "tree-item cursor-pointer text-foreground",
+  "hover:bg-hover hover:text-hover-fg",
 );
-const triggerDisabledClasses = cn(
+const rowDisabledClasses = cn(
   rowClasses,
-  "cursor-not-allowed bg-disabled text-disabled-fg",
-);
-const itemClasses = cn(
-  rowClasses,
-  itemMarkerClasses,
-  "cursor-pointer text-foreground",
-  rowHoverClasses,
-  itemActiveClasses,
-);
-const itemDisabledClasses = cn(
-  rowClasses,
-  itemMarkerClasses,
-  "cursor-not-allowed bg-disabled text-disabled-fg",
+  "tree-item cursor-not-allowed bg-disabled text-disabled-fg",
 );
 const rowClassesByState = (normal: string, disabled: string) =>
   ({ disabled: isDisabled }: SlotState) => isDisabled ? disabled : normal;
 
 const treeClasses = {
-  trigger: rowClassesByState(triggerClasses, triggerDisabledClasses),
+  trigger: rowClassesByState(rowInteractiveClasses, rowDisabledClasses),
 
-  item: rowClassesByState(itemClasses, itemDisabledClasses),
+  item: rowClassesByState(rowInteractiveClasses, rowDisabledClasses),
   label:
     "pt-4 pb-1 pe-3 text-xs leading-body control-label text-foreground " +
-    depthStart,
+    `ps-(--litefy-indent) ${depthEval}`,
   group:
     `${listClasses} transition-[visibility] duration-md ease-frame ` +
     "[[data-open=false]_&]:invisible",

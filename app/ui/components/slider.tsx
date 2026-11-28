@@ -62,6 +62,7 @@ export type SliderProps = {
     value?: number;
     defaultValue?: number;
     orientation?: "horizontal" | "vertical";
+    labelPlacement?: "outside" | "inside";
     disabled?: boolean;
     name?: string;
     label?: React.ReactNode;
@@ -75,7 +76,7 @@ export type SliderProps = {
     classNames?: SliderClassNames;
     styles?: SliderStyles;
 };
-export function Slider({ min = 0, max = 100, step = 1, value: controlledValue, defaultValue = 0, orientation = "horizontal", disabled = false, name, label, hideValue = false, id, "data-variant": dataVariant, onChange, "aria-label": ariaLabel, className, style, classNames, styles, }: SliderProps) {
+export function Slider({ min = 0, max = 100, step = 1, value: controlledValue, defaultValue = 0, orientation = "horizontal", labelPlacement = "outside", disabled = false, name, label, hideValue = false, id, "data-variant": dataVariant, onChange, "aria-label": ariaLabel, className, style, classNames, styles, }: SliderProps) {
     const trackRef = React.useRef<HTMLDivElement>(null);
     const thumbRef = React.useRef<HTMLButtonElement>(null);
     const dragRef = React.useRef({ dragging: false, pointerId: -1, startValue: 0 });
@@ -216,15 +217,22 @@ export function Slider({ min = 0, max = 100, step = 1, value: controlledValue, d
     const delta = dragging ? Number((currentValue - dragStartValue).toFixed(stepDecimals)) : 0;
     const deltaText = delta === 0 ? "" : delta > 0 ? `+${delta}` : `${delta}`;
     const state = { disabled };
+    const inside = labelPlacement === "inside";
+    const labelNode = label !== null && label !== undefined && (<SliderLabel id={labelId} htmlFor={thumbId} onPointerDown={inside ? (event) => {
+        event.stopPropagation();
+    } : undefined} className={resolveSlotClassName(classNames?.label, state)} style={styles?.label}>{label}</SliderLabel>);
+    const valueNode = !hideValue && (<SliderValue aria-hidden className={resolveSlotClassName(classNames?.value, state)} style={styles?.value}>{currentValue}</SliderValue>);
     return (<SliderRoot data-variant={dataVariant} className={className} data-disabled={disabled || undefined} aria-disabled={disabled || undefined} style={style}>
-      {label !== null && label !== undefined && (<SliderLabel id={labelId} htmlFor={thumbId} className={resolveSlotClassName(classNames?.label, state)} style={styles?.label}>{label}</SliderLabel>)}
+      {!inside && labelNode}
       <SliderTrack ref={trackRef} onPointerDown={handleTrackPointerDown} className={resolveSlotClassName(classNames?.track, state)} style={styles?.track}>
+        {inside && labelNode}
         <SliderFill className={resolveSlotClassName(classNames?.fill, state)} style={{ ...fillStyle, ...styles?.fill }}/>
         <SliderThumb ref={thumbRef} id={thumbId} disabled={disabled} tabIndex={disabled ? -1 : 0} role="slider" aria-labelledby={labelId} aria-label={labelId ? undefined : ariaLabel} aria-valuemin={min} aria-valuemax={max} aria-valuenow={currentValue} aria-orientation={orientation} aria-disabled={disabled || undefined} onPointerDown={handleThumbPointerDown} onKeyDown={handleThumbKeyDown} className={resolveSlotClassName(classNames?.thumb, state)} style={{ ...thumbStyle, ...styles?.thumb }}>
           <span aria-hidden data-show={deltaText || undefined} className={classNames?.bubble} style={styles?.bubble}>{deltaText}</span>
         </SliderThumb>
+        {inside && valueNode}
       </SliderTrack>
-      {!hideValue && (<SliderValue aria-hidden className={resolveSlotClassName(classNames?.value, state)} style={styles?.value}>{currentValue}</SliderValue>)}
+      {!inside && valueNode}
       {name && <input type="hidden" name={name} value={currentValue}/>}
     </SliderRoot>);
 }

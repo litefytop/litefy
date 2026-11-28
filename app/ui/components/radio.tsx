@@ -115,19 +115,18 @@ export interface RadioGroupProps {
     indicator?: React.ReactNode;
   };
 }
-export function RadioGroup({
-  options,
+export interface UseRadioGroupSelectionOptions {
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
+  name?: string;
+}
+export function useRadioGroupSelection({
   value,
   defaultValue,
   onValueChange,
   name,
-  disabled,
-  label,
-  className,
-  classNames,
-  "aria-label": ariaLabel,
-  common,
-}: RadioGroupProps) {
+}: UseRadioGroupSelectionOptions) {
   const [_value, setValue] = React.useState<string | undefined>(defaultValue);
   const isControlled = value !== undefined;
   const value$ = isControlled ? value : _value;
@@ -155,6 +154,27 @@ export function RadioGroup({
     onValueChange?.(val);
     if (name) setFormValues((prev) => ({ ...prev, [name]: val }));
   };
+  return { value$, handleSelect };
+}
+export function RadioGroup({
+  options,
+  value,
+  defaultValue,
+  onValueChange,
+  name,
+  disabled,
+  label,
+  className,
+  classNames,
+  "aria-label": ariaLabel,
+  common,
+}: RadioGroupProps) {
+  const { value$, handleSelect } = useRadioGroupSelection({
+    value,
+    defaultValue,
+    onValueChange,
+    name,
+  });
   const labelId = `${React.useId()}-label`;
   return (
     <div

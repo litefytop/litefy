@@ -17,9 +17,5 @@ const items: MenuConfig[] = [
 ];
 
 export default function Demo() {
-  return (
-    <div className="flex flex-col items-center gap-3">
-      <DropdownMenu trigger="Open Menu" items={items} />
-    </div>
-  );
+  return <DropdownMenu trigger="Open Menu" items={items} />;
 }

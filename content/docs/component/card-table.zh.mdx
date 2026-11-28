@@ -1,0 +1,43 @@
+---
+title: CardTable 卡片表格
+description: 字段驱动的卡片列表，把行数据渲染成卡面，移动端与窄容器场景与 Table 二选一。
+---
+
+## 安装
+
+<Installation name="card-table" />
+
+## 用法
+
+字段驱动的卡列表：首个字段（或标 `primary` 的字段）做卡头，其余字段以「标签左、值右」铺进卡面；与 Table 共用一份数据心智，移动端场景二选一，长文本自然换行不滚动。
+
+<ComponentPreview name="card-table-basic" />
+
+## API 参考
+
+### 高阶组件
+
+#### CardTable
+
+静态展示件：卡面观感与 Card 同源，排序、行选择、列拖动等表格能力不在能力内。
+
+| 属性          | 类型                                                                          | 描述                                                            |
+| ----------- | --------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `data`      | `T[]`                                                                       | 卡数据 **必填**                                                     |
+| `fields`    | `CardField<T>[]`                                                            | 字段配置 **必填**                                                    |
+| `rowKey`    | `(row: T) => string`                                                        | 卡身份键（React key）；缺省回退下标                                         |
+| `empty`     | `React.ReactNode`                                                           | 数据为空时渲染的内容，默认 `"No data"`                                      |
+| `loading`   | `boolean`                                                                   | 空态文案切为 Loading，不接管其他行为，默认 `false`                              |
+| `className` | `string`                                                                    | 自定义类名，作用于列表根 `ul`；默认 `w-full min-w-0 flex flex-col gap-5`        |
+| `classNames`| `item` / `title` / `body` / `field` / `fieldLabel` / `fieldValue` / `empty` | 各部分自定义类名（`item` 作用于卡，`body` 作用于明细区，`field` / `fieldLabel` / `fieldValue` 作用于字段行三件） |
+| `styles`    | `{ root?, item? }`                                                          | 列表根与卡的内联样式                                                     |
+
+#### CardField&lt;T&gt;
+
+| 字段          | 类型                            | 描述                                                                       |
+| ----------- | ----------------------------- | ------------------------------------------------------------------------ |
+| `key`       | `keyof T & string`            | 展示的行字段 **必填**                                                             |
+| `header`    | `React.ReactNode`             | 字段标签文案，默认 `key`                                                          |
+| `render`    | `(row: T) => React.ReactNode` | 自定义取值渲染，默认原始值                                                             |
+| `primary`   | `boolean`                     | 卡头字段标记：首个标真的字段做卡头并退出明细，无标记时取首个字段，默认 `false`                              |
+| `className` | `string`                      | 作用于该字段行的自定义类名                                                             |

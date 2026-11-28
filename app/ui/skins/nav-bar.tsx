@@ -1,7 +1,7 @@
 ﻿import { NavBar as NavBarHeadless } from "@/ui";
 import type { NavBarProps } from "@/ui";
 import { cn, mergeSlots } from "../utils/cn";
-import { menuClasses } from "./menu";
+import { popoverClasses } from "./popover";
 import { buttonVariants } from "./button";
 
 
@@ -11,16 +11,18 @@ const moreClasses = cn(buttonVariants.text, "group/more");
 const chevronClasses =
   "shrink-0 transition-transform duration-sm group-data-[open]/more:rotate-180";
 
+const panelItemClasses =
+  "not-last:border-b-hair not-last:border-border hover:bg-hover hover:text-hover-fg active:crush cursor-pointer select-none [&>*]:w-full [&>*]:justify-start [&>*]:hover:no-underline";
 
 const panelClasses =
-  cn(menuClasses.root, "w-48 min-w-0 max-w-[min(20rem,calc(100vw_-_1rem))] max-h-96 overflow-auto rounded-xl border-frame border-border bg-surface-raised text-surface-raised-fg [&>*]>*:w-full [&>*]>*:justify-start");
+  cn(popoverClasses.content, "w-48 p-[var(--radius-md)]");
 
 export function NavBar<T>({ className, classNames, ...props }: NavBarProps<T>) {
   return (
     <NavBarHeadless<T>
       {...props}
       classNames={mergeSlots(
-        { root: cn("w-full min-w-0", className), item: itemClasses, more: moreClasses, chevron: chevronClasses, panel: panelClasses },
+        { root: cn("w-full min-w-0", className), item: itemClasses, panelItem: panelItemClasses, more: moreClasses, chevron: chevronClasses, panel: panelClasses },
         classNames,
       )}
     />

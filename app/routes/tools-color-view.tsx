@@ -351,7 +351,7 @@ function TokenPairs({ lang }: { lang: "en" | "zh" }) {
 }
 
 export function ColorToolsView() {
-  const { Button, Card, NumberInput, Slider } = useSiteSkin();
+  const { Button, Card, NumberField, Slider } = useSiteSkin();
   const params = useParams<{ lang: string }>();
   const { pathname, key } = useLocation();
   const navigate = useNavigate();
@@ -462,13 +462,14 @@ export function ColorToolsView() {
             <div className="flex flex-col gap-1">
               <span className="text-xs font-medium text-foreground">{t.alpha} %</span>
               <div className="flex items-center gap-3">
-                <NumberInput
+                <NumberField
+                  labelLayout="cell"
                   value={alphaPct}
                   onValueChange={(v?: number | string) => setAlphaPct(Number(v ?? 0))}
                   min={0}
                   max={100}
                   step={5}
-                  className="w-24 shrink-0"
+                  className="shrink-0"
                 />
                 <Slider
                   min={0}

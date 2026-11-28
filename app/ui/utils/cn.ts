@@ -18,7 +18,6 @@ const merge = createCn({
         "elevated",
         "surface",
         "pressed",
-        "recess",
         "focus-danger",
         "field-focus",
         "field-focus-danger",

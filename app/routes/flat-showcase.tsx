@@ -77,7 +77,6 @@ const COPY: Record<
     brand: string;
     home: string;
     copied: string;
-    docs: string;
     nav: { palette: string; laws: string; type: string; rules: string; more: string };
     hero: { eyebrow: string; cta1: string; cta2: string; stats: [string, string][]; ramp: string; rampDesc: string };
     palette: {
@@ -146,7 +145,6 @@ const COPY: Record<
     brand: "FLAT MINIMAL",
     home: "主页",
     copied: "已复制",
-    docs: "文档",
     nav: { palette: "色盘", laws: "交互", type: "排版", rules: "规则", more: "导航" },
     hero: {
       eyebrow: "// 风格方案 · 企业后台",
@@ -291,7 +289,6 @@ const COPY: Record<
     brand: "FLAT MINIMAL",
     home: "Home",
     copied: "Copied",
-    docs: "Docs",
     nav: { palette: "Palette", laws: "Interaction", type: "Type", rules: "Rules", more: "Navigate" },
     hero: {
       eyebrow: "// style scheme · enterprise",
@@ -481,9 +478,10 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
     <header className="sticky top-0 z-40 border-b border-border bg-surface text-surface-fg">
       <div className="mx-auto flex h-14 w-full max-w-320 items-center gap-2 px-4 md:px-6 lg:px-8">
         <Link
-          to={`/flat/${lang}/docs`}
+          to={`/flat/${lang}`}
+          aria-label={t.home}
+          title={t.home}
           className="flex shrink-0 items-center no-underline"
-          title={t.docs}
         >
           <span className="flex items-center border border-border text-sm font-bold tracking-tight">
             <span className="bg-primary px-2 py-1 text-primary-fg">FLAT</span>
@@ -518,15 +516,6 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
               )
             }
           />
-          <Link
-            to={`/flat/${lang}`}
-            aria-label={t.home}
-            title={t.home}
-            data-pure-icon="true"
-            className={cn(buttonVariants.outline, "pure-icon", "shrink-0")}
-          >
-            <House className="size-4" aria-hidden />
-          </Link>
         </div>
       </div>
     </header>
@@ -948,9 +937,13 @@ function SiteFooter({ t, lang }: { t: T; lang: Lang }) {
         </div>
         <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
           <span className="text-xs">{t.footer.rights}</span>
+          <Link to={`/flat/${lang}`} aria-label={t.home} title={t.home} className={cn(textLinkClass, "ms-auto")}>
+            <House className="size-4" aria-hidden />
+            {t.home}
+          </Link>
           <Link
             to={`/flat/${otherLang}/showcase/flat-minimal`}
-            className={cn(textLinkClass, "ms-auto")}
+            className={textLinkClass}
           >
             <ArrowLeft className="size-4" aria-hidden />
             {otherLang === "en" ? "English" : "中文"}

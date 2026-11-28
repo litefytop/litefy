@@ -10,7 +10,7 @@
 5. 跳页档翻页钮（nav 与首末钮）：text 角色按钮 + `w-control`（44px 方格，图标居中由 `pure-icon` utility 作答，骨架钩子只发射属性）+ `text-sm`；禁用极由骨架 `disabled` 驱动，皮肤整串替换为 `text-disabled-fg` + `cursor-not-allowed` 并去掉 hover。
 6. 省略号：控件方格（`size-control min-w-control`）无按钮框，`foreground` 文字色 + `size-4` 图形——与两侧页码同盒同高；非交互件，无 hover。
 7. 概要行：`shrink-0 max-w-full text-sm leading-5 font-field text-foreground`——自然宽占位，与翻页簇挤不进同一行时整段挪到首行；概要自身比容器还长时 `max-w-full` 让它折行读完。不设省略号、不挂 `title`：`title` 在触屏与键盘通道都不显示（可操作律第 26 条），不能作为被裁文本的兜底。
-8. 跳页输入：`w-11 shrink-0 rounded-sm border-hair border-border bg-surface-raised px-1 py-1 text-center text-sm leading-5 tabular-nums text-surface-raised-fg shadow-frame focus-visible:focus-ring`——输入框铺 `bg-surface-raised` 凸起档并配 `text-surface-raised-fg`（控件静置面归凸起，见 `ui/schemes/elevation.md`）；总页数读 `foreground`、`whitespace-nowrap tabular-nums`。跳页本质是输入问题，不用 Select / Combobox。
+8. 跳页输入：`w-11 shrink-0 rounded-sm border-hair border-border bg-accent px-1 py-1 text-center text-sm leading-5 tabular-nums text-accent-fg shadow-frame focus-visible:focus-ring`——输入框铺 `bg-accent` 凸起档并配 `text-accent-fg`（控件静置面归凸起，见 `ui/schemes/elevation.md`）；总页数读 `foreground`、`whitespace-nowrap tabular-nums`。跳页本质是输入问题，不用 Select / Combobox。
 9. 页码列按 `siblingCount` 线性变宽（实测每 +1 增加 2 枚页位 + 间距 = 104px）：`siblingCount = 1` 中间页簇实测 460px、`= 2` 实测 564px；`@3xl` 档只保证前者与概要同行，后者按第 1 条把概要换到首行，要同行需 ≥ 564 + 12 + 300 = 876px 容器。不自动缩窗、不加滚动——`overflow` 裁剪焦点环，违反可操作律第 5 条。
 10. 专属令牌：无。
 

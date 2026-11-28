@@ -15,13 +15,12 @@ const labelClasses =
 
 const itemButtonBaseClasses =
   "block w-full text-left px-3 py-snug text-sm/5 not-data-has-sub:truncate";
-const itemButtonPressClasses = "active:crush";
 const itemButtonSubClasses =
   "data-has-sub:flex data-has-sub:items-center data-has-sub:justify-between";
 
 const itemButtonClasses = cn(
   itemButtonBaseClasses,
-  itemButtonPressClasses,
+  "active:crush",
   itemButtonSubClasses,
   "cursor-pointer data-has-sub:cursor-default " +
     "hover:bg-hover hover:text-hover-fg data-active:bg-hover data-active:text-hover-fg",
@@ -38,7 +37,7 @@ export const menuItemButtonClasses = ({ disabled }: SlotState) =>
 
 const subClasses = cn(
   popoverWidthClasses,
-  "rounded-md border-frame border-border bg-surface-raised text-surface-raised-fg shadow-elevated p-[var(--radius-md)]",
+  "rounded-md border-frame border-border bg-accent text-accent-fg shadow-elevated p-[var(--radius-md)]",
 );
 
 const chevronClasses = "size-4 shrink-0 text-foreground";

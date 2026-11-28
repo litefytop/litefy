@@ -13,14 +13,14 @@ const contentSizeClasses = {
 
 const rootClasses = cn(
   cardClasses,
-  "min-w-0 p-0 data-[floating=true]:w-72 data-[floating=true]:max-w-[min(20rem,calc(100vw_-_1rem))]",
+  "p-0 data-[floating=true]:w-72 data-[floating=true]:max-w-[min(20rem,calc(100vw_-_1rem))]",
 );
 
 const triggerClasses =
   "no-underline underline-offset-4 hover:underline";
 
 const imageClasses: ImageClassNames = {
-  root: cn(imagePartClasses.root, "h-40 border-hair border-border shadow-surface"),
+  root: cn(imagePartClasses.root, "h-40 border-hair shadow-surface"),
   image: "h-full w-full object-cover",
 };
 

@@ -1,8 +1,7 @@
 import { FilterCombobox as FilterComboboxHeadless } from "@/ui";
 import {
-  buttonDisabledTextFaceClasses,
-  buttonTextFaceClasses,
   buttonTextFieldClasses,
+  buttonTextIconFaceClasses,
 } from "./button";
 import { dialogPartClasses } from "./dialog";
 import { listOptionHoverClasses } from "./list";
@@ -16,44 +15,42 @@ import { fieldGroupBaseClasses } from "./input";
 const filterIconButtonClasses = "size-7 shrink-0";
 const filterTextButtonClasses = cn(
   buttonTextFieldClasses,
-  buttonTextFaceClasses,
+  buttonTextIconFaceClasses,
   "pure-icon",
   filterIconButtonClasses,
 );
 const filterTextButtonDisabledClasses = cn(
   buttonTextFieldClasses,
-  buttonDisabledTextFaceClasses,
   "pure-icon",
   filterIconButtonClasses,
+  "pointer-events-none",
 );
 // 前缀 / 后缀 addon 一律 11 基（44px 触控目标，schemes 第 12 条）：负边距出血盖住 bar 内距，
 // 让 44px 盒恰好填满 min-h-field 的字段框高度而不撑高
 const prefixClasses =
   "flex size-11 shrink-0 items-center justify-center -my-1 -ml-2";
 
-// 清空钮 = input group 容器的后缀段：size-11 触控目标，负边距出血盖住 bar 内距与右端圆角，与面板同背景色
-const clearLayoutClasses =
-  "size-11 -my-1 -mr-2 rounded-l-none rounded-r-md bg-surface-raised text-surface-raised-fg";
+// 清空钮 = input group 容器的后缀段：size-11 触控目标，负边距出血盖住 bar 内距，
+// 透明融入面板——不自绘背景与端帽圆角，文字色继承面板
+const clearLayoutClasses = "size-11 -my-1 -mr-2";
 const clearClasses = cn(
   buttonTextFieldClasses,
-  buttonTextFaceClasses,
-  "pure-icon",
+  buttonTextIconFaceClasses,
+  "pure-icon text-inherit",
   clearLayoutClasses,
 );
 const clearDisabledClasses = cn(
   buttonTextFieldClasses,
-  buttonDisabledTextFaceClasses,
   "pure-icon",
   clearLayoutClasses,
-  "bg-disabled",
+  "pointer-events-none",
 );
 
-const triggerLayoutClasses =
-  "flex w-full min-w-0 cursor-pointer items-center gap-x-1 rounded-md border-frame px-2 py-1 text-sm focus-visible:focus-ring";
+const triggerLayoutClasses = "items-center gap-x-1 px-2 py-1 text-sm";
 const triggerClasses = cn(
   fieldGroupBaseClasses,
   triggerLayoutClasses,
-  "border-border bg-surface-raised text-surface-raised-fg shadow-frame",
+  "cursor-pointer focus-visible:focus-ring border-border bg-accent text-accent-fg shadow-frame",
 );
 const triggerDisabledClasses = cn(
   fieldGroupBaseClasses,
@@ -65,7 +62,7 @@ const triggerDisabledClasses = cn(
 // 提示 / 列表出现与否不再推挤高度；列表区 flex-1 占满剩余空间、超出滚动
 const panelClasses = cn(
   dialogPartClasses.content,
-  "flex h-[min(24rem,calc(100vh_-_3rem))] flex-col space-y-1",
+  "flex h-[min(24rem,calc(100dvh_-_3rem))] flex-col space-y-1",
 );
 
 // 输入区与列表区与 cmd 同款：容器不带背景色（透明，融进面板），高亮用 hover
@@ -83,7 +80,7 @@ const draftLayoutClasses =
   "inline-flex h-7 max-w-full min-w-0 shrink-0 truncate items-center gap-x-0.5 whitespace-nowrap rounded-md border-hair border-dashed px-1 text-sm";
 const draftClasses = cn(
   draftLayoutClasses,
-  "border-border bg-surface-raised text-surface-raised-fg",
+  "border-border bg-accent text-accent-fg",
 );
 const draftDisabledClasses = cn(
   draftLayoutClasses,
@@ -94,11 +91,11 @@ const inputLayoutClasses =
   "min-w-16 flex-[1_1_--spacing(32)] border-0 bg-transparent text-sm outline-none";
 const inputClasses = cn(
   inputLayoutClasses,
-  "text-foreground placeholder:text-foreground",
+  "placeholder:text-inherit",
 );
 const inputDisabledClasses = cn(
   inputLayoutClasses,
-  "cursor-not-allowed text-disabled-fg placeholder:text-disabled-fg",
+  "pointer-events-none placeholder:text-inherit",
 );
 
 // 底部提示行与 cmd footer 同款：左固定键帽、右动态提示，border-t 分隔；触屏与窄屏整行隐藏。

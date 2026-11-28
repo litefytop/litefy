@@ -13,16 +13,12 @@ const inputClasses = cn(inputLayoutClasses, "cursor-pointer");
 const inputDisabledClasses = cn(inputLayoutClasses, "cursor-not-allowed");
 
 const indicatorBaseClasses =
-  "relative inline-flex size-4 shrink-0 items-center justify-center rounded-xs border-hair bg-surface-raised shadow-unchecked " +
+  "relative inline-flex size-4 shrink-0 items-center justify-center rounded-xs border-hair bg-accent shadow-unchecked " +
   "text-foreground motion-frame";
-const indicatorSelectedClasses =
-  "data-selected:border-0 data-selected:bg-primary-solid data-selected:text-primary-fg data-selected:shadow-checked";
-const indicatorFocusClasses = "has-[:focus-visible]:focus-ring";
-
 const indicatorClasses = cn(
   indicatorBaseClasses,
-  indicatorSelectedClasses,
-  indicatorFocusClasses,
+  "data-selected:border-0 data-selected:bg-primary-solid data-selected:text-primary-fg data-selected:shadow-checked",
+  "has-[:focus-visible]:focus-ring",
 );
 
 const iconClasses =
@@ -52,7 +48,7 @@ export const checkboxPartClasses = {
   label: labelClasses,
 };
 
-const checkboxDisabledPartClasses = {
+export const checkboxDisabledPartClasses = {
   input: inputDisabledClasses,
   indicator:
     "relative inline-flex size-4 shrink-0 items-center justify-center rounded-xs border-hair border-border bg-disabled text-disabled-fg shadow-unchecked motion-frame",

@@ -87,7 +87,6 @@ const COPY: Record<
     brand: string;
     home: string;
     copied: string;
-    docs: string;
     nav: { palette: string; laws: string; type: string; rules: string; more: string };
     hero: {
       eyebrow: string;
@@ -165,7 +164,6 @@ const COPY: Record<
     brand: "NEON",
     home: "主页",
     copied: "已复制",
-    docs: "文档",
     nav: { palette: "色盘", laws: "交互", type: "排版", rules: "规则", more: "导航" },
     hero: {
       eyebrow: "// 风格方案 · 霓虹渐变",
@@ -312,7 +310,6 @@ const COPY: Record<
     brand: "NEON",
     home: "Home",
     copied: "Copied",
-    docs: "Docs",
     nav: { palette: "Palette", laws: "Interaction", type: "Type", rules: "Rules", more: "Navigate" },
     hero: {
       eyebrow: "// style scheme · neon gradient",
@@ -503,9 +500,10 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
     <header className="sticky top-0 z-40 border-b-control border-border bg-surface text-surface-fg">
       <div className="mx-auto flex h-14 w-full max-w-320 items-center gap-2 px-4 md:px-6 lg:px-8">
         <Link
-          to={`/neon/${lang}/docs`}
+          to={`/neon/${lang}`}
+          aria-label={t.home}
+          title={t.home}
           className="flex shrink-0 items-center no-underline"
-          title={t.docs}
         >
           <span className="control-label flex items-center rounded-sm border-control border-border text-sm font-black tracking-tight">
             <span className="bg-primary px-2 py-1 text-primary-fg">NEON</span>
@@ -540,15 +538,6 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
               )
             }
           />
-          <Link
-            to={`/neon/${lang}`}
-            aria-label={t.home}
-            title={t.home}
-            data-pure-icon="true"
-            className={cn(buttonVariants.outline, "pure-icon", "shrink-0")}
-          >
-            <House className="size-4" aria-hidden />
-          </Link>
         </div>
       </div>
     </header>
@@ -1018,9 +1007,13 @@ function SiteFooter({ t, lang }: { t: T; lang: Lang }) {
         </div>
         <div className="flex flex-wrap items-center gap-2 border-t-control border-border pt-4">
           <span className="text-xs text-surface-fg">{t.footer.rights}</span>
+          <Link to={`/neon/${lang}`} aria-label={t.home} title={t.home} className={cn(textLinkClass, "ms-auto")}>
+            <House className="size-4" aria-hidden />
+            {t.home}
+          </Link>
           <Link
             to={`/neon/${otherLang}/showcase/neon-gradient`}
-            className={cn(textLinkClass, "ms-auto")}
+            className={textLinkClass}
           >
             <ArrowLeft className="size-4" aria-hidden />
             {otherLang === "en" ? "English" : "中文"}

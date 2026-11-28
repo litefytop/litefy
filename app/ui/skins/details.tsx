@@ -7,10 +7,11 @@ const summaryBaseClasses =
   "flex min-h-control list-none items-center justify-between gap-x-2 px-3 py-3 text-left";
 const summaryTextClasses =
   "text-sm font-label leading-label tracking-label case-label [&::-webkit-details-marker]:hidden";
-const summaryHoverClasses =
-  "cursor-pointer group-not-open:hover:bg-hover group-not-open:hover:text-hover-fg focus-visible:focus-ring";
-
-const summaryClasses = cn(summaryBaseClasses, summaryTextClasses, summaryHoverClasses);
+const summaryClasses = cn(
+  summaryBaseClasses,
+  summaryTextClasses,
+  "cursor-pointer group-not-open:hover:bg-hover group-not-open:hover:text-hover-fg focus-visible:focus-ring",
+);
 
 const iconClasses =
   "size-4 flex-none transition-transform ease-frame duration-md group-open:-rotate-180";

@@ -27,9 +27,5 @@ const items: MenuConfig[] = [
 ];
 
 export default function Demo() {
-  return (
-    <div className="flex flex-col items-center">
-      <Menu items={items} />
-    </div>
-  );
+  return <Menu items={items} />;
 }

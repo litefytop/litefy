@@ -10,7 +10,7 @@ const triggerLayoutClasses =
   "flex h-control w-full min-w-0 max-w-[20rem] items-center justify-between gap-x-2";
 const cellTriggerLayoutClasses = "flex h-control w-full min-w-0 max-w-[20rem] items-center";
 const triggerFaceClasses =
-  "rounded-md border-frame border-border bg-surface-raised text-surface-raised-fg px-control-x text-sm/5 font-field shadow-base";
+  "rounded-md border-frame border-border bg-accent text-accent-fg px-control-x text-sm/5 font-field shadow-base";
 const triggerStateClasses = "motion-frame focus-visible:focus-ring";
 
 const triggerClasses = cn(
@@ -44,8 +44,8 @@ const cellValueClasses = "ml-auto mr-2 truncate";
 const chevronClasses = "size-4 shrink-0 transition-transform duration-sm data-[open=true]:rotate-180";
 
 const panelClasses =
-  "w-full min-w-0 max-w-[min(20rem,calc(100vw_-_1rem))] max-h-64 overflow-y-auto rounded-md border-frame border-border bg-surface-raised " +
-  "text-surface-raised-fg shadow-elevated p-[var(--radius-md)]";
+  "w-full min-w-0 max-w-[min(20rem,calc(100vw_-_1rem))] max-h-64 overflow-y-auto rounded-md border-frame border-border bg-accent " +
+  "text-accent-fg shadow-elevated p-[var(--radius-md)]";
 
 const labelClasses = "flex h-control items-center px-3 control-text text-foreground";
 

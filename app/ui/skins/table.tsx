@@ -6,7 +6,7 @@ import { checkboxPartClasses } from "./checkbox";
 
 const rootClasses =
   "@container w-full min-w-0 overflow-x-auto overflow-y-hidden " +
-  "border-frame border-border bg-surface-raised text-surface-raised-fg shadow-surface";
+  "border-frame border-border bg-accent text-accent-fg shadow-surface";
 
 const headClasses = "overflow-hidden";
 
@@ -18,16 +18,16 @@ const baseClasses = "m-0 w-full border-collapse text-sm leading-5 tabular-nums";
 const headRowClasses =
   "border-b-hair border-border bg-surface text-surface-fg";
 
-const headCellBaseClasses =
-  "h-control border-0 px-3 text-left text-sm/5 control-label";
-const headCellAlignClasses =
-  "data-[align=right]:text-right data-[align=center]:text-center";
 const headCellSortClasses =
   "data-sortable:cursor-pointer data-sortable:select-none " +
   "data-sortable:hover:bg-hover data-sortable:hover:text-hover-fg " +
   "data-drag-over:bg-hover data-drag-over:text-hover-fg";
 
-const headCellClasses = cn(headCellBaseClasses, headCellAlignClasses, headCellSortClasses);
+const headCellClasses = cn(
+  "h-control border-0 px-3 text-left text-sm/5 control-label",
+  "data-[align=right]:text-right data-[align=center]:text-center",
+  headCellSortClasses,
+);
 
 const headLabelClasses = "inline-flex min-w-0 max-w-full items-center gap-x-1 data-[align=right]:flex-row-reverse";
 
@@ -51,10 +51,10 @@ const cellClasses =
 const cellCollapseBaseClasses =
   "block w-full truncate cursor-pointer border-0 bg-transparent p-0 font-inherit leading-[inherit] text-inherit " +
   "[text-align:inherit] focus-visible:focus-ring motion-frame";
-const cellCollapseExpandedClasses =
-  "data-[expanded]:cursor-default data-[expanded]:whitespace-normal data-[expanded]:break-words";
-
-const cellCollapseClasses = cn(cellCollapseBaseClasses, cellCollapseExpandedClasses);
+const cellCollapseClasses = cn(
+  cellCollapseBaseClasses,
+  "data-[expanded]:cursor-default data-[expanded]:whitespace-normal data-[expanded]:break-words",
+);
 
 const emptyClasses = "border-0 px-3 py-6 text-center text-foreground";
 

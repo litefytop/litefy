@@ -13,8 +13,8 @@ const inputDisabledClasses = fieldInputDisabledClasses + " appearance-none peer"
 const toggleLayoutClasses =
   "inline-flex size-11 -my-px shrink-0 items-center justify-center rounded-sm px-3";
 
-const toggleClasses = cn(toggleLayoutClasses, "cursor-pointer");
-const toggleDisabledClasses = cn(toggleLayoutClasses, "cursor-not-allowed text-disabled-fg");
+const toggleClasses = cn(toggleLayoutClasses, "cursor-pointer hover:bg-hover hover:text-hover-fg");
+const toggleDisabledClasses = cn(toggleLayoutClasses, "pointer-events-none");
 
 const toggleIconClasses = "flex-none size-4";
 

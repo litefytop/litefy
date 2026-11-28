@@ -25,6 +25,9 @@ export const buttonTextFaceClasses =
   "cursor-pointer text-foreground px-2 " +
   "hover:underline underline-offset-4 focus-visible:focus-ring";
 
+export const buttonTextIconFaceClasses =
+  "cursor-pointer text-foreground focus-visible:focus-ring";
+
 export const buttonDangerTextFaceClasses =
   "cursor-pointer text-danger px-2 " +
   "hover:underline underline-offset-4 focus-visible:focus-ring-danger";
@@ -34,7 +37,7 @@ export const buttonDisabledTextFaceClasses =
 
 const frame = cn(buttonTextFieldClasses, "px-pill-x");
 const outlineFaceClasses =
-  "cursor-pointer border-hair bg-surface-raised text-surface-raised-fg shadow-frame " +
+  "cursor-pointer border-hair bg-accent text-accent-fg shadow-frame " +
   blockMotion + " hover:bg-hover hover:text-hover-fg focus-visible:focus-ring";
 
 export const buttonSquareFieldClasses = cn(

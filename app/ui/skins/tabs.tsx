@@ -5,12 +5,19 @@ import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
 const rootHorizontalClasses = "flex w-full min-w-0 flex-col";
 const rootVerticalClasses = "flex w-full min-w-0 flex-row";
 
-const listLineHorizontalClasses =
-  "group flex min-w-0 items-center gap-x-2 border-b-frame border-b-border";
-const listLineVerticalClasses =
-  "group flex min-w-0 flex-col items-stretch gap-x-2 border-r-frame border-r-border";
-const listPrimaryHorizontalClasses = cn(listLineHorizontalClasses, "border-b-0 gap-x-1");
-const listPrimaryVerticalClasses = cn(listLineVerticalClasses, "border-r-0 gap-x-1");
+const listLayoutHorizontalClasses = "group flex min-w-0 items-center";
+const listLayoutVerticalClasses = "group flex min-w-0 flex-col items-stretch";
+
+const listLineHorizontalClasses = cn(
+  listLayoutHorizontalClasses,
+  "gap-x-2 border-b-frame border-b-border",
+);
+const listLineVerticalClasses = cn(
+  listLayoutVerticalClasses,
+  "gap-x-2 border-r-frame border-r-border",
+);
+const listPrimaryHorizontalClasses = cn(listLayoutHorizontalClasses, "gap-x-1");
+const listPrimaryVerticalClasses = cn(listLayoutVerticalClasses, "gap-x-1");
 
 const scrollerClasses =
   "flex min-w-0 flex-1 items-center gap-x-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
@@ -31,8 +38,6 @@ const scrollClassesByState = ({ disabled }: SlotState) =>
 
 const triggerLayoutClasses =
   "flex min-h-control items-center border-b-hair border-b-transparent px-4 py-2";
-const triggerTextClasses =
-  "text-sm/5 control-label text-nowrap text-foreground";
 const triggerStateClasses =
   "data-[state=inactive]:hover:bg-hover data-[state=inactive]:hover:text-hover-fg " +
   "data-[state=active]:text-primary data-[state=active]:border-b-primary";
@@ -40,7 +45,7 @@ const triggerStateClasses =
 const triggerClasses = cn(
   triggerLayoutClasses,
   "cursor-pointer",
-  triggerTextClasses,
+  "text-sm/5 control-label text-nowrap text-foreground",
   triggerStateClasses,
 );
 
@@ -53,20 +58,15 @@ const contentClasses = "w-full rounded-lg p-4 text-base leading-body";
 
 const triggerPrimaryLayoutClasses =
   "flex min-h-control items-center rounded-md px-4 py-2";
-const triggerPrimaryTextClasses =
-  "text-sm leading-5 control-label text-nowrap";
 const triggerPrimaryInactiveClasses =
   "data-[state=inactive]:text-foreground data-[state=inactive]:hover:bg-hover " +
   "data-[state=inactive]:hover:text-hover-fg";
-const triggerPrimaryActiveClasses =
-  "data-[state=active]:bg-primary data-[state=active]:text-primary-fg";
-
 const triggerPrimaryClasses = cn(
   triggerPrimaryLayoutClasses,
   "cursor-pointer",
-  triggerPrimaryTextClasses,
+  "text-sm leading-5 control-label text-nowrap",
   triggerPrimaryInactiveClasses,
-  triggerPrimaryActiveClasses,
+  "data-[state=active]:bg-primary data-[state=active]:text-primary-fg",
 );
 
 const triggerPrimaryDisabledClasses = cn(

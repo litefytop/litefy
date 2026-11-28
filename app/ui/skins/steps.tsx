@@ -12,15 +12,11 @@ export function stepsRootClasses(orientation: StepsOrientation = "horizontal") {
 const markerLayoutClasses =
   "relative z-1 grid size-6 shrink-0 place-items-center rounded-pill " +
   "border-frame text-xs/4 font-strong [&>svg]:size-3.5";
-const markerUpcomingClasses =
-  "data-[state=upcoming]:bg-transparent data-[state=upcoming]:text-inherit " +
-  "data-[state=upcoming]:hover:bg-hover";
-
 const markerClasses = cn(
   markerLayoutClasses,
   "bg-primary text-primary-fg cursor-pointer",
   "hover:bg-primary-hover thumb-hit",
-  markerUpcomingClasses,
+  "upcoming:bg-transparent upcoming:text-inherit upcoming:hover:bg-hover",
 );
 
 const markerDisabledClasses = cn(

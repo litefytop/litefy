@@ -14,18 +14,18 @@ const items: MenuConfig[] = [
   },
 ];
 
-export default function ContextMenuBasicDemo() {
+export default function Demo() {
   const trigger = useContextMenuTrigger({ items });
   return (
-    <div className="flex h-full w-full flex-col">
+    <>
       <ContextMenuHost />
       <Card
         {...trigger}
-        className="flex flex-col items-center justify-center text-foreground"
-        style={{ ...trigger.style, height: "75%" }}
+        className="flex h-40 flex-col items-center justify-center text-foreground"
+        style={trigger.style}
       >
         Right-click or long-press anywhere in this area
       </Card>
-    </div>
+    </>
   );
 }

@@ -6,9 +6,10 @@
     "prebuild": "pnpm node scripts/copy-registry.js && node scripts/build-page-trees.mjs && node scripts/check-i18n-sync.mjs && node scripts/check-doc-format.mjs",
     "build": "react-router build",
     "dev": "react-router dev",
-    "lint": "oxlint app packages/cli/src scripts",
-    "lint:fix": "oxlint --fix app packages/cli/src scripts",
-    "types:check": "react-router typegen && fumadocs-mdx && tsc --noEmit && node scripts/check-blueprint-sync.mjs && node scripts/check-doc-format.mjs && node scripts/check-icon-adapters.mjs && node scripts/check-ui-css.mjs && node scripts/check-color-pairs.mjs && node scripts/check-lane-routes.mjs && oxlint app packages/cli/src scripts",
+    "lint": "oxlint app packages/cli/src scripts tests",
+    "lint:fix": "oxlint --fix app packages/cli/src scripts tests",
+    "test": "vitest run",
+    "types:check": "react-router typegen && fumadocs-mdx && tsc --noEmit && node scripts/check-blueprint-sync.mjs && node scripts/check-doc-format.mjs && node scripts/check-icon-adapters.mjs && node scripts/check-ui-css.mjs && node scripts/check-color-pairs.mjs && node scripts/check-lane-routes.mjs && oxlint app packages/cli/src scripts tests",
     "audit:check": "node scripts/security-audit.mjs",
     "postinstall": "fumadocs-mdx",
     "cli:build": "pnpm --filter=litefy run build",
@@ -46,7 +47,8 @@
     "oxlint": "^1.80.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",
-    "vite": "^7.3.8"
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@12.21.0"
 }

@@ -9,8 +9,8 @@ colors:
   surface-fg: '#000000'
   disabled: 'oklch(92.2% 0 none)'
   disabled-fg: 'oklch(43.9% 0 none)'
-  surface-raised: '#ffffff'
-  surface-raised-fg: '#000000'
+  accent: '#ffffff'
+  accent-fg: '#000000'
   hover: 'oklch(90.5% 0.182 98.111)'
   hover-fg: '#000000'
   border: '#000000'
@@ -35,8 +35,8 @@ colors:
   dark-surface-fg: '#ffffff'
   dark-disabled: 'oklch(26.9% 0 none)'
   dark-disabled-fg: 'oklch(70.8% 0 none)'
-  dark-surface-raised: 'oklch(20.5% 0 none)'
-  dark-surface-raised-fg: '#ffffff'
+  dark-accent: 'oklch(20.5% 0 none)'
+  dark-accent-fg: '#ffffff'
   dark-hover: 'oklch(90.5% 0.182 98.111)'
   dark-hover-fg: '#000000'
   dark-border: '#ffffff'
@@ -173,10 +173,6 @@ spacing:
 components:
   avatar:
     rounded: '{rounded.disc}'
-recess:
-  shadow: none
-  dark-shadow: none
-  radius-inner: 0px
 ---
 
 ## 总览
@@ -186,22 +182,22 @@ recess:
 3. 外观通道：本方案把 Tailwind utility 类名当自己的词汇表，组件外观住共用皮肤层 `app/ui/skins/*.tsx` 的 utility 串里；`index.css` 只放 utility 串表达不了的东西——令牌阶梯、`@custom-variant`（把消费者声明的档位接进 utility）、`@layer base` 全局行为、无对应命名空间的 `@utility` 角色类、全案同构的 `bg-*` 填充家族（蓝图 rule 4，本方案 `--fill-*` 全答 `none`，渲染与核心生成的纯色一致）。包内没有第二份 CSS。`@theme` 里 `--color-*` 与 `--shadow-*` **整命名空间删除**，`bg-blue-500` / `shadow-lg` 根本不生成；`--radius-*` 不删除而是**每一档答成 0px**——共享代码写来的 `rounded-lg` 在本车道得到直角，而不是什么都得不到。
 4. 皮肤导出的 utility 串：走不到组件入口的宿主（渲染不出 `<button>` 的 `<Link>`、自己组合外框的字段壳）组合皮肤导出的串过本方案的 `cn` 合并（`buttonBase` / `buttonFrame` / `cardClasses` / `chipClasses` 等，正本 `app/ui/skins/index.ts` 与各皮肤文件）。这条道没有 `data-variant` 接线——要哪个角色就把对应的串传进 `cn`；两套方案经各自 `index.css` 回答同一份串。
 5. 三条契约：**令牌是唯一数值来源**（皮肤串禁 `shadow-[4px_4px_0_0_#000]` 字面量，档位名才跟两档阶梯走）；**皮肤层是唯一外观通道**（骨架零 class 只发逻辑态；档位 `data-variant` 由 `@custom-variant` 接进 utility——`quiet` / `plain` / `borderless` / `bordered`，档位值住皮肤）；**交互态归方案层**（五态业务不手写）。
-6. 整体观感：暖纸画布上的纯黑粗描边、零模糊实体偏移阴影、全直角、高对比平涂色块；日间画布 `oklch(96% 0.014 85)`（实测值：黑字 18.65:1），卡面与浮层答机制值 `surface-raised` 纯白（实测值：黑字 21.00:1）——画布让出最亮位给内容容器，明度分层律见 `ui/schemes.md` 第 21 条；夜档画布与前景反转（纯黑画布、纯白文字、描边与硬阴影），表面与品牌色相对调——夜 `surface` 取那枚粉配白字、夜 `primary` 取那枚酸橙绿配黑字，悬停面日夜同为亮黄配黑字。识别点：**黑白承重、粗边框、硬阴影、全直角、指定填色、硬切不淡出**。风格收敛律（`ui/schemes.md` 第 26 条）下的签名清单五项：**硬偏移纯色阴影（静置 4px / hover 6px 档）、2px 实线边框、零圆角、yellow-300 悬停强调档（日夜同值）、夜间画布反转与粉绿对调**——签名之外的排版节奏类参数（间距基数、行高、默认字体、标签大小写）全案同构，不承载风格。
+6. 整体观感：暖纸画布上的纯黑粗描边、零模糊实体偏移阴影、全直角、高对比平涂色块；日间画布 `oklch(96% 0.014 85)`（实测值：黑字 18.65:1），卡面与浮层答机制值 `accent` 纯白（实测值：黑字 21.00:1）——画布让出最亮位给内容容器，明度分层律见 `ui/schemes.md` 第 21 条；夜档画布与前景反转（纯黑画布、纯白文字、描边与硬阴影），表面与品牌色相对调——夜 `surface` 取那枚粉配白字、夜 `primary` 取那枚酸橙绿配黑字，悬停面日夜同为亮黄配黑字。识别点：**黑白承重、粗边框、硬阴影、全直角、指定填色、硬切不淡出**。风格收敛律（`ui/schemes.md` 第 26 条）下的签名清单五项：**硬偏移纯色阴影（静置 4px / hover 6px 档）、2px 实线边框、零圆角、yellow-300 悬停强调档（日夜同值）、夜间画布反转与粉绿对调**——签名之外的排版节奏类参数（间距基数、行高、默认字体、标签大小写）全案同构，不承载风格。
 7. 设计意图：新野兽派源于建筑领域的野兽派运动——原始、未经修饰、功能先行，反对一切柔化：不圆角、不渐变、不发光、不淡出。层级由描边重量、字号与位移建立，禁止透明度或灰字；颜色不是装饰，说不出某块色标的是哪个动作或状态，它就不该出现。
 8. 冲突裁决：用户明确要求 > 本规范 > 模型自己的品味；违反硬性禁令时先说明并给合规替代，再按用户最终决定执行。代码审计只记录问题、不自动修复，等待指令处理。
 
 ## Colors
 
 1. 面积预算 **6 / 3 / 1**：结构（文字、描边与硬阴影，日黑字黑边、夜白字白边）占 6，表面与状态（日间 `surface` 的 lime、`hover` 的 yellow；夜间 `surface` 换成粉、`hover` 仍是那枚黄）占 3，品牌（`primary` 的 CTA 与选中，日粉夜绿）占 1。彩色全部取 Tailwind v4 色板具名档位：pink-700 / pink-900 / lime-300 / lime-500 / yellow-300 加语义四族的 200 / 300 档；**夜间不新造色相**，只做两件事——画布与前景反转（`background` 纯黑、`foreground` 与 `border` 纯白），表面与品牌色相对调（夜的 `primary` 用日 `surface` 那枚绿、夜的 `surface` 用日 `primary` 那枚粉）；`hover` 悬停档日夜同值，永远是那枚亮黄配黑字。夜间硬阴影随 `foreground` 转白。实测：夜白描边对画布 / 表面粉 / 浮层为 21.00 / 6.11 / 17.91，夜间品牌黑字与其悬停黑字 16.12 / 10.69，夜间表面白字 6.11，黄面黑字日夜同值 15.91。运行期换色梯见本节第 5 条，取色纪律不变。
-2. 色板 24 枚加一枚浮层成对槽（`surface-raised` / `surface-raised-fg`），亮暗各一套（构成与数值见 YAML）。后缀语法全系统一致：背景色不带后缀，文字色加 `-fg`，`-hover` 是悬停背景档，配对由主体 `-fg` 兼任；`@theme` 映射一一对应，此外没有任何颜色槽位；焦点环是方案机制值，由 `index.css` 派生。成套、禁衍生、状态档配对与车道可辨按 `ui/schemes.md` 第 24 条：每枚背景配一枚前景，同一枚 `-fg` 对静置背景与 `-hover` 档都实测 ≥4.5:1，皮肤换底就换该档配对前景；本案色板逐枚字面定色，`color-mix()` 与透明斜杠不出现。
+2. 色板 24 枚加一枚浮层成对槽（`accent` / `accent-fg`），亮暗各一套（构成与数值见 YAML）。后缀语法全系统一致：背景色不带后缀，文字色加 `-fg`，`-hover` 是悬停背景档，配对由主体 `-fg` 兼任；`@theme` 映射一一对应，此外没有任何颜色槽位；焦点环是方案机制值，由 `index.css` 派生。成套、禁衍生、状态档配对与车道可辨按 `ui/schemes.md` 第 24 条：每枚背景配一枚前景，同一枚 `-fg` 对静置背景与 `-hover` 档都实测 ≥4.5:1，皮肤换底就换该档配对前景；本案色板逐枚字面定色，`color-mix()` 与透明斜杠不出现。
 3. 逐 token 去处：
 
-   1. `background` — 日间暖纸 `oklch(96% 0.014 85)`、夜间纯黑 `#000000` 画布：页面底层与主内容区的静止背景。卡片、输入框与浮层不共用它——内容容器与浮层读成对槽 `surface-raised`（日纯白 / 夜 `oklch(20.5% 0 none)`）。
+   1. `background` — 日间暖纸 `oklch(96% 0.014 85)`、夜间纯黑 `#000000` 画布：页面底层与主内容区的静止背景。卡片、输入框与浮层不共用它——内容容器与浮层读成对槽 `accent`（日纯白 / 夜 `oklch(20.5% 0 none)`）。
    2. `foreground` — 日间纯黑、夜间纯白 `#ffffff` 的文字色：正文、标题与透明背景上的控件文字；描边与硬阴影另读 `border` 与 `shadow-color`，二者夜间同转白。
    3. `surface` — 日间酸橙绿 lime-300 `oklch(89.7% 0.196 126.665)`、夜间粉 pink-700 `oklch(52.5% 0.223 3.958)`（与 `primary` 对调）：Hero 与横幅、侧栏、长文表头与行内 code 的填充、成功提示的背景；不用作正文颜色。
-   4. `surface-fg` — `surface` 背景上的表面文字与图标（日纯黑 16.12 / 夜纯白 6.11，实测值）；画布与透明背景读 `foreground`，浮层读 `surface-raised-fg`；禁用态文字统一读 `disabled-fg`。
-   5. `surface-raised` — 内容容器与浮层背景（日纯白 / 夜近黑 `oklch(20.5% 0 none)`，对夜画布道距 0.205）：与 `background` 分层的机制槽，成对律照第 24 条走。
-   6. `surface-raised-fg` — 浮层与内容容器上的文字与图标（日黑 21.00 / 夜白 17.91，实测值）；浮层不再借 `foreground` 定字色。
+   4. `surface-fg` — `surface` 背景上的表面文字与图标（日纯黑 16.12 / 夜纯白 6.11，实测值）；画布与透明背景读 `foreground`，浮层读 `accent-fg`；禁用态文字统一读 `disabled-fg`。
+   5. `accent` — 内容容器与浮层背景（日纯白 / 夜近黑 `oklch(20.5% 0 none)`，对夜画布道距 0.205）：与 `background` 分层的机制槽，成对律照第 24 条走。
+   6. `accent-fg` — 浮层与内容容器上的文字与图标（日黑 21.00 / 夜白 17.91，实测值）；浮层不再借 `foreground` 定字色。
    7. `hover` — 亮黄 yellow-300 `oklch(90.5% 0.182 98.111)`，**日夜同值固定**：任何可交互表面的悬停背景、输入框聚焦填充、空槽骨架填充。夜间不得转中性档——它是夜档唯一的行为强调面（道距：对画布 0.923 / 对表面粉 0.483 / 对浮层 0.723，实测值）。没有品牌含义，不能替代 `primary`。
    8. `hover-fg` — `hover` 背景上的文字色，日夜同为纯黑，对黄面 15.91（实测值）；任何落到黄面的文字与图标都读它，不继承 `foreground`。
    9. `border` — 全局唯一描边色（日间纯黑 / 夜间纯白）：2px 恒定承重描边、分隔线与控件边界；夜档对画布、表面粉与浮层为 21.00 / 6.11 / 17.91（实测值），压黄悬停面只有 1.32——黄面内的描边改读 `hover-fg`（见本节第 4 条边界）。
@@ -309,11 +305,11 @@ recess:
 8. 未迁移组件档位短条（随各组件重构迁入其皮肤蓝图）：
 
    1. Card：`rounded-lg` + `border-frame` + `p-panel` + `background`/`foreground` + `shadow-block`；可点卡再接 `hover:lift` / `active:crush` / `hover:shadow-block-hover`；静态卡禁一切 hover 动效。
-   2. 输入族：外壳承重（边框 + 硬阴影 + `min-h-control`），内层输入元素 `bg-surface` 凹槽档（本案 `--surface` 日酸橙绿 / 夜粉，文字随档读 `surface-fg`）、`border-0 outline-none`；聚焦 = 外壳背景色整壳换 `hover` 配 `hover-fg`；`invalid` 在亮档换 `danger-fg`、暗档换 `danger`，不复用默认焦点。
+   2. 输入族：外壳承重（边框 + 硬阴影 + `min-h-control`）并整面挂凸起档 `bg-accent` 配 `text-accent-fg`（用户定 2026-11-28 整面统一），内层输入元素透明融入壳面、`border-0 outline-none`，文字与占位符继承壳档；聚焦 = 外壳背景色整壳换 `hover` 配 `hover-fg`；`invalid` 在亮档换 `danger-fg`、暗档换 `danger`，不复用默认焦点。
    3. 行内状态标签：半档底色不承重、无阴影；基准底色 `surface` 配 `surface-fg`，primary 档底色 `--primary`，状态变体填语义背景色档，文字统一取对应 `<status>-fg`；独立状态文字、图标与边框挂 `text-<status>-independent` / `border-<status>-independent`，亮档读 `<status>-fg`、暗档读 `<status>-hover`。
 
 9. SwipeActions 行体为方角轨道面（同 Banner），不用圆角（全直角宪法）。
-10. 组容器凹陷（recess）：凹陷不设独立色档——第四档「井」随三档阶梯撤销（用户定 2026-11-25），旧 `--padding-well` 删除（答 0，删后无位移）、`--shadow-recess` 答 `none`——字段族内区与 Segment 凹陷道平涂 `surface` 同一档身份色（日酸橙绿 / 夜粉，本案没有比画布更深的中性档）、全直角、无拟态阴影，靠对画布的色相差自辨；轨道族（Slider 槽 / Progress / Meter / MeterGroup 未填充底 / Steps 连接线）自 2026-11-26 改读 `border` 对比线（日黑 / 夜白），细轨靠对比发声、不吃身份色；选中项衬底读 `primary`（取值以皮肤蓝图 `ui/skins/segment-group.md` 为准）。
+10. 组容器凹陷（recess）：凹陷不设独立色档——第四档「井」随三档阶梯撤销（用户定 2026-11-25），旧 `--padding-well` 删除（答 0，删后无位移）——字段族自 2026-11-28 整面统一，随壳读凸起档 `accent`，不再平涂身份色；轨道族（Slider 槽 / Progress / Meter / MeterGroup 未填充底 / Steps 连接线）自 2026-11-26 改读 `border` 对比线（日黑 / 夜白），细轨靠对比发声、不吃身份色；选中项衬底读 `primary`（取值以皮肤蓝图 `ui/skins/segment-group.md` 为准）。
 
 ## Do / Don't（方案语言边界）
 

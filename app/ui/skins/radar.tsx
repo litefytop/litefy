@@ -24,7 +24,7 @@ const polygonClasses =
   "data-[dimmed=true]:opacity-35";
 
 const legendClasses = {
-  root: cn(chartLegendClasses, "justify-center"),
+  root: chartLegendClasses,
   ...chartLegendPartClasses,
 };
 

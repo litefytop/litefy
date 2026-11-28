@@ -8,28 +8,26 @@ const ROWS = [
 
 export default function Demo() {
   return (
-    <div className="flex flex-col items-center">
-      <div className="mx-auto flex w-full flex-col items-center">
-        {ROWS.map((row) => (
-          <SwipeActions
-            key={row.id}
-            danger={{ label: "Delete" }}
-            primary={{ label: "Archive", dismiss: true }}
-            label={row.title}
-            height={64}
-            disabled={row.disabled}
-            className="mb-2"
-          >
-            <div className="flex min-w-0 flex-1 items-center gap-x-3">
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm leading-5 font-field text-foreground">{row.title}</p>
-                <p className="truncate text-sm leading-5 text-foreground">{row.subtitle}</p>
-              </div>
-              <span className="shrink-0 text-sm leading-5 text-foreground">{row.meta}</span>
+    <div className="mx-auto flex w-full flex-col items-center">
+      {ROWS.map((row) => (
+        <SwipeActions
+          key={row.id}
+          danger={{ label: "Delete" }}
+          primary={{ label: "Archive", dismiss: true }}
+          label={row.title}
+          height={64}
+          disabled={row.disabled}
+          className="mb-2"
+        >
+          <div className="flex min-w-0 flex-1 items-center gap-x-3">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm leading-5 font-field text-foreground">{row.title}</p>
+              <p className="truncate text-sm leading-5 text-foreground">{row.subtitle}</p>
             </div>
-          </SwipeActions>
-        ))}
-      </div>
+            <span className="shrink-0 text-sm leading-5 text-foreground">{row.meta}</span>
+          </div>
+        </SwipeActions>
+      ))}
     </div>
   );
 }

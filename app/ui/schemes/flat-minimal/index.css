@@ -29,8 +29,8 @@
   --surface-fg: oklch(29.4% 0.066 243.157);
   --disabled: oklch(92.2% 0 none); /* 禁用档固定中性灰 200 档，不随 surface 走 */
   --disabled-fg: oklch(43.9% 0.066 243.157);
-  --surface-raised: oklch(100% 0 0);
-  --surface-raised-fg: var(--foreground);
+  --accent: oklch(100% 0 0);
+  --accent-fg: var(--foreground);
   --hover: oklch(82.8% 0.09 240.876); /* derived: brand default day hue */
   --hover-fg: oklch(29.4% 0.066 243.157);
   --border: color-mix(in oklab, var(--foreground) 14%, transparent);
@@ -63,9 +63,7 @@
   --shadow-surface: none;
   --shadow-checked: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
   --shadow-unchecked: 0 0 0 2px var(--background), 0 0 0 4px var(--surface-fg);
-  --shadow-recess: none;
   --radius-field-inner: max(0px, calc(var(--radius-md) - var(--border-width-frame)));
-  --radius-recess-inner: max(0px, calc(var(--radius-lg) - var(--spacing)*1.5 - var(--border-width-frame)));
   --stroke-cap: butt;
   --stroke-join: miter;
 
@@ -115,8 +113,8 @@
   --surface-fg: oklch(90.1% 0.058 230.902);
   --disabled: oklch(26.9% 0 none); /* 禁用档固定中性灰 800 档 */
   --disabled-fg: oklch(70.8% 0.058 230.902);
-  --surface-raised: oklch(29.4% 0.066 243.157);
-  --surface-raised-fg: var(--foreground);
+  --accent: oklch(29.4% 0.066 243.157);
+  --accent-fg: var(--foreground);
   --hover: oklch(37.9% 0.078 237.323); /* derived: brand default night hue */
   --hover-fg: oklch(90.1% 0.058 230.902);
   --border: color-mix(in oklab, var(--foreground) 14%, transparent);
@@ -325,6 +323,7 @@
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant upcoming (&[data-state="upcoming"]);
 @custom-variant quiet (&:is([data-variant="outline"], [data-variant="trigger"], [aria-haspopup]));
 @custom-variant plain (&:is([data-variant="text"]));
 
@@ -349,8 +348,8 @@
   --color-surface-fg: var(--surface-fg);
   --color-disabled: var(--disabled);
   --color-disabled-fg: var(--disabled-fg);
-  --color-surface-raised: var(--surface-raised);
-  --color-surface-raised-fg: var(--surface-raised-fg);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
   --color-hover: var(--hover);
   --color-hover-fg: var(--hover-fg);
   --color-border: var(--border);
@@ -502,14 +501,67 @@
   }
 }
 
-@utility field-seam {
-  & > input:not(:first-child) {
-    border-start-start-radius: 0;
-    border-end-start-radius: 0;
+
+@utility field-label-float {
+  position: absolute;
+  inset-inline-start: calc(var(--spacing) * 3);
+  top: calc(var(--spacing) * 1);
+  z-index: 10;
+  transform-origin: left;
+  translate: 0 calc(var(--spacing) * 2);
+  font-size: var(--text-sm);
+  line-height: calc(var(--spacing) * 5);
+  color: var(--color-surface-fg);
+  transition-property: translate, scale;
+  transition-duration: var(--duration-sm);
+  transition-timing-function: var(--ease-frame);
+  &:has(~ input:focus),
+  &:has(~ input:not(:placeholder-shown)) {
+    translate: 0 0;
+    scale: 75%;
   }
-  & > input:has(+ [data-field-trailing]) {
-    border-start-end-radius: 0;
-    border-end-end-radius: 0;
+}
+
+@utility tree-item {
+  padding-inline-start: var(--litefy-indent);
+  --litefy-indent: calc(var(--spacing) * 4 + var(--spacing) * 2 * var(--litefy-depth, 0));
+  &::before {
+    position: absolute;
+    inset-block: calc(var(--spacing) * 2);
+    width: 1px;
+    background-color: transparent;
+    inset-inline-start: calc(var(--spacing) * 4 + var(--spacing) * 2 * var(--litefy-depth, 0) - var(--spacing) * 2);
+  }
+  &[data-active="true"] {
+    background-color: var(--color-primary);
+    color: var(--color-primary-fg);
+    &:hover {
+      background-color: var(--color-primary-hover);
+    }
+  }
+}
+
+@utility card-plain {
+  &:is([data-variant="text"]) {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  &:is([data-variant="text"]):hover {
+    border-color: var(--color-border);
+  }
+}
+
+@utility drawer-static-motion {
+  &[data-static] {
+    transition-duration: var(--duration-md);
+    transition-timing-function: var(--ease-frame);
+  }
+  .group\/drawer[data-duration="sm"] &[data-static] {
+    transition-duration: var(--duration-sm) !important;
+  }
+  .group\/drawer[data-duration="lg"] &[data-static] {
+    transition-duration: var(--duration-lg) !important;
   }
 }
 
@@ -584,10 +636,6 @@
 
 @utility shadow-unchecked {
   box-shadow: var(--shadow-unchecked);
-}
-
-@utility shadow-recess {
-  box-shadow: var(--shadow-recess);
 }
 
 @utility focus-ring {

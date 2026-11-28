@@ -144,7 +144,8 @@ export function Table<T extends object>({ data, columns, sort: controlledSort, o
     const selectedSet = React.useMemo(() => new Set(selected$), [selected$]);
     const keyOf = (row: T, index: number) => rowKey ? rowKey(row) : String(index);
     const pageKeys = React.useMemo(() => data.map((row, index) => (rowKey ? rowKey(row) : String(index))), [data, rowKey]);
-    const selectedOnPage = pageKeys.filter((key) => selectedSet.has(key)).length;
+    const pageKeySet = React.useMemo(() => new Set(pageKeys), [pageKeys]);
+    const selectedOnPage = pageKeys.reduce((count, key) => count + (selectedSet.has(key) ? 1 : 0), 0);
     const allSelected = data.length > 0 && selectedOnPage === data.length;
     const someSelected = selectedOnPage > 0 && !allSelected;
     const notify = (next: string[]) => {
@@ -154,7 +155,7 @@ export function Table<T extends object>({ data, columns, sort: controlledSort, o
     };
     const toggleAll = () => {
         if (allSelected) {
-            notify(selected$.filter((key) => !pageKeys.includes(key)));
+            notify(selected$.filter((key) => !pageKeySet.has(key)));
         }
         else {
             notify([...selected$, ...pageKeys.filter((key) => !selectedSet.has(key))]);

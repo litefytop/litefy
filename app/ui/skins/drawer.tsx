@@ -14,10 +14,6 @@ const stageSlots: Record<DrawerPlacement, string> = {
   bottom: "items-end justify-items-stretch",
 };
 
-const panelDurationClasses =
-  "data-[static]:duration-md data-[static]:ease-frame " +
-  "group-data-[duration=sm]:data-[static]:duration-sm! group-data-[duration=lg]:data-[static]:duration-lg!";
-
 const panelPlacementSlots: Record<DrawerPlacement, string> = {
   left: "h-full flex-row-reverse",
   right: "h-full flex-row",
@@ -47,8 +43,8 @@ export function Drawer({ classNames, className, placement = "right", size = "md"
   const stageClasses = cn("grid h-[calc(100dvh+1px)] w-full", stageSlots[placement]);
   const panelClasses = cn(
     "@container flex min-w-0 min-h-0 overflow-hidden rounded-xl",
-    "border-frame border-border bg-surface-raised text-surface-raised-fg shadow-elevated",
-    panelDurationClasses,
+    "border-frame border-border bg-accent text-accent-fg shadow-elevated",
+    "drawer-static-motion",
     panelPlacementSlots[placement],
     orientation === "horizontal" ? widthSlots[size] : heightSlots[size],
   );

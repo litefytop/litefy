@@ -411,6 +411,9 @@ export function FilterCombobox({
     const showCandidates = listOpen && candidates.length > 0
         && (draft.trim() !== "" || stage !== "field" || fieldListMode);
     const showRulesList = !showCandidates && rules.length > 0 && stage === "field" && draft === "";
+    const triggerLabel = rules.length > 0
+        ? `${resolvedTexts.triggerText} (${rules.length})`
+        : resolvedTexts.triggerText;
     // 列表容器常驻：空态也占位（面板固定高、footer 钉底不跳），有条目才挂 listbox 语义
     const listProps = showCandidates
         ? {
@@ -423,7 +426,7 @@ export function FilterCombobox({
                     : resolvedTexts.valuePlaceholder,
         }
         : showRulesList
-            ? { role: "listbox" as const, "aria-label": resolvedTexts.triggerCountText.replace("{count}", String(rules.length)) }
+            ? { role: "listbox" as const, "aria-label": triggerLabel }
             : {};
     // 条件列表键盘选择：↑/↓ 高亮、Enter 编辑、Del 删除
     const effectiveRuleIndex = rules.length > 0 ? Math.min(ruleIndex, rules.length - 1) : 0;
@@ -568,9 +571,6 @@ export function FilterCombobox({
     }, [stage, fieldName, operator, commitRules]);
 
     const showCheck = stage === "value" && draft.trim() !== "";
-    const triggerLabel = rules.length === 0
-        ? resolvedTexts.triggerText
-        : resolvedTexts.triggerCountText.replace("{count}", String(rules.length));
 
     return (
         <div {...rest} style={styles?.root ? { ...style, ...styles.root } : style} className={[classNames?.root, className].filter(Boolean).join(" ") || undefined} data-slot="filter-combobox" aria-busy={loading || undefined} data-disabled={disabled || undefined} aria-disabled={disabled || undefined}>

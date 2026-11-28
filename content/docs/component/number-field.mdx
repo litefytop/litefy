@@ -1,6 +1,6 @@
 ---
 title: Number Field
-description: A compact number stepper with a leading Minus and a trailing Plus button — keyboard and focused-wheel stepping, with thousands separators.
+description: A numeric input — bare usage renders a plain input (with addon slots for currency symbols), `labelLayout="cell"` turns it into an inline stepper; keyboard and focused-wheel stepping with built-in field support.
 ---
 
 ## Installation
@@ -9,13 +9,25 @@ description: A compact number stepper with a leading Minus and a trailing Plus b
 
 ## Usage
 
-A stepper-style number input; the leading Minus / trailing Plus step by `step`.
+Bare usage renders a plain numeric input; the keyboard and the wheel while focused step as well. The `prefix` / `suffix` addon slots hold currency symbols, units, etc. (same as Input).
 
 <ComponentPreview name="number-field-basic" />
 
+### Stepper (cell)
+
+`labelLayout="cell"` switches the component into an inline stepper — a three-cell shell with clickable Minus / Plus buttons on both sides, no label, no addon slots, and no field mechanism; intended for compact inline contexts such as cards and list rows (e.g., order quantities).
+
+<ComponentPreview name="number-field-cell" />
+
+### Field mode
+
+Passing any of `label` / `description` / `validate` assembles a full field: `labelLayout` supports above (`vertical`, the default) and on the same row (`horizontal`).
+
+<ComponentPreview name="number-field-field" />
+
 ### Disabled
 
-`disabled` natively disables the input and both stepper buttons, using `bg-disabled`, `text-disabled-fg` and `cursor-not-allowed`; the corresponding button is disabled independently when `min` / `max` is reached.
+`disabled` natively disables the input and the stepper buttons; in the cell form the corresponding button is disabled independently when `min` / `max` is reached.
 
 <ComponentPreview name="number-field-disabled" />
 
@@ -38,13 +50,20 @@ Ready-to-use finished components.
 | `step`            | `number`                                               | Step size for the stepper buttons, `ArrowUp` / `ArrowDown` and the wheel while focused, defaults to `1`                                                          |
 | `positiveInteger` | `boolean`                                              | Only positive integers allowed. The value type becomes `number \| undefined`, defaults to `false`                                                                |
 | `thousands`       | `boolean`                                              | Groups the integer part with thousand separators while unfocused; the committed value never contains separators, defaults to `false`                             |
-| `className`       | `string`                                               | Custom class name, applied to the shell. The shell is always a nominal 3-column width, with the value area and the stepper buttons equal width (see Width below) |
+| `prefix`          | `React.ReactNode`                                      | Leading addon slot content (such as a currency symbol) — not consumed in the cell form; content renders the addon slot, `null` / empty string renders nothing there |
+| `suffix`          | `React.ReactNode`                                      | Trailing addon slot content — not consumed in the cell form; content renders the addon slot, `null` / empty string renders nothing there |
+| `label`           | `React.ReactNode`                                      | Field label with `htmlFor` pointing at the input; passing it enters field mode                                                                                   |
+| `labelLayout`     | `'cell' \| 'vertical' \| 'horizontal'`                 | Label layout; `vertical` above (default), `horizontal` on the same row, `cell` the inline stepper — no label position, any `label` / `description` / `validate` passed alongside is ignored |
+| `description`     | `React.ReactNode`                                      | Field description attached to the input via `aria-describedby`                                                                                                    |
+| `validate`        | `(value: string) => FieldValidateResult \| Promise<FieldValidateResult>` | Field validation function, triggered by `validateTrigger`                                                                                                         |
+| `validateTrigger` | `'submit' \| 'change' \| 'blur'`                       | When validation runs, defaults to `'submit'`                                                                                                                     |
+| `className`       | `string`                                               | Custom class name, applied to the shell. The cell stepper is a nominal 3-column width; other forms take the field lane (see Width below)                          |
 | `style`           | `React.CSSProperties`                                  | Inline styles, applied to the shell                                                                                                                              |
-| `classNames`      | `{ root?: SlotClassName; stepper?: SlotClassName; stepperIcon?: string; hint?: SlotClassName; hintKey?: string }` | `root`, `stepper` and `hint` receive `({ disabled }) => string`; `stepper.disabled` covers both field-level disabling and individual button disabling caused by `min` / `max`; `hintKey` styles the `↑` `↓` key caps |
-| `styles`          | `{ root?, stepper?, hint?, hintKey? }`                           | Custom inline styles for the parts above                                                                                                                         |
-| `disabled`        | `boolean`                                              | Disables the field and both stepper buttons, defaults to `false`                                                                                                 |
-| `incrementLabel`  | `string`                                               | Accessible name for the built-in `+` stepper button, defaults to `'Increase'`                                                                                    |
-| `decrementLabel`  | `string`                                               | Accessible name for the built-in `−` stepper button, defaults to `'Decrease'`                                                                                    |
+| `classNames`      | `{ leading?: string; trailing?: string; root?: SlotClassName; stepper?: SlotClassName; stepperIcon?: string; hint?: SlotClassName; hintKey?: string }` | `root`, `stepper` and `hint` receive `({ disabled }) => string`; `stepper.disabled` covers both field-level disabling and individual button disabling caused by `min` / `max`; `leading` / `trailing` style the addon slots; `hintKey` styles the `↑` `↓` key caps |
+| `styles`          | `{ leading?; trailing?; root?; stepper?; hint?; hintKey? }` — all `React.CSSProperties` | Custom inline styles for the parts above                                                                                                                         |
+| `disabled`        | `boolean`                                              | Disables the field and the stepper buttons, defaults to `false`                                                                                                  |
+| `incrementLabel`  | `string`                                               | Accessible name for the built-in `+` stepper button in the cell form, defaults to `'Increase'`                                                                   |
+| `decrementLabel`  | `string`                                               | Accessible name for the built-in `−` stepper button in the cell form, defaults to `'Decrease'`                                                                   |
 | `...props`        | `React.ComponentProps<"input">`                        | Supports all native input props (except `type`), such as `onBlur`                                                                                                |
 
 ---
@@ -65,13 +84,11 @@ Supports all native `<button>` props (except `type`).
 
 #### NumberRoot
 
-The bare inner input. Supports all native `<input>` props (except `className`), plus its own `className`.
-
-For the form with a non-interactive hint icon at the tail, see [NumberInput](/en/docs/component/number-input).
+The bare inner input. For a fully custom panel, put `NumberRoot` in a plain `div` (the look comes from your own classes or the scheme skin) and drive the value yourself with `useNumberCore`.
 
 ### Width
 
-The shell is always a nominal 3-cell width plus 1px of inner padding and border (the two stepper buttons and the value area take one cell each, fixed by each scheme's `--width-control` token — 136px in the default scheme, constant on every platform): the value area uses `w-control` and matches the stepper buttons in width, with no runtime width calculation, so the width never changes while typing or stepping; overflowing content (thousands separators, a larger `max`) scrolls horizontally inside the value area — widen it yourself via `classNames.root` (e.g. `w-22`) when you need a wider value area.
+The cell stepper shell is always a nominal 3-cell width plus 1px of inner padding and border (the two stepper buttons and the value area take one cell each, fixed by each scheme's `--width-control` token — 136px in the default scheme, constant on every platform): the value area uses `w-control` and matches the stepper buttons in width, with no runtime width calculation, so the width never changes while typing or stepping; bare usage and field mode take the field lane (`w-full min-w-0 max-w-[20rem]`) and the value area stretches left-aligned; overflowing content (thousands separators, a larger `max`) scrolls horizontally inside the value area — widen it yourself via `classNames.root` (e.g. `w-22`) when you need a wider value area.
 
 ## Keyboard Interactions
 
@@ -79,7 +96,8 @@ The shell is always a nominal 3-cell width plus 1px of inner padding and border 
 | --- | --- |
 | `ArrowUp` / `ArrowDown` | Steps the value by `step`, clamped to `min` / `max` |
 | `Wheel` (while focused) | Scroll up to increase or down to decrease by `step`, blocks page scrolling, and is clamped to `min` / `max` |
-| `−` / `+` | The stepper buttons respond to the pointer only — they stay out of the tab order — and auto-disable at `min` / `max` |
+| `Blur` | Normalizes the edited value on blur; `thousands` separators only show while unfocused |
+| `−` / `+` | The stepper buttons render in the cell form only — they respond to the pointer only, stay out of the tab order, and auto-disable at `min` / `max` |
 
 ## Data Attributes
 

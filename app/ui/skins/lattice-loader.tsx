@@ -9,26 +9,26 @@ const latticeClasses = "relative inline-grid gap-1";
 
 export const latticeLoaderRootClasses = rootClasses;
 
-const cellBaseClasses =
-  "size-1.5 rounded-pill bg-surface transition-colors duration-sm";
-const cellShapeClasses = "group-data-[shape=square]/lattice:rounded-none";
-const cellWorkClasses = "motion-safe:group-data-[status=working]/lattice:animate-lattice";
-const cellDoneClasses =
-  "group-data-[status=done]/lattice:bg-background group-data-[status=error]/lattice:bg-background";
-const cellHoleClasses = "data-[hole=true]:invisible";
-
-const cellClasses = cn(cellBaseClasses, cellShapeClasses, cellWorkClasses, cellDoneClasses, cellHoleClasses);
+const cellClasses = cn(
+  "size-1.5 rounded-pill bg-surface transition-colors duration-sm",
+  "group-data-[shape=square]/lattice:rounded-none",
+  "motion-safe:group-data-[status=working]/lattice:animate-lattice",
+  "group-data-[status=done]/lattice:bg-background group-data-[status=error]/lattice:bg-background",
+  "data-[hole=true]:invisible",
+);
 
 const markBaseClasses =
   "pointer-events-none absolute inset-0 m-auto size-5 text-success-independent opacity-0 " +
   "transition-[opacity,filter] duration-sm";
-const markStatusColorClasses =
-  "data-[status=error]:text-danger-independent";
 const markStatusShowClasses =
   "data-[status=done]:opacity-100 data-[status=error]:opacity-100 " +
   "data-[status=working]:blur-xs";
 
-const markClasses = cn(markBaseClasses, markStatusColorClasses, markStatusShowClasses);
+const markClasses = cn(
+  markBaseClasses,
+  "data-[status=error]:text-danger-independent",
+  markStatusShowClasses,
+);
 
 const timerClasses = "shrink-0 font-mono text-xs leading-4 text-foreground tabular-nums";
 

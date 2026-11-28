@@ -24,27 +24,36 @@ export interface CardButtonProps extends Omit<React.ComponentProps<"button">, "c
 }
 
 export const cardClasses =
-  "block w-full min-w-0 rounded-lg bg-surface-raised text-surface-raised-fg border-frame border-border shadow-block";
+  "block w-full min-w-0 rounded-lg bg-accent text-accent-fg border-frame border-border shadow-block";
 
-export const cardInnerClasses =
-  "flex flex-col gap-4 p-4";
+export const cardInnerClasses: Record<ContentSize, string> = {
+  sm: "flex flex-col gap-3 p-3",
+  md: "flex flex-col gap-4 p-6",
+  lg: "flex flex-col gap-5 p-6",
+  xl: "flex flex-col gap-6 p-8",
+};
 
-const cardButtonBaseClasses = "w-full cursor-pointer text-left p-4 [font:inherit] motion-frame";
-const cardButtonStateClasses =
-  "hover:lift hover:shadow-block-hover focus-visible:focus-ring active:crush active:shadow-frame-active";
-const cardButtonPlainClasses =
-  "plain:bg-transparent plain:border-transparent plain:shadow-none plain:hover:border-border";
+export const cardButtonClasses = cn(
+  "w-full cursor-pointer text-left [font:inherit] motion-frame",
+  "hover:lift hover:shadow-block-hover focus-visible:focus-ring active:crush active:shadow-frame-active",
+  "card-plain",
+);
 
-export const cardButtonClasses = cn(cardButtonBaseClasses, cardButtonStateClasses, cardButtonPlainClasses);
+const cardButtonPadClasses: Record<ContentSize, string> = {
+  sm: "p-3",
+  md: "p-6",
+  lg: "p-6",
+  xl: "p-8",
+};
 
 export function Card({ size = "md", className, classNames, children, ...props }: CardProps) {
   return (
     <div {...props} className={cn(cardClasses, contentSizeClasses[size], className)}>
-      <div className={classNames?.inner ?? cardInnerClasses}>{children}</div>
+      <div className={cn(cardInnerClasses[size], classNames?.inner)}>{children}</div>
     </div>
   );
 }
 
 export function CardButton({ type = "button", size = "md", className, ...props }: CardButtonProps) {
-  return <button {...props} type={type} className={cn(cardClasses, contentSizeClasses[size], cardButtonClasses, className)} />;
+  return <button {...props} type={type} className={cn(cardClasses, contentSizeClasses[size], cardButtonPadClasses[size], cardButtonClasses, className)} />;
 }

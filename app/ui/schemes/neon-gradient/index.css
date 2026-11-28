@@ -32,8 +32,8 @@
   --foreground: oklch(25% 0.09 325); /* deep purple ink */
   --surface: #e9d5ff; /* purple-200 — the pastel surface gradient's solid fallback */
   --surface-fg: oklch(38% 0.1 325);
-  --surface-raised: oklch(99% 0.008 325);
-  --surface-raised-fg: var(--foreground);
+  --accent: oklch(99% 0.008 325);
+  --accent-fg: var(--foreground);
   --disabled: oklch(92.2% 0 none); /* 禁用档固定中性灰 200 档，不随 surface 走 */
   --disabled-fg: oklch(43.9% 0 none);
   --border: #b45309; /* amber-700 — the contrast wire on a light canvas (4.65:1) */
@@ -119,9 +119,7 @@
   --shadow-elevated: 0 3px 14px rgba(126, 34, 206, 0.38);
   --shadow-hint: 0 1px 6px rgba(126, 34, 206, 0.25);
   --shadow-surface: var(--shadow-block);
-  --shadow-recess: none;
   --radius-field-inner: max(0px, calc(var(--radius-md) - var(--border-width-frame)));
-  --radius-recess-inner: max(0px, calc(var(--radius-lg) - var(--spacing)*1.5 - var(--border-width-frame)));
   --stroke-cap: round;
   --stroke-join: round;
 
@@ -145,8 +143,8 @@
   --foreground: #ffffff;
   --surface: #a855f7; /* purple-500 — the surface gradient's solid fallback */
   --surface-fg: #0f0a1e; /* deep ink: white reads only 3.5-4.0:1 on the 500-depth stops */
-  --surface-raised: oklch(29% 0.075 262);
-  --surface-raised-fg: var(--foreground);
+  --accent: oklch(29% 0.075 262);
+  --accent-fg: var(--foreground);
   --disabled: oklch(43.9% 0 none);
   --disabled-fg: #e9d5ff;
   --border: #fbbf24; /* yellow-400 — the contrast wire (9.65:1) */
@@ -187,6 +185,7 @@
 
 /* ③ Variants — the cross-cutting grammar, no design values. */
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant upcoming (&[data-state="upcoming"]);
 @custom-variant quiet (&:is([data-variant="outline"], [data-variant="trigger"], [aria-haspopup]));
 @custom-variant plain (&:is([data-variant="text"]));
 @custom-variant borderless (&:where([data-border="none"]));
@@ -213,8 +212,8 @@
   --color-surface-fg: var(--surface-fg);
   --color-disabled: var(--disabled);
   --color-disabled-fg: var(--disabled-fg);
-  --color-surface-raised: var(--surface-raised);
-  --color-surface-raised-fg: var(--surface-raised-fg);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
   --color-hover: var(--hover);
   --color-hover-fg: var(--hover-fg);
   --color-primary: var(--primary);
@@ -388,14 +387,67 @@
   }
 }
 
-@utility field-seam {
-  & > input:not(:first-child) {
-    border-start-start-radius: 0;
-    border-end-start-radius: 0;
+
+@utility field-label-float {
+  position: absolute;
+  inset-inline-start: calc(var(--spacing) * 3);
+  top: calc(var(--spacing) * 1);
+  z-index: 10;
+  transform-origin: left;
+  translate: 0 calc(var(--spacing) * 2);
+  font-size: var(--text-sm);
+  line-height: calc(var(--spacing) * 5);
+  color: var(--color-surface-fg);
+  transition-property: translate, scale;
+  transition-duration: var(--duration-sm);
+  transition-timing-function: var(--ease-frame);
+  &:has(~ input:focus),
+  &:has(~ input:not(:placeholder-shown)) {
+    translate: 0 0;
+    scale: 75%;
   }
-  & > input:has(+ [data-field-trailing]) {
-    border-start-end-radius: 0;
-    border-end-end-radius: 0;
+}
+
+@utility tree-item {
+  padding-inline-start: var(--litefy-indent);
+  --litefy-indent: calc(var(--spacing) * 4 + var(--spacing) * 2 * var(--litefy-depth, 0));
+  &::before {
+    position: absolute;
+    inset-block: calc(var(--spacing) * 2);
+    width: 1px;
+    background-color: transparent;
+    inset-inline-start: calc(var(--spacing) * 4 + var(--spacing) * 2 * var(--litefy-depth, 0) - var(--spacing) * 2);
+  }
+  &[data-active="true"] {
+    background-color: var(--color-primary);
+    color: var(--color-primary-fg);
+    &:hover {
+      background-color: var(--color-primary-hover);
+    }
+  }
+}
+
+@utility card-plain {
+  &:is([data-variant="text"]) {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  &:is([data-variant="text"]):hover {
+    border-color: var(--color-border);
+  }
+}
+
+@utility drawer-static-motion {
+  &[data-static] {
+    transition-duration: var(--duration-md);
+    transition-timing-function: var(--ease-frame);
+  }
+  .group\/drawer[data-duration="sm"] &[data-static] {
+    transition-duration: var(--duration-sm) !important;
+  }
+  .group\/drawer[data-duration="lg"] &[data-static] {
+    transition-duration: var(--duration-lg) !important;
   }
 }
 
@@ -483,10 +535,6 @@
 
 @utility shadow-unchecked {
   box-shadow: var(--shadow-unchecked);
-}
-
-@utility shadow-recess {
-  box-shadow: var(--shadow-recess);
 }
 
 @utility focus-ring {

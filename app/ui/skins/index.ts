@@ -14,6 +14,8 @@ export { Calendar } from "./calendar";
 export type { CalendarProps } from "@/ui";
 export { Callout, type CalloutProps } from "./callout";
 export { Card, CardButton, cardClasses, cardButtonClasses, type CardProps, type CardButtonProps } from "./card";
+export { CardTable } from "./card-table";
+export type { CardTableProps } from "@/ui";
 export { Cascader } from "./cascader";
 export type { CascaderProps } from "@/ui";
 export { Chat } from "./chat";
@@ -27,6 +29,14 @@ export type { CountUpProps } from "@/ui";
 export { Paper, type PaperFormat, type PaperProps } from "./paper";
 export { Checkbox, CheckboxGroup } from "./checkbox";
 export type { CheckboxProps, CheckboxGroupProps, CheckboxOptionConfig, CheckboxOptionGroup } from "@/ui";
+export { CheckboxCard, CheckboxCardGroup } from "./checkbox-card";
+export type {
+  CheckboxCardProps,
+  CheckboxCardGroupProps,
+  CheckboxCardOptionConfig,
+  CheckboxCardClassNames,
+  CheckboxCardStyles,
+} from "@/ui";
 export { ChipGroup, chipBase, chipClasses, chipVariants } from "./chip-group";
 export type { ChipVariant } from "./chip-group";
 export type { ChipGroupProps } from "@/ui";
@@ -101,8 +111,8 @@ export { MultiSelect } from "./multi-select";
 export type { MultiSelectProps, MultiSelectOption } from "@/ui";
 export { NavBar } from "./nav-bar";
 export type { NavBarProps } from "@/ui";
-export { NumberInput, NumberField } from "./number";
-export type { NumberInputProps, NumberFieldProps } from "./number";
+export { NumberField } from "./number";
+export type { NumberFieldProps } from "./number";
 export { Pagination } from "./pagination";
 export type { PaginationProps } from "@/ui";
 export { Password } from "./password";
@@ -119,6 +129,13 @@ export { Radar } from "./radar";
 export type { RadarProps } from "@/ui";
 export { Radio, RadioGroup } from "./radio";
 export type { RadioProps, RadioGroupProps } from "@/ui";
+export { RadioCardGroup } from "./radio-card";
+export type {
+  RadioCardGroupProps,
+  RadioCardOptionConfig,
+  RadioCardClassNames,
+  RadioCardStyles,
+} from "@/ui";
 export { SegmentGroup, type SegmentGroupVariant } from "./segment";
 export type { SegmentGroupProps, SegmentOptionConfig } from "./segment";
 export { Select } from "./select";

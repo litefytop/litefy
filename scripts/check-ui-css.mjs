@@ -11,7 +11,7 @@
 //         3c classNames/fieldClassNames 槽位常量 → headless 内同名槽位元素（多落点须全部命中才报）
 // 规则 4：无意义 cn 拆分——非导出、模块顶层的 class 字符串常量，全文件仅被另一常量的
 //         cn/拼接实参引用一次 → 报「应并入」（函数内局部变量与数值/非 class 串不参与）；
-//         引用方并入该常量后合并串长 >200（class-length 阈值）的拆分是长度门禁强制的，放行
+//         引用方并入该常量后合并串长 >300（class-length 阈值）的拆分是长度门禁强制的，放行
 // 静态无法证明但确有语义的，用下面三个名单登记，一行一条带原因。
 
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -626,7 +626,7 @@ for (const relPath of byPath.keys()) {
   const mergeAllowed = MERGE_JUSTIFIED.get(relPath) ?? [];
 
   // 规则 4：无意义 cn 拆分（顶层非导出 class 串常量，单引用且引用点是另一常量的 cn/拼接实参）；
-  // 引用方并入该常量后必然超 class-length 阈值（>200）的拆分是长度门禁强制的，放行
+  // 引用方并入该常量后必然超 class-length 阈值（>300）的拆分是长度门禁强制的，放行
   for (const [name, entry] of info.consts) {
     if (entry.exported || entry.fnLocal || entry.kind !== "string" || !entry.tokens?.size) continue;
     const rs = info.refs.get(name) ?? [];
@@ -638,7 +638,7 @@ for (const relPath of byPath.keys()) {
         if (dot === -1) parentLen = info.consts.get(parent)?.len;
         else parentLen = info.consts.get(parent.slice(0, dot))?.memberLens?.get(parent.slice(dot + 1));
       }
-      if (parentLen !== undefined && parentLen > 200) continue;
+      if (parentLen !== undefined && parentLen > 300) continue;
       problems.push(`${relPath}:${lineAt(info.sf, entry.node)} 规则4 常量 "${name}" 仅被另一常量的 cn/拼接实参引用一次，应并入`);
     }
   }

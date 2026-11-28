@@ -85,7 +85,8 @@ function useScrollProgress(navRef: React.RefObject<HTMLElement | null>): number 
 }
 export function Toc({ items, title, className, classNames, styles, ...props }: TocProps) {
     const navRef = React.useRef<HTMLElement>(null);
-    const activeIds = useScrollSpy(items.map((item) => item.id));
+    const itemIds = React.useMemo(() => items.map((item) => item.id), [items]);
+    const activeIds = useScrollSpy(itemIds);
     const progress = useScrollProgress(navRef);
     const [panelOpen, setPanelOpen] = React.useState(false);
     const panelId = `toc-panel-${React.useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "")}`;
@@ -96,8 +97,11 @@ export function Toc({ items, title, className, classNames, styles, ...props }: T
         const root = listRef.current;
         if (!root)
             return;
+        const activeSet = new Set(activeIds);
+        const itemIdSet = new Set(itemIds);
         const update = () => {
-            const actives = Array.from(root.querySelectorAll<HTMLElement>("[data-active]"));
+            const actives = Array.from(root.querySelectorAll<HTMLElement>("[data-active]"))
+                .filter((el) => activeSet.has(el.id) && itemIdSet.has(el.id));
             if (actives.length === 0) {
                 setThumb((prev) => (prev === null ? prev : null));
                 return;
@@ -113,7 +117,7 @@ export function Toc({ items, title, className, classNames, styles, ...props }: T
         const observer = new ResizeObserver(update);
         observer.observe(root);
         return () => observer.disconnect();
-    });
+    }, [activeIds, itemIds]);
     if (items.length === 0)
         return null;
     const current = items.find((item) => item.id === activeIds[0]);

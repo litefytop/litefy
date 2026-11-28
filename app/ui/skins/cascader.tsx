@@ -5,11 +5,18 @@ import { listClasses, listViewportClasses } from "./list";
 import { popoverClasses } from "./popover";
 
 
-const rootClasses =
-  "w-full min-w-0 max-w-[20rem] rounded-md border-frame border-border bg-surface-raised text-surface-raised-fg text-sm leading-5 shadow-base focus-within:focus-ring";
+const rootLayoutClasses =
+  "w-full min-w-0 max-w-[20rem] rounded-md border-frame text-sm leading-5 shadow-base";
 
-const rootDisabledClasses =
-  "w-full min-w-0 max-w-[20rem] rounded-md border-frame border-border bg-disabled text-sm leading-5 text-disabled-fg shadow-base";
+const rootClasses = cn(
+  rootLayoutClasses,
+  "border-border bg-accent text-accent-fg focus-within:focus-ring",
+);
+
+const rootDisabledClasses = cn(
+  rootLayoutClasses,
+  "border-border bg-disabled text-disabled-fg cursor-not-allowed",
+);
 
 const breadcrumbClasses = "w-full min-w-0 overflow-x-auto";
 
@@ -23,7 +30,7 @@ const triggerClasses = cn(
 
 const triggerDisabledClasses = cn(
   triggerBaseClasses,
-  "cursor-not-allowed text-disabled-fg",
+  "pointer-events-none",
 );
 
 const chevronClasses = "size-3.5 shrink-0 text-foreground";
@@ -34,7 +41,7 @@ const optionClasses = "flex items-center justify-between gap-x-2";
 
 const listClassesInPanel = {
   ...listClasses,
-  viewport: cn(listViewportClasses, "w-full max-h-56"),
+  viewport: cn(listViewportClasses, "max-h-56"),
 };
 
 export function Cascader({ className, classNames, disabled, ...props }: CascaderProps) {

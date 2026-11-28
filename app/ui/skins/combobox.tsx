@@ -1,6 +1,6 @@
 ﻿import { Combobox as ComboboxHeadless } from "@/ui";
 import type { ComboboxProps } from "@/ui";
-import { cn } from "../utils/cn";
+import { cn, mergeSlots } from "../utils/cn";
 import { pickerClasses } from "./picker";
 import { fieldGroupClasses, fieldGroupDisabledClasses } from "./input";
 import { listClasses, listViewportClasses } from "./list";
@@ -13,12 +13,12 @@ const inputLayoutClasses =
 
 const inputClasses = cn(
   inputLayoutClasses,
-  "text-foreground placeholder:text-foreground",
+  "placeholder:text-inherit",
 );
 
 const inputDisabledClasses = cn(
   inputLayoutClasses,
-  "cursor-not-allowed text-disabled-fg placeholder:text-disabled-fg",
+  "pointer-events-none placeholder:text-inherit",
 );
 
 const leadingClasses = "inline-flex w-control shrink-0 self-stretch items-center justify-center";
@@ -47,7 +47,7 @@ export function Combobox({ className, classNames, disabled, ...props }: Combobox
         trailing: cn(trailingClasses, classNames?.trailing),
         panel: cn(pickerClasses.content, classNames?.panel),
         item: cn(listClasses.item, classNames?.item ?? classNames?.list?.item),
-        list: { ...listClasses, viewport: viewportInPanel, ...classNames?.list },
+        list: mergeSlots({ ...listClasses, viewport: viewportInPanel }, classNames?.list),
       }}
     />
   );

@@ -450,7 +450,7 @@ const TOOL_CLASS =
   "px-1.5 py-1 text-xs font-black uppercase tracking-widest whitespace-nowrap transition-colors duration-150 " +
   "max-sm:px-1 max-sm:tracking-wide";
 function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
-  const { Button, buttonVariants, cn } = useSiteSkin();
+  const { Button } = useSiteSkin();
   const navigate = useNavigate();
   const location = useLocation();
   const otherLang = lang === "zh" ? "en" : "zh";
@@ -460,7 +460,12 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b-4 border-border bg-background">
       <div className="mx-auto flex h-14 max-w-288 items-center gap-1 px-2 md:h-16 md:gap-2 md:px-4">
-        <Link to="/" className="flex shrink-0 items-center gap-0 border-2 border-border">
+        <Link
+          to={`/neo/${lang}`}
+          aria-label={t.home}
+          title={t.home}
+          className="flex shrink-0 items-center gap-0 border-2 border-border"
+        >
           <span className="bg-foreground px-1.5 py-1 text-sm font-black uppercase tracking-widest text-background md:text-base">
             {t.brand[0]}
           </span>
@@ -501,15 +506,6 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
               )
             }
           />
-          <Link
-            to={`/neo/${lang}`}
-            aria-label={t.home}
-            title={t.home}
-            data-pure-icon="true"
-            className={cn(buttonVariants.outline, "pure-icon", "shrink-0")}
-          >
-            <House className="size-4" aria-hidden />
-          </Link>
         </div>
       </div>
     </header>
@@ -964,13 +960,24 @@ function SiteFooter({ t, lang }: { t: T; lang: Lang }) {
         </div>
         <div className="flex flex-col items-start justify-between gap-2 md:flex-row md:items-center">
           <p className="font-mono text-xs text-background/60">{t.footer.rights}</p>
-          <Link
-            to={`/neo/${lang === "zh" ? "en" : "zh"}/showcase/neo-brutalist`}
-            className={cn(buttonVariants.outline, `${TOOL_CLASS} py-1.5`)}
-          >
-            <ArrowLeft />
-            {lang === "zh" ? "English" : "中文"}
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              to={`/neo/${lang}`}
+              aria-label={t.home}
+              title={t.home}
+              className="flex items-center gap-1 text-xs font-black tracking-widest text-background/70 uppercase transition-colors duration-150 hover:text-foreground"
+            >
+              <House className="size-4" aria-hidden />
+              {t.home}
+            </Link>
+            <Link
+              to={`/neo/${lang === "zh" ? "en" : "zh"}/showcase/neo-brutalist`}
+              className={cn(buttonVariants.outline, `${TOOL_CLASS} py-1.5`)}
+            >
+              <ArrowLeft />
+              {lang === "zh" ? "English" : "中文"}
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

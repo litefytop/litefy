@@ -247,7 +247,7 @@ const COPY: Record<
         },
         {
           title: "Surface layering",
-          body: "Bars and bands take surface, the canvas takes background, floating overlays take surface-raised. Primary is never a surface.",
+          body: "Bars and bands take surface, the canvas takes background, floating overlays take accent. Primary is never a surface.",
         },
         {
           title: "Hand-tuned contrast",
@@ -410,7 +410,7 @@ const COPY: Record<
         },
         {
           title: "表面分层",
-          body: "顶栏、色带与 hero 用 surface，画布用 background，浮动层用 surface-raised。primary 永不做表面。",
+          body: "顶栏、色带与 hero 用 surface，画布用 background，浮动层用 accent。primary 永不做表面。",
         },
         { title: "手工调校对比度", body: "浅深两套令牌各自成立；状态色日夜同值，静置与悬停两档配对都过 AA。" },
         {
@@ -525,9 +525,10 @@ function TemplateScene({
       <header className="sticky top-0 z-40 border-b bg-surface text-surface-fg">
         <div className="mx-auto flex h-14 w-full max-w-320 items-center gap-2 px-4 md:px-6 lg:px-8">
           <Link
-            to={`/${lang}/docs`}
+            to={homeHref}
+            aria-label={t.home}
+            title={t.home}
             className="flex shrink-0 items-center no-underline"
-            title={t.footer.docs}
           >
             <span className="flex items-center rounded-sm border border-border text-xs font-bold tracking-tight">
               <span className="bg-foreground px-2 py-1 text-background">SOFT</span>
@@ -562,15 +563,6 @@ function TemplateScene({
                 )
               }
             />
-            <Link
-              to={homeHref}
-              aria-label={t.home}
-              title={t.home}
-              data-pure-icon="true"
-              className={cn(outlineLinkClass, "pure-icon", "shrink-0")}
-            >
-              <House className="size-4" aria-hidden />
-            </Link>
           </div>
         </div>
       </header>

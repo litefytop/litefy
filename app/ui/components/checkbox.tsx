@@ -116,7 +116,13 @@ export interface CheckboxGroupProps {
     };
 }
 const EMPTY_VALUES: string[] = [];
-export function CheckboxGroup({ options, value, defaultValue = EMPTY_VALUES, onChange, name, disabled, label, className, classNames, common, "aria-label": ariaLabel, }: CheckboxGroupProps) {
+export interface UseCheckboxGroupSelectionOptions {
+    value?: string[];
+    defaultValue?: string[];
+    onChange?: (values: string[]) => void;
+    name?: string;
+}
+export function useCheckboxGroupSelection({ value, defaultValue = EMPTY_VALUES, onChange, name }: UseCheckboxGroupSelectionOptions) {
     const [_value, setValue] = React.useState<string[]>(defaultValue);
     const isControlled = value !== undefined;
     const value$ = isControlled ? value : _value;
@@ -142,28 +148,32 @@ export function CheckboxGroup({ options, value, defaultValue = EMPTY_VALUES, onC
         if (name)
             setFormValues((prev) => ({ ...prev, [name]: next }));
     };
-    const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-        if (e.key !== "ArrowDown" &&
-            e.key !== "ArrowUp" &&
-            e.key !== "ArrowRight" &&
-            e.key !== "ArrowLeft") {
-            return;
-        }
-        const target = e.target as HTMLInputElement;
-        if (!target)
-            return;
-        if (target.tagName !== "INPUT")
-            return;
-        const inputs = Array.from(e.currentTarget.querySelectorAll<HTMLInputElement>('input[type="checkbox"]:not(:disabled)'));
-        const index = inputs.indexOf(target as HTMLInputElement);
-        if (index === -1)
-            return;
-        e.preventDefault();
-        const delta = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1;
-        inputs[(index + delta + inputs.length) % inputs.length]?.focus();
-    };
+    return { value$, selectedSet, handleToggle };
+}
+export function checkboxGroupArrowNav(e: React.KeyboardEvent<HTMLElement>, selector = 'input[type="checkbox"]:not(:disabled)') {
+    if (e.key !== "ArrowDown" &&
+        e.key !== "ArrowUp" &&
+        e.key !== "ArrowRight" &&
+        e.key !== "ArrowLeft") {
+        return;
+    }
+    const target = e.target as HTMLInputElement;
+    if (!target)
+        return;
+    if (target.tagName !== "INPUT")
+        return;
+    const inputs = Array.from(e.currentTarget.querySelectorAll<HTMLInputElement>(selector));
+    const index = inputs.indexOf(target as HTMLInputElement);
+    if (index === -1)
+        return;
+    e.preventDefault();
+    const delta = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1;
+    inputs[(index + delta + inputs.length) % inputs.length]?.focus();
+}
+export function CheckboxGroup({ options, value, defaultValue = EMPTY_VALUES, onChange, name, disabled, label, className, classNames, common, "aria-label": ariaLabel, }: CheckboxGroupProps) {
+    const { selectedSet, handleToggle } = useCheckboxGroupSelection({ value, defaultValue, onChange, name });
     const labelId = `${React.useId()}-label`;
-    return (<div role="group" aria-label={label === undefined ? ariaLabel : undefined} aria-labelledby={label === undefined ? undefined : labelId} className={[classNames?.root, className].filter(Boolean).join(" ") || undefined} onKeyDown={handleKeyDown}>
+    return (<div role="group" aria-label={label === undefined ? ariaLabel : undefined} aria-labelledby={label === undefined ? undefined : labelId} className={[classNames?.root, className].filter(Boolean).join(" ") || undefined} onKeyDown={(e) => checkboxGroupArrowNav(e)}>
       {label !== undefined && (<span id={labelId} className={classNames?.groupLabel}>
           {label}
         </span>)}

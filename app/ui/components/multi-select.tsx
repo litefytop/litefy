@@ -41,15 +41,23 @@ export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange
     const listRef = React.useRef<HTMLUListElement>(null);
     const triggerRef = React.useRef<HTMLButtonElement>(null);
     const listId = React.useId();
-    const groups = React.useMemo(() => {
+    const { groups, flat, flatIndex } = React.useMemo(() => {
         const map = new Map<string, MultiSelectOption[]>();
-        for (const option of options) {
+        const flatOptions: MultiSelectOption[] = [];
+        const optionIndexes = new Map<MultiSelectOption, number>();
+        options.forEach((option, index) => {
             const key = option.group ?? "";
-            map.set(key, [...(map.get(key) ?? []), option]);
-        }
-        return [...map.entries()];
+            const group = map.get(key);
+            if (group)
+                group.push(option);
+            else
+                map.set(key, [option]);
+            flatOptions.push(option);
+            optionIndexes.set(option, index);
+        });
+        return { groups: [...map.entries()], flat: flatOptions, flatIndex: optionIndexes };
     }, [options]);
-    const flat = React.useMemo(() => groups.flatMap(([, items]) => items), [groups]);
+    const selectedSet = React.useMemo(() => new Set(innerValue), [innerValue]);
     const setOpenState = (next: boolean) => {
         if (disabled && next)
             return;
@@ -59,14 +67,14 @@ export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange
             triggerRef.current?.focus();
             return;
         }
-        const selectedIdx = flat.findIndex((option) => !option.disabled && innerValue.includes(option.value));
+        const selectedIdx = flat.findIndex((option) => !option.disabled && selectedSet.has(option.value));
         const firstEnabled = flat.findIndex((option) => !option.disabled);
         setHighlight(selectedIdx === -1 ? (firstEnabled === -1 ? null : firstEnabled) : selectedIdx);
     };
     const toggle = (option: MultiSelectOption) => {
         if (disabled || option.disabled)
             return;
-        const next = innerValue.includes(option.value)
+        const next = selectedSet.has(option.value)
             ? innerValue.filter((v) => v !== option.value)
             : [...innerValue, option.value];
         if (!isControlled)
@@ -119,8 +127,8 @@ export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange
         {groups.map(([group, items]) => (<React.Fragment key={group}>
             {group && (<li role="presentation" className={classNames?.group}>{group}</li>)}
             {items.map((option) => {
-                const idx = flat.indexOf(option);
-                const selected = innerValue.includes(option.value);
+                const idx = flatIndex.get(option)!;
+                const selected = selectedSet.has(option.value);
                 const itemDisabled = disabled || Boolean(option.disabled);
                 return (<li key={option.value} role="option" aria-selected={selected} aria-disabled={itemDisabled || undefined} data-disabled={itemDisabled || undefined} data-selected={selected || undefined} data-highlighted={!itemDisabled && idx === highlight || undefined} data-grouped={option.group ? "true" : undefined} tabIndex={!itemDisabled && idx === highlight ? 0 : -1} onClick={() => toggle(option)} onMouseMove={() => { if (!itemDisabled) setHighlight(idx); }} className={resolveSlotClassName(classNames?.option, { disabled: itemDisabled })} style={styles?.option}>
                     <span className="min-w-0 flex-1 truncate">{option.label}</span>

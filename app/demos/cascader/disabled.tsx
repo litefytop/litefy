@@ -21,9 +21,5 @@ const tree: CascaderNode[] = [
 ];
 
 export default function Demo() {
-  return (
-    <div className="flex flex-col items-center">
-      <Cascader tree={tree} disabled />
-    </div>
-  );
+  return <Cascader tree={tree} disabled />;
 }

@@ -57,6 +57,14 @@
       "date-math"
     ]
   },
+  "card-table": {
+    "type": "component",
+    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/card-table.tsx",
+    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/card-table.tsx",
+    "dependence": [
+      "card"
+    ]
+  },
   "cascader": {
     "type": "component",
     "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/cascader.tsx",
@@ -90,6 +98,15 @@
     "dependence": [
       "icons",
       "button"
+    ]
+  },
+  "checkbox-card": {
+    "type": "component",
+    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/checkbox-card.tsx",
+    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/checkbox-card.tsx",
+    "dependence": [
+      "checkbox",
+      "card"
     ]
   },
   "checkbox": {
@@ -368,8 +385,7 @@
       "button",
       "icons",
       "popover",
-      "floating-position",
-      "menu"
+      "floating-position"
     ]
   },
   "number-field": {
@@ -378,19 +394,7 @@
     "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/number.tsx",
     "dependence": [
       "icons",
-      "cn",
-      "field",
-      "input"
-    ]
-  },
-  "number-input": {
-    "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/number-input.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/number.tsx",
-    "dependence": [
-      "icons",
       "input",
-      "number-field",
       "field",
       "cn"
     ]
@@ -464,6 +468,15 @@
       "use-chart-palette",
       "chart-kit",
       "chart-legend"
+    ]
+  },
+  "radio-card": {
+    "type": "component",
+    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/radio-card.tsx",
+    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/radio-card.tsx",
+    "dependence": [
+      "radio",
+      "card"
     ]
   },
   "radio": {

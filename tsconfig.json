@@ -1,6 +1,6 @@
 {
   "include": ["**/*", "**/.server/**/*", "**/.client/**/*", ".react-router/types/**/*"],
-  "exclude": ["packages/cli/sources"],
+  "exclude": ["packages/cli/sources", "temp"],
   "compilerOptions": {
     "lib": ["DOM", "DOM.Iterable","ESNext","esnext"],
     "types": ["node", "vite/client"],

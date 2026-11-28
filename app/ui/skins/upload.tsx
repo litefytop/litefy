@@ -13,7 +13,7 @@ const dropzoneFaceClasses =
 const dropzoneClasses = cn(
   dropzoneBaseClasses,
   dropzoneFaceClasses,
-  "cursor-pointer bg-surface-raised text-surface-raised-fg focus-visible:focus-ring " +
+  "cursor-pointer bg-accent text-accent-fg focus-visible:focus-ring " +
   "[&:is(:hover,[data-dragging])]:bg-hover [&:is(:hover,[data-dragging])]:text-hover-fg",
 );
 

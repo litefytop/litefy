@@ -5,15 +5,11 @@ import { cn } from "../utils/cn";
 const toggleLayoutClasses =
   "inline-flex min-h-control min-w-0 select-none items-center justify-center gap-x-2 " +
   "text-nowrap rounded-sm px-3";
-const toggleTextClasses = "text-sm control-label text-foreground motion-frame";
-const togglePressedClasses =
-  "aria-pressed:bg-primary aria-pressed:text-primary-fg";
-
 const toggleClasses = cn(
   toggleLayoutClasses,
   "cursor-pointer",
-  toggleTextClasses,
-  togglePressedClasses,
+  "text-sm control-label text-foreground motion-frame",
+  "aria-pressed:bg-primary aria-pressed:text-primary-fg",
 );
 
 const toggleDisabledClasses = cn(
@@ -25,7 +21,7 @@ const toggleClassesByState = (disabled: boolean | undefined) =>
   disabled ? toggleDisabledClasses : toggleClasses;
 
 const groupClasses =
-  "grid w-full grid-flow-col auto-cols-fr overflow-hidden rounded-pill border-hair border-border bg-surface-raised text-surface-raised-fg select-none text-nowrap";
+  "grid w-full grid-flow-col auto-cols-fr overflow-hidden rounded-pill border-hair border-border bg-accent text-accent-fg select-none text-nowrap";
 
 const itemLayoutClasses =
   "flex min-h-control min-w-control items-center justify-center gap-x-2 " +

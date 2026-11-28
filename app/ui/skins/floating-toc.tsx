@@ -59,7 +59,7 @@ export function FloatingTocBar({ className, ...props }: FloatingTocBarProps) {
 const tocPanelBaseClasses =
   "min-w-40 max-w-[min(--spacing(64),calc(100vw_-_--spacing(8)))] max-h-[min(--spacing(96),60vh)] overflow-auto";
 const tocPanelFaceClasses =
-  "rounded-md border-frame border-border bg-surface-raised text-surface-raised-fg shadow-elevated p-[var(--radius-md)]";
+  "rounded-md border-frame border-border bg-accent text-accent-fg shadow-elevated p-[var(--radius-md)]";
 
 export function FloatingTocContent({ className, ...props }: FloatingTocContentProps) {
   return (

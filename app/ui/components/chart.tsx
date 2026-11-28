@@ -50,6 +50,20 @@ interface ResolvedSeries {
     values: number[];
     stroke: string;
 }
+interface ChartScene {
+    frame: PlotFrame;
+    xs: number[];
+    total: number;
+    visible: ResolvedSeries[];
+    toX: (value: number) => number;
+    toY: (value: number) => number;
+    background: string;
+    textColor: string;
+    primary: string;
+    width: number;
+    height: number;
+    dpr: number;
+}
 export function Chart({ data, series: configs, height = 240, time = true, zoomHint, legendPlacement = "bottom", label, className, classNames, onReady, }: ChartProps) {
     const wrapRef = React.useRef<HTMLDivElement>(null);
     const containerRef = React.useRef<HTMLDivElement>(null);
@@ -73,6 +87,8 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
         endPx: number;
     } | null>(null);
     const metricsRef = React.useRef<PlotFrame | null>(null);
+    const sceneRef = React.useRef<ChartScene | null>(null);
+    const baseCanvasRef = React.useRef<HTMLCanvasElement | null>(null);
     const themeColorRef = React.useRef(new Map<string, string>());
     const readyRef = React.useRef(false);
     React.useEffect(() => {
@@ -143,7 +159,39 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
         const y = Math.max(py - tooltipHeight - 12, 0);
         tooltip.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
     };
-    const draw = () => {
+    const paintOverlay = () => {
+        const canvas = canvasRef.current;
+        const scene = sceneRef.current;
+        if (!canvas || !scene)
+            return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx)
+            return;
+        const { frame, xs, total, visible, toX, toY } = scene;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(frame.left, frame.top, frame.plotWidth, frame.plotHeight);
+        ctx.clip();
+        const hoverIdx = hoverRef.current;
+        if (hoverIdx >= frame.i0 && hoverIdx <= frame.i1 && hoverIdx < total) {
+            const crossX = toX(xs[hoverIdx]);
+            const dots: { x: number; y: number; color: string }[] = [];
+            for (const s of visible) {
+                if (s.config.type === "bar")
+                    continue;
+                const v = s.values.at(hoverIdx);
+                if (v === undefined)
+                    continue;
+                dots.push({ x: crossX, y: toY(v), color: s.stroke });
+            }
+            drawCrosshair(ctx, frame, crossX, dots, scene.background, scene.textColor);
+        }
+        const drag = dragRef.current;
+        if (drag)
+            drawSelection(ctx, frame, drag.startPx, drag.endPx, scene.primary);
+        ctx.restore();
+    };
+    const draw = (overlayOnly = false) => {
         const canvas = canvasRef.current;
         const container = containerRef.current;
         if (!canvas || !container)
@@ -155,6 +203,18 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
         const dpr = window.devicePixelRatio || 1;
         const backingWidth = Math.max(1, Math.round(width * dpr));
         const backingHeight = Math.max(1, Math.round(height * dpr));
+        const scene = sceneRef.current;
+        const cachedBase = baseCanvasRef.current;
+        if (overlayOnly && scene && cachedBase && scene.width === width && scene.height === height && scene.dpr === dpr && cachedBase.width === backingWidth && cachedBase.height === backingHeight) {
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.globalAlpha = 1;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(cachedBase, 0, 0);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            paintOverlay();
+            return;
+        }
+        sceneRef.current = null;
         if (canvas.width !== backingWidth || canvas.height !== backingHeight) {
             canvas.width = backingWidth;
             canvas.height = backingHeight;
@@ -287,32 +347,41 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
                 fillAlpha: translucentFill ? 0.18 : 1,
             });
         }
-        const hoverIdx = hoverRef.current;
-        if (hoverIdx >= i0 && hoverIdx <= i1 && hoverIdx < total) {
-            const crossX = toX(xs[hoverIdx]);
-            const background = probe("--background", "#ffffff");
-            const dots: {
-                x: number;
-                y: number;
-                color: string;
-            }[] = [];
-            for (const s of visible) {
-                if (s.config.type === "bar")
-                    continue;
-                const v = s.values.at(hoverIdx);
-                if (v === undefined)
-                    continue;
-                dots.push({ x: crossX, y: toY(v), color: s.stroke });
-            }
-            drawCrosshair(ctx, frame, crossX, dots, background, textColor);
+        const background = probe("--background", "#ffffff");
+        const primary = probe("--primary", "#2563eb");
+        sceneRef.current = {
+            frame,
+            xs,
+            total,
+            visible,
+            toX,
+            toY,
+            background,
+            textColor,
+            primary,
+            width,
+            height,
+            dpr,
+        };
+        let base = baseCanvasRef.current;
+        if (!base) {
+            base = document.createElement("canvas");
+            baseCanvasRef.current = base;
         }
-        const drag = dragRef.current;
-        if (drag) {
-            drawSelection(ctx, frame, drag.startPx, drag.endPx, probe("--primary", "#2563eb"));
+        if (base.width !== backingWidth || base.height !== backingHeight) {
+            base.width = backingWidth;
+            base.height = backingHeight;
         }
+        const baseCtx = base.getContext("2d");
+        if (baseCtx) {
+            baseCtx.setTransform(1, 0, 0, 1, 0, 0);
+            baseCtx.clearRect(0, 0, base.width, base.height);
+            baseCtx.drawImage(canvas, 0, 0);
+        }
+        paintOverlay();
         ctx.restore();
     };
-    const drawRef = React.useRef<() => void>(() => { });
+    const drawRef = React.useRef<(overlayOnly?: boolean) => void>(() => { });
     React.useEffect(() => {
         drawRef.current = draw;
     });
@@ -341,7 +410,7 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
         const drag = dragRef.current;
         if (drag) {
             drag.endPx = Math.min(Math.max(px, metrics.left), metrics.left + metrics.plotWidth);
-            drawRef.current();
+            drawRef.current(true);
             return;
         }
         const idx = pickAt(px, py);
@@ -349,12 +418,12 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
             if (hoverRef.current !== -1) {
                 hoverRef.current = -1;
                 hideTooltip();
-                drawRef.current();
+                drawRef.current(true);
             }
             return;
         }
         hoverRef.current = idx;
-        drawRef.current();
+        drawRef.current(true);
         updateTooltip(idx, px, py);
     };
     const cancelMove = React.useCallback(() => {
@@ -380,7 +449,7 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
         if (hoverRef.current !== -1) {
             hoverRef.current = -1;
             hideTooltip();
-            drawRef.current();
+            drawRef.current(true);
         }
     };
     const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -399,7 +468,7 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
         const idx = pickAt(px, py);
         if (idx >= 0) {
             hoverRef.current = idx;
-            drawRef.current();
+            drawRef.current(true);
             updateTooltip(idx, px, py);
         }
     };
@@ -415,11 +484,13 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
         const px = e.clientX - rect.left;
         const py = e.clientY - rect.top;
         const metrics = metricsRef.current;
+        let viewChanged = false;
         if (metrics && Math.abs(drag.endPx - drag.startPx) > 8) {
             const toValue = (x: number) => metrics.xMin + ((x - metrics.left) / metrics.plotWidth) * (metrics.xMax - metrics.xMin);
             const a = toValue(drag.startPx);
             const b = toValue(drag.endPx);
             viewRef.current = { xMin: Math.min(a, b), xMax: Math.max(a, b) };
+            viewChanged = true;
             hoverRef.current = -1;
             hideTooltip();
             lastTapRef.current = null;
@@ -428,6 +499,7 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
             const now = performance.now();
             const last = lastTapRef.current;
             if (last && now - last.t < 350 && Math.abs(px - last.px) < 12 && Math.abs(py - last.py) < 12) {
+                viewChanged = viewRef.current !== null;
                 viewRef.current = null;
                 hoverRef.current = -1;
                 hideTooltip();
@@ -437,7 +509,7 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
                 lastTapRef.current = { t: now, px, py };
             }
         }
-        drawRef.current();
+        drawRef.current(!viewChanged);
     };
     const handlePointerCancel = () => {
         cancelMove();
@@ -445,14 +517,15 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
         hoverRef.current = -1;
         hideTooltip();
         lastTapRef.current = null;
-        drawRef.current();
+        drawRef.current(true);
     };
     const handleDoubleClick = () => {
         cancelMove();
+        const viewChanged = viewRef.current !== null;
         viewRef.current = null;
         hoverRef.current = -1;
         hideTooltip();
-        drawRef.current();
+        drawRef.current(!viewChanged);
     };
     React.useEffect(() => {
         const observer = new MutationObserver(() => setThemeTick((t) => t + 1));

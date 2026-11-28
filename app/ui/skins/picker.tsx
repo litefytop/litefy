@@ -4,7 +4,6 @@ import { cn, mergeSlots } from "../utils/cn";
 
 
 const rootClasses = "relative w-full min-w-0 max-w-[20rem] text-foreground";
-const rootDisabledClasses = "relative w-full min-w-0 max-w-[20rem] text-foreground";
 
 const inputBaseClasses =
   "w-full min-h-field px-control-x py-2 leading-5 font-field outline-none";
@@ -29,7 +28,7 @@ const trailingClasses =
   "pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 ";
 
 export const pickerContentLayoutClasses =
-  "rounded-md border-frame border-border bg-surface-raised text-surface-raised-fg shadow-elevated p-[var(--radius-md)] " +
+  "rounded-md border-frame border-border bg-accent text-accent-fg shadow-elevated p-[var(--radius-md)] " +
   "[&>div:has(ol)]:max-h-64 [&>div:has(ul)]:max-h-64";
 
 const contentClasses = cn(
@@ -52,7 +51,7 @@ export const pickerClasses = {
   content: contentClasses,
 };
 
-export const pickerRootDisabledClasses = rootDisabledClasses;
+export const pickerRootDisabledClasses = rootClasses;
 export const pickerInputDisabledClasses = inputDisabledClasses;
 
 export function Picker({ className, classNames, disabled, ...props }: PickerProps) {
@@ -60,7 +59,7 @@ export function Picker({ className, classNames, disabled, ...props }: PickerProp
     <PickerHeadless
       {...props}
       disabled={disabled}
-      className={cn(disabled ? rootDisabledClasses : rootClasses, className)}
+      className={cn(rootClasses, className)}
       classNames={mergeSlots(
         { input: disabled ? inputDisabledClasses : inputClasses, trailing: trailingClasses, popover: contentClasses },
         classNames,

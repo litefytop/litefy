@@ -27,24 +27,24 @@ CardButton 整卡是一个按钮——单一 outline 外观，悬停抬升、按
 
 ### Card
 
-静态卡容器：内容包裹层纵向排布并自带默认间距（`gap-4`），`classNames.inner` 可整体换串。
+静态卡容器：内容包裹层纵向排布，间距随 `size` 档走（见下表），`classNames.inner` 与默认串合并、写差异类即可。
 
 | 属性           | 类型                            | 描述                      |
 | ------------ | ----------------------------- | ----------------------- |
-| `size`       | `"sm" \| "md" \| "lg" \| "xl"`       | 内容最大宽度依次为 20、24、28、32rem，默认 `"md"`                 |
+| `size`       | `"sm" \| "md" \| "lg" \| "xl"`       | 按场景定档——`sm` 20rem 商品图卡 / `md` 24rem 登录表单卡（默认）/ `lg` 28rem 表单设置卡 / `xl` 32rem 大内容面板；内层间距随档：`sm` gap-3 p-3 · `md` gap-4 p-6 · `lg` gap-5 p-6 · `xl` gap-6 p-8 |
 | `children`   | `React.ReactNode`             | 卡片内容                    |
 | `className`  | `string`                      | 卡片自定义类名；默认 `w-full min-w-0`                |
-| `classNames` | `{ inner?: string }`          | 内容包裹层类名通道，默认串含纵向排布与默认间距 |
+| `classNames` | `{ inner?: string }`          | 内容包裹层类名通道，经 `cn` 与默认串合并——写差异类（如 `gap-3`）即可 |
 | `...props`   | `React.ComponentProps<"div">` | 支持全部 div 原生属性           |
 
 ### CardButton
 
-整卡为 `<button>` 的可点卡——默认占满可用宽度，最大 24rem、文字左对齐。
+整卡为 `<button>` 的可点卡——默认占满可用宽度，最大 24rem、文字左对齐，自身内边距随 `size` 档走同 Card 内层阶梯。
 
 | 属性           | 类型                                      | 描述                                     |
 | ------------ | --------------------------------------- | -------------------------------------- |
 | `type`       | `"button" \| "submit" \| "reset"`       | 按钮类型，默认 `"button"`                     |
-| `size`       | `"sm" \| "md" \| "lg" \| "xl"`       | 内容最大宽度依次为 20、24、28、32rem，默认 `"md"`                 |
+| `size`       | `"sm" \| "md" \| "lg" \| "xl"`       | 按场景定档同 Card——`sm` 20rem / `md` 24rem（默认）/ `lg` 28rem / `xl` 32rem；内边距随档：`sm` p-3 · `md` p-6 · `lg` p-6 · `xl` p-8 |
 | `children`   | `React.ReactNode`                       | 卡片内容                                   |
 | `className`  | `string`                                | 按钮自定义类名；默认 `w-full min-w-0`                                |
 | `...props`   | `React.ComponentProps<"button">`        | 支持全部 button 原生属性                       |

@@ -1,15 +1,15 @@
 ﻿import { Input as InputHeadless, type InputProps } from "@/ui";
 import { cn, mergeSlots } from "../utils/cn";
-import { fieldChromeClasses } from "./field";
+import { fieldChromeClasses, fieldFloatingLabelClasses } from "./field";
 
 export type { InputProps } from "@/ui";
 
 
 export const fieldGroupBaseClasses =
-  "flex min-h-control w-full min-w-0 max-w-[20rem] items-center rounded-md border-frame motion-frame field-seam borderless:border-0";
+  "relative flex min-h-control w-full min-w-0 max-w-[20rem] items-center rounded-md border-frame motion-frame borderless:border-0";
 
 export const fieldGroupFaceClasses =
-  "border-border bg-surface-raised text-surface-raised-fg shadow-frame focus-within:focus-ring field-invalid";
+  "border-border bg-accent text-accent-fg shadow-frame focus-within:focus-ring field-invalid";
 
 export const fieldGroupClasses = cn(
   fieldGroupBaseClasses,
@@ -28,34 +28,41 @@ const fieldGroupClassesByState = (disabled: boolean | undefined) =>
 
 const fieldInputLayoutClasses =
   "min-w-0 grow basis-0 self-stretch border-0 px-3 focus:outline-hidden " +
-  "rounded-(--radius-field-inner) font-field placeholder:font-field";
+  "font-field placeholder:font-field selection:bg-primary selection:text-primary-fg";
 
 export const fieldInputClasses = cn(
   fieldInputLayoutClasses,
-  "bg-surface text-surface-fg placeholder:text-surface-fg",
+  "placeholder:text-inherit",
+);
+
+export const fieldInputCellClasses = cn(
+  fieldInputLayoutClasses,
+  "pt-4 pb-1 placeholder:text-transparent",
 );
 
 export const fieldInputDisabledClasses = cn(
   fieldInputLayoutClasses,
-  "pointer-events-none cursor-not-allowed select-none bg-disabled text-disabled-fg placeholder:text-disabled-fg",
+  "pointer-events-none placeholder:text-inherit",
 );
 
+const fieldInputCellDisabledClasses = cn(
+  fieldInputLayoutClasses,
+  "pointer-events-none pt-4 pb-1 placeholder:text-transparent",
+);
 
 export const fieldAddonClasses =
-  "inline-flex min-h-11 min-w-11 -my-px shrink-0 items-center justify-center px-3 " +
-  "bg-surface-raised text-surface-raised-fg";
+  "inline-flex min-h-11 min-w-11 -my-px shrink-0 items-center justify-center px-3";
 
 /* The trailing addon yields FIRST when the row runs out of width (suffix, then
    content, never the leading icon) — shrinkable and clipping, while the input
    area holds the leftover space via grow basis-0. */
 export const fieldTrailingClasses =
-  "inline-flex min-h-11 min-w-11 -my-px items-center justify-center overflow-hidden px-3 " +
-  "bg-surface-raised text-surface-raised-fg";
+  "inline-flex min-h-11 min-w-11 -my-px items-center justify-center overflow-hidden px-3";
 
 
 export const fieldHintClasses =
   "pointer-events-none absolute -top-7 right-0 z-10 flex items-center gap-x-1 text-nowrap " +
-  "rounded-sm border-frame border-border bg-surface-raised text-surface-raised-fg px-2 py-1 text-xs/4 tracking-label case-label opacity-0 shadow-subtle " +
+  "rounded-sm border-frame border-border bg-accent text-accent-fg px-2 py-1 text-xs/4 tracking-label case-label opacity-0 shadow-subtle " +
   "peer-focus-visible:opacity-100";
 
 
@@ -64,7 +71,7 @@ const fieldTextareaBaseClasses =
 
 export const fieldTextareaClasses = cn(
   fieldTextareaBaseClasses,
-  "field-invalid bg-surface text-surface-fg shadow-frame placeholder:text-surface-fg focus:outline-none focus:focus-ring",
+  "field-invalid bg-accent text-accent-fg shadow-frame placeholder:text-accent-fg focus:outline-none focus:focus-ring",
 );
 
 export const fieldTextareaDisabledClasses = cn(
@@ -80,17 +87,30 @@ export const inputPartClasses = {
   trailing: fieldTrailingClasses,
 };
 
-export function Input({ className, classNames, disabled, ...props }: InputProps) {
+export function Input({ className, classNames, disabled, labelLayout, leading, ...props }: InputProps) {
+  const fieldClassNames = {
+    ...fieldChromeClasses,
+    label: cn(
+      fieldChromeClasses.label,
+      labelLayout === "cell" && !disabled && fieldFloatingLabelClasses,
+      labelLayout === "cell" && leading && "start-14",
+      labelLayout === "cell" && disabled && "text-disabled-fg",
+    ),
+  };
   return (
     <InputHeadless
       {...props}
       disabled={disabled}
-      fieldClassNames={fieldChromeClasses}
+      labelLayout={labelLayout}
+      leading={leading}
+      fieldClassNames={fieldClassNames}
       classNames={mergeSlots(
         {
           ...inputPartClasses,
           group: disabled ? fieldGroupDisabledClasses : fieldGroupClasses,
-          root: disabled ? fieldInputDisabledClasses : fieldInputClasses,
+          root: disabled
+            ? labelLayout === "cell" ? fieldInputCellDisabledClasses : fieldInputDisabledClasses
+            : labelLayout === "cell" ? fieldInputCellClasses : fieldInputClasses,
         },
         {
           ...classNames,

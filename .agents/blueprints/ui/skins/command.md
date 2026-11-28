@@ -9,5 +9,5 @@
 7. 空态：无结果的 `empty` 槽在列表视口内水平垂直居中——`flex min-h-30 items-center justify-center`（视口 `min-h-32` 减 `p-1` 上下 8px 恰好填满）+ `text-sm` + `text-foreground` 弱化文字色；文案由消费方传（如搜索的双语「没有匹配的结果 / No results found」），缺省 "No results"。
 8. 对话框根与舞台经 `dialogClassNames.root` / `.stage` 接 Dialog 皮肤（透明画布 + `place-items-center` 居中舞台）。
 9. 键盘说明脚注：`classNames.footer` 行（`flex` + `gap-x-3` + 顶部发丝分隔线 `pt-1`），脚注只承载键帽提示，移动端（粗指针或窄于 40rem）整条不渲染显示（kbd.md 提示性键帽车道）；提示行与键帽经 `hint` / `hintKey` 槽逐节点着装——提示行 `flex items-center gap-x-2 text-xs text-foreground`，键帽（`↑` `↓` `↵` `esc`，均在脚注）走 `kbd` 工具类同源配方。
-10. 面板与面板内默认组件一律 `surface-raised`（用户定 2026-11-26）：面板沿用 Dialog 凸起底；输入行、列表视口与条目透明融进面板，读面板继承的前景色，不铺 `surface`；面板内自带面的件才挂 `bg-surface-raised` 配 `surface-raised-fg`。
+10. 面板与面板内默认组件一律 `accent`（用户定 2026-11-26）：面板沿用 Dialog 凸起底；输入行、列表视口与条目透明融进面板，读面板继承的前景色，不铺 `surface`；面板内自带面的件才挂 `bg-accent` 配 `accent-fg`。
 11. 专属令牌：无。

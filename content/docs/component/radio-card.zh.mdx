@@ -1,0 +1,65 @@
+---
+title: Radio Card 单选卡片
+description: 单选卡片组组件，options 驱动的选项卡组，方向键导航由共享 name 原生提供。
+---
+
+## 安装
+
+<Installation name="radio-card" />
+
+## 用法
+
+卡片形态的单选组，由 `RadioCardGroup` 渲染，选项共享 `name`。
+
+<ComponentPreview name="radio-card-basic" />
+
+### 禁用
+
+组级 `disabled` 与每个选项的 `disabled` 独立配置，最终按"任一为真"禁用该卡片；input 原生禁用，卡片根换用 `bg-disabled` / `text-disabled-fg` 与 `cursor-not-allowed` 并保留阴影，指示器同步换用禁用类串。
+
+<ComponentPreview name="radio-card-disabled" />
+
+## API 参考
+
+### 高阶组件
+
+开箱即用的成品组件。
+
+#### RadioCardGroup
+
+| 属性              | 类型                                     | 描述                       |
+| :-------------- | :------------------------------------- | :----------------------- |
+| `options`       | `RadioCardOptionConfig[]`              | 选项数据数组                   |
+| `value`         | `string`                               | 受控选中值                    |
+| `defaultValue`  | `string`                               | 非受控模式下的默认选中值             |
+| `onValueChange` | `(value: string) => void`              | 选中值变化时的回调                |
+| `name`          | `string`                               | 分组名称——同时启用卡片间原生的方向键导航    |
+| `disabled`      | `boolean`                              | 禁用所有卡片，默认 `false`        |
+| `label`         | `React.ReactNode`                      | 组标签，渲染在卡片上方，作为组的可访问名称    |
+| `className`     | `string`                               | 自定义类名，作用于容器              |
+| `classNames`    | `{ root?; groupLabel? }`               | 容器与组标签的自定义类名             |
+| `aria-label`    | `string`                               | 组的无障碍标签，未传 `label` 时生效   |
+| `common`        | `{ classNames?; styles?; indicator? }` | 统一应用到每个卡片的配置             |
+
+#### RadioCardOptionConfig
+
+| 字段            | 类型                   | 描述         |
+| :------------ | :------------------- | :--------- |
+| `label`       | `React.ReactNode`    | 卡片标题       |
+| `value`       | `string`             | 唯一标识值      |
+| `description` | `React.ReactNode`    | 卡片描述，省略时只渲染标题 |
+| `disabled`    | `boolean`            | 禁用该卡片，默认 `false` |
+| `indicator`   | `React.ReactNode`    | 自定义指示器内容，追加在圆环内部 |
+| `classNames`  | `RadioCardClassNames` | 每个卡片的零件类名，优先级高于 `common` |
+| `styles`      | `RadioCardStyles`    | 每个卡片的零件样式，优先级高于 `common` |
+
+## 键盘交互
+
+| Key | Description |
+| --- | --- |
+| `Tab` | 到达同 `name` 卡片组中选中的那一项，未选中时是第一项——原生单选组行为 |
+| `ArrowRight` / `ArrowDown` | 选中共享 `name` 的下一张卡片——原生，需共享 `name` |
+| `ArrowLeft` / `ArrowUp` | 选中共享 `name` 的上一张卡片——原生，需共享 `name` |
+| `Space` | 勾选当前聚焦的卡片——原生 |
+
+骨架自身不处理任何按键。

@@ -11,7 +11,7 @@ colors:
   disabled-fg: 'oklch(43.9% 0.066 243.157)'
   hover: 'oklch(82.8% 0.09 240.876)'
   hover-fg: 'oklch(29.4% 0.066 243.157)'
-  surface-raised: 'oklch(100% 0 0)'
+  accent: 'oklch(100% 0 0)'
   border: 'color-mix(in oklab, oklch(17.5% 0.032 243) 14%, transparent)'
   primary: 'oklch(39.1% 0.09 240.876)'
   primary-fg: 'oklch(99.2% 0.005 236)'
@@ -36,7 +36,7 @@ colors:
   dark-disabled-fg: 'oklch(70.8% 0.058 230.902)'
   dark-hover: 'oklch(37.9% 0.078 237.323)'
   dark-hover-fg: 'oklch(90.1% 0.058 230.902)'
-  dark-surface-raised: 'oklch(29.4% 0.066 243.157)'
+  dark-accent: 'oklch(29.4% 0.066 243.157)'
   dark-border: 'color-mix(in oklab, oklch(96% 0.012 236) 14%, transparent)'
   dark-primary: 'oklch(68.5% 0.169 237.323)'
   dark-primary-fg: 'oklch(16.5% 0.03 243)'
@@ -148,10 +148,6 @@ motion:
 components:
   avatar:
     rounded: '{rounded.disc}'
-recess:
-  shadow: none
-  dark-shadow: none
-  radius-inner: 'max(0px, calc(var(--radius-lg) - var(--spacing)*1.5 - var(--border-width-frame)))'
 ---
 
 ## 总览
@@ -165,12 +161,12 @@ recess:
 ## Colors
 
 1. 面积预算 **60 / 30 / 10**：约 60% 画布（`background` / `foreground`）；约 30% 次要容器背景（`surface` bar 类容器与轻量区块、`hover` 悬停与占位）；≤10% `primary` 与状态色。骨架屏与无内容占位背景色归 `hover`，空态提示文字归 `foreground`。
-2. 色板只有 24 枚，亮暗各一套（构成与数值见 YAML）。sky 家族取 Tailwind v4 色板具名阶，静态中性档一阶一阶：表面 `surface` sky-100（暗档 sky-950）、画布 `background` sky-50（暗档 sky-900）、凸起 `surface-raised` 纯白（暗档 sky-800）、悬停档 `hover` 随品牌同色相派生（明度锚定 sky-300 / 暗档 sky-700 同明度带，无属性时默认档色相归 sky 家族，见运行期换色条）、禁用档 `disabled` 固定中性灰 200 / 800（不随 sky 家族走，用户定 2026-11-26 下沉改档）；品牌 `primary` sky-800（暗档反转为 sky-500 配深字）。语义四族与 minimal、neo 同构同值（schemes.md 规则 3 共享实测值）。后缀语法全系统一致：背景色不带后缀，文字色加 `-fg`，`-hover` 是强调 / 悬停背景档；例外皆显式：画布用全写 `background` / `foreground`。`@theme` 的色彩映射与这 24 枚一一对应，此外没有任何颜色槽位；浮层背景 `--color-surface-raised`（配 `--color-surface-raised-fg`）与井底 `--color-well`、焦点环同是方案机制值，由 `index.css` 派生。
+2. 色板只有 24 枚，亮暗各一套（构成与数值见 YAML）。sky 家族取 Tailwind v4 色板具名阶，静态中性档一阶一阶：表面 `surface` sky-100（暗档 sky-950）、画布 `background` sky-50（暗档 sky-900）、凸起 `accent` 纯白（暗档 sky-800）、悬停档 `hover` 随品牌同色相派生（明度锚定 sky-300 / 暗档 sky-700 同明度带，无属性时默认档色相归 sky 家族，见运行期换色条）、禁用档 `disabled` 固定中性灰 200 / 800（不随 sky 家族走，用户定 2026-11-26 下沉改档）；品牌 `primary` sky-800（暗档反转为 sky-500 配深字）。语义四族与 minimal、neo 同构同值（schemes.md 规则 3 共享实测值）。后缀语法全系统一致：背景色不带后缀，文字色加 `-fg`，`-hover` 是强调 / 悬停背景档；例外皆显式：画布用全写 `background` / `foreground`。`@theme` 的色彩映射与这 24 枚一一对应，此外没有任何颜色槽位；浮层背景 `--color-accent`（配 `--color-accent-fg`）与井底 `--color-well`、焦点环同是方案机制值，由 `index.css` 派生。
 3. 逐 token 去处：
 
-   1. `background` — 画布：页面底层与主内容区背景色，亮档 sky-50（`foreground` 对其 17.75:1，AAA）、暗档 sky-900（15.59:1）。控件静置面、卡面与浮层不读它，读机制值 `surface-raised`（亮档纯白、暗档 sky-800）。bar 类容器（顶栏 / 侧栏 / 底栏）用 `surface`。
-   2. `foreground` — 正文、标题、说明、占位符与核心图标的文字色，也是 `border` 的派生源；画布、透明背景与 `surface-raised` 凸起面统一使用它（`surface-raised-fg` 即映射到它）。
-   3. `surface` — 凹槽档背景色：bar 类容器、轻量区块、hero、表头、斑马行、rail；亮档 sky-100 比画布沉一阶（ΔL 2.6 点）、暗档 sky-950 比画布沉一阶（ΔL 5.0 点）。不用作主内容区背景，也不给控件静置面——那归 `surface-raised`；输入凹面、值区、多行域与 Segment 凹陷道读它，配 `surface-fg`；轨道改读 `border` 对比线（用户定 2026-11-26，见 Elevation 第 2 条）。
+   1. `background` — 画布：页面底层与主内容区背景色，亮档 sky-50（`foreground` 对其 17.75:1，AAA）、暗档 sky-900（15.59:1）。控件静置面、卡面与浮层不读它，读机制值 `accent`（亮档纯白、暗档 sky-800）。bar 类容器（顶栏 / 侧栏 / 底栏）用 `surface`。
+   2. `foreground` — 正文、标题、说明、占位符与核心图标的文字色，也是 `border` 的派生源；画布、透明背景与 `accent` 凸起面统一使用它（`accent-fg` 即映射到它）。
+   3. `surface` — 凹槽档背景色：bar 类容器、轻量区块、hero、表头、斑马行、rail；亮档 sky-100 比画布沉一阶（ΔL 2.6 点）、暗档 sky-950 比画布沉一阶（ΔL 5.0 点）。不用作主内容区背景，也不给控件静置面——那归 `accent`；字段壳整面（含内层输入、值区、多行域）随凸起档读 `accent`（用户定 2026-11-28 整面统一），轨道改读 `border` 对比线（用户定 2026-11-26，见 Elevation 第 2 条）。
    4. `surface-fg` — `surface` 背景上的表面文字、说明与图标；禁用态文字统一读 `disabled-fg`。
    5. `hover` — 悬停背景档：悬停高亮、静态区块强调、骨架屏与无内容占位。色相随品牌档同相派生（运行期换色条），无属性时默认档色相归 sky 家族；低彩亮档 / 暗档的明度带不变。道距实测（默认档）：亮档对凸起面 17.2 点 / 对画布 14.9 点 / 对凹槽 12.3 点，暗档 8.5 / 16.4 / 21.4 点（以明度步判车道，≥8 点即达标；换品牌色相后色相距只增不减）。不能替代 `primary` 表示动作，也不用作文字色。
    6. `hover-fg` — `hover` 背景上的文字色。
@@ -229,8 +225,8 @@ recess:
 ## Elevation & Depth
 
 1. **零阴影是本方案的身份**：`--shadow-frame` / `--shadow-block` / `--shadow-surface` / `--shadow-elevated` / `--shadow-hint` 与按压内阴影全部答 `none`，`--elevation-*` 不设档。皮肤串照常写 `shadow-frame` 系角色类，本车道得到「无阴影」而不是缺失——切换方案时改变的是观感而不是丢失。唯一豁免是 `shadow-checked` / `shadow-unchecked` 扁平双环（画布色间隙 + 主色/`surface-fg` 外环，blur 为 0）：它们是选中与未选中环不是阴影，几何同构、足迹同档。
-2. 层级三车道，只靠它们建立：**边界线**（1px `border`，control / hair / frame 同值 1px）、**表面阶梯**（`surface` 凹槽 → `background` 画布 → `surface-raised` 凸起，亮档 sky-100 → sky-50 → 纯白，暗档 sky-950 → sky-900 → sky-800；画布与纯白只差一阶，相邻档 ΔL 亮 2.6 / 2.3 点、暗 5.0 / 7.9 点，阶梯律见 `ui/schemes/elevation.md`）、**留白**。禁止用阴影或透明度补深度。
-3. 浮层（Dialog / Drawer / Menu / Popover / Tooltip / 命令面板）一律带框：`border-frame` 描边 + `surface-raised` 背景，无阴影派不出现；轻提示（Tooltip / Toast）同样只有描边（`shadow-hint` 答 `none`），Toast 卡面为语义浅底（状态块规则）。
+2. 层级三车道，只靠它们建立：**边界线**（1px `border`，control / hair / frame 同值 1px）、**表面阶梯**（`surface` 凹槽 → `background` 画布 → `accent` 凸起，亮档 sky-100 → sky-50 → 纯白，暗档 sky-950 → sky-900 → sky-800；画布与纯白只差一阶，相邻档 ΔL 亮 2.6 / 2.3 点、暗 5.0 / 7.9 点，阶梯律见 `ui/schemes/elevation.md`）、**留白**。禁止用阴影或透明度补深度。
+3. 浮层（Dialog / Drawer / Menu / Popover / Tooltip / 命令面板）一律带框：`border-frame` 描边 + `accent` 背景，无阴影派不出现；轻提示（Tooltip / Toast）同样只有描边（`shadow-hint` 答 `none`），Toast 卡面为语义浅底（状态块规则）。
 4. 无边框宿主上的操作控件必须自带边界：控件默认形态「填充或文字 + 1px 边框」，承重面不裸放。容器自带边界宿主复位；业务侧出口 `data-border="none | solid"`。
 5. 焦点（机制值，`index.css` 的 `--focus-*`）：2px `primary` 实线 outline、offset 2px、无阴影 glow；invalid / danger 在亮档转 `danger-fg`、暗档转 `danger`，保持同形。方案不设全局 `:focus-visible` 兜底——每个可聚焦件由皮肤显式挂 `focus-visible:focus-ring`（danger 挂 `focus-ring-danger`），内层件不挂即无环；环是方案层机制，皮肤只挂角色类、不自绘样式。焦点环禁止消失，允许换形态，不得只去掉 outline 而不给替代。
 6. 滚动条：全方案统一 6px 常显经典滚动条——`::-webkit-scrollbar` 定宽、thumb 答 `var(--border)`、track 与 corner 透明、箭头按钮隐藏；Firefox 车道（`@-moz-document`）标准属性答 `thin` + `var(--border)`。标准属性不得出现在 Chromium——非初始值会丢弃 webkit 定档、退化为覆盖式滚动条自动隐藏；组件层一律不设 scrollbar 样式。
@@ -258,11 +254,11 @@ recess:
 
    1. Input / Select 触发器 / 字段壳：`background` 背景色 + `foreground` 前景色，1px `border` 描边 + `--height-field` 下限，无阴影；聚焦 = 描边转 `primary` 2px 或外壳换 `hover` 填充，`invalid` 转 `danger-fg`。
    2. Card：`background` 背景色 + `foreground` 前景色，1px `border-frame` 描边，盒内边距读 `--padding-panel`，流体尺寸；可点卡悬停只换边界与文字色，静态卡禁一切 hover 动效。
-   3. 浮层（Dialog / Drawer / Menu / Popover / Tooltip / 命令面板）：`surface-raised` 背景 + `foreground` 文字色 + `border-frame` 描边，无阴影——浮层一律带框。
+   3. 浮层（Dialog / Drawer / Menu / Popover / Tooltip / 命令面板）：`accent` 背景 + `foreground` 文字色 + `border-frame` 描边，无阴影——浮层一律带框。
    4. bar 形态容器（顶栏 / 侧栏 / 底栏 / hero）：`surface` 背景色 + `surface-fg` 前景色，靠边界线分区，不叠阴影。
    5. 状态块与状态标签：静态背景取 `<status>` 静置背景色，文字取对应 `<status>-fg`；状态色只用于状态，不作装饰、不当大面积背景色。
    6. Toc：长文栏 80rem 分界线归它自己，不占 Layout 三档断点。
-7. 组容器凹陷（recess）：凹陷不设独立色档——第四档「井」随三档阶梯撤销（用户定 2026-11-25），字段内区、值区、多行域、Segment 凹陷道与轨道族一律挂 `bg-surface` 配 `text-surface-fg`；本案 `--shadow-recess` 答 `none`、零投影，凹感只由 sky-100 比 sky-50 沉一阶的明度差加发丝边承担（ΔL 2.6 点亮档，是否补 1px 发丝内描边作第二道线见 `ui/schemes/elevation.md` 待定项）；旧 `--padding-well` 随井档删除（答 0，删后无位移），同心内圆角读 `--radius-recess-inner`（全直角方案自然归零）。
+7. 组容器凹陷（recess）：凹陷不设独立色档——第四档「井」随三档阶梯撤销（用户定 2026-11-25）。字段族自 2026-11-28 整面统一：壳整面挂凸起档 `bg-accent` 配 `text-accent-fg`，字段内区、值区、多行域透明融入壳面，不再挂 `bg-surface`；轨道族改读 `border` 对比线（用户定 2026-11-26，见 Elevation 第 2 条）；旧 `--padding-well` 随井档删除（答 0，删后无位移）。
 
 ## Do / Don't（方案语言边界）
 

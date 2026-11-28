@@ -27,9 +27,9 @@ description: 收合式组合筛选器——trigger 只显示条件数，点开�
 
 ### Trigger 与面板
 
-收起时是 trigger 按钮（search 图标 + 文案）：无规则显示 `triggerText`（默认 `Filter`），有规则显示 `triggerCountText`（默认 `{count} filters`）。点击打开 Dialog 弹窗面板——与 `command` 同一套机制：showModal 居中呈现，宽度与 Dialog 内容区一致；点背景或按 `Esc` 关闭（`field` 阶段按 `Esc` 直接关闭面板），关闭即放弃当前草稿回到 `field` 阶段，已提交规则保留。
+收起时是 trigger 按钮（search 图标 + 文案）：无规则显示 `triggerText`（默认 `Filter`），有规则显示同串括号计数后缀（如 `Filter (3)`，与 `multi-select` 触发钮同款写法）。点击打开 Dialog 弹窗面板——与 `command` 同一套机制：showModal 居中呈现，宽度与 Dialog 内容区一致；点背景或按 `Esc` 关闭（`field` 阶段按 `Esc` 直接关闭面板），关闭即放弃当前草稿回到 `field` 阶段，已提交规则保留。
 
-面板内自上而下是：token 输入流、列表区（条件列表 / 候选列表双态，文档流内嵌，不弹第二个浮层）、状态区与**提示行**。输入区与列表区与 `command` 同款**不带背景色**，透明融进面板。**面板高度固定**（flex 列 + 固定高，上限 24rem），提示与列表的出现 / 消失不改变面板高度，输入过程中零跳变；列表区 `flex-1` 占满剩余空间且**常驻渲染**——即使为空也保有高度，提示行因此恒钉在面板底部、不会跳到输入框下方；条件或候选超出即在列表区内滚动。**列表区一物两用**：无输入（`field` 阶段且输入框为空）时显示已写好的条件列表——已提交规则以普通列表行逐条竖排（无 chip 外观、无 hover 下划线）；一旦开始输入（或进入 `operator` / `value` 阶段），候选替换条件列表；清空输入又回到条件列表；`field` 阶段空输入下按空格或 `→` 可切换到字段名候选列表（`Backspace` 退回条件列表）。输入流是一根可换行的单行流：搜索图标前缀（44px 触控目标，与面板同高的负边距出血盒），其后依次是虚线草稿 chip、输入框与确认钮 / 放弃钮——全部跟随内容换行，已提交条件不在输入流里。清空钮是输入组容器的**后缀段**（44px 触控目标）：负边距出血贴住 bar 右端与圆角，背景与面板同色（`bg-surface-raised`），有已提交规则时显示。点击输入区任意空白处即聚焦输入框。
+面板内自上而下是：token 输入流、列表区（条件列表 / 候选列表双态，文档流内嵌，不弹第二个浮层）、状态区与**提示行**。输入区与列表区与 `command` 同款**不带背景色**，透明融进面板。**面板高度固定**（flex 列 + 固定高，上限 24rem），提示与列表的出现 / 消失不改变面板高度，输入过程中零跳变；列表区 `flex-1` 占满剩余空间且**常驻渲染**——即使为空也保有高度，提示行因此恒钉在面板底部、不会跳到输入框下方；条件或候选超出即在列表区内滚动。**列表区一物两用**：无输入（`field` 阶段且输入框为空）时显示已写好的条件列表——已提交规则以普通列表行逐条竖排（无 chip 外观、无 hover 下划线）；一旦开始输入（或进入 `operator` / `value` 阶段），候选替换条件列表；清空输入又回到条件列表；`field` 阶段空输入下按空格或 `→` 可切换到字段名候选列表（`Backspace` 退回条件列表）。输入流是一根可换行的单行流：搜索图标前缀（44px 触控目标，与面板同高的负边距出血盒），其后依次是虚线草稿 chip、输入框与确认钮 / 放弃钮——全部跟随内容换行，已提交条件不在输入流里。清空钮是输入组容器的**后缀段**（44px 触控目标）：负边距出血贴住 bar 右端与圆角，背景与面板同色（`bg-accent`），有已提交规则时显示。点击输入区任意空白处即聚焦输入框。
 
 **提示行**与 `command` 的 footer 同款：面板最下方单独一行（`border-t` 分隔，触屏与窄屏整行隐藏），左侧固定 ↑↓ 键帽，右侧动态提示随阶段变化——条件列表态提示「↵ 编辑 / Del 删除 / Space → 筛选列名」，`field` / `operator` 阶段提示「↵ 选择 / esc 取消」，`value` 阶段显示日期格式与分隔符键帽（文本字段无动态提示）。动态提示可能多条：提示行允许换行、右侧提示组可收缩换行，键帽组不被压缩——提示行增高只压缩列表区，横向不会溢出面板。
 
@@ -107,7 +107,7 @@ description: 收合式组合筛选器——trigger 只显示条件数，点开�
 
 ### 国际化
 
-组件**不内置 i18n 运行时与语言包**——所有用户可见文案集中在 `FilterComboboxTexts`，每项可选、有英文默认值：trigger 文案 `triggerText`（默认 `Filter`）与 `triggerCountText`（默认 `{count} filters`，带 `{count}` 占位符）、三阶段占位、`emptyFieldsText` / `emptyOperatorsText` / `emptyValuesText`、`invalidValueText` / `invalidRangeText` / `invertedRangeText`、提示行 `enterSelectText`（默认 `Select`）/ `escHintText`（默认 `Cancel`）/ `enterEditText`（默认 `Edit`）/ `deleteHintText`（默认 `Delete`）/ `spaceSearchText`（默认 `Search fields`）、提示 `dateValueHint`（默认 `Format YYYY-MM-DD`）、`separatorLabel`（默认 `Separate with`）、`separatorKeys`（默认 `["␣", ",", "/"]`）与 `dateSeparatorKeys`（默认 `["␣", ",", "/", "-"]`）、`removeLabel`、`cancelDraftText` / `submitText` / `clearText`、`loadingText` / `errorText`、带 `{count}` 占位符的 `resultCountText`（默认 `{count} results`），以及 `operatorLabels`（按操作符逐个替换名称）。`separators` 也属可替换契约。
+组件**不内置 i18n 运行时与语言包**——所有用户可见文案集中在 `FilterComboboxTexts`，每项可选、有英文默认值：trigger 文案 `triggerText`（默认 `Filter`；有规则时由组件追加括号计数后缀，无独立计数契约字段）、三阶段占位、`emptyFieldsText` / `emptyOperatorsText` / `emptyValuesText`、`invalidValueText` / `invalidRangeText` / `invertedRangeText`、提示行 `enterSelectText`（默认 `Select`）/ `escHintText`（默认 `Cancel`）/ `enterEditText`（默认 `Edit`）/ `deleteHintText`（默认 `Delete`）/ `spaceSearchText`（默认 `Search fields`）、提示 `dateValueHint`（默认 `Format YYYY-MM-DD`）、`separatorLabel`（默认 `Separate with`）、`separatorKeys`（默认 `["␣", ",", "/"]`）与 `dateSeparatorKeys`（默认 `["␣", ",", "/", "-"]`）、`removeLabel`、`cancelDraftText` / `submitText` / `clearText`、`loadingText` / `errorText`、带 `{count}` 占位符的 `resultCountText`（默认 `{count} results`），以及 `operatorLabels`（按操作符逐个替换名称）。`separators` 也属可替换契约。
 
 运行时切换语言就是换一个 `texts` 对象——组件体积零增量，字典放在宿主侧。i18n demo 只内置一套中文字典，英文默认文案见上方用法 demo。确认钮 / 放弃钮 / 清空钮与条件行移除钮均为 `text` 变体图标钮（与文本并排禁用 `primary`，见 `pagination` 范例）。
 

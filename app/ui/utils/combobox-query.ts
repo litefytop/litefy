@@ -23,7 +23,6 @@ export interface FilterComboboxState {
 
 export interface FilterComboboxTexts {
     triggerText?: string;
-    triggerCountText?: string;
     placeholder?: string;
     fieldPlaceholder?: string;
     operatorPlaceholder?: string;
@@ -57,7 +56,6 @@ export const defaultSeparators = [",", "/", " ", "，", "～", "~", "–"];
 
 export const defaultComboboxTexts: Required<FilterComboboxTexts> = {
     triggerText: "Filter",
-    triggerCountText: "{count} filters",
     placeholder: "Add a filter",
     fieldPlaceholder: "Column name",
     operatorPlaceholder: "Operator",

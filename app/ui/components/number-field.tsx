@@ -1,6 +1,8 @@
 "use client";
 import * as React from "react";
 import { Minus, Plus } from "./icons";
+import { InputLeading, InputTrailing } from "./input";
+import { Field, type FieldClassNames, type FieldLabelLayout, type FieldValidateResult } from "./field";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 export interface NumberStepperProps extends Omit<React.ComponentProps<"button">, "className" | "type"> {
     className?: string;
@@ -205,9 +207,14 @@ export type NumberFieldProps = Omit<React.ComponentProps<"input">, "className" |
     step?: number;
     thousands?: boolean;
     positiveInteger?: boolean;
+    prefix?: React.ReactNode;
+    suffix?: React.ReactNode;
+    [key: `data-${string}`]: string | number | null | undefined | true;
     className?: string;
     style?: React.CSSProperties;
     classNames?: {
+        leading?: string;
+        trailing?: string;
         root?: SlotClassName;
         stepper?: SlotClassName;
         stepperIcon?: string;
@@ -215,18 +222,26 @@ export type NumberFieldProps = Omit<React.ComponentProps<"input">, "className" |
         hintKey?: string;
     };
     styles?: {
+        leading?: React.CSSProperties;
+        trailing?: React.CSSProperties;
         root?: React.CSSProperties;
         stepper?: React.CSSProperties;
         hint?: React.CSSProperties;
         hintKey?: React.CSSProperties;
     };
     disabled?: boolean;
+    label?: React.ReactNode;
+    labelLayout?: FieldLabelLayout;
+    description?: React.ReactNode;
+    validate?: (value: string) => FieldValidateResult | Promise<FieldValidateResult>;
+    validateTrigger?: "submit" | "change" | "blur";
+    fieldClassNames?: FieldClassNames;
     incrementLabel?: string;
     decrementLabel?: string;
     onValueChange?: ((value?: number) => void) | ((value?: string) => void);
 };
 export function NumberField(props: NumberFieldProps) {
-    const { positiveInteger = false, invalid, min = 0, max = 999, step = 1, thousands = false, className, style, classNames, styles, disabled, defaultValue = "", onValueChange, value: controlledValue, incrementLabel = "Increase", decrementLabel = "Decrease", ...rest } = props;
+    const { positiveInteger = false, invalid, min = 0, max = 999, step = 1, thousands = false, prefix, suffix, className, style, classNames, styles, disabled, defaultValue = "", onValueChange, value: controlledValue, incrementLabel = "Increase", decrementLabel = "Decrease", "data-border": border, label, labelLayout, description, validate, validateTrigger, fieldClassNames, ...rest } = props;
     const { inputProps, stepDelta, canDecrement, canIncrement } = useNumberCore({
         positiveInteger,
         min,
@@ -238,20 +253,42 @@ export function NumberField(props: NumberFieldProps) {
         onValueChange: onValueChange as NumberCoreOptions["onValueChange"],
         controlledValue,
         isControlled: "value" in props,
-        rest: rest as NumberCoreOptions["rest"],
+        rest: rest as Parameters<typeof useNumberCore>[0]["rest"],
     });
     const hintId = React.useId();
-    const describedBy = [hintId, rest["aria-describedby"]].filter(Boolean).join(" ");
     const state = { disabled: disabled ?? false };
     const decrementDisabled = disabled || !canDecrement;
     const incrementDisabled = disabled || !canIncrement;
-    return (<div data-invalid={invalid || undefined} className={className} style={style}>
-      <NumberStepper direction="down" aria-label={decrementLabel} disabled={decrementDisabled} onClick={() => !decrementDisabled && stepDelta(-step)} className={resolveSlotClassName(classNames?.stepper, { disabled: decrementDisabled })} classNames={{ icon: classNames?.stepperIcon }} style={styles?.stepper}/>
-      <NumberRoot {...inputProps} aria-invalid={invalid} aria-describedby={describedBy} className={resolveSlotClassName(classNames?.root, state)} style={styles?.root}/>
-      <NumberStepper direction="up" aria-label={incrementLabel} disabled={incrementDisabled} onClick={() => !incrementDisabled && stepDelta(step)} className={resolveSlotClassName(classNames?.stepper, { disabled: incrementDisabled })} classNames={{ icon: classNames?.stepperIcon }} style={styles?.stepper}/>
+    const cell = labelLayout === "cell";
+    const composeBox = (field?: { id: string; name: string; describedBy: string | undefined; invalid: boolean; label: React.ReactNode }) => {
+        const describedBy = [field?.describedBy, rest["aria-describedby"], hintId].filter(Boolean).join(" ") || undefined;
+        return (<div data-invalid={invalid || field?.invalid || undefined} data-border={border} data-label-layout={labelLayout} className={className} style={style}>
+      {cell ? (<NumberStepper direction="down" aria-label={decrementLabel} disabled={decrementDisabled} onClick={() => !decrementDisabled && stepDelta(-step)} className={resolveSlotClassName(classNames?.stepper, { disabled: decrementDisabled })} classNames={{ icon: classNames?.stepperIcon }} style={styles?.stepper}/>) : prefix ? (<InputLeading className={classNames?.leading} style={styles?.leading}>
+          {prefix}
+        </InputLeading>) : null}
+      <NumberRoot {...inputProps} id={field?.id ?? rest.id} name={field?.name ?? rest.name} placeholder={rest.placeholder} aria-describedby={describedBy} aria-invalid={invalid || field?.invalid} data-invalid={invalid || field?.invalid || undefined} className={resolveSlotClassName(classNames?.root, state)} style={styles?.root}/>
+      {cell ? (<NumberStepper direction="up" aria-label={incrementLabel} disabled={incrementDisabled} onClick={() => !incrementDisabled && stepDelta(step)} className={resolveSlotClassName(classNames?.stepper, { disabled: incrementDisabled })} classNames={{ icon: classNames?.stepperIcon }} style={styles?.stepper}/>) : suffix ? (<InputTrailing className={classNames?.trailing} style={styles?.trailing}>
+          {suffix}
+        </InputTrailing>) : null}
       <span id={hintId} className={resolveSlotClassName(classNames?.hint, state)} style={styles?.hint}>
         <kbd className={classNames?.hintKey} style={styles?.hintKey}>↑</kbd>
         <kbd className={classNames?.hintKey} style={styles?.hintKey}>↓</kbd>
       </span>
     </div>);
+    };
+    if (cell || (label === undefined && labelLayout === undefined && description === undefined && validate === undefined)) {
+        return composeBox();
+    }
+    return (<Field
+      name={rest.name ?? ""}
+      label={label}
+      labelLayout={labelLayout}
+      description={description}
+      required={rest.required}
+      validate={validate}
+      validateTrigger={validateTrigger}
+      fieldClassNames={fieldClassNames}
+    >
+      {(f) => composeBox({ id: f.id, name: f.name, describedBy: f.describedBy, invalid: f.invalid, label: f.label })}
+    </Field>);
 }

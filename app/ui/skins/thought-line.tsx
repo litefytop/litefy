@@ -15,14 +15,15 @@ const glyphClasses =
 
 const bodyClasses = "grid min-w-0 items-center gap-x-2";
 
-const labelBaseClasses =
-  "col-start-1 row-start-1 block min-w-0 whitespace-nowrap transition-[opacity,filter] duration-sm";
-const labelWorkClasses = "motion-safe:group-data-[working=true]/thought:animate-pulse";
 const labelIdleClasses =
   "group-data-[working=false]/thought:pointer-events-none group-data-[working=false]/thought:opacity-0 " +
   "group-data-[working=false]/thought:blur-xs";
 
-const labelClasses = cn(labelBaseClasses, labelWorkClasses, labelIdleClasses);
+const labelClasses = cn(
+  "col-start-1 row-start-1 block min-w-0 whitespace-nowrap transition-[opacity,filter] duration-sm",
+  "motion-safe:group-data-[working=true]/thought:animate-pulse",
+  labelIdleClasses,
+);
 
 const doneBaseClasses =
   "col-start-1 row-start-1 flex items-center whitespace-nowrap opacity-0 " +

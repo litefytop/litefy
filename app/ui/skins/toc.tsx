@@ -23,14 +23,9 @@ const itemClasses =
   "block py-1 ps-3 data-[depth=1]:control-label data-[depth=2]:control-label hover:bg-hover hover:text-hover-fg " +
   "data-[depth=3]:ps-6 data-[depth=4]:ps-9 data-[depth=5]:ps-12 data-[depth=6]:ps-15";
 
-const itemActiveFill =
-  "data-active:bg-primary data-active:text-primary-fg data-active:hover:bg-primary-hover";
-
-const itemActiveLine = "data-active:text-foreground";
-
 const itemClassesByVariant = {
-  fill: cn(itemClasses, itemActiveFill),
-  line: cn(itemClasses, itemActiveLine),
+  fill: cn(itemClasses, "data-active:bg-primary data-active:text-primary-fg data-active:hover:bg-primary-hover"),
+  line: cn(itemClasses, "data-active:text-foreground"),
 };
 
 const thumbClasses =
@@ -40,24 +35,22 @@ const thumbClasses =
 const statusFixedClasses =
   "hidden z-40 top-4 right-4 max-xl:fixed max-xl:flex items-center gap-x-2 " +
   "max-w-[min(16rem,100vw-6rem)]";
-const statusBoxClasses = "p-2 px-3 rounded-xl border-frame border-border";
-const statusFaceClasses =
-  "bg-surface-raised text-surface-raised-fg text-xs/4 font-field " +
-  "cursor-pointer hover:bg-hover hover:text-hover-fg focus-visible:focus-ring";
-
-const statusClasses = cn(statusFixedClasses, statusBoxClasses, statusFaceClasses);
+const statusClasses = cn(
+  statusFixedClasses,
+  "p-2 px-3 rounded-xl border-frame border-border",
+  "bg-accent text-accent-fg text-xs/4 font-field " +
+    "cursor-pointer hover:bg-hover hover:text-hover-fg focus-visible:focus-ring",
+);
 
 const chevronClasses =
   "size-4 shrink-0 text-inherit transition-transform duration-sm data-[open=true]:rotate-180";
 
 /* The narrow-screen disclosure: same floating-panel recipe as every other panel in
    this scheme, and it is its own scroller — the list can be longer than the viewport. */
-const panelBaseClasses =
-  "xl:hidden min-w-32 max-w-[min(--spacing(64),calc(100vw_-_--spacing(8)))] max-h-[min(--spacing(96),60vh)] overflow-auto";
-const panelFaceClasses =
-  "rounded-xl border-frame border-border p-1 bg-surface-raised text-surface-raised-fg shadow-elevated";
-
-const panelClasses = cn(panelBaseClasses, panelFaceClasses);
+const panelClasses = cn(
+  "xl:hidden min-w-32 max-w-[min(--spacing(64),calc(100vw_-_--spacing(8)))] max-h-[min(--spacing(96),60vh)] overflow-auto",
+  "rounded-xl border-frame border-border p-1 bg-accent text-accent-fg shadow-elevated",
+);
 
 const ringClasses = "size-5 shrink-0";
 

@@ -8,7 +8,6 @@ const statusLabels = ["已排期", "已逾期", "挂起", "进行中", "已完�
 
 const texts: FilterComboboxTexts = {
   triggerText: "筛选",
-  triggerCountText: "{count} 个条件",
   placeholder: "输入列名添加筛选条件",
   fieldPlaceholder: "列名",
   operatorPlaceholder: "操作符",

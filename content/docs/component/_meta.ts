@@ -55,6 +55,13 @@ export default {
       zh: "日历",
     },
   },
+  "card-table": {
+    name: "CardTable",
+    displayName: {
+      en: "CardTable",
+      zh: "卡片表格",
+    },
+  },
   callout: {
     name: "Callout",
     displayName: {
@@ -102,6 +109,13 @@ export default {
     displayName: {
       en: "Checkbox",
       zh: "复选框",
+    },
+  },
+  "checkbox-card": {
+    name: "CheckboxCard",
+    displayName: {
+      en: "Checkbox Card",
+      zh: "复选卡片",
     },
   },
   "chip-group": {
@@ -304,14 +318,7 @@ export default {
     name: "Number Field",
     displayName: {
       en: "Number Field",
-      zh: "数字步进器",
-    },
-  },
-  "number-input": {
-    name: "Number Input",
-    displayName: {
-      en: "Number Input",
-      zh: "数字输入",
+      zh: "数字输入框",
     },
   },
   pager: {
@@ -375,6 +382,13 @@ export default {
     displayName: {
       en: "Radio",
       zh: "单选框",
+    },
+  },
+  "radio-card": {
+    name: "RadioCardGroup",
+    displayName: {
+      en: "Radio Card",
+      zh: "单选卡片",
     },
   },
   segment: {

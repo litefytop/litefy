@@ -13,8 +13,8 @@ const canvasWrapClasses = "w-full";
 const canvasClasses = "w-full cursor-crosshair touch-none select-none";
 
 const tooltipClasses =
-  "pointer-events-none absolute top-0 left-0 hidden rounded-xl border-frame border-border bg-surface-raised " +
-  "px-2 py-1.5 text-xs leading-4 text-surface-raised-fg shadow-elevated";
+  "pointer-events-none absolute top-0 left-0 hidden rounded-xl border-frame border-border bg-accent " +
+  "px-2 py-1.5 text-xs leading-4 text-accent-fg shadow-elevated";
 
 const tooltipHeaderClasses = "mb-1 text-xs font-semibold tracking-label case-label";
 

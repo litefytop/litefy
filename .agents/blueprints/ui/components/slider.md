@@ -6,7 +6,8 @@
 
 - 导出 `Slider` 与基础件 `SliderRoot`（div）/ `SliderTrack`（div）/ `SliderFill`（div，`aria-hidden`）/ `SliderThumb`（`button[type=button]`，内含增量气泡 span）/ `SliderLabel`（`label`）/ `SliderValue`（`span`）
 - `classNames` / `styles` 槽位：`track / fill / thumb / label / value / bubble`
-- 根节点渲染序：`SliderLabel`（传 `label` 时）、`SliderTrack`（内含 `SliderFill` 与 `SliderThumb`）、`SliderValue`（未传 `hideValue` 时）三者平级——标签与值文本在轨道外流内排布，行 / 列方向由皮肤解释；`SliderLabel` `htmlFor` 指向 thumb id
+- `labelPlacement: outside | inside`（默认 `outside`）控制标签与值的结构位置；`inside` 时两者渲染进 `SliderTrack`，标签 `pointerdown` 阻止冒泡到轨道，点击仍由 `htmlFor` 聚焦 thumb；皮肤对 cell 变体固定传 `inside`
+- 根节点渲染序：`outside` 时为 `SliderLabel`（传 `label` 时）、`SliderTrack`（内含 `SliderFill` 与 `SliderThumb`）、`SliderValue`（未传 `hideValue` 时）三者平级；`inside` 时轨道内顺序为 label → fill → thumb → value，标签与值不再参与轨道宽度计算之外的流式排布；`SliderLabel` `htmlFor` 指向 thumb id
 - `SliderValue` 常显当前对齐值，`aria-hidden`，语义值由 `aria-valuenow` 承担
 - thumb id 取 `props.id ?? React.useId()`；传 `label` 时 thumb 发 `aria-labelledby` 指向 label 节点，未传 `label` 时用 `aria-label`（二者互斥，文档注明）
 - 根节点透传 `data-variant`（外观钩子，取值语义由皮肤解释，骨架不解读）；方向只由 prop 与 thumb 的 `aria-orientation` 表达，方向外观由皮肤按 orientation prop 选串解析，骨架不发方向标记

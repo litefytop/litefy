@@ -5,14 +5,16 @@ import { cn, mergeSlots } from "../utils/cn";
 
 
 const triggerClasses = cn(buttonVariants.outline, "pure-icon");
+const triggerTextClasses = cn(buttonVariants.text, "pure-icon");
 const triggerDisabledClasses = cn(buttonVariants.disabled, "pure-icon");
+const triggerTextDisabledClasses = cn(buttonVariants.disabledText, "pure-icon");
 
 export const popoverWidthClasses =
   "w-fit min-w-0 max-w-[min(20rem,calc(100vw_-_1rem))]";
 
 const panelClasses =
   "max-h-96 rounded-md border-frame border-border " +
-  "bg-surface-raised text-surface-raised-fg text-base leading-relaxed shadow-elevated";
+  "bg-accent text-accent-fg text-base leading-relaxed shadow-elevated";
 
 const contentClasses = cn(popoverWidthClasses, panelClasses, "overflow-auto");
 
@@ -27,13 +29,19 @@ export const popoverClasses = {
 
 export const popoverTriggerDisabledClasses = triggerDisabledClasses;
 
+const triggerClassesByState = (disabled: boolean | undefined, text: boolean) => {
+  if (disabled) return text ? triggerTextDisabledClasses : triggerDisabledClasses;
+  return text ? triggerTextClasses : triggerClasses;
+};
+
 export function Popover({ classNames, children, disabled, ...props }: PopoverProps) {
+  const textTrigger = (props as Record<string, unknown>)["data-variant"] === "text";
   return (
     <PopoverHeadless
       {...props}
       disabled={disabled}
       classNames={mergeSlots(
-        { trigger: disabled ? triggerDisabledClasses : triggerClasses, content: shellClasses },
+        { trigger: triggerClassesByState(disabled, textTrigger), content: shellClasses },
         classNames,
       )}
     >

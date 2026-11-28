@@ -41,14 +41,12 @@ const contentPlainClasses = "text-foreground";
 
 const contentErrorClasses = "text-danger-independent";
 
-const contentItemBaseClasses = "min-w-0";
-const contentItemImageClasses =
-  "[&>img]:max-w-64 [&>img]:rounded-lg [&>img]:border-hair [&>img]:border-border";
-const contentItemFileClasses =
+const contentItemClasses = cn(
+  "min-w-0",
+  "[&>img]:max-w-64 [&>img]:rounded-lg [&>img]:border-hair [&>img]:border-border",
   "[&>span]:inline-flex [&>span]:items-center [&>span]:gap-x-1 [&>span]:rounded-md [&>span]:border-hair [&>span]:border-border " +
-  "[&>span]:px-2 [&>span]:py-1 [&>p]:m-0";
-
-const contentItemClasses = cn(contentItemBaseClasses, contentItemImageClasses, contentItemFileClasses);
+    "[&>span]:px-2 [&>span]:py-1 [&>p]:m-0",
+);
 
 const typingClasses = "flex items-center gap-x-1 py-1";
 

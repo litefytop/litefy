@@ -13,7 +13,7 @@ const inputClasses = cn(inputLayoutClasses, "cursor-pointer");
 const inputDisabledClasses = cn(inputLayoutClasses, "cursor-not-allowed");
 
 const indicatorBaseClasses =
-  "group relative inline-flex size-4 shrink-0 items-center justify-center rounded-pill bg-surface-raised shadow-unchecked " +
+  "group relative inline-flex size-4 shrink-0 items-center justify-center rounded-pill bg-accent shadow-unchecked " +
   "border-hair motion-frame";
 const indicatorStateClasses =
   "has-[:checked]:border-0 has-[:checked]:bg-primary-solid has-[:checked]:shadow-checked " +
@@ -38,20 +38,20 @@ const groupHorizontalClasses = "flex flex-row flex-wrap gap-x-4";
 const groupLabelClasses =
   "block w-full ps-2 mb-1 select-none text-sm control-label";
 
-const partClasses = {
+export const radioPartClasses = {
   input: inputClasses,
   indicator: indicatorClasses,
   label: labelClasses,
 };
 
-const disabledPartClasses = {
+export const radioDisabledPartClasses = {
   input: inputDisabledClasses,
   indicator: indicatorDisabledClasses,
   label: labelDisabledClasses,
 };
 
 function radioClasses(disabled: boolean | undefined, overrides?: RadioProps["classNames"]) {
-  return mergeSlots(disabled ? disabledPartClasses : partClasses, overrides);
+  return mergeSlots(disabled ? radioDisabledPartClasses : radioPartClasses, overrides);
 }
 
 export function Radio({ className, classNames, disabled, ...props }: RadioProps) {
@@ -84,7 +84,7 @@ export function RadioGroup({ orientation, className, common, options, classNames
           ...option.classNames,
         }),
       }))}
-      common={{ ...common, classNames: mergeSlots(partClasses, common?.classNames) }}
+      common={{ ...common, classNames: mergeSlots(radioPartClasses, common?.classNames) }}
       classNames={mergeSlots({ root: cn(orientation === "horizontal" ? groupHorizontalClasses : groupVerticalClasses, className), groupLabel: groupLabelClasses }, classNames)}
     />
   );

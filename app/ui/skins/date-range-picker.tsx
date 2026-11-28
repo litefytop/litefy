@@ -26,8 +26,8 @@ export const dateRangePickerClasses = {
 
 const trailingCloseDisabledClasses = cn(
   buttonInlineClasses,
-  "cursor-not-allowed text-disabled-fg p-0",
-  "pointer-events-auto size-7 min-h-0 min-w-0",
+  "p-0 pointer-events-none",
+  "size-7 min-h-0 min-w-0",
 );
 
 export function DateRangePicker({ className, classNames, disabled, ...props }: DateRangePickerProps) {

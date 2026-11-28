@@ -1,6 +1,6 @@
 # FilterCombobox 骨架（app/ui/components/filter-combobox.tsx）
 
-- 职责：收合式组合筛选器。收起时只显示 trigger 按钮（无规则显示 `texts.triggerText` 占位文案，有规则显示 `texts.triggerCountText` 条件数，`{count}` 占位）；点开面板才看到明细并编辑规则，解决条件过多撑爆行内布局的问题。开发者传入字段与每列允许的操作符；面板内输入列名出现候选，选中列名后出现该列操作符候选，选定操作符后在行内输入值并提交成一条规则；规则通过 `value` / `onChange` 传出。支持复杂筛选（多规则、区间操作符）。
+- 职责：收合式组合筛选器。收起时只显示 trigger 按钮（无规则显示 `texts.triggerText` 占位文案，有规则显示同串括号计数后缀，如 `Filter (3)`，与 MultiSelect 触发钮同款写法）；点开面板才看到明细并编辑规则，解决条件过多撑爆行内布局的问题。开发者传入字段与每列允许的操作符；面板内输入列名出现候选，选中列名后出现该列操作符候选，选定操作符后在行内输入值并提交成一条规则；规则通过 `value` / `onChange` 传出。支持复杂筛选（多规则、区间操作符）。
 - 表格筛选是外部行为：`FilterCombobox` 只产出 `FilterRule[]`，消费方自行驱动 `Table` 过滤；共享 `app/ui/utils/filter-query.ts` 的 `FilterRule` / `FilterOperator`，值校验、候选与提示逻辑共享 `app/ui/utils/combobox-query.ts`。
 - 导出：`FilterCombobox`、`FilterComboboxStatus`、`FilterComboboxProps`、`FilterComboboxStatusProps`、`FilterComboboxClassNames`、`FilterComboboxStyles`、`FilterComboboxDialogClassNames`、`FilterComboboxDialogStyles`、`FilterComboboxRef`、`FilterComboboxFetcher`、`FilterOptionRender`、`FilterOptionRenderArgs`。
 
@@ -26,8 +26,8 @@
 - `Esc` 逐级回退 `value → operator → field`，回退各段拦截 Esc；`field` 阶段不拦截 Esc——直接交给 Dialog 的原生 cancel 关闭面板（条件列表不可折叠）；条件列表态 `Enter` 编辑高亮条件、`Del` 删除高亮条件；`Backspace` 在空输入时删末尾规则（条件列表同步更新）
 - 面板关闭即放弃当前草稿回到 `field` 阶段，已提交规则保留；关闭途径：backdrop 点击、Esc（Dialog cancel）、`focusInput` 之外无其他
 - 已提交规则以普通列表行显示在面板内的条件列表里（不在 bar 内，**无 chip 外观**）：`option` / `optionLabel` 槽着装的纯文本行 + 行尾移除钮（`chipRemove` 槽，close 图标，取 `X`，独立可访问名）——无边框、无背景、无 hover 下划线；条件行**可像候选一样选择**：`↑` / `↓` 移动高亮（`data-highlighted="true"`）、`Enter` 编辑高亮条件、`Del` 删除高亮条件、鼠标 `mousemove` 跟随高亮、点击行编辑（点行内按钮除外）；编辑即回填为草稿继续输入，候选随之替换条件列表；点击输入区任意空白处聚焦输入框
-- 面板高度固定：面板为 flex 列 + 固定高（皮肤 `h-[min(24rem,calc(100vh_-_3rem))]`），列表区（`list` 槽，**常驻**）`flex-1 min-h-0 overflow-y-auto` 占满 bar / status / footer 之外的剩余空间，条件或候选超出即在列表区内滚动——输入过程中面板高度恒定不跳变，列表为空时 footer 仍钉在面板底部
-- 输入区 / 列表区容器与 cmd 同款**不带背景色**：bar 与列表区透明融进面板（皮肤不铺 recessed 面），输入条单行 `flex-wrap`（input group 容器）：搜索图标前缀（`prefix` 槽，**size-11 触控目标 11 基**，`flex items-center justify-center`，负边距出血盖住 bar 内距）→ 草稿 chip（虚线）→ 输入框 → 确认钮 / 放弃钮（跟随内容换行）——**group 内容只含确认与放弃两钮**（`data-field-trailing` 仅 submit / cancel 发射）；清空钮（`clear` 槽，取 `RotateCcw` 图标，`texts.clearText` 作可访问名，点击清空全部规则回到 `field`）是 group 容器的**后缀段**：**size-11 触控目标 11 基**、负边距出血盖住 bar 内距与右端圆角（`-my-1 -mr-2 rounded-l-none rounded-r-md`），背景与面板同色（`bg-surface-raised`）；有已提交规则时显示；结果数不在面板内显示，`resultCount` 仅供状态区 `role="status"` 的 sr-only 播报
+- 面板高度固定：面板为 flex 列 + 固定高（皮肤 `h-[min(24rem,calc(100dvh_-_3rem))]`），列表区（`list` 槽，**常驻**）`flex-1 min-h-0 overflow-y-auto` 占满 bar / status / footer 之外的剩余空间，条件或候选超出即在列表区内滚动——输入过程中面板高度恒定不跳变，列表为空时 footer 仍钉在面板底部
+- 输入区 / 列表区容器与 cmd 同款**不带背景色**：bar 与列表区透明融进面板（皮肤不铺 recessed 面），输入条单行 `flex-wrap`（input group 容器）：搜索图标前缀（`prefix` 槽，**size-11 触控目标 11 基**，`flex items-center justify-center`，负边距出血盖住 bar 内距）→ 草稿 chip（虚线）→ 输入框 → 确认钮 / 放弃钮（跟随内容换行）——**group 内容只含确认与放弃两钮**（`data-field-trailing` 仅 submit / cancel 发射）；清空钮（`clear` 槽，取 `RotateCcw` 图标，`texts.clearText` 作可访问名，点击清空全部规则回到 `field`）是 group 容器的**后缀段**：**size-11 触控目标 11 基**、负边距出血盖住 bar 内距与右端圆角（`-my-1 -mr-2 rounded-l-none rounded-r-md`），背景与面板同色（`bg-accent`）；有已提交规则时显示；结果数不在面板内显示，`resultCount` 仅供状态区 `role="status"` 的 sr-only 播报
 - trigger 按钮：`aria-expanded` / `aria-haspopup="dialog"`（与 Command 的 trigger 同款，不做 aria-controls）；面板打开时聚焦输入框，`focusInput` ref 方法在面板未开时先开面板再聚焦
 
 ## 行为 / 状态
@@ -42,7 +42,7 @@
 - `disabled` 组级禁用：根输出 `data-disabled` / `aria-disabled`，trigger、输入、submit、cancel、clear 原生禁用；候选不渲染，commit、submit、reset、聚焦输入、开面板、field/operator 选择、规则编辑、删除与键盘处理均由 JS 阻断；条件行移除钮同步禁用
 - 禁用遵循 `ui/schemes.md` 第 8 条：根不挂 inert；皮肤用 `mergeSlots` 完整替换 trigger/bar/draft/input/status/error 禁用类串，保留布局与结构、移除 hover/focus/active 类并显式禁用色与 `cursor-not-allowed`
 - 槽位：`{ root; trigger; triggerLabel; panel; bar; prefix; chipRemove; input; draft; hint; hintKeys; hintKey; footer; list; option; optionLabel; optionDetail; submit; cancel; clear; status; error }`；骨架零样式（`chipRemove` 专指条件行行尾移除钮，无独立 chip 槽）
-- 全部用户可见文案走 `texts` 契约（见 `combobox-query` 蓝图），组件不内置 i18n 运行时与语言包；动态切换语言 = 宿主替换 `texts` 对象；trigger 文案含 `triggerText`（默认 `Filter`）与 `triggerCountText`（默认 `{count} filters`）；提示行文案含 `enterSelectText`（默认 `Select`）/ `escHintText`（默认 `Cancel`）/ `enterEditText`（默认 `Edit`）/ `deleteHintText`（默认 `Delete`）/ `spaceSearchText`（默认 `Search fields`）
+- 全部用户可见文案走 `texts` 契约（见 `combobox-query` 蓝图），组件不内置 i18n 运行时与语言包；动态切换语言 = 宿主替换 `texts` 对象；trigger 文案只有 `triggerText`（默认 `Filter`），有规则时由组件追加括号计数后缀 `(${count})`（MultiSelect 触发钮同款，契约不设独立计数字段）；面板内条件列表 aria-label 复用 trigger 同串；提示行文案含 `enterSelectText`（默认 `Select`）/ `escHintText`（默认 `Cancel`）/ `enterEditText`（默认 `Edit`）/ `deleteHintText`（默认 `Delete`）/ `spaceSearchText`（默认 `Search fields`）
 - 不做：括号分组、AND/OR 切换、保存视图、异步字段搜索、多日期格式解析、SQL/DSL 拼接——组件只收集并结构化值（`FilterRule[]` / `toFilterParams`），如何拼进 SQL、DSL 或 ORM 由消费方二次封装
 
 ## 表格筛选唯一入口（约定，用户定 2026-11-27）

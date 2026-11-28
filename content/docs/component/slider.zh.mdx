@@ -17,7 +17,7 @@ div 模拟的滑块，标签、轨道与值同行排布，值文本常显、可�
 
 ### 变体
 
-`data-variant="cell"` 切换单元格形态——厚轨道（`border` 对比线 + primary 激活填充）配纯透明拇指（任何状态下都不渲染可见内容），标签与值在轨道两侧。
+`data-variant="cell"` 切换单元格形态——厚轨道（`border` 对比线 + primary 激活填充）配纯透明拇指（任何状态下都不渲染可见内容）。标签与值内嵌在轨道两端，各带 `bg-surface` 底保证与轨道的对比，禁用时换 `bg-disabled`；轨道整体以 `focus-within` 呈现焦点环。cell 形态固定内嵌布局，可与 `orientation="vertical"` 组合，此时标签在轨道底部、值在轨道顶部，均按竖排书写。
 
 <ComponentPreview
   name="slider-variants"
@@ -48,8 +48,8 @@ div 模拟的滑块，标签、轨道与值同行排布，值文本常显、可�
 | `orientation`  | `'horizontal' \| 'vertical'`                         | 轨道方向；默认恒为横向，不随视口或指针类型变化；窄屏或触屏需要纵向时，请显式按媒体查询或 JS 条件传 `orientation="vertical"`；垂直方向最小值在底部，默认 `'horizontal'` |
 | `disabled`     | `boolean`                                            | 禁用指针与键盘交互，默认 `false`                                                                                      |
 | `name`         | `string`                                             | 渲染 hidden input 用于表单提交                                                                                    |
-| `data-variant` | `'default' \| 'cell'`                                | 外观变体；`cell` 为整行（纵向整列）轨道、透明拇指的单元格形态，默认 `'default'`                                                         |
-| `label`        | `React.ReactNode`                                    | 可见标签，渲染于轨道始端一侧，经 `aria-labelledby` 关联滑块                                                                   |
+| `data-variant` | `'default' \| 'cell'`                                | 外观变体；`cell` 为整行（纵向整列）轨道、透明拇指、标签与值内嵌的单元格形态，默认 `'default'`                                       |
+| `label`        | `React.ReactNode`                                    | 可见标签，经 `aria-labelledby` 关联滑块；default 变体渲染于轨道始端一侧，cell 变体内嵌于轨道始端                             |
 | `hideValue`    | `boolean`                                            | 开关属性，默认关闭（值文本显示）；开启时隐藏值文本，默认 `false`                                                                      |
 | `id`           | `string`                                             | 滑块的 id，标签 `htmlFor` 的关联目标，默认 自动生成                                                                         |
 | `aria-label`   | `string`                                             | 无可见标签时的无障碍标签；与 `label` 互斥                                                                                 |

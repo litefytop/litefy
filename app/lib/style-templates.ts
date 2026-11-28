@@ -68,8 +68,8 @@ export const STYLE_TEMPLATES: StyleTemplate[] = [
     slug: "minimal",
     name: { zh: "柔和极简", en: "Soft Minimal" },
     desc: {
-      zh: "柔和极简：极简的骨架叠安静的软表面——软边界、静默阴影与同色凹槽输入区，层级靠留白与光。无障碍整体按 WCAG 2.2 AA，关键场景做到 AAA。",
-      en: "Soft minimal: a minimal skeleton over a quiet soft surface — hairline boundaries, silent shadows, and same-tone recessed field interiors. WCAG 2.2 AA throughout, AAA where it counts.",
+      zh: "柔和极简：极简的骨架叠安静的软表面——软边界、静默阴影与整面凸起的字段壳，层级靠留白与光。无障碍整体按 WCAG 2.2 AA，关键场景做到 AAA。",
+      en: "Soft minimal: a minimal skeleton over a quiet soft surface — hairline boundaries, silent shadows, and field shells raised as one face. WCAG 2.2 AA throughout, AAA where it counts.",
     },
     tags: { zh: ["多色方案", "通用后台"], en: ["Multi-color", "Admin"] },
     pathPrefix: "",

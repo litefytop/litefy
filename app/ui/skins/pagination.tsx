@@ -9,7 +9,7 @@ const controlsClasses = "flex min-w-0 flex-wrap items-center gap-x-2 gap-y-2";
 const pagesClasses = "hidden @3xl:flex min-w-0 items-center gap-x-2";
 
 const pageInputClasses =
-  "w-11 shrink-0 rounded-sm border-hair border-border bg-surface-raised px-1 py-1 text-center text-sm leading-5 tabular-nums text-surface-raised-fg shadow-frame focus-visible:focus-ring @3xl:hidden";
+  "w-11 shrink-0 rounded-sm border-hair border-border bg-accent px-1 py-1 text-center text-sm leading-5 tabular-nums text-accent-fg shadow-frame focus-visible:focus-ring @3xl:hidden";
 
 const pageTotalClasses =
   "shrink-0 whitespace-nowrap text-sm leading-5 tabular-nums text-foreground @3xl:hidden";

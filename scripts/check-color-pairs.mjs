@@ -32,8 +32,8 @@ const PALETTE = [
 ];
 
 // 浮层成对槽：受成对律约束，不受字面性约束（可以是 var 引用）
-const RAISED = "surface-raised";
-const RAISED_FG = "surface-raised-fg";
+const RAISED = "accent";
+const RAISED_FG = "accent-fg";
 
 // 背景档 → 配对前景档（补全律的正方清单；-hover 档由主体 -fg 兼任配对）
 const PARTNER = new Map([
@@ -75,7 +75,7 @@ const EXEMPT = new Map([
   }],
   ["neon-gradient", {
     literal: [], pair: [], lane: ["danger×danger-hover"],
-    reason: "语义单档（两档画布同值）：危险块静置 #f87171 → 悬停 #fb7185 的深化步仅 0.027（同为浅红，靠彩度而非明度区分），本案渐变轨尚在实验，迁移时按新阈值复核",
+    reason: "发布方案保留豁免：危险块静置 #f87171 → 悬停 #fb7185 的 OKLab 深化步仅 0.027（同为浅红，靠彩度而非明度区分），未达到同族 0.06 阈值",
   }],
 ]);
 

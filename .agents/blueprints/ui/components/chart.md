@@ -7,7 +7,7 @@
 - `data` 为 `[x 轴数组, ...各系列数组]` 元组；`series` 配置 `label`/`type`（`line|area|bar`）/`stroke`/`width`/`fill`/`value`（数值格式化）/`show`；`height` 默认 240，`time` 默认 true
 - 无障碍：canvas 输出 `role="img"` 与 `aria-label`——`label` prop 优先，缺省取各系列 `label` 以 `, ` 连接，全空回退 `"Chart"`；canvas 不可聚焦，逐点读取由 tooltip 与图例承担
 - 系列颜色：`config.stroke` 优先，否则由 `useChartPalette`（utils/use-chart-palette）按 index 取调色板色；`show === false` 或 `hidden` 集合命中的系列不参与绘制与 tooltip
-- 绘制管线 `draw`：DPR 适配（backing 尺寸 + `setTransform`）；x 域取 `viewRef` 缩放视窗，否则取数据首尾（非 time 模式外扩 0.5）；`dataWindow`/`computeYDomain`/`niceTicks`/`niceTimeTicks`/`scaleLinear`/`seriesPoints`/`decimate`/`minPositiveDelta`/`nearestIndex` 均来自 utils/chart-kit
+- 绘制管线 `draw`：DPR 适配（backing 尺寸 + `setTransform`）；x 域取 `viewRef` 缩放视窗，否则取数据首尾（非 time 模式外扩 0.5）；`dataWindow`/`computeYDomain`/`niceTicks`/`niceTimeTicks`/`scaleLinear`/`seriesPoints`/`decimate`/`minPositiveDelta`/`nearestIndex` 均来自 utils/chart-kit；数据、系列、可见性、主题、尺寸或视窗未变化时，指针帧复用缓存的基础画布，只重绘十字线与选区，不重复扫描 Y 域、分配全量点对象或执行 LTTB
 - y 轴：`computeYDomain` 求域后用 `niceTicks` 扩展并生成刻度，刻度数随 `height` 调整；绘图矩形与网格/标签绘制用 utils/chart-paint 的 `computePlotRect`/`drawYAxisGrid`/`drawXAxisLabels`/`drawAxes`（坐标轴颜色取 `--border`）
 - x 轴刻度：time 模式用 `niceTimeTicks`（文本 `m/d`），否则 `niceTicks` 数字标签；刻度数随绘图宽度钳制 2–8
 - 柱状：`fill === true` 用 stroke 半透明（alpha 0.18），`fill` 为字符串用指定色；柱宽取窗口内 `minPositiveDelta`

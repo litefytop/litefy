@@ -2,8 +2,10 @@
 import * as React from "react";
 import { FormContext } from "./form";
 export type FieldValidateResult = string | { message: string; invalid?: boolean } | boolean | null | undefined;
+export type FieldLabelLayout = "cell" | "vertical" | "horizontal";
 export interface FieldClassNames {
     root?: string;
+    control?: string;
     label?: string;
     required?: string;
     description?: string;
@@ -16,6 +18,8 @@ export interface FieldStyles {
 }
 export type FieldRenderInfo = {
     id: string;
+    labelId: string;
+    label: React.ReactNode;
     name: string;
     hintId: string;
     alertId: string;
@@ -25,6 +29,7 @@ export type FieldRenderInfo = {
 export interface FieldProps {
     name: string;
     label?: React.ReactNode;
+    labelLayout?: FieldLabelLayout;
     description?: React.ReactNode;
     required?: boolean;
     validate?: (value: string) => FieldValidateResult | Promise<FieldValidateResult>;
@@ -48,12 +53,13 @@ const normalize = (result: FieldValidateResult): { ok: boolean; message: string;
     }
     return { ok: false, message: result.message, markInvalid: result.invalid !== false };
 };
-export function Field({ name, label, description, required, validate, validateTrigger = "submit", id: idProp, fieldClassNames, fieldStyles, children }: FieldProps) {
+export function Field({ name, label, labelLayout = "vertical", description, required, validate, validateTrigger = "submit", id: idProp, fieldClassNames, fieldStyles, children }: FieldProps) {
     const { register, registerField, unregisterField } = React.useContext(FormContext);
     const autoId = React.useId();
     const id = idProp ?? autoId;
     const hintId = `${id}-hint`;
     const alertId = `${id}-alert`;
+    const labelId = `${id}-label`;
     const shellRef = React.useRef<HTMLDivElement | null>(null);
     const valueRef = React.useRef<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null>(null);
     const [error, setError] = React.useState<FieldError>(null);
@@ -128,20 +134,23 @@ export function Field({ name, label, description, required, validate, validateTr
         }
     };
     const describedBy = error ? alertId : description ? hintId : undefined;
-    const info: FieldRenderInfo = { id, name, hintId, alertId, invalid: isInvalid, describedBy };
-    return (<div data-invalid={isInvalid || undefined} className={fieldClassNames?.root}>
-      {label && (<label htmlFor={id} className={fieldClassNames?.label} style={fieldStyles?.label}>
-          {label}
-          {required && <span className={fieldClassNames?.required} aria-hidden> *</span>}
-        </label>)}
-      <div ref={setShellRef} className="relative" onFocusCapture={() => setFocused(true)} onBlurCapture={handleBlurCapture}>
-        {children(info)}
-        {error && error.text && (<div role="alert" id={alertId} aria-hidden={!showError || undefined} data-error={showError || undefined} className={fieldClassNames?.error} style={fieldStyles?.error}>
+    const labelNode = label ? (<label id={labelId} htmlFor={id} data-label-layout={labelLayout} className={fieldClassNames?.label} style={fieldStyles?.label}>
+        {label}
+        {required && <span className={fieldClassNames?.required} aria-hidden> *</span>}
+      </label>) : null;
+    const info: FieldRenderInfo = { id, labelId, label: labelNode, name, hintId, alertId, invalid: isInvalid, describedBy };
+    return (<div data-invalid={isInvalid || undefined} data-label-layout={labelLayout} className={fieldClassNames?.root}>
+      {labelLayout !== "cell" && labelNode}
+      <div data-field-control className={fieldClassNames?.control}>
+        <div ref={setShellRef} className="relative" onFocusCapture={() => setFocused(true)} onBlurCapture={handleBlurCapture}>
+          {children(info)}
+          {error && error.text && (<div role="alert" id={alertId} aria-hidden={!showError || undefined} data-error={showError || undefined} className={fieldClassNames?.error} style={fieldStyles?.error}>
             <span data-error={showError || undefined} className="inline-block transition-transform duration-sm ease-frame -translate-y-full data-[error=true]:translate-y-0">{error.text}</span>
           </div>)}
-      </div>
-      {description && (<small id={hintId} className={fieldClassNames?.description} style={fieldStyles?.description} aria-live="polite">
+        </div>
+        {description && (<small id={hintId} className={fieldClassNames?.description} style={fieldStyles?.description} aria-live="polite">
           {description}
         </small>)}
+      </div>
     </div>);
 }

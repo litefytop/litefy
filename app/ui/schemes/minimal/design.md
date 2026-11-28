@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Litefy UI — Minimal
-description: Design language of the Litefy UI soft-minimal style template (slug minimal) — a minimal skeleton over quiet soft surfaces: monochrome-first with a single brand colour, diffuse paired shadows, recessed field interiors on the `surface` tier, and a 4px numeric spacing grid. The YAML block is the sole numeric authority for tokens; the prose states rules and destinations.
+description: Design language of the Litefy UI soft-minimal style template (slug minimal) — a minimal skeleton over quiet soft surfaces: monochrome-first with a single brand colour, diffuse paired shadows, field shells carrying the raised `accent` face, and a 4px numeric spacing grid. The YAML block is the sole numeric authority for tokens; the prose states rules and destinations.
 colors:
   background: 'oklch(98.5% 0 0)'
   foreground: 'oklch(14.5% 0 0)'
@@ -11,7 +11,7 @@ colors:
   disabled-fg: 'oklch(43.9% 0 0)'
   hover: 'oklch(87% 0 0)'
   hover-fg: 'oklch(37.1% 0 0)'
-  surface-raised: 'oklch(100% 0 0)'
+  accent: 'oklch(100% 0 0)'
   border: 'color-mix(in oklab, oklch(87% 0 0) 50%, transparent)'
   primary: 'oklch(14.5% 0 0)'
   primary-fg: 'oklch(98.5% 0 0)'
@@ -36,7 +36,7 @@ colors:
   dark-disabled-fg: 'oklch(70.8% 0 0)'
   dark-hover: 'oklch(37.1% 0 0)'
   dark-hover-fg: 'oklch(87% 0 0)'
-  dark-surface-raised: 'oklch(26.9% 0 0)'
+  dark-accent: 'oklch(26.9% 0 0)'
   dark-border: 'color-mix(in oklab, oklch(37.1% 0 0) 50%, transparent)'
   dark-primary: 'oklch(98.5% 0 0)'
   dark-primary-fg: 'oklch(14.5% 0 0)'
@@ -139,28 +139,24 @@ motion:
 components:
   avatar:
     rounded: '{rounded.disc}'
-recess:
-  shadow: 'inset 2px 2px 4px oklch(0% 0 0 / 10%), inset -2px -2px 4px oklch(100% 0 0 / 65%)'
-  dark-shadow: 'inset 2px 2px 4px oklch(0% 0 0 / 40%), inset -2px -2px 4px oklch(100% 0 0 / 7%)'
-  radius-inner: 'max(0px, calc(var(--radius-lg) - var(--spacing)*1.5 - var(--border-width-frame)))'
 ---
 
 ## 总览
 
-1. 整体观感：扁平的浅灰中性面、发丝软边界、扩散柔影、8–24px 大圆角、亮档近黑（暗档近白）的一支品牌色、充裕留白、零多余颜色；字段族以内层凹槽承凹——壳与附件同色、输入元素沉到凹槽档。识别点七条：**单色优先、发丝软边界、扩散柔影、同色凹槽、大圆角阶梯、一处品牌色、留白分层**。
-2. 设计意图：柔和极简是「极简骨架 × 软表面」的混合语言——骨架层无色即品牌，颜色永远携带含义，说不出某块颜色标的是哪种状态或动作，它就不该出现；表面层借轻新拟态的思路表达凹凸（凹槽底色 + 单一光源内阴影），不做高对比立体。层级由字号、留白、边界线与凹凸沉浮建立，禁止靠降低透明度或调淡文字表达；服务信息密度高的产品界面（工具、控制台、文档、表单）。
+1. 整体观感：扁平的浅灰中性面、发丝软边界、扩散柔影、8–24px 大圆角、亮档近黑（暗档近白）的一支品牌色、充裕留白、零多余颜色；字段族整面统一凸起档 `accent`——壳与内层件同面。识别点七条：**单色优先、发丝软边界、扩散柔影、同色凹槽、大圆角阶梯、一处品牌色、留白分层**。
+2. 设计意图：柔和极简是「极简骨架 × 软表面」的混合语言——骨架层无色即品牌，颜色永远携带含义，说不出某块颜色标的是哪种状态或动作，它就不该出现；表面层借轻新拟态的思路表达凹凸（凹槽底色沉一阶），不做高对比立体。层级由字号、留白、边界线与凹凸沉浮建立，禁止靠降低透明度或调淡文字表达；服务信息密度高的产品界面（工具、控制台、文档、表单）。
 3. 权威分工：文件头 YAML 块是 token **数值的唯一权威**；本方案 `index.css` 的 `@theme` 是其实现，两边逐档对齐，不一致以 YAML 为准并报告冲突。组件槽位与角色档位归 `.agents/blueprints/ui/skins/<name>.md`；通用外观律归 delivery 技能；无障碍下限归 ui-rules 技能——本文件只答方案数值与方案语言边界。
 4. 冲突裁决：用户明确要求 > 本规范 > 模型自己的品味；用户要求违反硬性禁令时，先说明并给出合规替代，再按用户最终决定执行。代码审计只记录问题、不自动修复，等待指令处理。
 
 ## Colors
 
-1. 面积预算 **60 / 30 / 10**：约 60% 画布（`background` / `foreground`——方案常量，亮暗各一套定值，不随表面色板移动）；约 30% 次要面与内容容器（`surface` / `hover` 的 bar 容器与悬停填充，加机制值 `surface-raised` 的控件面、卡面与浮层——亮档恒纯白、暗档比画布抬亮一阶，不随表面色板移动，明度分层律见 `ui/schemes.md` 第 21 条）；≤10% `primary` 与状态色。表面色板只改写 `surface` / `surface-fg` / `hover` 三件，画布与卡面不随它移动。骨架屏与无内容占位背景色归 `hover`，空态提示文字归 `foreground`。
-2. 色板只有 24 枚，亮暗各一套（构成与数值见 YAML）。后缀语法全系统一致：背景色不带后缀，文字色加 `-fg`；`-hover` 是强调 / 悬停背景档，没有 `-bg` 档；例外皆显式：画布用全写 `background` / `foreground`。`@theme` 的色彩映射与这 24 枚一一对应，此外没有任何颜色槽位；浮层背景 `--color-surface-raised`（配 `--color-surface-raised-fg`）是成对机制值，焦点环、凹陷内阴影 `--shadow-recess` 与投影也是机制值，由 `index.css` 派生，不是色板令牌。
+1. 面积预算 **60 / 30 / 10**：约 60% 画布（`background` / `foreground`——方案常量，亮暗各一套定值，不随表面色板移动）；约 30% 次要面与内容容器（`surface` / `hover` 的 bar 容器与悬停填充，加机制值 `accent` 的控件面、卡面与浮层——亮档恒纯白、暗档比画布抬亮一阶，不随表面色板移动，明度分层律见 `ui/schemes.md` 第 21 条）；≤10% `primary` 与状态色。表面色板只改写 `surface` / `surface-fg` / `hover` 三件，画布与卡面不随它移动。骨架屏与无内容占位背景色归 `hover`，空态提示文字归 `foreground`。
+2. 色板只有 24 枚，亮暗各一套（构成与数值见 YAML）。后缀语法全系统一致：背景色不带后缀，文字色加 `-fg`；`-hover` 是强调 / 悬停背景档，没有 `-bg` 档；例外皆显式：画布用全写 `background` / `foreground`。`@theme` 的色彩映射与这 24 枚一一对应，此外没有任何颜色槽位；浮层背景 `--color-accent`（配 `--color-accent-fg`）是成对机制值，焦点环与投影也是机制值，由 `index.css` 派生，不是色板令牌。
 3. 逐 token 去处：
 
-   1. `background` — 画布：页面底层、主内容区、站点外框的默认背景色（亮档灰 50 档 98.5，暗档灰 900 档 20.5）；不再兼任最亮位——控件面、卡面与浮层读机制值 `surface-raised`（亮档纯白，暗档灰 800 档 26.9）。实测：`foreground` 对亮画布 18.96:1、对暗画布 16.42:1（AAA）。bar 类容器（顶栏 / 侧栏 / 底栏）不用它，用 `surface`。
-   2. `foreground` — 正文、标题、说明、占位符与核心图标的文字色；画布、透明背景与 `surface-raised` 浮层统一使用它。
-   3. `surface` — 凹槽档背景色：bar 类容器（顶栏 / 侧栏 / 底栏）、轻量区块、hero、表头、斑马行、rail；亮档灰 100 档 97、暗档灰 950 档 14.5，都比画布沉一阶（ΔL 亮 1.5 / 暗 6.0 点）；不用作主内容区背景，也不给控件静置面——那归 `surface-raised`。
+   1. `background` — 画布：页面底层、主内容区、站点外框的默认背景色（亮档灰 50 档 98.5，暗档灰 900 档 20.5）；不再兼任最亮位——控件面、卡面与浮层读机制值 `accent`（亮档纯白，暗档灰 800 档 26.9）。实测：`foreground` 对亮画布 18.96:1、对暗画布 16.42:1（AAA）。bar 类容器（顶栏 / 侧栏 / 底栏）不用它，用 `surface`。
+   2. `foreground` — 正文、标题、说明、占位符与核心图标的文字色；画布、透明背景与 `accent` 浮层统一使用它。
+   3. `surface` — 凹槽档背景色：bar 类容器（顶栏 / 侧栏 / 底栏）、轻量区块、hero、表头、斑马行、rail；亮档灰 100 档 97、暗档灰 950 档 14.5，都比画布沉一阶（ΔL 亮 1.5 / 暗 6.0 点）；不用作主内容区背景，也不给控件静置面——那归 `accent`。
    4. `surface-fg` — `surface` 背景上的表面文字、说明与图标；禁用态文字统一读 `disabled-fg`。
    5. `hover` — 中性强调背景色：悬停高亮、静态区块强调、骨架屏与无内容占位，也是 `border` 的派生源。没有品牌含义，不能替代 `primary` 表示动作，也不用作文字色。
    6. `hover-fg` — `hover` 背景上的文字色。
@@ -224,7 +220,7 @@ recess:
 5. 控件边框与宿主互补：无边框宿主上的操作控件必须自带边框；已有边界线的宿主内行内控件只用文字 / 填充形态。
 6. 容器自带边界，宿主负责复位：可独立承载内容的容器（列表视口、折叠根、卡片、浮层面板）边框写在方案里，消费方不补；嵌进别的组件时宿主复位（去边框 + 去圆角）。业务侧出口 `data-border="none | solid"`。
 7. 滚动条：全方案统一 6px 常显经典滚动条——`::-webkit-scrollbar` 定宽、thumb 答 `var(--border)`、track 与 corner 透明、箭头按钮隐藏；Firefox 车道（`@-moz-document`）标准属性答 `thin` + `var(--border)`。标准属性不得出现在 Chromium——非初始值会丢弃 webkit 定档、退化为覆盖式滚动条自动隐藏；组件层一律不设 scrollbar 样式。
-8. 明度阶梯（用户定 2026-11-25，方向律与角色归属的正本在 `ui/schemes/elevation.md`）：静态中性档三档沿 Tailwind 灰族具名阶一阶一阶排布，亮档由低到高为凹槽 `surface` 灰 100 档 97 → 画布 `background` 灰 50 档 98.5 → 凸起 `surface-raised` 纯白（画布与纯白只差一阶）；暗档同向不反相：凹槽灰 950 档 14.5 → 画布灰 900 档 20.5 → 凸起灰 800 档 26.9。相邻档实测 ΔL 亮 1.5 / 1.5 点、暗 6.0 / 6.4 点，三档静态互不相等、一眼能分即达标；`hover` 悬停档另在阶梯之外（亮灰 300 档 87、暗灰 700 档 37.1），对三档的最小道距亮 10.0 / 暗 10.2 点。`disabled` 不入阶梯，四案同答固定中性灰（亮灰 200 档 92.2、暗灰 800 档 26.9，用户定 2026-11-26 下沉改档；与静态三档不再设道距要求），与悬停档错开一阶：对 `hover` 的道距亮 5.2 / 暗 10.2 点。凸起层由皮肤显式挂 `bg-surface-raised` 配 `text-surface-raised-fg` 才吃到明度阶；输入凹面、值区、多行域、Segment 凹陷道读 `--color-surface` 配 `surface-fg`，壳层 bar / rail / 表头同读 `--color-surface`；轨道族改读 `border` 对比线（用户定 2026-11-26：凹槽与画布只差一档，细轨看不清）。
+8. 明度阶梯（用户定 2026-11-25，方向律与角色归属的正本在 `ui/schemes/elevation.md`）：静态中性档三档沿 Tailwind 灰族具名阶一阶一阶排布，亮档由低到高为凹槽 `surface` 灰 100 档 97 → 画布 `background` 灰 50 档 98.5 → 凸起 `accent` 纯白（画布与纯白只差一阶）；暗档同向不反相：凹槽灰 950 档 14.5 → 画布灰 900 档 20.5 → 凸起灰 800 档 26.9。相邻档实测 ΔL 亮 1.5 / 1.5 点、暗 6.0 / 6.4 点，三档静态互不相等、一眼能分即达标；`hover` 悬停档另在阶梯之外（亮灰 300 档 87、暗灰 700 档 37.1），对三档的最小道距亮 10.0 / 暗 10.2 点。`disabled` 不入阶梯，四案同答固定中性灰（亮灰 200 档 92.2、暗灰 800 档 26.9，用户定 2026-11-26 下沉改档；与静态三档不再设道距要求），与悬停档错开一阶：对 `hover` 的道距亮 5.2 / 暗 10.2 点。凸起层由皮肤显式挂 `bg-accent` 配 `text-accent-fg` 才吃到明度阶；字段壳整面（含内层输入、值区、多行域）随凸起档读 `accent`（用户定 2026-11-28 整面统一），壳层 bar / rail / 表头同读 `--color-surface`；轨道族改读 `border` 对比线（用户定 2026-11-26：凹槽与画布只差一档，细轨看不清）。
 
 ## Motion
 
@@ -250,11 +246,11 @@ recess:
 
    1. Input / Select 触发器 / 字段壳：`background` 背景色 + `foreground` 前景色，`md` 圆角 + `base` 阴影，`--height-field` 下限。
    2. Card：`background` 背景色 + `foreground` 前景色，`lg` 圆角，盒内 `p-4`（固定档，体量差异由圆角档承担），流体尺寸。
-   3. 浮层（Dialog / Drawer / Menu / Popover / Tooltip / 命令面板）：浮层背景（机制值 `surface-raised`：亮档纯白、暗档比画布提亮一档）+ `foreground` 文字色，`xl` 圆角 + `border-frame` 描边 + `elevated` 阴影——浮层一律带框，无框派不出现。
+   3. 浮层（Dialog / Drawer / Menu / Popover / Tooltip / 命令面板）：浮层背景（机制值 `accent`：亮档纯白、暗档比画布提亮一档）+ `foreground` 文字色，`xl` 圆角 + `border-frame` 描边 + `elevated` 阴影——浮层一律带框，无框派不出现。
    4. bar 形态容器（顶栏 / 侧栏 / 底栏 / hero）：`surface` 背景色 + `surface-fg` 前景色，靠边界线分区，不叠阴影。
    5. 状态块与状态标签：静态背景取 `<status>` 静置背景色，文字取对应 `<status>-fg`；状态色只用于状态，不作装饰、不当大面积背景色。
    6. Toc：长文栏 80rem 分界线归它自己，不占 Layout 三档断点。
-4. 组容器凹陷（recess）：凹陷不设独立色档——第四档「井」随三档阶梯撤销（用户定 2026-11-25），输入元素、值区、多行域挂 `bg-surface` 凹槽档配 `text-surface-fg`；凹感由 `--shadow-recess` 双向内阴影作第二道线（单一光源左上——暗影落在凹口上缘、亮光补在对缘；亮暗各答，数值见 YAML `recess` 块）+ 同心内圆角读 `--radius-field-inner` / `--radius-recess-inner` 派生令牌（式见 delivery `references/skin-rules.md` 第 17 条）。字段壳不挂框距（旧 `--padding-well` 随井档删除，四案同答 0，删后无位移）。Segment 分段壳自成凹陷道：底色同挂 `bg-surface`、内阴影读 `--shadow-recess`，框距取 `p-1.5`、外壳 `rounded-lg`，选中项凸起为 `primary` 对（`bg-primary` + `text-primary-fg` + `shadow-subtle`），取值以皮肤蓝图 `ui/skins/segment-group.md` 为准。
+4. 组容器凹陷（recess）：凹陷不设独立色档——第四档「井」随三档阶梯撤销（用户定 2026-11-25）。字段族自 2026-11-28 整面统一：壳整面挂凸起档 `bg-accent` 配 `text-accent-fg`，输入元素、值区、多行域透明融入壳面、继承壳的文字档（占位符挂 `placeholder:text-inherit`），不再挂 `bg-surface` 凹槽档与同心内圆角；`--radius-field-inner` 只留 NumberField 步进钮端帽。字段壳不挂框距（旧 `--padding-well` 随井档删除，四案同答 0，删后无位移）。
 
 ## Do / Don't（方案语言边界）
 

@@ -12,7 +12,7 @@ export { ContextMenu, useContextMenuTrigger };
 
 
 const SKIN = {
-  content: cn(popoverClasses.content, "w-48 min-w-0 p-[var(--radius-md)]"),
+  content: cn(popoverClasses.content, "w-48 p-[var(--radius-md)]"),
   root: menuClasses.root,
   item: menuClasses.item,
   label: menuClasses.label,

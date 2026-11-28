@@ -8,11 +8,11 @@ const rootClasses =
   "h-dvh w-full max-w-none max-h-none m-0 border-0 bg-transparent p-0 overflow-y-auto overscroll-contain [scrollbar-width:none] text-inherit";
 
 const stageClasses =
-  "pointer-events-none grid min-h-[calc(100dvh+1px)] w-full place-items-center";
+  "pointer-events-none grid min-h-[calc(100dvh+1px)] w-full grid-cols-[minmax(0,1fr)] place-items-center";
 
 const contentClasses = cn(
   "pointer-events-auto relative w-full my-4 max-w-[min(28rem,calc(100%_-_--spacing(8)))]",
-  "rounded-xl border-frame border-border bg-surface-raised p-4 text-surface-raised-fg text-base leading-body shadow-elevated",
+  "rounded-xl border-frame border-border bg-accent p-4 text-accent-fg text-base leading-body shadow-elevated",
 );
 
 const headerClasses = "mb-3 flex items-center justify-between gap-x-3";
