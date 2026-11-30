@@ -19,6 +19,7 @@ const blockMotion = "press-frame";
 export const buttonTextFieldClasses = cn(
   buttonInlineClasses,
   buttonTextLayoutClasses,
+  "max-w-[20rem]",
 );
 
 export const buttonTextFaceClasses =

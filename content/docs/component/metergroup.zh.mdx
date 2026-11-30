@@ -25,9 +25,17 @@ description: 参照 PrimeVue MeterGroup 的只读分组量表——`border` 对�
 | `className` | `string`                                             | 根元素自定义类；默认 `w-full min-w-0`                                             |
 | `classNames` | `{ track?: string; segment?: string; tip?: string; legend?: string; legendItem?: string; swatch?: string; label?: string; percent?: string }` | 自有元素槽，逐槽并入对应节点（轨道 / 段 / 提示 / 图例 / 图例项 / 色点 / 名称 / 占比）      |
 
-其余原生 `<div>` 属性（`aria-label`、`id`、内联 `style` 等）透传到根元素；可访问名由 `aria-label` 提供。根元素为 `role="meter"` 携带 `aria-valuemin` / `aria-valuemax` / `aria-valuenow`（钳后的各项和）；轨道与图例 `aria-hidden`。
+其余原生 `<div>` 属性（`aria-label`、`id`、内联 `style` 等）透传到根元素，可访问名由 `aria-label` 提供。
 
-段按 `value / (max − min)` 依序铺开；零值项不渲染段，超宽由轨道裁剪。图例恒列出全部项及其取整占比，悬停段还会浮现 `label · 占比` 提示条——信息与图例恒同源，不依赖 hover。轨道色 `border`（对比线档），与全库轨道族同源。
+根元素为 `role="meter"`，携带 `aria-valuemin` / `aria-valuemax` / `aria-valuenow`（钳后各项和）。
+
+轨道与图例 `aria-hidden`。
+
+段按 `value / (max − min)` 依序铺开，零值项不渲染段，超宽由轨道裁剪。
+
+图例恒列出全部项与取整占比，悬停段浮现 `label · 占比` 提示条——信息与图例恒同源，不依赖 hover。
+
+轨道色 `border`（对比线档），与全库轨道族同源。
 
 ### 原子组件
 
@@ -39,7 +47,9 @@ description: 参照 PrimeVue MeterGroup 的只读分组量表——`border` 对�
 
 #### MeterSegment
 
-单段 div：`percent`（0–100 数）发布 inline `width`，`color?` 发布 inline 背景（运行期值），`tip?` 传入时保留 `data-tip`，并渲染 `aria-hidden` 提示 span（`data-tip-content`）；提示类名走 `tipClassName`。
+单段 div：`percent`（0–100 数）发布 inline `width`，`color?` 发布 inline 背景（运行期值）。
+
+`tip?` 传入时保留 `data-tip`，并渲染 `aria-hidden` 提示 span（`data-tip-content`），提示类名走 `tipClassName`。
 
 | 属性        | 类型        | 说明                    |
 | :-------- | :-------- | :-------------------- |
@@ -50,7 +60,9 @@ description: 参照 PrimeVue MeterGroup 的只读分组量表——`border` 对�
 
 #### MeterLegend
 
-图例块：`items` 逐项渲染色点 + 名称 + 取整占比；`classNames` 槽 `item` / `swatch` / `label` / `percent` 对应图例项、色点、名称、百分比四个自有节点。
+图例块：`items` 逐项渲染色点 + 名称 + 取整占比。
+
+`classNames` 槽 `item` / `swatch` / `label` / `percent` 对应图例项、色点、名称、百分比。
 
 | 属性           | 类型                                                                | 说明                     |
 | :----------- | :---------------------------------------------------------------- | :--------------------- |

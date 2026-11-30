@@ -34,7 +34,7 @@ function Popover({ open, onOpenChange }) {
 
 #### Options
 
-| Option         | Type                                    | Description                                                                                      |
+| Prop           | Type                                    | Description                                                                                      |
 | :------------- | :-------------------------------------- | :----------------------------------------------------------------------------------------------- |
 | `open`         | `boolean`                               | Whether the panel should be shown                                                                 |
 | `panelRef`     | `React.RefObject<HTMLElement \| null>`  | Ref to the panel element (the `popover="manual"` element)                                          |
@@ -45,7 +45,11 @@ function Popover({ open, onOpenChange }) {
 
 ### Float positioning (`data-float-*`)
 
-`positionFloatingPanel` (publicly exported; `useFloatingPanel` calls it through `showFloatingPanel` on open) positions the panel by reading only the attributes on the panel itself. The anchor is the element whose `data-anchor-name` equals the panel's `data-float-anchor` — matched by two attributes in the DOM, no prop, no context, no registry. Component pages list only the values they each emit; this section is the source of truth for the mechanism.
+`positionFloatingPanel` (publicly exported; `useFloatingPanel` calls it through `showFloatingPanel` on open) positions the panel by reading only the attributes on the panel itself.
+
+The anchor is the element whose `data-anchor-name` equals the panel's `data-float-anchor` — matched by two attributes in the DOM, no prop, no context, no registry.
+
+Component pages list only the values they each emit; this section is the source of truth for the mechanism.
 
 | Attribute | Default | Behaviour |
 | :-------- | :------ | :-------- |
@@ -64,4 +68,8 @@ Placement runs in the order below and writes only the panel's own inline style:
 4. Writes `position: fixed` and the rounded `left` / `top`.
 5. `showFloatingPanel` parks the panel at `-9999px` first and positions it after calling `showPopover()`, so the panel never paints a frame in the wrong place.
 
-`useFloatingPosition(panelRef, watch)` repositions when the panel `toggle`s to open, then follows `scroll` and `resize` — both event types are coalesced through `requestAnimationFrame` before repositioning; nothing runs while the panel is closed. `watch` carries the panel's own placement values — change them and an open panel is repositioned. The outside-press close reads the same pair of attributes: a press inside the element named by the panel's `data-float-anchor` is not an outside press.
+`useFloatingPosition(panelRef, watch)` repositions when the panel `toggle`s to open.
+
+It then follows `scroll` and `resize` — both event types are coalesced through `requestAnimationFrame` before repositioning; nothing runs while the panel is closed.
+
+`watch` carries the panel's own placement values — change them and an open panel is repositioned. The outside-press close reads the same pair of attributes: a press inside the element named by the panel's `data-float-anchor` is not an outside press.

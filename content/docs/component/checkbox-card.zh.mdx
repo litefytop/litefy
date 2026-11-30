@@ -21,7 +21,11 @@ description: 复选卡片组件，标题加描述的选项卡，支持受控、�
 
 ### 禁用
 
-组级 `disabled` 与每个选项的 `disabled` 独立配置，最终按"任一为真"禁用该卡片；input 原生禁用，卡片根换用 `bg-disabled` / `text-disabled-fg` 与 `cursor-not-allowed` 并保留阴影，指示器同步换用禁用类串。
+组级与选项级 `disabled` 独立配置，按"任一为真"禁用卡片；input 原生禁用。
+
+卡片根换用 `bg-disabled` / `text-disabled-fg` 与 `cursor-not-allowed` 并保留阴影。
+
+指示器同步换用禁用类串。
 
 <ComponentPreview name="checkbox-card-disabled" />
 
@@ -90,4 +94,6 @@ description: 复选卡片组件，标题加描述的选项卡，支持受控、�
 
 ## 数据属性
 
-指示器在选中或半选时携带 `data-selected`，供皮肤应用实心态；卡片根的选中环由皮肤以 `:has(:checked)` 读取内部 input 得来。`CheckboxCardGroup` 根元素携带 `role="group"`，传 `label` 时经 `aria-labelledby` 关联组标签，否则用可选 `aria-label`。
+指示器在选中或半选时携带 `data-selected` 供皮肤应用实心态；卡片根选中环由皮肤以 `:has(:checked)` 读取内部 input 得来。
+
+`CheckboxCardGroup` 根元素携带 `role="group"`，传 `label` 时经 `aria-labelledby` 关联组标签，否则用可选 `aria-label`。

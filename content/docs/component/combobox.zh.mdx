@@ -25,7 +25,9 @@ description: 带可过滤下拉列表的输入框 —— 本地选项客户端�
 
 ### 禁用
 
-`disabled` 原生禁用输入框，根元素标记 `aria-disabled`，打开、输入与选择处理停止；禁用外观使用 `bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`。
+`disabled` 原生禁用输入框，根元素标记 `aria-disabled`，打开、输入与选择处理停止。
+
+禁用外观使用 `bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`。
 
 <ComponentPreview
   name="combobox-disabled"
@@ -73,7 +75,9 @@ Combobox 的底座：通用 input + popover 容器，用于拼装自定义拾取
 | `classNames` / `styles`  | `{ input? / trailing? / popover? }` | 分区覆盖                                                         |
 | `...props`               | `React.ComponentProps<"input">`     | 其余原生 input 属性                                                |
 
-面板键盘用 hook 接线：高亮列表用 [useCombobox](/zh/docs/utils/use-combobox)（面板打开期间输入框保持焦点），真实可聚焦控件构成的面板用 [usePanelFocus](/zh/docs/utils/use-panel-focus) 配合 `panelRef`；面板关闭时焦点若即将丢失会自动交还给输入框。
+面板键盘用 hook 接线：高亮列表用 [useCombobox](/zh/docs/utils/use-combobox)（面板打开期间输入框保持焦点）。
+
+可聚焦控件面板用 [usePanelFocus](/zh/docs/utils/use-panel-focus) 配 `panelRef`；面板关闭、焦点即将丢失时自动交还输入框。
 
 ## 键盘交互
 

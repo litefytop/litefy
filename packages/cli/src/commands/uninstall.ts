@@ -9,6 +9,7 @@ interface LitefyConfig {
   components: { path: string };
   utils: { path: string };
   styles: { path: string };
+  templates?: { path: string };
 }
 
 export async function uninstall() {
@@ -40,10 +41,12 @@ export async function uninstall() {
   const compDir = path.resolve(cwd, config.components.path);
   const utilDir = path.resolve(cwd, config.utils.path);
   const styleDir = path.resolve(cwd, config.styles.path);
+  const templateDir = config.templates ? path.resolve(cwd, config.templates.path) : null;
 
   if (await fs.pathExists(compDir)) await fs.remove(compDir);
   if (await fs.pathExists(utilDir)) await fs.remove(utilDir);
   if (await fs.pathExists(styleDir)) await fs.remove(styleDir);
+  if (templateDir && (await fs.pathExists(templateDir))) await fs.remove(templateDir);
 
   // The AI skill lives outside ui/litefy (.agents/skills/litefy): remove its
   // own folder, then let empty ancestors (.agents/skills, .agents) go too.

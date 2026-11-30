@@ -9,17 +9,19 @@ description: A collapsible filter combobox — the trigger shows only the rule c
 
 ## Usage
 
-Collapsed it is just a trigger button: placeholder text when there are no conditions, "N rules" once conditions exist; the details and editing live in the panel, no longer bounded by inline width.
+Collapsed, it is just a trigger button: placeholder text when there are no conditions, "N conditions" once there are; details and editing live in the panel, no longer bounded by inline width.
 
 <ComponentPreview name="filter-combobox-basic" />
 
-Switch languages at runtime by swapping the `texts` object — the component ships no i18n runtime or language packs:
+Switching languages at runtime only requires swapping the `texts` object — the component ships no i18n runtime or language packs:
 
 <ComponentPreview name="filter-combobox-i18n" />
 
 ### Disabled
 
-`disabled` natively disables the trigger and all action buttons, marks the root with `aria-disabled`, keeps the panel from opening, and stops rule editing, the suggestion list and input handling; the disabled appearance uses `bg-disabled`, `text-disabled-fg` and `cursor-not-allowed`.
+`disabled` natively disables the trigger and all action buttons, marks the root element with `aria-disabled`, keeps the panel from opening, and stops rule editing, the suggestion list and input handling.
+
+The disabled appearance uses `bg-disabled`, `text-disabled-fg` and `cursor-not-allowed`.
 
 <ComponentPreview name="filter-combobox-disabled" />
 
@@ -27,40 +29,58 @@ Switch languages at runtime by swapping the `texts` object — the component shi
 
 ### Trigger and panel
 
-Collapsed it is a trigger button (search icon + text): with no rules it shows `triggerText` (default `Filter`), with rules it shows the same text plus a parenthesized count suffix (e.g. `Filter (3)`, the same pattern as the `multi-select` trigger). Clicking opens a Dialog popup panel — the same mechanism as `command`: presented centered via showModal, as wide as the Dialog content area; clicking the backdrop or pressing `Esc` closes it (in the `field` stage `Esc` closes the panel directly), and closing discards the current draft back to the `field` stage while committed rules are kept.
+Collapsed, it is a trigger button (search icon + text): with no rules it shows `triggerText` (defaults to `Filter`).
 
-Top to bottom inside the panel: the token input flow, the list area (dual-state rule list / suggestion list, embedded in the document flow, no second floating layer), the status area and the **hint row**. The input area and list area match `command`'s **background-less** styling, transparent and blended into the panel. **The panel height is fixed** (flex column + fixed height, capped at 24rem), so hints and lists appearing or disappearing never change the panel height — zero jumping while typing; the list area takes `flex-1` of the remaining space and is **always rendered** — it keeps its height even when empty, so the hint row stays pinned to the panel's bottom and never jumps below the input; rules or suggestions scroll inside the list area when they overflow. **The list area serves double duty**: with no input (`field` stage with an empty input) it shows the committed rule list — committed rules stacked vertically as plain list rows (no chip look, no hover underline); once typing starts (or the `operator` / `value` stage begins), suggestions replace the rule list; clearing the input returns to the rule list; in the `field` stage with empty input, pressing Space or `→` switches to the field-name suggestion list (`Backspace` goes back to the rule list). The input flow is one wrappable single-line flow: a search icon prefix (a 44px touch target, a negative-margin bleed box the full height of the panel), followed by the dashed draft chip, the input and the confirm / discard buttons — all wrapping along with the content; committed rules are not part of the input flow. The clear button is the **suffix segment** of the input group container (a 44px touch target): a negative-margin bleed hugging the bar's right end and corner radius, with a background matching the panel (`bg-accent`), shown once committed rules exist. Clicking any blank spot in the input area focuses the input.
+With rules it appends a parenthesized count suffix (e.g. `Filter (3)`, the same pattern as `multi-select`).
+
+Clicking opens a Dialog panel — the same mechanism as `command`: presented centered via showModal, as wide as the Dialog content area.
+
+Clicking the backdrop or pressing `Esc` closes it; closing discards the draft back to the `field` stage while committed rules are kept.
+
+Top to bottom inside the panel: the token input flow, the list area (dual-state rule list / suggestion list, embedded in the document flow, no second floating layer), the status area and the **hint row**; the input area and list area match `command`, with no background color.
+
+- **The panel height is fixed** (flex column + fixed height, capped at 24rem), so content growing or shrinking never jumps; the list area is always rendered with `flex-1` and keeps its height even when empty, the hint row stays pinned to the panel's bottom, and rules or suggestions scroll inside the list area when they overflow.
+- **The list area serves double duty**: with no input (the `field` stage with an empty input) it shows the committed rule list (plain list rows stacked vertically); once typing starts it switches to suggestions, and clearing switches back; in the `field` stage with empty input, Space or `→` switches to the field suggestions (`Backspace` goes back).
+- The input flow is one wrappable single-line flow: a search icon prefix (a 44px touch target, negative-margin bleed), the dashed draft chip, the input, and the confirm / discard buttons in order, all wrapping with the content; committed rules are not part of the input flow.
+- The clear button is the **suffix segment** of the input group container (a 44px touch target): a negative-margin bleed hugging the bar's right end and corner radius, with a background matching the panel (`bg-accent`), shown once committed rules exist.
+- Clicking any blank spot in the input area focuses the input.
 
 **The hint row** matches `command`'s footer: a separate row at the panel's bottom (`border-t` separator, hidden as a whole row on touch and narrow screens), with fixed ↑↓ key caps on the left and a dynamic hint on the right that changes by stage — the rule-list state hints "↵ edit / Del delete / Space → filter columns", the `field` / `operator` stages hint "↵ select / esc cancel", and the `value` stage shows date-format and separator key caps (text fields have no dynamic hint). The dynamic hint may span several items: the hint row wraps, the right hint group can shrink and wrap, and the key-cap group is never compressed — a taller hint row only compresses the list area and never overflows the panel horizontally.
 
 | Piece | Behavior |
 | --- | --- |
 | Trigger | A search-icon + text button with `aria-expanded` / `aria-haspopup="dialog"`; clicking opens the Dialog panel |
-| Rule list | Shown in the list area when there is no input: committed rules stacked vertically as **plain list rows** (`role="listbox"` / `role="option"`) — a plain text label plus a close-icon (`X`) remove button, no chip border or background, no hover underline; **selectable like suggestions**: ↑ / ↓ move the highlight (`aria-selected`), `Enter` edits the highlighted rule, `Del` deletes, clicking a row edits it; the panel height is fixed and overflowing rules scroll inside the list area |
+| Rule list | Shown in the list area when there is no input: committed rules stacked vertically one by one as **plain list rows** (`role="listbox"` / `role="option"`) — a plain text label plus a close-icon (`X`) remove button, no chip border or background, no hover underline; **selectable like suggestions**: ↑ / ↓ move the highlight (`aria-selected`), `Enter` edits the highlighted rule, `Del` deletes, clicking a row edits it; the panel height is fixed and overflowing rules scroll inside the list area |
 | Draft chip | A dashed chip that appears once a column is picked and grows to "column + operator" once the operator is chosen; purely visual (`aria-hidden`) — semantics live in the input and `role="status"` |
 | Confirm / discard | After the input (and the hint): the check button appears only in the value stage with a non-empty draft, validates the draft into a rule and enters the rule list (`Enter` is equivalent); the X button appears for the whole draft state and abandons the entire draft in one click back to `field` — a visible counterpart to `Esc`'s step-by-step retreat |
-| Hint row | A separate row at the panel's bottom (the same form as the `command` footer, hidden on touch and narrow screens): fixed ↑↓ key caps on the left, dynamic hints on the right — rule-list state ↵ edit / Del delete / Space → filter columns, `field` / `operator` stages ↵ select / esc cancel, `value` stage date-format and separator key caps — wired through `aria-describedby`; hints wrap within the row when there are too many and never overflow horizontally |
+| Hint row | A separate row at the panel's bottom (the same form as the `command` footer, hidden on touch and narrow screens): fixed ↑↓ key caps on the left, dynamic hints on the right — rule-list state ↵ edit / Del delete / Space → filter columns, `field` / `operator` stages ↵ select / esc cancel, `value` stage date-format and separator key caps — linked through `aria-describedby`; hints wrap within the row when there are too many and never overflow horizontally |
 | Clear | The suffix-segment button of the input group container (`RotateCcw`, the `clearText` accessible name), a 44px touch target, background matching the panel and hugging the bar's right end and corner radius, shown once committed rules exist; clears every rule at once and returns to `field` |
 
-`Esc` steps back one level at a time through `value → operator → field`, shrinking the draft token step by step; in the `field` stage `Esc` closes the panel directly. `Backspace` in the `field` stage with an empty input removes the last rule, and the rule list updates in step.
+`Esc` steps back one level at a time through `value → operator → field`, shrinking the draft token step by step; in the `field` stage `Esc` closes the panel directly.
+
+`Backspace` in the `field` stage with an empty input removes the last rule, and the rule list updates in step.
 
 ### Three stages
 
 | Stage | Suggestions | Behavior |
 | --- | --- | --- |
 | `field` | Developer-maintained fields (filtered by name, label or alias); with empty input the list area shows the rule list, and Space or `→` switches to the field suggestions (`Backspace` goes back) | Selecting a field drops its name into the input flow as a draft token and moves to `operator` |
-| `operator` | Only the items in that field's `operators` config, displayed through `texts.operatorLabels` — full words by default (`is` `is not` `greater than` `at least` `less than` `at most` `between` `not between` `before` `after` `contains` `does not contain` `is empty` `is not empty`), so every operator costs zero interpretation; replaced wholesale per language via `operatorLabels` (such as 等于 / 介于 in Chinese) | Selecting grows the draft token by one level; `isEmpty` / `isNotEmpty` need no value and become a rule immediately |
+| `operator` | Only the items in that field's `operators` config, displayed through `texts.operatorLabels` — full words by default (`is` `is not` `greater than` `at least` `less than` `at most` `between` `not between` `before` `after` `contains` `does not contain` `is empty` `is not empty`), so every operator costs zero interpretation; replaced wholesale per language via `operatorLabels` (e.g. 等于 / 介于 in Chinese) | Selecting grows the draft token by one level; `isEmpty` / `isNotEmpty` need no value and become a rule immediately |
 | `value` | `enum` fields reuse the same suggestion display for `options`, filtering as you type; `number` / `date` have no suggestions and stay inline text input | Clicking or `Enter` on an enum option commits the rule directly; otherwise `Enter` or the check button behind the input validates and commits — the chip solidifies and the flow returns to `field` |
 
 ### Value hints
 
-During the `value` stage a dynamic hint appears on the right side of the hint row — driven by the array returned from `resolveValueHint(field, operator, texts)`. Hints come in two shapes: plain text (`type: "text"`) and **kbd key caps** (`type: "keys"`, rendered as `<kbd>` elements). The key-cap group is hidden entirely on mobile (touch or narrow screens); plain-text hints are unaffected:
+During the `value` stage a dynamic hint appears on the right side of the hint row — driven by the array returned from `resolveValueHint(field, operator, texts)`.
+
+Hints come in two shapes: plain text (`type: "text"`) and **kbd key caps** (`type: "keys"`, rendered as `<kbd>` elements).
+
+The key-cap group is hidden entirely on mobile (touch or narrow screens); plain-text hints are unaffected:
 
 | Field × operator | Hints |
 | --- | --- |
-| `number` + `between` / `notBetween` | Explanatory text + key caps — `separatorLabel` (default `Separate with`) followed by `␣` `,` `/` as three `<kbd>` caps (`separatorKeys`) |
-| `date` + `between` / `notBetween` | The format hint `dateValueHint` (default `Format YYYY-MM-DD`) **and** key caps `␣` `,` `/` `-` side by side (`dateSeparatorKeys`) — dates may also be split with `-` |
-| `date` + single-value operator | `dateValueHint` (default `Format YYYY-MM-DD`) only |
+| `number` + `between` / `notBetween` | Explanatory text + key caps — `separatorLabel` (defaults to `Separate with`) followed by `␣` `,` `/` as three `<kbd>` caps (`separatorKeys`) |
+| `date` + `between` / `notBetween` | The format hint `dateValueHint` (defaults to `Format YYYY-MM-DD`) **and** key caps `␣` `,` `/` `-` side by side (`dateSeparatorKeys`) — dates may also be split with `-` |
+| `date` + single-value operator | `dateValueHint` (defaults to `Format YYYY-MM-DD`) only |
 | `number` / `text` / `enum` single-value, or no-value operators | No hint (enum already has its dropdown; text needs none) |
 
 Explanatory words stay (label, `Format`), example values never appear; the key caps (`␣` for space) are language-neutral. Numbers have no `-` separator — negative ranges are split with `␣` `,` or `/` (e.g. `-10 20`).
@@ -69,29 +89,41 @@ Dates are entered and stored as ISO `YYYY-MM-DD` only — the component does not
 
 ### Fields and operators
 
-`FilterComboboxField = { name, label, type, aliases?, operators, options? }`. `type` is `text` / `number` / `date` / `enum`; `operators` is maintained per column by the developer and is never auto-filled. `enum` values are checked against `options`.
+`FilterComboboxField = { name, label, type, aliases?, operators, options? }`.
 
-`FilterRule = { id, field, operator, value }` where `value` is `string`, `string[]` (a range) or `null` (no-value operators). The rule array is the component's `value` / `onChange` contract; pass it to `toFilterParams(rules)` to flatten it before requesting the backend.
+`type` is `text` / `number` / `date` / `enum`; `operators` is maintained per column by the developer — the component never fills them in for you.
+
+`enum` values are validated against `options`.
+
+`FilterRule = { id, field, operator, value }` where `value` is `string`, `string[]` (a range) or `null` (no-value operators).
+
+The rule array is the component's `value` / `onChange` contract; pass it straight to `toFilterParams(rules)` to flatten it before requesting the backend.
 
 ### Value validation and separators
 
 | Operator kind | Validation |
 | --- | --- |
-| Single value | Non-empty; `number` parses to a finite number, `enum` hits `options`, `date` auto-formats — `2026-1-1` normalizes to `2026-01-01`, and three positional segments like `2003 05 19` assemble into `2003-05-19` |
-| Range `between` / `notBetween` | Must split into two values, each passing the single-value check above (dates auto-format per side, and six positional segments like `2003 05 19 2003 06 20` assemble into a range); start must not exceed end (`invertedRangeText` otherwise) |
+| Single value | Non-empty; `number` must parse to a finite number, `enum` must hit `options`, and `date` auto-formats — `2026-1-1` normalizes to `2026-01-01`, and three positional segments (`2003 05 19`) assemble into `2003-05-19` |
+| Range `between` / `notBetween` | Must split into two values, and both sides must pass the single-value validation above (dates auto-format per side, and six positional segments like `2003 05 19 2003 06 20` assemble into a range); start must not exceed end (`invertedRangeText` otherwise) |
 | No-value `isEmpty` / `isNotEmpty` | Always valid, `value` is `null` |
 
-`separators` defaults to `[",", "/", " ", "，", "～", "~", "–"]` and can be replaced wholesale — `-` is not a general separator, since it is both a minus sign and the ISO date hyphen. `parseRangeValue` extracts two ISO dates first for `date`, so `2026-01-01 - 2026-02-01` works there; everything else splits on the separators. Failures are announced through `role="alert"` — malformed input reports `invalidRangeText`, start exceeding end reports `invertedRangeText` — and neither produces a rule.
+`separators` defaults to `[",", "/", " ", "，", "～", "~", "–"]` and can be replaced wholesale — `-` is not a general separator, since it is both a minus sign and the ISO date hyphen.
 
-The component **only collects and structures values**: rules are handed to the consumer as `FilterRule[]`, and `toFilterParams(rules)` flattens them into structured `{ field, operator, value }` params with no SQL or DSL text. How they are bound into SQL, a DSL or an ORM is the developer's second-layer job.
+`parseRangeValue` extracts two ISO dates first for `date`, so `2026-01-01 - 2026-02-01` works; everything else splits on the separators.
+
+Validation failures are announced through `role="alert"` — malformed format reports `invalidRangeText`, start exceeding end reports `invertedRangeText` — and neither produces a rule.
+
+The component **only collects and structures values**: `toFilterParams(rules)` flattens `FilterRule[]` into structured `{ field, operator, value }` params.
+
+The params contain no SQL or DSL text; binding them into SQL, a DSL or an ORM is the developer's second-layer job.
 
 ### FilterCombobox
 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `fields` | `FilterComboboxField[]` | Fields, aliases and the operators allowed per column |
-| `disabled` | `boolean` | Group-level disable: the trigger and action buttons are natively disabled, the panel does not open, the root is marked `aria-disabled`, and rule editing, the suggestion list and input handling all stop; defaults to `false` |
-| `value` / `defaultValue` | `FilterRule[]` | Controlled / uncontrolled rules, defaults to `[]` |
+| `disabled` | `boolean` | Group-level disable: the trigger and action buttons are natively disabled, the panel does not open, the root element is marked `aria-disabled`, and rule editing, the suggestion list and input handling all stop; defaults to `false` |
+| `value` / `defaultValue` | `FilterRule[]` | Controlled / uncontrolled rule array, defaults to `[]` |
 | `onChange` | `(rules: FilterRule[]) => void` | Fires when rules change |
 | `texts` | `FilterComboboxTexts` | Every replaceable string, defaults to the English defaults |
 | `separators` | `string[]` | Range value separators, defaults to the list above |
@@ -107,9 +139,18 @@ The component **only collects and structures values**: rules are handed to the c
 
 ### Localization
 
-The component ships **no i18n runtime and no language packs** — every user-visible string lives in `FilterComboboxTexts`, each optional with an English default: the trigger string `triggerText` (default `Filter`; with rules the component appends a parenthesized count suffix, so there is no separate count contract field), the three stage placeholders, `emptyFieldsText` / `emptyOperatorsText` / `emptyValuesText`, `invalidValueText` / `invalidRangeText` / `invertedRangeText`, the hint row's `enterSelectText` (default `Select`) / `escHintText` (default `Cancel`) / `enterEditText` (default `Edit`) / `deleteHintText` (default `Delete`) / `spaceSearchText` (default `Search fields`), the hints `dateValueHint` (default `Format YYYY-MM-DD`), `separatorLabel` (default `Separate with`), `separatorKeys` (default `["␣", ",", "/"]`) and `dateSeparatorKeys` (default `["␣", ",", "/", "-"]`), `removeLabel`, `cancelDraftText` / `submitText` / `clearText`, `loadingText` / `errorText`, `resultCountText` with a `{count}` placeholder (default `{count} results`), and `operatorLabels` (renaming each operator one by one). `separators` is part of the same replaceable contract.
+The component ships **no i18n runtime and no language packs**: every user-visible string lives in `FilterComboboxTexts`, each optional with an English default.
 
-Switching languages at runtime is just passing another `texts` object — zero extra bytes in the component; dictionaries live in the host. The i18n demo ships one Chinese dictionary only; the English defaults are in the usage demo above. The confirm / discard / clear buttons and the rule-row remove button are all `text`-variant icon buttons (`primary` is disabled alongside text — see the `pagination` example).
+- The trigger string `triggerText` (defaults to `Filter`; with rules the component appends a parenthesized count suffix, so there is no separate count contract field), the three stage placeholders, and `emptyFieldsText` / `emptyOperatorsText` / `emptyValuesText`.
+- Validation messages `invalidValueText` / `invalidRangeText` / `invertedRangeText`.
+- The hint row's `enterSelectText` / `escHintText` / `enterEditText` / `deleteHintText` / `spaceSearchText` and the date hint `dateValueHint`.
+- Separators: `separatorLabel`, `separatorKeys` (defaults to `["␣", ",", "/"]`), `dateSeparatorKeys` (defaults to `["␣", ",", "/", "-"]`) and `removeLabel`.
+- Actions: `cancelDraftText` / `submitText` / `clearText`, `loadingText` / `errorText`, `resultCountText` with a `{count}` placeholder, and `operatorLabels` (renaming each operator one by one).
+- `separators` is part of the same replaceable contract.
+
+Switching languages at runtime is just swapping in another `texts` object — dictionaries live on the host side, adding zero size to the component; the i18n demo ships only a Chinese dictionary, and the English defaults are in the usage demo above.
+
+The confirm / discard / clear buttons and the rule-row remove button are all `text`-variant icon buttons; `primary` is disabled when they sit alongside text (see the `pagination` example).
 
 ### FilterComboboxRef
 
@@ -133,4 +174,10 @@ Switching languages at runtime is just passing another `texts` object — zero e
 
 Clicking a suggestion matches the keyboard: each option prevents input blur on `mousedown`, so the list never collapses the instant you click.
 
-`data-slot` can be `filter-combobox` / `trigger` / `panel` / `bar` / `prefix` / `draft` / `rules-list` / `rule-row` / `list` / `suggestion-list` / `footer` / `hint-arrows` / `hint` / `hint-keys`; `data-open` marks the trigger whose panel is open, `data-highlighted` marks the keyboard-active item (suggestion rows and rule rows), and `data-loading` / `data-error` mark the status container.
+`data-slot` can be `filter-combobox` / `trigger` / `panel` / `bar` / `prefix` / `draft` / `rules-list`.
+
+The rest are `rule-row` / `list` / `suggestion-list` / `footer` / `hint-arrows` / `hint` / `hint-keys`.
+
+`data-open` marks the trigger whose panel is open; `data-highlighted` marks the keyboard-active item (suggestion rows and rule rows).
+
+`data-loading` / `data-error` mark the status container.

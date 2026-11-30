@@ -4,12 +4,18 @@ description: Components ship structure and behavior only; looks come from a styl
 toc: false
 ---
 
-Litefy components ship **without styles**: they deliver structure (semantic DOM), behavior (keyboard and pointer interaction) and accessibility (aria and focus management), with logical state exposed through `data-*` attributes. Looks come from a [style package](/en/docs/styles) or your own custom styles — the skeleton makes no visual decisions for you.
+Litefy components ship **without styles**: they deliver structure (semantic DOM), behavior (keyboard and pointer interaction) and accessibility (aria and focus management), with logical state exposed through `data-*` attributes.
 
-The icons components need to initialize are collected in a single adapter file, `icons.tsx`, brought in automatically with any component install; by default it draws [lucide](https://lucide.dev) glyphs with zero npm dependencies. Each official adapter ships one adapter table per icon library (tabler, phosphor), and the icon library is chosen interactively during `litefy init` (written to `iconLibrary` in `litefy.json`; add / install offer no way to switch, so changing the library means deleting the config and running init again). The file still lands as `icons.tsx` and component imports stay untouched, with the chosen library's npm package installed automatically; entries whose glyph is missing from the adapter table fall back to the lucide default glyph, and you can also hand-write an adapter file with the same named exports to hook up any library.
+Looks come from a [style package](/en/docs/styles) or your own custom styles — the skeleton makes no visual decisions for you.
+
+The icons components need to initialize are collected in a single adapter file, `icons.tsx`, brought in automatically with any component install; by default it draws [lucide](https://lucide.dev) glyphs with zero npm dependencies.
+
+- The icon library is chosen interactively during `litefy init` and written to `iconLibrary` in `litefy.json`; each official adapter ships one adapter table per icon library (tabler, phosphor)
+- add / install offer no way to switch libraries — changing means deleting the config and running init again; after the swap the file still lands as `icons.tsx`, component imports stay untouched, and the chosen library's npm package is installed automatically
+- Entries whose glyph is missing from the adapter table fall back to the lucide default glyph, and you can also hand-write an adapter file with the same named exports to hook up any library.
 
 ## Adapter check
 
-The demo component below injects glyphs through override channels — flip the toggle between the default adapter and the official adapter; passing means every slot still works after the swap.
+The demo below injects glyphs through override channels; flip the toggle between the default adapter and the official adapter — the check passes when every slot still works after the swap.
 
 <IconAdapterPlayground />

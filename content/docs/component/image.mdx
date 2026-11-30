@@ -8,13 +8,13 @@ description: An image component with loading state, loading placeholder, and err
 <Installation name="image" />
 
 ## Usage
-Preloads the image and manages the loading state, rendering the image on success.
 
-<ComponentPreview 
+Preloads the image and manages the loading state with a progressive fade-in; the root container needs explicit dimensions.
+
+<ComponentPreview
   name="image-basic"
 />
 
-`loadingNode` customizes the loading placeholder — commonly a blurred-thumbnail progressive loading — and `fallback` shows on failure.
 ## API Reference
 
 ### High-level Components
@@ -23,18 +23,18 @@ Ready-to-use composite components.
 
 #### Image
 
-An image component with preload state management; its look arrives through `classNames`, which the loaded scheme's skin fills (the same strings are exported as `imagePartClasses`).
+An image component with preload management; its look arrives through `classNames`, which the loaded scheme's skin fills (the same strings are also exported as `imagePartClasses`).
 
-| Prop          | Type                                            | Description                                                                               |
-| ------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `src`         | `string`                                        | Image source URL                                                                          |
-| `alt`         | `string`                                        | Alternative text for the image                                                            |
-| `fallback`    | `React.ReactNode`                               | Custom fallback element shown when the image fails to load                                |
-| `loadingNode` | `React.ReactNode`                               | Placeholder element shown while loading, commonly used for progressive blurred thumbnails |
-| `className`   | `string`                                        | Custom classes, applied to the root container                                             |
-| `style`       | `React.CSSProperties`                           | Inline styles, applied to the root container                                              |
-| `classNames`  | `{ image?: string }`                            | Custom classes for the image                                                              |
-| `styles`      | `{ image?: React.CSSProperties }`               | Inline styles for the image                                                               |
+| Prop | Type | Description |
+| --- | --- | --- |
+| `src` | `string` | Image source URL |
+| `alt` | `string` | Alternative text for the image |
+| `fallback` | `React.ReactNode` | Custom fallback element shown when the image fails to load |
+| `loadingNode` | `React.ReactNode` | Loading placeholder element (the progressive underlay image, still mounted beneath after the full image fades in) — commonly a blurred thumbnail |
+| `className` | `string` | Custom class names, applied to the root container |
+| `style` | `React.CSSProperties` | Inline styles, applied to the root container |
+| `classNames` | `{ image?: string }` | Custom classes for the image |
+| `styles` | `{ image?: React.CSSProperties }` | Inline styles for the image |
 
 ---
 
@@ -42,26 +42,28 @@ An image component with preload state management; its look arrives through `clas
 
 #### ImageRoot
 
-Outer container; how it clips and positions is whatever its `className` says — the composite supplies it from `classNames.root`, and a scheme's skin exports the same strings as `imagePartClasses`.
+Outer container; how it clips and positions is entirely up to its `className` — the composite supplies it from `classNames.root`, and the scheme's skin exports the same strings as `imagePartClasses`.
 
-| Prop        | Type                           | Description                      |
-| ----------- | ------------------------------ | -------------------------------- |
-| `className` | `string`                       | Custom class name                |
-| `...props`  | `React.ComponentProps<"div">`  | Supports all native div props    |
+| Prop | Type | Description |
+| --- | --- | --- |
+| `className` | `string` | Custom class name |
+| `...props` | `React.ComponentProps<"div">` | Supports all native div props |
 
 #### ImageImage
 
-The image element; the skeleton forces `loading="lazy"` and `decoding="async"`, and its size and fill are whatever its `className` says (the composite supplies `classNames.image`).
+The image element; the skeleton forces `loading="lazy"` and `decoding="async"`.
 
-| Prop        | Type                           | Description                      |
-| ----------- | ------------------------------ | -------------------------------- |
-| `className` | `string`                       | Custom class name                |
-| `...props`  | `React.ComponentProps<"img">`  | Supports all native img props    |
+Its size and fill are decided by `className` (the composite supplies `classNames.image`).
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `className` | `string` | Custom class name |
+| `...props` | `React.ComponentProps<"img">` | Supports all native img props |
 
 ## Keyboard Interactions
 
-The skeleton handles no keys. None of its parts attaches a key handler, and the `img` it renders is not focusable.
+This component takes over no keys. None of its parts attaches a key handler, and the rendered `img` is not focusable.
 
 ## Data Attributes
 
-The skeleton emits no `data-*` on this component. Load state is not exposed as an attribute — it is decided by which child the composite mounts: `loadingNode` while loading, `fallback` on failure, the `img` on success.
+The skeleton emits no `data-*` on this component. The load state is not expressed as an attribute — it is decided by which child the composite mounts: `loadingNode` while loading, `fallback` on failure, and the `img` on success.

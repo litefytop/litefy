@@ -17,7 +17,9 @@ description: 支持受控状态和可自由拼装的开关组件
 
 ### 禁用
 
-`disabled` 原生禁用底层 checkbox，标签、轨道、滑块与输入区分别切换为独立禁用类串，使用 `bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`。
+`disabled` 原生禁用底层 checkbox，标签、轨道、滑块与输入区分别切换为独立禁用类串。
+
+类串使用 `bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`。
 
 <ComponentPreview name="switch-disabled" />
 
@@ -55,7 +57,9 @@ description: 支持受控状态和可自由拼装的开关组件
 
 #### SwitchTrack
 
-渲染为 `span` 的滑轨。组件自身不发样式身份：`data-checked` 标记选中态，观感完全由它的 `className` 决定（复合组件喂它 `classNames.track`，方案皮肤在那里写滑轨边框与选中色）。
+渲染为 `span` 的滑轨。组件自身不发样式身份：`data-checked` 标记选中态，观感完全由它的 `className` 决定。
+
+复合组件喂它 `classNames.track`，方案皮肤在那里写滑轨边框与选中色。
 
 | 属性          | 类型                             | 描述                                             |
 | ----------- | ------------------------------ | ---------------------------------------------- |

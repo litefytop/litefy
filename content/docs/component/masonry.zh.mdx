@@ -17,7 +17,9 @@ description: 支持逐列高度均衡与静态 CSS 多列的瀑布流布局，�
 
 ### 懒加载
 
-滚动加载属数据层编排：`useLoadMore` 哨兵触底推进 `items`（见 utils 文档），条目尺寸由图片元数据（宽高比）预留，骨架屏与渐进加载由 Image 的 `loadingNode` 承担。
+滚动加载属数据层编排：`useLoadMore` 哨兵触底推进 `items`（见 utils 文档）。
+
+条目尺寸按图片宽高比预留，骨架屏与渐进加载由 Image 的 `loadingNode` 承担。
 
 <ComponentPreview
   name="masonry-load-more"
@@ -29,7 +31,11 @@ description: 支持逐列高度均衡与静态 CSS 多列的瀑布流布局，�
 
 #### Masonry
 
-数据驱动的瀑布流布局；balanced 模式先把全部条目渲染进隐藏测量层实测高度，再按最矮列分配到等宽列，分配对滚动加载追加稳定：`items` 纯追加时已有条目锁定原列，只有新条目参与分配与平衡，条目高度变化只刷新列高不重排；`items` 删除、重排或列数变化时才全量重新分配；static 模式由浏览器排版，不测量条目高度。
+数据驱动的瀑布流布局：
+
+- balanced 模式先把全部条目渲染进隐藏测量层实测高度，再按最矮列分配到等宽列；分配对滚动加载追加稳定：`items` 纯追加时已有条目锁定原列，只有新条目参与分配与平衡，条目高度变化只刷新列高不重排。
+- `items` 删除、重排或列数变化时才全量重新分配。
+- static 模式由浏览器排版，不测量条目高度。
 
 | Prop         | Type                                              | Description                                                                                                                      |
 | :----------- | :------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------- |
@@ -48,7 +54,9 @@ description: 支持逐列高度均衡与静态 CSS 多列的瀑布流布局，�
 
 #### MasonryColumn
 
-等宽列容器——骨架给它内联 `display: flex; flex-direction: column; flex: 1 1 0%; min-width: 0`，间距 `gap: var(--litefy-masonry-gap, 1rem)`，方案漏写也拆不掉列布局。
+等宽列容器——骨架给它内联 `display: flex; flex-direction: column; flex: 1 1 0%; min-width: 0`。
+
+间距同样内联：`gap: var(--litefy-masonry-gap, 1rem)`，方案漏写也拆不掉列布局。
 
 | Prop       | Type                          | Description       |
 | :--------- | :---------------------------- | :---------------- |
@@ -76,4 +84,6 @@ description: 支持逐列高度均衡与静态 CSS 多列的瀑布流布局，�
 | `[data-masonry-index]` | 位于 balanced 车道正式列的同一个包装器上——条目在 `items` 中的下标 |
 | `[data-masonry-measure-index]` | 位于隐藏测量层的条目包装器上——条目在 `items` 中的下标，其 `offsetHeight` 记入高度缓存，用于列分配 |
 
-balanced 车道由正式列与隐藏测量层两份渲染组成：测量层宽度恒等于单列宽，同样套用 `classNames.item` / `styles.item`，高度配平只读测量层。static 与嵌套车道不做高度配平，不发射这些属性；static 按文档顺序先填满一列再进入下一列。
+balanced 车道由正式列与隐藏测量层两份渲染组成：测量层宽度恒等于单列宽，同样套用 `classNames.item` / `styles.item`，高度配平只读测量层。
+
+static 与嵌套车道不做高度配平、不发射这些属性；static 按文档顺序先填满一列再进下一列。

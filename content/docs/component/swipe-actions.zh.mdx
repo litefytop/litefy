@@ -13,9 +13,21 @@ description: 物理滑动行——拖动行露出动作抽屉，快滑按速度�
 
 <ComponentPreview name="swipe-actions-basic" />
 
-动作按五个语义槽声明（`primary` / `info` / `success` / `warning` / `danger`），每色至多一次，由 props 结构锁死；轨道按意图成本排布，浅 → 深 = primary → info → success → warning → danger。全滑提交固定 danger 槽——跃迁铺满 + `onCommit` 只属于 danger，未填 danger 则无全滑；次级槽按下走 `onSelect`（`dismiss` 声明时折叠行）。`surface` 不设槽，中性动作落 `info` 或 `primary`。
+动作按五个语义槽声明（`primary` / `info` / `success` / `warning` / `danger`），每色至多一次，由 props 结构锁死。
 
-内容层动作侧端点带一枚滑动提示箭头（`direction=left` 为左箭头、镜像方向为右箭头），开态与拖拽中隐藏；无位移点按行体即可开合抽屉（落点在链接、按钮等可交互子件上时不劫持）——先看见滑出，再学会拖动。动作收起时动作轨 `inert`，键盘与读屏走行上的切换钮开合。动作按槽位语义自动派色。
+轨道按意图成本排布，浅 → 深 = primary → info → success → warning → danger。
+
+全滑提交固定 danger 槽——跃迁铺满 + `onCommit` 只属于 danger，未填 danger 则无全滑。
+
+次级槽按下走 `onSelect`（`dismiss` 声明时折叠行）。
+
+`surface` 不设槽，中性动作落 `info` 或 `primary`。
+
+内容层动作侧端点带一枚滑动提示箭头（`direction=left` 为左箭头、镜像方向为右箭头），开态与拖拽中隐藏。
+
+无位移点按行体即可开合抽屉（落点在链接、按钮等可交互子件上时不劫持）——先看见滑出，再学会拖动。
+
+动作收起时动作轨 `inert`，键盘与读屏走行上的切换钮开合。动作按槽位语义自动派色。
 
 重新插入的行传 `enter` 即从折叠态长出，时长与缓动同折叠（`--swipe-collapse` + `ease-frame`，随方案与减动效自答）。
 

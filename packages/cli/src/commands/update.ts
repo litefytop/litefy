@@ -2,7 +2,7 @@ import path from "node:path";
 import axios from "axios";
 import fs from "fs-extra";
 import logger from "../utils/logger";
-import { getFileNameFromUrl, loadRegistry, readPkgSource } from "../utils/registry";
+import { getFileNameFromUrl, loadRegistry } from "../utils/registry";
 import { writeBarrelIndex, writeSkinBarrelIndex } from "../utils/barrel";
 import { addSingle, styleInstall, type Registry, type RegistryEntry } from "./style";
 import { installSkill } from "../utils/skill";
@@ -28,6 +28,10 @@ interface LitefyConfig {
     path: string;
     installed: string[];
   };
+  templates?: {
+    path: string;
+    installed: string[];
+  };
 }
 
 function compareSemver(a: string, b: string): number {
@@ -41,12 +45,14 @@ function compareSemver(a: string, b: string): number {
   return 0;
 }
 
-async function fetchEntryText(entry: RegistryEntry): Promise<string | null> {
+async function fetchEntryText(entry: RegistryEntry): Promise<string> {
   try {
     const res = await axios.get<string>(entry.url, { timeout: 10000 });
     return res.data;
   } catch {
-    return await readPkgSource(entry.url);
+    throw new Error(
+      `Download failed for the changelog: ${entry.url} unreachable — check your network or the site deployment status.`,
+    );
   }
 }
 
@@ -90,12 +96,16 @@ export async function update() {
 
   const changelogEntry = registry["ai/changelog"];
   if (!changelogEntry) {
-    logger.error("ai/changelog not found in registry — cannot determine the latest version.");
+    logger.error(
+      "ai/changelog missing from the registry — the site deployment may be stale. Redeploy litefy.top or check the copy-registry output.",
+    );
     return;
   }
-  const changelog = await fetchEntryText(changelogEntry);
-  if (!changelog) {
-    logger.error("Download failed for the changelog: CDN unreachable and no package source fallback.");
+  let changelog: string;
+  try {
+    changelog = await fetchEntryText(changelogEntry);
+  } catch (error) {
+    logger.error(error instanceof Error ? error.message : String(error));
     return;
   }
   const sections = parseChangelog(changelog);
@@ -147,12 +157,24 @@ export async function update() {
       ok &&= result.ok;
     }
 
+    if (config.templates) {
+      for (const name of config.templates.installed) {
+        const entry = registry[name];
+        if (!entry) {
+          logger.warn(`[update] ${name} exists in config but missing from registry, skip`);
+          continue;
+        }
+        const result = await addSingle(name, entry, config.templates.path, cwd, { overwrite: true });
+        ok &&= result.ok;
+      }
+    }
+
     // Barrels reflect the refreshed installed lists before the lane state is
     // persisted — styleInstall reads and writes litefy.json on its own.
     const compIndex = path.resolve(cwd, config.components.path, "index.ts");
-    await writeBarrelIndex(compIndex, config.components.installed);
+    await writeBarrelIndex(compIndex, config.components.installed, registry);
     const utilIndex = path.resolve(cwd, config.utils.path, "index.ts");
-    await writeBarrelIndex(utilIndex, config.utils.installed);
+    await writeBarrelIndex(utilIndex, config.utils.installed, registry);
     const skinsIndex = path.resolve(cwd, config.skins.path, "index.ts");
     await writeSkinBarrelIndex(skinsIndex, config.skins.installed);
 

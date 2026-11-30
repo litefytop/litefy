@@ -4,7 +4,7 @@ import logger from "../utils/logger";
 import { getFileNameFromUrl, loadRegistry } from "../utils/registry";
 import { writeBarrelIndex } from "../utils/barrel";
 import { addSingle, entryFileUrls, type Registry, type RegistryEntry } from "./style";
-import { installSkill } from "../utils/skill";
+import { installSkill, SKILL_FILE_NAMES } from "../utils/skill";
 import packageJson from "../../package.json";
 
 interface LitefyConfig {
@@ -22,6 +22,10 @@ interface LitefyConfig {
     installed: string[];
   };
   styles: {
+    path: string;
+    installed: string[];
+  };
+  templates?: {
     path: string;
     installed: string[];
   };
@@ -64,12 +68,24 @@ export async function repair() {
     processList.push({ name, entry, targetDir: config.utils.path });
   }
 
+  if (config.templates) {
+    for (const name of config.templates.installed) {
+      const entry = registry[name];
+      if (!entry) {
+        logger.warn(`[repair] ${name} exists in config but missing from registry, skip`);
+        continue;
+      }
+      processList.push({ name, entry, targetDir: config.templates.path });
+    }
+  }
+
   let changed = false;
   for (const item of processList) {
     const { name, entry, targetDir } = item;
     let missing = false;
     for (const url of entryFileUrls(entry)) {
-      if (!(await fs.pathExists(path.resolve(cwd, targetDir, getFileNameFromUrl(url))))) {
+      const fileName = entry.installAs ?? getFileNameFromUrl(url);
+      if (!(await fs.pathExists(path.resolve(cwd, targetDir, fileName)))) {
         missing = true;
         break;
       }
@@ -80,18 +96,24 @@ export async function repair() {
     changed ||= result.changed;
   }
 
-  // The skill rides on its own config record, not the ui lanes: restore it
-  // when the file is gone so AI tools keep discovering it.
-  if (config.skill && !(await fs.pathExists(path.resolve(cwd, config.skill.path)))) {
-    logger.info("[repair] missing skill file, restoring");
-    await installSkill(registry, cwd, config);
+  // The skill rides on its own config record, not the ui lanes: restore the
+  // file pair when either is gone so AI tools keep discovering them.
+  if (config.skill) {
+    const skillDir = path.dirname(path.resolve(cwd, config.skill.path));
+    const missingSkillFile = (
+      await Promise.all(SKILL_FILE_NAMES.map((name) => fs.pathExists(path.join(skillDir, name))))
+    ).some((exists) => !exists);
+    if (missingSkillFile) {
+      logger.info("[repair] missing skill file, restoring");
+      await installSkill(registry, cwd, config);
+    }
   }
 
   const compIndex = path.resolve(cwd, config.components.path, "index.ts");
-  await writeBarrelIndex(compIndex, config.components.installed);
+  await writeBarrelIndex(compIndex, config.components.installed, registry);
 
   const hookIndex = path.resolve(cwd, config.utils.path, "index.ts");
-  await writeBarrelIndex(hookIndex, config.utils.installed);
+  await writeBarrelIndex(hookIndex, config.utils.installed, registry);
 
   if (changed) config.version = packageJson.version;
   await fs.writeJson(configPath, config, { spaces: 2 });

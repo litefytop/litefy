@@ -63,7 +63,7 @@ description: 自动滚动播放的横幅组件，无缝循环、悬停暂停、�
 
 #### BannerTrack
 
-动画轨道；无缝循环要求轨道包含完全相同的两半（对应 `-50%` 位移），其中重复的那半标记 `aria-hidden`，辅助技术只读一遍。轨道把内容排成不换行的一行、宽度由内容决定，该布局由所加载的方案提供。
+动画轨道：无缝循环要求内容重复为完全相同的两半（对应 `-50%` 位移），重复半标记 `aria-hidden`、辅助技术只读一遍；轨道排成不换行一行、宽度由内容决定，布局由所加载的方案提供。
 
 | Prop        | Type                          | Description                                              |
 | :---------- | :---------------------------- | :------------------------------------------------------- |
@@ -93,7 +93,10 @@ description: 自动滚动播放的横幅组件，无缝循环、悬停暂停、�
 
 ## 键盘交互
 
-内置关闭钮是原生 `<button>`：Enter / Space 原生激活，焦点环由所加载的方案提供。其余不接管任何按键。暂停由指针驱动：`pauseOnHover` 响应 `onMouseEnter` / `onMouseLeave`；运动抑制读取 `useMotionPreference` 合并后的有效值（应用内设置 + `prefers-reduced-motion`），不读取按键。自动播放还受视口可见性约束：横幅滚出视口时暂停，回到视口恢复，仍受 `playing`、`pauseOnHover` 与运动抑制约束。
+- 关闭钮是原生 `<button>`：Enter / Space 原生激活，焦点环由所加载的方案提供，其余按键不接管
+- 暂停由指针驱动：`pauseOnHover` 响应 `onMouseEnter` / `onMouseLeave`
+- 运动抑制读取 `useMotionPreference` 合并后的有效值（应用内设置 + `prefers-reduced-motion`），不读取按键
+- 自动播放受视口可见性约束：滚出视口暂停、回到视口恢复，仍受 `playing`、`pauseOnHover` 与运动抑制约束
 
 ## 数据属性
 

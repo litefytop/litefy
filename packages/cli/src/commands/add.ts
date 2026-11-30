@@ -40,10 +40,14 @@ interface LitefyConfig {
     path: string;
     installed: string[];
   };
+  templates: {
+    path: string;
+    installed: string[];
+  };
 }
 
 export type RegistryEntry = {
-  type: "component" | "skin" | "hook" | "util" | "css" | "asset";
+  type: "component" | "skin" | "hook" | "util" | "css" | "asset" | "template";
   url: string;
   skin?: string;
   files?: string[];
@@ -93,6 +97,14 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
     };
   // Old configs predate the icon-library field: default to the lucide adapter.
   const iconLibrary = config.iconLibrary ?? "lucide";
+  // Old configs predate the templates lane: default it next to components
+  // (posix form — the paths land in litefy.json and are read back cross-platform).
+  config.templates =
+    config.templates ??
+    {
+      path: path.posix.join(path.posix.dirname(config.components.path), "templates"),
+      installed: [],
+    };
   const registry: Registry = await loadRegistry();
 
   const targetDirFor = (entry: RegistryEntry) =>
@@ -102,7 +114,9 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
         ? config.skins.path
         : entry.type === "css"
           ? config.styles.path
-          : config.utils.path;
+          : entry.type === "template"
+            ? config.templates.path
+            : config.utils.path;
 
   const installedListFor = (entry: RegistryEntry) =>
     entry.type === "component"
@@ -111,7 +125,9 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
         ? config.skins.installed
         : entry.type === "css"
           ? config.styles.installed
-          : config.utils.installed;
+          : entry.type === "template"
+            ? config.templates.installed
+            : config.utils.installed;
 
   const processed = new Set<string>();
   const queue = [...selectNames];
@@ -205,10 +221,10 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
   }
 
   const compIndex = path.resolve(cwd, config.components.path, "index.ts");
-  await writeBarrelIndex(compIndex, config.components.installed);
+  await writeBarrelIndex(compIndex, config.components.installed, registry);
 
   const utilIndex = path.resolve(cwd, config.utils.path, "index.ts");
-  await writeBarrelIndex(utilIndex, config.utils.installed);
+  await writeBarrelIndex(utilIndex, config.utils.installed, registry);
 
   const skinsIndex = path.resolve(cwd, config.skins.path, "index.ts");
   await writeSkinBarrelIndex(skinsIndex, config.skins.installed);

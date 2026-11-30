@@ -1,17 +1,17 @@
 # 指南页正文（内容域 · content/docs/ 根目录六篇）
 
-- 本蓝图只负责指示性正文：介绍、安装、骨架、皮肤、动画与系统设置、AI 接入；总览归 `site/pages/overview.md`（主体是示例墙，不是文档），组件与 utils API 的骨架与外观分别归 `ui/components/`、`ui/skins/`、`ui/utils/` 蓝图。
+- 本蓝图只负责指示性正文：介绍、安装、骨架、皮肤、AI 接入、动画与系统设置；总览归 `site/pages/overview.md`（主体是示例墙，不是文档），组件与 utils API 的骨架与外观分别归 `ui/components/`、`ui/skins/`、`ui/utils/` 蓝图。
 - 导航外壳（侧栏面板、顶栏、页脚工具区、目录）归 `site/shell/navigation.md`；外观与动效面板归 `site/shell/appearance-panel.md`；应用内动效偏好归 `ui/utils/use-motion-preference.md`；顶部横幅归 `site/shell/motion-preference-notice.md`。本蓝图只维护篇目与正文。
 - 侧栏由界面域渲染，本域只提供它消费的导航数据；一级、二级只表示显示层级，领域不随侧栏层级变化。
 - 指南页以正文说明为主，不使用组件 demo 与源码框；正文里必要的文档站业务交互（icon 网格、实时偏好状态）放 `app/components/`，按 `site/widgets/` 蓝图维护。
 - 正文与文档站交互组件按 delivery 的 guide 参考维护；引用的 UI 库能力按对应源码蓝图交付。
 - 中文为正本；日常修改完成局部验证；英文同步与完整构建属于发版流程。
-- 篇目按导航顺序：介绍 → 安装 → 骨架 → 皮肤 → 动画与系统设置 → AI 接入；slug 与中英标题以 `content/docs/_meta.ts` 为准。
+- 篇目按导航顺序：介绍 → 安装 → 骨架 → 皮肤 → AI 接入 → 动画与系统设置；slug 与中英标题以 `content/docs/_meta.ts` 为准。
 
 ## 导航与领域边界
 
 - 文档导航正本为各目录 `_meta.ts`；指南页由本蓝图维护，组件与 utils 各按自己的领域蓝图维护。
-- 内容篇目分三目录：`component/` 组件（可安装件）、`utils/` 工具函数、`utility/` 样式类——kbd、typo-* 等纯样式件（无组件封装、无导出、无安装，随皮肤样式层自带）归样式类，文档只写用法。
+- 内容篇目分四目录：`component/` 组件（可安装件）、`utils/` 工具函数、`utility/` 样式类——kbd、typo-* 等纯样式件（无组件封装、无导出、无安装，随皮肤样式层自带）归样式类，文档只写用法；`templates/` 模板（常见场景的成品组合）归 `content/templates.md`。
 - 侧栏里的界面入口（非正文页，如颜色工具）由壳层追加，见 `site/shell/navigation.md`；入口指向的页面本身归 `site/pages/`，本域只写指向它的正文句子。
 
 ## 1. 介绍（index → content/docs/index.zh.mdx）
@@ -75,6 +75,9 @@
 - 可复制 prompt：说明各文件用途与消费规则——headless 项目只读结构文档（llms.txt/llms-full），忽略 design.md；皮肤项目 = 结构文档 + 所选皮肤 design.md；纯样式组件（无 headless 版）对 headless 项目不可用
 - 新项目流程：使用 `litefy@latest`，明确 React 19+、TypeScript、Tailwind CSS 4 前提，给出 `init` / `add`、样式表导入和皮肤组件导入示例；固定版本仅用于临时冒烟测试
 - 文件清单表：名称、URL、语言、用途、适用范围（headless/皮肤）；URL 一律取最新（`@main`），不固定提交——样式变更不动 API，消费方随时可升级（用户定 2026-11-27）
+- 消费规则含「默认用法」条目：开发者未指定时，让助手按技能内 `usage.md` 生成（跨组件默认用法），开发者自己的想法永远优先（用户定 2026-11-29：表述为默认用法，不构成对人的强制约束）
+- 技能内容展示：文件清单里 SKILL.md 与 usage.md 条目用 `/r/` 原文直链（`https://litefy.top/r/packages/cli/skill/SKILL.md` 与 `.../usage.md`），人点开即读技能内容，页面不嵌入技能全文——原文唯一真相源，页面不复制（用户定 2026-11-29：用法参考页删除，内容由技能 usage.md 承载，人在本页经直链查看）
+- 更新感知：更新闭环三步（update 重拉重写技能 → stdout 打印变更小节 → 助手按迁移清单检查）；变更小节真相源是 `packages/cli/CHANGELOG.md`（registry 条目 `ai/changelog`），页面放直链 `https://litefy.top/r/packages/cli/CHANGELOG.md` 供人查阅，不在页面复述小节
 - 接入方式：在线读取 URL / 复制全文
 
 ## 交付状态

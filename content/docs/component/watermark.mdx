@@ -19,7 +19,7 @@ Wrap any content with `Watermark`; the tiled text watermark is drawn over it.
 
 ### High-level Components
 
-Ready-to-use composite components.
+Ready-to-use finished components.
 
 #### Watermark
 
@@ -42,7 +42,15 @@ The composite watermark: a root container (styled through `classNames.root`), a 
 | `styles`     | `{ canvas?: React.CSSProperties }`                         | Inline styles for the canvas                                                    |
 | `...props`   | `React.ComponentProps<"div">`                              | Supports all native div props (except `className`, `style`), passed to the root |
 
-`WatermarkColor` accepts the semantic tokens `"surface" \| "surface-fg" \| "primary" \| "primary-fg" \| "secondary" \| "secondary-foreground" \| "hover"` or any custom CSS color string.
+`WatermarkColor` accepts semantic tokens or any custom CSS color string:
+
+- `"surface"`
+- `"surface-fg"`
+- `"primary"`
+- `"primary-fg"`
+- `"secondary"`
+- `"secondary-foreground"`
+- `"hover"`
 
 ---
 

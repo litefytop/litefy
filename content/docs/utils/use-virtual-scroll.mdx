@@ -9,7 +9,7 @@ description: Fixed-height list virtualization hook returning container props, th
 
 ## Usage
 
-A headless hook: spread `containerProps` onto the scroll container, size an inner spacer with `totalHeight`, and absolutely position the rows listed in `visibleItems` — only rows inside the window (plus overscan) are rendered.
+A headless hook: spread `containerProps` onto the scroll container, size the spacer with `totalHeight`, and absolutely position the `visibleItems` rows — only window rows (plus overscan) render.
 
 ```tsx
 import { useVirtualScroll } from "@/ui";
@@ -40,23 +40,23 @@ function List({ rows }: { rows: string[] }) {
 
 #### Options
 
-| Property       | Type                          | Description                                                                                |
-| -------------- | ----------------------------- | ------------------------------------------------------------------------------------------ |
-| `itemCount`    | `number`                      | Total number of items                                                                      |
-| `itemHeight`   | `number`                      | Fixed row height in pixels                                                                 |
-| `visibleCount` | `number`                      | Rows visible at once; the container height is `visibleCount * itemHeight`, defaults to `5` |
-| `overscan`     | `number`                      | Extra rows rendered above and below the window, defaults to `5`                            |
-| `onScroll`     | `(scrollTop: number) => void` | Scroll callback                                                                            |
+| Prop | Type | Description |
+| --- | --- | --- |
+| `itemCount` | `number` | Total number of items |
+| `itemHeight` | `number` | Fixed row height in pixels |
+| `visibleCount` | `number` | Rows visible at once; the container height is `visibleCount * itemHeight`, defaults to `5` |
+| `overscan` | `number` | Extra rows rendered above and below the window, defaults to `5` |
+| `onScroll` | `(scrollTop: number) => void` | Scroll callback |
 
 #### Returns
 
-| Property         | Type                                                              | Description                                              |
-| ---------------- | ------------------------------------------------------------------ | --------------------------------------------------------- |
-| `containerProps` | `{ ref, style, onScroll }`                                         | Spread onto the scroll container; `style` sets the fixed height |
-| `totalHeight`    | `number`                                                           | Spacer height, `itemCount * itemHeight`                    |
-| `visibleItems`   | `{ index: number; top: number }[]`                                 | Rows in the render window with their Y offsets              |
-| `scrollToIndex`  | `(index: number, align?: 'start' \| 'center' \| 'end') => void`    | Scroll a row into view                                     |
-| `scrollToTop`    | `() => void`                                                       | Scroll to the first row                                    |
-| `scrollToBottom` | `() => void`                                                       | Scroll to the last row                                     |
+| Prop | Type | Description |
+| --- | --- | --- |
+| `containerProps` | `{ ref, style, onScroll }` | Spread onto the scroll container; `style` sets the fixed height |
+| `totalHeight` | `number` | Spacer height, `itemCount * itemHeight` |
+| `visibleItems` | `{ index: number; top: number }[]` | Rows in the render window with their Y offsets |
+| `scrollToIndex` | `(index: number, align?: 'start' \| 'center' \| 'end') => void` | Scroll a row into view |
+| `scrollToTop` | `() => void` | Scroll to the first row |
+| `scrollToBottom` | `() => void` | Scroll to the last row |
 
-Fixed row heights only — measured variable heights are not supported; to size the container yourself, override `containerProps.style.height` after spreading.
+Fixed row heights only — dynamically measured heights are not supported; to control the container height yourself, spread `containerProps` and override `style.height`.

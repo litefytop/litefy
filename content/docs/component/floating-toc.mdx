@@ -33,7 +33,9 @@ The root part: manages the open state and provides context, renders no DOM.
 
 ### FloatingTocTrigger
 
-The `<button>` wrapping the bars, target of hover/press. Carries `data-placement` and `data-open`; supports all native `button` props, with `aria-label` defaulting to "Table of contents".
+The `<button>` wrapping the bars, target of hover/press; carries `data-placement` and `data-open`.
+
+Supports all native `button` props, with `aria-label` defaulting to "Table of contents".
 
 ### FloatingTocBar
 
@@ -66,13 +68,13 @@ An item inside the panel (`<button type="button">`). A click fires the user's `o
 
 ## Keyboard Interactions
 
-| Key              | Description                                                                                                      |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `Tab`            | Reaches the edge trigger; once the panel is open, `Tab` keeps moving through the items                            |
+| Key               | Description                                                                                                      |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `Tab`             | Reaches the edge trigger; once the panel is open, `Tab` keeps moving through the items                            |
 | `Enter` / `Space` | On the trigger — opens or closes the panel in press mode                                                         |
-| `↓`              | On the trigger — opens the panel in press mode                                                                   |
+| `↓`               | On the trigger — opens the panel in press mode                                                                   |
 | `Enter` / `Space` | On an item — activates the item and collapses the panel                                                          |
-| `Escape`         | Collapses the panel and returns focus to the trigger — only while focus is still inside the panel; otherwise an outside click collapses it |
+| `Escape`          | Collapses the panel and returns focus to the trigger — only while focus is still inside the panel; otherwise an outside click collapses it |
 
 In hover mode, focusing the trigger opens the panel; the panel is a disclosure container of plain buttons, not a menu, and every item is a regular tab stop.
 

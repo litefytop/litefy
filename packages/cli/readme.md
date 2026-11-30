@@ -52,7 +52,7 @@
 
 ## 拉取来源
 
-`add` / `install` / `repair` / `update` 从 jsDelivr 按需取源码文件；`registry.json` 与离线兜底的 `sources/` 随 CLI 一起打包，没有后端服务。`rm` / `clean` / `uninstall` 全程离线。
+`add` / `install` / `repair` / `update` 从分发站点按需取源码文件：registry 与条目内容统一走 `https://litefy.top/r/`（单通道，站点不可达即报错，无离线兜底——宁可装不上，不装过时内容）。`rm` / `clean` 需联网读 registry，`uninstall` 全程离线。
 
 ## License
 

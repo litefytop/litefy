@@ -23,16 +23,16 @@ export default {
       zh: "皮肤",
     },
   },
-  motion: {
-    displayName: {
-      en: "Motion and System Settings",
-      zh: "动画与系统设置",
-    },
-  },
   agents: {
     displayName: {
       en: "For Agents",
       zh: "AI 接入",
+    },
+  },
+  motion: {
+    displayName: {
+      en: "Motion and System Settings",
+      zh: "动画与系统设置",
     },
   },
   overview: {
@@ -60,6 +60,13 @@ export default {
     displayName: {
       en: "Utils",
       zh: "工具函数",
+    },
+  },
+  templates: {
+    type: "folder",
+    displayName: {
+      en: "Templates",
+      zh: "模板",
     },
   },
 } as const;

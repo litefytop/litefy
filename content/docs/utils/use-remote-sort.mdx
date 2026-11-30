@@ -9,7 +9,9 @@ description: Sort-state manager for database-backed tables — cycles asc / desc
 
 ## Usage
 
-Manages the sort state for a database-backed table; pair it with [Table](/en/docs/component/table) in remote mode — wire `toggleSort` (or the Table's own `onSortChange`) and refetch inside `onSortChange` using `queryString`.
+Manages the sort state for a database-backed table; pair it with [Table](/en/docs/component/table) in remote mode.
+
+Wire up `toggleSort` (or the Table's own `onSortChange`), and refetch inside `onSortChange` using `queryString`.
 
 ```tsx
 import { useRemoteSort } from "@/ui";
@@ -38,21 +40,21 @@ function Demo({ rows }) {
 
 #### Options
 
-| Option         | Type                                    | Description                                                                   |
-| -------------- | --------------------------------------- | ------------------------------------------------------------------------------ |
-| `sortableKeys` | `readonly K[]`                          | Column keys the database may sort by. **Required**                             |
-| `onSortChange` | `(sort: { key: K; direction }) => void` | Refetch callback, debounced by `debounceMs`                                    |
-| `debounceMs`   | `number`                                | Debounce for `onSortChange`, defaults to `0`                                   |
-| `cycle`        | `"asc-desc" \| "asc-only"`              | Click cycle: asc → desc → cleared, or asc → cleared, defaults to `"asc-desc"`  |
-| `initialSort`  | `RemoteSortState<K>`                    | Initial sort state, defaults to `null`                                         |
+| Prop | Type | Description |
+| --- | --- | --- |
+| `sortableKeys` | `readonly K[]` | Column keys the database may sort by. **Required** |
+| `onSortChange` | `(sort: { key: K; direction }) => void` | Refetch callback, debounced by `debounceMs` |
+| `debounceMs` | `number` | Debounce in milliseconds for `onSortChange`, defaults to `0` |
+| `cycle` | `"asc-desc" \| "asc-only"` | Click cycle: asc → desc → cleared, or asc → cleared, defaults to `"asc-desc"` |
+| `initialSort` | `RemoteSortState<K>` | Initial sort state, defaults to `null` |
 
 #### Returns
 
-| Member        | Type                                  | Description                                                       |
-| ------------- | ------------------------------------- | ------------------------------------------------------------------ |
-| `sort`        | `RemoteSortState<K>`                  | Current sort state (`null` when unsorted)                           |
-| `toggleSort`  | `(key: K) => void`                    | Header click handler; ignores keys outside `sortableKeys`           |
-| `setSort`     | `(sort: RemoteSortState<K>) => void`  | Set the state directly                                              |
-| `clearSort`   | `() => void`                          | Clear sorting                                                       |
-| `queryParams` | `{ sortKey?, sortOrder? }`            | Ready-to-spread query params                                        |
-| `queryString` | `string`                              | `"sortKey=...&sortOrder=..."` (empty when unsorted)                 |
+| Member | Type | Description |
+| --- | --- | --- |
+| `sort` | `RemoteSortState<K>` | Current sort state (`null` when unsorted) |
+| `toggleSort` | `(key: K) => void` | Header click handler; keys outside `sortableKeys` are ignored |
+| `setSort` | `(sort: RemoteSortState<K>) => void` | Set the state directly |
+| `clearSort` | `() => void` | Clear sorting |
+| `queryParams` | `{ sortKey?, sortOrder? }` | Ready-to-spread query params |
+| `queryString` | `string` | `"sortKey=...&sortOrder=..."` (empty when unsorted) |

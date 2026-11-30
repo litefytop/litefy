@@ -27,10 +27,12 @@ function ThemeToggle() {
 
 #### Returns
 
-| Member        | Type                                | Description                                                                                  |
-| ------------- | ----------------------------------- | --------------------------------------------------------------------------------------------- |
-| `theme`       | `'light' \| 'dark' \| 'system'`     | The current color mode                                                                         |
-| `setTheme`    | `(mode: ThemeMode) => void`         | Sets the color mode, persists and applies it                                                    |
-| `toggleTheme` | `() => void`                        | Switches between light and dark (when `system`, resolves the system's actual mode first)        |
+| Member        | Type                                | Description                                                                             |
+| ------------- | ----------------------------------- | ---------------------------------------------------------------------------------------- |
+| `theme`       | `'light' \| 'dark' \| 'system'`     | The current color mode                                                                    |
+| `setTheme`    | `(mode: ThemeMode) => void`         | Sets the color mode, persists and applies it                                              |
+| `toggleTheme` | `() => void`                        | Switches between light and dark (when `system`, resolves the system's actual mode first)   |
 
-All state lives outside React, so multiple components calling `useTheme` share the same store and re-render together; it persists under the `theme-storage` localStorage key. When `theme` is `"system"`, the stored value is kept and the applied mode follows `prefers-color-scheme` changes live.
+All state lives outside React, so multiple components calling `useTheme` share the same store and re-render together; it persists under the `theme-storage` localStorage key.
+
+When `theme` is `"system"`, the stored value is kept and the applied mode follows `prefers-color-scheme` changes live.

@@ -25,7 +25,9 @@ description: 基于 options 驱动、支持多种变体和方向设置的标签�
 
 ### 禁用
 
-每个选项卡的 `disabled` 独立原生禁用触发器，方向键跳过；`trigger` 使用 `text-disabled-fg` 与 `cursor-not-allowed`，`primary` 变体使用 `bg-disabled`。
+每个选项卡的 `disabled` 独立原生禁用触发器，方向键跳过。
+
+`trigger` 使用 `text-disabled-fg` 与 `cursor-not-allowed`，`primary` 变体使用 `bg-disabled`。
 
 <ComponentPreview name="tabs-disabled" />
 
@@ -35,7 +37,9 @@ description: 基于 options 驱动、支持多种变体和方向设置的标签�
 
 #### Tabs
 
-options 驱动的容器组件，管理活动值并以参数形式向 `TabsList`、`TabsTrigger` 和 `TabsContent` 传递全部状态，不使用 context。所有宽度同一形态：标签放不下时横向拖动，左右箭头提示可拖——适配只改大小，不改布局。
+options 驱动的容器组件，管理活动值并以参数形式向 `TabsList`、`TabsTrigger` 和 `TabsContent` 传递全部状态，不使用 context。
+
+所有宽度同一形态：标签放不下时横向拖动，左右箭头提示可拖——适配只改大小，不改布局。
 
 | Prop             | Type                                                            | Description                                         |
 | ---------------- | --------------------------------------------------------------- | --------------------------------------------------- |
@@ -69,7 +73,11 @@ options 驱动的容器组件，管理活动值并以参数形式向 `TabsList`�
 
 标签触发按钮的容器，仅通过参数通信。
 
-水平方向的列表可滚动：滚动视口渲染左右按钮，标签超出所得盒子时（垂直方向是超出高度）在外壳上报 `data-overflow="true"`；盒子被隐藏成 0 时保留上一次读数，不会当成"放得下"。每个触发器带内联 `flex-shrink: 0`，不会被压缩。垂直方向的容器自身就是 tablist，沿自己的轴滚动。
+水平方向的列表可滚动：滚动视口渲染左右按钮，标签超出所得盒子时（垂直方向是超出高度）在外壳上报 `data-overflow="true"`。
+
+盒子被隐藏成 0 时保留上一次读数，不会当成"放得下"。每个触发器带内联 `flex-shrink: 0`，不会被压缩。
+
+垂直方向的容器自身就是 tablist，沿自己的轴滚动。
 
 | Prop          | Type                          | Description                                       |
 | ------------- | ----------------------------- | ------------------------------------------------- |

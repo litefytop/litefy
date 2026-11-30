@@ -40,4 +40,10 @@ function MotionSettings() {
 | `reduced`       | `boolean`                                     | The merged result: always `true` for `"reduce"`, always `false` for `"full"`, and equal to `systemReduced` for `"system"`. The Banner and `useSpin` read this value |
 | `setMode`       | `(mode: "system" \| "reduce" \| "full") => void` | Sets the in-app mode and persists it; after writing, the root element carries `data-motion="system \| reduce \| full"`                                           |
 
-State lives outside React, so multiple components calling `useMotionPreference` share one store; it persists under the `motion-preference-storage` localStorage key (this site only, never the operating system). On the server and during the first hydration it returns `"system"` with `systemReduced = true`, pausing conservatively; after mount it reads the stored value and the browser's actual preference. Skin CSS uses `data-motion` to tell the in-app `"reduce"` and `"full"` modes apart, and system media rules exclude `data-motion="full"`.
+State lives outside React, so multiple components calling `useMotionPreference` share the same store.
+
+It persists under the `motion-preference-storage` localStorage key, affecting only this site and never the operating system.
+
+On the server and during the first hydration it returns `"system"` with `systemReduced = true`, pausing conservatively; after mount it reads the stored value and the browser's actual preference.
+
+Skin CSS uses `data-motion` to tell the in-app `"reduce"` and `"full"` modes apart, and the system media rules exclude `data-motion="full"`.

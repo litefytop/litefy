@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "prebuild": "pnpm node scripts/copy-registry.js && node scripts/build-page-trees.mjs && node scripts/check-i18n-sync.mjs && node scripts/check-doc-format.mjs",
+    "prebuild": "pnpm node scripts/copy-registry.js && node scripts/sync-sources.mjs && node scripts/build-page-trees.mjs && node scripts/check-i18n-sync.mjs && node scripts/check-doc-format.mjs",
     "build": "react-router build",
     "dev": "react-router dev",
     "lint": "oxlint app packages/cli/src scripts tests",
@@ -14,8 +14,9 @@
     "postinstall": "fumadocs-mdx",
     "cli:build": "pnpm --filter=litefy run build",
     "cli:dev": "pnpm --filter=litefy run dev",
-    "cli:sync": "pnpm --filter=litefy run sync-sources",
+    "cli:sync": "node scripts/sync-sources.mjs",
     "cli:link": "pnpm --filter=litefy exec npm link",
+    "cli:release": "node scripts/release.mjs",
     "cli:publish": "pnpm audit:check && pnpm --filter=litefy publish",
     "preview": "vite preview"
   },

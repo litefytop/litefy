@@ -8,3 +8,9 @@
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://static.cloudflareinsights.com https://*.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://picsum.photos https://*.picsum.photos; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://*.cloudflareinsights.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+# Distribution channel (packages/cli): short TTL only as a bound — Cloudflare
+# Pages purges edge caches on every deployment, so content is never stale
+# beyond it. Served paths mirror repo paths under /r/.
+/r/*
+  Cache-Control: public, max-age=300

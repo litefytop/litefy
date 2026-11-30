@@ -9,7 +9,7 @@ description: A single collapsible panel component with controlled and uncontroll
 
 ## Usage
 
-A single collapsible panel; click the header row to expand or collapse the content.
+A single collapsible panel — click the trigger row to expand or collapse the content.
 
 <ComponentPreview
   name="collapse-basic"
@@ -57,24 +57,26 @@ A single collapsible panel with a built-in trigger and an animated collapsible p
 
 The outer `<div>` container of the panels.
 
-| Prop        | Type                          | Description                      |
-| ----------- | ----------------------------- | -------------------------------- |
-| `className` | `string`                      | Custom styles                    |
-| `...props`  | `React.ComponentProps<"div">` | Supports all native div props    |
+| Prop        | Type                          | Description                   |
+| ----------- | ----------------------------- | ----------------------------- |
+| `className` | `string`                      | Custom styles                 |
+| `...props`  | `React.ComponentProps<"div">` | Supports all native div props |
 
 #### CollapseTrigger
 
 The trigger button; when used standalone, pass `open` and control it yourself via `onClick`.
 
-| Prop        | Type                             | Description                        |
-| ----------- | -------------------------------- | ---------------------------------- |
-| `open`      | `boolean`                        | Drives `aria-expanded`             |
-| `className` | `string`                         | Custom styles                      |
-| `...props`  | `React.ComponentProps<"button">` | Supports all native button props   |
+| Prop        | Type                             | Description                      |
+| ----------- | -------------------------------- | -------------------------------- |
+| `open`      | `boolean`                        | Drives `aria-expanded`           |
+| `className` | `string`                         | Custom styles                    |
+| `...props`  | `React.ComponentProps<"button">` | Supports all native button props |
 
 #### CollapsePanel
 
-The collapsible panel: the outer `<section>` is the animated grid clip layer, `className` / `style` land on it; `classNames.body` / `styles.body` address the inner content container.
+The collapsible panel: the outer `<section>` is the animated grid clip layer, `className` / `style` land on it.
+
+`classNames.body` / `styles.body` address the inner content container.
 
 | Prop         | Type                                                          | Description                                                     |
 | ------------ | ------------------------------------------------------------- | --------------------------------------------------------------- |

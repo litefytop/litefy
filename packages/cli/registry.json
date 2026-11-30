@@ -1,32 +1,32 @@
 {
   "accordion": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/accordion.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/accordion.tsx",
+    "url": "https://litefy.top/r/app/ui/components/accordion.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/accordion.tsx",
     "dependence": [
       "collapse"
     ]
   },
   "animated-content": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/animated-content.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/animated-content.tsx",
+    "url": "https://litefy.top/r/app/ui/components/animated-content.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/animated-content.tsx",
     "dependence": [
       "use-motion-preference"
     ]
   },
   "avatar": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/avatar.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/avatar.tsx",
+    "url": "https://litefy.top/r/app/ui/components/avatar.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/avatar.tsx",
     "dependence": [
       "use-image-status"
     ]
   },
   "banner": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/banner.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/banner.tsx",
+    "url": "https://litefy.top/r/app/ui/components/banner.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/banner.tsx",
     "dependence": [
       "icons",
       "use-motion-preference",
@@ -35,21 +35,21 @@
   },
   "breadcrumb": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/breadcrumb.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/breadcrumb.tsx",
+    "url": "https://litefy.top/r/app/ui/components/breadcrumb.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/breadcrumb.tsx",
     "dependence": [
       "icons"
     ]
   },
   "button": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/button.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/button.tsx"
+    "url": "https://litefy.top/r/app/ui/components/button.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/button.tsx"
   },
   "calendar": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/calendar.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/calendar.tsx",
+    "url": "https://litefy.top/r/app/ui/components/calendar.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/calendar.tsx",
     "dependence": [
       "icons",
       "button",
@@ -59,16 +59,16 @@
   },
   "card-table": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/card-table.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/card-table.tsx",
+    "url": "https://litefy.top/r/app/ui/components/card-table.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/card-table.tsx",
     "dependence": [
       "card"
     ]
   },
   "cascader": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/cascader.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/cascader.tsx",
+    "url": "https://litefy.top/r/app/ui/components/cascader.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/cascader.tsx",
     "dependence": [
       "icons",
       "list",
@@ -77,13 +77,13 @@
   },
   "chart-legend": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/chart-legend.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/chart-legend.tsx"
+    "url": "https://litefy.top/r/app/ui/components/chart-legend.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/chart-legend.tsx"
   },
   "chart": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/chart.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/chart.tsx",
+    "url": "https://litefy.top/r/app/ui/components/chart.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/chart.tsx",
     "dependence": [
       "chart-kit",
       "chart-paint",
@@ -93,8 +93,8 @@
   },
   "chat": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/chat.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/chat.tsx",
+    "url": "https://litefy.top/r/app/ui/components/chat.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/chat.tsx",
     "dependence": [
       "icons",
       "button"
@@ -102,8 +102,8 @@
   },
   "checkbox-card": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/checkbox-card.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/checkbox-card.tsx",
+    "url": "https://litefy.top/r/app/ui/components/checkbox-card.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/checkbox-card.tsx",
     "dependence": [
       "checkbox",
       "card"
@@ -111,8 +111,8 @@
   },
   "checkbox": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/checkbox.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/checkbox.tsx",
+    "url": "https://litefy.top/r/app/ui/components/checkbox.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/checkbox.tsx",
     "dependence": [
       "icons",
       "form"
@@ -120,21 +120,21 @@
   },
   "chip-group": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/chip-group.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/chip-group.tsx"
+    "url": "https://litefy.top/r/app/ui/components/chip-group.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/chip-group.tsx"
   },
   "collapse": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/collapse.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/collapse.tsx",
+    "url": "https://litefy.top/r/app/ui/components/collapse.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/collapse.tsx",
     "dependence": [
       "icons"
     ]
   },
   "combobox": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/combobox.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/combobox.tsx",
+    "url": "https://litefy.top/r/app/ui/components/combobox.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/combobox.tsx",
     "dependence": [
       "list",
       "picker",
@@ -146,8 +146,8 @@
   },
   "command": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/command.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/command.tsx",
+    "url": "https://litefy.top/r/app/ui/components/command.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/command.tsx",
     "dependence": [
       "icons",
       "button",
@@ -160,8 +160,8 @@
   },
   "context-menu": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/context-menu.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/context-menu.tsx",
+    "url": "https://litefy.top/r/app/ui/components/context-menu.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/context-menu.tsx",
     "dependence": [
       "menu",
       "popover"
@@ -169,16 +169,16 @@
   },
   "count-up": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/count-up.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/count-up.tsx",
+    "url": "https://litefy.top/r/app/ui/components/count-up.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/count-up.tsx",
     "dependence": [
       "use-motion-preference"
     ]
   },
   "date-picker": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/date-picker.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/date-picker.tsx",
+    "url": "https://litefy.top/r/app/ui/components/date-picker.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/date-picker.tsx",
     "dependence": [
       "icons",
       "calendar",
@@ -189,8 +189,8 @@
   },
   "date-range-picker": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/date-range-picker.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/date-range-picker.tsx",
+    "url": "https://litefy.top/r/app/ui/components/date-range-picker.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/date-range-picker.tsx",
     "dependence": [
       "icons",
       "calendar",
@@ -203,8 +203,8 @@
   },
   "details": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/details.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/details.tsx",
+    "url": "https://litefy.top/r/app/ui/components/details.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/details.tsx",
     "dependence": [
       "icons",
       "collapse"
@@ -212,8 +212,8 @@
   },
   "dialog": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/dialog.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/dialog.tsx",
+    "url": "https://litefy.top/r/app/ui/components/dialog.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/dialog.tsx",
     "dependence": [
       "icons",
       "trap-tab-key",
@@ -222,8 +222,8 @@
   },
   "donut": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/donut.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/donut.tsx",
+    "url": "https://litefy.top/r/app/ui/components/donut.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/donut.tsx",
     "dependence": [
       "use-chart-palette",
       "chart-kit",
@@ -232,8 +232,8 @@
   },
   "drawer": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/drawer.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/drawer.tsx",
+    "url": "https://litefy.top/r/app/ui/components/drawer.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/drawer.tsx",
     "dependence": [
       "trap-tab-key",
       "scheme-duration"
@@ -241,8 +241,8 @@
   },
   "dropdown-menu": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/dropdown-menu.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/dropdown-menu.tsx",
+    "url": "https://litefy.top/r/app/ui/components/dropdown-menu.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/dropdown-menu.tsx",
     "dependence": [
       "menu",
       "cn",
@@ -251,16 +251,16 @@
   },
   "field": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/field.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/field.tsx",
+    "url": "https://litefy.top/r/app/ui/components/field.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/field.tsx",
     "dependence": [
       "form"
     ]
   },
   "filter-combobox": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/filter-combobox.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/filter-combobox.tsx",
+    "url": "https://litefy.top/r/app/ui/components/filter-combobox.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/filter-combobox.tsx",
     "dependence": [
       "icons",
       "button",
@@ -273,8 +273,8 @@
   },
   "floating-toc": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/floating-toc.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/floating-toc.tsx",
+    "url": "https://litefy.top/r/app/ui/components/floating-toc.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/floating-toc.tsx",
     "dependence": [
       "popover",
       "floating-position"
@@ -282,8 +282,8 @@
   },
   "form": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/form.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/form.tsx",
+    "url": "https://litefy.top/r/app/ui/components/form.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/form.tsx",
     "dependence": [
       "button",
       "icons",
@@ -292,59 +292,59 @@
   },
   "group": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/group.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/group.tsx"
+    "url": "https://litefy.top/r/app/ui/components/group.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/group.tsx"
   },
   "icons": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/icons.tsx",
+    "url": "https://litefy.top/r/app/ui/components/icons.tsx",
     "barrel": false
   },
   "image": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/image.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/image.tsx",
+    "url": "https://litefy.top/r/app/ui/components/image.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/image.tsx",
     "dependence": [
       "use-image-status"
     ]
   },
   "input-otp": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/input-otp.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/input-otp.tsx"
+    "url": "https://litefy.top/r/app/ui/components/input-otp.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/input-otp.tsx"
   },
   "input": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/input.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/input.tsx",
+    "url": "https://litefy.top/r/app/ui/components/input.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/input.tsx",
     "dependence": [
       "field"
     ]
   },
   "lattice-loader": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/lattice-loader.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/lattice-loader.tsx",
+    "url": "https://litefy.top/r/app/ui/components/lattice-loader.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/lattice-loader.tsx",
     "dependence": [
       "icons"
     ]
   },
   "list": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/list.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/list.tsx",
+    "url": "https://litefy.top/r/app/ui/components/list.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/list.tsx",
     "dependence": [
       "cn"
     ]
   },
   "masonry": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/masonry.tsx"
+    "url": "https://litefy.top/r/app/ui/components/masonry.tsx"
   },
   "menu": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/menu.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/menu.tsx",
+    "url": "https://litefy.top/r/app/ui/components/menu.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/menu.tsx",
     "dependence": [
       "icons",
       "floating-position",
@@ -354,21 +354,21 @@
   },
   "meter": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/meter.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/meter.tsx"
+    "url": "https://litefy.top/r/app/ui/components/meter.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/meter.tsx"
   },
   "metergroup": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/metergroup.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/metergroup.tsx",
+    "url": "https://litefy.top/r/app/ui/components/metergroup.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/metergroup.tsx",
     "dependence": [
       "use-chart-palette"
     ]
   },
   "multi-select": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/multi-select.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/multi-select.tsx",
+    "url": "https://litefy.top/r/app/ui/components/multi-select.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/multi-select.tsx",
     "dependence": [
       "icons",
       "popover",
@@ -379,8 +379,8 @@
   },
   "nav-bar": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/nav-bar.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/nav-bar.tsx",
+    "url": "https://litefy.top/r/app/ui/components/nav-bar.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/nav-bar.tsx",
     "dependence": [
       "button",
       "icons",
@@ -390,8 +390,8 @@
   },
   "number-field": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/number-field.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/number.tsx",
+    "url": "https://litefy.top/r/app/ui/components/number-field.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/number.tsx",
     "dependence": [
       "icons",
       "input",
@@ -401,15 +401,15 @@
   },
   "pager": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/pager.tsx",
+    "url": "https://litefy.top/r/app/ui/components/pager.tsx",
     "dependence": [
       "scheme-duration"
     ]
   },
   "pagination": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/pagination.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/pagination.tsx",
+    "url": "https://litefy.top/r/app/ui/components/pagination.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/pagination.tsx",
     "dependence": [
       "icons",
       "button",
@@ -418,8 +418,8 @@
   },
   "password": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/password.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/password.tsx",
+    "url": "https://litefy.top/r/app/ui/components/password.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/password.tsx",
     "dependence": [
       "icons",
       "field",
@@ -428,8 +428,8 @@
   },
   "picker": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/picker.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/picker.tsx",
+    "url": "https://litefy.top/r/app/ui/components/picker.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/picker.tsx",
     "dependence": [
       "use-floating-panel",
       "floating-position"
@@ -437,8 +437,8 @@
   },
   "popover": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/popover.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/popover.tsx",
+    "url": "https://litefy.top/r/app/ui/components/popover.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/popover.tsx",
     "dependence": [
       "button",
       "use-floating-panel",
@@ -447,8 +447,8 @@
   },
   "preview-card": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/preview-card.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/preview-card.tsx",
+    "url": "https://litefy.top/r/app/ui/components/preview-card.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/preview-card.tsx",
     "dependence": [
       "image",
       "tooltip",
@@ -457,13 +457,13 @@
   },
   "progress": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/progress.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/progress.tsx"
+    "url": "https://litefy.top/r/app/ui/components/progress.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/progress.tsx"
   },
   "radar": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/radar.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/radar.tsx",
+    "url": "https://litefy.top/r/app/ui/components/radar.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/radar.tsx",
     "dependence": [
       "use-chart-palette",
       "chart-kit",
@@ -472,8 +472,8 @@
   },
   "radio-card": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/radio-card.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/radio-card.tsx",
+    "url": "https://litefy.top/r/app/ui/components/radio-card.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/radio-card.tsx",
     "dependence": [
       "radio",
       "card"
@@ -481,24 +481,24 @@
   },
   "radio": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/radio.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/radio.tsx",
+    "url": "https://litefy.top/r/app/ui/components/radio.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/radio.tsx",
     "dependence": [
       "form"
     ]
   },
   "segment": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/segment.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/segment.tsx",
+    "url": "https://litefy.top/r/app/ui/components/segment.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/segment.tsx",
     "dependence": [
       "button"
     ]
   },
   "select": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/select.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/select.tsx",
+    "url": "https://litefy.top/r/app/ui/components/select.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/select.tsx",
     "dependence": [
       "icons",
       "use-floating-panel",
@@ -509,34 +509,34 @@
   },
   "separator": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/separator.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/separator.tsx"
+    "url": "https://litefy.top/r/app/ui/components/separator.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/separator.tsx"
   },
   "sidebar": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/sidebar.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/sidebar.tsx"
+    "url": "https://litefy.top/r/app/ui/components/sidebar.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/sidebar.tsx"
   },
   "slider": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/slider.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/slider.tsx",
+    "url": "https://litefy.top/r/app/ui/components/slider.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/slider.tsx",
     "dependence": [
       "cn"
     ]
   },
   "sparkline": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/sparkline.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/sparkline.tsx",
+    "url": "https://litefy.top/r/app/ui/components/sparkline.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/sparkline.tsx",
     "dependence": [
       "chart-kit"
     ]
   },
   "steps": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/steps.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/steps.tsx",
+    "url": "https://litefy.top/r/app/ui/components/steps.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/steps.tsx",
     "dependence": [
       "icons",
       "cn"
@@ -544,8 +544,8 @@
   },
   "swipe-actions": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/swipe-actions.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/swipe-actions.tsx",
+    "url": "https://litefy.top/r/app/ui/components/swipe-actions.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/swipe-actions.tsx",
     "dependence": [
       "icons",
       "use-motion-preference"
@@ -553,13 +553,13 @@
   },
   "switch": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/switch.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/switch.tsx"
+    "url": "https://litefy.top/r/app/ui/components/switch.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/switch.tsx"
   },
   "table": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/table.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/table.tsx",
+    "url": "https://litefy.top/r/app/ui/components/table.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/table.tsx",
     "dependence": [
       "icons",
       "checkbox",
@@ -568,8 +568,8 @@
   },
   "tabs": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/tabs.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/tabs.tsx",
+    "url": "https://litefy.top/r/app/ui/components/tabs.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/tabs.tsx",
     "dependence": [
       "icons",
       "cn"
@@ -577,8 +577,8 @@
   },
   "thought-line": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/thought-line.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/thought-line.tsx",
+    "url": "https://litefy.top/r/app/ui/components/thought-line.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/thought-line.tsx",
     "dependence": [
       "icons",
       "lattice-loader"
@@ -586,13 +586,13 @@
   },
   "timeline": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/timeline.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/timeline.tsx"
+    "url": "https://litefy.top/r/app/ui/components/timeline.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/timeline.tsx"
   },
   "toast": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/toast.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/toast.tsx",
+    "url": "https://litefy.top/r/app/ui/components/toast.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/toast.tsx",
     "dependence": [
       "icons",
       "use-spin",
@@ -601,8 +601,8 @@
   },
   "toc": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/toc.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/toc.tsx",
+    "url": "https://litefy.top/r/app/ui/components/toc.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/toc.tsx",
     "dependence": [
       "icons",
       "popover",
@@ -611,21 +611,21 @@
   },
   "toggle": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/toggle.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/toggle.tsx"
+    "url": "https://litefy.top/r/app/ui/components/toggle.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/toggle.tsx"
   },
   "tooltip": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/tooltip.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/tooltip.tsx",
+    "url": "https://litefy.top/r/app/ui/components/tooltip.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/tooltip.tsx",
     "dependence": [
       "floating-position"
     ]
   },
   "transfer": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/transfer.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/transfer.tsx",
+    "url": "https://litefy.top/r/app/ui/components/transfer.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/transfer.tsx",
     "dependence": [
       "icons",
       "button",
@@ -635,8 +635,8 @@
   },
   "tree": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/tree.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/tree.tsx",
+    "url": "https://litefy.top/r/app/ui/components/tree.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/tree.tsx",
     "dependence": [
       "icons",
       "cn"
@@ -644,167 +644,167 @@
   },
   "upload": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/upload.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/upload.tsx"
+    "url": "https://litefy.top/r/app/ui/components/upload.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/upload.tsx"
   },
   "watermark": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/watermark.tsx",
-    "skin": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/watermark.tsx"
+    "url": "https://litefy.top/r/app/ui/components/watermark.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/watermark.tsx"
   },
   "chart-kit": {
     "type": "util",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/chart-kit.ts"
+    "url": "https://litefy.top/r/app/ui/utils/chart-kit.ts"
   },
   "chart-paint": {
     "type": "util",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/chart-paint.ts",
+    "url": "https://litefy.top/r/app/ui/utils/chart-paint.ts",
     "dependence": [
       "chart-kit"
     ]
   },
   "cn": {
     "type": "util",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/cn.ts",
+    "url": "https://litefy.top/r/app/ui/utils/cn.ts",
     "dependencies": [
       "cn"
     ]
   },
   "combobox-query": {
     "type": "util",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/combobox-query.ts",
+    "url": "https://litefy.top/r/app/ui/utils/combobox-query.ts",
     "dependence": [
       "filter-query"
     ]
   },
   "date-math": {
     "type": "util",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/date-math.ts"
+    "url": "https://litefy.top/r/app/ui/utils/date-math.ts"
   },
   "extract-image-files": {
     "type": "util",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/extract-image-files.ts"
+    "url": "https://litefy.top/r/app/ui/utils/extract-image-files.ts"
   },
   "filter-query": {
     "type": "util",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/filter-query.ts"
+    "url": "https://litefy.top/r/app/ui/utils/filter-query.ts"
   },
   "floating-position": {
     "type": "util",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/floating-position.ts"
+    "url": "https://litefy.top/r/app/ui/utils/floating-position.ts"
   },
   "is-icon-only": {
     "type": "util",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/is-icon-only.ts"
+    "url": "https://litefy.top/r/app/ui/utils/is-icon-only.ts"
   },
   "scheme-duration": {
     "type": "util",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/scheme-duration.ts"
+    "url": "https://litefy.top/r/app/ui/utils/scheme-duration.ts"
   },
   "trap-tab-key": {
     "type": "util",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/trap-tab-key.ts"
+    "url": "https://litefy.top/r/app/ui/utils/trap-tab-key.ts"
   },
   "use-chart-palette": {
     "type": "hook",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/use-chart-palette.ts"
+    "url": "https://litefy.top/r/app/ui/utils/use-chart-palette.ts"
   },
   "use-combobox": {
     "type": "hook",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/use-combobox.ts"
+    "url": "https://litefy.top/r/app/ui/utils/use-combobox.ts"
   },
   "use-drag": {
     "type": "hook",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/use-drag.ts"
+    "url": "https://litefy.top/r/app/ui/utils/use-drag.ts"
   },
   "use-floating-panel": {
     "type": "hook",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/use-floating-panel.ts",
+    "url": "https://litefy.top/r/app/ui/utils/use-floating-panel.ts",
     "dependence": [
       "floating-position"
     ]
   },
   "use-image-status": {
     "type": "hook",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/use-image-status.ts"
+    "url": "https://litefy.top/r/app/ui/utils/use-image-status.ts"
   },
   "use-load-more": {
     "type": "hook",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/use-load-more.ts"
+    "url": "https://litefy.top/r/app/ui/utils/use-load-more.ts"
   },
   "use-motion-preference": {
     "type": "hook",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/use-motion-preference.ts"
+    "url": "https://litefy.top/r/app/ui/utils/use-motion-preference.ts"
   },
   "use-pagination": {
     "type": "hook",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/use-pagination.ts"
+    "url": "https://litefy.top/r/app/ui/utils/use-pagination.ts"
   },
   "use-panel-focus": {
     "type": "hook",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/use-panel-focus.ts"
+    "url": "https://litefy.top/r/app/ui/utils/use-panel-focus.ts"
   },
   "use-reduced-motion": {
     "type": "hook",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/use-reduced-motion.ts"
+    "url": "https://litefy.top/r/app/ui/utils/use-reduced-motion.ts"
   },
   "use-remote-pagination": {
     "type": "hook",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/use-remote-pagination.ts"
+    "url": "https://litefy.top/r/app/ui/utils/use-remote-pagination.ts"
   },
   "use-remote-sort": {
     "type": "hook",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/use-remote-sort.ts"
+    "url": "https://litefy.top/r/app/ui/utils/use-remote-sort.ts"
   },
   "use-scroll-spy": {
     "type": "hook",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/use-scroll-spy.ts"
+    "url": "https://litefy.top/r/app/ui/utils/use-scroll-spy.ts"
   },
   "use-spin": {
     "type": "hook",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/use-spin.ts",
+    "url": "https://litefy.top/r/app/ui/utils/use-spin.ts",
     "dependence": [
       "use-motion-preference"
     ]
   },
   "use-theme": {
     "type": "hook",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/use-theme.ts"
+    "url": "https://litefy.top/r/app/ui/utils/use-theme.ts"
   },
   "use-upload-monitor": {
     "type": "hook",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/use-upload-monitor.ts"
+    "url": "https://litefy.top/r/app/ui/utils/use-upload-monitor.ts"
   },
   "use-virtual-scroll": {
     "type": "hook",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/use-virtual-scroll.ts"
+    "url": "https://litefy.top/r/app/ui/utils/use-virtual-scroll.ts"
   },
   "badge": {
     "type": "skin",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/badge.tsx"
+    "url": "https://litefy.top/r/app/ui/skins/badge.tsx"
   },
   "callout": {
     "type": "skin",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/callout.tsx"
+    "url": "https://litefy.top/r/app/ui/skins/callout.tsx"
   },
   "card": {
     "type": "skin",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/card.tsx"
+    "url": "https://litefy.top/r/app/ui/skins/card.tsx"
   },
   "color-swatch": {
     "type": "skin",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/color-swatch.tsx",
+    "url": "https://litefy.top/r/app/ui/skins/color-swatch.tsx",
     "dependence": [
       "segment"
     ]
   },
   "paper": {
     "type": "skin",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/paper.tsx"
+    "url": "https://litefy.top/r/app/ui/skins/paper.tsx"
   },
   "icons/phosphor": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/packages/cli/adapters/icons-phosphor.tsx",
+    "url": "https://litefy.top/r/packages/cli/adapters/icons-phosphor.tsx",
     "installAs": "icons.tsx",
     "barrel": false,
     "dependencies": [
@@ -813,7 +813,7 @@
   },
   "icons/tabler": {
     "type": "component",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/packages/cli/adapters/icons-tabler.tsx",
+    "url": "https://litefy.top/r/packages/cli/adapters/icons-tabler.tsx",
     "installAs": "icons.tsx",
     "barrel": false,
     "dependencies": [
@@ -822,67 +822,141 @@
   },
   "style/flat-minimal/base": {
     "type": "css",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/flat-minimal/index.css",
+    "url": "https://litefy.top/r/app/ui/schemes/flat-minimal/index.css",
     "files": [
-      "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/flat-minimal/index.css"
+      "https://litefy.top/r/app/ui/schemes/flat-minimal/index.css"
     ]
   },
   "style/flat-minimal/preset": {
     "type": "css",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/flat-minimal/index.css",
+    "url": "https://litefy.top/r/app/ui/schemes/flat-minimal/index.css",
     "files": [
-      "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/flat-minimal/index.css"
+      "https://litefy.top/r/app/ui/schemes/flat-minimal/index.css"
     ]
   },
   "style/minimal/base": {
     "type": "css",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/minimal/index.css",
+    "url": "https://litefy.top/r/app/ui/schemes/minimal/index.css",
     "files": [
-      "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/minimal/index.css"
+      "https://litefy.top/r/app/ui/schemes/minimal/index.css"
     ]
   },
   "style/minimal/preset": {
     "type": "css",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/minimal/index.css",
+    "url": "https://litefy.top/r/app/ui/schemes/minimal/index.css",
     "files": [
-      "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/minimal/index.css"
+      "https://litefy.top/r/app/ui/schemes/minimal/index.css"
     ]
   },
   "style/neo-brutalist/base": {
     "type": "css",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/neo-brutalist/index.css",
+    "url": "https://litefy.top/r/app/ui/schemes/neo-brutalist/index.css",
     "files": [
-      "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/neo-brutalist/index.css"
+      "https://litefy.top/r/app/ui/schemes/neo-brutalist/index.css"
     ]
   },
   "style/neo-brutalist/preset": {
     "type": "css",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/neo-brutalist/index.css",
+    "url": "https://litefy.top/r/app/ui/schemes/neo-brutalist/index.css",
     "files": [
-      "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/neo-brutalist/index.css"
+      "https://litefy.top/r/app/ui/schemes/neo-brutalist/index.css"
     ]
   },
   "style/neon-gradient/base": {
     "type": "css",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/neon-gradient/index.css",
+    "url": "https://litefy.top/r/app/ui/schemes/neon-gradient/index.css",
     "files": [
-      "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/neon-gradient/index.css"
+      "https://litefy.top/r/app/ui/schemes/neon-gradient/index.css"
     ]
   },
   "style/neon-gradient/preset": {
     "type": "css",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/neon-gradient/index.css",
+    "url": "https://litefy.top/r/app/ui/schemes/neon-gradient/index.css",
     "files": [
-      "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/neon-gradient/index.css"
+      "https://litefy.top/r/app/ui/schemes/neon-gradient/index.css"
     ]
   },
   "ai/skill": {
     "type": "asset",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/packages/cli/skill/SKILL.md",
+    "url": "https://litefy.top/r/packages/cli/skill/SKILL.md",
     "installAs": "SKILL.md"
+  },
+  "ai/usage": {
+    "type": "asset",
+    "url": "https://litefy.top/r/packages/cli/skill/usage.md",
+    "installAs": "usage.md"
   },
   "ai/changelog": {
     "type": "asset",
-    "url": "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/packages/cli/CHANGELOG.md"
+    "url": "https://litefy.top/r/packages/cli/CHANGELOG.md"
+  },
+  "templates/confirm-delete": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/confirm-delete/demo.tsx",
+    "installAs": "confirm-delete.tsx",
+    "dependence": [
+      "button",
+      "dialog"
+    ]
+  },
+  "templates/data-table": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/data-table/demo.tsx",
+    "installAs": "data-table.tsx",
+    "dependence": [
+      "use-pagination",
+      "button",
+      "input",
+      "pagination",
+      "table"
+    ]
+  },
+  "templates/login": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/login/demo.tsx",
+    "installAs": "login.tsx",
+    "dependence": [
+      "button",
+      "form",
+      "input",
+      "password"
+    ]
+  },
+  "templates/settings": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/settings/demo.tsx",
+    "installAs": "settings.tsx",
+    "dependence": [
+      "use-theme",
+      "input",
+      "segment",
+      "select",
+      "slider",
+      "switch"
+    ]
+  },
+  "templates/settings-dialog": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/settings-dialog/demo.tsx",
+    "installAs": "settings-dialog.tsx",
+    "dependence": [
+      "button",
+      "dialog",
+      "input",
+      "select",
+      "switch",
+      "cn"
+    ]
+  },
+  "templates/settings-panels": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/settings-panels/demo.tsx",
+    "installAs": "settings-panels.tsx",
+    "dependence": [
+      "input",
+      "select",
+      "switch",
+      "cn"
+    ]
   }
 }

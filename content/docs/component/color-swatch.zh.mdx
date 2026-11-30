@@ -17,7 +17,9 @@ description: 单选色样组——24px 色点、流式换行，颜色作为运�
 
 ### 禁用
 
-组级 `disabled` 与每个色样的 `disabled` 独立配置，最终按“任一为真”原生禁用该按钮；禁用色样使用 `bg-disabled`、`--color-disabled` 与 `cursor-not-allowed`，方向键跳过。
+组级与每个色样的 `disabled` 独立配置，按“任一为真”原生禁用按钮，方向键跳过。
+
+禁用色样用 `bg-disabled`、`--color-disabled` 与 `cursor-not-allowed`。
 
 <ComponentPreview name="color-swatch-disabled" />
 
@@ -34,7 +36,9 @@ description: 单选色样组——24px 色点、流式换行，颜色作为运�
 | `disabled`      | `boolean`                                                 | 禁用整组                                       |
 | `className`     | `string`                                                  | 容器自定义类名                                    |
 
-`options.attrs` 是逐项 data-* 属性通道——锚定某个选项到固定的 ramp 档（如 `data-brand="default"`），让它的预览不随当前选择漂移；其中 `title` 可按项覆盖默认悬停名。
+`options.attrs` 是逐项 data-* 属性通道——锚定某个选项到固定的 ramp 档（如 `data-brand="default"`），让它的预览不随当前选择漂移。
+
+其中 `title` 可按项覆盖默认悬停名。
 
 ## 键盘交互
 

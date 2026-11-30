@@ -21,7 +21,15 @@ description: 基于原生 Popover API 与内置 JS 定位引擎的按钮触发�
 
 #### Popover
 
-渲染一个原生触发按钮（`type="button"`、`aria-expanded`、`aria-haspopup`）加浮动面板，由内置 JS 定位引擎定位。`aria-haspopup` 默认为 `menu`；要声明面板的真实类型，直接把原生属性写在 `Popover` 上即可（如 `aria-haspopup="dialog"`，只读展示面板写 `"false"`）——它不是 prop，你写的值优先。纯图标的 `trigger`（只有一个元素）会被自动识别：触发器经由 `Button` 渲染，因此发出 `data-pure-icon`。直接传图标节点并给它 `aria-label`，外面不要再包一层元素。
+渲染原生触发按钮（`type="button"`、`aria-expanded`、`aria-haspopup`）加浮动面板，由内置 JS 定位引擎定位。
+
+`aria-haspopup` 默认为 `menu`，它不是 prop——把原生属性直接写在 `Popover` 上即可声明面板真实类型。
+
+例如 `aria-haspopup="dialog"`，只读面板写 `"false"`；你写的值优先。
+
+纯图标的 `trigger`（只有一个元素）会被自动识别：触发器经由 `Button` 渲染，因此发出 `data-pure-icon`。
+
+直接传图标节点并给它 `aria-label`，外面不要再包一层元素。
 
 | 属性             | 类型                                                                                | 描述                                                                         |
 | :------------- | :-------------------------------------------------------------------------------- | :------------------------------------------------------------------------- |
@@ -43,7 +51,9 @@ description: 基于原生 Popover API 与内置 JS 定位引擎的按钮触发�
 
 #### usePopoverTrigger
 
-将自定义触发元素与面板接入 popover 状态；把 `triggerProps` 展开到触发元素上（自带 `data-anchor-name` 属性），再把返回的 `anchorName` 传给 `PopoverContent` 的 `anchorName` 属性即可对齐。
+将自定义触发元素与面板接入 popover 状态：把 `triggerProps` 展开到触发元素上（自带 `data-anchor-name` 属性）。
+
+再把返回的 `anchorName` 传给 `PopoverContent` 的 `anchorName` 属性即可对齐。
 
 选项（`UsePopoverTriggerOptions`）：
 
@@ -72,7 +82,11 @@ description: 基于原生 Popover API 与内置 JS 定位引擎的按钮触发�
 
 #### PopoverContent
 
-浮动面板：`popover="manual"` 的 div，把定位结果写成 `data-float-*`（`anchor`、`x`、`y`、`side`、`align`、`gap`、`match-width`）；消费者的 `onKeyDown` 与内置 `Escape` 处理组合调用——`preventDefault()` 可跳过内置行为。
+浮动面板：`popover="manual"` 的 div，把定位结果写成 `data-float-*`。
+
+取值：`anchor`、`x`、`y`、`side`、`align`、`gap`、`match-width`。
+
+消费者的 `onKeyDown` 与内置 `Escape` 处理组合调用——`preventDefault()` 可跳过内置行为。
 
 | 属性             | 类型                                     | 描述                                                                          |
 | :------------- | :------------------------------------- | :-------------------------------------------------------------------------- |

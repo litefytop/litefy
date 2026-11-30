@@ -9,7 +9,7 @@ description: A numeric input — bare usage renders a plain input (with addon sl
 
 ## Usage
 
-Bare usage renders a plain numeric input; the keyboard and the wheel while focused step as well. The `prefix` / `suffix` addon slots hold currency symbols, units, etc. (same as Input).
+Bare usage is a plain numeric input with keyboard and focused-wheel stepping; `prefix` / `suffix` slots hold currency symbols or units (same as Input); `null` or an empty string renders nothing.
 
 <ComponentPreview name="number-field-basic" />
 
@@ -21,7 +21,9 @@ Bare usage renders a plain numeric input; the keyboard and the wheel while focus
 
 ### Field mode
 
-Passing any of `label` / `description` / `validate` assembles a full field: `labelLayout` supports above (`vertical`, the default) and on the same row (`horizontal`).
+Passing any of `label` / `description` / `validate` assembles a full field.
+
+`labelLayout` supports above (`vertical`, the default) and on the same row (`horizontal`).
 
 <ComponentPreview name="number-field-field" />
 
@@ -88,9 +90,11 @@ The bare inner input. For a fully custom panel, put `NumberRoot` in a plain `div
 
 ### Width
 
-The cell stepper shell is always a nominal 3-cell width plus 1px of inner padding and border (the two stepper buttons and the value area take one cell each, fixed by each scheme's `--width-control` token — 136px in the default scheme, constant on every platform): the value area uses `w-control` and matches the stepper buttons in width, with no runtime width calculation, so the width never changes while typing or stepping; bare usage and field mode take the field lane (`w-full min-w-0 max-w-[20rem]`) and the value area stretches left-aligned; overflowing content (thousands separators, a larger `max`) scrolls horizontally inside the value area — widen it yourself via `classNames.root` (e.g. `w-22`) when you need a wider value area.
+- The cell stepper shell is always a nominal 3-cell width plus frame padding and border — the two stepper buttons and the value area take one cell each, fixed by each scheme's `--width-control` token (136px in the default scheme, constant on every platform); the value area uses `w-control`, matches the stepper buttons in width and stays centered — no runtime width calculation, so the width never changes while typing or stepping.
+- Bare usage and field mode take the field lane (`w-full min-w-0 max-w-[20rem]`), with the value area stretching left-aligned.
+- Overflowing content (thousands separators, a larger `max`) scrolls horizontally inside the value area; widen it yourself via `classNames.root` (e.g. `w-22`) when you need a wider value area.
 
-## Keyboard Interactions
+## Interactions
 
 | Key | Description |
 | --- | --- |

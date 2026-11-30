@@ -19,7 +19,9 @@ description: 命令式唤起的上下文菜单，桌面右键、触屏长按与 
 
 ### ContextMenuHost
 
-`ContextMenu.open()` 激活期间渲染浮动菜单面板；在应用根挂载一次即可——没有菜单打开时它不渲染任何内容。它不接受任何属性；面板按 `ContextMenu.open()` 传入的 `x` / `y` 坐标点锚定（[浮动定位](/zh/docs/utils/use-floating-panel)）。
+`ContextMenu.open()` 激活期间渲染浮动菜单面板；在应用根挂载一次即可，没有菜单打开时它不渲染任何内容。
+
+它不接受任何属性；面板按 `ContextMenu.open()` 传入的 `x` / `y` 坐标点锚定（[浮动定位](/zh/docs/utils/use-floating-panel)）。
 
 ### 静态方法
 
@@ -52,7 +54,15 @@ ContextMenu.dismiss(): void
 
 ### useContextMenuTrigger
 
-把三条触发通路绑成一个 props 集合，展开到触发元素上即可：桌面右键与 Shift+F10 即时打开；触屏按住 500ms 打开（移动超 10px、抬手或滚动取消），打开后吞掉本次点击，菜单关闭不会落一次点击。返回的 `style` 自带 `WebkitTouchCallout: none` 与 `user-select: none`——压掉 iOS 长按的系统callout与选字，代价是触发区内文本不可长按选择。
+把三条触发通路绑成一个 props 集合，展开到触发元素上即可。
+
+桌面右键与 Shift+F10 即时打开；触屏按住 500ms 打开（移动超 10px、抬手或滚动取消）。
+
+打开后吞掉本次点击，菜单关闭不会落一次点击。
+
+返回的 `style` 自带 `WebkitTouchCallout: none` 与 `user-select: none`——压掉 iOS 长按的系统callout与选字。
+
+代价是触发区内文本不可长按选择。
 
 | 选项           | 类型                                  | 描述                             |
 | :----------- | :---------------------------------- | :----------------------------- |

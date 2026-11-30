@@ -15,13 +15,19 @@ A data-driven table: pass `data` and `columns`; `sortable: true` enables sorting
 
 ### Remote sorting
 
-Pass controlled `sort` + `onSortChange` to enter remote mode, delegating sorting to your database; pair with [useRemoteSort](/en/docs/utils/use-remote-sort) to manage the state.
+Pass controlled `sort` + `onSortChange` to enter remote mode, delegating sorting to your database.
+
+Pair with [useRemoteSort](/en/docs/utils/use-remote-sort) to manage the state.
 
 <ComponentPreview name="table-remote" />
 
 ### Row selection
 
-`selectable` enables row selection: the first column is a square checkbox column as wide as the row height (44px), plus a tri-state select-all for the page; the selection key comes from `rowKey`, and selections persist across pages. Clicking anywhere in a row also toggles it (clicks on checkboxes, links, buttons and other interactive elements are excluded); the checkbox remains the keyboard path. The table never renders a second row — echo the count and actions (e.g. `3 selected` + a clear button) in the [Pagination](/en/docs/component/pagination) `summary` slot placed under the table.
+`selectable` enables row selection: the first column is a square checkbox column as wide as the row height (44px), plus a tri-state select-all for the page; the selection key comes from `rowKey`, and selections persist across pages.
+
+Clicking anywhere in a row also toggles it (clicks on checkboxes, links, buttons and other interactive elements are excluded); the checkbox remains the keyboard path.
+
+The table never renders a second row — echo the count and actions (e.g. `3 selected` + a clear button) in the [Pagination](/en/docs/component/pagination) `summary` slot placed under the table.
 
 <ComponentPreview name="table-selectable" />
 
@@ -33,25 +39,43 @@ Pass controlled `sort` + `onSortChange` to enter remote mode, delegating sorting
 
 ### Virtual scrolling
 
-`virtual` renders only the visible window for large datasets; `rowHeight` must match the rendered row stride (defaults to `45`: the 44px control-height row plus the 1px divider). Rows must stay single-line — wrapped content changes the row height and desynchronizes the window. Scrolling happens inside the body — x-axis scrolling lives on the root, the body scrolls y only and owns the scrollbar; the scrollbar look is defined globally by the loaded scheme and is always visible, components never touch it.
+`virtual` renders only the visible window for large datasets; `rowHeight` must match the rendered row stride (defaults to `45`: the 44px control-height row plus the 1px divider).
+
+Rows must stay single-line — wrapped content changes the row height and desynchronizes the window.
+
+Scrolling happens inside the body — x-axis scrolling lives on the root, the body scrolls y only and owns the scrollbar; the scrollbar look is defined globally by the loaded scheme and is always visible, components never touch it.
 
 <ComponentPreview name="table-virtual" />
 
 ### Column dragging
 
-`columnDrag` makes headers draggable to reorder columns; the selection column stays first and is never dragged. Pointer: drag a header onto another. Keyboard: focus the handle button, press `Enter` to pick up, move with the arrow keys, `Enter` to drop, `Escape` to cancel. Order is controlled via `columnOrder` + `onColumnsChange`, or uncontrolled via `defaultColumnOrder`; keys missing from the order keep their original relative order at the tail.
+`columnDrag` makes headers draggable to reorder columns; the selection column stays first and is never dragged.
+
+Pointer: drag a header onto another. Keyboard: focus the handle button, press `Enter` to pick up, move with the arrow keys, `Enter` to drop, `Escape` to cancel.
+
+Order is controlled via `columnOrder` + `onColumnsChange`, or uncontrolled via `defaultColumnOrder`; keys missing from the order keep their original relative order at the tail.
 
 <ComponentPreview name="table-column-drag" />
 
 ### Cell text collapse
 
-Columns with `collapse: true` collapse their cell content to a single ellipsized line with a native `title` tooltip (shown only while truncated); clicking fully expands the content and it does not collapse back. The first render never shifts layout; expanding changes the row height, which conflicts with the fixed-height constraint of `virtual` — do not enable it on expandable rows in virtual tables. Customize the collapsed cell via `classNames.cellCollapse`.
+Columns with `collapse: true` collapse their cell content to a single ellipsized line with a native `title` tooltip (shown only while truncated); clicking fully expands the content and it does not collapse back.
+
+The first render never shifts layout; expanding changes the row height, which conflicts with the fixed-height constraint of `virtual` — do not enable it on expandable rows in virtual tables. Customize the collapsed cell via `classNames.cellCollapse`.
 
 <ComponentPreview name="table-collapse" />
 
 ### Filtering belongs to the business layer
 
-The skeleton ships no filtering: filter controls depend heavily on the column type (text, enum, number and date each need a different value control), which does not fit one generic API. When you need filtering, build your own row via the `headExtra` slot at the tail of the header, compose it from primitives like [Input](/en/docs/component/input), [Select](/en/docs/component/select) and [Date Picker](/en/docs/component/date-picker), filter the data on the business side, and pass the result back as `data`.
+The skeleton ships no filtering: filter controls depend heavily on the column type (text, enum, number and date each need a different value control), which does not fit one generic API.
+
+When you need filtering, build your own row via the `headExtra` slot at the tail of the header, composed from the following primitives:
+
+- [Input](/en/docs/component/input)
+- [Select](/en/docs/component/select)
+- [Date Picker](/en/docs/component/date-picker)
+
+Once the business side has filtered the data, pass the result back as `data`.
 
 ## API Reference
 
@@ -61,48 +85,48 @@ Ready-to-use finished components.
 
 #### Table
 
-| Prop                   | Type                                                                                                                                                                                                            | Description                                                                          |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `data`                 | `T[]`                                                                                                                                                                                                           | Row data **Required**                                                                |
-| `columns`              | `TableColumn<T>[]`                                                                                                                                                                                              | Column config **Required**                                                           |
-| `sort`                 | `SortState<T> \| null`                                                                                                                                                                                          | Controlled sort state; passing it enters remote mode                                 |
-| `onSortChange`         | `(sort: SortState<T>) => void`                                                                                                                                                                                  | Header click callback (fired in both modes)                                          |
-| `initialSortDirection` | `"asc" \| "desc"`                                                                                                                                                                                               | Direction used on the first click of a column, defaults to `"asc"`                   |
-| `empty`                | `React.ReactNode`                                                                                                                                                                                               | Rendered when the data is empty, defaults to `"No data"`                             |
-| `caption`              | `React.ReactNode`                                                                                                                                                                                               | Table caption, rendered as the header `table`'s `<caption>` (the body does not repeat it), giving the table a source for its accessible name; default styling is left-aligned, secondary text color, `px-3 py-2`, overridable via `classNames.caption` |
-| `selectable`           | `boolean`                                                                                                                                                                                                       | Row selection switch: 44px square checkbox column, tri-state page select-all, defaults to `false` |
-| `rowKey`               | `(row: T) => string`                                                                                                                                                                                            | Row identity key: feeds both the row React key and the selection key; defaults to index |
-| `selected`             | `string[]`                                                                                                                                                                                                      | Selected key set (controlled)                                                        |
-| `defaultSelected`      | `string[]`                                                                                                                                                                                                      | Initial selected keys (uncontrolled), defaults to `[]`                               |
-| `onSelectionChange`    | `(selected: string[]) => void`                                                                                                                                                                                  | Called when the selection set changes (both modes)                                   |
-| `zebra`                | `boolean`                                                                                                                                                                                                       | Shade odd rows by data order, defaults to `false`                                    |
-| `virtual`              | `boolean`                                                                                                                                                                                                       | Render only the visible window of rows, defaults to `false`                          |
-| `rowHeight`            | `number`                                                                                                                                                                                                        | Row stride used by virtual scrolling; must match the rendered row height, defaults to `45` (44px control-height row + 1px divider) |
-| `columnDrag`           | `boolean`                                                                                                                                                                                                       | Header drag-to-reorder with a keyboard-operable handle, defaults to `false`          |
-| `columnOrder`          | `string[]`                                                                                                                                                                                                      | Column key order (controlled); unknown keys keep their relative order at the tail    |
-| `defaultColumnOrder`   | `string[]`                                                                                                                                                                                                      | Initial column order (uncontrolled), defaults to `[]`                                |
-| `onColumnsChange`      | `(keys: string[]) => void`                                                                                                                                                                                      | Called on drop and on each keyboard move (both modes)                                |
-| `dragHandleLabel`      | `string`                                                                                                                                                                                                        | Accessible label of the drag handle, defaults to `"Reorder column"`                  |
-| `loading`              | `boolean`                                                                                                                                                                                                       | Switches the empty-state text to Loading, does not take over selection, defaults to `false` |
-| `selectAllLabel`       | `string`                                                                                                                                                                                                        | Accessible label of the select-all checkbox, defaults to `"Select all on this page"` |
-| `rowLabel`             | `string`                                                                                                                                                                                                        | Accessible label of the row checkbox, defaults to `"Select this row"`                |
-| `className`            | `string`                                                                                                                                                                                                        | Custom class name, applied to the outer frame; defaults to `w-full min-w-0`           |
-| `classNames`           | `table` / `col` / `caption` / `head` / `headRow` / `headCell` / `headLabel` / `sortIcon` / `dragHandle` / `body` / `row` / `cell` / `cellCollapse` / `empty` / `checkbox` | Custom classes per part (`head` / `body` target the header strip and the body scroller respectively; `caption` targets the table caption; `dragHandle` targets the column drag handle; `checkbox` is the checkbox part slot; `cellCollapse` targets the collapsed cell) |
-| `styles`               | `{ wrapper?, table? }`                                                                                                                                                                                          | Inline styles for the outer wrapper and both tables                                  |
+| Prop | Type | Description |
+| --- | --- | --- |
+| `data` | `T[]` | Row data **Required** |
+| `columns` | `TableColumn<T>[]` | Column config **Required** |
+| `sort` | `SortState<T> \| null` | Controlled sort state; passing it enters remote mode |
+| `onSortChange` | `(sort: SortState<T>) => void` | Header click callback (fired in both modes) |
+| `initialSortDirection` | `"asc" \| "desc"` | Direction used on the first click of a column, defaults to `"asc"` |
+| `empty` | `React.ReactNode` | Rendered when the data is empty, defaults to `"No data"` |
+| `caption` | `React.ReactNode` | Table caption, rendered as the header `table`'s `<caption>` (the body does not repeat it), giving the table a source for its accessible name; default styling is left-aligned, secondary text color, `px-3 py-2`, overridable via `classNames.caption` |
+| `selectable` | `boolean` | Row selection switch: 44px square checkbox column, tri-state page select-all, defaults to `false` |
+| `rowKey` | `(row: T) => string` | Row identity key: feeds both the row React key and the selection key; defaults to index |
+| `selected` | `string[]` | Selected key set (controlled) |
+| `defaultSelected` | `string[]` | Initial selected keys (uncontrolled), defaults to `[]` |
+| `onSelectionChange` | `(selected: string[]) => void` | Called when the selection set changes (both modes) |
+| `zebra` | `boolean` | Shade odd rows by data order, defaults to `false` |
+| `virtual` | `boolean` | Render only the visible window of rows, defaults to `false` |
+| `rowHeight` | `number` | Row stride used by virtual scrolling; must match the rendered row height, defaults to `45` (44px control-height row + 1px divider) |
+| `columnDrag` | `boolean` | Header drag-to-reorder with a keyboard-operable handle, defaults to `false` |
+| `columnOrder` | `string[]` | Column key order (controlled); unknown keys keep their relative order at the tail |
+| `defaultColumnOrder` | `string[]` | Initial column order (uncontrolled), defaults to `[]` |
+| `onColumnsChange` | `(keys: string[]) => void` | Called on drop and on each keyboard move (both modes) |
+| `dragHandleLabel` | `string` | Accessible label of the drag handle, defaults to `"Reorder column"` |
+| `loading` | `boolean` | Switches the empty-state text to Loading, does not take over selection, defaults to `false` |
+| `selectAllLabel` | `string` | Accessible label of the select-all checkbox, defaults to `"Select all on this page"` |
+| `rowLabel` | `string` | Accessible label of the row checkbox, defaults to `"Select this row"` |
+| `className` | `string` | Custom class name, applied to the outer frame; defaults to `w-full min-w-0` |
+| `classNames` | `table` / `col` / `caption` / `head` / `headRow` / `headCell` / `headLabel` / `sortIcon` / `dragHandle` / `body` / `row` / `cell` / `cellCollapse` / `empty` / `checkbox` | Custom classes per part (`head` / `body` target the header strip and the body scroller respectively; `caption` targets the table caption; `dragHandle` targets the column drag handle; `checkbox` is the checkbox part slot; `cellCollapse` targets the collapsed cell) |
+| `styles` | `{ wrapper?, table? }` | Inline styles for the outer wrapper and both tables |
 
 #### TableColumn&lt;T&gt;
 
-| Field       | Type                            | Description                                                                            |
-| ----------- | ------------------------------- | -------------------------------------------------------------------------------------- |
-| `key`       | `keyof T & string`              | Row field to display **Required**                                                      |
-| `header`    | `React.ReactNode`               | Header label; a string header also becomes the cell's `data-label`, defaults to `key`  |
-| `render`    | `(row: T) => React.ReactNode`   | Custom cell renderer, defaults to raw value                                            |
-| `sortable`  | `boolean`                       | Make the header click-to-sort, defaults to `false`                                     |
-| `compare`   | `(a: T, b: T) => number`        | Custom comparator used by local sorting, defaults to `<` / `>`                         |
-| `align`     | `"left" \| "right" \| "center"` | Cell alignment; the design spec keeps columns start-aligned (center is fine for control columns), defaults to `"left"` |
-| `span`      | `number`                        | Width weight: the column's share of the container width = its own `span` ÷ the sum of data columns' `span` (the selection column is excluded — it is fixed at 44px); columns keep this exact proportion regardless of content or paging, defaults to `1` |
-| `collapse`  | `boolean`                       | Collapse cell content to a single ellipsized line with a native `title` tooltip (shown only while truncated); clicking fully expands it with no collapse-back; expanding changes row height — do not combine with `virtual`, defaults to `false` |
-| `className` | `string`                        | Custom classes applied to the column's header cell and body cells (your own layout, e.g. truncating long text) |
+| Field | Type | Description |
+| --- | --- | --- |
+| `key` | `keyof T & string` | Row field to display **Required** |
+| `header` | `React.ReactNode` | Header label; a string header also becomes the cell's `data-label`, defaults to `key` |
+| `render` | `(row: T) => React.ReactNode` | Custom cell renderer, defaults to raw value |
+| `sortable` | `boolean` | Make the header click-to-sort, defaults to `false` |
+| `compare` | `(a: T, b: T) => number` | Custom comparator used by local sorting, defaults to `<` / `>` |
+| `align` | `"left" \| "right" \| "center"` | Cell alignment; the design spec keeps columns start-aligned (center is fine for control columns), defaults to `"left"` |
+| `span` | `number` | Width weight: the column's share of the container width = its own `span` ÷ the sum of data columns' `span` (the selection column is excluded — it is fixed at 44px); columns keep this exact proportion regardless of content or paging, defaults to `1` |
+| `collapse` | `boolean` | Collapse cell content to a single ellipsized line with a native `title` tooltip (shown only while truncated); clicking fully expands it with no collapse-back; expanding changes row height — do not combine with `virtual`, defaults to `false` |
+| `className` | `string` | Custom classes applied to the column's header cell and body cells (your own layout, e.g. truncating long text) |
 
 #### SortState&lt;T&gt;
 
@@ -119,7 +143,15 @@ Ready-to-use finished components.
 | `TableBody` | `<div>` | - | Body scroller |
 | `TableBase` | `<table>` | - | The table element rendered by the header strip and by the body (built-in `table-layout: fixed`) |
 
-All parts accept native element props plus `className`. Head and body are two separate tables sharing one `<colgroup>`, so column widths never depend on the row count and paging never shifts the layout; the default body height and every other visual are defined by the loaded scheme. Scroll contract: the root is the only horizontal scroll container (it never scrolls y), the body scrolls y only and owns the scrollbar; head and body containers get a `min-width` of the summed column floors, so when the floors exceed the container both grow to the same width and the root scrolls horizontally. Scrollbar styling is defined globally by the scheme and always visible — components never set scrollbar styles. Hand-assembled tables must keep the `<colgroup>` identical to what `Table` emits (`width: max(64px, calc(span * 100% / total span))` on every `<col>`; with `selectable`, the selection column is fixed at `44px` and data columns split the remaining width).
+All parts accept native element props plus `className`. Head and body are two separate tables sharing one `<colgroup>`, so column widths never depend on the row count and paging never shifts the layout; the default body height and every other visual are defined by the loaded scheme.
+
+Scroll contract: the root is the only horizontal scroll container (it never scrolls y), the body scrolls y only and owns the scrollbar; head and body containers get a `min-width` of the summed column floors, so when the floors exceed the container both grow to the same width and the root scrolls horizontally.
+
+Scrollbar styling is defined globally by the scheme and is always visible — components never set scrollbar styles.
+
+When hand-assembling, keep the `<colgroup>` identical to what `Table` emits.
+
+Every column gets `width: max(64px, calc(span * 100% / total span))`; with `selectable`, the selection column is fixed at `44px` and data columns split the remaining width.
 
 ## Keyboard Interactions
 

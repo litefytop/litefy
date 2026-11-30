@@ -17,7 +17,9 @@ A simple toggle switch with default checked state.
 
 ### Disabled
 
-`disabled` natively disables the underlying checkbox. The label, track, thumb and input area each switch to their own disabled class strings, using `bg-disabled`, `text-disabled-fg` and `cursor-not-allowed`.
+`disabled` natively disables the underlying checkbox; the label, track, thumb and input area each switch to their own disabled class strings.
+
+The class strings use `bg-disabled`, `text-disabled-fg` and `cursor-not-allowed`.
 
 <ComponentPreview name="switch-disabled" />
 
@@ -55,7 +57,9 @@ The visually hidden native checkbox input (`sr-only`) that carries state, focus 
 
 #### SwitchTrack
 
-The track, rendered as a `span`. It emits no style identity of its own: `data-checked` marks the on state, and the look is whatever its `className` says (the composite feeds it `classNames.track`, which a scheme's skin fills with the frame and the checked tint).
+The track, rendered as a `span`. The component emits no style identity of its own: `data-checked` marks the checked state, and the look is decided entirely by its `className`.
+
+The composite feeds it `classNames.track`, where the scheme's skin writes the track border and the checked color.
 
 | Prop        | Type                           | Description                                                         |
 | :---------- | :----------------------------- | :------------------------------------------------------------------ |

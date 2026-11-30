@@ -23,7 +23,9 @@ description: 基于原生 Popover API 与内置 JS 定位引擎构建的提示�
 
 #### Tooltip
 
-接线容器：生成内容 id 与锚点名称，连同 `delay` 经 context 提供给 `TooltipTrigger` / `TooltipContent`。自身不渲染任何元素，也不克隆 children。
+接线容器：生成内容 id 与锚点名称，连同 `delay` 经 context 提供给 `TooltipTrigger` / `TooltipContent`。
+
+自身不渲染任何元素，也不克隆 children。
 
 | Prop       | Type              | Description                            |
 | ---------- | ----------------- | -------------------------------------- |
@@ -36,7 +38,9 @@ description: 基于原生 Popover API 与内置 JS 定位引擎构建的提示�
 
 #### TooltipTrigger
 
-带有内置悬停和焦点显隐逻辑的触发按钮。在 `Tooltip` 内经 context 继承接线；独立使用时显式传入 `popoverId` / `anchorName`。任何元素都可以改用零件自行拼装 —— `TooltipTrigger` 只是现成的按钮。
+带有内置悬停和焦点显隐逻辑的触发按钮。在 `Tooltip` 内经 context 继承接线；独立使用时显式传入 `popoverId` / `anchorName`。
+
+任何元素都可以改用零件自行拼装 —— `TooltipTrigger` 只是现成的按钮。
 
 | Prop         | Type                             | Description                                                                           |
 | ------------ | -------------------------------- | ------------------------------------------------------------------------------------- |
@@ -49,7 +53,9 @@ description: 基于原生 Popover API 与内置 JS 定位引擎构建的提示�
 
 #### TooltipContent
 
-内联渲染的提示气泡，带 `popover="manual"`（top layer 不受祖先 `overflow` 裁剪），由内置 JS 定位引擎定位——机制见[浮动定位](/zh/docs/utils/use-floating-panel)。
+内联渲染的提示气泡，带 `popover="manual"`（top layer 不受祖先 `overflow` 裁剪）。
+
+由内置 JS 定位引擎定位——机制见[浮动定位](/zh/docs/utils/use-floating-panel)。
 
 | Prop         | Type                          | Description                                                            |
 | ------------ | ----------------------------- | ---------------------------------------------------------------------- |

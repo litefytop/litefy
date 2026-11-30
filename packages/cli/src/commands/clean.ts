@@ -18,6 +18,10 @@ interface LitefyConfig {
     path: string;
     installed: string[];
   };
+  templates?: {
+    path: string;
+    installed: string[];
+  };
 }
 
 async function filterMissing(
@@ -33,7 +37,7 @@ async function filterMissing(
       logger.warn(`[clean] ${name} missing in registry, will prune from config`);
       continue;
     }
-    const fileName = getFileNameFromUrl(entry.url);
+    const fileName = entry.installAs ?? getFileNameFromUrl(entry.url);
     const fullPath = path.resolve(cwd, targetDir, fileName);
     if (await fs.pathExists(fullPath)) {
       keep.push(name);
@@ -69,12 +73,20 @@ export async function clean() {
     registry,
     cwd,
   );
+  if (config.templates) {
+    config.templates.installed = await filterMissing(
+      config.templates.installed,
+      config.templates.path,
+      registry,
+      cwd,
+    );
+  }
 
   const compIndex = path.resolve(cwd, config.components.path, "index.ts");
-  await writeBarrelIndex(compIndex, config.components.installed);
+  await writeBarrelIndex(compIndex, config.components.installed, registry);
 
   const hookIndex = path.resolve(cwd, config.utils.path, "index.ts");
-  await writeBarrelIndex(hookIndex, config.utils.installed);
+  await writeBarrelIndex(hookIndex, config.utils.installed, registry);
 
   await fs.writeJson(configPath, config, { spaces: 2 });
   logger.success("Clean finished, pruned invalid config entries");

@@ -7,11 +7,23 @@ import { DesignDocs } from "@/components/design-docs";
 import { StyleStylesheets } from "@/components/style-stylesheets";
 import { ShowcaseLink } from "@/components/showcase-link";
 
-Litefy 组件本身无样式。**风格**是一个自持整包：安装时选定一个，应用的全部颜色、圆角、阴影、动效与排版规则都由它决定；一个路由只加载一种风格的样式表，同一页面不混用。方案内的颜色档（品牌色、表面、悬停色）可在运行期经 `<html>` 属性切换——各方案的观感介绍与实时色阶见 showcase，本页只管样式表本身。下面的面板列出当前车道那一份样式表：点开就能读到它的令牌阶梯、色板梯度与 `@theme` 映射。
+Litefy 组件本身无样式。**风格**是一个自持整包：安装时选定一个，应用的全部颜色、圆角、阴影、动效与排版规则都由它决定；一个路由只加载一种风格的样式表，同一页面不混用。
+
+方案内的颜色档（品牌色、表面、悬停色）可在运行期经 `<html>` 属性切换；各方案的观感介绍与实时色阶见 showcase，本页只管样式表本身。
+
+下面的面板列出当前车道那一份样式表：点开就能读到它的令牌阶梯、色板梯度与 `@theme` 映射。
 
 <StyleStylesheets />
 
-每个风格包只自带一份样式表（`index.css`：令牌、`@layer base` 区块、`@theme` 映射——只有从别的常量反解出来的维度才占一个命名空间（`--height-*` / `--width-*` / `--size-*` / `--padding-tight|snug|loose` / `--transition-duration-*`），所以 `h-control`、`py-snug`、`duration-sm` 是这样来的；留白没有名字，走数字间距刻度——再加本方案的 `@custom-variant` 档位与 `@utility` 原语；没有逐组件的文件）、亮色 + 暗色双方案（`<html>` 上的 `.dark` class 切换），以及设计语言文件 `design.md`（在线预览/下载，不随样式表安装）。
+每个风格包包含：
+
+- 唯一样式表 `index.css`：令牌、`@layer base` 区块、`@theme` 映射、`@custom-variant` 档位与 `@utility` 原语，没有逐组件的文件
+- 亮色 + 暗色双方案：`<html>` 上的 `.dark` class 切换
+- `design.md` 设计语言文件：在线预览/下载，不随样式表安装
+
+只有从别的常量反解出来的维度才占一个命名空间，所以 `h-control`、`py-snug`、`duration-sm` 是这样来的；留白没有名字，走数字间距刻度。占命名空间的维度：
+
+`--height-*` / `--width-*` / `--size-*` / `--padding-tight|snug|loose` / `--transition-duration-*`
 
 - **装到项目里**：命令与选项见[安装](/zh/docs/installation)。
 - **读它的设计语言**：当前车道配一份 `design.md`（皮肤专属的设计语言文件，面向 AI 设计工具与编码助手），在下方预览或下载。

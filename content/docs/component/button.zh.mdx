@@ -21,11 +21,19 @@ description: 网格布局的按钮组件，icon 与 children 各占一格
 
 <ComponentPreview name="button-variants" />
 
-primary 给有优先级的动作（提交、确认）；danger 只标高风险操作；outline 与 text 用于同优先级的并排动作。
+- primary 给有优先级的动作（提交、确认）。
+- danger 只标高风险操作。
+- outline 独立使用——topbar、sidebar 等独立位置。
+- text 与文字同行使用：同一父容器内兄弟内容是文字（表格行内操作、分页导航器）就用 text。
+- 跨组件默认用法见技能内 usage.md（[原文直链](https://litefy.top/r/packages/cli/skill/usage.md)）。
 
 ## 禁用
 
-原生 `disabled` 或 `aria-disabled` 切换为独立禁用类串：`bg-disabled`、`text-disabled-fg`、`shadow-frame-disabled` 与 `cursor-not-allowed`；text 变体保留透明背景，不叠加灰度滤镜。
+原生 `disabled` 或 `aria-disabled` 切换为独立禁用类串。
+
+类串含 `bg-disabled`、`text-disabled-fg`、`shadow-frame-disabled` 与 `cursor-not-allowed`。
+
+text 变体保留透明背景，不叠加灰度滤镜。
 
 <ComponentPreview name="button-disabled" />
 
@@ -33,11 +41,13 @@ primary 给有优先级的动作（提交、确认）；danger 只标高风险�
 
 ### Button
 
-按钮把 `icon` 与 `children` 作为网格的两个格子渲染；`status.active` 为真时 icon 格原位换成 `status.icon`。只传 `icon` 不传 children 即纯图标形态，必须自带 `aria-label` 说明动作。
+按钮把 `icon` 与 `children` 作为网格的两个格子渲染；`status.active` 为真时 icon 格原位换成 `status.icon`。
+
+只传 `icon` 不传 children 即纯图标形态，必须自带 `aria-label` 说明动作。
 
 | Prop            | Type                                          | Description                                                                                                                            |
 | --------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `className`     | `string`                                      | 自定义 CSS 类。                                                                                                                             |
+| `className`     | `string`                                      | 自定义 CSS 类；按钮最大宽度默认 20rem（与字段控件同上限），需更宽时在此覆盖                                                              |
 | `icon`          | `React.ReactNode`                             | icon 格子，渲染在 children 前；图标尺寸由按钮统一强制（`size-4`，随 spacing 刻度逐案定值、全端不缩放）                                                                         |
 | `status`        | `{ icon: React.ReactNode; active: boolean }`  | 配置即转网格。已传 `icon`：两格恒在、原位换标；未传 `icon`：`active` 时在 children 前显示 `status.icon`。纯展示格——等待期请自行传 `disabled` / `aria-busy` |
 | `...props`      | `React.ComponentProps<"button">`              | 支持全部 button 原生属性（除 `className`），如 `type`、`disabled`                                                                                    |
@@ -46,7 +56,11 @@ primary 给有优先级的动作（提交、确认）；danger 只标高风险�
 
 #### ButtonRoot
 
-`<button>` 本体：children 承担内容，children 为空时发射 `data-pure-icon`；自身零样式零布局，自带类组合成自定义触发件。方型与零内距的样式作答是四案同构的 `pure-icon` utility：`Button` 无 children 时自动补挂该类；其余穿戴者（裸 `a` / `Link` / `ButtonRoot`）须挂该类并挂属性，方型才生效。
+`<button>` 本体：children 承担内容，children 为空时发射 `data-pure-icon`；自身零样式零布局，自带类组合成自定义触发件。
+
+方型与零内距的样式作答是四案同构的 `pure-icon` utility：`Button` 无 children 时自动补挂该类。
+
+其余穿戴者（裸 `a` / `Link` / `ButtonRoot`）须挂该类并挂属性，方型才生效。
 
 ## 键盘交互
 

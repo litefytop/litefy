@@ -190,6 +190,12 @@
       "rules": {
         "jsx-a11y/label-has-associated-control": "off"
       }
+    },
+    {
+      "files": ["app/demos/templates/data-table/demo.tsx"],
+      "rules": {
+        "react/no-unstable-nested-components": ["error", { "allowAsProps": true }]
+      }
     }
   ],
   "ignorePatterns": [

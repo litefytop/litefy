@@ -5,7 +5,11 @@ description: A bilingual doc set for AI coding assistants — file list, new-pro
 
 import { AgentPrompt } from "@/components/agents-prompt";
 
-Litefy ships a set of machine-readable docs for AI coding assistants, split by concern: **structure docs** describe component structure, behavior and assembly rules — skin-agnostic; **design.md** describes the visual language — skin-specific. There are no parallel headless/skinned doc sets: both kinds of projects read the same structure docs, and only differ in whether design.md is attached.
+Litefy ships a set of machine-readable docs for AI coding assistants, split by concern.
+
+**Structure docs** describe component structure, behavior and assembly rules — skin-agnostic; **design.md** describes the visual language — skin-specific.
+
+Headless projects and skinned projects read the same structure docs; the only difference is whether design.md is attached.
 
 Hand the prompt below to your assistant to explain what each file is for, how to install Litefy and how to consume the docs:
 
@@ -20,7 +24,9 @@ npx litefy@latest init
 npx litefy@latest add button input card
 ```
 
-The first command initializes step by step interactively: pick the icon library first (lucide / tabler / phosphor), then the style scheme (minimal / neo-brutalist / neon-gradient / flat-minimal, or "Not now" = pure headless), generating `litefy.json`, the `ui/litefy` directories and the aggregate exports; the second installs Button, Input, Card and their dependencies. The icon library and scheme are one-time project-level decisions made at init and written to the config; add cannot change them, and schemes are never mixed.
+- The first command initializes step by step interactively: pick the icon library first (lucide / tabler / phosphor), then the style scheme (minimal / neo-brutalist / neon-gradient / flat-minimal, or "Not now" = pure headless), generating `litefy.json`, the `ui/litefy` directories and the aggregate exports
+- The second command installs Button, Input, Card and their dependencies
+- The icon library and scheme are one-time project-level decisions made at init and written to the config; add cannot change them, and schemes are never mixed
 
 In your Tailwind CSS entry, import Tailwind first, then the Litefy stylesheet:
 
@@ -42,23 +48,31 @@ Pure headless projects import skeletons from `@/ui/litefy/components` and write 
 - **`/{lang}/llms.txt`** — navigation index: links to every page and component. Chinese `/zh/llms.txt`, English `/en/llms.txt`.
 - **`/{lang}/llms-full.txt`** — full component docs: props, behavior notes and examples. Chinese `/zh/llms-full.txt`, English `/en/llms-full.txt`. Applies to every project.
 - **`design.md`** — the skin-specific design language file: color, typography, spacing and interaction states. Attached by skinned projects: [minimal](https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/minimal/design.md) · [neo-brutalist](https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/neo-brutalist/design.md) · [flat-minimal](https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/flat-minimal/design.md) · [neon-gradient](https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/neon-gradient/design.md).
-- **`.agents/skills/litefy/SKILL.md`** — the AI skill installed into the project root by the CLI: a stable bundle of consumption rules, doc entry points and update instructions; its frontmatter description carries the current version number and stays resident in the assistant's context. Installed automatically by `init` and `install`; rewritten by `update` on upgrades.
+- **`.agents/skills/litefy/SKILL.md`** — the AI skill installed into the project root by the CLI: a stable bundle of consumption rules, doc entry points and update instructions; its frontmatter description carries the current version number and stays resident in the assistant's context. Installed automatically by `init` and `install`; rewritten by `update` on upgrades. Read the raw file: [SKILL.md](https://litefy.top/r/packages/cli/skill/SKILL.md).
+- **`.agents/skills/litefy/usage.md`** — the cross-component usage defaults shipped inside the skill: composition, variants and states, field label layouts, tokens and the accessibility floor. Installed and rewritten together with the skill; read the raw file: [usage.md](https://litefy.top/r/packages/cli/skill/usage.md).
 
 ## Consumption rules
 
 - **Headless project**: read the structure docs only (llms.txt / llms-full), ignore design.md; style-only components (without a headless version) are unavailable.
 - **Skinned project**: structure docs + the chosen skin's design.md; visual tokens and class names follow design.md.
 - **Component choice**: pick either composite finished components or low-level parts, never both; use semantic tokens such as `bg-background` and `text-primary` only — never hard-code color values.
+- **Usage defaults**: when the developer has not specified, have the assistant generate UI following `usage.md` inside the skill ([raw file](https://litefy.top/r/packages/cli/skill/usage.md)) — composition, variants, field label layouts, tokens and accessibility; when the developer has specified, the developer wins.
 
 ## Update awareness
 
-`init` and `install` place the single-file skill at `.agents/skills/litefy/SKILL.md` in the project root (tools such as Qoder, Cursor, Codex and Gemini discover that directory automatically; Claude Code needs you to copy it to `.claude/skills/` yourself). The skill description stays resident in the AI context and carries the current version number, so the assistant naturally knows that Litefy exists and at which version; the body provides the doc entry points and the update instruction.
+`init` and `install` place the two skill files at `.agents/skills/litefy/` in the project root (SKILL.md and usage.md).
+
+Tools such as Qoder, Cursor, Codex and Gemini discover that directory automatically; Claude Code needs you to copy it to `.claude/skills/` yourself.
+
+The skill description stays resident in the AI context and carries the current version number, so the assistant naturally knows that Litefy exists and at which version; the body provides the doc entry points and the update instruction.
 
 When you tell your assistant "update Litefy for me", the update loop completes within the same session:
 
 1. The assistant runs `npx litefy update` as the skill instructs;
 2. The CLI re-pulls the installed files, rewrites the skill file, and prints the changelog sections between the old and new versions to the output — which goes straight into the assistant's context;
 3. The assistant checks the affected components (imports, usage, class names) against the migration list in the output, carries out the checks and reports the result.
+
+The single source of truth for the changelog sections is `packages/cli/CHANGELOG.md` — the migration list `update` prints comes from there; for human reading, follow the direct link: [CHANGELOG](https://litefy.top/r/packages/cli/CHANGELOG.md).
 
 For projects that do not have the skill file yet, put the update instruction into your AGENTS.md or simply tell the assistant.
 

@@ -9,7 +9,9 @@ description: Real-focus keyboard wiring for Picker panels — ArrowDown / ArrowU
 
 ## Usage
 
-Real-focus keyboard wiring for Picker panels: pass `handleKeyDown` to the Picker's `onKeyDown`, and `ArrowDown` / `ArrowUp` move focus into the panel's first or last focusable element.
+Real-focus keyboard wiring for Picker panels: pass `handleKeyDown` to the Picker's `onKeyDown`.
+
+`ArrowDown` / `ArrowUp` move focus into the panel's first or last focusable element.
 
 ```tsx
 import { usePanelFocus } from "@/ui";
@@ -34,14 +36,14 @@ function Picker({ open }: { open: boolean }) {
 #### Options
 
 | Option     | Type                                   | Description                                    |
-| :--------- | :------------------------------------- | :---------------------------------------------- |
-| `open`     | `boolean`                              | Whether the Picker panel is open                |
-| `panelRef` | `React.RefObject<HTMLElement \| null>` | Ref to the panel element (Picker's `panelRef`)  |
+| :--------- | :------------------------------------- | :--------------------------------------------- |
+| `open`     | `boolean`                              | Whether the Picker panel is open               |
+| `panelRef` | `React.RefObject<HTMLElement \| null>` | Ref to the panel element (Picker's `panelRef`) |
 
 #### Returns
 
-| Member          | Type                                                 | Description                                              |
-| :-------------- | :---------------------------------------------------- | :-------------------------------------------------------- |
-| `handleKeyDown` | `(e: React.KeyboardEvent<HTMLInputElement>) => void`  | Wire to Picker's `onKeyDown`; `ArrowDown` → first element, `ArrowUp` → last; falls back to the panel itself when no focusable element exists |
+| Member          | Type                                                 | Description                                                                                                                                             |
+| :-------------- | :---------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `handleKeyDown` | `(e: React.KeyboardEvent<HTMLInputElement>) => void`  | Wire to the Picker's `onKeyDown`; `ArrowDown` → first element, `ArrowUp` → last; falls back to the panel itself when no element in the panel is focusable |
 
-When the panel renders a virtual list with highlight instead of real focusable controls, use [useCombobox](/en/docs/utils/use-combobox) instead.
+When the panel renders a highlighted virtual list instead of real focusable controls, use [useCombobox](/en/docs/utils/use-combobox) instead.

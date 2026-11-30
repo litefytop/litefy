@@ -23,7 +23,9 @@ A toggle button with controlled or uncontrolled state.
 
 ### Disabled
 
-Group-level `disabled` and each option's `disabled` are configured independently; the button is natively disabled when either is true. Disabled items use `text-disabled-fg` and `cursor-not-allowed`, and disabled items inside a group also use `bg-disabled`.
+Group-level `disabled` and each option's `disabled` are configured independently; the button is natively disabled when either is true.
+
+Uses `text-disabled-fg` and `cursor-not-allowed`; disabled items inside a group also use `bg-disabled`.
 
 <ComponentPreview name="toggle-disabled" />
 
@@ -63,7 +65,7 @@ A custom `onClick` handler on an enabled toggle runs before the internal toggle 
 | `label` | `React.ReactNode` | Option content; may carry an icon fragment |
 | `value` | `string` | Unique identifier value |
 | `disabled` | `boolean` | Disable the option, defaults to `false` |
-| `className` | `string` | Custom class names, overrides `itemClassName` |
+| `className` | `string` | Custom class names, takes precedence over `itemClassName` |
 
 ## Keyboard Interactions
 

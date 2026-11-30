@@ -3,15 +3,23 @@ title: Chart 图表
 description: 自研 canvas 时序图引擎，共享 chart-kit 数学层 —— 自动画布渲染、自适应宽度、可交互图例与悬浮提示
 ---
 
-面向大数据量的 canvas 时序图——类目或小数据量请见 [Donut](/zh/docs/component/donut)、[Radar](/zh/docs/component/radar)、[Sparkline](/zh/docs/component/sparkline)。
+面向大数据量的 canvas 时序图；类目或小数据量见：
+
+- [Donut](/zh/docs/component/donut)
+- [Radar](/zh/docs/component/radar)
+- [Sparkline](/zh/docs/component/sparkline)
 
 ## 安装
 
 <Installation name="chart" />
 
-Chart 依赖 `chart-legend`、`useChartPalette` hook 与 `chart-kit` / `chart-paint` 工具，`litefy add chart` 会一并安装；观感则来自方案自带的 `chart` 与 `chart-legend` CSS。
+Chart 依赖 `chart-legend`、`useChartPalette` hook、`chart-kit`/`chart-paint`，`litefy add chart` 一并安装。
 
-`useChartPalette` 也可以独立用于自定义可视化——调用 `useChartPalette({ mode: "fixed" | "mono" })` 返回 8 个颜色值，详见 [use-chart-palette](/zh/docs/utils/use-chart-palette)。
+观感来自方案自带的 `chart` 与 `chart-legend` CSS。
+
+`useChartPalette` 也可独立用于自定义可视化，调用 `useChartPalette({ mode: "fixed" | "mono" })` 返回 8 个颜色值。
+
+详见 [use-chart-palette](/zh/docs/utils/use-chart-palette)。
 
 ## 用法
 

@@ -42,7 +42,15 @@ description: 基于 canvas 的水印组件，将文本平铺覆盖在内容之�
 | `styles`     | `{ canvas?: React.CSSProperties }`                         | canvas 的内联样式                                               |
 | `...props`   | `React.ComponentProps<"div">`                              | 支持全部 div 原生属性（除 `className`、`style`），透传给 root              |
 
-`WatermarkColor` 支持语义 token `"surface" \| "surface-fg" \| "primary" \| "primary-fg" \| "secondary" \| "secondary-foreground" \| "hover"` 或任意自定义 CSS 颜色字符串。
+`WatermarkColor` 支持语义 token 或任意自定义 CSS 颜色字符串：
+
+- `"surface"`
+- `"surface-fg"`
+- `"primary"`
+- `"primary-fg"`
+- `"secondary"`
+- `"secondary-foreground"`
+- `"hover"`
 
 ---
 

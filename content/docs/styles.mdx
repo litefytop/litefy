@@ -7,11 +7,23 @@ import { DesignDocs } from "@/components/design-docs";
 import { StyleStylesheets } from "@/components/style-stylesheets";
 import { ShowcaseLink } from "@/components/showcase-link";
 
-Litefy components ship unstyled. A **style** is a self-contained package: you pick one at install time and it owns every color, radius, shadow, motion and typography rule in your app. A route loads exactly one style's stylesheet, and styles never mix within a page. Color tiers inside a scheme (brand, surface, hover) switch at runtime via `<html>` attributes — each style's look-and-feel tour and live ramps live in the showcase; this page only covers the stylesheets themselves. The pane below lists the one stylesheet of the current lane: click it to read the token ladder, the palette ramps and the `@theme` mapping the style is built out of.
+Litefy components ship unstyled. A **style** is a self-contained package: you pick one at install time and it owns every color, radius, shadow, motion and typography rule in your app; a route loads exactly one style's stylesheet, and styles never mix within a page.
+
+Color tiers inside a scheme (brand, surface, hover) switch at runtime via `<html>` attributes; each scheme's look-and-feel tour and live ramps live in the showcase — this page only covers the stylesheets themselves.
+
+The panel below lists the current lane's single stylesheet — open it to read its token ladder, palette ramps and `@theme` mapping.
 
 <StyleStylesheets />
 
-Every style package carries exactly one stylesheet (`index.css`: tokens, the `@layer base` block, the `@theme` mapping — a namespace only for a dimension solved back out of another constant (`--height-*` / `--width-*` / `--size-*` / `--padding-tight|snug|loose` / `--transition-duration-*`), which is where `h-control`, `py-snug` and `duration-sm` come from; whitespace has no names and uses the numeric spacing scale — plus its `@custom-variant` roles and `@utility` primitives; no per-component file), a light + dark color scheme (the `.dark` class on `<html>` flips it), and a `design.md` design-language file (preview/download online; not installed with the stylesheet).
+Every style package contains:
+
+- A single stylesheet `index.css`: tokens, the `@layer base` block, the `@theme` mapping, the `@custom-variant` tiers and the `@utility` primitives — no per-component files
+- Light + dark dual scheme: toggled by the `.dark` class on `<html>`
+- A `design.md` design-language file: preview/download online, not installed with the stylesheet
+
+Only dimensions solved back out of other constants take a namespace — that is where `h-control`, `py-snug` and `duration-sm` come from; whitespace has no names and follows the numeric spacing scale. Dimensions that take a namespace:
+
+`--height-*` / `--width-*` / `--size-*` / `--padding-tight|snug|loose` / `--transition-duration-*`
 
 - **Install it**: commands and options are on the [Installation](/en/docs/installation) page.
 - **Read its design language**: the current lane has one `design.md` (the skin-specific design language file, aimed at AI design tools and coding assistants) — preview or download it below.
@@ -20,4 +32,4 @@ Every style package carries exactly one stylesheet (`index.css`: tokens, the `@l
 
 - **See it painted**: the current style's look-and-feel tour (palette / typography / interaction / design rules / live ramps) lives on <ShowcaseLink />; the demos on any component page render under the stylesheet loaded by the current route — switching styles means switching routes.
 
-Each style differs in how it handles sizing, spacing and width; those rules live in that style's showcase rules band and its `design.md` — this page keeps no cross-style chapters.
+Each style differs in sizing, spacing and width rules; those belong to each style's showcase rules band and its `design.md` — this page keeps no cross-style chapters.

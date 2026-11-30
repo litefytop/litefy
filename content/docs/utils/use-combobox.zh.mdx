@@ -9,7 +9,9 @@ description: Picker 面板的虚拟焦点键盘接线 —— 输入框保持焦�
 
 ## 用法
 
-Picker 面板的虚拟焦点键盘接线：输入框保持焦点，方向键移动高亮项——把 `handleKeyDown` 接到 Picker 的 `onKeyDown`，把 `highlightIndex` 传给 List。
+Picker 面板的虚拟焦点键盘接线：输入框保持焦点，方向键移动高亮项。
+
+把 `handleKeyDown` 接到 Picker 的 `onKeyDown`，把 `highlightIndex` 传给 List。
 
 ```tsx
 import { useCombobox } from "@/ui";

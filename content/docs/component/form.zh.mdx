@@ -53,7 +53,9 @@ description: 由字段、提交、校验和命令式 ref 控制组成的完整�
 
 #### FormSubmit
 
-自动反映表单提交状态的提交按钮。提交中或显式 `disabled` 时使用 Button 禁用变体，呈现 `bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`；提交中默认原生禁用按钮并标记 `aria-busy`。
+自动反映表单提交状态的提交按钮：提交中或显式 `disabled` 时用 Button 禁用变体。
+
+呈现 `bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`；提交中默认原生禁用并标记 `aria-busy`。
 
 | 属性            | 类型                | 描述                                                 |
 | ------------- | ----------------- | -------------------------------------------------- |
@@ -61,7 +63,11 @@ description: 由字段、提交、校验和命令式 ref 控制组成的完整�
 | `className`   | `string`          | 自定义 CSS 类，作用于提交按钮                                  |
 | `children`    | `React.ReactNode` | 按钮文案                                               |
 
-支持其余所有原生 `<button>` 属性；`type` 被强制为 `submit`。内部渲染一个 [Button](/zh/docs/component/button)——从方案包引入时，该方案皮肤会把自身的按钮外观通过 `className` 复合上去（无头版本不发出任何外观钩子）。
+支持其余所有原生 `<button>` 属性，`type` 强制为 `submit`。
+
+内部渲染一个 [Button](/zh/docs/component/button)——从方案包引入时，方案皮肤把自身按钮外观经 `className` 复合上去。
+
+无头版本不发出外观钩子。
 
 ## 键盘交互
 

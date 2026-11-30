@@ -1,0 +1,135 @@
+export interface TemplatePart {
+  en: string;
+  zh: string;
+  href: string;
+}
+
+export interface TemplateCopy {
+  title: { en: string; zh: string };
+  desc: { en: string; zh: string };
+  category: string;
+  /** 缩略呈现：page = 包 64rem 桌面画布；panel = 面板本体原尺寸 */
+  thumb: "page" | "panel";
+  parts: TemplatePart[];
+}
+
+export const TEMPLATE_CATEGORIES: { value: string; en: string; zh: string }[] = [
+  { value: "all", en: "All", zh: "全部" },
+  { value: "tool", en: "Tools", zh: "工具" },
+  { value: "table", en: "Table", zh: "表格" },
+  { value: "settings", en: "Settings", zh: "设置" },
+  { value: "dialog", en: "Dialog", zh: "弹窗" },
+  { value: "login", en: "Login", zh: "登录" },
+];
+
+export const TEMPLATE_COPY: Record<string, TemplateCopy> = {
+  "appearance-panel": {
+    title: { en: "Appearance & Motion Panel", zh: "外观与动效面板" },
+    desc: {
+      en: "Preferences panel — appearance, motion and palette, wired to useTheme, useMotionPreference and the color-swatch ramp.",
+      zh: "偏好面板——外观、动效与色板三节，挂 useTheme、useMotionPreference 与 ColorSwatch 色档切换。",
+    },
+    category: "tool",
+    thumb: "panel",
+    parts: [
+      { en: "SegmentGroup", zh: "SegmentGroup", href: "/docs/component/segment-group" },
+      { en: "ColorSwatch", zh: "ColorSwatch", href: "/docs/component/color-swatch" },
+      { en: "useTheme", zh: "useTheme", href: "/docs/utils/use-theme" },
+      {
+        en: "useMotionPreference",
+        zh: "useMotionPreference",
+        href: "/docs/utils/use-motion-preference",
+      },
+    ],
+  },
+  "data-table": {
+    title: { en: "Data Table", zh: "表格页" },
+    desc: {
+      en: "Query form above a data table, text row actions and a paginator — the admin list page.",
+      zh: "查询表单压在数据表格上方，text 行内操作加分页器——管理端列表页。",
+    },
+    category: "table",
+    thumb: "page",
+    parts: [
+      { en: "Table", zh: "Table", href: "/docs/component/table" },
+      { en: "Pagination", zh: "Pagination", href: "/docs/component/pagination" },
+      { en: "Input", zh: "Input", href: "/docs/component/input" },
+      { en: "usePagination", zh: "usePagination", href: "/docs/utils/use-pagination" },
+    ],
+  },
+  settings: {
+    title: { en: "Settings Form", zh: "设置表单" },
+    desc: {
+      en: "One continuously scrolling settings form — grouped sections with inputs, segment, select, slider and switches, each wired to real state.",
+      zh: "单页纵向滚动的设置表单——分组区块混排输入框、分段、下拉、滑块与开关，各自挂真实状态。",
+    },
+    category: "settings",
+    thumb: "page",
+    parts: [
+      { en: "Input", zh: "Input", href: "/docs/component/input" },
+      { en: "SegmentGroup", zh: "SegmentGroup", href: "/docs/component/segment-group" },
+      { en: "Select", zh: "Select", href: "/docs/component/select" },
+      { en: "Slider", zh: "Slider", href: "/docs/component/slider" },
+      { en: "Switch", zh: "Switch", href: "/docs/component/switch" },
+      { en: "useTheme", zh: "useTheme", href: "/docs/utils/use-theme" },
+    ],
+  },
+  "settings-dialog": {
+    title: { en: "Settings Dialog", zh: "设置弹窗" },
+    desc: {
+      en: "Preferences inside a modal — a section list on the left swaps the pane on the right, so configuration happens without leaving the page.",
+      zh: "模态容器里的偏好设置——左侧分节列表切换右侧面板，不离开当前页完成配置。",
+    },
+    category: "settings",
+    thumb: "page",
+    parts: [
+      { en: "Dialog", zh: "Dialog", href: "/docs/component/dialog" },
+      { en: "Input", zh: "Input", href: "/docs/component/input" },
+      { en: "Select", zh: "Select", href: "/docs/component/select" },
+      { en: "Switch", zh: "Switch", href: "/docs/component/switch" },
+    ],
+  },
+  "settings-panels": {
+    title: { en: "Settings Panels", zh: "设置面板" },
+    desc: {
+      en: "A persistent section rail swaps the working pane beside it, and rows edit in place rather than opening a separate form.",
+      zh: "常驻分节栏切换右侧工作面板，偏好行就地编辑，不另开表单页。",
+    },
+    category: "settings",
+    thumb: "page",
+    parts: [
+      { en: "Input", zh: "Input", href: "/docs/component/input" },
+      { en: "Select", zh: "Select", href: "/docs/component/select" },
+      { en: "Switch", zh: "Switch", href: "/docs/component/switch" },
+    ],
+  },
+  "confirm-delete": {
+    title: { en: "Confirm Delete", zh: "危险确认" },
+    desc: {
+      en: "A destructive entry opens a confirmation dialog — consequence in the body, danger confirm, text cancel.",
+      zh: "删除入口弹确认框——正文说清后果，danger 确认、text 取消。",
+    },
+    category: "dialog",
+    thumb: "page",
+    parts: [
+      { en: "Dialog", zh: "Dialog", href: "/docs/component/dialog" },
+      { en: "Button", zh: "Button", href: "/docs/component/button" },
+    ],
+  },
+  login: {
+    title: { en: "Login", zh: "登录页" },
+    desc: {
+      en: "A centered card hosting a vertical login form with a full-width submit.",
+      zh: "居中卡片承载纵向登录表单，全宽提交键。",
+    },
+    category: "login",
+    thumb: "page",
+    parts: [
+      { en: "Form", zh: "Form", href: "/docs/component/form" },
+      { en: "Card", zh: "Card", href: "/docs/component/card" },
+      { en: "Password", zh: "Password", href: "/docs/component/password" },
+    ],
+  },
+};
+
+export const TEMPLATE_ORDER = Object.keys(TEMPLATE_COPY);

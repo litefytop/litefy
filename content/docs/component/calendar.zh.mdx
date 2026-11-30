@@ -17,7 +17,9 @@ description: 基于原生 JavaScript Date 的日历面板组件，支持受控�
 
 ### 限制日期
 
-非当月日期使用 `bg-surface` 背景色与 `text-surface-fg` 文字色；选中或处于日期区间时统一使用 `bg-primary` 与 `text-primary-fg` 激活。所有日期格均无圆角，圆角只由日历外容器承担。禁用日期独占 `rounded-none`、`bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`，不叠加悬停、激活或月外样式，也不可聚焦、不可选择。
+- 非当月日期使用 `bg-surface` 背景色与 `text-surface-fg` 文字色；选中或处于日期区间时统一使用 `bg-primary` 与 `text-primary-fg` 激活
+- 所有日期格均无圆角，圆角只由日历外容器承担
+- 禁用日期独占 `rounded-none`、`bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`，不叠加悬停、激活或月外样式，不可聚焦、不可选择
 
 <ComponentPreview name="calendar-disabled" />
 
@@ -46,9 +48,15 @@ description: 基于原生 JavaScript Date 的日历面板组件，支持受控�
 | `style`                | `React.CSSProperties`                           | 根元素内联样式，可覆盖宽度                                                                                |
 | `classNames`           | `CalendarClassNames`                            | 日历头部、导航、网格、星期与日期格类名；不提供根节点槽位                                                      |
 
-日期为原生 JavaScript `Date` 值，按纯日历日期处理。组件将其视为不可变对象 —— 永远不会修改你传入的 `Date`，`onVisibleMonthChange` / `onChange` 抛出的都是全新的 `Date` 对象（锚定本地正午以规避 DST）。跨月运算会把日期钳制到目标月的最后一天：1 月 31 日 +1 月得到 2 月 28/29 日。
+日期为原生 JavaScript `Date` 值，按纯日历日期处理且视为不可变对象。
 
-`Calendar.calendarMonthLabels` 为进程级全局——在应用入口设置一次（同样影响 [DatePicker](/zh/docs/component/date-picker)）；日网格星期缩写固定为英文。
+`onVisibleMonthChange` / `onChange` 抛出全新 `Date` 对象（锚定本地正午规避 DST）。
+
+跨月运算钳制到目标月最后一天：1 月 31 日 +1 月得到 2 月 28/29 日。
+
+`Calendar.calendarMonthLabels` 为进程级全局，在应用入口设置一次。
+
+同样影响 [DatePicker](/zh/docs/component/date-picker)；日网格星期缩写固定为英文。
 
 ```tsx
 Calendar.calendarMonthLabels = ["一月", "二月", /* ... */];

@@ -1,14 +1,13 @@
 import fs from "fs-extra";
 import path from "node:path";
-import { getFileNameFromUrl, loadRegistry } from "./registry";
+import { getFileNameFromUrl } from "./registry";
 import type { Registry } from "../commands/add";
 
 export const UI_BARREL_INDEX_SOURCE = `export * from "./components";
 export * from "./utils";
 `;
 
-export async function writeBarrelIndex(indexPath: string, installed: string[]) {
-  const registry: Registry = await loadRegistry();
+export async function writeBarrelIndex(indexPath: string, installed: string[], registry: Registry) {
   const lines: string[] = [];
 
   for (const name of installed) {

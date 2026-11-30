@@ -1,47 +1,40 @@
 import axios from "axios";
 import fs from "fs-extra";
-import path from "node:path";
+import logger from "./logger";
 import type { Registry } from "../commands/add";
 
-const REGISTRY_CDN_URL =
-  "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/packages/cli/registry.json";
+/* Single distribution channel (distribution/cli.md): the registry and entry
+   content come from the Litefy site only. When the site is unreachable the
+   command fails loudly — there is no local snapshot to degrade to, so stale
+   content can never be installed silently. LITEFY_REGISTRY points at a local
+   registry file for intranet/development use. */
+const REGISTRY_URL = "https://litefy.top/r/registry.json";
 
 export async function loadRegistry(): Promise<Registry> {
-  // LITEFY_REGISTRY：本地 registry 文件路径——离线/内网/钉住版本时使用
   const override = process.env.LITEFY_REGISTRY;
   if (override) return fs.readJson(override) as Promise<Registry>;
-  const regPath = path.resolve(__dirname, "../../registry.json");
+  let data: unknown;
   try {
-    const res = await axios.get<Registry>(REGISTRY_CDN_URL, { timeout: 10000 });
-    return res.data;
+    const res = await axios.get<unknown>(REGISTRY_URL, { timeout: 10000 });
+    data = res.data;
   } catch {
-    return (await fs.readJson(regPath)) as Registry;
+    throw new Error(
+      `Registry unreachable at ${REGISTRY_URL} — check your network or the site deployment status.`,
+    );
   }
+  // A 200 with non-JSON body (the site's HTML fallback page) must not masquerade
+  // as a registry — that was exactly the misleading failure mode of the old CDN.
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    throw new Error(
+      `Registry at ${REGISTRY_URL} returned unexpected content (expected a JSON object) — check the site deployment of /r/.`,
+    );
+  }
+  logger.info(`Registry loaded from litefy.top (${Object.keys(data).length} entries)`);
+  return data as Registry;
 }
 
 export function getFileNameFromUrl(url: string): string {
   return url.split("/").pop()!;
-}
-
-export const PKG_ROOT = path.resolve(__dirname, "..", "..");
-
-export function getRepoPathFromUrl(url: string): string | null {
-  const marker = "jsdelivr.net/gh/";
-  const index = url.indexOf(marker);
-  if (index === -1) return null;
-  const rest = url.slice(index + marker.length);
-  const at = rest.indexOf("@");
-  if (at === -1) return null;
-  const slash = rest.indexOf("/", at);
-  return slash === -1 ? null : rest.slice(slash + 1);
-}
-
-export async function readPkgSource(url: string): Promise<string | null> {
-  const repoPath = getRepoPathFromUrl(url);
-  if (!repoPath) return null;
-  const localPath = path.join(PKG_ROOT, "sources", repoPath);
-  if (!(await fs.pathExists(localPath))) return null;
-  return fs.readFile(localPath, "utf-8");
 }
 
 export function resolveRegistryName(registry: Registry, name: string): string | null {

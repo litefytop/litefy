@@ -34,18 +34,20 @@ function DraggableBox() {
 
 #### Options
 
-| Option        | Type                                           | Description                                                |
-| ------------- | ---------------------------------------------- | ---------------------------------------------------------- |
-| `disabled`    | `boolean`                                      | Ignore pointer down events when true, defaults to `false`   |
-| `onDragStart` | `(e: React.PointerEvent<HTMLElement>) => void` | Called when the drag gesture starts                         |
-| `onDragMove`  | `(info: DragInfo) => void`                     | Called on every pointer move while dragging                 |
-| `onDragEnd`   | `(info: DragInfo) => void`                     | Called when the pointer is released; `pointercancel` follows the same path |
+| Option        | Type                                           | Description                                                                     |
+| ------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `disabled`    | `boolean`                                      | Ignore pointer down events when true, defaults to `false`                            |
+| `onDragStart` | `(e: React.PointerEvent<HTMLElement>) => void` | Called when the drag gesture starts                                                  |
+| `onDragMove`  | `(info: DragInfo) => void`                     | Called on every pointer move while dragging                                          |
+| `onDragEnd`   | `(info: DragInfo) => void`                     | Called when the pointer is released; `pointercancel` follows the same path           |
 
 #### Returns
 
-| Member               | Type                                                | Description                                    |
-| -------------------- | --------------------------------------------------- | ---------------------------------------------- |
-| `isDragging`         | `boolean`                                           | Whether a drag gesture is currently active      |
-| `handlePointerDown`  | `(e: React.PointerEvent<HTMLElement>) => void`      | Bind to the drag handle's `onPointerDown`       |
+| Member               | Type                                                | Description                                      |
+| -------------------- | --------------------------------------------------- | --------------------------------------------------- |
+| `isDragging`         | `boolean`                                           | Whether a drag gesture is currently active           |
+| `handlePointerDown`  | `(e: React.PointerEvent<HTMLElement>) => void`      | Bind to the drag handle's `onPointerDown`            |
 
-`DragInfo` carries `dx` / `dy` (offsets relative to the pointer's start position — how to accumulate them is up to the caller) plus `clientX` / `clientY`. Uses pointer capture, so the drag keeps tracking even when the pointer leaves the handle; on unmount the document-level listeners are detached and `isDragging` is reset automatically.
+`DragInfo` carries `dx` / `dy` (offsets relative to the pointer's start position — how to accumulate them is up to the caller) plus `clientX` / `clientY`.
+
+Pointer capture is used, so the drag keeps tracking after the pointer leaves the handle; on unmount the document-level listeners are detached and `isDragging` is reset automatically.

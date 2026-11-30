@@ -42,11 +42,15 @@ A list with scrolling and keyboard navigation; the maximum width defaults to 28r
 | `classNames`        | `{ root?: string; viewport?: string; empty?: string; groups?: string; item?: SlotClassName; groupHeader?: string }` | `root` controls the inner `ul` or grouped `div`; `viewport` controls the outer scroll viewport; `item` accepts `({ disabled }) => string` |
 | `styles`            | `{ root?: React.CSSProperties; empty?: React.CSSProperties; groups?: React.CSSProperties; item?: React.CSSProperties; groupHeader?: React.CSSProperties }` | `root` controls the inner list, `empty` the empty state and `groups` the group container; `item` and `groupHeader` control rows and group headers |
 
-Disabled rows use `bg-disabled`, `text-disabled-fg` and `cursor-not-allowed`, with no opacity or grayscale filter. Row separation is decided by the scheme (the component never forces it); pair it with [ScrollShadow](/en/docs/component/scroll-shadow) yourself when you want scroll-edge shadows.
+Disabled rows use `bg-disabled`, `text-disabled-fg` and `cursor-not-allowed`, with no opacity or grayscale filter.
+
+Row separation is decided by the scheme (the component never forces it); pair it with [ScrollShadow](/en/docs/component/scroll-shadow) yourself when you want scroll-edge shadows.
 
 #### Order
 
-The ordered-list variant: the list element renders as an `<ol>` and emits `data-ordered`, with decimal numbering supplied by the loaded scheme. It accepts every `List` prop except the grouping API (`getGroup` / `renderGroupHeader`), and its `ref` is `React.Ref<HTMLDivElement>`, pointing to the outer scroll viewport. Numbers render through `::marker`, which requires rows to keep `display: list-item` — changing a row's display (to flex, for example) makes the numbers disappear, so lay out row content inside `renderItem`.
+- The ordered-list variant: the list element renders as an `<ol>` and emits `data-ordered`, with decimal numbering supplied by the loaded scheme
+- Accepts every `List` prop except the grouping API (`getGroup` / `renderGroupHeader`); the `ref` type is `React.Ref<HTMLDivElement>`, pointing to the outer scroll viewport
+- Numbers render through `::marker`, so rows must keep `display: list-item` — changing a row's display (to flex, for example) makes the numbers disappear; lay out row content inside `renderItem`
 
 | Prop                | Type                                                                | Description                                                                       |
 | ------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------- |

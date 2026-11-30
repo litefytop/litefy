@@ -1,6 +1,6 @@
 {
   "name": "litefy",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Litefy UI - A lightweight React component library and CLI tool",
   "bin": {
     "litefy": "./dist/bin/cli.js"
@@ -8,16 +8,12 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
-    "dist",
-    "registry.json",
-    "sources"
+    "dist"
   ],
   "scripts": {
     "build": "tsc",
     "dev": "tsx src/bin/cli.ts",
-    "sync-sources": "node ../../scripts/sync-sources.mjs",
-    "prepublishOnly": "npm run sync-sources && npm run build",
-    "postpublish": "npm run sync-sources -- --clean",
+    "prepublishOnly": "npm run build",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [

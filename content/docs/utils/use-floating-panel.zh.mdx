@@ -45,7 +45,11 @@ function Popover({ open, onOpenChange }) {
 
 ### 浮动定位（`data-float-*`）
 
-`positionFloatingPanel`（对外导出；`useFloatingPanel` 在打开时经 `showFloatingPanel` 调用它）只读面板自己身上的属性来定位。锚点就是 `data-anchor-name` 与面板的 `data-float-anchor` 相等的那个元素——靠 DOM 里两个属性对上，不靠 prop、不靠上下文、不靠登记表。组件页只列各自发射的值，机制以本节为准。
+`positionFloatingPanel`（对外导出；`useFloatingPanel` 在打开时经 `showFloatingPanel` 调用它）只读面板自己身上的属性来定位。
+
+锚点就是 `data-anchor-name` 与面板的 `data-float-anchor` 相等的那个元素——靠 DOM 里两个属性对上，不靠 prop、不靠上下文、不靠登记表。
+
+组件页只列各自发射的值，机制以本节为准。
 
 | Attribute | Default | Behaviour |
 | :-------- | :------ | :-------- |
@@ -64,4 +68,8 @@ function Popover({ open, onOpenChange }) {
 4. 写入 `position: fixed` 与取整后的 `left` / `top`。
 5. `showFloatingPanel` 先把面板停在 `-9999px`，调用 `showPopover()` 之后再定位，所以面板不会有一帧画在错位置。
 
-`useFloatingPosition(panelRef, watch)` 在面板 `toggle` 到打开时重新定位，之后跟随 `scroll` 与 `resize`——这两类事件经 `requestAnimationFrame` 合帧后再定位；面板关闭期间什么都不跑。`watch` 装的是面板自己的定位取值，改了就会重新定位已打开的面板。外点关闭读的是同一对属性：按下落在面板 `data-float-anchor` 所指元素内部，不算外点。
+`useFloatingPosition(panelRef, watch)` 在面板 `toggle` 到打开时重新定位。
+
+之后跟随 `scroll` 与 `resize`——这两类事件经 `requestAnimationFrame` 合帧后再定位；面板关闭期间什么都不跑。
+
+`watch` 装的是面板自己的定位取值，改了就会重新定位已打开的面板。外点关闭读的是同一对属性：按下落在面板 `data-float-anchor` 所指元素内部，不算外点。

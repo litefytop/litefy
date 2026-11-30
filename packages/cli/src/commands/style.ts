@@ -2,7 +2,7 @@ import path from "node:path";
 import axios from "axios";
 import fs from "fs-extra";
 import logger from "../utils/logger";
-import { getFileNameFromUrl, loadRegistry, readPkgSource } from "../utils/registry";
+import { getFileNameFromUrl, loadRegistry } from "../utils/registry";
 import {
   entryFileUrls,
   type AddOptions,
@@ -64,18 +64,20 @@ export async function addSingle(
     logger.step(`Download ${itemName} → ${path.relative(cwd, outFile)}`);
     try {
       const res = await axios.get<string>(url, { timeout: 10000 });
+      // The site's SPA fallback answers 200 with its index.html for paths that
+      // are not deployed yet. That is "unreachable" under the single-channel
+      // rule (never install stale or wrong content): fail loudly instead of
+      // writing HTML into the project.
+      if (typeof res.data === "string" && /^\s*<!doctype html\s*>|^\s*<html[\s>]/iu.test(res.data)) {
+        throw new Error("received the site's HTML fallback instead of source");
+      }
       await fs.writeFile(outFile, res.data, "utf-8");
       changed = true;
       logger.success(`Saved ${fileName}`);
     } catch {
-      const pkgSource = await readPkgSource(url);
-      if (pkgSource !== null) {
-        await fs.writeFile(outFile, pkgSource, "utf-8");
-        changed = true;
-        logger.success(`Saved ${fileName} (from package sources)`);
-        continue;
-      }
-      logger.error(`Download failed ${itemName}: CDN unreachable and no package source fallback`);
+      logger.error(
+        `Download failed ${itemName}: ${url} unreachable — check your network or the site deployment status.`,
+      );
       ok = false;
     }
   }

@@ -21,11 +21,19 @@ Left to right: default (primary), outlined, text, and danger.
 
 <ComponentPreview name="button-variants" />
 
-primary carries priority (submit, confirm); danger marks high-risk actions only; outline and text are for side-by-side actions of equal priority.
+- primary carries priority actions (submit, confirm).
+- danger marks high-risk actions only.
+- outline is used standalone — standalone spots such as the topbar or sidebar.
+- text is used inline with text: wherever sibling content in the same parent is text (table row actions, pagination navigator), use text.
+- For cross-component default usage, see `usage.md` inside the skill ([raw file](https://litefy.top/r/packages/cli/skill/usage.md)).
 
 ## Disabled
 
-Native `disabled` or `aria-disabled` switches to a separate disabled class set: `bg-disabled`, `text-disabled-fg`, `shadow-frame-disabled`, and `cursor-not-allowed`; the text variant keeps its transparent background without a grayscale filter.
+Native `disabled` or `aria-disabled` switches to a separate disabled class set.
+
+The class set includes `bg-disabled`, `text-disabled-fg`, `shadow-frame-disabled`, and `cursor-not-allowed`.
+
+The text variant keeps its transparent background without a grayscale filter.
 
 <ComponentPreview name="button-disabled" />
 
@@ -33,11 +41,13 @@ Native `disabled` or `aria-disabled` switches to a separate disabled class set: 
 
 ### Button
 
-The button renders `icon` and `children` as the two cells of a grid; while `status.active` is true the icon cell swaps to `status.icon` in place. Passing only `icon` without `children` gives the icon-only form, which must carry its own `aria-label` describing the action.
+The button renders `icon` and `children` as the two cells of a grid; while `status.active` is true the icon cell swaps to `status.icon` in place.
+
+Passing only `icon` without `children` gives the icon-only form, which must carry its own `aria-label` describing the action.
 
 | Prop        | Type                                         | Description                                                                                                                                                                                                                                                                              |
 | ----------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `className` | `string`                                     | Custom CSS class.                                                                                                                                                                                                                                                                        |
+| `className` | `string`                                     | Custom CSS class; the button defaults to a 20rem maximum width (the same cap as field controls) — override here when wider                                                                                                                                                             |
 | `icon`      | `React.ReactNode`                            | The icon cell, rendered before `children`; the icon size is enforced uniformly by the button (`size-4`, a fixed value per scheme on the spacing scale, never scaled on any platform)                                                                                                     |
 | `status`    | `{ icon: React.ReactNode; active: boolean }` | Configuring it switches the button to a grid. With `icon`: both cells are always present and the icon swaps in place; without `icon`: `active` shows `status.icon` before `children`. A display-only cell — pass `disabled` / `aria-busy` yourself while waiting                         |
 | `...props`  | `React.ComponentProps<"button">`             | Supports all native button props (except `className`), such as `type`, `disabled`                                                                                                                                                                                                       |
@@ -46,7 +56,11 @@ The button renders `icon` and `children` as the two cells of a grid; while `stat
 
 #### ButtonRoot
 
-The `<button>` itself: children carry the content, and empty children emit `data-pure-icon`. It carries no styles and no layout — compose it into your own trigger with your own classes. The square shape and zero padding are answered by the `pure-icon` utility, identical across all four schemes: `Button` adds it automatically when there are no children; other wearers (a bare `a`, `Link`, or `ButtonRoot`) must add both the class and the attribute for the square shape to apply.
+The `<button>` itself: children carry the content, and empty children emit `data-pure-icon`; it carries no styles and no layout of its own — compose it into a custom trigger with your own classes.
+
+The square shape and zero padding are answered by the `pure-icon` utility, identical across all four schemes: `Button` adds it automatically when there are no children.
+
+Other wearers (a bare `a` / `Link` / `ButtonRoot`) must add both the class and the attribute for the square shape to apply.
 
 ## Keyboard Interactions
 

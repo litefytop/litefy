@@ -25,7 +25,9 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
 
 ### 禁用
 
-`disabled` 原生禁用触发器，受控 `open` 也会被强制关闭，打开、选择与键盘处理由 JavaScript 阻断；触发器使用 `bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`。
+`disabled` 原生禁用触发器，受控 `open` 也会被强制关闭，打开、选择与键盘处理由 JavaScript 阻断。
+
+触发器使用 `bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`。
 
 <ComponentPreview name="select-disabled" />
 
@@ -33,7 +35,13 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
 
 ### Select
 
-基于原生 popover API 与内置 JS 定位引擎的选择器：触发按钮显示选中项的文本。键盘：`ArrowDown` / `ArrowUp` 打开面板并移动高亮（首尾环绕），`Home` / `End` 跳到第一个 / 最后一个选项，`Enter` / `Space` 选中高亮项，`Escape` 不选择直接关闭，`Tab` 关闭。在触发器上写 `tabIndex={-1}` 使它退出 Tab 序列，被程序聚焦后它自己的列表键处理照常生效。
+基于原生 popover API 与内置 JS 定位引擎的选择器：触发按钮显示选中项的文本。
+
+键盘：`ArrowDown` / `ArrowUp` 打开面板并移动高亮（首尾环绕），`Home` / `End` 跳到第一个 / 最后一个选项。
+
+`Enter` / `Space` 选中高亮项，`Escape` 不选择直接关闭，`Tab` 关闭。
+
+在触发器上写 `tabIndex={-1}` 使它退出 Tab 序列，被程序聚焦后它自己的列表键处理照常生效。
 
 | Prop              | Type                                                                    | Description                                                                                                                                                                                              |
 | ----------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

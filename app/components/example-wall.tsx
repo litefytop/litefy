@@ -5,6 +5,7 @@ import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { toSchemeHref } from "@/lib/style-templates";
 import { useLoadMore } from "@/ui";
+import { DemoFitBox } from "./demo-fit-box";
 import { useSiteSkin } from "./site-skin";
 
 type MetaEntry = { name?: string; displayName?: { en: string; zh: string } };
@@ -149,57 +150,6 @@ class DemoErrorBoundary extends React.Component<
   }
 }
 
-function DemoFitBox({ children }: { children: React.ReactNode }) {
-  const boxRef = useRef<HTMLDivElement>(null);
-  const innerRef = useRef<HTMLDivElement>(null);
-  const [fit, setFit] = useState<{ scale: number; height: number; top: number } | null>(null);
-
-  useEffect(() => {
-    const box = boxRef.current;
-    const inner = innerRef.current;
-    if (!box || !inner) return;
-    let frame = 0;
-    const measure = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const availableHeight = box.clientHeight;
-        const availableWidth = box.clientWidth;
-        const naturalHeight = inner.offsetHeight;
-        const naturalWidth = inner.scrollWidth;
-        if (!availableHeight || !availableWidth || !naturalHeight) return;
-        const scale = Math.min(1, availableHeight / naturalHeight, availableWidth / naturalWidth);
-        const height = naturalHeight * scale;
-        setFit({ scale, height, top: Math.max(0, (availableHeight - height) / 2) });
-      });
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(box);
-    observer.observe(inner);
-    return () => {
-      observer.disconnect();
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
-
-  return (
-    <div ref={boxRef} className="relative h-full w-full">
-      <div
-        className="absolute inset-x-0 flex items-start justify-center"
-        style={fit ? { top: fit.top, height: fit.height } : { top: 0 }}
-      >
-        <div
-          ref={innerRef}
-          className="flex w-full flex-col items-center"
-          style={fit ? { transform: `scale(${fit.scale})`, transformOrigin: "top center" } : undefined}
-        >
-          {children}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function WallCard({
   item,
@@ -227,17 +177,17 @@ function WallCard({
         <span>{item.title(locale)}</span>
         <ArrowUpRight className="opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 size-3.5 text-foreground group-hover:text-hover-fg" />
       </Link>
-      <div className="relative h-64 overflow-hidden rounded-b-[inherit] p-6">
+      <div className="relative h-64 overflow-hidden rounded-b-[inherit] p-6" inert>
         <DemoErrorBoundary locale={locale}>
-          <DemoFitBox>
-            {near ? (
-              <Suspense fallback={<DemoSkeleton />}>
+          {!near ? (
+            <DemoSkeleton />
+          ) : (
+            <Suspense fallback={<DemoSkeleton />}>
+              <DemoFitBox scaleLadder={SCALE_LADDER}>
                 <LazyDemo Demo={getLazyDemo(item)} />
-              </Suspense>
-            ) : (
-              <DemoSkeleton />
-            )}
-          </DemoFitBox>
+              </DemoFitBox>
+            </Suspense>
+          )}
         </DemoErrorBoundary>
       </div>
     </div>
@@ -255,6 +205,9 @@ const wallContent = {
     description: "与文档同源的默认示例实时渲染，点击标题查看完整文档。",
   },
 } as const;
+
+/** 预览缩放档位（经验规则）：连续缩放比向下取档，同档同倍数，一卡只缩一次。 */
+const SCALE_LADDER = [1, 0.75, 0.5, 0.35, 0.25];
 
 export function ExampleWall({ locale }: { locale: "en" | "zh" }) {
   const { demoModules } = useSiteSkin();

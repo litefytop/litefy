@@ -29,17 +29,17 @@ Ready-to-use composite components.
 
 #### Menu
 
-| Prop            | Type                                | Description                                                                                                            |
-| --------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `items`         | `MenuConfig[]`                      | Menu item config, see [items](#items) below. **Required**                                                              |
-| `autoFocus`     | `boolean`                           | Focuses the first enabled item each time it turns `true`; pass the `open` of a wrapping popover to focus on every open |
-| `onSelect`      | `(item: MenuItemConfig) => void`    | Fired when a menu item is selected via click or keyboard                                                               |
-| `onEscape`      | `() => void`                        | Fired when `Escape` is pressed inside the menu                                                                         |
-| `className`     | `string`                            | Custom class for the root list, merged with `classNames.root`; the document-flow root list has no preset width or maximum width |
-| `style`         | `React.CSSProperties`               | Inline style for the root list                                                                                         |
-| `itemClassName` | `SlotClassName`                     | Class applied to each menu item button, receiving `({ disabled }) => string`                                           |
+| Prop            | Type                                | Description                                                                                                                                                                   |
+| --------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `items`         | `MenuConfig[]`                      | Menu item config, see [items](#items) below. **Required**                                                                                                                     |
+| `autoFocus`     | `boolean`                           | Focuses the first enabled item each time it turns `true`; pass the `open` of a wrapping popover to focus on every open                                                        |
+| `onSelect`      | `(item: MenuItemConfig) => void`    | Fired when a menu item is selected via click or keyboard                                                                                                                      |
+| `onEscape`      | `() => void`                        | Fired when `Escape` is pressed inside the menu                                                                                                                                |
+| `className`     | `string`                            | Custom class for the root list, merged with `classNames.root`; the document-flow root list has no preset width or maximum width                                               |
+| `style`         | `React.CSSProperties`               | Inline style for the root list                                                                                                                                                |
+| `itemClassName` | `SlotClassName`                     | Class applied to each menu item button, receiving `({ disabled }) => string`                                                                                                  |
 | `classNames`    | `{ root?; item?; label?; itemButton?: SlotClassName; sub?; chevron? }` | `sub` controls the second-level submenu panel; `itemButton` receives `({ disabled }) => string`; `chevron` is the arrow at the end of a submenu row |
-| `styles`        | `{ item?; label?; sub? }`           | `sub` controls the second-level submenu's inline styles; submenus default to `w-fit min-w-0`, with a maximum width of the smaller of 20rem and the viewport width minus 1rem |
+| `styles`        | `{ item?; label?; sub? }`           | `sub` controls the second-level submenu's inline styles; submenus default to `w-fit min-w-0`, with a maximum width of the smaller of 20rem and the viewport width minus 1rem  |
 
 #### items
 
@@ -68,38 +68,46 @@ type MenuConfig = MenuGroupConfig | MenuItemConfig;
 
 The root list (`ul`) with `role="menu"`; its own class is delivered through `className` (the composite supplies `classNames.root`).
 
-| Prop        | Type                         | Description                      |
-| ----------- | ---------------------------- | -------------------------------- |
-| `className` | `string`                     | Custom class name                |
-| `...props`  | `React.ComponentProps<"ul">` | Supports all native ul props     |
+| Prop        | Type                         | Description                  |
+| ----------- | ---------------------------- | ---------------------------- |
+| `className` | `string`                     | Custom class name            |
+| `...props`  | `React.ComponentProps<"ul">` | Supports all native ul props |
 
 #### MenuItem
 
-The menu item wrapper element (`li` with `role="none"`), carrying `data-entry` and `data-anchor-name`; the composite renders a `role="menuitem"` button inside it (carrying the `data-has-sub` / `data-active` state attributes). The wrapper's look is delivered through `classNames.item`, the inner button through the public `itemClassName` prop.
+The menu item wrapper element (`li` with `role="none"`), carrying `data-entry` and `data-anchor-name`.
 
-| Prop        | Type                         | Description                      |
-| ----------- | ---------------------------- | -------------------------------- |
-| `className` | `string`                     | Custom class name                |
-| `...props`  | `React.ComponentProps<"li">` | Supports all native li props     |
+The composite renders a `role="menuitem"` button inside it (carrying `data-has-sub` / `data-active`).
+
+The wrapper's look is delivered through `classNames.item`, the inner button through the public `itemClassName` prop.
+
+| Prop        | Type                         | Description                  |
+| ----------- | ---------------------------- | ---------------------------- |
+| `className` | `string`                     | Custom class name            |
+| `...props`  | `React.ComponentProps<"li">` | Supports all native li props |
 
 #### MenuLabel
 
 Group label row (`li` + `role="group"`); its visual hierarchy comes from `classNames.label`, supplied by the loaded scheme's skin.
 
-| Prop        | Type                         | Description                      |
-| ----------- | ---------------------------- | -------------------------------- |
-| `className` | `string`                     | Custom class name                |
-| `...props`  | `React.ComponentProps<"li">` | Supports all native li props     |
+| Prop        | Type                         | Description                  |
+| ----------- | ---------------------------- | ---------------------------- |
+| `className` | `string`                     | Custom class name            |
+| `...props`  | `React.ComponentProps<"li">` | Supports all native li props |
 
 #### MenuSubContent
 
-Submenu panel container rendered as a `popover="manual"` div; anchored to the parent menu item via `anchorName` (each menu item carries the `data-anchor-name="--menu-sub-{entryId}"` attribute) and positioned by the built-in JS positioning engine ([Floating positioning](/en/docs/utils/use-floating-panel)).
+The submenu panel container, rendered as a `popover="manual"` div; anchored to the parent menu item via `anchorName`.
 
-| Prop             | Type                           | Description                                                              |
-| ---------------- | ------------------------------ | ------------------------------------------------------------------------ |
-| `anchorName`     | `string`                       | Name of the anchored parent menu item (its `data-anchor-name` attribute) |
-| `className`      | `string`                       | Custom class name                                                        |
-| `...props`       | `React.ComponentProps<"div">`  | Supports all native div props                                            |
+Each menu item carries its own `data-anchor-name="--menu-sub-{entryId}"`; the panel is positioned by the built-in JS positioning engine.
+
+See [Float positioning](/en/docs/utils/use-floating-panel).
+
+| Prop         | Type                          | Description                                                              |
+| ------------ | ----------------------------- | ------------------------------------------------------------------------ |
+| `anchorName` | `string`                      | Name of the anchored parent menu item (its `data-anchor-name` attribute) |
+| `className`  | `string`                      | Custom class name                                                        |
+| `...props`   | `React.ComponentProps<"div">` | Supports all native div props                                            |
 
 ## Keyboard Interactions
 

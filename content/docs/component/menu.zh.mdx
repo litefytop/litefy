@@ -75,7 +75,11 @@ type MenuConfig = MenuGroupConfig | MenuItemConfig;
 
 #### MenuItem
 
-菜单项包装元素（`li`，`role="none"`），携带 `data-entry` 与 `data-anchor-name`；复合组件会在其中渲染一个 `role="menuitem"` 按钮（带 `data-has-sub` / `data-active` 状态属性）。包装元素的外观由 `classNames.item` 送达，内部按钮由公开属性 `itemClassName` 送达。
+菜单项包装元素（`li`，`role="none"`），携带 `data-entry` 与 `data-anchor-name`。
+
+复合组件在其中渲染 `role="menuitem"` 按钮（带 `data-has-sub` / `data-active`）。
+
+包装元素外观由 `classNames.item` 送达，内部按钮由公开属性 `itemClassName` 送达。
 
 | Prop        | Type                         | Description             |
 | ----------- | ---------------------------- | ----------------------- |
@@ -93,7 +97,11 @@ type MenuConfig = MenuGroupConfig | MenuItemConfig;
 
 #### MenuSubContent
 
-子菜单面板容器，渲染为 `popover="manual"` 的 div；通过 `anchorName` 锚定到父菜单项（每个菜单项自带 `data-anchor-name="--menu-sub-{entryId}"` 属性），由内置 JS 定位引擎定位（[浮动定位](/zh/docs/utils/use-floating-panel)）。
+子菜单面板容器，渲染为 `popover="manual"` 的 div；经 `anchorName` 锚定到父菜单项。
+
+各项自带 `data-anchor-name="--menu-sub-{entryId}"`，由内置 JS 定位引擎定位。
+
+详见 [浮动定位](/zh/docs/utils/use-floating-panel)。
 
 | Prop             | Type                           | Description                        |
 | ---------------- | ------------------------------ | ---------------------------------- |

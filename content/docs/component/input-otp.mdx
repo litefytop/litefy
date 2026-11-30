@@ -25,7 +25,9 @@ Renders the slots as password inputs, suited to PIN-code scenarios.
 
 ### Disabled
 
-`disabled` natively disables every slot and marks the root with `aria-disabled`; typing, paste, focus movement and pointer handling stop. Slots use `bg-disabled`, `text-disabled-fg` and `cursor-not-allowed`.
+`disabled` natively disables every slot and marks the root with `aria-disabled`; typing, paste, focus movement and pointer handling stop.
+
+Slots use `bg-disabled`, `text-disabled-fg` and `cursor-not-allowed`.
 
 <ComponentPreview name="input-otp-disabled" />
 
@@ -37,21 +39,21 @@ Renders the slots as password inputs, suited to PIN-code scenarios.
 
 The OTP input composed of the parts below, encapsulating value state and interaction logic.
 
-| Prop            | Type                      | Description                                                          |
-| --------------- | ------------------------- | -------------------------------------------------------------------- |
-| `length`        | `number`                  | Number of slots, defaults to `6`                                     |
-| `value`         | `string`                  | Current value (controlled)                                           |
-| `defaultValue`  | `string`                  | Initial value (uncontrolled), defaults to `""`                       |
-| `onValueChange` | `(value: string) => void` | Called when the value changes                                        |
-| `disabled`      | `boolean`                 | Disables all slots, defaults to `false`                              |
-| `invalid`       | `boolean`                 | Sets `data-invalid` on the container and `aria-invalid` on each slot |
-| `mask`          | `boolean`                 | Renders the slots as password inputs, defaults to `false`            |
-| `name`          | `string`                  | Renders a hidden input for form submission                           |
-| `aria-label`    | `string`                  | Accessible label; each slot appends a numeric suffix                 |
-| `className`     | `string`                  | Custom class for the container; defaults to `w-full min-w-0 max-w-[20rem]` (20rem maximum) |
-| `style`         | `React.CSSProperties`     | Custom inline styles for the container                               |
-| `classNames`    | `{ slot? }`               | Custom classes for the slot                                          |
-| `styles`        | `{ slot? }`               | Inline styles for the slot                                           |
+| Prop            | Type                      | Description                                                                                 |
+| --------------- | ------------------------- | ------------------------------------------------------------------------------------------- |
+| `length`        | `number`                  | Number of slots, defaults to `6`                                                            |
+| `value`         | `string`                  | Current value (controlled)                                                                  |
+| `defaultValue`  | `string`                  | Initial value (uncontrolled), defaults to `""`                                              |
+| `onValueChange` | `(value: string) => void` | Called when the value changes                                                               |
+| `disabled`      | `boolean`                 | Disables all slots, defaults to `false`                                                     |
+| `invalid`       | `boolean`                 | Sets `data-invalid` on the container and `aria-invalid` on each slot                        |
+| `mask`          | `boolean`                 | Renders the slots as password inputs, defaults to `false`                                   |
+| `name`          | `string`                  | Renders a hidden input for form submission                                                  |
+| `aria-label`    | `string`                  | Accessible label; each slot appends a numeric suffix                                        |
+| `className`     | `string`                  | Custom class for the container; defaults to `w-full min-w-0 max-w-[20rem]` (20rem maximum)  |
+| `style`         | `React.CSSProperties`     | Custom inline styles for the container                                                      |
+| `classNames`    | `{ slot? }`               | Custom classes for the slot                                                                 |
+| `styles`        | `{ slot? }`               | Inline styles for the slot                                                                  |
 
 ---
 

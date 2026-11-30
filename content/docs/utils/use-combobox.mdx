@@ -9,7 +9,9 @@ description: Virtual-focus keyboard wiring for a Picker panel — the input keep
 
 ## Usage
 
-Virtual-focus keyboard wiring for a Picker panel: the input keeps focus while arrow keys move the highlighted item — pass `handleKeyDown` to the Picker's `onKeyDown` and `highlightIndex` to the List.
+Virtual-focus keyboard wiring for a Picker panel: the input keeps focus while arrow keys move the highlighted item.
+
+Wire `handleKeyDown` to the Picker's `onKeyDown`, and pass `highlightIndex` to the List.
 
 ```tsx
 import { useCombobox } from "@/ui";
@@ -36,20 +38,20 @@ function Picker({ open }: { open: boolean }) {
 
 #### Options
 
-| Option           | Type                               | Description                                                          |
-| :--------------- | :--------------------------------- | :-------------------------------------------------------------------- |
-| `open`           | `boolean`                          | Whether the Picker panel is open                                      |
-| `items`          | `T[]`                              | The (already filtered) item list the highlight moves through           |
-| `isItemDisabled` | `(item: T) => boolean`             | Disabled items — skipped while highlighting and blocked from `Enter`   |
-| `onSelect`       | `(item: T, index: number) => void` | Fired when `Enter` is pressed on the highlighted item                  |
+| Option           | Type                               | Description                                                            |
+| :--------------- | :--------------------------------- | :------------------------------------------------------------------------ |
+| `open`           | `boolean`                          | Whether the Picker panel is open                                           |
+| `items`          | `T[]`                              | The (already filtered) item list the highlight moves through                |
+| `isItemDisabled` | `(item: T) => boolean`             | Disabled items — skipped while highlighting and blocked from `Enter`        |
+| `onSelect`       | `(item: T, index: number) => void` | Fired when `Enter` is pressed on the highlighted item                       |
 
 #### Returns
 
-| Member              | Type                                                | Description                                                    |
-| :------------------ | :---------------------------------------------------- | :--------------------------------------------------------------- |
-| `highlightIndex`    | `number \| null`                                      | The current highlight index (`null` before the first `ArrowDown`) |
-| `setHighlightIndex` | `React.Dispatch<SetStateAction<number \| null>>`      | Pass straight to List's `highlightIndex` / `onHighlightChange`    |
-| `handleKeyDown`     | `(e: React.KeyboardEvent<HTMLInputElement>) => void`  | Wire to Picker's `onKeyDown`                                      |
-| `reset`             | `() => void`                                          | Clears the highlight (call when the panel closes or the text changes) |
+| Member              | Type                                                | Description                                                            |
+| :------------------ | :---------------------------------------------------- | :----------------------------------------------------------------------- |
+| `highlightIndex`    | `number \| null`                                      | The current highlight index (`null` before the first `ArrowDown`)         |
+| `setHighlightIndex` | `React.Dispatch<SetStateAction<number \| null>>`      | Pass straight to List's `highlightIndex` / `onHighlightChange`             |
+| `handleKeyDown`     | `(e: React.KeyboardEvent<HTMLInputElement>) => void`  | Wire to Picker's `onKeyDown`                                              |
+| `reset`             | `() => void`                                          | Clears the highlight (call when the panel closes or the text changes)      |
 
 When the panel is built from real focusable controls (grids, forms, etc.), use [usePanelFocus](/en/docs/utils/use-panel-focus) instead.

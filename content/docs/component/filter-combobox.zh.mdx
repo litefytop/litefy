@@ -19,7 +19,9 @@ description: 收合式组合筛选器——trigger 只显示条件数，点开�
 
 ### 禁用
 
-`disabled` 原生禁用 trigger 与所有操作按钮，根元素标记 `aria-disabled`，面板不再打开，规则编辑、候选列表和输入处理均停止；禁用外观使用 `bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`。
+`disabled` 原生禁用 trigger 与所有操作按钮，根元素标记 `aria-disabled`，面板不再打开，规则编辑、候选列表和输入处理均停止。
+
+禁用外观使用 `bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`。
 
 <ComponentPreview name="filter-combobox-disabled" />
 
@@ -27,9 +29,21 @@ description: 收合式组合筛选器——trigger 只显示条件数，点开�
 
 ### Trigger 与面板
 
-收起时是 trigger 按钮（search 图标 + 文案）：无规则显示 `triggerText`（默认 `Filter`），有规则显示同串括号计数后缀（如 `Filter (3)`，与 `multi-select` 触发钮同款写法）。点击打开 Dialog 弹窗面板——与 `command` 同一套机制：showModal 居中呈现，宽度与 Dialog 内容区一致；点背景或按 `Esc` 关闭（`field` 阶段按 `Esc` 直接关闭面板），关闭即放弃当前草稿回到 `field` 阶段，已提交规则保留。
+收起时是 trigger 按钮（search 图标 + 文案）：无规则显示 `triggerText`（默认 `Filter`）。
 
-面板内自上而下是：token 输入流、列表区（条件列表 / 候选列表双态，文档流内嵌，不弹第二个浮层）、状态区与**提示行**。输入区与列表区与 `command` 同款**不带背景色**，透明融进面板。**面板高度固定**（flex 列 + 固定高，上限 24rem），提示与列表的出现 / 消失不改变面板高度，输入过程中零跳变；列表区 `flex-1` 占满剩余空间且**常驻渲染**——即使为空也保有高度，提示行因此恒钉在面板底部、不会跳到输入框下方；条件或候选超出即在列表区内滚动。**列表区一物两用**：无输入（`field` 阶段且输入框为空）时显示已写好的条件列表——已提交规则以普通列表行逐条竖排（无 chip 外观、无 hover 下划线）；一旦开始输入（或进入 `operator` / `value` 阶段），候选替换条件列表；清空输入又回到条件列表；`field` 阶段空输入下按空格或 `→` 可切换到字段名候选列表（`Backspace` 退回条件列表）。输入流是一根可换行的单行流：搜索图标前缀（44px 触控目标，与面板同高的负边距出血盒），其后依次是虚线草稿 chip、输入框与确认钮 / 放弃钮——全部跟随内容换行，已提交条件不在输入流里。清空钮是输入组容器的**后缀段**（44px 触控目标）：负边距出血贴住 bar 右端与圆角，背景与面板同色（`bg-accent`），有已提交规则时显示。点击输入区任意空白处即聚焦输入框。
+有规则时追加括号计数后缀（如 `Filter (3)`，与 `multi-select` 同款）。
+
+点击打开 Dialog 面板，机制同 `command`：showModal 居中，宽度同 Dialog 内容区。
+
+点背景或按 `Esc` 关闭，关闭即放弃草稿回到 `field` 阶段，已提交规则保留。
+
+面板内自上而下是：token 输入流、列表区（条件列表 / 候选列表双态，文档流内嵌，不弹第二个浮层）、状态区与**提示行**；输入区与列表区同 `command`，不带背景色。
+
+- **面板高度固定**（flex 列 + 固定高，上限 24rem），内容增减零跳变；列表区 `flex-1` 常驻渲染，为空也保有高度，提示行恒钉在面板底部，条件或候选超出即在列表区内滚动。
+- **列表区一物两用**：无输入（`field` 阶段且输入框为空）时显示已提交条件列表（普通列表行竖排）；开始输入即换成候选，清空又换回；`field` 阶段空输入按空格或 `→` 切到字段候选（`Backspace` 退回）。
+- 输入流是一根可换行的单行流：搜索图标前缀（44px 触控目标、负边距出血）、虚线草稿 chip、输入框、确认钮 / 放弃钮依次排列，全部跟随内容换行；已提交条件不在输入流里。
+- 清空钮是输入组容器的**后缀段**（44px 触控目标）：负边距出血贴住 bar 右端与圆角，背景与面板同色（`bg-accent`），有已提交规则时显示。
+- 点击输入区任意空白处即聚焦输入框。
 
 **提示行**与 `command` 的 footer 同款：面板最下方单独一行（`border-t` 分隔，触屏与窄屏整行隐藏），左侧固定 ↑↓ 键帽，右侧动态提示随阶段变化——条件列表态提示「↵ 编辑 / Del 删除 / Space → 筛选列名」，`field` / `operator` 阶段提示「↵ 选择 / esc 取消」，`value` 阶段显示日期格式与分隔符键帽（文本字段无动态提示）。动态提示可能多条：提示行允许换行、右侧提示组可收缩换行，键帽组不被压缩——提示行增高只压缩列表区，横向不会溢出面板。
 
@@ -42,7 +56,9 @@ description: 收合式组合筛选器——trigger 只显示条件数，点开�
 | 提示行 | 面板最下方单独一行（与 `command` footer 同款，触屏与窄屏隐藏）：左侧固定 ↑↓ 键帽，右侧动态提示——条件列表态 ↵ 编辑 / Del 删除 / Space → 筛选列名、`field` / `operator` 阶段 ↵ 选择 / esc 取消、`value` 阶段日期格式与分隔符键帽，经 `aria-describedby` 关联；提示过多时在行内换行，不横向溢出 |
 | 清空 | 输入组容器的后缀段按钮（`RotateCcw`，`clearText` 可访问名），44px 触控目标，背景与面板同色、贴 bar 右端与圆角，有已提交规则时出现；一次清空全部规则回到 `field` |
 
-`Esc` 逐级回退 `value → operator → field`，草稿 token 逐级收缩；`field` 阶段按 `Esc` 直接关闭面板。`Backspace` 在 `field` 阶段且输入为空时删除末尾规则，条件列表同步更新。
+`Esc` 逐级回退 `value → operator → field`，草稿 token 逐级收缩；`field` 阶段按 `Esc` 直接关闭面板。
+
+`Backspace` 在 `field` 阶段且输入为空时删除末尾规则，条件列表同步更新。
 
 ### 三个阶段
 
@@ -54,7 +70,11 @@ description: 收合式组合筛选器——trigger 只显示条件数，点开�
 
 ### 值阶段提示
 
-`value` 阶段提示行右侧出现动态提示——由 `resolveValueHint(field, operator, texts)` 返回数组驱动。提示分两种形态：纯文本（`type: "text"`）与 **kbd 键帽**（`type: "keys"`，渲染为 `<kbd>` 元素）。键帽组在移动端（触屏或窄屏）整组不显示，纯文本提示不受影响：
+`value` 阶段提示行右侧出现动态提示——由 `resolveValueHint(field, operator, texts)` 返回数组驱动。
+
+提示分两种形态：纯文本（`type: "text"`）与 **kbd 键帽**（`type: "keys"`，渲染为 `<kbd>` 元素）。
+
+键帽组在移动端（触屏或窄屏）整组不显示，纯文本提示不受影响：
 
 | 字段 × 操作符 | 提示 |
 | --- | --- |
@@ -69,9 +89,15 @@ description: 收合式组合筛选器——trigger 只显示条件数，点开�
 
 ### 字段与操作符
 
-`FilterComboboxField = { name, label, type, aliases?, operators, options? }`。`type` 为 `text` / `number` / `date` / `enum`；`operators` 由开发者按列维护，组件不会替你补全。`enum` 的值会按 `options` 校验。
+`FilterComboboxField = { name, label, type, aliases?, operators, options? }`。
 
-`FilterRule = { id, field, operator, value }`，`value` 为 `string`、`string[]`（区间）或 `null`（无值操作符）。规则数组即组件的 `value` / `onChange` 契约，可直接交给 `toFilterParams(rules)` 扁平化后请求后端。
+`type` 为 `text` / `number` / `date` / `enum`；`operators` 由开发者按列维护，组件不会替你补全。
+
+`enum` 的值会按 `options` 校验。
+
+`FilterRule = { id, field, operator, value }`，`value` 为 `string`、`string[]`（区间）或 `null`（无值操作符）。
+
+规则数组即组件的 `value` / `onChange` 契约，可直接交给 `toFilterParams(rules)` 扁平化后请求后端。
 
 ### 值校验与分隔符
 
@@ -81,9 +107,15 @@ description: 收合式组合筛选器——trigger 只显示条件数，点开�
 | 区间 `between` / `notBetween` | 必须切出两个值，且两侧都通过上表单值校验（日期两侧各自自动格式化，六个按位数字段如 `2003 05 19 2003 06 20` 组装为区间）；起始不得大于结束（否则报 `invertedRangeText`） |
 | 无值 `isEmpty` / `isNotEmpty` | 恒通过，`value` 为 `null` |
 
-`separators` 默认 `[",", "/", " ", "，", "～", "~", "–"]`，可整体替换——`-` 不作通用分隔符：它同时是负号与 ISO 日期连字符。`parseRangeValue` 对 `date` 优先提取两个 ISO 日期，因此 `2026-01-01 - 2026-02-01` 可用；其余一律按分隔符切分。校验失败由 `role="alert"` 播报——格式错误报 `invalidRangeText`，起始大于结束报 `invertedRangeText`——均不产出规则。
+`separators` 默认 `[",", "/", " ", "，", "～", "~", "–"]`，可整体替换——`-` 不作通用分隔符：它同时是负号与 ISO 日期连字符。
 
-组件**只收集并结构化值**：规则以 `FilterRule[]` 交给消费方，`toFilterParams(rules)` 扁平化为结构化 `{ field, operator, value }` 参数、不含任何 SQL 或 DSL 文本；如何拼进 SQL、DSL 或 ORM 由开发者二次封装。
+`parseRangeValue` 对 `date` 优先提取两个 ISO 日期，因此 `2026-01-01 - 2026-02-01` 可用；其余一律按分隔符切分。
+
+校验失败由 `role="alert"` 播报——格式错误报 `invalidRangeText`，起始大于结束报 `invertedRangeText`——均不产出规则。
+
+组件**只收集并结构化值**：`toFilterParams(rules)` 把 `FilterRule[]` 扁平化为结构化 `{ field, operator, value }` 参数。
+
+参数不含任何 SQL 或 DSL 文本；拼进 SQL、DSL 或 ORM 由开发者二次封装。
 
 ### FilterCombobox
 
@@ -107,9 +139,18 @@ description: 收合式组合筛选器——trigger 只显示条件数，点开�
 
 ### 国际化
 
-组件**不内置 i18n 运行时与语言包**——所有用户可见文案集中在 `FilterComboboxTexts`，每项可选、有英文默认值：trigger 文案 `triggerText`（默认 `Filter`；有规则时由组件追加括号计数后缀，无独立计数契约字段）、三阶段占位、`emptyFieldsText` / `emptyOperatorsText` / `emptyValuesText`、`invalidValueText` / `invalidRangeText` / `invertedRangeText`、提示行 `enterSelectText`（默认 `Select`）/ `escHintText`（默认 `Cancel`）/ `enterEditText`（默认 `Edit`）/ `deleteHintText`（默认 `Delete`）/ `spaceSearchText`（默认 `Search fields`）、提示 `dateValueHint`（默认 `Format YYYY-MM-DD`）、`separatorLabel`（默认 `Separate with`）、`separatorKeys`（默认 `["␣", ",", "/"]`）与 `dateSeparatorKeys`（默认 `["␣", ",", "/", "-"]`）、`removeLabel`、`cancelDraftText` / `submitText` / `clearText`、`loadingText` / `errorText`、带 `{count}` 占位符的 `resultCountText`（默认 `{count} results`），以及 `operatorLabels`（按操作符逐个替换名称）。`separators` 也属可替换契约。
+组件**不内置 i18n 运行时与语言包**：全部用户可见文案集中在 `FilterComboboxTexts`，每项可选、有英文默认值。
 
-运行时切换语言就是换一个 `texts` 对象——组件体积零增量，字典放在宿主侧。i18n demo 只内置一套中文字典，英文默认文案见上方用法 demo。确认钮 / 放弃钮 / 清空钮与条件行移除钮均为 `text` 变体图标钮（与文本并排禁用 `primary`，见 `pagination` 范例）。
+- trigger 文案 `triggerText`（默认 `Filter`；有规则时组件追加括号计数后缀，无独立计数契约字段）、三阶段占位、`emptyFieldsText` / `emptyOperatorsText` / `emptyValuesText`。
+- 校验提示 `invalidValueText` / `invalidRangeText` / `invertedRangeText`。
+- 提示行 `enterSelectText` / `escHintText` / `enterEditText` / `deleteHintText` / `spaceSearchText` 与日期提示 `dateValueHint`。
+- 分隔符 `separatorLabel`、`separatorKeys`（默认 `["␣", ",", "/"]`）、`dateSeparatorKeys`（默认 `["␣", ",", "/", "-"]`）与 `removeLabel`。
+- 操作 `cancelDraftText` / `submitText` / `clearText`、`loadingText` / `errorText`、带 `{count}` 占位符的 `resultCountText` 与 `operatorLabels`（按操作符逐个替换名称）。
+- `separators` 也属可替换契约。
+
+运行时切换语言就是换一个 `texts` 对象——字典放在宿主侧，组件体积零增量；i18n demo 只内置中文字典，英文默认文案见上方用法 demo。
+
+确认 / 放弃 / 清空与条件行移除钮均为 `text` 变体图标钮，与文本并排时禁用 `primary`（见 `pagination` 范例）。
 
 ### FilterComboboxRef
 
@@ -133,4 +174,10 @@ description: 收合式组合筛选器——trigger 只显示条件数，点开�
 
 鼠标点击候选与键盘等效：候选项在 `mousedown` 阻止输入框失焦，列表不会在点击瞬间收起。
 
-`data-slot` 可取 `filter-combobox` / `trigger` / `panel` / `bar` / `prefix` / `draft` / `rules-list` / `rule-row` / `list` / `suggestion-list` / `footer` / `hint-arrows` / `hint` / `hint-keys`；`data-open` 标记面板打开的 trigger，`data-highlighted` 标记键盘当前项（候选行与条件行），`data-loading` / `data-error` 标记状态容器。
+`data-slot` 可取 `filter-combobox` / `trigger` / `panel` / `bar` / `prefix` / `draft` / `rules-list`。
+
+其余为 `rule-row` / `list` / `suggestion-list` / `footer` / `hint-arrows` / `hint` / `hint-keys`。
+
+`data-open` 标记面板打开的 trigger；`data-highlighted` 标记键盘当前项（候选行与条件行）。
+
+`data-loading` / `data-error` 标记状态容器。

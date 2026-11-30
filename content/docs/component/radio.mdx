@@ -9,7 +9,7 @@ description: A parts-based radio component with an options-driven group — arro
 
 ## Usage
 
-A basic radio in standalone and group modes; unchecked shows a hollow ring, checked fills the whole ring solid.
+A basic radio in standalone and group modes — unchecked shows a hollow ring, checked fills the whole ring solid.
 
 <ComponentPreview
   name="radio-basic"
@@ -17,7 +17,9 @@ A basic radio in standalone and group modes; unchecked shows a hollow ring, chec
 
 ### Disabled
 
-Group-level `disabled` and each option's `disabled` are configured independently; the radio is disabled when either is true. The native radio is disabled, the ring uses `bg-disabled`, and the label uses `text-disabled-fg` and `cursor-not-allowed`.
+Group-level `disabled` and each option's `disabled` are configured independently; the radio is disabled when either is true.
+
+The native radio is disabled, the ring uses `bg-disabled`, and the label uses `text-disabled-fg` and `cursor-not-allowed`.
 
 <ComponentPreview name="radio-disabled" />
 
@@ -29,16 +31,16 @@ Ready-to-use finished components.
 
 #### Radio
 
-| Prop              | Type                             | Description                                                                                          |
-| ----------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `children`        | `React.ReactNode`                | The radio's label content                                                                            |
-| `checked`         | `boolean`                        | Controlled checked state, defaults to `false`                                                        |
-| `defaultChecked`  | `boolean`                        | Default checked state in uncontrolled mode, defaults to `false`                                      |
-| `onCheckedChange` | `(checked: boolean) => void`     | Called when checked                                                                                  |
-| `indicator`       | `React.ReactNode`                | Custom indicator content, appended inside the ring                                                   |
-| `classNames`      | `{ input?; indicator?; label? }` | Custom class names for the input, the ring and the label                                             |
-| `styles`          | `{ indicator?; label? }`         | Inline styles for the indicator and the label                                                        |
-| `className`       | `string`                         | Custom class name, applied to the label                                                              |
+| Prop              | Type                             | Description                                                                                         |
+| ----------------- | -------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `children`        | `React.ReactNode`                | The radio's label content                                                                           |
+| `checked`         | `boolean`                        | Controlled checked state, defaults to `false`                                                       |
+| `defaultChecked`  | `boolean`                        | Default checked state in uncontrolled mode, defaults to `false`                                     |
+| `onCheckedChange` | `(checked: boolean) => void`     | Called when checked                                                                                 |
+| `indicator`       | `React.ReactNode`                | Custom indicator content, appended inside the ring                                                  |
+| `classNames`      | `{ input?; indicator?; label? }` | Custom class names for the input, the ring and the label                                            |
+| `styles`          | `{ indicator?; label? }`         | Inline styles for the indicator and the label                                                       |
+| `className`       | `string`                         | Custom class name, applied to the label                                                             |
 | `...props`        | `React.ComponentProps<"input">`  | Supports all native input props (except `type` and `className`), such as `name`, `value`, `disabled` |
 
 #### RadioOptionConfig
@@ -62,7 +64,9 @@ The bare radio input — the skin of the loaded scheme hides it (via the utility
 
 #### RadioIndicator
 
-The indicator part — its state-reading contract: `:has(:checked)` reads the checked state and `:has(:focus-visible)` reads the focus state; the actual presentation is defined by the loaded scheme. When assembling by hand, nest `RadioRoot` inside `RadioIndicator` and give every assembled root the same `name` — that is what makes them a native radio group.
+The indicator part — its state-reading contract: `:has(:checked)` reads the checked state and `:has(:focus-visible)` reads the focus state; the actual presentation is defined by the loaded scheme.
+
+When assembling by hand, nest `RadioRoot` inside `RadioIndicator` and give every assembled root the same `name` — that is what makes them a native radio group.
 
 #### RadioLabel
 
@@ -70,20 +74,20 @@ The label wrapper (clicking it toggles the selection).
 
 #### RadioGroup
 
-| Prop            | Type                                   | Description                                                               |
-| --------------- | -------------------------------------- | ------------------------------------------------------------------------- |
-| `options`       | `RadioOptionConfig[]`                  | The options data array                                                    |
-| `value`         | `string`                               | Controlled selected value                                                 |
-| `defaultValue`  | `string`                               | Default selected value in uncontrolled mode                               |
-| `onValueChange` | `(value: string) => void`              | Called when the selected value changes                                    |
-| `disabled`      | `boolean`                              | Disables all options, defaults to `false`                                 |
-| `name`          | `string`                               | The group name — also enables native arrow-key navigation between options |
-| `orientation`   | `"horizontal" \| "vertical"`           | Layout direction of the options, defaults to `"vertical"`                 |
-| `label`         | `React.ReactNode`                      | Group label rendered above the options, serving as the group's accessible name |
-| `classNames`    | `{ root?; groupLabel? }`               | Custom class names for the container and the group label                  |
-| `className`     | `string`                               | Custom class name, applied to the container                               |
-| `aria-label`    | `string`                               | Accessible label for the group, used when `label` is not set              |
-| `common`        | `{ classNames?, styles?, indicator? }` | Common configuration applied to all options                               |
+| Prop            | Type                                   | Description                                                                     |
+| --------------- | -------------------------------------- | ------------------------------------------------------------------------------- |
+| `options`       | `RadioOptionConfig[]`                  | The options data array                                                          |
+| `value`         | `string`                               | Controlled selected value                                                       |
+| `defaultValue`  | `string`                               | Default selected value in uncontrolled mode                                     |
+| `onValueChange` | `(value: string) => void`              | Called when the selected value changes                                          |
+| `disabled`      | `boolean`                              | Disables all options, defaults to `false`                                       |
+| `name`          | `string`                               | The group name — also enables native arrow-key navigation between options       |
+| `orientation`   | `"horizontal" \| "vertical"`           | Layout direction of the options, defaults to `"vertical"`                       |
+| `label`         | `React.ReactNode`                      | Group label rendered above the options, serving as the group's accessible name  |
+| `classNames`    | `{ root?; groupLabel? }`               | Custom class names for the container and the group label                        |
+| `className`     | `string`                               | Custom class name, applied to the container                                     |
+| `aria-label`    | `string`                               | Accessible label for the group, used when `label` is not set                    |
+| `common`        | `{ classNames?, styles?, indicator? }` | Common configuration applied to all options                                     |
 
 ## Keyboard Interactions
 

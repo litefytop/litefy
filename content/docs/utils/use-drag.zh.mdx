@@ -48,4 +48,6 @@ function DraggableBox() {
 | `isDragging`        | `boolean`                                           | 当前是否有拖拽手势进行中        |
 | `handlePointerDown` | `(e: React.PointerEvent<HTMLElement>) => void`      | 绑定到拖拽手柄的 `onPointerDown` |
 
-`DragInfo` 携带 `dx` / `dy`（相对指针起点的偏移，如何累积由调用方决定）与 `clientX` / `clientY`。使用指针捕获，指针移出手柄后拖拽仍然持续追踪；组件卸载时自动解绑文档级监听并复位 `isDragging`。
+`DragInfo` 携带 `dx` / `dy`（相对指针起点的偏移，如何累积由调用方决定）与 `clientX` / `clientY`。
+
+使用指针捕获，指针移出手柄后拖拽仍然持续追踪；组件卸载时自动解绑文档级监听并复位 `isDragging`。

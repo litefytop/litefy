@@ -25,10 +25,12 @@ function Pulse() {
 
 ### useReducedMotion
 
-Takes no arguments, reads no in-app setting, and offers no override option; apps that need to override the system preference should do it through an in-app motion setting — see [useMotionPreference](/en/docs/utils/use-motion-preference).
+Takes no arguments, reads no in-app setting, and offers no override option; apps that need to override the system preference should do it through an in-app motion setting.
+
+See [useMotionPreference](/en/docs/utils/use-motion-preference).
 
 #### Returns
 
 | Member  | Type      | Description                                                                                                                                                              |
 | ------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| return  | `boolean` | `true`: the user prefers reduced motion; callers can pause non-essential animations, reduce movement, or show an explanation. `false`: no reduced-motion request; it does not mean an animation is currently playing. On the server and during first hydration it returns `true`; after mounting it uses the browser's actual preference. Subscribes to the media query's `change` event via `useSyncExternalStore` and cleans up on unmount |
+| return  | `boolean` | `true`: the user prefers reduced motion; callers can pause non-essential animations, reduce movement, or show an explanation. `false`: no reduced-motion request; it does not mean an animation is currently playing. On the server and during the first hydration it returns `true`; after mounting it uses the browser's actual preference. Subscribes to the media query's `change` event via `useSyncExternalStore` and cleans up the listener on unmount |

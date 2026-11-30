@@ -3,7 +3,13 @@ title: Chart Legend 图表图例
 description: Chart、Donut 与 Radar 共用的可点选图例 —— 点击条目隐藏或恢复系列，支持 line 与 square 两种色块
 ---
 
-ChartLegend 是 [Chart](/zh/docs/component/chart)、[Donut](/zh/docs/component/donut) 和 [Radar](/zh/docs/component/radar) 共用的图例，以独立组件形式发布，自定义图表也可以直接复用。每个条目是一个按钮：点击隐藏或恢复对应下标的系列；指针移入/移出时触发 `onHover`。命中 `hidden` 的条目发出 `data-hidden`。
+ChartLegend 是独立发布的图例组件，自定义图表可直接复用，供以下图表共用：
+
+- [Chart](/zh/docs/component/chart)
+- [Donut](/zh/docs/component/donut)
+- [Radar](/zh/docs/component/radar)
+
+每个条目是一个按钮：点击隐藏或恢复对应下标的系列；指针移入/移出触发 `onHover`；命中 `hidden` 的条目发出 `data-hidden`。
 
 色块有两种形状——`"line"` 适配系列型图表（线段），`"square"` 适配分类型图表（饼图/环形图的扇区）。
 

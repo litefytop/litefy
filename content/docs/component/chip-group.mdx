@@ -17,22 +17,30 @@ Renders the chip row and collapses overflowing chips; the hidden set is yours to
 
 ### Variants
 
-Variants are pure skin states selected by skin-layer JavaScript, not part of the skeleton API: `ChipGroup` reads the group-level `data-variant` (`surface` / `primary` / `outline` / `success` / `warning` / `danger` / `info`, defaulting to `surface`) to pick one color treatment that applies to all chips. When composing on any element directly, merge the skin's `chipBase` (layout and typography) with `chipVariants.<variant>` (colors) through `cn`, as in `cn(chipBase, chipVariants.outline)`; the default `chipClasses` string is equivalent to `cn(chipBase, chipVariants.surface)`.
+- Variants are pure skin states selected by skin-layer JavaScript, not part of the skeleton API: `ChipGroup` reads the group-level `data-variant` (`surface` / `primary` / `outline` / `success` / `warning` / `danger` / `info`, defaulting to `surface`) and picks one color treatment to hand to all chips
+- When composing directly on any element, merge the skin's exported `chipBase` (layout and typography) with `chipVariants.<variant>` (colors) through `cn`, as in `cn(chipBase, chipVariants.outline)`
+- The default chip class string `chipClasses` is equivalent to `cn(chipBase, chipVariants.surface)`
 
-Chips carry their own typography (`text-xs`, one step smaller than the `text-sm` table body) and are not part of the label system; external code must not override the font size (off-scale overrides such as `text-label` are forbidden). For a clickable chip, use the "text button wrapped around a chip" composition: `<Button data-variant="text"><span className={chipClasses}>…</span></Button>` — the button frame owns the height and the interaction, and the chip keeps its own size.
+Chips carry their own typography (`text-xs`, one step smaller than the `text-sm` table body) and are not part of the label system; external code must not override the font size (off-scale overrides such as `text-label` are forbidden).
+
+For a clickable chip, use the "text button wrapped around a chip" composition:
+
+`<Button data-variant="text"><span className={chipClasses}>…</span></Button>`
+
+The button frame owns the height and the interaction, and the chip keeps its own size.
 
 ## API Reference
 
 ### ChipGroup
 
-| Prop               | Type                                          | Description                                                                                                                                                                                                                                                              |
-| :----------------- | :-------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `items`            | `ChipItem[]`                                  | All chip items                                                                                                                                                                                                                                                           |
-| `onOverflowChange` | `(hidden: ChipItem[]) => void`                | Fired when the hidden set changes, carrying the hidden items                                                                                                                                                                                                             |
-| `renderMore`       | `(hidden: ChipItem[]) => React.ReactNode`     | Renders a custom trigger inline; `hidden` is the collapsed items                                                                                                                                                                                                         |
-| `className`        | `string`                                      | Custom class names, applied to the outer container (set `max-width` here)                                                                                                                                                                                                |
-| `style`            | `React.CSSProperties`                         | Inline styles on the outer container                                                                                                                                                                                                                                     |
-| `classNames`       | `row` / `chip` / `more` / `measure`           | Custom class names per slot (`row` chip row / `chip` one chip / `more` overflow trigger / `measure` hidden measure row); `chip` lands on both the visible row's chips and the off-screen measurement copy                                                                |
+| Prop               | Type                                          | Description                                                                                                                                                                     |
+| :----------------- | :-------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `items`            | `ChipItem[]`                                  | All chip items                                                                                                                                                                  |
+| `onOverflowChange` | `(hidden: ChipItem[]) => void`                | Fired when the hidden set changes, carrying the hidden items                                                                                                                    |
+| `renderMore`       | `(hidden: ChipItem[]) => React.ReactNode`     | Renders a custom trigger inline; `hidden` is the collapsed items                                                                                                                |
+| `className`        | `string`                                      | Custom class names, applied to the outer container (set `max-width` here)                                                                                                       |
+| `style`            | `React.CSSProperties`                         | Inline styles on the outer container                                                                                                                                             |
+| `classNames`       | `row` / `chip` / `more` / `measure`           | Custom class names per slot (`row` chip row / `chip` one chip / `more` overflow trigger / `measure` hidden measure row); `chip` lands on both the chips in the visible row and the off-screen measurement copy |
 
 ### ChipItem
 

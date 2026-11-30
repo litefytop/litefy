@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { program } from "commander";
+import logger from "../utils/logger";
 import packageJson from "../../package.json";
 import add from "../commands/add";
 import install from "../commands/install";
@@ -27,8 +28,8 @@ program
     "Pick the style scheme non-interactively (minimal | neo-brutalist | neon-gradient | flat-minimal | none = headless)",
   )
   .option("-i, --icon-library <lib>", "Pick the icon library non-interactively (lucide | tabler | phosphor)")
-  .action((opts) => {
-    init({
+  .action(async (opts) => {
+    await init({
       yes: opts.yes,
       style: opts.style,
       iconLibrary: opts.iconLibrary,
@@ -71,7 +72,7 @@ program
 
 program
   .command("clean")
-  .description("Clean: offline prune invalid entries from config, no network")
+  .description("Clean: prune invalid entries from config and refresh barrels (needs network)")
   .action(async () => await clean());
 
 program
@@ -79,4 +80,12 @@ program
   .description("Uninstall: remove all local litefy files and litefy.json (dangerous)")
   .action(async () => await uninstall());
 
-program.parse();
+// Commander does not catch rejections from async action handlers itself —
+// without this, thrown errors (e.g. registry unreachable) print a raw stack.
+// The CJS entry (tsconfig module CommonJS) cannot use top-level await, so the
+// promise chain is the only way to surface a clean single-line error.
+// eslint-disable-next-line unicorn/prefer-top-level-await
+program.parseAsync().catch((error) => {
+  logger.error(error instanceof Error ? error.message : String(error));
+  process.exit(1);
+});

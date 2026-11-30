@@ -7,7 +7,9 @@ description: Understand why animations pause, and how to view and adjust motion 
 
 If animated demos such as the Banner stay still, the component is not necessarily broken. Motion can pause from two sources: the browser's `prefers-reduced-motion` system preference, or the in-app motion setting in this site's appearance panel.
 
-The Banner reads the merged result of both: scrolling pauses when the system reports `reduce` or the in-app setting is "Reduced", even with `playing` set to `true`. With the in-app setting on "Full", the system preference is ignored — for when you explicitly want to watch the animation.
+The Banner reads the merged result of both: scrolling pauses when the system reports `reduce` or the in-app setting is "Reduced", even with `playing` set to `true`.
+
+With the in-app setting on "Full", the system preference is ignored — for when you explicitly want to watch the animation.
 
 Reduced motion helps avoid dizziness or distraction. You can keep your current settings — the components work without turning animations on.
 
@@ -15,7 +17,7 @@ The notice at the top of the page is a fixed overlay and can be dismissed at any
 
 ## Viewing the Current Preference
 
-The status below shows the system preference, the in-app mode, and the merged effective result; it updates automatically when you change system settings or in-app options.
+The status below shows the system preference, the in-app mode and the merged effective result, updating automatically when you change either.
 
 <MotionPreferenceStatus />
 
@@ -39,16 +41,22 @@ Adjust this only if you are willing to watch animations. The in-app way comes fi
 
 ### Browser DevTools
 
-When the in-app setting is "Follow system" and the system already allows animations but the detected result is still `reduce`, check whether the browser emulates media preferences. In Chrome and Edge, open the DevTools **Rendering** panel, find **Emulate CSS media feature prefers-reduced-motion**, and choose **No emulation**.
+When the in-app setting is "Follow system" and the system already allows animations but the detected result is still `reduce`, check whether the browser emulates media preferences.
+
+In Chrome and Edge, open the DevTools **Rendering** panel and find **Emulate CSS media feature prefers-reduced-motion**.
+
+Then choose **No emulation**.
 
 ### System Settings
 
 Web pages can only read the preference; they cannot change your operating system for you, and exact paths vary across OS versions. If you truly want to restore animations at the system level, search your system settings for "animations" or "reduced motion". Common mobile paths:
 
 - **iOS**: Settings → Accessibility → Motion → turn off **Reduce Motion**.
-- **Android**: Settings → Accessibility → turn off **Remove animations** (some vendors call it **Reduce animations** or similar; the naming varies).
+- **Android**: Settings → Accessibility → turn off **Remove animations** (some vendors call it **Reduce animations** or **Reduce motion**; the naming varies).
 
-On desktop, Windows turns animation effects on while macOS turns Reduce Motion off — the directions are opposite. For exact locations see [MDN: prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion).
+On desktop, Windows turns animation effects on while macOS turns Reduce Motion off — the directions are opposite.
+
+For exact locations see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion).
 
 ## Still Not Moving After Changing Settings
 
@@ -58,8 +66,16 @@ On desktop, Windows turns animation effects on while macOS turns Reduce Motion o
 
 ## For Developers
 
-To merge the in-app setting, use the public [useMotionPreference](/en/docs/utils/use-motion-preference); its `reduced` is the effective value animated components should honor. To read only the raw system value, use [useReducedMotion](/en/docs/utils/use-reduced-motion). Both hooks only detect — they never modify system settings and never drive animations directly.
+To merge the in-app setting, use [useMotionPreference](/en/docs/utils/use-motion-preference); its `reduced` is the effective value animated components should honor.
 
-The Banner offers no component-level override prop. App-level override goes through `useMotionPreference().setMode("full")`, and skin CSS distinguishes `reduce` from `full` by the root element's `data-motion`. Passing `playing={true}` alone cannot override reduced motion.
+To read only the raw system value, use [useReducedMotion](/en/docs/utils/use-reduced-motion).
 
-The top banner and the explanatory links are business UI, not part of the skeleton's job. A server cannot know the system preference; both hooks treat it conservatively as "reduced" on the server and during the first hydration, then read the browser's actual result after mounting.
+Both hooks only detect — they never modify system settings and never drive animations directly.
+
+The Banner offers no component-level override prop. Passing `playing={true}` alone cannot override reduced motion.
+
+App-level override goes through `useMotionPreference().setMode("full")`.
+
+Skin CSS distinguishes `reduce` from `full` by the root element's `data-motion`.
+
+The top banner and the explanatory links are business UI, not part of the headless components' job. A server cannot know the system preference; both hooks treat it conservatively as "reduced" on the server and during the first hydration, then read the browser's actual result after mounting.

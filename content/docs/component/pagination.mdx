@@ -1,6 +1,6 @@
 ---
 title: Pagination
-description: "A controlled page navigator that switches forms automatically based on available width: a page input and navigation buttons form the baseline, replaced by a page-number list when wide enough. The summary is never clipped and wraps as a block when space runs out. A pure view component; state belongs to usePagination."
+description: "A controlled page navigator — it switches forms automatically by available width: a page input plus navigation buttons form the baseline tier, replaced by a page-number list only when wide enough; the summary is never clipped. A pure view component; state belongs to usePagination."
 ---
 
 ## Installation
@@ -59,9 +59,13 @@ The form switches between two variants based on the pagination bar's own availab
 | `PaginationEllipsis` | `<span>` | - | Collapsed pages marker (`MoreHorizontal`) |
 | `PaginationSummary` | `<span>` | - | Summary text slot |
 
-The total page count (`/ 12`) is a `<span>` rendered internally by the composite through the `classNames.pageTotal` slot, not `PaginationSummary`; the page input likewise uses `classNames.pageInput`.
+The total page count (`/ 12`) is a `<span>` rendered internally by the composite through the `classNames.pageTotal` slot, not `PaginationSummary`.
 
-The current page number carries `aria-current="page"`. Navigation buttons at the first/last boundaries are natively `disabled`, use `text-disabled-fg` and `cursor-not-allowed`, and no longer respond to clicks or enter the tab order.
+The page input likewise uses `classNames.pageInput`.
+
+The current page number carries `aria-current="page"`.
+
+Navigation buttons at the first/last boundaries are natively `disabled`, use `text-disabled-fg` and `cursor-not-allowed`, and no longer respond to clicks or enter the tab order.
 
 ## Keyboard Interactions
 

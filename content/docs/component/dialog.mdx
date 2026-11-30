@@ -9,17 +9,17 @@ description: A modal dialog component built on the native HTML dialog element
 
 ## Usage
 
-A basic dialog with built-in focus trapping, `Esc` close and an inert background.
+A basic dialog with built-in focus trapping, `Esc` close and an `inert` background.
 
-<ComponentPreview 
+<ComponentPreview
   name="dialog-basic"
 />
 
 ### Command Dialog
 
-Triggered imperatively via the `dialog.success` / `dialog.error` / `dialog.warning` / `dialog.info` methods, created dynamically and destroyed automatically after closing.
+Triggered via the imperative `dialog.success` / `dialog.error` / `dialog.warning` / `dialog.info` methods, created dynamically and destroyed automatically after closing.
 
-<ComponentPreview 
+<ComponentPreview
   name="dialog-command"
 />
 
@@ -27,95 +27,107 @@ Triggered imperatively via the `dialog.success` / `dialog.error` / `dialog.warni
 
 ### High-level Components
 
-Ready-to-use composite components.
+Ready-to-use finished components.
 
 #### Dialog
 
-A modal dialog component built on the native HTML `dialog` element, with built-in focus trapping, Esc close and a background lock while open. The lock is reference-counted: stacked overlays release it only when the last one closes. Every content branch outside the dialog's ancestor chain is made `inert` (no pointer, keyboard or focus reaches it), other `<dialog>` elements excepted — a modal raised from one of them later must stay clickable. The root also clamps overflow so the background cannot scroll; the scrollbar width is compensated with padding so the layout doesn't shift. No top-right close button is rendered by default — close via Esc, the backdrop or your own action buttons; pass `close` to add one.
+A modal dialog component built on the native HTML `dialog` element: built-in focus trapping, Esc close, and a background lock while open. The lock is reference-counted — stacked overlays release it only when the last one closes.
 
-| Prop              | Type                                               | Description                                                                                                       |
-| ----------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `open`            | `boolean`                                          | Controlled open state, synced internally through the native `showModal()` / `close()`                             |
-| `title`           | `React.ReactNode`                                  | Optional title. When provided, a header row renders — the title and the close button are siblings in the flow     |
-| `onOpenChange`    | `(open: boolean) => void`                          | Open-state change callback; fired on Esc, close button click, and native `cancel` / `close`                       |
-| `onBackdropClick` | `(e: React.MouseEvent<HTMLDialogElement>) => void` | Backdrop clicks close the dialog by default; this callback is for extra side effects                              |
-| `close`           | `"icon" \| "kbd" \| null`                          | Top-right close button variant. `"icon"` renders an X icon button, `"kbd"` renders an ESC key-cap button; omitted or `null` renders no close button. Esc close stays built-in either way |
-| `closeLabel`      | `string`                                           | Accessible name of the inline close button built into this component, defaults to `'Close'`                       |
-| `className`      | `string`                                           | Custom class for the native dialog shell, merged with `classNames.root`; does not control the content width        |
-| `style`          | `React.CSSProperties`                              | Inline styles for the native dialog shell; does not control the content width                                    |
-| `classNames`      | `{ root?, stage?, content?, close?, closeIcon?, closeKey?, header?, title?, titleIcon? }` | `content` controls the content area; defaults to `w-full`, with a maximum width of the lesser of 28rem and the available width minus the gap on both sides; the rest are class names for each part |
-| `styles`          | `{ stage?, content?, close?, header?, title?, titleIcon? }` | Inline styles per part; `content` can override the content area width                                      |
-| `children`        | `React.ReactNode`                                  | Dialog content, rendered inside the content area `DialogContent`                                                  |
-| `...props`        | `React.ComponentProps<"div">`                      | Remaining props pass through to the content area `DialogContent` (except `className` / `style` / `styles` / `title`) |
+Every content branch outside the dialog's ancestor chain is made `inert` (no pointer, keyboard or focus reaches it); other `<dialog>` elements on the page are excepted — a modal raised from one of them later must stay clickable.
+
+The root also clamps overflow so the background cannot scroll; the scrollbar width is compensated with padding so the layout does not jump.
+
+No top-right close button is rendered by default — close via Esc, backdrop clicks or your own action buttons; pass the `close` config when needed.
+
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `open` | `boolean` | Controlled open state, synced internally through the native `showModal()` / `close()` |
+| `title` | `React.ReactNode` | Optional title. When provided, a header row renders — the title and the close button are siblings in the flow |
+| `onOpenChange` | `(open: boolean) => void` | Open-state change callback; fired on Esc, close button clicks and native `cancel` / `close` |
+| `onBackdropClick` | `(e: React.MouseEvent<HTMLDialogElement>) => void` | Backdrop clicks close the dialog by default; this callback is for attaching side effects |
+| `close` | `"icon" \| "kbd" \| null` | Top-right close button variant. `"icon"` renders an X icon button, `"kbd"` renders an ESC key-cap button; omitted or `null` renders no close button. Either way, Esc close stays built-in |
+| `closeLabel` | `string` | Accessible name of the inline close button built into this component, defaults to `'Close'` |
+| `className` | `string` | Custom class for the native dialog shell, merged with `classNames.root`; does not control the content area width |
+| `style` | `React.CSSProperties` | Inline styles for the native dialog shell; does not control the content area width |
+| `classNames` | `{ root?, stage?, content?, close?, closeIcon?, closeKey?, header?, title?, titleIcon? }` | `content` controls the content area; defaults to `w-full`, with a maximum width of the lesser of 28rem and the available width minus the gap on both sides; the rest are class names for each part |
+| `styles` | `{ stage?, content?, close?, header?, title?, titleIcon? }` | Inline styles per part; `content` can override the content area width |
+| `children` | `React.ReactNode` | Dialog content, rendered inside the content area `DialogContent` |
+| `...props` | `React.ComponentProps<"div">` | Remaining props pass through to the content area `DialogContent` (except `className` / `style` / `styles` / `title`) |
 
 ---
 
 ### Composable Components
 
-Use the parts to implement the open/close lifecycle yourself — unlike the composite, the parts carry no focus trap.
+Use the parts to implement the open/close lifecycle yourself — unlike the finished component, the parts carry no focus trap.
 
 #### DialogRoot
 
 The dialog element, rendered as a native `dialog` with no built-in styles or behavior.
 
-| Prop        | Type                             | Description                                             |
-| ----------- | -------------------------------- | ------------------------------------------------------- |
-| `className` | `string`                         | Custom class name, applied to the native dialog element |
-| `...props`  | `React.ComponentProps<"dialog">` | Supports all native dialog props (except `className`)   |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `className` | `string` | Custom class name, applied to the native dialog element |
+| `...props` | `React.ComponentProps<"dialog">` | Supports all native dialog props (except `className`) |
 
 #### DialogClose
 
-The close button. It emits no style identity — its position and look are decided entirely by its `className` (the composite feeds it through `classNames.close`, and a scheme skin exports the same strings as `dialogPartClasses`); it anchors to the top-right corner of the nearest positioned ancestor (the dialog element). For parts assembly only — the composite `Dialog` already renders and wires this button internally, so never put `DialogClose` inside `Dialog` children.
+The close button. It emits no style identity — its position and look are decided entirely by `className`, anchoring to the top-right corner of the nearest positioned ancestor (the dialog element).
 
-| Prop        | Type                             | Description                                            |
-| ----------- | -------------------------------- | ------------------------------------------------------ |
-| `className` | `string`                         | Custom class name                                      |
-| `children`  | `React.ReactNode`                | Button content                                         |
-| `...props`  | `React.ComponentProps<"button">` | Supports all native button props (except `className`)  |
+The composite feeds it through `classNames.close`, and a scheme skin exports the same strings as `dialogPartClasses`.
+
+For parts assembly only: the composite `Dialog` already renders and wires this button internally — never put `DialogClose` inside `Dialog` children.
+
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `className` | `string` | Custom class name |
+| `children` | `React.ReactNode` | Button content |
+| `...props` | `React.ComponentProps<"button">` | Supports all native button props (except `className`) |
 
 #### DialogContent
 
-The content area container; it also emits no style identity — the panel's positioning, size and look are decided entirely by its `className` (the composite feeds it `classNames.content`, which a scheme skin fills from `dialogPartClasses`).
+The content area container; it also emits no style identity — the panel's positioning, size and look are decided entirely by its `className`.
 
-| Prop        | Type                          | Description                                        |
-| ----------- | ----------------------------- | -------------------------------------------------- |
-| `className` | `string`                      | Custom class name                                  |
-| `children`  | `React.ReactNode`             | Content area content                               |
-| `...props`  | `React.ComponentProps<"div">` | Supports all native div props (except `className`) |
+The composite feeds it `classNames.content`, which a scheme skin fills from `dialogPartClasses`.
+
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `className` | `string` | Custom class name |
+| `children` | `React.ReactNode` | Content area content |
+| `...props` | `React.ComponentProps<"div">` | Supports all native div props (except `className`) |
 
 #### dialog
 
 Imperative trigger methods that create the dialog dynamically and destroy it automatically after closing.
 
-| Method    | Type                                   | Description            |
-| --------- | -------------------------------------- | ---------------------- |
+| Method | Type | Description |
+| :--- | :--- | :--- |
 | `success` | `(opts: DialogCommandOptions) => void` | Opens a command dialog |
-| `error`   | `(opts: DialogCommandOptions) => void` | Opens a command dialog |
+| `error` | `(opts: DialogCommandOptions) => void` | Opens a command dialog |
 | `warning` | `(opts: DialogCommandOptions) => void` | Opens a command dialog |
-| `info`    | `(opts: DialogCommandOptions) => void` | Opens a command dialog |
+| `info` | `(opts: DialogCommandOptions) => void` | Opens a command dialog |
 
 > The four methods are semantic shortcuts with identical behavior. Each command dialog renders a top-right X close button by default; override it via `props.close`.
 > Browser limitation: only one modal dialog (`showModal()`) can be open at a time; repeated opens are blocked by the browser rather than queued.
 
 #### DialogCommandOptions
 
-| Field      | Type              | Description                            |
-| ---------- | ----------------- | -------------------------------------- |
-| `title`    | `React.ReactNode` | Dialog title                           |
-| `children` | `React.ReactNode` | Dialog content                         |
-| `props`    | `DialogProps`     | Pass-through props forwarded to Dialog |
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `title` | `React.ReactNode` | Dialog title |
+| `children` | `React.ReactNode` | Dialog content |
+| `props` | `DialogProps` | Props forwarded to Dialog |
 
 ## Keyboard Interactions
 
-| Key                  | Description                                                                        |
-| -------------------- | ---------------------------------------------------------------------------------- |
-| `Tab` / `Shift + Tab` | Moves focus within the dialog; while open, focus is trapped inside it              |
-| `Escape`             | Closes the dialog                                                                  |
-| `Enter` / `Space`    | Activates the close button                                                         |
+| Key | Description |
+| :--- | :--- |
+| `Tab` / `Shift + Tab` | Moves focus within the dialog; while open, focus is trapped inside it |
+| `Escape` | Closes the dialog |
+| `Enter` / `Space` | Activates the close button |
 
 ## Data Attributes
 
-| Attribute     | Description                                                                                                       |
-| ------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `[data-open]` | On the dialog root — present while the dialog is open                                                             |
+| Attribute | Description |
+| :--- | :--- |
+| `[data-open]` | On the dialog root — present while the dialog is open |
 | `[data-status]` | On the icon of command dialogs (`dialog.success` / `error` / `warning` / `info`) — `"success"`, `"error"`, `"warning"` or `"info"` |

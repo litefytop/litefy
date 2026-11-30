@@ -9,13 +9,25 @@ description: A physics swipe row — drag to reveal the action drawer, flick to 
 
 ## Usage
 
-A physics swipe row for touch and mouse: drag to reveal actions or past the commit point to commit; the consumer removes the row in `onCommit`.
+Inline-action swipe row: one physics for touch and mouse — drag to reveal the drawer or past the commit point to commit; the primary block leaps, the body folds, and the row is removed in `onCommit`.
 
 <ComponentPreview name="swipe-actions-basic" />
 
-Actions are declared in five semantic slots (`primary` / `info` / `success` / `warning` / `danger`), each color at most once, locked in by the props structure; the rail orders slots by intent cost, light to deep = primary → info → success → warning → danger. The full-swipe commit is fixed to the danger slot — the leap + `onCommit` belong to danger only; with no danger there is no full swipe. Secondary slots fire `onSelect` on press (a declared `dismiss` folds the row). `surface` is not a slot — neutral actions land on `info` or `primary`.
+Actions are declared in five semantic slots (`primary` / `info` / `success` / `warning` / `danger`), each color at most once, locked in by the props structure.
 
-The content layer's action-side endpoint carries a swipe hint arrow (a left arrow for `direction=left`, a right arrow in the mirrored direction), hidden while open or dragging; a tap with no movement on the row body opens or closes the drawer (not hijacked when the tap lands on interactive children like links and buttons) — see the slide first, then learn the drag. While the actions are collapsed the action rail is `inert`; keyboard and screen readers use the toggle on the row to open and close. Colors are assigned automatically by slot semantics.
+The rail orders slots by intent cost, light to deep = primary → info → success → warning → danger.
+
+The full-swipe commit is fixed to the danger slot — the leap + `onCommit` belong to danger only; with no danger there is no full swipe.
+
+Secondary slots fire `onSelect` on press (a declared `dismiss` folds the row).
+
+`surface` is not a slot — neutral actions land on `info` or `primary`.
+
+The content layer's action-side endpoint carries a swipe hint arrow (a left arrow for `direction=left`, a right arrow in the mirrored direction), hidden while open or dragging.
+
+A tap with no movement on the row body opens or closes the drawer (not hijacked when the tap lands on interactive children like links and buttons) — see the slide first, then learn the drag.
+
+While the actions are collapsed the action rail is `inert`; keyboard and screen readers use the toggle on the row to open and close. Colors are assigned automatically by slot semantics.
 
 Pass `enter` on a re-inserted row and it grows out of the collapsed state, with the same duration and easing as the fold (`--swipe-collapse` + `ease-frame`, answered by the scheme and reduced motion).
 

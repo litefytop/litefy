@@ -22,6 +22,10 @@ interface LitefyConfig {
     path: string;
     installed: string[];
   };
+  templates: {
+    path: string;
+    installed: string[];
+  };
 }
 
 async function rm(names: string[]): Promise<void> {
@@ -41,6 +45,12 @@ async function rm(names: string[]): Promise<void> {
       path: path.posix.join(path.posix.dirname(config.components.path), "skins"),
       installed: [],
     };
+  config.templates =
+    config.templates ??
+    {
+      path: path.posix.join(path.posix.dirname(config.components.path), "templates"),
+      installed: [],
+    };
   const registry: Registry = await loadRegistry();
 
   for (const raw of names) {
@@ -53,10 +63,10 @@ async function rm(names: string[]): Promise<void> {
   }
 
   const compIndex = path.resolve(cwd, config.components.path, "index.ts");
-  await writeBarrelIndex(compIndex, config.components.installed);
+  await writeBarrelIndex(compIndex, config.components.installed, registry);
 
   const hookIndex = path.resolve(cwd, config.utils.path, "index.ts");
-  await writeBarrelIndex(hookIndex, config.utils.installed);
+  await writeBarrelIndex(hookIndex, config.utils.installed, registry);
 
   const skinsIndex = path.resolve(cwd, config.skins.path, "index.ts");
   await writeSkinBarrelIndex(skinsIndex, config.skins.installed);
@@ -94,6 +104,10 @@ async function removeSingle(
     case "css":
       relDir = config.styles.path;
       installedArr = config.styles.installed;
+      break;
+    case "template":
+      relDir = config.templates.path;
+      installedArr = config.templates.installed;
       break;
   }
 
@@ -136,6 +150,9 @@ async function removeSingle(
       break;
     case "css":
       config.styles.installed = config.styles.installed.filter((x) => x !== itemName);
+      break;
+    case "template":
+      config.templates.installed = config.templates.installed.filter((x) => x !== itemName);
       break;
   }
 }

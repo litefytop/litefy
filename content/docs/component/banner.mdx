@@ -33,7 +33,7 @@ A data-driven marquee banner. When the content is not enough to fill the viewpor
 | `closable`     | `boolean`                                                                 | When true, renders the built-in close button at the end of the banner, defaults to `false`                                           |
 | `onClose`      | `() => void`                                                              | Fired when the built-in close button is clicked; without it, clicking does nothing                                                   |
 | `closeLabel`   | `string`                                                                  | The built-in close button's `aria-label`, defaults to `Close`                                                                        |
-| `className`    | `string`                                                                  | Custom classes on the root element; defaults to `w-full min-w-0`                                                                                                   |
+| `className`    | `string`                                                                  | Custom classes on the root element; defaults to `w-full min-w-0`                                                                     |
 | `style`        | `React.CSSProperties`                                                     | Inline styles on the root element                                                                                                    |
 | `classNames`   | `{ viewport?; track?; item?; close? }` — values all `string`              | Custom classes for the viewport, track, items and close button                                                                       |
 | `styles`       | `{ viewport?; track?; item?; close? }` — values all `React.CSSProperties` | Inline styles for the viewport, track, items and close button                                                                        |
@@ -93,7 +93,10 @@ The built-in close button; `Banner` renders it automatically when `closable` is 
 
 ## Keyboard Interactions
 
-The built-in close button is a native `<button>`: Enter / Space activate it natively, and the focus ring comes from the loaded scheme. Nothing else takes over any keys. Pausing is pointer-driven: `pauseOnHover` reacts to `onMouseEnter` / `onMouseLeave`; motion suppression reads the effective value merged by `useMotionPreference` (in-app setting + `prefers-reduced-motion`), not keys. Auto-play is also constrained by viewport visibility: the banner pauses when it scrolls out of the viewport and resumes when it comes back, still subject to `playing`, `pauseOnHover`, and motion suppression.
+- The close button is a native `<button>`: Enter / Space activate it natively, the focus ring comes from the loaded scheme, and no other keys are taken over
+- Pausing is pointer-driven: `pauseOnHover` reacts to `onMouseEnter` / `onMouseLeave`
+- Motion suppression reads the effective value merged by `useMotionPreference` (in-app setting + `prefers-reduced-motion`), not keys
+- Auto-play is constrained by viewport visibility: it pauses when scrolled out of the viewport and resumes when back in view, still subject to `playing`, `pauseOnHover` and motion suppression
 
 ## Data Attributes
 

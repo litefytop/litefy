@@ -85,7 +85,7 @@ export function Slider({ min = 0, max = 100, step = 1, value: controlledValue, d
     const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue);
     const autoId = React.useId();
     const thumbId = id ?? autoId;
-    const labelId = label !== null && label !== undefined ? `${thumbId}-label` : undefined;
+    const labelId = label !== null && label !== undefined && orientation !== "vertical" ? `${thumbId}-label` : undefined;
     const isControlled = controlledValue !== undefined;
     const currentValue = isControlled ? controlledValue : uncontrolledValue;
     const isVertical = orientation === "vertical";
@@ -118,14 +118,11 @@ export function Slider({ min = 0, max = 100, step = 1, value: controlledValue, d
         dragCleanupRef.current = null;
         dragRef.current.dragging = false;
     }, []);
-    const handleThumbPointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
-        if (disabled || e.button !== 0)
-            return;
-        e.preventDefault();
-        dragRef.current = { dragging: true, pointerId: e.pointerId, startValue: currentValue };
-        setDragStartValue(currentValue);
+    const startDragSession = (e: React.PointerEvent<HTMLElement>, captureEl: HTMLElement, startValue: number) => {
+        dragRef.current = { dragging: true, pointerId: e.pointerId, startValue };
+        setDragStartValue(startValue);
         setDragging(true);
-        e.currentTarget.setPointerCapture(e.pointerId);
+        captureEl.setPointerCapture(e.pointerId);
         const onMove = (ev: PointerEvent) => {
             if (ev.pointerId !== dragRef.current.pointerId)
                 return;
@@ -134,9 +131,8 @@ export function Slider({ min = 0, max = 100, step = 1, value: controlledValue, d
         const endDrag = () => {
             dragRef.current.dragging = false;
             setDragging(false);
-            const thumb = thumbRef.current;
-            if (thumb?.hasPointerCapture(dragRef.current.pointerId))
-                thumb.releasePointerCapture(dragRef.current.pointerId);
+            if (captureEl.hasPointerCapture(dragRef.current.pointerId))
+                captureEl.releasePointerCapture(dragRef.current.pointerId);
             document.removeEventListener("pointermove", onMove);
             document.removeEventListener("pointerup", onUp);
             document.removeEventListener("pointercancel", onCancel);
@@ -167,12 +163,22 @@ export function Slider({ min = 0, max = 100, step = 1, value: controlledValue, d
         document.addEventListener("pointercancel", onCancel);
         document.addEventListener("keydown", onEsc);
     };
-    const handleTrackPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-        if (disabled)
+    const handleThumbPointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+        if (disabled || e.button !== 0)
             return;
         e.preventDefault();
+        e.stopPropagation();
+        e.currentTarget.focus();
+        startDragSession(e, e.currentTarget, currentValue);
+    };
+    const handleTrackPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+        if (disabled || e.button !== 0)
+            return;
+        e.preventDefault();
+        const startValue = currentValue;
         updateValue(valueFromPointer(e.clientX, e.clientY));
         thumbRef.current?.focus();
+        startDragSession(e, e.currentTarget, startValue);
     };
     const handleThumbKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
         if (disabled)
@@ -218,7 +224,7 @@ export function Slider({ min = 0, max = 100, step = 1, value: controlledValue, d
     const deltaText = delta === 0 ? "" : delta > 0 ? `+${delta}` : `${delta}`;
     const state = { disabled };
     const inside = labelPlacement === "inside";
-    const labelNode = label !== null && label !== undefined && (<SliderLabel id={labelId} htmlFor={thumbId} onPointerDown={inside ? (event) => {
+    const labelNode = !isVertical && label !== null && label !== undefined && (<SliderLabel id={labelId} htmlFor={thumbId} onPointerDown={inside ? (event) => {
         event.stopPropagation();
     } : undefined} className={resolveSlotClassName(classNames?.label, state)} style={styles?.label}>{label}</SliderLabel>);
     const valueNode = !hideValue && (<SliderValue aria-hidden className={resolveSlotClassName(classNames?.value, state)} style={styles?.value}>{currentValue}</SliderValue>);

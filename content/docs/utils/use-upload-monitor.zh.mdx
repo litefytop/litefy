@@ -50,4 +50,9 @@ function Demo() {
 | `removeItem`  | `(uid: string) => void`           | 中止对应请求并移除条目                              |
 | `clearAll`    | `() => void`                      | 中止全部请求并清空列表                              |
 
-每个 `UploadMonitorItem` 携带 `uid`（与 Upload 条目对应的唯一标识）、`file`（正在上传的文件）、`status`（`'pending' | 'uploading' | 'success' | 'error'`）与 `progress`（`0`–`100`）。
+每个 `UploadMonitorItem` 携带：
+
+- `uid`：与 Upload 条目对应的唯一标识。
+- `file`：正在上传的文件。
+- `status`：`'pending' | 'uploading' | 'success' | 'error'`。
+- `progress`：`0`–`100`。

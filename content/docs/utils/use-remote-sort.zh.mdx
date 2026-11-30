@@ -9,7 +9,9 @@ description: 面向数据库表格的排序状态管理——升/降/清除循�
 
 ## 用法
 
-为数据库表格管理排序状态；与远程模式的 [Table](/zh/docs/component/table) 配对——接入 `toggleSort`（或 Table 自带的 `onSortChange`），并在 `onSortChange` 里用 `queryString` 重新拉取。
+为数据库表格管理排序状态，与远程模式的 [Table](/zh/docs/component/table) 配对。
+
+接入 `toggleSort`（或 Table 自带的 `onSortChange`），并在 `onSortChange` 里用 `queryString` 重新拉取。
 
 ```tsx
 import { useRemoteSort } from "@/ui";

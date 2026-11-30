@@ -1,11 +1,11 @@
 ---
 title: Typography
-description: Pure classes, no component — hang a typo-* class on any element, or hang typography on an area and let the scheme typeset everything inside.
+description: Pure classes, no component — hang a `typo-*` class on a single element, or hang `typography` on an area and let the scheme typeset it.
 ---
 
 ## Usage
 
-Pure classes, no component — hang a `typo-*` class on any element, or hang `typography` on a container and let the scheme typeset everything inside.
+Pure classes, no component — hang a `typo-*` class on any element, or hang `typography` on a container and let the scheme typeset headings, paragraphs, lists, quotes, inline code and links inside.
 
 <ComponentPreview
   name="typography-basic"
@@ -13,7 +13,7 @@ Pure classes, no component — hang a `typo-*` class on any element, or hang `ty
 
 ### Reading area
 
-One class on a container typesets every heading, paragraph, list, quote, inline code and link inside.
+One class on the container typesets every heading, paragraph, list, quote, inline code and link inside.
 
 <ComponentPreview
   name="typography-area"
@@ -32,8 +32,16 @@ One class on a container typesets every heading, paragraph, list, quote, inline 
 | `typo-list`         | List: line-height, indent, markers (ul disc / ol decimal)                                    |
 | `typo-code`         | Inline code: mono family, background color, border                                           |
 | `typo-link`         | Link: primary color, underline                                                               |
-| `typo-overline`     | Eyebrow: small uppercase size, medium weight, widest letter spacing; single-hang only, never typeset by the reading area |
+| `typo-overline`     | Eyebrow: small size, uppercase, widest letter spacing; single-hang only, never typeset by the reading area |
 
-Single-hung classes and the reading area give the same look — block spacing and line width are the caller's job: rhythm via a `gap-*` column or the site's own prose margins, line width via `max-w-[40em]` (it scales with the font size, so 40 Chinese characters and 80 Latin characters per line both hold); the typography area itself carries no width.
+Single-hung classes and the reading area give the same look, but block spacing and line width are the caller's job, and the typography area itself carries no width.
 
-The larger the font size, the smaller the relative line-height and the tighter the letter spacing; each tier is answered by the scheme, not by one global line-height. The automatic spacing for mixed Chinese and Latin text is on by default in browsers (`text-autospace` initial value is `normal`, no declaration needed), which inserts 1/8 em gaps between Chinese characters and Latin letters or digits, while punctuation squeezing stays with the browser's default; both are progressive enhancements — browsers without support fall back to default typography and the text content is unchanged.
+Rhythm comes from a `gap-*` column or the site's own prose margins.
+
+Line width hangs on `max-w-[40em]`: it scales with the font size, so 40 Chinese characters and 80 Latin characters per line both hold.
+
+The larger the font size, the smaller the relative line-height and the tighter the letter spacing; each tier is answered by the scheme, not by one global line-height.
+
+The automatic spacing for mixed Chinese and Latin text is on by default in browsers: the initial value of `text-autospace` is `normal`, no declaration needed. Gaps of 1/8 em are inserted automatically between Chinese characters and Latin letters or digits, and punctuation squeezing is left to the browser by default.
+
+Both are progressive enhancements — browsers without support fall back to default typography, and the text content is unchanged.

@@ -9,13 +9,15 @@ description: A single calendar panel where two clicks pick a start and end date;
 
 ## Usage
 
-Pick a start and end date in one calendar panel; the selected range uses one continuous active treatment with square day cells.
+Pick start and end dates with two clicks in a single calendar panel; start, end, and in-between dates share `bg-primary` and `text-primary-fg` activation, and all day cells have no rounded corners.
 
 <ComponentPreview name="date-range-picker-basic" />
 
 ### Disabled
 
-`disabled` natively disables the input, close button, and calendar controls; JavaScript blocks opening, clearing, range selection, and keyboard handling. Disabled dates use `rounded-none`, `bg-disabled`, `text-disabled-fg`, and `cursor-not-allowed` exclusively, without hover, active, or outside-month styles.
+`disabled` natively disables the input, close button, and calendar controls at once; opening, clearing, range selection, and keyboard handling are blocked by JavaScript.
+
+Disabled dates use `rounded-none`, `bg-disabled`, `text-disabled-fg`, and `cursor-not-allowed` exclusively, without hover, active, or outside-month styles.
 
 <ComponentPreview name="date-range-picker-disabled" />
 
@@ -29,9 +31,15 @@ Pick a start and end date in one calendar panel; the selected range uses one con
 | Waiting for end | Hovering any enabled date instantly previews the range band from the start to the hovered day; moving out of the grid clears the preview |
 | Done | The second click commits and closes if the date is not earlier than the start; an earlier date becomes the new start. Start may equal end |
 
-`Esc` closes the panel but keeps the chosen start, so the next open continues waiting for the end. While the panel is open, the trailing calendar icon becomes a close icon — clicking it or pressing `Backspace` clears the selected value and keeps the panel open; with no value, clicking the close icon does nothing, and `clearText` is the close icon's `aria-label`. The panel carries no step hints; the input placeholder and the hover preview provide the two-step guidance.
+`Esc` closes the panel but keeps the chosen start; the next open continues waiting for the end.
 
-The selected range and hover preview both use Calendar's active appearance; the `start`, `end`, and `between` roles are retained only through `data-range`. The single-value `DatePicker` appearance is unaffected.
+While the panel is open, the trailing calendar icon becomes a close icon — clicking it or pressing `Backspace` clears the selected value and keeps the panel open; with no value, clicking the close icon does nothing, and `clearText` is the close icon's `aria-label`.
+
+The panel carries no step hints; the input placeholder and the hover preview provide the two-step guidance.
+
+The selected range and the hover preview both use Calendar's active appearance; the `start`, `end`, and `between` roles are retained only through `data-range`.
+
+The single-value `DatePicker` appearance is unaffected.
 
 ### DateRangePicker
 
@@ -53,9 +61,17 @@ The selected range and hover preview both use Calendar's active appearance; the 
 
 ### Relationship with Calendar
 
-The component reuses `Calendar`'s grid, arrow-key focus movement, and month/year views. `Calendar` gains the optional props `range` / `weekdayLabels` / `monthLabels` / `onHoverDateChange`; without them its behavior is completely unchanged, and `DatePicker` needs no edits. Day cells emit `start` / `end` / `between` through `data-range`; all three roles use the same `bg-primary` and `text-primary-fg` active appearance with no rounded corners.
+The component reuses `Calendar`'s grid, arrow-key focus movement, and month/year views; `DatePicker` needs no changes.
 
-The panel keeps `popover="manual"` and renders in the top layer, so it is not clipped even inside a table header with `overflow-hidden`. Panel width is computed from the calendar's own size (`7 × --width-control + 6 × --spacing`, theme-aware) and does not compress with a narrow field; very narrow viewports only add a width cap and horizontal scrolling.
+`Calendar` gains the optional props `range` / `weekdayLabels` / `monthLabels` / `onHoverDateChange`; without them its behavior is completely unchanged.
+
+Day cells emit `start` / `end` / `between` through `data-range`.
+
+All three roles use the same `bg-primary` and `text-primary-fg` active appearance, none with rounded corners.
+
+The floating layer keeps `popover="manual"` and renders in the top layer, so it is not clipped even inside a table header with `overflow-hidden`.
+
+Panel width is computed from the calendar's own size (`7 × --width-control + 6 × --spacing`, theme-aware) and does not compress with a narrow field; very narrow viewports only add a width cap and horizontal scrolling.
 
 ### data-* attributes
 

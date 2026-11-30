@@ -26,25 +26,26 @@ const sliderRootDisabledClasses = (variant: SliderVariant, vertical: boolean) =>
     cn(sliderRootClasses(variant, vertical), "cursor-not-allowed");
 
 const cellThumbLayoutClasses =
-    "z-20 absolute block touch-none rounded-pill outline-none";
-const cellThumbHorizontalLayoutClasses = cn(cellThumbLayoutClasses, "h-control w-6");
-const cellThumbVerticalLayoutClasses = cn(cellThumbLayoutClasses, "w-control h-6");
-const cellThumbHorizontalClasses = cn(cellThumbHorizontalLayoutClasses, "cursor-grab active:cursor-grabbing");
-const cellThumbVerticalClasses = cn(cellThumbVerticalLayoutClasses, "cursor-grab active:cursor-grabbing");
-const cellThumbHorizontalDisabledClasses = cn(cellThumbHorizontalLayoutClasses, "cursor-not-allowed");
-const cellThumbVerticalDisabledClasses = cn(cellThumbVerticalLayoutClasses, "cursor-not-allowed");
+    "z-20 absolute block touch-none rounded-pill outline-none " +
+    "after:content-[''] after:absolute after:left-1/2 after:top-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:rounded-pill";
+const cellThumbHorizontalLayoutClasses = cn(cellThumbLayoutClasses, "h-control w-6 after:h-5 after:w-[3px]");
+const cellThumbVerticalLayoutClasses = cn(cellThumbLayoutClasses, "w-control h-6 after:h-[3px] after:w-5");
+const cellThumbHorizontalClasses = cn(cellThumbHorizontalLayoutClasses, "after:bg-primary cursor-grab active:cursor-grabbing");
+const cellThumbVerticalClasses = cn(cellThumbVerticalLayoutClasses, "after:bg-primary cursor-grab active:cursor-grabbing");
+const cellThumbHorizontalDisabledClasses = cn(cellThumbHorizontalLayoutClasses, "after:bg-disabled-fg cursor-not-allowed");
+const cellThumbVerticalDisabledClasses = cn(cellThumbVerticalLayoutClasses, "after:bg-disabled-fg cursor-not-allowed");
 
 const textClassesByState = (normal: string, disabledClasses: string) =>
     ({ disabled }: SlotState) => disabled ? disabledClasses : normal;
 
-const cellLabelNormalClasses = "z-10 absolute whitespace-nowrap bg-surface text-surface-fg px-3 py-1 text-xs";
-const cellLabelDisabledClasses = "z-10 absolute whitespace-nowrap bg-disabled text-disabled-fg px-3 py-1 text-xs";
-const cellValueNormalClasses = "z-10 absolute pointer-events-none whitespace-nowrap bg-surface text-surface-fg px-3 py-1 text-xs tabular-nums";
-const cellValueDisabledClasses = "z-10 absolute pointer-events-none whitespace-nowrap bg-disabled text-disabled-fg px-3 py-1 text-xs tabular-nums";
-const cellLabelHorizontalClasses = textClassesByState(cn(cellLabelNormalClasses, "start-0"), cn(cellLabelDisabledClasses, "start-0"));
-const cellLabelVerticalClasses = textClassesByState(cn(cellLabelNormalClasses, "bottom-0 [writing-mode:vertical-rl]"), cn(cellLabelDisabledClasses, "bottom-0 [writing-mode:vertical-rl]"));
+const cellLabelHorizontalClasses = textClassesByState(
+    "z-10 absolute whitespace-nowrap px-3 py-1 text-xs text-surface-fg start-0",
+    "z-10 absolute whitespace-nowrap px-3 py-1 text-xs text-disabled-fg start-0",
+);
+const cellValueNormalClasses = "z-10 absolute pointer-events-none whitespace-nowrap px-3 py-1 text-xs tabular-nums text-surface-fg";
+const cellValueDisabledClasses = "z-10 absolute pointer-events-none whitespace-nowrap px-3 py-1 text-xs tabular-nums text-disabled-fg";
 const cellValueHorizontalClasses = textClassesByState(cn(cellValueNormalClasses, "end-0"), cn(cellValueDisabledClasses, "end-0"));
-const cellValueVerticalClasses = textClassesByState(cn(cellValueNormalClasses, "top-0 [writing-mode:vertical-rl]"), cn(cellValueDisabledClasses, "top-0 [writing-mode:vertical-rl]"));
+const cellValueVerticalClasses = textClassesByState(cn(cellValueNormalClasses, "top-0 inset-x-0 text-center"), cn(cellValueDisabledClasses, "top-0 inset-x-0 text-center"));
 
 const labelClasses = "shrink-0 whitespace-nowrap text-xs text-foreground";
 const labelDisabledClasses = "shrink-0 whitespace-nowrap text-xs text-disabled-fg";
@@ -57,7 +58,7 @@ const trackDefaultHorizontalClasses = cn(trackBaseClasses, "rounded-pill bg-bord
 const trackDefaultHorizontalDisabledClasses = cn(trackBaseClasses, "rounded-pill bg-disabled h-1 w-112 grow min-w-0 max-w-112");
 const trackDefaultVerticalClasses = cn(trackBaseClasses, "rounded-pill bg-border w-1 h-64 shrink-0");
 const trackDefaultVerticalDisabledClasses = cn(trackBaseClasses, "rounded-pill bg-disabled w-1 h-64 shrink-0");
-const trackCellFaceClasses = "rounded-sm border-frame border-border shadow-frame";
+const trackCellFaceClasses = "rounded-sm border-frame border-border shadow-frame overflow-hidden";
 const trackCellHorizontalClasses = cn(trackBaseClasses, trackCellFaceClasses, "focus-within:focus-ring bg-surface text-surface-fg h-control w-full min-w-0 max-w-112");
 const trackCellHorizontalDisabledClasses = cn(trackBaseClasses, trackCellFaceClasses, "bg-disabled text-disabled-fg h-control w-full min-w-0 max-w-112");
 const trackCellVerticalClasses = cn(trackBaseClasses, trackCellFaceClasses, "focus-within:focus-ring bg-surface text-surface-fg w-control h-64 shrink-0");
@@ -85,7 +86,7 @@ const thumbClassesByState = (normal: string, disabledClasses: string) =>
 
 const sliderSlots = (variant: SliderVariant, vertical: boolean) => ({
     label: variant === "cell"
-        ? (vertical ? cellLabelVerticalClasses : cellLabelHorizontalClasses)
+        ? cellLabelHorizontalClasses
         : textClassesByState(labelClasses, labelDisabledClasses),
     value: variant === "cell"
         ? (vertical ? cellValueVerticalClasses : cellValueHorizontalClasses)
@@ -100,8 +101,8 @@ const sliderSlots = (variant: SliderVariant, vertical: boolean) => ({
             : (vertical ? trackDefaultVerticalDisabledClasses : trackDefaultHorizontalDisabledClasses),
     ),
     fill: fillClassesByState(
-        variant === "cell" ? "absolute rounded-sm bg-primary" : "absolute rounded-pill bg-primary",
-        variant === "cell" ? "absolute rounded-sm bg-disabled" : "absolute rounded-pill bg-disabled",
+        variant === "cell" ? "absolute bg-primary/15" : "absolute rounded-pill bg-primary",
+        variant === "cell" ? "absolute bg-disabled" : "absolute rounded-pill bg-disabled",
     ),
     thumb: thumbClassesByState(
         variant === "cell"

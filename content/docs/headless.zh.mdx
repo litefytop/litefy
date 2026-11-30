@@ -4,9 +4,15 @@ description: 组件只有结构与行为，外观来自风格包或自定义样�
 toc: false
 ---
 
-Litefy 组件本身**没有样式**：只交付结构（语义化 DOM）、行为（键盘与指针交互）与无障碍（aria 与焦点管理），逻辑状态经 `data-*` 属性暴露。外观来自[风格包](/zh/docs/styles)，或者你自己的自定义样式——骨架不替你做任何视觉决定。
+Litefy 组件本身**没有样式**：只交付结构（语义化 DOM）、行为（键盘与指针交互）与无障碍（aria 与焦点管理），逻辑状态经 `data-*` 属性暴露。
 
-组件初始化必须的 icon 收集在单个适配器文件 `icons.tsx` 里，装组件时自动带入，默认为 [lucide](https://lucide.dev) 字形、零 npm 依赖。官方适配器每个图标库一份适配表（tabler、phosphor），图标库在 `litefy init` 交互选定（写入 `litefy.json` 的 `iconLibrary`，add / install 不提供改库入口，换库须删掉配置重新 init）——落盘仍叫 `icons.tsx`，组件 import 不变，对应图标库的 npm 包自动安装；适配表里没有对应字形的项回退到 lucide 默认字形，也可以手写一个同名导出的适配文件接入任意库。
+外观来自[风格包](/zh/docs/styles)，或者你自己的自定义样式——骨架不替你做任何视觉决定。
+
+组件初始化必须的 icon 收集在单个适配器文件 `icons.tsx` 里，装组件时自动带入，默认为 [lucide](https://lucide.dev) 字形、零 npm 依赖。
+
+- 图标库在 `litefy init` 交互选定，写入 `litefy.json` 的 `iconLibrary`；官方适配器每个图标库一份适配表（tabler、phosphor）
+- add / install 不提供改库入口，换库须删掉配置重新 init；换库后落盘仍叫 `icons.tsx`，组件 import 不变，对应图标库的 npm 包自动安装
+- 适配表里没有对应字形的项回退到 lucide 默认字形，也可以手写一个同名导出的适配文件接入任意库。
 
 ## 适配器验证
 

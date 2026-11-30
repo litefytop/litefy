@@ -31,11 +31,14 @@ Ready-to-use composite components.
 
 #### Accordion
 
-A group of collapsible panels. Mutually exclusive by default (at most one panel open at a time); adding the `multiple` prop switches to multiple selection. The `activeKeys` type switches with the mode: exclusive is `string`, multiple is `string[]`. `disabled` disables the entire group, while item-level `disabled` disables a single item; disabled panels keep their current expanded state and only prevent toggling.
+A group of collapsible panels. Mutually exclusive by default (at most one panel open at a time); adding the `multiple` prop switches to multiple selection.
+
+- The `activeKeys` type switches with the mode: exclusive is `string`, multiple is `string[]`.
+- `disabled` disables the entire group and item-level `disabled` disables a single item; disabled keeps the current expanded state and only prevents toggling.
 
 | Prop                | Type                                                                                                                                                                                                                                                                                                       | Description                                                                                                 |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `items`             | `CollapseItemConfig[]`                                                                                                                                                                                                                                                                                     | Array of collapse panel config items. **Required**                                                          |
+| `items`             | `CollapseItemConfig[]`                                                                                                                                                                                                                                                                                     | Array of collapse panel config items **Required**                                                          |
 | `multiple`          | `boolean`                                                                                                                                                                                                                                                                                                  | Enables multiple selection, several panels can be open at the same time, defaults to `false`                |
 | `disabled`          | `boolean`                                                                                                                                                                                                                                                                                                  | Disables toggling for the entire group and preserves the current expanded state, defaults to `false`               |
 | `defaultActiveKeys` | `string` \| `string[]`                                                                                                                                                                                                                                                                                     | Initially open items (uncontrolled). Exclusive: `string`; multiple: `string[]`                              |
@@ -49,13 +52,13 @@ A group of collapsible panels. Mutually exclusive by default (at most one panel 
 
 Extends all `Collapse` props except `children`, `open`, `onOpenChange`, and `itemKey`.
 
-| Field     | Type                                                      | Description                                                                                  |
-| --------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `itemKey` | `string`                                                  | Unique identifier of the item. **Required**                                                  |
-| `panel`   | `React.ReactNode`                                         | Content shown in the panel. **Required**                                                     |
-| `label`   | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | Content shown on the header trigger; accepts a function receiving the open state             |
-| `icon`    | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | Expand/collapse icon; accepts a function receiving the open state, defaults to `ChevronDown` |
-| `disabled` | `boolean`                                                | Prevents toggling for this item and preserves its current expanded state; also applies when the entire group is disabled |
+| Field      | Type                                                      | Description                                                                                  |
+| ---------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `itemKey`  | `string`                                                  | Unique identifier of the item **Required**                                                  |
+| `panel`    | `React.ReactNode`                                         | Content shown in the panel **Required**                                                     |
+| `label`    | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | Content shown on the header trigger; accepts a function receiving the open state             |
+| `icon`     | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | Expand/collapse icon; accepts a function receiving the open state, defaults to `ChevronDown` |
+| `disabled` | `boolean`                                                 | Prevents toggling for this item and preserves its current expanded state; also applies when the entire group is disabled |
 
 ## Keyboard Interactions
 

@@ -1,0 +1,8 @@
+# 模板画廊（app/components/templates-gallery.tsx）
+
+- 职责：模板章节画廊页的业务组件——页头 + 分类 chips + 卡片网格（astryx templates 同款），卡点进全宽模板框；由 docs-view 特判挂载（宽度不受限，不走正文 article 列）。
+- 页头：`typo-h1` 页题 + 一行 tagline，双语住组件。
+- 数据源：站点皮肤 `demos` 表按 key 前缀 `templates-` 过滤；卡序、分类、标题、一句话、组成清单住共享常量 `app/lib/templates.ts`（画廊与详情页同源），按 `lang` 出中英。
+- 分类 chips：全部 + 各场景（工具 / 表格 / 设置 / 弹窗 / 登录），SegmentGroup 单选；分类只切换卡片显隐——匹配的卡片显示，其余挂 `hidden` 退出网格流不占位；全部卡片保持挂载，切换零重挂载、零闪烁，demo 内部状态与动画保留。
+- 卡片网格：`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4`；卡 = 定高 `h-56` 缩放缩略 + 文字叠加——整页 demo（`thumb: "page"`）包 `w-[64rem]` 桌面画布经 `DemoFitBox fit="fill"` 缩放，面板本体（`thumb: "panel"`）原尺寸 `max-w-full` 直渲；缩略内容整体挂 `inert`（用户定 2026-11-29：缩略不可交互不可聚焦，指针事件穿透到整卡链接，观感同图片，不挂禁用样式）；文字层 `absolute` 底部叠 `bg-accent/85` 遮罩，默认透明、hover 与键盘聚焦（`group-focus-visible`）显示（用户定 2026-11-29：桌面 hover 显文字，移动端无 hover 直接点进详情）；整卡 `Link`（aria-label 取标题）进 `/{lang}/docs/templates/<slug>`，hover 动效 `hover:lift` 归组件。
+- 双语：`lang` 取路由（与既有 widgets 同惯例）。

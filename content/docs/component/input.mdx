@@ -17,13 +17,23 @@ Input fields for different data types.
 
 ### Label Layout
 
-`labelLayout` decides where the label sits: `vertical` (default) puts the label above the input; `horizontal` puts the label on the left, on the same line as the input, fitting compact scenes like table filters; `cell` is an inline floating label — the label floats inside the input and shrinks and rises to the top when focused or already filled, and shifts right to make room when a leading slot is present. Passing `labelLayout` switches the input into field mode, where validation and description text also apply.
+`labelLayout` decides where the label sits:
+
+- `vertical` (default) puts the label above and the input below.
+- `horizontal` puts the label on the left, on the same line as the input, fitting compact scenes like table filters.
+- `cell`: an inline floating label — the label floats inside the input and shrinks and rises to the top when focused or already filled, and shifts right automatically to make room when a leading slot is present.
+
+Passing `labelLayout` switches the input into field mode, where validation and description text also apply.
 
 <ComponentPreview name="input-variants" />
 
 ### Disabled
 
-`disabled` natively disables the input, and clicking the field shell does not focus it. The shell uses `bg-disabled`, `text-disabled-fg`, `cursor-not-allowed` and `select-none`; the input area uses `pointer-events-none` to prevent text selection.
+`disabled` natively disables the input, and clicking the field shell does not pass focus to the input.
+
+The shell uses `bg-disabled`, `text-disabled-fg`, `cursor-not-allowed` and `select-none`.
+
+The input area uses `pointer-events-none` to prevent text selection.
 
 <ComponentPreview name="input-disabled" />
 
@@ -39,7 +49,7 @@ The input component with slots and validation support.
 
 | Prop              | Type                                                                                            | Description                                                                                                                                                   |
 | ----------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `type`            | `'text' \| 'email' \| 'url' \| 'tel' \| 'search'`                                               | Input type                                                                                                                                                    |
+| `type`            | `'text' \| 'email' \| 'url' \| 'tel' \| 'search'`                                               | Input type; the list deliberately omits `password` — use Password for password input (with a visibility toggle) and InputOtp for one-time codes               |
 | `leading`         | `ReactNode`                                                                                     | Leading slot content (e.g., icons)                                                                                                                            |
 | `trailing`        | `ReactNode`                                                                                     | Trailing slot content (e.g., buttons, icons)                                                                                                                  |
 | `invalid`         | `boolean`                                                                                       | Whether the input is in an invalid state                                                                                                                      |

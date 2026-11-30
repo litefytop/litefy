@@ -15,7 +15,11 @@ A radio group in card form, rendered by `RadioCardGroup` with options sharing a 
 
 ### Disabled
 
-Group-level `disabled` and each option's `disabled` are configured independently; the card is disabled when either is true. The input is natively disabled, the card root switches to `bg-disabled` / `text-disabled-fg` and `cursor-not-allowed` while keeping the shadow, and the indicator switches to the disabled class strings in sync.
+Group-level `disabled` and each option's `disabled` are configured independently; the card is disabled when either is true, and the input is natively disabled.
+
+The card root switches to `bg-disabled` / `text-disabled-fg` and `cursor-not-allowed` while keeping the shadow.
+
+The indicator switches to the disabled class strings in sync.
 
 <ComponentPreview name="radio-card-disabled" />
 
@@ -23,12 +27,12 @@ Group-level `disabled` and each option's `disabled` are configured independently
 
 ### High-level Components
 
-Ready-to-use finished components.
+Ready-to-use composite components.
 
 #### RadioCardGroup
 
 | Prop            | Type                                    | Description                                                                        |
-| --------------- | --------------------------------------- | ---------------------------------------------------------------------------------- |
+| :-------------- | :-------------------------------------- | :--------------------------------------------------------------------------------- |
 | `options`       | `RadioCardOptionConfig[]`               | The options data array                                                             |
 | `value`         | `string`                                | Controlled selected value                                                          |
 | `defaultValue`  | `string`                                | Default selected value in uncontrolled mode                                        |
@@ -43,15 +47,15 @@ Ready-to-use finished components.
 
 #### RadioCardOptionConfig
 
-| Field        | Type                  | Description                                                     |
-| ------------ | --------------------- | --------------------------------------------------------------- |
-| `label`      | `React.ReactNode`     | Card title                                                      |
-| `value`      | `string`              | Unique identifying value                                        |
-| `description` | `React.ReactNode`    | Card description; when omitted only the title is rendered       |
-| `disabled`   | `boolean`             | Disables this card, defaults to `false`                         |
-| `indicator`  | `React.ReactNode`     | Custom indicator content, appended inside the ring              |
-| `classNames` | `RadioCardClassNames` | Per-card part class names; take precedence over `common`        |
-| `styles`     | `RadioCardStyles`     | Per-card part styles; take precedence over `common`             |
+| Field         | Type                  | Description                                                     |
+| :------------ | :-------------------- | :-------------------------------------------------------------- |
+| `label`       | `React.ReactNode`     | Card title                                                      |
+| `value`       | `string`              | Unique identifying value                                        |
+| `description` | `React.ReactNode`     | Card description; when omitted only the title is rendered       |
+| `disabled`    | `boolean`             | Disables this card, defaults to `false`                         |
+| `indicator`   | `React.ReactNode`     | Custom indicator content, appended inside the ring              |
+| `classNames`  | `RadioCardClassNames` | Per-card part class names; take precedence over `common`        |
+| `styles`      | `RadioCardStyles`     | Per-card part styles; take precedence over `common`             |
 
 ## Keyboard Interactions
 

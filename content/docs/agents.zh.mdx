@@ -5,7 +5,11 @@ description: 面向 AI 编码助手的双语文档集——文件清单、新项
 
 import { AgentPrompt } from "@/components/agents-prompt";
 
-Litefy 为 AI 编码助手准备了一组机器可读文档，按关注点拆分：**结构文档**描述组件的结构、行为与装配规则，皮肤无关；**design.md** 描述视觉语言，皮肤专属。不做两套平行文档——headless 项目与皮肤项目读同一份结构文档，差异只在是否附加 design.md。
+Litefy 为 AI 编码助手提供机器可读文档，按关注点拆分。
+
+**结构文档**描述组件结构、行为与装配规则，皮肤无关；**design.md** 描述视觉语言，皮肤专属。
+
+headless 项目与皮肤项目读同一份结构文档，差异只在是否附加 design.md。
 
 把下面这段 prompt 交给助手，即可说明文件用途、安装方式与消费规则：
 
@@ -20,7 +24,9 @@ npx litefy@latest init
 npx litefy@latest add button input card
 ```
 
-第一条命令按逐步交互完成初始化：先选图标库（lucide / tabler / phosphor），再选风格方案（minimal / neo-brutalist / neon-gradient / flat-minimal，或选「暂不」= 纯 headless），生成 `litefy.json`、`ui/litefy` 目录与聚合导出；第二条安装按钮、输入框、卡片及依赖。图标库与方案是 init 一次性选定、写入配置的项目级决定，add 不能改、也不混用方案。
+- 第一条命令按逐步交互完成初始化：先选图标库（lucide / tabler / phosphor），再选风格方案（minimal / neo-brutalist / neon-gradient / flat-minimal，或「暂不」= 纯 headless），生成 `litefy.json`、`ui/litefy` 目录与聚合导出
+- 第二条命令安装按钮、输入框、卡片及依赖
+- 图标库与方案由 init 一次性选定并写入配置，属项目级决定；add 不能改、也不混用方案
 
 在你的 Tailwind CSS 入口中先导入 Tailwind，再导入 Litefy 样式表：
 
@@ -42,23 +48,31 @@ import { Button, Input, Card } from "@/ui/litefy/skins";
 - **`/{lang}/llms.txt`**——文档导航索引：全部页面与组件的链接。中文 `/zh/llms.txt`，英文 `/en/llms.txt`。
 - **`/{lang}/llms-full.txt`**——组件全文文档：props、行为说明与示例。中文 `/zh/llms-full.txt`，英文 `/en/llms-full.txt`。适用所有项目。
 - **`design.md`**——皮肤专属的设计语言文件：颜色、排版、间距、交互状态。皮肤项目附加：[minimal](https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/minimal/design.md) · [neo-brutalist](https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/neo-brutalist/design.md) · [flat-minimal](https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/flat-minimal/design.md) · [neon-gradient](https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/neon-gradient/design.md)。
-- **`.agents/skills/litefy/SKILL.md`**——随 CLI 装进工程根目录的 AI 技能：消费规则、文档入口与更新指令的稳定合集，frontmatter description 携带当前版本号常驻助手上下文。`init` 与 `install` 自动安装，`update` 随升级重写。
+- **`.agents/skills/litefy/SKILL.md`**——随 CLI 装进工程根目录的 AI 技能：消费规则、文档入口与更新指令的稳定合集，frontmatter description 携带当前版本号常驻助手上下文。`init` 与 `install` 自动安装，`update` 随升级重写；原文直链 [SKILL.md](https://litefy.top/r/packages/cli/skill/SKILL.md)。
+- **`.agents/skills/litefy/usage.md`**——技能内的跨组件默认用法全文：组合、变体与状态、字段标签布局、令牌与可访问性。随技能一同安装重写，原文直链 [usage.md](https://litefy.top/r/packages/cli/skill/usage.md)。
 
 ## 消费规则
 
 - **headless 项目**：只读结构文档（llms.txt / llms-full），忽略 design.md；纯样式组件（无 headless 版）不可用。
 - **皮肤项目**：结构文档 + 所选皮肤的 design.md；视觉 token 与类名以 design.md 为准。
 - **组件选择**：复合成品与低层零件二选一，不混用；只用 `bg-background`、`text-primary` 等语义 token，不写死颜色值。
+- **默认用法**：开发者未指定时，让助手按技能内 `usage.md`（[原文直链](https://litefy.top/r/packages/cli/skill/usage.md)）生成——组合、变体、字段标签布局、令牌与可访问性；开发者明确指定时以开发者为准。
 
 ## 更新感知
 
-`init` 与 `install` 会把单文件技能装到工程 `.agents/skills/litefy/SKILL.md`（Qoder、Cursor、Codex、Gemini 等工具自动发现该目录；Claude Code 需自行复制到 `.claude/skills/`）。技能 description 常驻 AI 上下文并携带当前版本号，助手天然知道 Litefy 的存在与版本；正文给出文档入口与更新指令。
+`init` 与 `install` 把技能两文件装到工程 `.agents/skills/litefy/`（SKILL.md 与 usage.md）。
+
+Qoder、Cursor、Codex、Gemini 等工具自动发现该目录；Claude Code 需自行复制到 `.claude/skills/`。
+
+技能 description 常驻 AI 上下文并携带当前版本号，助手天然知道 Litefy 的存在与版本；正文给出文档入口与更新指令。
 
 用户对助手说「帮我更新 Litefy」时，更新闭环在同一个会话内完成：
 
 1. 助手按技能指引运行 `npx litefy update`；
 2. CLI 重拉已安装文件、重写技能文件，并把新旧版本之间的变更小节打印到输出——输出直接进入助手上下文；
 3. 助手按输出里的迁移清单检查受影响组件（导入、用法、类名），执行并汇报结果。
+
+变更小节的真相源是 `packages/cli/CHANGELOG.md`，`update` 打印的迁移清单即来源于此；人工查阅走直链：[CHANGELOG](https://litefy.top/r/packages/cli/CHANGELOG.md)。
 
 还没有技能文件的项目，把更新指令写进你的 AGENTS.md 或直接告诉助手即可。
 

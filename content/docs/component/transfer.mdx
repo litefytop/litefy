@@ -17,7 +17,9 @@ Dual-panel transfer: `dataSource` holds all items, `value` holds the ones in the
 
 ### Disabled
 
-Each item's `disabled` independently disables its checkbox, using `bg-disabled`, `text-disabled-fg` and `cursor-not-allowed`; each move button is disabled when its own side has no checked items.
+Each item's `disabled` independently disables its checkbox, using `bg-disabled`, `text-disabled-fg` and `cursor-not-allowed`.
+
+The two move buttons are disabled individually depending on whether their own side has any checked items.
 
 <ComponentPreview name="transfer-disabled" />
 
@@ -33,31 +35,31 @@ When `showMoveLabels` is enabled, the move buttons render an icon with visible t
 
 A dual-panel transfer component that manages controlled/uncontrolled value state and renders the source/target panels with move buttons.
 
-| Prop             | Type                                                                          | Description                                                                                 |
-| :--------------- | :---------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------ |
-| `dataSource`     | `TransferItemConfig[]`                                                        | All available items                                                                         |
-| `value`          | `string[]`                                                                    | Controlled value — the item values currently in the target panel                            |
-| `defaultValue`   | `string[]`                                                                    | Default target values (uncontrolled), defaults to `[]`                                      |
-| `onChange`       | `(value: string[]) => void`                                                   | Fired after items move in either direction                                                  |
-| `titles`         | `[React.ReactNode, React.ReactNode]`                                          | Titles of the source and target panels, defaults to `Source` / `Target`                     |
-| `renderItem`     | `(item: TransferItemConfig) => React.ReactNode`                               | Custom item renderer, applied to both panels                                                |
-| `moveRightLabel` | `string`                                                                      | Accessible name of the move-right button this component renders, defaults to `'Move right'` |
-| `moveLeftLabel`  | `string`                                                                      | Accessible name of the move-left button this component renders, defaults to `'Move left'`   |
-| `showMoveLabels` | `boolean`                                                                     | Renders visible move-button labels (icon + text), defaults to `false`; labels are accessible names only and the buttons are pure icons |
-| `size`           | `"sm" \| "md" \| "lg" \| "xl" \| "2xl"`                                                                    | Maximum widths of 20rem, 24rem, 28rem, 32rem and 40rem respectively, defaults to `"2xl"`               |
-| `style`          | `React.CSSProperties`                                                                          | Inline styles for the root element                                                        |
-| `className`      | `string`                                                                      | Custom class names, applied to the root element                                             |
-| `classNames`     | `{ panel?: string; header?: string; count?: string; body?: string; empty?: string; item?: CheckboxClassNames \| ((state: SlotState) => CheckboxClassNames); actions?: string; move?: SlotClassName }` | `item` returns Checkbox slots based on the item's `{ disabled }`; `move` returns a class string based on the button's `{ disabled }`; the remaining slots use fixed class names |
-| `styles`        | `{ panel?: React.CSSProperties; header?: React.CSSProperties; body?: React.CSSProperties; item?: React.CSSProperties; actions?: React.CSSProperties }` | Inline styles for each panel and the action buttons; there is no `root` slot |
+| Prop              | Type                                                                                                                                                                                                | Description                                                                                                                          |
+| :---------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------- |
+| `dataSource`      | `TransferItemConfig[]`                                                                                                                                                                              | All available items                                                                                                                  |
+| `value`           | `string[]`                                                                                                                                                                                          | Controlled value — the item values currently in the target panel                                                                     |
+| `defaultValue`    | `string[]`                                                                                                                                                                                          | Default target values (uncontrolled), defaults to `[]`                                                                               |
+| `onChange`        | `(value: string[]) => void`                                                                                                                                                                         | Fired after items move in either direction                                                                                           |
+| `titles`          | `[React.ReactNode, React.ReactNode]`                                                                                                                                                                | Titles of the source and target panels, defaults to `Source` / `Target`                                                              |
+| `renderItem`      | `(item: TransferItemConfig) => React.ReactNode`                                                                                                                                                     | Custom item renderer, applied to both panels                                                                                         |
+| `moveRightLabel`  | `string`                                                                                                                                                                                            | Accessible name of the move-right button this component renders, defaults to `'Move right'`                                          |
+| `moveLeftLabel`   | `string`                                                                                                                                                                                            | Accessible name of the move-left button this component renders, defaults to `'Move left'`                                            |
+| `showMoveLabels`  | `boolean`                                                                                                                                                                                           | Renders visible move-button labels (icon + text), defaults to `false` — labels are accessible names only and the buttons are pure icons |
+| `size`            | `"sm" \| "md" \| "lg" \| "xl" \| "2xl"`                                                                                                                                                             | Maximum widths of 20rem, 24rem, 28rem, 32rem and 40rem respectively, defaults to `"2xl"`                                             |
+| `style`           | `React.CSSProperties`                                                                                                                                                                               | Inline styles for the root element                                                                                                   |
+| `className`       | `string`                                                                                                                                                                                            | Custom class names, applied to the root element                                                                                      |
+| `classNames`      | `{ panel?: string; header?: string; count?: string; body?: string; empty?: string; item?: CheckboxClassNames \| ((state: SlotState) => CheckboxClassNames); actions?: string; move?: SlotClassName }` | `item` returns Checkbox slots based on the item's `{ disabled }`; `move` returns a class string based on the button's `{ disabled }`; the remaining slots use fixed class names |
+| `styles`          | `{ panel?: React.CSSProperties; header?: React.CSSProperties; body?: React.CSSProperties; item?: React.CSSProperties; actions?: React.CSSProperties }`                                              | Inline styles for each panel and the action buttons; there is no `root` slot                                                         |
 
 ### TransferItemConfig
 
 Data structure for the transfer's source items.
 
-| Field      | Type              | Description                                                                                          |
-| :--------- | :---------------- | :--------------------------------------------------------------------------------------------------- |
-| `label`    | `React.ReactNode` | Item display content                                                                                 |
-| `value`    | `string`          | Unique identifier value                                                                              |
+| Field      | Type              | Description                                                                           |
+| :--------- | :---------------- | :------------------------------------------------------------------------------------ |
+| `label`    | `React.ReactNode` | Item display content                                                                  |
+| `value`    | `string`          | Unique identifier value                                                               |
 | `disabled` | `boolean`         | Disables the item's checkbox, defaults to `false`; its panel is determined by `value` |
 
 ## Keyboard Interactions

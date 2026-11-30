@@ -11,6 +11,12 @@ const srcComponentDir = path.resolve(__dirname, "../app/ui");
 const registryRoot = path.resolve(__dirname, "../packages/cli/registry.json");
 const BASELINE_NPM_DEPS = new Set(["react", "react-dom"]);
 
+/* Registry URLs resolve to the distribution site — the single channel for
+   registry and entry content (distribution/cli.md). jsDelivr is out of the
+   chain entirely; the site build mirrors the same tree into public/r/. */
+const REGISTRY_URL_BASE = "https://litefy.top/r/";
+const repoUrl = (repoPath) => `${REGISTRY_URL_BASE}${repoPath}`;
+
 async function scanDir(dirPath) {
   if (!(existsSync(dirPath))) return [];
   const entries = await fsp.readdir(dirPath, { withFileTypes: true });
@@ -92,7 +98,7 @@ function scanBarrelImports(filePath, exportMap, selfBase) {
 
 async function generateRegistry() {
   const registry = {};
-  const counts = { component: 0, hook: 0, util: 0, css: 0, skin: 0, asset: 0 };
+  const counts = { component: 0, hook: 0, util: 0, css: 0, skin: 0, asset: 0, template: 0 };
 
   const compDir = path.join(srcComponentDir, "components");
   const utilDir = path.join(srcComponentDir, "utils");
@@ -145,8 +151,7 @@ async function generateRegistry() {
   const skinFiles = await scanDir(skinDir);
   const skinBases = new Set(skinFiles.map((f) => path.basename(f, path.extname(f))));
   const skinFileName = new Map(skinFiles.map((f) => [path.basename(f, path.extname(f)), f]));
-  const skinUrl = (base) =>
-    `https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/skins/${skinFileName.get(base)}`;
+  const skinUrl = (base) => repoUrl(`app/ui/skins/${skinFileName.get(base)}`);
 
   /* Which components does each skin serve? The headless parts it RENDERS as JSX —
      aliased `@/ui` imports resolved through the component export map and filtered to
@@ -238,7 +243,7 @@ async function generateRegistry() {
     const npmDeps = [...scanExternalImports(filePath)];
     registry[name] = {
       type: "component",
-      url: `https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/${fname}`,
+      url: repoUrl(`app/ui/components/${fname}`),
       ...(skinBase ? { skin: skinUrl(skinBase) } : {}),
       ...(deps.size ? { dependence: [...deps] } : {}),
       ...(npmDeps.length ? { dependencies: npmDeps } : {}),
@@ -257,7 +262,7 @@ async function generateRegistry() {
     const npmDeps = [...scanExternalImports(indexPath)];
     registry[entry.name] = {
       type: "component",
-      url: `https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/components/${entry.name}/index.tsx`,
+      url: repoUrl(`app/ui/components/${entry.name}/index.tsx`),
       ...(deps.size ? { dependence: [...deps] } : {}),
       ...(npmDeps.length ? { dependencies: npmDeps } : {}),
     };
@@ -272,7 +277,7 @@ async function generateRegistry() {
     const npmDeps = [...scanExternalImports(path.join(utilDir, fname))];
     registry[name] = {
       type,
-      url: `https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/utils/${fname}`,
+      url: repoUrl(`app/ui/utils/${fname}`),
       ...(deps.size ? { dependence: [...deps] } : {}),
       ...(npmDeps.length ? { dependencies: npmDeps } : {}),
     };
@@ -317,7 +322,7 @@ async function generateRegistry() {
       const npmDeps = [...scanExternalImports(path.join(adaptersDir, entry.name))];
       registry[`icons/${lib}`] = {
         type: "component",
-        url: `https://cdn.jsdelivr.net/gh/litefytop/litefy@main/packages/cli/adapters/${entry.name}`,
+        url: repoUrl(`packages/cli/adapters/${entry.name}`),
         installAs: "icons.tsx",
         barrel: false,
         ...(npmDeps.length ? { dependencies: npmDeps } : {}),
@@ -331,8 +336,7 @@ async function generateRegistry() {
     for (const schemeEntry of await fsp.readdir(schemesDir, { withFileTypes: true })) {
       if (!schemeEntry.isDirectory()) continue;
       const scheme = schemeEntry.name;
-      const cdn = (f) =>
-        `https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/${scheme}/${f}`;
+      const cdn = (f) => repoUrl(`app/ui/schemes/${scheme}/${f}`);
 
       // One scheme = one theme stylesheet: `index.css` holds the tokens, base behaviour,
       // variants and @utility primitives, so `base` and `preset` are the same file — the
@@ -354,27 +358,97 @@ async function generateRegistry() {
 
   /* AI-facing distribution assets (distribution/cli.md): the skill's frontmatter
      description carries the always-visible version line, synced here from the
-     CLI package version at build time so the CDN copy is never a placeholder. */
+     component version (the top CHANGELOG section) at build time so the site copy
+     is never a placeholder. Component version and CLI version are two tracks —
+     the skill reports the component one, aligned with litefy.json and update. */
   const cliPkgJson = JSON.parse(readFileSync(path.resolve(__dirname, "../packages/cli/package.json"), "utf8"));
+  const changelogPath = path.resolve(__dirname, "../packages/cli/CHANGELOG.md");
+  const changelogSource = existsSync(changelogPath) ? readFileSync(changelogPath, "utf8") : "";
+  const topSection = /^## (\d+\.\d+\.\d+)\s*$/mu.exec(changelogSource);
+  const componentVersion = topSection ? topSection[1] : cliPkgJson.version;
   const skillPath = path.resolve(__dirname, "../packages/cli/skill/SKILL.md");
   if (existsSync(skillPath)) {
     const skillSource = readFileSync(skillPath, "utf8");
-    const synced = skillSource.replace(/Litefy UI v\d+\.\d+\.\d+/u, `Litefy UI v${cliPkgJson.version}`);
+    const synced = skillSource.replace(/Litefy UI v\d+\.\d+\.\d+/u, `Litefy UI v${componentVersion}`);
     if (synced !== skillSource) await fsp.writeFile(skillPath, synced);
     registry["ai/skill"] = {
       type: "asset",
-      url: "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/packages/cli/skill/SKILL.md",
+      url: repoUrl("packages/cli/skill/SKILL.md"),
       installAs: "SKILL.md",
     };
     counts.asset += 1;
+    const usagePath = path.resolve(__dirname, "../packages/cli/skill/usage.md");
+    if (existsSync(usagePath)) {
+      registry["ai/usage"] = {
+        type: "asset",
+        url: repoUrl("packages/cli/skill/usage.md"),
+        installAs: "usage.md",
+      };
+      counts.asset += 1;
+    }
   }
-  const changelogPath = path.resolve(__dirname, "../packages/cli/CHANGELOG.md");
-  if (existsSync(changelogPath)) {
+  if (changelogSource) {
     registry["ai/changelog"] = {
       type: "asset",
-      url: "https://cdn.jsdelivr.net/gh/litefytop/litefy@main/packages/cli/CHANGELOG.md",
+      url: repoUrl("packages/cli/CHANGELOG.md"),
     };
     counts.asset += 1;
+  }
+
+  /* Page templates (distribution/cli.md): one entry per portable demo
+     composition. Named imports from the ui barrels resolve to registry base
+     names via the export maps, so dependence pulls skeletons (with skins) and
+     hooks along. Demos importing anything outside react / @/ui* are site-only
+     (they read site libs the consumer project does not have) and get no
+     entry — currently the appearance-panel palette host. */
+  const scanTemplateImports = (filePath) => {
+    const source = readFileSync(filePath, "utf8");
+    const sf = ts.createSourceFile(filePath, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+    const deps = new Set();
+    let portable = true;
+    const visit = (node) => {
+      if (ts.isImportDeclaration(node) && node.moduleSpecifier) {
+        const spec = node.moduleSpecifier.text;
+        if (!["react", "@/ui", "@/ui/skins", "@/ui/utils"].includes(spec)) {
+          portable = false;
+          return;
+        }
+        const clause = node.importClause;
+        if (spec !== "react" && clause && !clause.isTypeOnly && clause.namedBindings && ts.isNamedImports(clause.namedBindings)) {
+          for (const elt of clause.namedBindings.elements) {
+            if (elt.isTypeOnly) continue;
+            const base = barrelExportMap.get(elt.propertyName?.text ?? elt.name.text);
+            if (base) deps.add(base);
+          }
+        }
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(sf);
+    return portable ? deps : null;
+  };
+
+  const templatesRoot = path.resolve(__dirname, "../app/demos/templates");
+  if (existsSync(templatesRoot)) {
+    for (const entry of await fsp.readdir(templatesRoot, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const demoPath = path.join(templatesRoot, entry.name, "demo.tsx");
+      if (!existsSync(demoPath)) continue;
+      const deps = scanTemplateImports(demoPath);
+      if (!deps) {
+        console.log(`templates/${entry.name}: imports outside @/ui, no registry entry`);
+        continue;
+      }
+      const npmDeps = [...scanExternalImports(demoPath)];
+      registry[`templates/${entry.name}`] = {
+        type: "template",
+        url: repoUrl(`app/demos/templates/${entry.name}/demo.tsx`),
+        installAs: `${entry.name}.tsx`,
+        ...(deps.size ? { dependence: [...deps] } : {}),
+        ...(npmDeps.length ? { dependencies: npmDeps } : {}),
+      };
+      counts.template += 1;
+    }
   }
 
   await fsp.mkdir(path.dirname(registryRoot), { recursive: true });
@@ -382,7 +456,7 @@ async function generateRegistry() {
 
   const keys = Object.keys(registry);
   console.log(
-    `Generated registry.json, Total: ${keys.length} | components:${counts.component} | hooks:${counts.hook} | utils:${counts.util} | skins:${counts.skin} | styles:${counts.css} | assets:${counts.asset}`,
+    `Generated registry.json, Total: ${keys.length} | components:${counts.component} | hooks:${counts.hook} | utils:${counts.util} | skins:${counts.skin} | styles:${counts.css} | assets:${counts.asset} | templates:${counts.template}`,
   );
 }
 

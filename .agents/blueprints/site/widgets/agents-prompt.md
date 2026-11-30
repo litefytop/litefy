@@ -3,7 +3,8 @@
 - 页面提供中英双语的 Litefy 消费 prompt，可复制；文案随路由语言切换。
 - prompt 说明结构文档与 design.md 的分工、headless 与皮肤项目的差异，以及成品组件和低层零件二选一的规则。
 - prompt 给出 `litefy@latest` 的新项目流程：React 19+、TypeScript、Tailwind CSS 4、`init`、`add`、样式表导入与皮肤组件导入路径；固定版本仅用于临时冒烟测试。
-- 机器可读文档与 design.md 链接固定到提交 `40515e8a9b66bd56f09ae263e970df1033067dfb`，不跟随分支漂移。
+- prompt 含一行跨组件默认用法文件链接（`https://litefy.top/r/packages/cli/skill/usage.md`，技能 usage.md 原文直链，装前装后都可读），默认用法细则随链接在线取，不在 prompt 里复述全文；措辞标明开发者明确指定时以开发者为准（用户定 2026-11-29：用法参考页删除，改指技能 usage.md，与 content/guide.md 同答）。
+- 机器可读文档与 design.md 链接一律取最新（`@main`），不固定提交（用户定 2026-11-27，与 content/guide.md 同答）。
 - 复制只留块内右上角角标按钮一个入口：可访问名「复制 prompt / Copy prompt」（经 `CodeSurface` 的 `label` 下传），成功换对勾；不设下方整行大按钮与独立状态文本，失败静默（与全站代码块一致）。
 - prompt 块是纯文本 `pre`：Tailwind 工具类自带描边、圆角、内边距与等宽排版（观感对齐文档站代码块），不经 Shiki 着色——语言切换零重载、无溢出闪动；长行横向滚动，`CodeSurface` 复制按钮与右上角清除区照旧。
 - 代码块复制按钮仅显示图标，无背景色，不遮挡代码内容。

@@ -17,7 +17,9 @@ By default, items are balanced across equal-width columns by measured height; `l
 
 ### Lazy Loading
 
-Scroll loading is data-layer orchestration: a `useLoadMore` sentinel advances `items` when the bottom is hit (see the utils docs), item sizes are reserved from image metadata (aspect ratio), and skeletons and progressive loading are handled by Image's `loadingNode`.
+Scroll loading is data-layer orchestration: a `useLoadMore` sentinel advances `items` when the bottom is hit (see the utils docs).
+
+Item sizes are reserved from the image aspect ratio; skeletons and progressive loading are handled by Image's `loadingNode`.
 
 <ComponentPreview
   name="masonry-load-more"
@@ -29,7 +31,11 @@ Scroll loading is data-layer orchestration: a `useLoadMore` sentinel advances `i
 
 #### Masonry
 
-A data-driven masonry layout; in balanced mode all items are first rendered into a hidden measure layer to measure their real heights, then assigned to equal-width columns by shortest column, and the assignment stays stable under scroll-loading appends: when `items` is only appended to, existing items lock their column and only new items take part in assignment and balancing, while an item height change only refreshes column heights without re-flowing; a full re-assignment happens only when `items` are removed or reordered or the column count changes; in static mode the browser does the layout and item heights are not measured.
+A data-driven masonry layout:
+
+- In balanced mode, all items are first rendered into a hidden measure layer to measure their real heights, then assigned to equal-width columns by shortest column; the assignment stays stable under scroll-loading appends: when `items` is only appended to, existing items keep their column and only new items take part in assignment and balancing, while an item height change only refreshes column heights without re-flowing.
+- A full re-assignment happens only when `items` are removed or reordered or the column count changes.
+- In static mode the browser does the layout and item heights are not measured.
 
 | Prop         | Type                                              | Description                                                                                                                                                              |
 | ------------ | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -39,8 +45,8 @@ A data-driven masonry layout; in balanced mode all items are first rendered into
 | `columns`    | `number \| { base?; sm?; md?; lg?; xl?; 2xl? }`   | Fixed column count, or breakpoint columns resolved from container width (sm 640 / md 768 / lg 1024 / xl 1280 / 2xl 1536), defaults to `{ base: 1, sm: 2, lg: 3, xl: 4 }` |
 | `layout`     | `"balanced" \| "static"`                          | `balanced` balances columns one by one by measured height; `static` uses CSS multi-column without measuring heights, defaults to `balanced`                              |
 | `className`  | `string`                                          | Custom class name for the root element; change spacing for a single instance via `styles.column` / `styles.item`                                                         |
-| `classNames` | `{ column?; item? }` — all values `string`        | Custom class names for each part                                                                                                                                         |
-| `styles`     | `{ column?; item? }` — all values `React.CSSProperties` | Inline styles for each part                                                                                                                                        |
+| `classNames` | `{ column?; item? }` — each `string`              | Custom class names for each part                                                                                                                                         |
+| `styles`     | `{ column?; item? }` — each `React.CSSProperties` | Inline styles for each part                                                                                                                                              |
 
 ---
 
@@ -48,7 +54,9 @@ A data-driven masonry layout; in balanced mode all items are first rendered into
 
 #### MasonryColumn
 
-The equal-width column container — the skeleton gives it inline `display: flex; flex-direction: column; flex: 1 1 0%; min-width: 0` with spacing `gap: var(--litefy-masonry-gap, 1rem)`, so the column layout holds even when the scheme misses its styles.
+The equal-width column container — the skeleton gives it inline `display: flex; flex-direction: column; flex: 1 1 0%; min-width: 0`.
+
+The spacing is inline as well: `gap: var(--litefy-masonry-gap, 1rem)`, so the column layout holds even when the scheme misses its styles.
 
 | Prop       | Type                          | Description                   |
 | ---------- | ----------------------------- | ----------------------------- |
@@ -76,4 +84,6 @@ This component takes over no keys — no part attaches key handlers; focus and k
 | `[data-masonry-index]`       | On the same wrapper in the regular columns of the balanced lane — the item's index in `items`                                    |
 | `[data-masonry-measure-index]` | On the item wrapper in the hidden measure layer — the item's index in `items`; its `offsetHeight` is recorded into the height cache for column assignment |
 
-The balanced lane renders twice — regular columns plus a hidden measure layer: the measure layer is always one column wide and also receives `classNames.item` / `styles.item`, and height balancing reads only the measure layer. Static and nested lanes do no height balancing and emit none of these attributes; static fills one column in document order before moving to the next.
+The balanced lane consists of two renders — the regular columns and a hidden measure layer: the measure layer is always one column wide, also receives `classNames.item` / `styles.item`, and height balancing reads only the measure layer.
+
+Static and nested lanes do no height balancing and emit none of these attributes; static fills one column in document order before moving to the next.

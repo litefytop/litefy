@@ -28,6 +28,8 @@ A read-only gauge — the indicator bar's width on a continuous track carries th
 | `hideValue` | `boolean` | Hides the trailing value readout; the readout is `aria-hidden` (it shows the raw value within the range), and the value is always expressed by `aria-valuenow`, defaults to `false` |
 | `className` | `string` | Custom class for the root; defaults to `w-full min-w-0`                                                                                                        |
 
-The remaining native `<div>` attributes (`aria-label`, `id`, inline `style`, …) are accepted and land on the root; the accessible name comes from `aria-label`.
+The remaining native `<div>` attributes (`aria-label`, `id`, inline `style`, …) are passed through to the root element; the accessible name comes from `aria-label`.
 
-Banding follows the HTML `<meter>` rules: an `optimum` below `low` favours the low band, above `high` favours the high band, and one inside the range favours the middle; a reading in the band containing the optimum is success, an adjacent band is warning, and the farthest band is danger. The fill takes the matching semantic resting background tier (the same value in light and dark); a pale fill under 3:1 against the light tier of the `border` track is an accepted item — the trailing readout already provides a text alternative, and 1.4.11 does not apply to non-essential graphics.
+- Banding follows the HTML `<meter>` rules: an `optimum` below `low` favours the low band, above `high` favours the high band, and one inside the range favours the middle.
+- A reading in the band containing the optimum is success, an adjacent band is warning, and the farthest band is danger; the fill takes the matching semantic resting background tier (the same value in light and dark).
+- A pale fill under 3:1 against the light tier of the `border` track is an accepted item — the trailing readout already provides a text alternative, and 1.4.11 does not apply to non-essential graphics.

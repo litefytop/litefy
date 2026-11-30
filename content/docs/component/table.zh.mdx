@@ -15,13 +15,19 @@ description: 通用数据表格，表头可点击排序（本地数据），也�
 
 ### 远程排序
 
-传入受控的 `sort` + `onSortChange` 即进入远程模式，排序交给数据库；搭配 [useRemoteSort](/zh/docs/utils/use-remote-sort) 管理状态。
+传入受控的 `sort` + `onSortChange` 即进入远程模式，排序交给数据库。
+
+搭配 [useRemoteSort](/zh/docs/utils/use-remote-sort) 管理状态。
 
 <ComponentPreview name="table-remote" />
 
 ### 行选择
 
-`selectable` 开启行选择：列首是宽与行高一致的 44px 方形复选框列，页内全选三态；选择键由 `rowKey` 提供，跨页选中保留。点击行内任意区域也会切换选中（复选框、链接、按钮等交互元素内的点击除外）；复选框仍是键盘通路。表格不渲染第二行——选中数与操作（如「已选 3」+ 清除按钮）写在表格下方 [Pagination](/zh/docs/component/pagination) 的 `summary` 槽里。
+`selectable` 开启行选择：列首是宽与行高一致的 44px 方形复选框列，页内全选三态；选择键由 `rowKey` 提供，跨页选中保留。
+
+点击行内任意区域也会切换选中（复选框、链接、按钮等交互元素内的点击除外）；复选框仍是键盘通路。
+
+表格不渲染第二行——选中数与操作（如「已选 3」+ 清除按钮）写在表格下方 [Pagination](/zh/docs/component/pagination) 的 `summary` 槽里。
 
 <ComponentPreview name="table-selectable" />
 
@@ -33,25 +39,43 @@ description: 通用数据表格，表头可点击排序（本地数据），也�
 
 ### 虚拟滚动
 
-`virtual` 只渲染可视窗口，应对大数据量；`rowHeight` 必须与实际行距一致（默认 `45`：44px 控件档行高 + 1px 行分隔）。行内容须保持单行——换行会改变行高、导致窗口错位。滚动发生在表体内部——x 向滚动在条根，表体只滚 y、滚动条也在表体；滚动条外观由全局方案统一定义并常显，组件不干预。
+`virtual` 只渲染可视窗口，应对大数据量；`rowHeight` 必须与实际行距一致（默认 `45`：44px 控件档行高 + 1px 行分隔）。
+
+行内容须保持单行——换行会改变行高、导致窗口错位。
+
+滚动发生在表体内部——x 向滚动在条根，表体只滚 y、滚动条也在表体；滚动条外观由全局方案统一定义并常显，组件不干预。
 
 <ComponentPreview name="table-virtual" />
 
 ### 列拖动
 
-`columnDrag` 让表头可拖拽调序；选择列恒居首位、不可拖。指针通路：把表头拖到另一列上。键盘通路：聚焦手柄按钮，`Enter` 拾起，方向键移动，`Enter` 落下，`Escape` 取消。顺序用 `columnOrder` + `onColumnsChange` 受控，或 `defaultColumnOrder` 非受控；不在顺序中的 key 按原相对顺序排在尾部。
+`columnDrag` 让表头可拖拽调序；选择列恒居首位、不可拖。
+
+指针通路：把表头拖到另一列上。键盘通路：聚焦手柄按钮，`Enter` 拾起，方向键移动，`Enter` 落下，`Escape` 取消。
+
+顺序用 `columnOrder` + `onColumnsChange` 受控，或 `defaultColumnOrder` 非受控；不在顺序中的 key 按原相对顺序排在尾部。
 
 <ComponentPreview name="table-column-drag" />
 
 ### 单元格折叠
 
-`collapse: true` 的列把单元格内容折叠为单行省略，悬停显示 `title` 原生提示（仅截断时出现），点击完全展开且不回收。首渲染零抖动；展开改变行高，与 `virtual` 定高约束互斥，虚拟表格不要对可展开行开启。折叠格的类名可经 `classNames.cellCollapse` 覆盖。
+`collapse: true` 的列把单元格内容折叠为单行省略，悬停显示 `title` 原生提示（仅截断时出现），点击完全展开且不回收。
+
+首渲染零抖动；展开改变行高，与 `virtual` 定高约束互斥，虚拟表格不要对可展开行开启。折叠格的类名可经 `classNames.cellCollapse` 覆盖。
 
 <ComponentPreview name="table-collapse" />
 
 ### 筛选属于业务层
 
-骨架不内置筛选：筛选控件强依赖列类型（文本、枚举、数字、日期的取值控件各不相同），放不进一套通用 API。需要筛选时用 `headExtra` 槽位在表头尾部自建一行，用 [Input](/zh/docs/component/input)、[Select](/zh/docs/component/select)、[Date Picker](/zh/docs/component/date-picker) 等原件组合，数据过滤在业务侧完成后把结果传回 `data`。
+骨架不内置筛选：筛选控件强依赖列类型（文本、枚举、数字、日期的取值控件各不相同），放不进一套通用 API。
+
+需要筛选时用 `headExtra` 槽位在表头尾部自建一行，可用下列原件组合：
+
+- [Input](/zh/docs/component/input)
+- [Select](/zh/docs/component/select)
+- [Date Picker](/zh/docs/component/date-picker)
+
+数据过滤在业务侧完成后把结果传回 `data`。
 
 ## API 参考
 
@@ -119,7 +143,15 @@ description: 通用数据表格，表头可点击排序（本地数据），也�
 | `TableBody` | `<div>` | - | 表体滚动容器 |
 | `TableBase` | `<table>` | - | 表头条与表体各自渲染的 table 元素（内置 `table-layout: fixed`） |
 
-所有零件均接受原生元素属性与 `className`。表头与表体是两张独立表格，共用同一份 `<colgroup>`，列宽不随行数变化，翻页时布局不会抖动；表体默认高度及其他观感由所加载的方案定义。滚动契约：条根是唯一横向滚动容器（y 轴不滚），表体只滚 y、滚动条也在表体；表头与表体容器按列宽下限总和撑出 `min-width`，超宽时头体同宽、由条根横向滚动兜底；滚动条外观由全局方案统一定义并常显，组件不设置任何滚动条样式。手动组装时 `<colgroup>` 需与 `Table` 生成的保持一致（每列 `width: max(64px, calc(span * 100% / 总 span))`；`selectable` 时选择列固定 `44px`，数据列分剩余宽度）。
+所有零件均接受原生元素属性与 `className`。表头与表体是两张独立表格，共用同一份 `<colgroup>`，列宽不随行数变化，翻页时布局不会抖动；表体默认高度及其他观感由所加载的方案定义。
+
+滚动契约：条根是唯一横向滚动容器（y 轴不滚），表体只滚 y、滚动条也在表体；表头与表体容器按列宽下限总和撑出 `min-width`，超宽时头体同宽、由条根横向滚动兜底。
+
+滚动条外观由全局方案统一定义并常显，组件不设置任何滚动条样式。
+
+手动组装时 `<colgroup>` 需与 `Table` 生成的保持一致。
+
+每列 `width: max(64px, calc(span * 100% / 总 span))`；`selectable` 时选择列固定 `44px`，数据列分剩余宽度。
 
 ## 键盘交互
 

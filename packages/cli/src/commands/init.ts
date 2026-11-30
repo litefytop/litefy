@@ -51,6 +51,10 @@ interface LitefyConfig {
     path: string;
     installed: string[];
   };
+  templates: {
+    path: string;
+    installed: string[];
+  };
 }
 
 const DEFAULT_PARENT = "./src";
@@ -176,6 +180,7 @@ async function init(options: InitOptions): Promise<void> {
   const utilsPath = path.join(uiRoot, "utils");
   const skinsPath = path.join(uiRoot, "skins");
   const stylesPath = path.join(uiRoot, "styles");
+  const templatesPath = path.join(uiRoot, "templates");
 
   const config: LitefyConfig = {
     version: packageJson.version,
@@ -195,6 +200,10 @@ async function init(options: InitOptions): Promise<void> {
     },
     styles: {
       path: stylesPath,
+      installed: [],
+    },
+    templates: {
+      path: templatesPath,
       installed: [],
     },
   };

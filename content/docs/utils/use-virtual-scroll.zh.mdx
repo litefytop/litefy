@@ -9,7 +9,7 @@ description: 固定行高列表虚拟滚动 hook，返回容器属性、渲染�
 
 ## 用法
 
-无界面 hook：把 `containerProps` 展开到滚动容器，用 `totalHeight` 撑起内部占位层，`visibleItems` 里的行绝对定位——只渲染窗口内（加 overscan）的行。
+无界面 hook：`containerProps` 展开到滚动容器，`totalHeight` 撑起占位层，`visibleItems` 的行绝对定位，只渲染窗口内（加 overscan）的行。
 
 ```tsx
 import { useVirtualScroll } from "@/ui";

@@ -104,6 +104,9 @@ function localizeName(entry, locale) {
 function buildPageUrl(relativePath, locale) {
   const cleanPath = relativePath.replace(/\.mdx?$/u, "");
   if (cleanPath === "index") return `/${locale}${DOCS_BASE_URL}`;
+  if (cleanPath.endsWith("/index")) {
+    return `/${locale}${DOCS_BASE_URL}/${cleanPath.slice(0, -"/index".length)}`;
+  }
   return `/${locale}${DOCS_BASE_URL}/${cleanPath}`;
 }
 
@@ -179,6 +182,16 @@ function buildTree(locale) {
         const childDir = join(dir, key);
         const children = buildDir(childDir);
         if (children.length === 0) continue;
+        // 单 index 页目录不折叠：侧栏只出一个菜单项，直达目录页
+        if (children.length === 1 && children[0].type === "page") {
+          out.push({
+            type: "page",
+            name: localizeName(entry, locale) || key,
+            url: children[0].url,
+            ...(children[0].description ? { description: children[0].description } : {}),
+          });
+          continue;
+        }
         out.push({
           type: "folder",
           name: localizeName(entry, locale) || key,

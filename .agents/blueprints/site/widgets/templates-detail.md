@@ -1,0 +1,10 @@
+# 模板框（app/components/templates-detail.tsx）
+
+- 职责：单模板的全宽详情视图——「像一个占据全页面的 tab」，不是文档正文里的 demo 框（用户定 2026-11-29）。
+- 挂载：docs 路由特判 `/docs/templates/<slug>`（docs-view 内与 overview 特判同款，绕开正文 article 列宽），容器不设最大宽——有多少占多少（用户定 2026-11-29）；不进 llms。
+- 结构：顶部返回画廊链接 + 标题 + 一句话 + CLI 拉取命令行；下方模板框 = 预览 / 源码 tab（站点 Tabs，默认预览，页签居中，样式对齐 ComponentPreview 惯例）。
+- CLI 拉取：标题区一行等宽命令 `npx litefy add templates/<slug>`，复制按钮是图标按钮（text 变体 + Copy / Check 图标 + aria-label，docs-codeblock 同款）——模板是整页成品，拉取即得全部，不展示组成组件清单（用户定 2026-11-29）。
+- 延期项：playground 式实时调参预览（props 面板驱动 demo 状态，astryx playground 同款）暂不实施，另立任务。
+- 预览态：整页 demo 挂响应式全宽画布（`w-full`，随容器铺满，窄屏为真移动端布局）；`DemoFitBox fit="auto"` 兜底防意外溢出，不出滚动条。
+- 源码态：`CodeStage` 渲染 raw 注入的 demo 全文（lang tsx），点开才加载。
+- 文案与卡序同源 `app/lib/templates.ts`，按 `lang` 出中英；slug 不存在时整段不渲染（docs-view 兜底走未知路径逻辑）。

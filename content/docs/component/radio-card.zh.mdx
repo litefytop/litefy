@@ -15,7 +15,11 @@ description: 单选卡片组组件，options 驱动的选项卡组，方向键�
 
 ### 禁用
 
-组级 `disabled` 与每个选项的 `disabled` 独立配置，最终按"任一为真"禁用该卡片；input 原生禁用，卡片根换用 `bg-disabled` / `text-disabled-fg` 与 `cursor-not-allowed` 并保留阴影，指示器同步换用禁用类串。
+组级与每个选项的 `disabled` 独立配置，按"任一为真"禁用卡片；input 原生禁用。
+
+卡片根换用 `bg-disabled` / `text-disabled-fg` 与 `cursor-not-allowed` 并保留阴影。
+
+指示器同步换禁用类串。
 
 <ComponentPreview name="radio-card-disabled" />
 

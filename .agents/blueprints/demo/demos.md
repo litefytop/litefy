@@ -12,3 +12,4 @@
 10. masonry basic 是图片墙（用户定 2026-11-28）：Masonry 挂 Image（skins）条目，条目高度由内联 `aspectRatio` 按图片比例错落，不依赖图片加载，配平稳定；每张图 `loadingNode` 挂同 seed 低清小图占位、大图加载完经 Image 自带 `data-revealed` 车道淡入，即渐进加载；图源 picsum.photos，seed 固定。
 11. masonry load-more 是懒加载图片墙（用户定 2026-11-28）：Masonry + Image + useLoadMore 组合示范滚动增量加载——照片池 seed 固定 15 张，初始 6 张、哨兵触底每次追加 3 张，池子耗尽 `hasMore` 自动停观察；`root` 指向哨兵最近的滚动容器（预览舞台内滚动按容器相交触发，与浏览器视口无关）；条目内联 `aspectRatio` 预留尺寸（替身后端下发的图片元数据），`loadingNode` 叠骨架（`bg-hover motion-safe:animate-pulse`）与低清占位图即渐进加载，大图经 `data-revealed` 车道淡入；滚动加载属数据层编排，API 归 utils/use-load-more 文档。
 12. checkbox-card 按第 3 条拆分：`basic.tsx` 单卡、`group.tsx` 卡片组、`disabled.tsx` 禁单卡；radio-card 无单卡形态（单选只有组，公开 API 仅 RadioCardGroup）——`basic.tsx` 即卡片组（同 radio），`disabled.tsx` 整组禁用。
+13. slider 横纵分两个 demo（用户定 2026-11-29）：`variants.tsx` 横向两变体同排、`vertical.tsx` 纵向两变体同排（纵向无 label、value-only，命名走 `aria-label`）；文档 zh 变体节挂 `slider-variants`、垂直方向节挂 `slider-vertical`，英文攒批同步。

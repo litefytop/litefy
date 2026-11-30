@@ -17,14 +17,14 @@ description: AI 需要了解项目结构、判断新文件落位、找某个职�
    3. `app/ui/schemes/<slug>/` — 方案包：只有 `index.css` 与 `design.md`（设计语言正本，中英两份，英文攒批翻译）
    4. `app/ui/utils/` — 无头 hooks 与工具
    5. `app/components/` — 文档站业务壳
-   6. `app/demos/` — 组件示例，文档代码块唯一来源
+   6. `app/demos/` — 组件示例，文档代码块唯一来源；`templates/` 子目录为场景模板 demo（一模板一目录一 `demo.tsx`）
    7. `app/routes/` — 路由模块，每条车道只 link 自己的样式入口
    8. `app/lib/` — 文档站共享工具（i18n、seo、clipboard、demo-table 等）
    9. `app/llms/` — llms.txt 路由模块
    10. `app/styles/` — 业务层 CSS：reset、shiki、site
    11. `app/assets/` — 静态资源（logo、showcase 图）
    12. `app/generated/` — 生成物，不手改
-2. `content/docs/` — 双语文档 mdx：根目录为指南页与总览，`component/` 与 `utils/` 为各自 API 文档；`_meta.ts` 管导航，`sync.json` 记录双语同步白名单
+2. `content/docs/` — 双语文档 mdx：根目录为指南页与总览，`component/` 与 `utils/` 为各自 API 文档，`templates/` 为模板章节（常见场景的成品组合）；`_meta.ts` 管导航，`sync.json` 记录双语同步白名单
 3. `packages/cli/` — npm 包 `litefy` 分发正本；用法见 `packages/cli/readme.md`
 4. `scripts/` — 仓库自有脚本，逐文件见下节
 5. `.agents/blueprints/` — 蓝图正本；域划分、三层目录与命名规则见 delivery 技能 blueprint 参考
