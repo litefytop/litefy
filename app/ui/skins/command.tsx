@@ -3,7 +3,7 @@ import type { CommandProps } from "@/ui";
 import { cn, mergeSlots, resolveSlotClassName, type SlotState } from "../utils/cn";
 import { buttonSquareFieldClasses, buttonVariants } from "./button";
 import { dialogPartClasses } from "./dialog";
-import { listClasses, listOptionHoverClasses } from "./list";
+import { listBoxClasses, listBoxOptionHoverClasses } from "./listbox";
 
 
 const rootClasses = "flex w-full min-w-0 flex-col";
@@ -38,14 +38,14 @@ const viewportClasses = cn(
   "w-full min-w-0 overflow-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>div]:block",
   "max-h-72 min-h-32 p-1",
 );
-const rowsClasses = cn(listClasses.root, "flex flex-col");
+const rowsClasses = cn(listBoxClasses.root, "flex flex-col");
 const itemLayoutClasses =
   "flex min-h-control select-none items-center gap-x-2 px-2 py-1.5 text-sm leading-5 font-field";
 
 const itemClasses = cn(
   itemLayoutClasses,
   "cursor-pointer text-foreground",
-  listOptionHoverClasses,
+  listBoxOptionHoverClasses,
 );
 
 const itemDisabledClasses = cn(

@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { Button, Dialog, Input, Select, Switch, buttonVariants, cn } from "@/ui/skins";
+import { Button, Dialog, Select, Switch, buttonVariants, cn } from "@/ui/skins";
 
 const SECTIONS = [
-  { id: "profile", label: "Profile" },
   { id: "notifications", label: "Notifications" },
   { id: "region", label: "Region" },
 ];
@@ -43,9 +42,7 @@ function Row({
 
 export default function Demo() {
   const [open, setOpen] = useState(false);
-  const [section, setSection] = useState("profile");
-  const [name, setName] = useState("Ada Lovelace");
-  const [email, setEmail] = useState("ada@acme.dev");
+  const [section, setSection] = useState("notifications");
   const [language, setLanguage] = useState("en-US");
   const [timezone, setTimezone] = useState("asia-shanghai");
   const [emailOn, setEmailOn] = useState(true);
@@ -66,14 +63,14 @@ export default function Demo() {
         </Button>
       </header>
 
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-6 pb-8">
+      <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-6 pb-8">
         <h2 className="m-0 text-h3 font-strong">Account</h2>
         <div className="flex flex-col">
           <Row title="Display name" description="Shown on your profile and in comments.">
-            <span className="text-sm font-field">{name}</span>
+            <span className="text-sm font-field">Ada Lovelace</span>
           </Row>
           <Row title="Email" description="Used for sign-in and notifications.">
-            <span className="text-sm font-field">{email}</span>
+            <span className="text-sm font-field">ada@acme.dev</span>
           </Row>
           <Row title="Language" description="Interface language for your account.">
             <span className="text-sm font-field">
@@ -81,7 +78,7 @@ export default function Demo() {
             </span>
           </Row>
         </div>
-      </main>
+      </div>
 
       <Dialog
         open={open}
@@ -112,24 +109,6 @@ export default function Demo() {
           </nav>
 
           <div className="min-w-0 flex-1">
-            {section === "profile" && (
-              <div className="flex flex-col gap-3">
-                <Input
-                  label="Display name"
-                  labelLayout="horizontal"
-                  name="displayName"
-                  value={name}
-                  onChange={(event) => setName(event.target.value)}
-                />
-                <Input
-                  label="Email"
-                  labelLayout="horizontal"
-                  name="email"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                />
-              </div>
-            )}
             {section === "notifications" && (
               <div className="flex flex-col">
                 <Row title="Digest frequency" description="How often to send the summary email.">

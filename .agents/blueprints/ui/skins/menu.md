@@ -6,6 +6,6 @@
 4. 子菜单面板：`w-48` 浮层——`rounded-md` + `border-frame` + `accent` + `shadow-elevated`，内边距自带圆角补偿 `p-[var(--radius-md)]`（律见 `ui/schemes.md` 第 12 条）。
 5. 子菜单标记：行尾 ChevronRight 右箭头图标，`size-4 shrink-0` + `text-inherit` 文字色（随行读 `foreground`）。
 6. 组合导出：`menuClasses` 供 DropdownMenu、ContextMenu 复用；`itemButton` 走 `itemClassName` 通道（非 `classNames` 键），消费方仍获胜。
-7. 面板不滚动：菜单一次性全显，不设 max-h 与 overflow-auto；条目过多改用 List（列表才配滚动）。
+7. 面板不滚动：菜单一次性全显，不设 max-h 与 overflow-auto；条目过多改用 ListBox（选择列表才配滚动）。
 8. 专属令牌：无。
 9. 禁用观感：条目钮与根分别选择独立禁用类串，保留布局与边框结构；原生 disabled 与 JavaScript 守卫阻断动作，不使用 inert 或 `pointer-events: none`。

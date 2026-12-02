@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Field, type FieldClassNames, type FieldLabelLayout, type FieldValidateResult } from "./field";
+import { Field, useFieldLabelLayout, type FieldClassNames, type FieldLabelLayout, type FieldValidateResult } from "./form";
 
 export type InputProps = Omit<React.ComponentProps<"input">, "type" | "className"> & {
   type?: "text" | "email" | "url" | "tel" | "search";
@@ -83,15 +83,16 @@ export function Input({
   fieldClassNames,
   ...props
 }: InputProps) {
+  const resolvedLayout = useFieldLabelLayout(labelLayout);
   const composeGroup = (field?: { id: string; name: string; describedBy: string | undefined; invalid: boolean; label: React.ReactNode }) => (
     <div
       data-invalid={invalid || field?.invalid || props["data-invalid"]}
       data-border={border}
-      data-label-layout={labelLayout}
+      data-label-layout={field ? resolvedLayout : labelLayout}
       className={[classNames?.group, className].filter(Boolean).join(" ") || undefined}
       style={style}
     >
-      {labelLayout === "cell" && field?.label}
+      {resolvedLayout === "cell" && field?.label}
       {leading && (
         <InputLeading className={classNames?.leading} style={styles?.leading}>
           {leading}
@@ -103,7 +104,7 @@ export function Input({
         id={field?.id ?? props.id}
         name={field?.name ?? props.name}
         autoComplete={props.autoComplete ?? (props.type === "email" ? "email" : props.type === "tel" ? "tel" : props.type === "url" ? "url" : props.type === "search" ? "search" : undefined)}
-        placeholder={labelLayout === "cell" ? props.placeholder ?? " " : props.placeholder}
+        placeholder={resolvedLayout === "cell" ? props.placeholder ?? " " : props.placeholder}
         aria-describedby={field?.describedBy ?? props["aria-describedby"]}
         aria-invalid={invalid || field?.invalid}
         data-invalid={invalid || field?.invalid || undefined}
@@ -124,7 +125,7 @@ export function Input({
     <Field
       name={props.name ?? ""}
       label={label}
-      labelLayout={labelLayout}
+      labelLayout={resolvedLayout}
       description={description}
       required={props.required}
       validate={validate}

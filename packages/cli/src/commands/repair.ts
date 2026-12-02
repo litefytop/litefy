@@ -5,13 +5,12 @@ import { getFileNameFromUrl, loadRegistry } from "../utils/registry";
 import { writeBarrelIndex } from "../utils/barrel";
 import { addSingle, entryFileUrls, type Registry, type RegistryEntry } from "./style";
 import { installSkill, SKILL_FILE_NAMES } from "../utils/skill";
-import packageJson from "../../package.json";
+import { fetchComponentVersion } from "../utils/changelog";
 
 interface LitefyConfig {
   version?: string;
   skill?: {
     path: string;
-    version: string;
   };
   components: {
     path: string;
@@ -115,7 +114,11 @@ export async function repair() {
   const hookIndex = path.resolve(cwd, config.utils.path, "index.ts");
   await writeBarrelIndex(hookIndex, config.utils.installed, registry);
 
-  if (changed) config.version = packageJson.version;
+  if (changed) {
+    const componentVersion = await fetchComponentVersion(registry);
+    if (componentVersion) config.version = componentVersion;
+    else logger.warn("Could not read the component version from the changelog — litefy.json keeps its previous version.");
+  }
   await fs.writeJson(configPath, config, { spaces: 2 });
   logger.success("Repair finished");
 }

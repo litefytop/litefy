@@ -89,6 +89,7 @@ export const RotateCcw = createIcon("RotateCcw", [["path",{"d":"M3 12a9 9 0 1 0 
 export const ThumbsUp = createIcon("ThumbsUp", [["path",{"d":"M7 10v12","key":"1iyvxc"}],["path",{"d":"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z","key":"z6pgb3"}]]);
 export const ThumbsDown = createIcon("ThumbsDown", [["path",{"d":"M17 14V2","key":"11a9lz"}],["path",{"d":"M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z","key":"1o2i7j"}]]);
 export const MoreHorizontal = createIcon("MoreHorizontal", [["circle",{"cx":"12","cy":"12","r":"1","key":"41hilf"}],["circle",{"cx":"19","cy":"12","r":"1","key":"1wjl8i"}],["circle",{"cx":"5","cy":"12","r":"1","key":"1pcz8c"}]]);
+export const MoveHorizontal = createIcon("MoveHorizontal", [["path",{"d":"m18 8 4 4-4 4","key":"1qjg07"}],["path",{"d":"m6 8-4 4 4 4","key":"1o4g0m"}],["path",{"d":"M2 12h20","key":"1s6rf6"}]]);
 export const Plus = createIcon("Plus", [["path",{"d":"M5 12h14","key":"1ays0h"}],["path",{"d":"M12 5v14","key":"s699le"}]]);
 export const Search = createIcon("Search", [["path",{"d":"m21 21-4.34-4.34","key":"14j7rj"}],["circle",{"cx":"11","cy":"11","r":"8","key":"4ej97u"}]]);
 export const Sparkle = createFilledIcon("Sparkle", "M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z");
@@ -99,7 +100,7 @@ export type IconName =
   | "arrowDown" | "arrowLeft" | "arrowRight" | "arrowUp" | "arrowUpDown"
   | "calendar" | "check" | "chevronDown" | "chevronLeft" | "chevronRight" | "chevronUp"
   | "chevronsLeft" | "chevronsRight" | "circleAlert" | "circleCheck" | "circleHelp" | "circleInfo" | "eye" | "eyeOff"
-  | "gripVertical" | "loader" | "minus" | "moreHorizontal" | "plus"
+  | "gripVertical" | "loader" | "minus" | "moreHorizontal" | "moveHorizontal" | "plus"
   | "search" | "sparkle" | "triangleAlert" | "close"
   | "copy" | "rotateCcw" | "thumbsDown" | "thumbsUp";
 export const icons = {
@@ -126,6 +127,7 @@ export const icons = {
   loader: Loader2,
   minus: Minus,
   moreHorizontal: MoreHorizontal,
+  moveHorizontal: MoveHorizontal,
   plus: Plus,
   search: Search,
   sparkle: Sparkle,
@@ -161,6 +163,7 @@ export const sourceNames: Record<IconName, string> = {
   loader: "Loader2",
   minus: "Minus",
   moreHorizontal: "MoreHorizontal",
+  moveHorizontal: "MoveHorizontal",
   plus: "Plus",
   search: "Search",
   sparkle: "Sparkle",

@@ -1,7 +1,7 @@
 ﻿import { Password as PasswordHeadless } from "@/ui";
 import type { PasswordProps } from "@/ui";
 import { cn, mergeSlots } from "../utils/cn";
-import { fieldChromeClasses } from "./field";
+import { fieldChromeClasses } from "./form";
 import { fieldGroupClasses, fieldGroupDisabledClasses, fieldInputClasses, fieldInputDisabledClasses } from "./input";
 
 export type { PasswordProps } from "@/ui";

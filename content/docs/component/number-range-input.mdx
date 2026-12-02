@@ -1,0 +1,55 @@
+---
+title: NumberRangeInput
+description: A compact number range input — two centered numeric fields joined by a dash, controlled, with either side left empty for a single bound
+---
+
+## Installation
+
+<Installation name="number-range-input" />
+
+## Usage
+
+A compact number range input: two centered numeric fields joined by a `-`. The component is controlled — leave either side empty for a single bound.
+
+<ComponentPreview
+  name="number-range-input-basic"
+/>
+
+### Disabled
+
+`disabled` disables the whole frame: both fields reject input along with the cursor and selection states.
+
+<ComponentPreview
+  name="number-range-input-disabled"
+/>
+
+## API Reference
+
+### High-level Components
+
+Ready-to-use composite components.
+
+#### NumberRangeInput
+
+A compact number range input: the root frame shrinks to its content (`w-fit`), both fields are 5 characters wide and center-aligned, and `maxLength` caps the input length. The component is controlled — `value` is required and edits are reported in full through `onValueChange`.
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `value` | `{ start: string \| null; end: string \| null }` | Controlled range value, each side edited independently |
+| `onValueChange` | `(value: { start: string \| null; end: string \| null }) => void` | Reports the full value when either side changes |
+| `startPlaceholder` | `string` | Start field placeholder, doubling as its `aria-label` |
+| `endPlaceholder` | `string` | End field placeholder, doubling as its `aria-label` |
+| `maxLength` | `number` | Maximum characters allowed in both fields (match the business limit, e.g. pass 2 for a field with `max: 13`) |
+| `disabled` | `boolean` | Disables the whole frame: both fields natively disabled and blocked in JavaScript, defaults to `false` |
+| `className` | `string` | Custom classes, applied to the root frame |
+| `style` | `React.CSSProperties` | Inline styles, applied to the root frame |
+| `classNames` | `{ input?: string; separator?: string }` | Custom classes for the inputs and the separator |
+| `styles` | `{ input?: React.CSSProperties; separator?: React.CSSProperties }` | Inline styles for the same two slots |
+
+## Data Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `[data-disabled]` | On the root frame — present when `disabled` is `true` |
+
+Both fields are native `<input inputMode="numeric">` elements; the `-` separator is an `aria-hidden` presentational node.

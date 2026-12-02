@@ -1,11 +1,11 @@
 ---
 name: litefy
-description: Litefy UI v0.1.5 — React component library distributed as source files. Read this skill before creating or editing Litefy components, and whenever the user asks to update Litefy.
+description: Litefy UI — React component library distributed as source files. Read this skill before creating or editing Litefy components, and whenever the user asks to update Litefy.
 ---
 
 # Litefy UI
 
-Litefy copies component skeletons, skins, hooks, utils, and a stylesheet into the project (see `litefy.json`; default root `src/ui/litefy/`). Installed files belong to the project and may be edited by hand — structural changes should go through the CLI.
+Litefy copies component skeletons, skins, hooks, utils, and a stylesheet into the project (see `litefy.json`; default root `src/ui/litefy/`). Installed files belong to the project and may be edited by hand — structural changes should go through the CLI. The installed Litefy version is the root `version` field in `litefy.json`.
 
 ## Consume what is installed
 
@@ -17,15 +17,16 @@ Litefy copies component skeletons, skins, hooks, utils, and a stylesheet into th
 ## Documentation
 
 - Structure docs (headless API, slots, a11y): index at https://litefy.top/en/llms.txt, full text at https://litefy.top/en/llms-full.txt, single pages at https://litefy.top/en/docs/<slug>.md (use /zh/ for Chinese).
-- Look reference per style scheme: https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/<scheme>/design.md
+- Look reference per style scheme: https://litefy.top/r/app/ui/schemes/<scheme>/design.md
 - Headless project (no `scheme` in litefy.json): structure docs only — ignore design.md; pure-style components (callout / card / badge) are unavailable.
 - Project with a scheme: structure docs plus that scheme's design.md.
 
 ## Usage defaults
 
-The developer's own decisions always take priority. When the developer has not specified how to build UI, follow the cross-component defaults in `usage.md` next to this file (composition, variants and states, field label layouts, tokens and the accessibility floor). Common scenarios have ready-made compositions — start from the templates at https://litefy.top/en/docs/templates (Chinese: https://litefy.top/zh/docs/templates; theme toggle = icon button + dropdown menu, data table, settings rows, confirm delete, login) instead of inventing layouts. Core defaults:
+The developer's own decisions always take priority. When the developer has not specified how to build UI, follow the cross-component defaults in `usage.md` next to this file (composition, variants and states, field label layouts, tokens and the accessibility floor). Common scenarios have ready-made compositions — start from the templates at https://litefy.top/en/docs/templates (Chinese: https://litefy.top/zh/docs/templates; theme toggle = icon button + dropdown menu, data table, settings rows, confirm delete, login, article list = `List` with media slots, release assets = `List` with underlined file links, app gallery = card grid) instead of inventing layouts. Core defaults:
 
 - Compose installed components instead of hand-written HTML + Tailwind; pick either finished components or low-level parts, never both, and never put a component's own parts inside it.
+- Container selection: static records use `List` (`data` + `fields`, optional `media` / `meta` / `heading` / `description` / `footer` / `time`, `orientation` = horizontal/vertical/auto, `card` = one card per entry) — horizontal by default, all entries in one white container unless `card` is set; a catalog of objects with an image tile on a dominant-color backdrop, short label and own action (app store, plugin directory, download gallery) uses a card grid of `Card` cells with outline-chip text actions (`templates/app-gallery`), not `List`; `ListBox` is the keyboard selection list inside pickers, never a layout for static content; `Card` on its own is for standalone blocks or clickable cards.
 - Import finished components from `@/ui/litefy/skins` (`data-variant` only works there), skeletons from `@/ui/litefy/components`.
 - Button variants: primary carries priority, danger marks high-risk actions only; outline is standalone (topbar, sidebar); text is used inline wherever the same row contains text (table row actions, pagination).
 - Field labels: vertical (default) for form-only pages; horizontal in height-constrained layouts (query form above a table); cell for single-line narrow list rows (label and value together).

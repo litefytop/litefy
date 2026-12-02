@@ -1,0 +1,77 @@
+---
+title: 筛选器
+description: 触发钮 + 侧边抽屉——点击触发钮从侧边滑出筛选面板，字段配置驱动条件，产出规则数组驱动消费方过滤
+---
+
+## 安装
+
+<Installation name="filter" />
+
+## 用法
+
+Filter 是「触发钮 + 侧边抽屉」：点击触发钮从侧边滑出筛选面板（sidebar 式），规则数组即时产出，表格等消费内容由消费方自行组合（组合示例见模板）。
+
+<ComponentPreview name="filter-basic" />
+
+`placement` 决定抽屉滑出方向，默认 `left`，可选 `right` / `top` / `bottom`；面板宽 20rem，无标题头，面板内容滚动、底部 Close 固定钉底。
+
+### 高级筛选
+
+高级筛选是面板底部的一个普通容器（无折叠动画），内嵌组合筛选器——面板条件与高级筛选共用同一份 `FilterRule[]`，两处编辑同源互改；触发钮文案与输入占位取 `texts.advancedFilterText`（默认 `Advanced filter`），样式为 primary 按钮档。全部字段段在面板内平铺，枚举行是纯文本全宽选项行（点击累积多选，选中行加粗并带尾部勾）。
+
+### 禁用
+
+`disabled` 组级禁用：触发钮禁用不可开抽屉，面板内搜索框、枚举行、数值与日期控件原生禁用并由 JavaScript 阻断，高级筛选同步禁用。
+
+<ComponentPreview name="filter-disabled" />
+
+## API 参考
+
+### 封装组件
+
+开箱即用的成品组件。
+
+#### Filter
+
+| 属性 | 类型 | 说明 |
+| --- | --- | --- |
+| `fields` | `FilterFieldConfig[]` | 字段配置，决定面板的段与控件 |
+| `value` / `defaultValue` | `FilterRule[]` | 受控 / 非受控规则数组，与组合筛选器、`filter-query` 同一契约，默认 `[]` |
+| `onChange` | `(rules: FilterRule[]) => void` | 任一控件或高级筛选改动时全量回传规则数组 |
+| `searchField` | `string` | 统一文本搜索产出的虚拟字段名，默认 `q`；跨列匹配语义由消费方解释 |
+| `placement` | `"left" \| "right" \| "top" \| "bottom"` | 抽屉滑出方向，默认 `left`；尺寸固定 `md` |
+| `disabled` | `boolean` | 组级禁用：触发钮不可开抽屉，面板内全部控件与高级筛选同步禁用，默认 `false` |
+| `texts` | `FilterTexts` | 文案契约（`triggerText` / `closeText` / `searchPlaceholder` / `searchLabel` / `advancedFilterText` / `minLabel` / `maxLabel` / `clearText`），默认英文，宿主整体替换换语言 |
+| `className` | `string` | 根容器自定义类名，与 `classNames.root` 合并 |
+| `classNames` | `FilterClassNames` | 槽位类名；`root` / `trigger` / `count` / `drawer` / `panel` / `footer` / `close` / `section` / `sectionTitle` / `titleIcon` / `option` / `advanced` 是自有节点，`search` / `numberRange` / `date` / `combobox` / `comboboxDialog` 透传给内嵌控件 |
+| `styles` | `FilterStyles` | 自有节点槽位内联样式 |
+
+#### FilterFieldConfig
+
+| 属性 | 类型 | 说明 |
+| --- | --- | --- |
+| `name` | `string` | 字段名，产出规则的 `field` |
+| `label` | `string` | 列名，段标题与组合筛选器候选共用 |
+| `type` | `"text" \| "enum" \| "number" \| "date"` | 字段类型；`text` 不单独成段，统一进顶部搜索框 |
+| `icon` | `React.ReactNode` | 段标题图标，缺省只留列名 |
+| `options` | `{ label, value }[]` | 枚举段与组合筛选器的选项 |
+| `min` / `max` | `number` | 数值段的输入上限，决定区间输入框可输入位数，`max` 缺省 `99999`（5 位数字） |
+
+#### 控件产出规则
+
+| 类型 | 控件 | 规则 |
+| --- | --- | --- |
+| `text` | 统一搜索框 | `{ field: searchField, operator: "contains", value }` |
+| `enum` | 纯文本全宽选项行，点击累积、再点取消（多选，选中行加粗带尾部勾） | `{ field, operator: "is", value: string[] }`（任一命中），全取消不产出规则 |
+| `number` | 数字区间输入框（两个 5 字符宽输入框中间 `-` 连接，`Min` / `Max` 占位） | 两值齐发 `between`，单值 `gte` / `lte` |
+| `date` | 日期区间（恒为区间选择；起止同日即单日，只填一侧即「之后 / 之前」） | 两值齐发 `between`，单侧 `after` / `before` |
+
+### data-* 属性
+
+| 属性 | 值 | 描述 |
+| --- | --- | --- |
+| `data-disabled` | `true` | 根元素上的组级禁用标记 |
+| `data-field` | 字段名 | 段容器标记 |
+| `data-type` | `text` / `enum` / `number` / `date` | 段容器类型标记 |
+
+触发钮发 `aria-haspopup="dialog"` 与 `aria-expanded` 标记抽屉开合；枚举行是 `aria-pressed` 多选按钮并发 `data-selected`，段标题经 `id` 与枚举组 `aria-labelledby` 关联；数值区间两框 `aria-label` 取 `texts.minLabel` / `texts.maxLabel`。

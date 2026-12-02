@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { ChevronRight } from "./icons";
-import { List, type ListClassNames } from "./list";
+import { ListBox, type ListBoxClassNames } from "./listbox";
 import { PopoverContent } from "./popover";
 export interface CascaderClassNames {
     root?: string;
@@ -10,7 +10,7 @@ export interface CascaderClassNames {
     chevron?: string;
     menu?: string;
     option?: string;
-    list?: ListClassNames;
+    list?: ListBoxClassNames;
 }
 export type CascaderNode = {
     value: string;
@@ -86,7 +86,7 @@ export function Cascader({ tree, disabled, placeholder = "Select your location",
                 if (!v)
                     setOpenLevel(null);
             }} anchorName={`--cascader-${uid}-root`} placement={{ matchWidth: true }} className={classNames?.menu} style={styles?.menu}>
-        <List items={items} classNames={classNames?.list} renderItem={(node) => (<span className={classNames?.option}>
+        <ListBox items={items} classNames={classNames?.list} renderItem={(node) => (<span className={classNames?.option}>
               <span>{node.label}</span>
               {node.children && (chevronNode ?? <ChevronRight className={classNames?.chevron} aria-hidden/>)}
             </span>)} getKey={(node) => node.value} onSelect={handleSelect} />

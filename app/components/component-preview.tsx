@@ -19,7 +19,7 @@ type DemoLoader = () => Promise<ComponentType>;
 
 const lazyDemos = new Map<DemoLoader, React.LazyExoticComponent<ComponentType>>();
 
-function getLazyDemo(load: DemoLoader) {
+export function getLazyDemo(load: DemoLoader) {
   let component = lazyDemos.get(load);
   if (!component) {
     component = lazy(async () => ({ default: await load() }));
@@ -48,7 +48,7 @@ function DemoCode({ load, hint }: { load: () => Promise<string>; hint: string })
   return <CodeStage code={code} lang="tsx" />;
 }
 
-function PreviewSkeleton() {
+export function PreviewSkeleton() {
   return (
     <div
       className="flex flex-col items-center gap-2 w-full max-w-64"

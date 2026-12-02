@@ -135,17 +135,26 @@ export function useFloatingPosition(panelRef: React.RefObject<HTMLElement | null
             }
         };
         let tracking = false;
+        let resizeObserver: ResizeObserver | null = null;
         const startTracking = () => {
             if (tracking) return;
             tracking = true;
             win.addEventListener("scroll", schedule, true);
             win.addEventListener("resize", schedule);
+            /* 面板内容高度变化（如日历切视图）不改 scroll/resize，必须由
+               ResizeObserver 触发重定位，否则向上开的浮层会按旧高度悬空。 */
+            if (typeof ResizeObserver === "function") {
+                resizeObserver = new ResizeObserver(schedule);
+                resizeObserver.observe(panel);
+            }
         };
         const stopTracking = () => {
             if (!tracking) return;
             tracking = false;
             win.removeEventListener("scroll", schedule, true);
             win.removeEventListener("resize", schedule);
+            resizeObserver?.disconnect();
+            resizeObserver = null;
             cancel();
         };
         const handleToggle = (event: Event) => {

@@ -9,7 +9,7 @@ description: 支持前后置插槽和验证状态的输入框组件
 
 ## 用法
 
-用于不同数据类型的输入框。
+带前后置插槽的输入框。
 
 <ComponentPreview
   name="input-basic"
@@ -17,15 +17,21 @@ description: 支持前后置插槽和验证状态的输入框组件
 
 ### 标签布局
 
-`labelLayout` 决定标签位置：
+`labelLayout` 决定标签位置：`vertical`（默认）标签在上、输入框在下；传入 `labelLayout` 即进入字段模式，校验与描述文案同样可用。
 
-- `vertical`（默认）标签在上、输入框在下。
-- `horizontal` 标签在左、与输入框同一行，适合表格筛选等紧凑场景。
-- `cell`：内联浮动标签——标签悬浮在输入框内部，聚焦或已填内容时缩小上浮至顶部，带前置插槽时标签自动右移让位。
+<ComponentPreview name="input-vertical" />
 
-传入 `labelLayout` 即进入字段模式，校验与描述文案同样可用。
+### 水平标签
 
-<ComponentPreview name="input-variants" />
+`horizontal` 标签在左、与输入框同一行并垂直居中，适合表格筛选等紧凑场景。
+
+<ComponentPreview name="input-horizontal" />
+
+### 浮动标签
+
+`cell` 内联浮动标签——标签悬浮在输入框内部，聚焦或已填内容时缩小上浮至顶部，带前置插槽时标签自动右移让位。
+
+<ComponentPreview name="input-cell" />
 
 ### 禁用
 

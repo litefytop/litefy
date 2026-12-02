@@ -6,12 +6,13 @@ import { getFileNameFromUrl, loadRegistry } from "../utils/registry";
 import { writeBarrelIndex, writeSkinBarrelIndex } from "../utils/barrel";
 import { addSingle, styleInstall, type Registry, type RegistryEntry } from "./style";
 import { installSkill } from "../utils/skill";
+import { parseChangelog } from "../utils/changelog";
 
 interface LitefyConfig {
   version?: string;
   scheme?: string;
   iconLibrary?: string;
-  skill?: { path: string; version: string };
+  skill?: { path: string };
   components: {
     path: string;
     installed: string[];
@@ -54,23 +55,6 @@ async function fetchEntryText(entry: RegistryEntry): Promise<string> {
       `Download failed for the changelog: ${entry.url} unreachable — check your network or the site deployment status.`,
     );
   }
-}
-
-function parseChangelog(markdown: string): Array<{ version: string; body: string }> {
-  const sections: Array<{ version: string; body: string }> = [];
-  const lines = markdown.split(/\r?\n/u);
-  let current: { version: string; body: string[] } | null = null;
-  for (const line of lines) {
-    const match = /^## (\d+\.\d+\.\d+)\s*$/u.exec(line);
-    if (match) {
-      if (current) sections.push({ version: current.version, body: current.body.join("\n").trim() });
-      current = { version: match[1]!, body: [] };
-    } else if (current) {
-      current.body.push(line);
-    }
-  }
-  if (current) sections.push({ version: current.version, body: current.body.join("\n").trim() });
-  return sections;
 }
 
 export async function update() {
@@ -197,8 +181,8 @@ export async function update() {
     }
   }
 
-  // The skill is rewritten (or first-installed) on every run so its version
-  // line and rules stay current even on up-to-date projects.
+  // The skill is rewritten (or first-installed) on every run so its rules
+  // stay current even on up-to-date projects.
   await installSkill(registry, cwd, config);
   await fs.writeJson(configPath, config, { spaces: 2 });
 

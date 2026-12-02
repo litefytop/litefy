@@ -1,6 +1,6 @@
 ﻿import { Input as InputHeadless, type InputProps } from "@/ui";
 import { cn, mergeSlots } from "../utils/cn";
-import { fieldChromeClasses, fieldFloatingLabelClasses } from "./field";
+import { fieldChromeClasses, fieldFloatingLabelClasses } from "./form";
 
 export type { InputProps } from "@/ui";
 

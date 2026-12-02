@@ -1,87 +1,94 @@
-import { List as ListHeadless, Order as OrderHeadless } from "@/ui";
-import type { ListProps, OrderProps } from "@/ui";
-import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
+import { List as ListHeadless } from "@/ui";
+import type { ListProps } from "@/ui";
+import { cn, mergeSlots } from "../utils/cn";
 
+const rootClass = [
+  cn(
+    "w-full min-w-0 flex flex-col",
+    "data-[layout=card]:gap-5 data-[layout=row]:gap-0",
+  ),
+  cn(
+    "data-[surface=group]:gap-0 data-[surface=group]:rounded-lg data-[surface=group]:bg-accent data-[surface=group]:text-accent-fg",
+    "data-[surface=group]:border-frame data-[surface=group]:border-border data-[surface=group]:shadow-block data-[surface=group]:p-4",
+  ),
+].join(" ");
 
-const listSizeClasses = {
-  sm: "max-w-[20rem]",
-  md: "max-w-[24rem]",
-  lg: "max-w-[28rem]",
-  xl: "max-w-[32rem]",
-};
+const itemClasses = [
+  cn(
+    "min-w-0 flex",
+    "data-[layout=row]:flex-row data-[layout=row]:flex-wrap data-[layout=row]:items-start data-[layout=row]:gap-x-3 data-[layout=row]:gap-y-1",
+    "data-[layout=card]:flex-col data-[layout=card]:gap-3",
+  ),
+  cn(
+    "data-[surface=card]:rounded-lg data-[surface=card]:bg-accent data-[surface=card]:text-accent-fg",
+    "data-[surface=card]:border-frame data-[surface=card]:border-border data-[surface=card]:shadow-block data-[surface=card]:p-4",
+  ),
+  cn(
+    "data-[surface=group]:px-4 data-[surface=group]:py-3 data-[surface=group]:border-border",
+    "data-[surface=group]:not-last:border-b-hair",
+  ),
+].join(" ");
 
-export const listViewportClasses =
-  "w-full min-w-0 overflow-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " +
-  "[&_ol]:m-0 [&_ol]:list-none [&_ol]:p-0 [&_ul]:m-0 [&_ul]:list-none [&_ul]:p-0 [&>div]:block";
-
-export const listFrameClasses = "rounded-md border-frame border-border shadow-frame";
-
-const rootClasses =
-  "m-0 p-0 list-none data-[ordered]:list-decimal data-[ordered]:ps-6";
-
-const itemBaseClasses =
-  "px-3 py-snug border-b-hair border-border text-sm leading-5 font-field text-foreground " +
-  "cursor-pointer last:border-b-0";
-export const listOptionHoverClasses =
-  "hover:bg-hover hover:text-hover-fg data-[highlighted=true]:bg-hover data-[highlighted=true]:text-hover-fg";
-
-const itemClasses = cn(itemBaseClasses, listOptionHoverClasses);
-
-const itemDisabledClasses = cn(
-  itemBaseClasses,
-  "cursor-not-allowed bg-disabled text-disabled-fg",
+const mediaClasses = cn(
+  "shrink-0 overflow-hidden [&_img]:h-full [&_img]:w-full [&_img]:object-cover",
+  "data-[layout=row]:size-16 data-[layout=row]:rounded-md",
+  "data-[layout=card]:h-24 data-[layout=card]:w-full data-[layout=card]:rounded-sm",
 );
 
-export const listItemClasses = ({ disabled }: SlotState) =>
-  disabled ? itemDisabledClasses : itemClasses;
+const contentClasses = cn(
+  "min-w-0 flex-1 flex flex-col",
+  "data-[compact=true]:flex-row data-[compact=true]:flex-wrap data-[compact=true]:items-baseline data-[compact=true]:justify-between data-[compact=true]:gap-x-3",
+);
 
-const emptyClasses = "px-3 py-2 text-sm leading-5 text-foreground";
+const metaClasses = "text-xs leading-4";
 
-const groupsClasses = "outline-none";
+const headingClasses = "block min-w-0 text-sm leading-5 control-label";
 
-const groupHeaderClasses =
-  "px-3 py-snug border-b-hair border-border text-sm leading-5 control-label ";
+const descriptionClasses = "text-sm leading-5";
+
+const bodyClasses = cn(
+  "flex flex-col",
+  "data-[layout=row]:flex-row data-[layout=row]:flex-wrap data-[layout=row]:items-baseline data-[layout=row]:justify-end data-[layout=row]:gap-x-3",
+);
+
+const fieldClasses = cn(
+  "flex items-baseline gap-x-3 py-1",
+  "data-[layout=card]:justify-between data-[layout=card]:not-last:border-b-hair",
+  "data-[layout=row]:gap-x-1 data-[compact=true]:gap-x-3",
+);
+
+const fieldLabelClasses = "shrink-0 text-xs leading-4";
+
+const fieldValueClasses = "min-w-0 break-words text-right text-sm leading-5";
+
+const footerClasses = "text-xs leading-4";
+
+const timeClasses = "self-end text-right text-xs leading-4";
+
+const emptyClasses = "py-6 text-center text-foreground";
 
 export const listPartClasses = {
-  item: (state: SlotState) => listItemClasses(state),
-  groupHeader: groupHeaderClasses,
-};
-
-export const listClasses = {
-  viewport: cn(listViewportClasses, listFrameClasses, listSizeClasses.lg),
-  root: rootClasses,
   item: itemClasses,
+  media: mediaClasses,
+  content: contentClasses,
+  meta: metaClasses,
+  heading: headingClasses,
+  description: descriptionClasses,
+  body: bodyClasses,
+  field: fieldClasses,
+  fieldLabel: fieldLabelClasses,
+  fieldValue: fieldValueClasses,
+  footer: footerClasses,
+  time: timeClasses,
   empty: emptyClasses,
-  groups: groupsClasses,
-  groupHeader: groupHeaderClasses,
 };
 
-export function List<T>({ size = "lg", className, classNames, ...props }: ListProps<T>) {
-  const { viewport: viewportOverride, ...slots } = classNames ?? {};
+export function List<T extends object>({ className, classNames, ...props }: ListProps<T>) {
   return (
     <ListHeadless
       {...props}
-      size={size}
-      className={cn(listClasses.viewport, listSizeClasses[size], viewportOverride, className)}
-      classNames={mergeStateSlots(
-        { root: rootClasses, item: listItemClasses, empty: emptyClasses, groups: groupsClasses, groupHeader: groupHeaderClasses },
-        slots,
-      )}
-    />
-  );
-}
-
-export function Order<T>({ size = "lg", className, classNames, ...props }: OrderProps<T>) {
-  const { viewport: viewportOverride, ...slots } = classNames ?? {};
-  return (
-    <OrderHeadless
-      {...props}
-      size={size}
-      className={cn(listClasses.viewport, listSizeClasses[size], viewportOverride, className)}
-      classNames={mergeStateSlots(
-        { root: rootClasses, item: listItemClasses, empty: emptyClasses, groupHeader: groupHeaderClasses },
-        slots,
-      )}
+      className={[rootClass, className].filter(Boolean).join(" ")}
+      classNames={mergeSlots(listPartClasses, classNames)}
     />
   );
 }

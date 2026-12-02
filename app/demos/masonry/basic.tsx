@@ -27,13 +27,7 @@ export default function MasonryBasicDemo() {
           style={{ aspectRatio: `${photo.w} / ${photo.h}` }}
           src={`https://picsum.photos/seed/${photo.seed}/${photo.w}/${photo.h}`}
           alt={`Photo of ${photo.seed}`}
-          loadingNode={
-            <img
-              className="h-full w-full object-cover"
-              src={`https://picsum.photos/seed/${photo.seed}/30/${Math.round((30 * photo.h) / photo.w)}`}
-              alt=""
-            />
-          }
+          previewSrc={`https://picsum.photos/seed/${photo.seed}/30/${Math.round((30 * photo.h) / photo.w)}`}
         />
       )}
     />

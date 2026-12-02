@@ -15,7 +15,7 @@ export default function Demo() {
           </div>
 
           <Form
-            className="flex flex-col gap-4"
+            footer={<FormSubmit className="w-full">Sign in</FormSubmit>}
             onSubmit={async () => {
               await new Promise((resolve) => {
                 setTimeout(resolve, 600);
@@ -36,7 +36,6 @@ export default function Demo() {
               placeholder="Enter your password"
               validate={(value) => (value.length === 0 ? "Password is required" : null)}
             />
-            <FormSubmit className="w-full">Sign in</FormSubmit>
           </Form>
 
           <Button data-variant="text" className="self-center">

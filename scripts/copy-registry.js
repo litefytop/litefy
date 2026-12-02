@@ -109,8 +109,10 @@ async function generateRegistry() {
      component names like Calendar) stay out of the map. */
   const reexportedBases = (dir) => {
     const indexSource = readFileSync(path.join(dir, "index.ts"), "utf8");
+    /* The skins barrel uses named re-exports (`export { Card } from "./card"`),
+       the components/utils barrels use star re-exports — both point at "./x". */
     return new Set(
-      [...indexSource.matchAll(/export \* from "\.\/([\w-]+)"/gu)].map((m) => m[1]),
+      [...indexSource.matchAll(/from "\.\/([\w-]+)"/gu)].map((m) => m[1]),
     );
   };
 
@@ -146,6 +148,10 @@ async function generateRegistry() {
   const compExportMap = buildExportMap(compDir, compIncluded);
   const utilExportMap = buildExportMap(utilDir, utilIncluded);
   const barrelExportMap = new Map([...compExportMap, ...utilExportMap]);
+  /* Templates import composed names (Card, chipBase …) that only the skins
+     barrel exposes, so their scan resolves through the skins map too. */
+  const skinExportMap = buildExportMap(skinDir, reexportedBases(skinDir));
+  const templateExportMap = new Map([...barrelExportMap, ...skinExportMap]);
 
   const compFiles = await scanDir(compDir);
   const skinFiles = await scanDir(skinDir);
@@ -353,24 +359,27 @@ async function generateRegistry() {
         files: [cdn("index.css")],
       };
       counts.css += 2;
+      // The per-scheme design language file is reference-only: served through
+      // the same /r/ channel as every entry, never installed (type asset is
+      // add-blocked) — docs and the AI skill link straight at it.
+      if (existsSync(path.join(schemesDir, scheme, "design.md"))) {
+        registry[`style/${scheme}/design`] = {
+          type: "asset",
+          url: cdn("design.md"),
+        };
+        counts.asset += 1;
+      }
     }
   }
 
-  /* AI-facing distribution assets (distribution/cli.md): the skill's frontmatter
-     description carries the always-visible version line, synced here from the
-     component version (the top CHANGELOG section) at build time so the site copy
-     is never a placeholder. Component version and CLI version are two tracks —
-     the skill reports the component one, aligned with litefy.json and update. */
-  const cliPkgJson = JSON.parse(readFileSync(path.resolve(__dirname, "../packages/cli/package.json"), "utf8"));
+  /* AI-facing distribution assets (distribution/cli.md): the skill files are
+     static — no version line inside; the version track lives in the CHANGELOG
+     top section and litefy.json root version, which the SKILL.md body points
+     at. */
   const changelogPath = path.resolve(__dirname, "../packages/cli/CHANGELOG.md");
   const changelogSource = existsSync(changelogPath) ? readFileSync(changelogPath, "utf8") : "";
-  const topSection = /^## (\d+\.\d+\.\d+)\s*$/mu.exec(changelogSource);
-  const componentVersion = topSection ? topSection[1] : cliPkgJson.version;
   const skillPath = path.resolve(__dirname, "../packages/cli/skill/SKILL.md");
   if (existsSync(skillPath)) {
-    const skillSource = readFileSync(skillPath, "utf8");
-    const synced = skillSource.replace(/Litefy UI v\d+\.\d+\.\d+/u, `Litefy UI v${componentVersion}`);
-    if (synced !== skillSource) await fsp.writeFile(skillPath, synced);
     registry["ai/skill"] = {
       type: "asset",
       url: repoUrl("packages/cli/skill/SKILL.md"),
@@ -409,15 +418,20 @@ async function generateRegistry() {
     const visit = (node) => {
       if (ts.isImportDeclaration(node) && node.moduleSpecifier) {
         const spec = node.moduleSpecifier.text;
-        if (!["react", "@/ui", "@/ui/skins", "@/ui/utils"].includes(spec)) {
+        /* `@/components/icons` is the one alias allowed beyond the barrels: the
+           CLI rewrites it to `../components/icons` for installed templates, and
+           the `icons` dependence lands the adapter as components/icons.tsx. */
+        if (!["react", "@/ui", "@/ui/skins", "@/ui/utils", "@/components/icons"].includes(spec)) {
           portable = false;
           return;
         }
         const clause = node.importClause;
-        if (spec !== "react" && clause && !clause.isTypeOnly && clause.namedBindings && ts.isNamedImports(clause.namedBindings)) {
+        if (spec === "@/components/icons") {
+          deps.add("icons");
+        } else if (spec !== "react" && clause && !clause.isTypeOnly && clause.namedBindings && ts.isNamedImports(clause.namedBindings)) {
           for (const elt of clause.namedBindings.elements) {
             if (elt.isTypeOnly) continue;
-            const base = barrelExportMap.get(elt.propertyName?.text ?? elt.name.text);
+            const base = templateExportMap.get(elt.propertyName?.text ?? elt.name.text);
             if (base) deps.add(base);
           }
         }

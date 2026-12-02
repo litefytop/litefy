@@ -7,7 +7,7 @@ import { UI_BARREL_INDEX_SOURCE } from "../utils/barrel";
 import { loadRegistry } from "../utils/registry";
 import { installSkill } from "../utils/skill";
 import { addSingle } from "./style";
-import packageJson from "../../package.json";
+import { fetchComponentVersion } from "../utils/changelog";
 
 // Shape of the icon-adapter registry entry consumed here (structurally
 // compatible with the full RegistryEntry in add.ts, kept local to avoid an
@@ -182,8 +182,15 @@ async function init(options: InitOptions): Promise<void> {
   const stylesPath = path.join(uiRoot, "styles");
   const templatesPath = path.join(uiRoot, "templates");
 
+  // Root version = component version (CHANGELOG top section, distribution/cli.md).
+  // A failed fetch leaves the field unset — the next `litefy update` backfills it.
+  const componentVersion = await fetchComponentVersion(registry);
+  if (!componentVersion) {
+    logger.warn("Could not read the component version from the changelog — litefy.json starts without a version.");
+  }
+
   const config: LitefyConfig = {
-    version: packageJson.version,
+    version: componentVersion ?? undefined,
     scheme,
     iconLibrary,
     components: {
@@ -258,8 +265,8 @@ async function init(options: InitOptions): Promise<void> {
   }
 
   // The AI-facing skill installs by default at init: AI tools auto-discover
-  // .agents/skills/ and its description (carrying the current version) stays
-  // in their context (distribution/cli.md).
+  // .agents/skills/ and its description stays in their context
+  // (distribution/cli.md).
   if (await installSkill(registry, cwd, config)) {
     await writeLitefyConfig(cwd, config);
   }

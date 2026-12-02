@@ -11,7 +11,7 @@ import {
 } from "./add";
 
 export { entryFileUrls, type Registry, type RegistryEntry };
-import packageJson from "../../package.json";
+import { fetchComponentVersion } from "../utils/changelog";
 
 interface LitefyConfig {
   version?: string;
@@ -71,7 +71,14 @@ export async function addSingle(
       if (typeof res.data === "string" && /^\s*<!doctype html\s*>|^\s*<html[\s>]/iu.test(res.data)) {
         throw new Error("received the site's HTML fallback instead of source");
       }
-      await fs.writeFile(outFile, res.data, "utf-8");
+      /* Templates live in a sibling dir of components/, so the site's
+         `@/components/icons` alias is rewritten to the installed adapter
+         (components/icons.tsx) relative to the templates lane. */
+      const source =
+        entry.type === "template"
+          ? res.data.replaceAll('from "@/components/icons"', 'from "../components/icons"')
+          : res.data;
+      await fs.writeFile(outFile, source, "utf-8");
       changed = true;
       logger.success(`Saved ${fileName}`);
     } catch {
@@ -119,7 +126,11 @@ export async function styleInstall(scheme: string, options: AddOptions): Promise
 
   // 唯一出口：最后 add 的方案就是 styles/index.css 的全部来源——替换之前所有方案记录，杜绝混用。
   config.styles.installed = [presetKey];
-  if (result.changed) config.version = packageJson.version;
+  if (result.changed) {
+    const componentVersion = await fetchComponentVersion(registry);
+    if (componentVersion) config.version = componentVersion;
+    else logger.warn("Could not read the component version from the changelog — litefy.json keeps its previous version.");
+  }
 
   // 方案是纯主题层，不是入口：用户须在自己的 Tailwind 入口先 @import "tailwindcss" 再
   // @import 这份 index.css（tailwind 在前），扫描归用户入口，CLI 不改写任何路径。

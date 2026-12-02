@@ -1,7 +1,7 @@
 ﻿import { Badge } from "@/ui/skins";
 import { Bell, Mail, ShoppingCart } from "@/components/icons";
 
-export default function BadgeMarkerDemo() {
+export default function BadgeBasicDemo() {
   return (
     <div className="flex flex-wrap gap-3 justify-center">
       <Badge label="New">

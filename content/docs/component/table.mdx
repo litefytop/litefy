@@ -13,6 +13,10 @@ A data-driven table: pass `data` and `columns`; `sortable: true` enables sorting
 
 <ComponentPreview name="table-basic" />
 
+### Table caption
+
+`caption` is for display-only tables — only a table with no interaction at all (no sorting, no selection) that must be read standalone outside of context gets one, serving as the table's caption and accessible name; data tables with interaction rely on the page heading and column names and do not pass it.
+
 ### Remote sorting
 
 Pass controlled `sort` + `onSortChange` to enter remote mode, delegating sorting to your database.
@@ -93,7 +97,7 @@ Ready-to-use finished components.
 | `onSortChange` | `(sort: SortState<T>) => void` | Header click callback (fired in both modes) |
 | `initialSortDirection` | `"asc" \| "desc"` | Direction used on the first click of a column, defaults to `"asc"` |
 | `empty` | `React.ReactNode` | Rendered when the data is empty, defaults to `"No data"` |
-| `caption` | `React.ReactNode` | Table caption, rendered as the header `table`'s `<caption>` (the body does not repeat it), giving the table a source for its accessible name; default styling is left-aligned, secondary text color, `px-3 py-2`, overridable via `classNames.caption` |
+| `caption` | `React.ReactNode` | Table caption, rendered as a standalone block above the card — no background, centered, label formatting; serves as the table's accessible name via `aria-labelledby`; overridable via `classNames.caption` |
 | `selectable` | `boolean` | Row selection switch: 44px square checkbox column, tri-state page select-all, defaults to `false` |
 | `rowKey` | `(row: T) => string` | Row identity key: feeds both the row React key and the selection key; defaults to index |
 | `selected` | `string[]` | Selected key set (controlled) |
@@ -111,7 +115,7 @@ Ready-to-use finished components.
 | `selectAllLabel` | `string` | Accessible label of the select-all checkbox, defaults to `"Select all on this page"` |
 | `rowLabel` | `string` | Accessible label of the row checkbox, defaults to `"Select this row"` |
 | `className` | `string` | Custom class name, applied to the outer frame; defaults to `w-full min-w-0` |
-| `classNames` | `table` / `col` / `caption` / `head` / `headRow` / `headCell` / `headLabel` / `sortIcon` / `dragHandle` / `body` / `row` / `cell` / `cellCollapse` / `empty` / `checkbox` | Custom classes per part (`head` / `body` target the header strip and the body scroller respectively; `caption` targets the table caption; `dragHandle` targets the column drag handle; `checkbox` is the checkbox part slot; `cellCollapse` targets the collapsed cell) |
+| `classNames` | `table` / `col` / `caption` / `frame` / `head` / `headRow` / `headCell` / `headLabel` / `sortIcon` / `dragHandle` / `body` / `row` / `cell` / `cellCollapse` / `empty` / `checkbox` | Custom classes per part (`caption` targets the standalone block above the card; `frame` targets the card container — border, background, and the horizontal scroll carrier; `head` / `body` target the header strip and the body scroller respectively; `dragHandle` targets the column drag handle; `checkbox` is the checkbox part slot; `cellCollapse` targets the collapsed cell) |
 | `styles` | `{ wrapper?, table? }` | Inline styles for the outer wrapper and both tables |
 
 #### TableColumn&lt;T&gt;
@@ -145,7 +149,7 @@ Ready-to-use finished components.
 
 All parts accept native element props plus `className`. Head and body are two separate tables sharing one `<colgroup>`, so column widths never depend on the row count and paging never shifts the layout; the default body height and every other visual are defined by the loaded scheme.
 
-Scroll contract: the root is the only horizontal scroll container (it never scrolls y), the body scrolls y only and owns the scrollbar; head and body containers get a `min-width` of the summed column floors, so when the floors exceed the container both grow to the same width and the root scrolls horizontally.
+Scroll contract: the card container is the only horizontal scroll container (it never scrolls y), the body scrolls y only and owns the scrollbar; head and body containers get a `min-width` of the summed column floors, so when the floors exceed the container head and body grow to the same width and the card container scrolls horizontally as the fallback.
 
 Scrollbar styling is defined globally by the scheme and is always visible — components never set scrollbar styles.
 

@@ -47,16 +47,16 @@ Pure headless projects import skeletons from `@/ui/litefy/components` and write 
 
 - **`/{lang}/llms.txt`** — navigation index: links to every page and component. Chinese `/zh/llms.txt`, English `/en/llms.txt`.
 - **`/{lang}/llms-full.txt`** — full component docs: props, behavior notes and examples. Chinese `/zh/llms-full.txt`, English `/en/llms-full.txt`. Applies to every project.
-- **`design.md`** — the skin-specific design language file: color, typography, spacing and interaction states. Attached by skinned projects: [minimal](https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/minimal/design.md) · [neo-brutalist](https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/neo-brutalist/design.md) · [flat-minimal](https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/flat-minimal/design.md) · [neon-gradient](https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/neon-gradient/design.md).
-- **`.agents/skills/litefy/SKILL.md`** — the AI skill installed into the project root by the CLI: a stable bundle of consumption rules, doc entry points and update instructions; its frontmatter description carries the current version number and stays resident in the assistant's context. Installed automatically by `init` and `install`; rewritten by `update` on upgrades. Read the raw file: [SKILL.md](https://litefy.top/r/packages/cli/skill/SKILL.md).
-- **`.agents/skills/litefy/usage.md`** — the cross-component usage defaults shipped inside the skill: composition, variants and states, field label layouts, tokens and the accessibility floor. Installed and rewritten together with the skill; read the raw file: [usage.md](https://litefy.top/r/packages/cli/skill/usage.md).
+- **`design.md`** — the skin-specific design language file: color, typography, spacing and interaction states. Attached by skinned projects: [minimal](https://litefy.top/r/app/ui/schemes/minimal/design.md) · [neo-brutalist](https://litefy.top/r/app/ui/schemes/neo-brutalist/design.md) · [flat-minimal](https://litefy.top/r/app/ui/schemes/flat-minimal/design.md) · [neon-gradient](https://litefy.top/r/app/ui/schemes/neon-gradient/design.md).
+- **`.agents/skills/litefy/SKILL.md`** — the AI skill installed into the project root by the CLI: a stable bundle of consumption rules, doc entry points and update instructions; the frontmatter description stays resident in the assistant's context and carries no version number — the project version lives in the root `version` field of the project's `litefy.json`. Installed automatically by `init` and `install`; rewritten by `update` on upgrades. Read the raw file: [SKILL.md](https://litefy.top/r/packages/cli/skill/SKILL.md).
+- **`.agents/skills/litefy/usage.md`** — the cross-component usage defaults shipped inside the skill: composition, variants and states, choice controls and space, field label layouts, tokens and the accessibility floor. Installed and rewritten together with the skill; read the raw file: [usage.md](https://litefy.top/r/packages/cli/skill/usage.md).
 
 ## Consumption rules
 
 - **Headless project**: read the structure docs only (llms.txt / llms-full), ignore design.md; style-only components (without a headless version) are unavailable.
 - **Skinned project**: structure docs + the chosen skin's design.md; visual tokens and class names follow design.md.
 - **Component choice**: pick either composite finished components or low-level parts, never both; use semantic tokens such as `bg-background` and `text-primary` only — never hard-code color values.
-- **Usage defaults**: when the developer has not specified, have the assistant generate UI following `usage.md` inside the skill ([raw file](https://litefy.top/r/packages/cli/skill/usage.md)) — composition, variants, field label layouts, tokens and accessibility; when the developer has specified, the developer wins.
+- **Usage defaults**: when the developer has not specified, have the assistant generate UI following `usage.md` inside the skill ([raw file](https://litefy.top/r/packages/cli/skill/usage.md)) — composition, variants, choice controls and space, field label layouts, tokens and accessibility; when the developer has specified, the developer wins.
 
 ## Update awareness
 
@@ -64,7 +64,7 @@ Pure headless projects import skeletons from `@/ui/litefy/components` and write 
 
 Tools such as Qoder, Cursor, Codex and Gemini discover that directory automatically; Claude Code needs you to copy it to `.claude/skills/` yourself.
 
-The skill description stays resident in the AI context and carries the current version number, so the assistant naturally knows that Litefy exists and at which version; the body provides the doc entry points and the update instruction.
+The skill description stays resident in the AI context, so the assistant naturally knows that Litefy exists; the body provides the doc entry points and the update instruction, and the version is read from the root `version` field of the project's `litefy.json`.
 
 When you tell your assistant "update Litefy for me", the update loop completes within the same session:
 

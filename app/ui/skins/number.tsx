@@ -3,7 +3,7 @@ import {
   type NumberFieldProps,
 } from "@/ui";
 import { cn, mergeStateSlots } from "../utils/cn";
-import { fieldChromeClasses } from "./field";
+import { fieldChromeClasses } from "./form";
 import { fieldAddonClasses, fieldGroupFaceClasses, fieldTrailingClasses } from "./input";
 
 export type { NumberFieldProps } from "@/ui";
@@ -71,6 +71,45 @@ const shellStepperDisabledClasses = cn(shellChromeClasses, shellDisabledFaceClas
 const shellPlainClasses = cn(shellChromeClasses, fieldGroupFaceClasses, "cursor-text", shellPlainLayoutClasses);
 const shellPlainDisabledClasses = cn(shellChromeClasses, shellDisabledFaceClasses, shellPlainLayoutClasses);
 
+export function numberFieldSkinProps({
+  disabled,
+  cell = false,
+}: {
+  disabled?: boolean;
+  cell?: boolean;
+}): {
+  className: string;
+  classNames: NonNullable<NumberFieldProps["classNames"]>;
+  fieldClassNames: NonNullable<NumberFieldProps["fieldClassNames"]>;
+} {
+  return {
+    className: disabled
+      ? cell
+        ? shellStepperDisabledClasses
+        : shellPlainDisabledClasses
+      : cell
+        ? shellStepperClasses
+        : shellPlainClasses,
+    classNames: {
+      root: ({ disabled: isDisabled }) =>
+        isDisabled
+          ? cell
+            ? stepperValueDisabledClasses
+            : plainValueDisabledClasses
+          : cell
+            ? stepperValueClasses
+            : plainValueClasses,
+      stepper: ({ disabled: isDisabled }) => (isDisabled ? stepperDisabledClasses : stepperClasses),
+      stepperIcon: stepperIconClasses,
+      leading: plainLeadingClasses,
+      trailing: plainTrailingClasses,
+      hint: hintShellClasses,
+      hintKey: "kbd",
+    },
+    fieldClassNames: fieldChromeClasses,
+  };
+}
+
 export function NumberField({
   className,
   classNames,
@@ -79,39 +118,15 @@ export function NumberField({
   ...props
 }: NumberFieldProps) {
   const cell = labelLayout === "cell";
-  const basePartClasses: NonNullable<NumberFieldProps["classNames"]> = {
-    root: ({ disabled: isDisabled }) =>
-      isDisabled
-        ? cell
-          ? stepperValueDisabledClasses
-          : plainValueDisabledClasses
-        : cell
-          ? stepperValueClasses
-          : plainValueClasses,
-    stepper: ({ disabled: isDisabled }) => (isDisabled ? stepperDisabledClasses : stepperClasses),
-    stepperIcon: stepperIconClasses,
-    leading: plainLeadingClasses,
-    trailing: plainTrailingClasses,
-    hint: hintShellClasses,
-    hintKey: "kbd",
-  };
+  const skinProps = numberFieldSkinProps({ disabled, cell });
   return (
     <NumberFieldHeadless
       {...props}
       disabled={disabled}
       labelLayout={labelLayout}
-      fieldClassNames={fieldChromeClasses}
-      className={cn(
-        disabled
-          ? cell
-            ? shellStepperDisabledClasses
-            : shellPlainDisabledClasses
-          : cell
-            ? shellStepperClasses
-            : shellPlainClasses,
-        className,
-      )}
-      classNames={mergeStateSlots(basePartClasses, classNames)}
+      fieldClassNames={skinProps.fieldClassNames}
+      className={cn(skinProps.className, className)}
+      classNames={mergeStateSlots(skinProps.classNames, classNames)}
     />
   );
 }

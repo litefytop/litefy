@@ -2,7 +2,7 @@
 import * as React from "react";
 import { Minus, Plus } from "./icons";
 import { InputLeading, InputTrailing } from "./input";
-import { Field, type FieldClassNames, type FieldLabelLayout, type FieldValidateResult } from "./field";
+import { Field, useFieldLabelLayout, type FieldClassNames, type FieldLabelLayout, type FieldValidateResult } from "./form";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 export interface NumberStepperProps extends Omit<React.ComponentProps<"button">, "className" | "type"> {
     className?: string;
@@ -259,10 +259,11 @@ export function NumberField(props: NumberFieldProps) {
     const state = { disabled: disabled ?? false };
     const decrementDisabled = disabled || !canDecrement;
     const incrementDisabled = disabled || !canIncrement;
-    const cell = labelLayout === "cell";
+    const resolvedLayout = useFieldLabelLayout(labelLayout);
+    const cell = resolvedLayout === "cell";
     const composeBox = (field?: { id: string; name: string; describedBy: string | undefined; invalid: boolean; label: React.ReactNode }) => {
         const describedBy = [field?.describedBy, rest["aria-describedby"], hintId].filter(Boolean).join(" ") || undefined;
-        return (<div data-invalid={invalid || field?.invalid || undefined} data-border={border} data-label-layout={labelLayout} className={className} style={style}>
+        return (<div data-invalid={invalid || field?.invalid || undefined} data-border={border} data-label-layout={field ? resolvedLayout : labelLayout} className={className} style={style}>
       {cell ? (<NumberStepper direction="down" aria-label={decrementLabel} disabled={decrementDisabled} onClick={() => !decrementDisabled && stepDelta(-step)} className={resolveSlotClassName(classNames?.stepper, { disabled: decrementDisabled })} classNames={{ icon: classNames?.stepperIcon }} style={styles?.stepper}/>) : prefix ? (<InputLeading className={classNames?.leading} style={styles?.leading}>
           {prefix}
         </InputLeading>) : null}
@@ -282,7 +283,7 @@ export function NumberField(props: NumberFieldProps) {
     return (<Field
       name={rest.name ?? ""}
       label={label}
-      labelLayout={labelLayout}
+      labelLayout={resolvedLayout}
       description={description}
       required={rest.required}
       validate={validate}

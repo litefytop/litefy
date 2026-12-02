@@ -22,8 +22,8 @@
 15. 分组标签（菜单 / 列表的组眉）统一声：`font-mono font-strong`（字重比交互正文大——交互条目一律常规字重）+ `tracking-label` + `case-label` + `text-surface-fg`，`py-snug` 与行同高、`text-sm leading-5` 与行同节奏；字族与字重双轴区分，不靠字号差。
 16. 宽度先选车道再取值，同一元素只写一条车道、一枚 `max-w-*`；多个上限合成 `min()`。任意值内禁空格，calc 的空位写 `_`（类名扫描按空白切分，带空格的串静默不生成 CSS）：
    1. 行宽车道——连续阅读的正文：`max-w-[40em]`，随字号而不是随栅格缩放。
-   2. 字段车道——Input / Password / Textarea / NumberField / Select / MultiSelect / Combobox / Cascader / Picker / DatePicker / DateRangePicker / FilterCombobox / Upload 等字段控件：`w-full min-w-0 max-w-[20rem]`，320px 是设备适配常量，不随 `--spacing` 缩放，不设固定最小宽；父容器更窄时自动收缩。
-   3. 内容容器车道——有层级的独立内容块使用 `w-full min-w-0` 加固定 rem 语义上限：`sm` 20rem、`md` 24rem、`lg` 28rem、`xl` 32rem，Transfer 另加 `2xl` 40rem。默认值为 Card 24rem、Form / List 28rem、Chat 32rem、Transfer 40rem；消费者可用组件尺寸 prop、`className`、`classNames.root` 或 `style` 覆盖。
+   2. 字段车道——Input / Password / Textarea / NumberField / Select / MultiSelect / Combobox / Cascader / Picker / DatePicker / DateRangePicker / FilterCombobox / Upload 等字段控件：`w-full min-w-0 max-w-[20rem]`，320px 是设备适配常量，不随 `--spacing` 缩放，不设固定最小宽；父容器更窄时自动收缩。字段行（Field chrome root）同值上限：水平布局下标签列与控件共占同一 20rem 行，行、控件、按钮三者同宽对齐（用户定 2026-12-01，替代同日早先「控件不设上限、宽度权威归容器」方案——散放控件自限宽需约定兜底，约定不可靠）。
+   3. 内容容器车道——有层级的独立内容块使用 `w-full min-w-0` 加固定 rem 语义上限：`sm` 20rem、`md` 24rem、`lg` 28rem、`xl` 32rem，Transfer 另加 `2xl` 40rem。默认值为 Card 24rem、ListBox 28rem、Chat 32rem、Transfer 40rem；消费者可用组件尺寸 prop、`className`、`classNames.root` 或 `style` 覆盖。Form 已移出本车道（用户定 2026-12-01）：`<form>` 元素 `w-full` 归结构车道，字段 body 网格列轨读字段车道 20rem（16.2），列数由 `columns` prop 定、列组居中、按钮归 footer 槽。
    4. 结构车道——Banner / Callout / Accordion / Collapse / Details，以及图表、量具、表格、树、页签、步骤、时间线等需要占满宿主的结构组件：`w-full min-w-0`；内部滚动或换行负责窄容器，不给根组件加固定最小宽。
    5. 浮层车道——popover 类内容按内容取宽，统一 `max-w-[min(20rem,calc(100vw_-_1rem))]`，不设固定最小宽；锚定字段的浮层可精确同宽。Dialog 默认 `max-w-[28rem]` 并受 stage 宽度让位；Drawer 主轴使用 `w-full` / `h-full` 加 20 / 24 / 32rem 固定上限与 `min-w-0` / `min-h-0`，窄视口自动收缩。
    6. 定档车道——固定形态控件、Toc 固定栏、纸张与内部结构尺寸使用 `--spacing` 数字乘道；控件级小容器取 11 的倍数，容器级取 16 的倍数。`min-w-control`、`min-w-11` 与 `size-*` 属于内部稳定尺寸，不作通用根最小宽。

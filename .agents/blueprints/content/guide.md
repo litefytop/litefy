@@ -68,7 +68,7 @@
 
 - `/:lang/llms.txt`：文档导航索引（app/llms/ 路由输出）
 - `/:lang/llms-full.txt`：组件全文文档；按 locale 分语，即 antd 的 llms-full + llms-full-cn
-- `design.md`：皮肤专属，由各皮肤目录产出；本页列链接与用途，链接取 jsDelivr 上的方案正本。中英两份，英文按攒批补齐。这是唯一的皮肤专属文件——技能不随包分发，消费方只读文档与 design.md
+- `design.md`：皮肤专属，由各皮肤目录产出；本页列链接与用途，链接取主站镜像（registry 条目 `style/<scheme>/design`，`litefy.top/r/app/ui/schemes/<方案>/design.md`）。中英两份，英文按攒批补齐。这是唯一的皮肤专属文件——技能不随包分发，消费方只读文档与 design.md
 
 页面内容：
 

@@ -293,7 +293,7 @@ Litefy 不提供完整项目脚手架，请在已有 React 项目中使用。硬
 
 - `scheme`：项目选定的风格方案。只在 `init` 选定（交互提问或 `-s` 参数；`none` = 纯 headless）时写入，add 不能改——每次 `add` 按它自动整包同步该方案样式表；换方案须删掉配置重新 init
 - `iconLibrary`：项目选定的图标库（lucide / tabler / phosphor）。同样只在 init 选定（交互提问或 `-i` 参数），add 照它解析 `icons` 依赖；换库须删掉配置重新 init
-- `version`：项目共享的 Litefy 版本，与 npm 包版本一致。`init` 创建配置时写入；`add` 成功安装或覆盖资源、`repair` 成功恢复文件时更新；`rm` 与 `clean` 不改变它
-- `skill`：AI 技能的落盘记录（`path` 与 `version`）。`init` 与 `install` 写入，技能装在工程 `.agents/skills/litefy/SKILL.md`，供 AI 工具自动发现；`update` 与 `repair` 刷新，`uninstall` 连同技能目录一并删除
+- `version`：项目共享的 Litefy 版本，与 CHANGELOG 最新小节一致（组件版本；npm 包版本是 CLI 本体版本，两轨分开）。`init` 创建配置时写入；`add` 成功安装或覆盖资源、`repair` 成功恢复文件时更新；`rm` 与 `clean` 不改变它
+- `skill`：AI 技能的落盘记录（`path`）。`init` 与 `install` 写入，技能装在工程 `.agents/skills/litefy/SKILL.md`，供 AI 工具自动发现；`update` 与 `repair` 刷新，`uninstall` 连同技能目录一并删除
 
 旧配置缺少任一字段时仍可继续使用，后续写入配置时自动补齐。

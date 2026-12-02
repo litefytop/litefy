@@ -1,3 +1,4 @@
+"use client";
 import * as React from "react";
 import { Button } from "./button";
 import { Loader2 } from "./icons";
@@ -21,6 +22,7 @@ type FormContextType = {
     unregisterField: (name: string) => void;
     formValues: Record<string, FormValue>;
     setFormValues: React.Dispatch<React.SetStateAction<Record<string, FormValue>>>;
+    labelLayout?: "vertical" | "horizontal";
 };
 const FormContext = React.createContext<FormContextType>({
     isPending: false,
@@ -30,7 +32,166 @@ const FormContext = React.createContext<FormContextType>({
     unregisterField: () => { },
     formValues: {},
     setFormValues: () => { },
+    labelLayout: undefined,
 });
+export type FieldValidateResult = string | { message: string; invalid?: boolean } | boolean | null | undefined;
+export type FieldLabelLayout = "cell" | "vertical" | "horizontal";
+export interface FieldClassNames {
+    root?: string;
+    control?: string;
+    label?: string;
+    required?: string;
+    description?: string;
+    error?: string;
+}
+export interface FieldStyles {
+    label?: React.CSSProperties;
+    description?: React.CSSProperties;
+    error?: React.CSSProperties;
+}
+export type FieldRenderInfo = {
+    id: string;
+    labelId: string;
+    label: React.ReactNode;
+    name: string;
+    hintId: string;
+    alertId: string;
+    invalid: boolean;
+    describedBy: string | undefined;
+};
+export interface FieldProps {
+    name: string;
+    label?: React.ReactNode;
+    labelLayout?: FieldLabelLayout;
+    description?: React.ReactNode;
+    required?: boolean;
+    validate?: (value: string) => FieldValidateResult | Promise<FieldValidateResult>;
+    validateTrigger?: "submit" | "change" | "blur";
+    id?: string;
+    fieldClassNames?: FieldClassNames;
+    fieldStyles?: FieldStyles;
+    className?: string;
+    children: (field: FieldRenderInfo) => React.ReactNode;
+}
+type FieldError = { text: string; markInvalid: boolean } | null;
+export function useFieldLabelLayout(layout?: FieldLabelLayout, fallback: FieldLabelLayout = "vertical"): FieldLabelLayout {
+    const { labelLayout } = React.useContext(FormContext);
+    return layout ?? labelLayout ?? fallback;
+}
+const normalize = (result: FieldValidateResult): { ok: boolean; message: string; markInvalid: boolean } => {
+    if (result === true || result === null || result === undefined) {
+        return { ok: true, message: "", markInvalid: false };
+    }
+    if (typeof result === "string") {
+        return { ok: false, message: result, markInvalid: true };
+    }
+    if (typeof result === "boolean") {
+        return { ok: false, message: "", markInvalid: true };
+    }
+    return { ok: false, message: result.message, markInvalid: result.invalid !== false };
+};
+export function Field({ name, label, labelLayout, description, required, validate, validateTrigger = "submit", id: idProp, fieldClassNames, fieldStyles, children }: FieldProps) {
+    const { register, registerField, unregisterField } = React.useContext(FormContext);
+    const resolvedLayout = useFieldLabelLayout(labelLayout);
+    const autoId = React.useId();
+    const id = idProp ?? autoId;
+    const hintId = `${id}-hint`;
+    const alertId = `${id}-alert`;
+    const labelId = `${id}-label`;
+    const shellRef = React.useRef<HTMLDivElement | null>(null);
+    const valueRef = React.useRef<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null>(null);
+    const [error, setError] = React.useState<FieldError>(null);
+    const errorRef = React.useRef<FieldError>(null);
+    const [focused, setFocused] = React.useState(false);
+    const validateRef = React.useRef(validate);
+    React.useEffect(() => {
+        validateRef.current = validate;
+        errorRef.current = error;
+    });
+    const isInvalid = error?.markInvalid === true;
+    const showError = isInvalid && !!error?.text && !focused;
+    const applyResult = (result: FieldValidateResult) => {
+        const outcome = normalize(result);
+        setError(outcome.ok ? null : { text: outcome.message, markInvalid: outcome.markInvalid });
+    };
+    const runValidate = (value: string) => {
+        const current = validateRef.current;
+        if (!current)
+            return;
+        const result = current(value);
+        if (result instanceof Promise) {
+            result.then(applyResult);
+        }
+        else {
+            applyResult(result);
+        }
+    };
+    const readValue = () => valueRef.current?.value ?? "";
+    const setShellRef = (node: HTMLDivElement | null) => {
+        shellRef.current = node;
+        const target = node?.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea") ?? null;
+        valueRef.current = target;
+        register(name, target);
+    };
+    React.useEffect(() => {
+        const current = validateRef.current;
+        if (!current)
+            return;
+        const api = {
+            validate: async (value: string) => normalize(await current(value)),
+            setError: (next: FieldError) => setError(next),
+        };
+        registerField(name, api);
+        return () => unregisterField(name);
+    }, [name, registerField, unregisterField]);
+    const handleValueEvent = () => {
+        if (validateTrigger === "change" || errorRef.current !== null) {
+            runValidate(readValue());
+        }
+    };
+    const handleValueEventRef = React.useRef(handleValueEvent);
+    React.useEffect(() => {
+        handleValueEventRef.current = handleValueEvent;
+    });
+    React.useEffect(() => {
+        const shell = shellRef.current;
+        if (!shell)
+            return;
+        const onEvent = () => handleValueEventRef.current();
+        shell.addEventListener("input", onEvent);
+        shell.addEventListener("change", onEvent);
+        return () => {
+            shell.removeEventListener("input", onEvent);
+            shell.removeEventListener("change", onEvent);
+        };
+    }, []);
+    const handleBlurCapture = () => {
+        setFocused(false);
+        if (validateTrigger === "blur") {
+            runValidate(readValue());
+        }
+    };
+    const describedBy = error ? alertId : description ? hintId : undefined;
+    const labelNode = label ? (<label id={labelId} htmlFor={id} data-label-layout={resolvedLayout} className={fieldClassNames?.label} style={fieldStyles?.label}>
+        {label}
+        {required && <span className={fieldClassNames?.required} aria-hidden> *</span>}
+      </label>) : null;
+    const info: FieldRenderInfo = { id, labelId, label: labelNode, name, hintId, alertId, invalid: isInvalid, describedBy };
+    return (<div data-invalid={isInvalid || undefined} data-label-layout={resolvedLayout} className={fieldClassNames?.root}>
+      {resolvedLayout !== "cell" && labelNode}
+      <div data-field-control className={fieldClassNames?.control}>
+        <div ref={setShellRef} className="relative" onFocusCapture={() => setFocused(true)} onBlurCapture={handleBlurCapture}>
+          {children(info)}
+          {error && error.text && (<div role="alert" id={alertId} aria-hidden={!showError || undefined} data-error={showError || undefined} className={fieldClassNames?.error} style={fieldStyles?.error}>
+            <span data-error={showError || undefined} className="inline-block transition-transform duration-sm ease-frame -translate-y-full data-[error=true]:translate-y-0">{error.text}</span>
+          </div>)}
+        </div>
+        {description && (<small id={hintId} className={fieldClassNames?.description} style={fieldStyles?.description} aria-live="polite">
+          {description}
+        </small>)}
+      </div>
+    </div>);
+}
 export type FormValues = Record<string, string | string[]>;
 function writeNativeValue(el: FormElement, value: string) {
     const proto = el instanceof HTMLTextAreaElement
@@ -65,13 +226,21 @@ export type FormRef = {
     submit: () => void;
 };
 type FormProps = Omit<React.ComponentProps<"form">, "action" | "onSubmit" | "ref"> & {
-    size?: "sm" | "md" | "lg" | "xl";
+    header?: React.ReactNode;
+    footer?: React.ReactNode;
+    columns?: number;
+    classNames?: {
+        header?: string;
+        body?: string;
+        footer?: string;
+    };
+    labelLayout?: "vertical" | "horizontal";
     onSubmit: (values: FormValues) => Promise<boolean>;
     autoReset?: boolean;
     onReset?: () => void;
     ref?: React.Ref<FormRef>;
 };
-export function Form({ children, onSubmit, size = "lg", className, ref: externalRef, autoReset = true, onReset, ...props }: FormProps) {
+export function Form({ children, onSubmit, header, footer, columns = 1, classNames, labelLayout, className, ref: externalRef, autoReset = true, onReset, ...props }: FormProps) {
     const internalRef = React.useRef<HTMLFormElement>(null);
     const elementsRef = React.useRef<Map<string, Entry>>(new Map());
     const fieldsRef = React.useRef<Map<string, FieldApi>>(new Map());
@@ -227,10 +396,15 @@ export function Form({ children, onSubmit, size = "lg", className, ref: external
             await runAction(formData);
         });
     }, [runAction]);
-    const contextValue = React.useMemo(() => ({ isPending, register, unregister, registerField, unregisterField, formValues, setFormValues }), [isPending, register, unregister, registerField, unregisterField, formValues]);
+    const resolvedLabelLayout = labelLayout ?? "vertical";
+    const contextValue = React.useMemo(() => ({ isPending, register, unregister, registerField, unregisterField, formValues, setFormValues, labelLayout: resolvedLabelLayout }), [isPending, register, unregister, registerField, unregisterField, formValues, resolvedLabelLayout]);
     return (<FormContext.Provider value={contextValue}>
-      <form ref={internalRef} onSubmit={handleSubmit} noValidate data-size={size} className={className} {...props}>
-        {children}
+      <form ref={internalRef} onSubmit={handleSubmit} noValidate className={className} {...props}>
+        {header && <div data-form-header className={classNames?.header}>{header}</div>}
+        <div data-form-body data-form-columns={columns} className={classNames?.body} style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 20rem))` }}>
+          {children}
+        </div>
+        {footer && <div data-form-footer className={classNames?.footer}>{footer}</div>}
       </form>
     </FormContext.Provider>);
 }

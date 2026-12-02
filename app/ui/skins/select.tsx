@@ -1,8 +1,8 @@
 ﻿import { Select as SelectHeadless } from "@/ui";
 import type { SelectProps } from "@/ui";
 import { cn, mergeSlots } from "../utils/cn";
-import { fieldChromeClasses } from "./field";
-import { listOptionHoverClasses } from "./list";
+import { fieldChromeClasses } from "./form";
+import { listBoxOptionHoverClasses } from "./listbox";
 
 export type SelectVariant = "default" | "cell";
 
@@ -54,7 +54,7 @@ const emptyClasses = "px-3 py-2 text-sm leading-5 text-foreground";
 const optionBaseClasses = "flex h-control items-center cursor-pointer select-none px-3 text-sm leading-5";
 const optionStateClasses = "data-[selected=true]:font-strong";
 
-const optionClasses = cn(optionBaseClasses, listOptionHoverClasses, optionStateClasses);
+const optionClasses = cn(optionBaseClasses, listBoxOptionHoverClasses, optionStateClasses);
 
 const defaultSlots = {
   trigger: triggerClasses,
@@ -78,7 +78,7 @@ const cellSlots = {
 
 export const selectClasses = defaultSlots;
 
-export function Select({ className, classNames, label, disabled, ...props }: SelectProps & { "data-variant"?: SelectVariant }) {
+export function Select({ className, classNames, label, disabled, labelLayout, ...props }: SelectProps & { "data-variant"?: SelectVariant }) {
   const isCell = props["data-variant"] === "cell";
   const slots = isCell ? cellSlots : defaultSlots;
   const trigger = disabled
@@ -89,6 +89,7 @@ export function Select({ className, classNames, label, disabled, ...props }: Sel
       {...props}
       fieldClassNames={fieldChromeClasses}
       disabled={disabled}
+      labelLayout={isCell && labelLayout === undefined ? "cell" : labelLayout}
       className={cn(trigger, className)}
       label={label !== null && label !== undefined ? <span className={isCell ? cellTriggerLabelClasses : undefined}>{label}</span> : undefined}
       classNames={mergeSlots(slots, classNames)}

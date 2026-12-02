@@ -3,7 +3,7 @@ import type { ComboboxProps } from "@/ui";
 import { cn, mergeSlots } from "../utils/cn";
 import { pickerClasses } from "./picker";
 import { fieldGroupClasses, fieldGroupDisabledClasses } from "./input";
-import { listClasses, listViewportClasses } from "./list";
+import { listBoxClasses, listBoxViewportClasses } from "./listbox";
 
 const rootLayoutClasses = "relative";
 
@@ -26,7 +26,7 @@ const leadingClasses = "inline-flex w-control shrink-0 self-stretch items-center
 const trailingClasses =
   "pointer-events-none absolute inset-y-0 right-0 inline-flex w-control items-center justify-center";
 
-const viewportInPanel = cn(listViewportClasses, "max-h-64 border-0");
+const viewportInPanel = cn(listBoxViewportClasses, "max-h-64 border-0");
 
 const rootClasses = cn(fieldGroupClasses, rootLayoutClasses);
 const rootDisabledClasses = cn(fieldGroupDisabledClasses, rootLayoutClasses);
@@ -46,8 +46,8 @@ export function Combobox({ className, classNames, disabled, ...props }: Combobox
         input: cn(inputClassesByState(disabled), classNames?.input),
         trailing: cn(trailingClasses, classNames?.trailing),
         panel: cn(pickerClasses.content, classNames?.panel),
-        item: cn(listClasses.item, classNames?.item ?? classNames?.list?.item),
-        list: mergeSlots({ ...listClasses, viewport: viewportInPanel }, classNames?.list),
+        item: cn(listBoxClasses.item, classNames?.item ?? classNames?.list?.item),
+        list: mergeSlots({ ...listBoxClasses, viewport: viewportInPanel }, classNames?.list),
       }}
     />
   );

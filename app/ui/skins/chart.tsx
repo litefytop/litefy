@@ -6,11 +6,19 @@ import { chartLegendClasses, chartLegendPartClasses } from "./chart-legend";
 
 const rootClasses = "group/chart w-full min-w-0";
 
+const toolbarClasses = "flex items-center justify-end gap-1 mb-1";
+
+const toolbarButtonClasses =
+  "flex h-7 w-7 items-center justify-center rounded-md border border-border text-foreground " +
+  "cursor-pointer hover:bg-hover aria-pressed:bg-primary aria-pressed:text-primary-fg " +
+  "aria-pressed:hover:bg-primary-hover";
+
 const bodyClasses = "relative mt-2 mb-2";
 
 const canvasWrapClasses = "w-full";
 
-const canvasClasses = "w-full cursor-crosshair touch-none select-none";
+const canvasClasses =
+  "w-full cursor-crosshair touch-none select-none data-[mode=pan]:cursor-grab";
 
 const tooltipClasses =
   "pointer-events-none absolute top-0 left-0 hidden rounded-xl border-frame border-border bg-accent " +
@@ -24,27 +32,30 @@ const tooltipSwatchClasses = "w-2.5 h-0.5 rounded-sm border-control border-borde
 
 const tooltipValueClasses = "ml-auto font-strong tabular-nums";
 
-const hintClasses = "invisible group-hover/chart:visible group-focus-within/chart:visible mt-1 text-center text-xs text-foreground";
+const framedClasses =
+  "rounded-lg bg-accent text-accent-fg border-frame border-border shadow-block p-3";
 
-const defaultHint = "Drag to zoom · double-click to reset";
+export interface ChartSkinProps extends ChartProps {
+  framed?: boolean;
+}
 
-export function Chart({ className, classNames, zoomHint, ...props }: ChartProps) {
-  const hint =
-    zoomHint === undefined ? (
-      <p className={hintClasses}>{defaultHint}</p>
-    ) : typeof zoomHint === "string" && zoomHint ? (
-      <p className={hintClasses}>{zoomHint}</p>
-    ) : (
-      zoomHint
-    );
+export function Chart({
+  className,
+  classNames,
+  disableToolbar = false,
+  framed = false,
+  ...props
+}: ChartSkinProps) {
   return (
     <ChartHeadless
       {...props}
-      zoomHint={hint}
-      className={cn(rootClasses, className)}
+      disableToolbar={disableToolbar}
+      className={cn(rootClasses, framed && framedClasses, className)}
       classNames={{
         ...mergeSlots(
           {
+            toolbar: toolbarClasses,
+            toolbarButton: toolbarButtonClasses,
             body: bodyClasses,
             canvasWrap: canvasWrapClasses,
             canvas: canvasClasses,

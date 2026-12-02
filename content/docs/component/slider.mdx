@@ -19,17 +19,13 @@ A slider simulated with divs: label, track and value on one row, value text alwa
 
 `data-variant="cell"` switches to the cell form: a thick track with the label and value embedded, a thin vertical bar at the end of the fill as the indicator, and pressing anywhere on the row starts dragging.
 
-<ComponentPreview
-  name="slider-variants"
-/>
+<ComparePreview names={["slider-basic", "slider-cell"]} labels={["Default", "Cell"]} />
 
 ### Vertical
 
 `orientation="vertical"` switches to vertical: the vertical form does not render `label` and shows only the value; name it with `aria-label` and pair it with an external icon.
 
-<ComponentPreview
-  name="slider-vertical"
-/>
+<ComparePreview names={["slider-basic", "slider-vertical"]} labels={["Horizontal", "Vertical"]} />
 
 ### Disabled
 
@@ -61,6 +57,7 @@ A simulated slider built from the parts below, encapsulating all state and inter
 | `data-variant` | `'default' \| 'cell'`                                | Visual variant; `cell` is the cell form with a full-row (full-column when vertical) track, a transparent thumb with an `::after` thin vertical bar marker, and the label and value embedded bare inline, defaults to `'default'` |
 | `label`        | `React.ReactNode`                                    | Visible label associated with the slider via `aria-labelledby`; the default variant renders it beside the start of the track, the cell variant embeds it at the start of the track; vertical does not render `label`, use `aria-label` for naming instead |
 | `hideValue`    | `boolean`                                            | Toggle prop, off by default (value text shown); hides the value text when enabled, defaults to `false`                                                                    |
+| `hideIndicator` | `boolean`                                           | Hides the thin bar marker at the end of the fill on the cell variant, only applies with `data-variant="cell"`; position is then judged from the value text while the semantic value stays on `aria-valuenow`, defaults to `false` |
 | `id`           | `string`                                             | The slider's id, the target of the label's `htmlFor`, defaults to auto-generated                                                                                          |
 | `aria-label`   | `string`                                             | Accessible label when there is no visible label; mutually exclusive with `label`                                                                                          |
 | `className`    | `string`                                             | Custom class for the root                                                                                                                                                 |

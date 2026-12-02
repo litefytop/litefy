@@ -1,9 +1,10 @@
 "use client";
 import * as React from "react";
 import { computeYDomain, dataWindow, decimate, minPositiveDelta, nearestIndex, niceTicks, niceTimeTicks, scaleLinear, seriesPoints, } from "../utils/chart-kit";
-import { computePlotRect, drawAxes, drawBars, drawCrosshair, drawLineSeries, drawSelection, drawXAxisLabels, drawYAxisGrid, readThemeColor, type BarSeriesPaint, type PlotFrame, } from "../utils/chart-paint";
+import { computePlotRect, drawAxes, drawBars, drawCrosshair, drawLineSeries, drawSelection, drawXAxisLabels, drawYAxisGrid, readFaceColor, readThemeColor, type BarSeriesPaint, type PlotFrame, } from "../utils/chart-paint";
 import { useChartPalette } from "../utils/use-chart-palette";
 import { ChartLegend, type ChartLegendClassNames } from "./chart-legend";
+import { Minus, MoveHorizontal, Plus, RotateCcw } from "./icons";
 export type ChartData = [
     number[],
     ...number[][]
@@ -19,6 +20,8 @@ export interface ChartSeriesConfig {
 }
 export interface ChartClassNames {
     legend?: ChartLegendClassNames;
+    toolbar?: string;
+    toolbarButton?: string;
     body?: string;
     canvasWrap?: string;
     canvas?: string;
@@ -33,7 +36,7 @@ export interface ChartProps {
     series: ChartSeriesConfig[];
     height?: number;
     time?: boolean;
-    zoomHint?: React.ReactNode;
+    disableToolbar?: boolean;
     legendPlacement?: "top" | "bottom";
     label?: string;
     className?: string;
@@ -64,7 +67,7 @@ interface ChartScene {
     height: number;
     dpr: number;
 }
-export function Chart({ data, series: configs, height = 240, time = true, zoomHint, legendPlacement = "bottom", label, className, classNames, onReady, }: ChartProps) {
+export function Chart({ data, series: configs, height = 240, time = true, disableToolbar = false, legendPlacement = "bottom", label, className, classNames, onReady, }: ChartProps) {
     const wrapRef = React.useRef<HTMLDivElement>(null);
     const containerRef = React.useRef<HTMLDivElement>(null);
     const canvasRef = React.useRef<HTMLCanvasElement>(null);
@@ -82,9 +85,16 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
         xMax: number;
     } | null>(null);
     const hoverRef = React.useRef(-1);
+    const [mode, setMode] = React.useState<"zoom" | "pan">("zoom");
+    const modeRef = React.useRef<"zoom" | "pan">("zoom");
     const dragRef = React.useRef<{
         startPx: number;
         endPx: number;
+    } | null>(null);
+    const panRef = React.useRef<{
+        startPx: number;
+        xMin: number;
+        xMax: number;
     } | null>(null);
     const metricsRef = React.useRef<PlotFrame | null>(null);
     const sceneRef = React.useRef<ChartScene | null>(null);
@@ -98,6 +108,9 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
         paletteRef.current = palette;
         onReadyRef.current = onReady;
     });
+    React.useEffect(() => {
+        modeRef.current = mode;
+    }, [mode]);
     const hideTooltip = () => {
         const tooltip = tooltipRef.current;
         if (tooltip)
@@ -347,7 +360,7 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
                 fillAlpha: translucentFill ? 0.18 : 1,
             });
         }
-        const background = probe("--background", "#ffffff");
+        const background = readFaceColor(wrapRef.current);
         const primary = probe("--primary", "#2563eb");
         sceneRef.current = {
             frame,
@@ -398,6 +411,73 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
         const xValue = metrics.xMin + ((px - metrics.left) / metrics.plotWidth) * (metrics.xMax - metrics.xMin);
         return Math.min(Math.max(nearestIndex(dataRef.current[0], xValue), metrics.i0), metrics.i1);
     };
+    const fullDomain = () => {
+        const xs = dataRef.current[0];
+        const total = xs.length;
+        if (total === 0)
+            return {
+                xMin: 0,
+                xMax: 1,
+            };
+        let xMin = xs[0];
+        let xMax = xs[total - 1];
+        if (!time) {
+            xMin -= 0.5;
+            xMax += 0.5;
+        }
+        if (xMax <= xMin)
+            xMax = xMin + 1;
+        return { xMin, xMax };
+    };
+    const clearHover = () => {
+        hoverRef.current = -1;
+        hideTooltip();
+    };
+    const zoomBy = (factor: number) => {
+        const full = fullDomain();
+        const view = viewRef.current ?? full;
+        const center = (view.xMin + view.xMax) / 2;
+        let span = (view.xMax - view.xMin) * factor;
+        if (factor < 1) {
+            const xs = dataRef.current[0];
+            const minDelta = xs.length > 1 ? minPositiveDelta(xs, 0, xs.length - 1) : Infinity;
+            span = Math.max(span, Number.isFinite(minDelta) ? minDelta : 1e-9);
+        }
+        if (span >= full.xMax - full.xMin) {
+            viewRef.current = null;
+        }
+        else {
+            let xMin = center - span / 2;
+            let xMax = center + span / 2;
+            if (xMin < full.xMin) {
+                xMin = full.xMin;
+                xMax = xMin + span;
+            }
+            if (xMax > full.xMax) {
+                xMax = full.xMax;
+                xMin = xMax - span;
+            }
+            viewRef.current = { xMin, xMax };
+        }
+        clearHover();
+        drawRef.current();
+    };
+    const resetView = () => {
+        const changed = viewRef.current !== null;
+        viewRef.current = null;
+        clearHover();
+        drawRef.current(!changed);
+    };
+    const clearDragState = () => {
+        cancelMove();
+        dragRef.current = null;
+        panRef.current = null;
+    };
+    const togglePan = () => {
+        clearDragState();
+        drawRef.current(true);
+        setMode((m) => (m === "pan" ? "zoom" : "pan"));
+    };
     const moveRef = React.useRef<{ px: number; py: number } | null>(null);
     const moveFrameRef = React.useRef(0);
     const flushMove = () => {
@@ -407,6 +487,28 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
         if (!move || !metrics)
             return;
         const { px, py } = move;
+        const metrics2 = metrics;
+        const pan = panRef.current;
+        if (pan) {
+            const full = fullDomain();
+            const span = pan.xMax - pan.xMin;
+            const delta = ((px - pan.startPx) / metrics2.plotWidth) * span;
+            let xMin = pan.xMin - delta;
+            let xMax = pan.xMax - delta;
+            if (xMin < full.xMin) {
+                xMin = full.xMin;
+                xMax = xMin + span;
+            }
+            if (xMax > full.xMax) {
+                xMax = full.xMax;
+                xMin = xMax - span;
+            }
+            viewRef.current = { xMin, xMax };
+            hoverRef.current = -1;
+            hideTooltip();
+            drawRef.current();
+            return;
+        }
         const drag = dragRef.current;
         if (drag) {
             drag.endPx = Math.min(Math.max(px, metrics.left), metrics.left + metrics.plotWidth);
@@ -443,7 +545,7 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
             moveFrameRef.current = requestAnimationFrame(flushMove);
     };
     const handlePointerLeave = () => {
-        if (dragRef.current)
+        if (dragRef.current || panRef.current)
             return;
         cancelMove();
         if (hoverRef.current !== -1) {
@@ -463,8 +565,14 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
         const py = e.clientY - rect.top;
         if (px < metrics.left || px > metrics.left + metrics.plotWidth)
             return;
-        dragRef.current = { startPx: px, endPx: px };
         e.currentTarget.setPointerCapture(e.pointerId);
+        if (modeRef.current === "pan") {
+            const view = viewRef.current ?? fullDomain();
+            panRef.current = { startPx: px, xMin: view.xMin, xMax: view.xMax };
+        }
+        else {
+            dragRef.current = { startPx: px, endPx: px };
+        }
         const idx = pickAt(px, py);
         if (idx >= 0) {
             hoverRef.current = idx;
@@ -475,17 +583,43 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
     const lastTapRef = React.useRef<{ t: number; px: number; py: number } | null>(null);
     const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
         const drag = dragRef.current;
-        if (!drag)
+        const pan = panRef.current;
+        if (!drag && !pan)
             return;
         cancelMove();
         dragRef.current = null;
+        panRef.current = null;
         e.currentTarget.releasePointerCapture(e.pointerId);
         const rect = e.currentTarget.getBoundingClientRect();
         const px = e.clientX - rect.left;
         const py = e.clientY - rect.top;
         const metrics = metricsRef.current;
         let viewChanged = false;
-        if (metrics && Math.abs(drag.endPx - drag.startPx) > 8) {
+        if (pan) {
+            if (metrics && Math.abs(px - pan.startPx) > 8) {
+                viewChanged = true;
+                hoverRef.current = -1;
+                hideTooltip();
+                lastTapRef.current = null;
+            }
+            else {
+                const now = performance.now();
+                const last = lastTapRef.current;
+                if (last && now - last.t < 350 && Math.abs(px - last.px) < 12 && Math.abs(py - last.py) < 12) {
+                    viewChanged = viewRef.current !== null;
+                    viewRef.current = null;
+                    hoverRef.current = -1;
+                    hideTooltip();
+                    lastTapRef.current = null;
+                }
+                else {
+                    lastTapRef.current = { t: now, px, py };
+                }
+            }
+            drawRef.current(!viewChanged);
+            return;
+        }
+        if (drag && metrics && Math.abs(drag.endPx - drag.startPx) > 8) {
             const toValue = (x: number) => metrics.xMin + ((x - metrics.left) / metrics.plotWidth) * (metrics.xMax - metrics.xMin);
             const a = toValue(drag.startPx);
             const b = toValue(drag.endPx);
@@ -514,6 +648,7 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
     const handlePointerCancel = () => {
         cancelMove();
         dragRef.current = null;
+        panRef.current = null;
         hoverRef.current = -1;
         hideTooltip();
         lastTapRef.current = null;
@@ -521,6 +656,8 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
     };
     const handleDoubleClick = () => {
         cancelMove();
+        dragRef.current = null;
+        panRef.current = null;
         const viewChanged = viewRef.current !== null;
         viewRef.current = null;
         hoverRef.current = -1;
@@ -561,19 +698,30 @@ export function Chart({ data, series: configs, height = 240, time = true, zoomHi
                 next.add(i);
             return next;
         })}/>);
-    const hint = zoomHint ? zoomHint : null;
     const chartLabel = label ?? (configs.map((config) => config.label).filter(Boolean).join(", ") || "Chart");
+    const toolbar = disableToolbar ? null : (<div className={classNames?.toolbar}>
+      <button type="button" aria-label="Zoom in" className={classNames?.toolbarButton} onClick={() => zoomBy(0.5)}>
+        <Plus/>
+      </button>
+      <button type="button" aria-label="Zoom out" className={classNames?.toolbarButton} onClick={() => zoomBy(2)}>
+        <Minus/>
+      </button>
+      <button type="button" aria-label="Pan" aria-pressed={mode === "pan"} className={classNames?.toolbarButton} onClick={togglePan}>
+        <MoveHorizontal/>
+      </button>
+      <button type="button" aria-label="Reset zoom" className={classNames?.toolbarButton} onClick={resetView}>
+        <RotateCcw/>
+      </button>
+    </div>);
     return (<div className={className}>
+      {toolbar}
       {legendPlacement === "top" && legend}
       <div ref={wrapRef} className={classNames?.body}>
         <div ref={containerRef} className={classNames?.canvasWrap}>
-          <canvas ref={canvasRef} role="img" aria-label={chartLabel} className={classNames?.canvas} onPointerMove={handlePointerMove} onPointerLeave={handlePointerLeave} onPointerDown={handlePointerDown} onPointerUp={handlePointerUp} onPointerCancel={handlePointerCancel} onDoubleClick={handleDoubleClick}/>
+          <canvas ref={canvasRef} role="img" aria-label={chartLabel} data-mode={mode} className={classNames?.canvas} onPointerMove={handlePointerMove} onPointerLeave={handlePointerLeave} onPointerDown={handlePointerDown} onPointerUp={handlePointerUp} onPointerCancel={handlePointerCancel} onDoubleClick={handleDoubleClick}/>
         </div>
         <div ref={tooltipRef} className={classNames?.tooltip}/>
       </div>
-      {legendPlacement === "top" ? hint : (<>
-          {legend}
-          {hint}
-        </>)}
+      {legendPlacement !== "top" && legend}
     </div>);
 }

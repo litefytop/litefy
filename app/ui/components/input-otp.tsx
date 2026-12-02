@@ -24,6 +24,7 @@ export interface InputOtpProps {
     value?: string;
     defaultValue?: string;
     onValueChange?: (value: string) => void;
+    onComplete?: (value: string) => void;
     disabled?: boolean;
     invalid?: boolean;
     mask?: boolean;
@@ -34,13 +35,20 @@ export interface InputOtpProps {
     classNames?: InputOtpClassNames;
     styles?: InputOtpStyles;
 }
-export function InputOtp({ length = 6, value, defaultValue = "", onValueChange, disabled = false, invalid, mask = false, name, "aria-label": ariaLabel, className, style, classNames, styles, }: InputOtpProps) {
+export function InputOtp({ length = 6, value, defaultValue = "", onValueChange, onComplete, disabled = false, invalid, mask = false, name, "aria-label": ariaLabel, className, style, classNames, styles, }: InputOtpProps) {
     const inputsRef = React.useRef<(HTMLInputElement | null)[]>([]);
     const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue);
     const isControlled = value !== undefined;
     const currentValue = (isControlled ? value : uncontrolledValue) ?? "";
     const chars = Array.from({ length }, (_, i) => currentValue[i] ?? "");
     const slots = chars.map((char, id) => ({ id, char }));
+    const completeRef = React.useRef(currentValue.length === length);
+    React.useEffect(() => {
+        const complete = currentValue.length === length;
+        if (complete && !completeRef.current)
+            onComplete?.(currentValue);
+        completeRef.current = complete;
+    }, [currentValue, length, onComplete]);
     const setValue = (next: string) => {
         if (disabled) return;
         if (!isControlled)

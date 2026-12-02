@@ -23,6 +23,12 @@ description: 一次性验证码输入框，支持自动跳格、粘贴填充、�
   name="input-otp-mask"
 />
 
+### 输满回调
+
+`onComplete` 在值达到 `length` 位的瞬间回调一次并携带完整值，无需确认按钮。校验失败时清空值，下次补满会再次触发。
+
+<ComponentPreview name="input-otp-complete" />
+
 ### 禁用
 
 `disabled` 原生禁用全部格子，根元素标记 `aria-disabled`，输入、粘贴、焦点移动与指针处理停止。
@@ -45,6 +51,7 @@ description: 一次性验证码输入框，支持自动跳格、粘贴填充、�
 | `value`         | `string`                  | 当前值（受控）                                    |
 | `defaultValue`  | `string`                  | 初始值（非受控），默认 `""`                           |
 | `onValueChange` | `(value: string) => void` | 值变化时的回调                                    |
+| `onComplete`    | `(value: string) => void` | 值达到 `length` 位的瞬间回调一次，携带完整值              |
 | `disabled`      | `boolean`                 | 禁用所有格子，默认 `false`                          |
 | `invalid`       | `boolean`                 | 在容器设置 `data-invalid`，每个格子设置 `aria-invalid` |
 | `mask`          | `boolean`                 | 将格子渲染为密码输入，默认 `false`                      |

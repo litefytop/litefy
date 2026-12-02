@@ -4,7 +4,6 @@ import * as React from "react";
 import { AnimatedContent, Button } from "@/ui/skins";
 
 const DIRECTIONS = ["up", "down", "left", "right"] as const;
-const DURATIONS = ["sm", "md", "lg"] as const;
 
 export default function Demo() {
   const [round, setRound] = React.useState(0);
@@ -19,18 +18,6 @@ export default function Demo() {
             className="flex h-16 w-32 items-center justify-center rounded-lg border bg-surface text-surface-fg text-sm font-medium"
           >
             {direction}
-          </AnimatedContent>
-        ))}
-      </div>
-      <div className="flex flex-wrap items-center justify-center gap-4">
-        {DURATIONS.map((duration) => (
-          <AnimatedContent
-            key={`${duration}-${round}`}
-            duration={duration}
-            distance={32}
-            className="flex h-12 w-24 items-center justify-center rounded-md border bg-surface text-surface-fg text-xs font-medium"
-          >
-            {duration}
           </AnimatedContent>
         ))}
       </div>

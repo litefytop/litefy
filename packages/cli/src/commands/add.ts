@@ -10,8 +10,8 @@ import {
 import { writeBarrelIndex, writeSkinBarrelIndex } from "../utils/barrel";
 import { addSingle, styleInstall } from "./style";
 import { detectPackageManager, installDependencies } from "../utils/pm";
+import { fetchComponentVersion } from "../utils/changelog";
 import init from "../commands/init";
-import packageJson from "../../package.json";
 
 export interface AddOptions {
   overwrite?: boolean;
@@ -229,7 +229,11 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
   const skinsIndex = path.resolve(cwd, config.skins.path, "index.ts");
   await writeSkinBarrelIndex(skinsIndex, config.skins.installed);
 
-  if (changed) config.version = packageJson.version;
+  if (changed) {
+    const componentVersion = await fetchComponentVersion(registry);
+    if (componentVersion) config.version = componentVersion;
+    else logger.warn("Could not read the component version from the changelog — litefy.json keeps its previous version.");
+  }
   await fs.writeJson(configPath, config, { spaces: 2 });
 
   await installNpmDependencies(registry, processed, cwd, options);

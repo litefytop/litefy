@@ -4,8 +4,10 @@ import { cn, mergeSlots } from "../utils/cn";
 import { checkboxPartClasses } from "./checkbox";
 
 
-const rootClasses =
-  "@container w-full min-w-0 overflow-x-auto overflow-y-hidden " +
+const rootClasses = "w-full min-w-0";
+
+const frameClasses =
+  "@container overflow-x-auto overflow-y-hidden " +
   "border-frame border-border bg-accent text-accent-fg shadow-surface";
 
 const headClasses = "overflow-hidden";
@@ -59,7 +61,7 @@ const cellCollapseClasses = cn(
 const emptyClasses = "border-0 px-3 py-6 text-center text-foreground";
 
 const captionClasses =
-  "caption-top px-3 py-2 text-left text-sm leading-5 text-surface-fg";
+  "py-2 text-center text-sm leading-5 control-label text-foreground";
 
 export const tableRootClasses = rootClasses;
 
@@ -67,6 +69,7 @@ export const tableClasses = {
   table: baseClasses,
   col: "",
   caption: captionClasses,
+  frame: frameClasses,
   head: headClasses,
   body: bodyClasses,
   headRow: headRowClasses,

@@ -21,7 +21,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[36rem] w-full flex-col bg-background">
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 px-6 py-8">
+      <div className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 px-6 py-8">
         <h2 className="m-0 text-h3 font-strong">Projects</h2>
         <div className="flex flex-col">
           {projects.map((project) => (
@@ -39,7 +39,7 @@ export default function Demo() {
             </div>
           ))}
         </div>
-      </main>
+      </div>
 
       <Dialog open={target !== null} onOpenChange={(open) => { if (!open) setTarget(null); }} title="Delete project">
         <div className="flex flex-col gap-4">

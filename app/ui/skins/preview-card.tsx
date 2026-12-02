@@ -21,7 +21,7 @@ const triggerClasses =
 
 const imageClasses: ImageClassNames = {
   root: cn(imagePartClasses.root, "h-40 border-hair shadow-surface"),
-  image: "h-full w-full object-cover",
+  view: "h-full w-full object-cover",
 };
 
 const bodyClasses = "p-4";

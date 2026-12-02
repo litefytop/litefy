@@ -1,6 +1,6 @@
 ---
 title: List 列表
-description: 支持键盘导航、高亮、选中与滚动到底回调的滚动列表容器
+description: 带可选媒体槽位的静态内容列表——默认横排行式
 ---
 
 ## 安装
@@ -9,9 +9,17 @@ description: 支持键盘导航、高亮、选中与滚动到底回调的滚动�
 
 ## 用法
 
-由 `items` 驱动的滚动容器，行内容通过 `renderItem` 渲染，支持键盘导航。
+静态多项目标列表；可选槽位由 `List` 固定位置。
 
 <ComponentPreview name="list-basic" />
+
+### 垂直方向
+
+`orientation="vertical"` 切竖排，媒体通栏、条目纵向堆叠；配 `card` 每条独立卡面。
+
+<ComponentPreview name="list-vertical" />
+
+下载列表、文章列表、设置项用 `List`；选择器用 [ListBox](/zh/docs/component/listbox)，排序或批量选择用 [Table](/zh/docs/component/table)。
 
 ## API 参考
 
@@ -19,70 +27,41 @@ description: 支持键盘导航、高亮、选中与滚动到底回调的滚动�
 
 #### List
 
-支持滚动与键盘导航的列表；默认最大宽度 28rem。
+静态展示件：无选择、排序与 hover。
 
-| Prop                | Type                                                                | Description                                             |
-| ------------------- | ------------------------------------------------------------------- | ------------------------------------------------------- |
-| `items`             | `T[]`                                                               | 要渲染的数据数组                                                |
-| `renderItem`        | `(item: T, index: number) => ReactNode`                             | 行内容渲染函数                                                 |
-| `getKey`            | `(item: T, index: number) => Key`                                   | 行 key 提取函数；默认使用索引                                       |
-| `empty`             | `React.ReactNode`                                                   | `items` 为空时渲染的内容                                        |
-| `highlightIndex`    | `number \| null`                                                    | 受控高亮索引；省略时使用内部键盘导航                                      |
-| `onHighlightChange` | `(index: number \| null) => void`                                   | 高亮变化时触发                                                 |
-| `getGroup`          | `(item: T, index: number) => string`                                | 分组标签提取函数；仅当 `getGroup` 与 `renderGroupHeader` 同时提供时启用分组  |
-| `renderGroupHeader` | `(groupName: string) => ReactNode`                                  | 组标题渲染函数；仅当 `getGroup` 与 `renderGroupHeader` 同时提供时启用分组   |
-| `onSelect`          | `(item: T, index: number) => void`                                  | 点击行或键盘导航期间按下 `Enter` 确认时触发                              |
-| `onScrollBottom`    | `() => void`                                                        | 列表滚动到底部 16px 以内时触发，用于加载更多场景                             |
-| `onItemMouseMove`   | `(item: T, index: number) => void`                                  | 指针在行上移动时触发——把它接到 `setHighlightIndex` 可让 hover 与键盘共享同一高亮 |
-| `isItemDisabled`    | `(item: T, index: number) => boolean`                               | 逐项判断禁用；禁用行不响应点击或悬停，键盘高亮与选择也会跳过，默认所有项可用 |
-| `size`               | `"sm" \| "md" \| "lg" \| "xl"`                                                               | 外层滚动视口最大宽度依次为 20、24、28、32rem，默认 `"lg"`                    |
-| `ref`               | `React.Ref<HTMLDivElement>`                                                                   | 外层滚动视口 ref，例如用于把焦点移入列表                                   |
-| `className`         | `string`                                                                            | 外层滚动视口自定义类；默认 `w-full min-w-0`                              |
-| `style`             | `React.CSSProperties`                                                                   | 外层滚动视口内联样式                                                |
-| `classNames`        | `{ root?: string; viewport?: string; empty?: string; groups?: string; item?: SlotClassName; groupHeader?: string }` | `root` 控制内层 `ul` 或分组 `div`；`viewport` 控制外层滚动视口；`item` 接收 `({ disabled }) => string` |
-| `styles`            | `{ root?: React.CSSProperties; empty?: React.CSSProperties; groups?: React.CSSProperties; item?: React.CSSProperties; groupHeader?: React.CSSProperties }` | `root` 控制内层列表，`empty` 控制空态，`groups` 控制分组容器；`item` 与 `groupHeader` 控制行与组标题 |
+| 属性 | 类型 | 描述 |
+| --- | --- | --- |
+| `data` | `T[]` | 条目数据 **必填** |
+| `fields` | `ListField<T>[]` | 字段配置 **必填** |
+| `rowKey` | `(row: T) => string` | 条身份键；缺省回退下标 |
+| `orientation` | `"horizontal" \| "vertical" \| "auto"` | 默认 `horizontal`；`vertical` 竖排；`auto` 按 640px 容器宽度决定 |
+| `card` | `boolean` | 默认 `false`：共用一张容器；`true` 每条独立卡面 |
+| `media` | `(row: T) => React.ReactNode` | 可选媒体节点；位置与尺寸由 `List` 固定，替代文本由消费方提供 |
+| `meta` | `(row: T) => React.ReactNode` | 条头前的短标注 |
+| `heading` | `(row: T) => React.ReactNode` | 条头 accessor，覆盖 `primary`；命名避开原生 `title` 属性 |
+| `description` | `(row: T) => React.ReactNode` | 条头下 2–3 行摘要 |
+| `footer` | `(row: T) => React.ReactNode` | 补充说明，如阅读量 |
+| `time` | `(row: T) => React.ReactNode` | 最后一个槽位，对齐文本块末端 |
+| `empty` | `React.ReactNode` | 空态内容，默认 `"No data"` |
+| `loading` | `boolean` | 空态文案切为 Loading，默认 `false` |
+| `className` | `string` | 根 `ul` 的自定义类名 |
+| `classNames` | `item` / `media` / `content` / `meta` / `heading` / `description` / `body` / `field` / `fieldLabel` / `fieldValue` / `footer` / `time` / `empty` | 各部分自定义类名 |
+| `styles` | `{ root?, item? }` | 根与条目的内联样式 |
 
-禁用行使用 `bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`，不叠加透明度或灰度滤镜。
+#### ListField&lt;T&gt;
 
-行分隔由方案决定（组件不强制）；需要滚动边缘阴影时自行搭配 [ScrollShadow](/zh/docs/component/scroll-shadow)。
-
-#### Order
-
-- 有序列表变体：列表元素渲染为 `<ol>` 并发出 `data-ordered`，十进制编号由所加载的方案提供
-- 接受除分组 API（`getGroup` / `renderGroupHeader`）外的所有 `List` 属性；`ref` 类型为 `React.Ref<HTMLDivElement>`，指向外层滚动视口
-- 序号经 `::marker` 渲染，行须保持 `display: list-item`，改变行 display（如改 flex）会使序号消失；行内容布局应放在 `renderItem` 内部
-
-| Prop                | Type                                                                | Description                             |
-| ------------------- | ------------------------------------------------------------------- | --------------------------------------- |
-| `items`             | `T[]`                                                               | 要渲染的数据数组                                |
-| `renderItem`        | `(item: T, index: number) => ReactNode`                             | 行内容渲染函数                                 |
-| `getKey`            | `(item: T, index: number) => Key`                                   | 行 key 提取函数；默认使用索引                       |
-| `empty`             | `React.ReactNode`                                                   | `items` 为空时渲染的内容                        |
-| `highlightIndex`    | `number \| null`                                                    | 受控高亮索引；省略时使用内部键盘导航                      |
-| `onHighlightChange` | `(index: number \| null) => void`                                   | 高亮变化时触发                                 |
-| `onSelect`          | `(item: T, index: number) => void`                                  | 点击行或键盘导航期间按下 `Enter` 确认时触发              |
-| `onScrollBottom`    | `() => void`                                                        | 列表滚动到底部 16px 以内时触发，用于加载更多场景             |
-| `onItemMouseMove`   | `(item: T, index: number) => void`                                  | 指针在行上移动时触发                              |
-| `isItemDisabled`    | `(item: T, index: number) => boolean`                               | 逐项判断禁用，与 `List` 相同                    |
-| `size`               | `"sm" \| "md" \| "lg" \| "xl"`                                                               | 外层滚动视口最大宽度依次为 20、24、28、32rem，默认 `"lg"`                    |
-| `ref`               | `React.Ref<HTMLDivElement>`                                                                   | 外层滚动视口 ref                                                            |
-| `className`         | `string`                                                                            | 外层滚动视口自定义类；默认 `w-full min-w-0`                              |
-| `style`             | `React.CSSProperties`                                                                   | 外层滚动视口内联样式                                                |
-| `classNames`        | `{ root?: string; viewport?: string; empty?: string; item?: SlotClassName; groupHeader?: string }` | `root` 控制内层 `ol`；`viewport` 控制外层滚动视口；`item` 接收 `({ disabled }) => string`；`Order` 不使用 `groupHeader` |
-| `styles`            | `{ root?: React.CSSProperties; empty?: React.CSSProperties; item?: React.CSSProperties; groupHeader?: React.CSSProperties }` | `root` 控制内层 `ol`，`empty` 控制空态；`Order` 不使用 `groups` 与 `groupHeader` |
-
-## 键盘交互
-
-| Key | Description |
-| --- | --- |
-| `ArrowDown` | 高亮移动到下一项——无高亮时移到第一项；高亮项会自动滚动到可视区域 |
-| `ArrowUp` | 高亮移动到上一项——无高亮时移到最后一项；高亮项会自动滚动到可视区域 |
-| `Enter` / `Space` | 选中当前高亮项 |
+| 字段 | 类型 | 描述 |
+| --- | --- | --- |
+| `key` | `keyof T & string` | 展示的字段 **必填** |
+| `header` | `React.ReactNode` | 字段标签，默认 `key` |
+| `render` | `(row: T) => React.ReactNode` | 自定义取值渲染 |
+| `primary` | `boolean` | 首个标真的字段做条头并退出明细 |
+| `className` | `string` | 该字段行的自定义类名 |
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
-| `[data-highlighted]` | 位于每个条目上——键盘高亮落在该项上时存在 |
-| `[data-disabled]` | 位于禁用条目上——该行同时带 `aria-disabled="true"` |
-| `[data-ordered]` | 位于根元素上——列表有序时存在 |
+| `[data-layout]` | 根 `ul`、每个 `li` 与骨架自有槽位——`"row"` 或 `"card"`；`auto` 按 640px 解析 |
+| `[data-surface]` | 同样节点——`"group"`（共用容器）或 `"card"`（每条独立卡面） |
+| `[data-compact]` | 条目、`content`、`body` 与字段——横排且只有字段、无媒体与文本槽位时为 `"true"`：标题靠左、字段靠右同行。`card={false}` 的共用容器在所有模式下都以发丝线分隔条目 |

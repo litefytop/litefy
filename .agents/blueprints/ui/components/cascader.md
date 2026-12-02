@@ -6,7 +6,7 @@
 
 - 数据模型 `CascaderNode`（`value`/`label`/`children`），`tree` 为根级数组；`placeholder` 默认 `"Select your location"`，path 为空时渲染为触发钮
 - 状态：`openLevel`（当前展开层级，`null` 全关）、`path`（下钻节点路径）、`selected`（末级选中节点）
-- `levels = [tree, ...path 各节点 children]`，每级渲染一个 `PopoverContent`（依赖 ./popover）内嵌 `List`（依赖 ./list）：`getKey` 用 `node.value`、`onSelect` 走 `handleSelect`、`classNames.list` 透传
+- `levels = [tree, ...path 各节点 children]`，每级渲染一个 `PopoverContent`（依赖 ./popover）内嵌 `ListBox`（依赖 ./listbox）：`getKey` 用 `node.value`、`onSelect` 走 `handleSelect`、`classNames.list` 透传
 - `handleSelect`：有 `children` 则 `path` 追加该节点并 `openLevel = path.length + 1`（下一级）；叶子则置 `selected` 并关闭面板
 - `handleTriggerClick(i)`：`disabled` 时直接返回；否则 `path` 截断到 `i`、清空 `selected`、toggle `openLevel`（再点同层关闭）；`selected` 节点也可点击（索引 `path.length`）回到该级
 - `disabled` 组级禁用：根输出 `data-disabled` / `aria-disabled`，不挂 inert；全部触发钮原生禁用，handleTriggerClick 与 handleSelect 由 JS 阻断，panel 仅 `!disabled && openLevel === level` 时展开

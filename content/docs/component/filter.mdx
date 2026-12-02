@@ -1,0 +1,77 @@
+---
+title: Filter
+description: A trigger button plus a side drawer — clicking the trigger slides a filter panel out from the side; field configuration drives the conditions and produces a rule array that drives consumers' filtering
+---
+
+## Installation
+
+<Installation name="filter" />
+
+## Usage
+
+Filter is a "trigger button + side drawer": the trigger slides out a filter panel from the side, producing a rule array in real time for consumers like tables to filter with (see the templates).
+
+<ComponentPreview name="filter-basic" />
+
+`placement` decides which side the drawer slides out from — `left` by default, with `right` / `top` / `bottom` available; the panel is 20rem wide, has no title header, the panel content scrolls, and the bottom Close stays pinned to the bottom.
+
+### Advanced filter
+
+The advanced filter is a plain container at the bottom of the panel (no collapse animation) with an embedded combo filter — the panel conditions and the advanced filter share the same `FilterRule[]`, and edits in either place sync to the other; the trigger text and input placeholder come from `texts.advancedFilterText` (default `Advanced filter`), styled at the primary button tier. All field sections lay flat inside the panel; enum rows are plain-text full-width option rows (click to accumulate a multi-select; selected rows turn bold with a trailing check).
+
+### Disabled
+
+`disabled` disables the whole group: the trigger cannot open the drawer, and the panel's search box, enum rows, number and date controls are natively disabled and blocked by JavaScript, with the advanced filter disabled in sync.
+
+<ComponentPreview name="filter-disabled" />
+
+## API Reference
+
+### High-level Components
+
+Ready-to-use finished components.
+
+#### Filter
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `fields` | `FilterFieldConfig[]` | Field configuration; decides the panel's sections and controls |
+| `value` / `defaultValue` | `FilterRule[]` | Controlled / uncontrolled rule array, same contract as the combo filter and `filter-query`, defaults to `[]` |
+| `onChange` | `(rules: FilterRule[]) => void` | Returns the full rule array whenever any control or the advanced filter changes |
+| `searchField` | `string` | Virtual field name produced by the unified text search, defaults to `q`; cross-column matching semantics are interpreted by the consumer |
+| `placement` | `"left" \| "right" \| "top" \| "bottom"` | Drawer slide-out direction, defaults to `left`; size is fixed at `md` |
+| `disabled` | `boolean` | Group-level disable: the trigger cannot open the drawer, all panel controls and the advanced filter are disabled in sync, defaults to `false` |
+| `texts` | `FilterTexts` | Text contract (`triggerText` / `closeText` / `searchPlaceholder` / `searchLabel` / `advancedFilterText` / `minLabel` / `maxLabel` / `clearText`), English by default; replace it wholesale to switch languages |
+| `className` | `string` | Custom class name for the root container, merged with `classNames.root` |
+| `classNames` | `FilterClassNames` | Slot class names; `root` / `trigger` / `count` / `drawer` / `panel` / `footer` / `close` / `section` / `sectionTitle` / `titleIcon` / `option` / `advanced` are own nodes, while `search` / `numberRange` / `date` / `combobox` / `comboboxDialog` pass through to the embedded controls |
+| `styles` | `FilterStyles` | Inline styles for own-node slots |
+
+#### FilterFieldConfig
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `name` | `string` | Field name; becomes the rule's `field` |
+| `label` | `string` | Column name; shared by the section title and the combo filter candidates |
+| `type` | `"text" \| "enum" \| "number" \| "date"` | Field type; `text` does not get its own section and goes into the top search box |
+| `icon` | `React.ReactNode` | Section title icon; when omitted only the column name remains |
+| `options` | `{ label, value }[]` | Options for the enum section and the combo filter |
+| `min` / `max` | `number` | Input bounds for the number section, deciding how many digits the range inputs accept; `max` defaults to `99999` (5 digits) |
+
+#### Rules produced per control type
+
+| Type | Control | Rules |
+| --- | --- | --- |
+| `text` | Unified search box | `{ field: searchField, operator: "contains", value }` |
+| `enum` | Plain-text full-width option rows, click to accumulate, click again to cancel (multi-select; selected rows turn bold with a trailing check) | `{ field, operator: "is", value: string[] }` (matches if any hit); clearing all produces no rule |
+| `number` | Number range inputs (two 5-character-wide inputs joined by a `-`, with `Min` / `Max` placeholders) | Both values → `between`; a single value → `gte` / `lte` |
+| `date` | Date range (always a range; same start and end day means a single day; one side filled means "after" / "before") | Both values → `between`; one side → `after` / `before` |
+
+### Data Attributes
+
+| Attribute | Value | Description |
+| --- | --- | --- |
+| `data-disabled` | `true` | Group-level disabled marker on the root element |
+| `data-field` | Field name | Marker on section containers |
+| `data-type` | `text` / `enum` / `number` / `date` | Type marker on section containers |
+
+The trigger emits `aria-haspopup="dialog"` and `aria-expanded` to reflect the drawer's open state; enum rows are `aria-pressed` multi-select buttons that also emit `data-selected`; section titles link to enum groups via `aria-labelledby` with `id`; the number range inputs' `aria-label` comes from `texts.minLabel` / `texts.maxLabel`.

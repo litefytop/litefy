@@ -93,8 +93,8 @@ export function TemplatesDetail({ slug }: { slug: string }) {
       <div className="flex flex-col gap-1">
         <h1 className="m-0 text-h2 font-strong">{zh ? copy.title.zh : copy.title.en}</h1>
         <p className="m-0 text-sm font-field">{zh ? copy.desc.zh : copy.desc.en}</p>
-        <div className="flex flex-wrap items-center gap-2">
-          <code className="rounded-md border border-border bg-hover px-3 py-1.5 font-mono text-sm text-foreground">
+        <div className="flex items-center gap-2">
+          <code className="min-w-0 truncate whitespace-nowrap rounded-md border border-border bg-hover px-3 py-1.5 font-mono text-sm text-foreground">
             {pullCommand}
           </code>
           <Button
@@ -126,7 +126,7 @@ export function TemplatesDetail({ slug }: { slug: string }) {
             label: zh ? "预览" : "Preview",
             value: "preview",
             content: (
-              <div className="flex justify-center bg-background p-4">
+              <div className="flex justify-center bg-background">
                 <Suspense fallback={<GallerySkeleton />}>
                   <DemoFitBox fit="auto">
                     <LazyDemo Demo={Demo} />

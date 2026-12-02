@@ -4,7 +4,7 @@ import { Search } from "./icons";
 import { ButtonRoot } from "./button";
 import { Dialog, type DialogProps } from "./dialog";
 import { Input } from "./input";
-import { List } from "./list";
+import { ListBox } from "./listbox";
 import { useCombobox } from "../utils/use-combobox";
 import type { SlotClassName } from "../utils/cn";
 export type CommandItemConfig = {
@@ -226,7 +226,7 @@ export function CommandList({ empty, renderItem, className, classNames, styles, 
     const hasGroups = rows.some((row) => row.group !== null);
     const render = renderItem ?? ((item, state) => defaultRenderItem(item, state, classNames));
     return (<div {...props}>
-      <List id={listId} items={rows} getKey={(row, index) => row.item.value ?? index} getGroup={hasGroups ? (row) => row.group ?? "" : undefined} renderGroupHeader={hasGroups ? (group) => group : undefined} renderItem={(row, index) => render(row.item, {
+      <ListBox id={listId} items={rows} getKey={(row, index) => row.item.value ?? index} getGroup={hasGroups ? (row) => row.group ?? "" : undefined} renderGroupHeader={hasGroups ? (group) => group : undefined} renderItem={(row, index) => render(row.item, {
             highlighted: highlightIndex === index,
             disabled: Boolean(row.item.disabled),
         })} isItemDisabled={(row) => Boolean(row.item.disabled)} empty={empty ?? "No results"} highlightIndex={highlightIndex} onHighlightChange={setHighlightIndex} onSelect={selectRow} onItemMouseMove={(_, index) => {

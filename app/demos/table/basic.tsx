@@ -47,6 +47,7 @@ export default function Demo() {
   return (
     <div className="w-full items-center">
       <Table
+        caption="Sprint tasks"
         data={tasks}
         rowKey={(row) => row.title}
         columns={[

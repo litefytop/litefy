@@ -19,17 +19,13 @@ div 模拟的滑块，标签、轨道与值同行排布，值文本常显、可�
 
 `data-variant="cell"` 切换单元格形态：厚轨道内嵌标签与值，填充末端细竖条指示，整行按下即拖。
 
-<ComponentPreview
-  name="slider-variants"
-/>
+<ComparePreview names={["slider-basic", "slider-cell"]} labels={["默认", "Cell"]} />
 
 ### 垂直方向
 
 `orientation="vertical"` 切纵向：纵向不渲染 `label`、只显示 value，命名用 `aria-label` 配外部图标。
 
-<ComponentPreview
-  name="slider-vertical"
-/>
+<ComparePreview names={["slider-basic", "slider-vertical"]} labels={["横向", "纵向"]} />
 
 ### 禁用
 
@@ -61,6 +57,7 @@ div 模拟的滑块，标签、轨道与值同行排布，值文本常显、可�
 | `data-variant` | `'default' \| 'cell'`                                | 外观变体；`cell` 为整行（纵向整列）轨道、透明拇指配 `::after` 细竖条指示、标签与值裸排内嵌的单元格形态，默认 `'default'`                |
 | `label`        | `React.ReactNode`                                    | 可见标签，经 `aria-labelledby` 关联滑块；default 变体渲染于轨道始端一侧，cell 变体内嵌于轨道始端；纵向不渲染 `label`，命名改用 `aria-label` |
 | `hideValue`    | `boolean`                                            | 开关属性，默认关闭（值文本显示）；开启时隐藏值文本，默认 `false`                                                                      |
+| `hideIndicator` | `boolean`                                           | 隐藏 cell 变体填充末端的细竖条指示，仅 `data-variant="cell"` 生效；隐藏后位置由值文本判断，语义值仍由 `aria-valuenow` 承担，默认 `false`                                        |
 | `id`           | `string`                                             | 滑块的 id，标签 `htmlFor` 的关联目标，默认 自动生成                                                                         |
 | `aria-label`   | `string`                                             | 无可见标签时的无障碍标签；与 `label` 互斥                                                                                 |
 | `className`    | `string`                                             | 根节点自定义类                                                                                                   |

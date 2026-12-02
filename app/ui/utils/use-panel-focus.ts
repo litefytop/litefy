@@ -5,7 +5,7 @@ export interface UsePanelFocusOptions {
     panelRef: React.RefObject<HTMLElement | null>;
 }
 export function usePanelFocus({ open, panelRef }: UsePanelFocusOptions) {
-    return React.useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
+    return React.useCallback((e: React.KeyboardEvent<HTMLElement>) => {
         if (!open)
             return;
         if (e.key !== "ArrowDown" && e.key !== "ArrowUp")

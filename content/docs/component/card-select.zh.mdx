@@ -1,0 +1,108 @@
+---
+title: Card Select 卡片选择
+description: 卡片选择组件，标题与描述的选项卡片，单选与多选组经 mode 一个组件覆盖。
+---
+
+## 安装
+
+<Installation name="card-select" />
+
+## 用法
+
+可选中卡片，标题与描述由 `CardSelect` 渲染，支持受控/非受控。
+
+<ComponentPreview name="card-select-basic" />
+
+### 单选组
+
+`CardSelectGroup` 渲染单选卡片组，原生 radio 语义；选项共享 `name` 以启用方向键导航。
+
+<ComponentPreview name="card-select-group" />
+
+### 多选组
+
+`mode="multiple"` 切换为多选，checkbox 语义，值为 `string[]`。
+
+<ComponentPreview name="card-select-multiple" />
+
+### 隐藏指示器
+
+`indicator={false}` 隐藏指示器，选中态只由卡面高亮表达。
+
+<ComparePreview names={["card-select-group", "card-select-no-indicator"]} labels={["默认", "无指示器"]} />
+
+### 禁用
+
+组级与每个选项的 `disabled` 独立配置，按"任一为真"禁用卡片；input 原生禁用。
+
+<ComponentPreview name="card-select-disabled" />
+
+## API 参考
+
+### 封装组件
+
+开箱即用的成品组件。
+
+#### CardSelect
+
+| 属性              | 类型                                                                    | 描述                                          |
+| ----------------- | ----------------------------------------------------------------------- | --------------------------------------------- |
+| `label`           | `React.ReactNode`                                                       | 卡片标题，渲染在标题行                        |
+| `description`     | `React.ReactNode`                                                       | 卡片描述，渲染在标题下方，省略时只渲染标题    |
+| `checked`         | `boolean`                                                               | 受控选中状态                                  |
+| `defaultChecked`  | `boolean`                                                               | 默认选中状态（非受控）                        |
+| `onChange`        | `(e: React.ChangeEvent<HTMLInputElement>) => void`                      | 原生 change 回调                              |
+| `onCheckedChange` | `(checked: boolean) => void`                                            | 选中状态变化时的回调                          |
+| `indeterminate`   | `boolean`                                                               | 半选状态，指示器以减号图标表达，默认 `false`  |
+| `disabled`        | `boolean`                                                               | 禁用卡片，默认 `false`                        |
+| `className`       | `string`                                                                | 自定义类名，作用于卡片根                      |
+| `style`           | `React.CSSProperties`                                                   | 内联样式，作用于卡片根                        |
+| `classNames`      | `{ input?; indicator?; label?; icon?; content?; title?; description? }` | 隐藏 input、指示器、卡片根、对勾图标、内容容器、标题与描述的自定义类名 |
+| `styles`          | `{ indicator?; label?; content?; title?; description? }`                | 指示器、卡片根、内容容器、标题与描述的内联样式 |
+| `...props`        | `React.ComponentProps<"input">`                                         | 支持所有原生 input 属性（`type`、`className`、`value` 除外），如 `name`、`value`、`required` |
+
+#### CardSelectGroup
+
+| 属性            | 类型                                             | 描述                                       |
+| --------------- | ------------------------------------------------ | ------------------------------------------ |
+| `mode`          | `"single" \| "multiple"`                         | 选择语义，默认 `"single"`；multiple 切换为 `string[]` 值 |
+| `options`       | `CardSelectOptionConfig[]`                       | 选项数据数组                               |
+| `value`         | `string \| string[]`                             | 受控选中值——single 模式为 `string`，multiple 模式为 `string[]` |
+| `defaultValue`  | `string \| string[]`                             | 非受控模式下的默认选中值                   |
+| `onValueChange` | `(value: string) => void`                        | 选中值变化时的回调——仅 single 模式         |
+| `onChange`      | `(values: string[]) => void`                     | 选中值变化时的回调——仅 multiple 模式       |
+| `name`          | `string`                                         | 分组名称，应用到每个 input——single 模式下同时启用卡片间原生的方向键导航；缺省时每组自动生成唯一 name，仅在需要表单提交字段名时显式传入 |
+| `indicator`     | `boolean`                                        | 显示每张卡片的指示器，默认 `true`；`false` 隐藏 |
+| `disabled`      | `boolean`                                        | 禁用所有卡片，默认 `false`                 |
+| `label`         | `React.ReactNode`                                | 组标签，渲染在卡片上方，作为组的可访问名称 |
+| `className`     | `string`                                         | 自定义类名，作用于容器                     |
+| `classNames`    | `{ root?; groupLabel? }`                         | 容器与组标签的自定义类名                   |
+| `aria-label`    | `string`                                         | 组的无障碍标签，未传 `label` 时生效        |
+| `common`        | `{ classNames?; styles? }`                       | 统一应用到每个卡片的配置                   |
+
+#### CardSelectOptionConfig
+
+| 字段          | 类型                    | 描述                       |
+| ------------- | ----------------------- | -------------------------- |
+| `label`       | `React.ReactNode`       | 卡片标题                   |
+| `value`       | `string`                | 唯一标识值                 |
+| `description` | `React.ReactNode`       | 卡片描述，省略时只渲染标题 |
+| `disabled`    | `boolean`               | 禁用该卡片，默认 `false`   |
+| `classNames`  | `CardSelectClassNames`  | 每个卡片的零件类名，优先级高于 `common` |
+| `styles`      | `CardSelectStyles`      | 每个卡片的零件样式，优先级高于 `common` |
+
+## 键盘交互
+
+| Key | Description |
+| --- | --- |
+| `Tab` | single 模式下到达同 `name` 卡片组中选中的那一项，未选中时是第一项——原生单选组行为 |
+| `ArrowRight` / `ArrowDown` | single 模式下选中共享 `name` 的下一张卡片——原生，需共享 `name`；multiple 模式下将焦点移到下一张可用卡片，到末尾循环 |
+| `ArrowLeft` / `ArrowUp` | single 模式下选中共享 `name` 的上一张卡片——原生，需共享 `name`；multiple 模式下将焦点移到上一张可用卡片，到开头循环 |
+| `Space` | 勾选或切换当前聚焦的卡片——原生 |
+| `Enter` | multiple 模式下同样切换当前聚焦的卡片 |
+
+## 数据属性
+
+multiple 模式的指示器在选中或半选时携带 `data-selected`；single 模式的圆环经 `:has(:checked)` 从 input 取态。两种模式下卡片根的选中环均由皮肤经 `:has(:checked)` 读取内部 input。
+
+`CardSelectGroup` 根元素在 single 模式携带 `role="radiogroup"`，multiple 模式携带 `role="group"`；传 `label` 时经 `aria-labelledby` 关联组标签，否则用可选 `aria-label`。

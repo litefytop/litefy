@@ -2,7 +2,8 @@
 import type { MultiSelectProps } from "@/ui";
 import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
 import { fieldGroupBaseClasses, fieldGroupDisabledClasses, fieldGroupFaceClasses } from "./input";
-import { listOptionHoverClasses } from "./list";
+import { fieldChromeClasses } from "./form";
+import { listBoxOptionHoverClasses } from "./listbox";
 
 
 const triggerLayoutClasses = "min-h-field flex-wrap gap-1 px-2";
@@ -33,7 +34,7 @@ const optionLayoutClasses =
 const optionClasses = cn(
   optionLayoutClasses,
   "cursor-pointer text-foreground",
-  listOptionHoverClasses,
+  listBoxOptionHoverClasses,
   "data-[selected]:font-strong",
 );
 
@@ -58,6 +59,7 @@ export function MultiSelect({
     <MultiSelectHeadless
       {...props}
       disabled={disabled}
+      fieldClassNames={fieldChromeClasses}
       className={cn(triggerClassesByState(disabled), className)}
       classNames={mergeStateSlots(
         {

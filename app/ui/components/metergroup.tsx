@@ -89,6 +89,7 @@ export function MeterGroup({ value: items, min = 0, max: rawMax, classNames, sty
         {segments.map(({ item, index, pct }) => (<MeterSegment key={item.label} percent={pct} color={item.color ?? palette[index % palette.length]} tip={`${item.label} · ${Math.round(pct)}%`} className={classNames?.segment} tipClassName={classNames?.tip}/>))}
       </MeterTrack>
       <MeterLegend
+        className={classNames?.legend}
         items={items.map((item, index) => ({ label: item.label, percent: percent(item), color: item.color ?? palette[index % palette.length] }))}
         classNames={{ item: classNames?.legendItem, swatch: classNames?.swatch, label: classNames?.label, percent: classNames?.percent }}
       />

@@ -8,10 +8,19 @@ Cross-component defaults for generating UI with Litefy. Component docs cover the
 2. Pick either the finished component or its low-level parts, never both: do not put a component's own parts inside its children (Dialog has a built-in close button); no Tabs inside Tabs, no Drawer pretending to be a sidebar.
 3. Import paths: packaged components come from `@/ui/litefy/skins` (`data-variant` only works on skins — what `@/ui/litefy` exports is the unstyled skeleton); skeletons come from `@/ui/litefy/components`.
 4. When a link looks like a button, reference `buttonVariants` and add the differing classes on top; never nest a Button inside a Link (nested interactions).
-5. Cards are off by default: ordinary sections, forms, tables and helper text lay flat without card containers; hierarchy and grouping come from spacing and separators, not cards. Only three cases use cards — parallel entries grouped together (grid or list, each entry identical in structure, addable and removable, such as feature entries and result cards), standalone content blocks that need separation from the background (dashboard stats, summary highlights), and cards that are themselves clickable targets.
+5. Ordinary sections, forms, tables and helper text lay flat without card containers; hierarchy and grouping come from spacing and separators. Cards are for standalone content blocks that need separation from the background (dashboard stats, summary highlights), for cards that are themselves clickable targets, and for a catalog of objects the user browses one by one — an app store, a plugin directory, a download gallery — where each item carries an icon, a short label and its own action (install, download, open); those use a card grid.
 6. Cards come in static and clickable kinds: static cards get no hover, no pointer cursor and no hover motion; clickable cards use CardButton or `buttonVariants` — the motion belongs to the component, pages do not paste hover classes on their own.
 7. Static content (non-interactive) never gets hover.
 8. Icons come only from the project's chosen icon library components — no emoji as icons; no gradient buttons or decorative color blocks.
+
+## Container selection
+
+- Pick the container by the reading task, not by how the records look: scanning or comparing records uses `List`; `Table` needs a shared header, sorting or batch selection; a card grid fits a catalog of objects the user browses one at a time (icon + short label + own install/download/open action); `Card` on its own is for one record that has its own summary, image or click target, or a standalone block that needs separation from the background.
+- For static multi-record content — article lists, release/download asset lists, notification feeds, setting rows, feature lists — use `List` with `data` and `fields`. A GitHub-style release assets page (underlined file links + size + download count + time, one row per file) is a `List` case; make the primary field's `render` return an `<a className="underline underline-offset-4">`. `orientation` defaults to `horizontal` (thumbnail beside a stacked text block); `"vertical"` stacks, `"auto"` follows container width. `card` gives every entry its own card face; leave it off to keep all entries in one white container. For richer rows fill the optional `media` / `meta` / `heading` / `description` / `footer` / `time` accessors — `heading` (not `title`) is the heading slot and `time` ends the row. `List` fixes their positions in every mode — never hand-write a thumbnail column, a row wrapper or a card grid.
+- For a catalog of objects — each entry an image tile on a dominant-color backdrop, a short name and its own action — use a responsive card grid: `Card` cells with the grid written as Tailwind classes (`grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4`); the backdrop color is computed from the image with a small canvas hook, and the action is an outline chip wrapping a text button (`chipBase` + `chipVariants.outline`). Pull `templates/app-gallery` and copy it rather than inventing the cell layout. This is a different reading task from a record list; it is not a `List` case even when the entries are downloadable.
+- `ListBox` is the keyboard selection list used inside pickers (Select, Combobox, Command, Cascader). It has `role="listbox"`, highlighted options and `onSelect`; never use it to lay out static content, and never call the static content list a `ListBox`.
+- Before rendering a multi-item block, check four things: field count per item, lines per item, whether rows must be compared across a shared header, and whether each item has its own icon + action. When the fields and lines are few, there is no shared-header comparison and the item is a self-contained object with its own action, use a card grid; when the action is absent and rows are scanned as text, use `List`.
+- Do not reach for `Table` without a comparison task. Do not hand-write a list with `<ul>` when the `List` component is installed. Do not force a catalog of icon+action objects into `List`.
 
 ## Variants and States
 
@@ -24,27 +33,34 @@ Cross-component defaults for generating UI with Litefy. Component docs cover the
 15. Paired states: changing the background color must pair with the text color — `hover:bg-hover` always comes with `hover:text-hover-fg`.
 16. Semantic colors only express state — never decoration, never hierarchy.
 
+## Choice Controls and Space
+
+17. Match the choice control to the option count: exactly 2 exclusive options use Switch or a single icon Button that flips state (e.g. theme inversion); 3 options use Segment or Toggle; 4-6 exclusive options use Radio (Checkbox when multi-select); more use Select.
+18. The count rule yields to space: when space is ample (a settings page, a wide panel) render the controls directly — do not wrap them in a picker for its own sake.
+19. In space-constrained homes (topbar, sidebar, mobile) a cluster of settings — e.g. an appearance panel holding mode, motion and color — collapses into one Dropdown Menu entry instead of spreading across the bar as separate options; judge space from the layout context in code: the breakpoints in use and how many items the bar already carries.
+20. Color choice inside such a panel uses ColorSwatch, not a Select listing color names.
+
 ## Field Label Layouts
 
-17. vertical (default): normal forms — the page holds only form components and height is sufficient.
-18. horizontal: height-constrained layouts always use horizontal — the classic layout with a query form above a table, preventing the form from growing tall enough to push content out of the viewport.
-19. When the query form sits alone in a modal layer, it degrades to a normal form and vertical is allowed.
-20. cell: list structures use cell — mobile menu lists, single-line and width-constrained, where the label sits with the value.
-21. NumberField's `cell` is an inline stepper (no label slot) for compact quantity selection on cards and list rows.
+21. vertical (default): normal forms — the page holds only form components and height is sufficient.
+22. horizontal: height-constrained layouts always use horizontal — the classic layout with a query form above a table, preventing the form from growing tall enough to push content out of the viewport.
+23. When the query form sits alone in a modal layer, it degrades to a normal form and vertical is allowed.
+24. cell: list structures use cell — mobile menu lists, single-line and width-constrained, where the label sits with the value.
+25. NumberField's `cell` is an inline stepper (no label slot) for compact quantity selection on cards and list rows.
 
 The field mode and the mechanics of the three label layouts are documented in [Input](https://litefy.top/en/docs/component/input).
 
 ## Tokens and Customization
 
-22. Semantic tokens only (`bg-background`, `text-primary`, etc.) — never literal color values; the concrete values live in the chosen scheme's design.md.
-23. The focus ring uses the scheme's `focus-visible:focus-ring` — never hand-written ring styles.
-24. Interactive elements keep a 44px hit area (`min-h-control` and its family) — never shrink it.
-25. Customize only through explicit channels: props, `className`, `classNames.<slot>`; override width only when changing a semantic default, never re-stating defaults; control width and height are fixed — content-driven adaptive sizing is forbidden.
-26. Spacing uses Tailwind numeric classes (`gap-4`, `p-4`) — no custom spacing values; spacing inside a group must be smaller than spacing between groups.
+26. Semantic tokens only (`bg-background`, `text-primary`, etc.) — never literal color values; the concrete values live in the chosen scheme's design.md.
+27. The focus ring uses the scheme's `focus-visible:focus-ring` — never hand-written ring styles.
+28. Interactive elements keep a 44px hit area (`min-h-control` and its family) — never shrink it.
+29. Customize only through explicit channels: props, `className`, `classNames.<slot>`; override width only when changing a semantic default, never re-stating defaults; control width and height are fixed — content-driven adaptive sizing is forbidden.
+30. Spacing uses Tailwind numeric classes (`gap-4`, `p-4`) — no custom spacing values; spacing inside a group must be smaller than spacing between groups.
 
 ## Accessibility
 
-27. Icon-only controls must carry an `aria-label`; visible text belongs in the accessible name.
-28. The components already guarantee keyboard paths, contrast and hit-area floors — consumers must not break them: never strip the focus style with a bare `outline-none`.
+31. Icon-only controls must carry an `aria-label`; visible text belongs in the accessible name.
+32. The components already guarantee keyboard paths, contrast and hit-area floors — consumers must not break them: never strip the focus style with a bare `outline-none`.
 
-Ready-made compositions for common scenarios (theme toggle, data table, settings, confirm delete, login) live in [Templates](https://litefy.top/en/docs/templates) — start from a template, then check it against the clauses above.
+Ready-made compositions for common scenarios (theme toggle, data table, settings, confirm delete, login, article list, release assets, app gallery) live in [Templates](https://litefy.top/en/docs/templates) — start from a template, then check it against the clauses above. For a static record list, pull `npx litefy@latest add templates/article-list` (thumbnail, summary and metadata through the `media` / `meta` / `heading` / `description` / `footer` / `time` slots) and copy its `List` usage; for a GitHub Releases page, pull `npx litefy@latest add templates/download-list` (collapsible Assets panel over divider-separated `List` rows with underlined file links, sha256 and a reactions row). For a catalog of installable objects, pull `npx litefy@latest add templates/app-gallery` and copy its card grid.

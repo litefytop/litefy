@@ -168,14 +168,14 @@ function WallCard({
   return (
     <div
       ref={ref}
-      className="rounded-lg border bg-background shadow-base transition-shadow hover:shadow-elevated"
+      className="relative group rounded-lg border bg-background shadow-base transition-shadow hover:shadow-elevated"
     >
       <Link
         to={toSchemeHref(pathname, item.href(locale))}
-        className="group flex items-center justify-between rounded-t-[inherit] px-4 py-2 border-b text-sm font-medium transition-colors hover:bg-hover hover:text-hover-fg"
+        className="flex items-center justify-between rounded-t-[inherit] px-4 py-2 border-b text-sm font-medium after:absolute after:inset-0"
       >
         <span>{item.title(locale)}</span>
-        <ArrowUpRight className="opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 size-3.5 text-foreground group-hover:text-hover-fg" />
+        <ArrowUpRight className="opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 size-3.5 text-foreground" />
       </Link>
       <div className="relative h-64 overflow-hidden rounded-b-[inherit] p-6" inert>
         <DemoErrorBoundary locale={locale}>
@@ -198,11 +198,11 @@ const wallContent = {
   en: {
     title: "Overview",
     description:
-      "Default examples rendered from the same demos used in the docs. Click a title to open its documentation.",
+      "Default examples rendered from the same demos used in the docs. Click a card to open its documentation.",
   },
   zh: {
     title: "总览",
-    description: "与文档同源的默认示例实时渲染，点击标题查看完整文档。",
+    description: "与文档同源的默认示例实时渲染，点击卡片查看完整文档。",
   },
 } as const;
 

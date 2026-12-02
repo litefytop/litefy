@@ -16,7 +16,7 @@ const tipClasses =
 
 const legendClasses = "flex flex-wrap gap-x-4 gap-y-1 text-xs text-foreground";
 
-const legendItemClasses = "inline-flex items-center gap-1";
+const legendItemClasses = "inline-flex items-center gap-1.5";
 
 const swatchClasses = "size-1.5 rounded-pill";
 

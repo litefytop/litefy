@@ -25,6 +25,18 @@ export function readThemeColor(name: string, fallback: string, parent?: HTMLElem
         return fallback;
     return value.replaceAll(/\bnone\b/gu, "0");
 }
+export function readFaceColor(start?: HTMLElement | null): string {
+    if (typeof document === "undefined")
+        return "#ffffff";
+    let node = start;
+    while (node) {
+        const color = getComputedStyle(node).backgroundColor;
+        if (color && color !== "transparent" && !/^rgba\(0, 0, 0, 0\)$/u.test(color))
+            return color;
+        node = node.parentElement;
+    }
+    return readThemeColor("--background", "#ffffff", start);
+}
 export function fillWith(ctx: CanvasRenderingContext2D, color: string, alpha: number) {
     ctx.globalAlpha = alpha;
     ctx.fillStyle = color;

@@ -1,210 +1,329 @@
 "use client";
 import * as React from "react";
-import { Calendar as CalendarIcon } from "./icons";
-import { type CalendarClassNames, type CalendarView, Calendar } from "./calendar";
-import { Picker } from "./picker";
+import { Calendar as CalendarIcon, X as CloseIcon } from "./icons";
+import { type CalendarClassNames, type CalendarRange, type CalendarView, Calendar } from "./calendar";
+import { PickerContent, PickerRoot } from "./picker";
 import { usePanelFocus } from "../utils/use-panel-focus";
-import {
-    currentDate,
-    dateFromParts,
-    parseISODate,
-    startOfMonth,
-    toISODate,
-} from "../utils/date-math";
-type ParsedInput = {
-    kind: "empty";
-} | {
-    kind: "invalid";
-} | {
-    kind: "year";
-    year: string;
-} | {
-    kind: "yearMonth";
-    normalized: string;
-    firstOfMonth: Date;
-} | {
-    kind: "full";
-    normalized: string;
-    date: Date;
-};
-function parseInput(raw: string): ParsedInput {
-    const normalized = raw
-        .trim()
-        .split(/[\s,/，]+/u)
-        .filter(Boolean)
-        .join("-");
-    if (normalized === "")
-        return { kind: "empty" };
-    const parts = normalized.split("-");
-    const isDigits = (s: string) => /^\d+$/u.test(s);
-    if (parts.length === 1) {
-        if (parts[0].length === 4 && isDigits(parts[0]))
-            return { kind: "year", year: parts[0] };
-        return { kind: "invalid" };
-    }
-    if (parts.length === 2) {
-        const [y, m] = parts;
-        const month = Number(m);
-        if (y.length === 4 && isDigits(y) && isDigits(m) && month >= 1 && month <= 12) {
-            const mm = m.padStart(2, "0");
-            return {
-                kind: "yearMonth",
-                normalized: `${y}-${mm}`,
-                firstOfMonth: dateFromParts(Number(y), month - 1, 1),
-            };
-        }
-        return { kind: "invalid" };
-    }
-    if (parts.length === 3) {
-        const [y, m, d] = parts;
-        if (y.length !== 4 || !isDigits(y) || !isDigits(m) || !isDigits(d))
-            return { kind: "invalid" };
-        const mm = m.padStart(2, "0");
-        const dd = d.padStart(2, "0");
-        const date = parseISODate(`${y}-${mm}-${dd}`);
-        if (!date)
-            return { kind: "invalid" };
-        return { kind: "full", normalized: `${y}-${mm}-${dd}`, date };
-    }
-    return { kind: "invalid" };
+import { useFloatingPanel } from "../utils/use-floating-panel";
+import { currentDate, startOfMonth, toISODate } from "../utils/date-math";
+
+/** 区间模式（`mode="range"`）的值，两端都是 Date 对象；单端未选为 null。 */
+export interface DateRange {
+    start: Date | null;
+    end: Date | null;
 }
+
+export interface DatePickerClassNames {
+    root?: string;
+    trigger?: string;
+    icon?: string;
+    text?: string;
+    trailing?: string;
+    trailingClose?: string;
+    popover?: string;
+    panel?: string;
+    invalid?: string;
+    calendar?: CalendarClassNames;
+}
+
+export interface DatePickerStyles {
+    root?: React.CSSProperties;
+    trigger?: React.CSSProperties;
+    icon?: React.CSSProperties;
+    text?: React.CSSProperties;
+    trailing?: React.CSSProperties;
+    popover?: React.CSSProperties;
+    panel?: React.CSSProperties;
+    invalid?: React.CSSProperties;
+}
+
 export interface DatePickerProps {
-    value?: Date | null;
-    defaultValue?: Date | null;
-    onValueChange?: (date: Date) => void;
+    /** `single`（默认）点一次选一天；`range` 点两次选出起止区间。 */
+    mode?: "single" | "range";
+    value?: Date | null | DateRange;
+    defaultValue?: Date | null | DateRange;
+    onValueChange?: (value: Date | null | DateRange) => void;
     placeholder?: string;
+    /** range 模式显示文本的分隔符。 */
+    separator?: string;
+    /** range 模式内置清除钮的可访问名。 */
+    clearText?: string;
+    /** range 模式起点晚于终点的提示文案。 */
+    invalidText?: string;
+    weekdayLabels?: string[];
+    monthLabels?: string[];
+    isDateDisabled?: (date: Date) => boolean;
+    firstDayOfWeek?: 0 | 1;
     disabled?: boolean;
     invalid?: boolean;
-    firstDayOfWeek?: 0 | 1;
-    isDateDisabled?: (date: Date) => boolean;
+    /** 字段行尾的附加节点（如调用方自带的清除钮）。 */
     trailing?: React.ReactNode;
-    onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>;
-    classNames?: {
-        root?: string;
-        input?: string;
-        trailing?: string;
-        popover?: string;
-        panel?: string;
-        calendar?: CalendarClassNames;
-    };
-    styles?: {
-        input?: React.CSSProperties;
-        trailing?: React.CSSProperties;
-    };
+    onKeyDown?: React.KeyboardEventHandler<HTMLElement>;
+    className?: string;
+    classNames?: DatePickerClassNames;
+    styles?: DatePickerStyles;
 }
-const DEFAULT_TRAILING = <CalendarIcon aria-hidden/>;
-export function DatePicker({ value, defaultValue, onValueChange, placeholder = "Select or type a date", disabled, invalid, firstDayOfWeek = 0, isDateDisabled, trailing = DEFAULT_TRAILING, onKeyDown, classNames, styles, }: DatePickerProps) {
+
+const EMPTY: DateRange = { start: null, end: null };
+
+function toCalendarRange(value: Date | null | DateRange): CalendarRange {
+    if (!value || value instanceof Date) return { start: value ?? null, end: null };
+    return { start: value.start, end: value.end };
+}
+
+function rangeSignature(value: DateRange): string {
+    return `${value.start ? toISODate(value.start) : ""}|${value.end ? toISODate(value.end) : ""}`;
+}
+
+export function DatePicker({
+    mode = "single",
+    value: controlledValue,
+    defaultValue,
+    onValueChange,
+    placeholder,
+    separator = "–",
+    clearText = "Clear",
+    invalidText = "Start must not exceed end",
+    weekdayLabels,
+    monthLabels,
+    isDateDisabled,
+    firstDayOfWeek = 0,
+    disabled,
+    invalid,
+    trailing,
+    onKeyDown,
+    className,
+    classNames,
+    styles,
+}: DatePickerProps) {
+    const range = mode === "range";
+    const emptyValue: Date | null | DateRange = range ? EMPTY : null;
+    const resolvedPlaceholder = placeholder ?? (range ? "Select a date range" : "Select a date");
+
+    const [internal, setInternal] = React.useState<Date | null | DateRange>(() => defaultValue ?? emptyValue);
+    const value = controlledValue !== undefined ? controlledValue : internal;
+    const singleValue = range ? null : ((value instanceof Date || value === null) ? value : null);
+    const rangeValue: DateRange = range && !(value instanceof Date)
+        ? { start: value?.start ?? null, end: value?.end ?? null }
+        : EMPTY;
+
     const [open, setOpen] = React.useState(false);
-    const [text, setText] = React.useState(() => (value ?? defaultValue) ? toISODate(value ?? defaultValue!) : "");
-    const [selected, setSelected] = React.useState<Date | null>(() => value ?? defaultValue ?? null);
-    const [visibleMonth, setVisibleMonth] = React.useState<Date>(() => startOfMonth(value ?? defaultValue ?? currentDate()));
+    const [picking, setPicking] = React.useState<"start" | "end">("start");
+    const [selected, setSelected] = React.useState<Date | null>(singleValue);
+    const [selectedRange, setSelectedRange] = React.useState<CalendarRange>(() => toCalendarRange(rangeValue));
+    const [hoveredDate, setHoveredDate] = React.useState<Date | null>(null);
     const [view, setView] = React.useState<CalendarView>("days");
-    const [hasError, setHasError] = React.useState(false);
-    const committedRef = React.useRef<string | null>(defaultValue ? toISODate(defaultValue) : null);
+    const [visibleMonth, setVisibleMonth] = React.useState<Date>(() =>
+        startOfMonth(singleValue ?? rangeValue.start ?? currentDate()),
+    );
     const panelRef = React.useRef<HTMLDivElement | null>(null);
     const handlePanelArrowKeys = usePanelFocus({ open, panelRef });
-    const [prevValue, setPrevValue] = React.useState(value);
-    if (value !== prevValue) {
-        setPrevValue(value);
-        if (value !== undefined) {
-            setSelected(value);
-            setText(value ? toISODate(value) : "");
-            if (value) {
-                setVisibleMonth(startOfMonth(value));
-                setView("days");
-            }
-        }
-    }
-    React.useEffect(() => {
-        if (value === undefined)
-            return;
-        committedRef.current = value ? toISODate(value) : null;
-    }, [value]);
-    const commit = (date: Date) => {
-        if (disabled) return;
-        setSelected(date);
-        setVisibleMonth(startOfMonth(date));
-        setText(toISODate(date));
-        setView("days");
-        setOpen(false);
-        committedRef.current = toISODate(date);
-        onValueChange?.(date);
-    };
-    const handleTextChange = (next: string) => {
-        if (disabled) return;
-        setText(next);
-        setHasError(false);
-        const parsed = parseInput(next);
-        if (parsed.kind === "full") {
-            setSelected(parsed.date);
-            setVisibleMonth(startOfMonth(parsed.date));
-        }
-    };
-    const applyParsed = (parsed: ParsedInput) => {
-        if (disabled) return;
-        switch (parsed.kind) {
-            case "empty":
-                setHasError(false);
-                return;
-            case "invalid":
-                setText("");
-                setHasError(true);
-                return;
-            case "year":
-                setVisibleMonth(dateFromParts(Number(parsed.year), 0, 1));
-                setView("months");
-                setText(parsed.year);
-                setOpen(true);
-                return;
-            case "yearMonth":
-                setVisibleMonth(parsed.firstOfMonth);
-                setView("days");
-                setText(parsed.normalized);
-                setOpen(true);
-                return;
-            case "full":
-                if (parsed.normalized === committedRef.current) {
-                    setText(parsed.normalized);
-                    setOpen(false);
-                    return;
-                }
-                commit(parsed.date);
-                break;
-        }
-    };
-    const handleEnter = () => {
-        applyParsed(parseInput(text));
-    };
+    const anchorName = `--date-picker-${React.useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "")}`;
+    const panelId = `${anchorName}-panel`;
+
     const handleOpenChange = (next: boolean) => {
         if (disabled && next) return;
         setOpen(next);
-        if (!next)
-            applyParsed(parseInput(text));
+        if (!next) setHoveredDate(null);
     };
-    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    useFloatingPanel({ open, panelRef, onOpenChange: handleOpenChange, restoreFocus: true });
+
+    /* 受控值来自外部时同步暂存态。 */
+    const signature = range ? rangeSignature(rangeValue) : singleValue ? toISODate(singleValue) : "";
+    const [prevSignature, setPrevSignature] = React.useState(signature);
+    if (signature !== prevSignature) {
+        setPrevSignature(signature);
+        if (range) {
+            setSelectedRange(toCalendarRange(rangeValue));
+            if (rangeValue.start) setVisibleMonth(startOfMonth(rangeValue.start));
+        }
+        else {
+            setSelected(singleValue);
+            if (singleValue) setVisibleMonth(startOfMonth(singleValue));
+        }
+    }
+
+    const commitSingle = (date: Date) => {
+        if (disabled) return;
+        setSelected(date);
+        setVisibleMonth(startOfMonth(date));
+        setView("days");
+        setInternal(date);
+        setOpen(false);
+        onValueChange?.(date);
+    };
+
+    const commitRange = (next: DateRange) => {
+        if (disabled) return;
+        setSelectedRange({ start: next.start, end: next.end });
+        setInternal({ start: next.start, end: next.end });
+        onValueChange?.({ start: next.start, end: next.end });
+    };
+
+    const clearValue = () => {
+        if (disabled || (range ? !rangeValue.start && !rangeValue.end : !singleValue)) return;
+        setHoveredDate(null);
+        setPicking("start");
+        setInternal(emptyValue);
+        if (range) setSelectedRange({ start: null, end: null });
+        else setSelected(null);
+        onValueChange?.(emptyValue);
+    };
+
+    const openPicker = () => {
+        if (disabled) return;
+        if (range) setPicking(rangeValue.start && !rangeValue.end ? "end" : "start");
+        setOpen(true);
+    };
+
+    const handleSelect = (date: Date) => {
+        if (disabled) return;
+        if (!range) {
+            commitSingle(date);
+            return;
+        }
+        if (picking === "start" || selectedRange.end) {
+            setSelectedRange({ start: date, end: null });
+            setHoveredDate(null);
+            setPicking("end");
+            return;
+        }
+        if (selectedRange.start && date.getTime() < selectedRange.start.getTime()) {
+            setSelectedRange({ start: date, end: null });
+            setHoveredDate(null);
+            setPicking("end");
+            return;
+        }
+        const start = selectedRange.start ?? date;
+        commitRange({ start, end: date });
+        setPicking("start");
+        setOpen(false);
+    };
+
+    const handleTriggerKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
         if (disabled) return;
         onKeyDown?.(e);
-        if (e.defaultPrevented)
+        if (e.defaultPrevented) return;
+        if (e.key === "Backspace") {
+            if (range ? rangeValue.start || rangeValue.end : singleValue) {
+                e.preventDefault();
+                clearValue();
+            }
             return;
-        handlePanelArrowKeys(e);
-        if (e.defaultPrevented)
-            return;
-        if (e.key === "Enter") {
-            e.preventDefault();
-            handleEnter();
         }
+        if (e.key === "Escape") {
+            handleOpenChange(false);
+            return;
+        }
+        if (e.key === "ArrowDown" && !open) {
+            e.preventDefault();
+            openPicker();
+            return;
+        }
+        handlePanelArrowKeys(e);
     };
-    const handleMonthSelect = (month: Date) => {
-        if (disabled) return;
-        setHasError(false);
-        setText(`${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, "0")}`);
-    };
-    const handleYearSelect = (year: Date) => {
-        if (disabled) return;
-        setHasError(false);
-        setText(String(year.getFullYear()));
-    };
-    return (<Picker open={open} onOpenChange={handleOpenChange} panelRef={panelRef} value={text} onValueChange={handleTextChange} placeholder={placeholder} disabled={disabled} aria-invalid={(hasError || invalid) || undefined} trailing={trailing} onKeyDown={handleKeyDown} matchPanelWidth={false} className={classNames?.root} classNames={{ input: classNames?.input, trailing: classNames?.trailing, popover: classNames?.popover }} styles={{ input: styles?.input, trailing: styles?.trailing }}>
-      <Calendar disabled={disabled} value={selected} visibleMonth={visibleMonth} onVisibleMonthChange={setVisibleMonth} onChange={commit} view={view} onViewChange={setView} onMonthSelect={handleMonthSelect} onYearSelect={handleYearSelect} isDateDisabled={isDateDisabled} firstDayOfWeek={firstDayOfWeek} className={classNames?.panel} classNames={classNames?.calendar}/>
-    </Picker>);
+
+    const previewRange: CalendarRange = range && (selectedRange.end || !selectedRange.start)
+        ? selectedRange
+        : { start: selectedRange.start, end: hoveredDate };
+
+    const rangeInvalid = !!(selectedRange.start && selectedRange.end && selectedRange.end < selectedRange.start);
+
+    let displayText: string | null;
+    if (range) {
+        displayText = rangeValue.start && rangeValue.end
+            ? `${toISODate(rangeValue.start)} ${separator} ${toISODate(rangeValue.end)}`
+            : rangeValue.start || rangeValue.end ? toISODate(rangeValue.start ?? rangeValue.end!) : null;
+    }
+    else {
+        displayText = singleValue ? toISODate(singleValue) : null;
+    }
+
+    return (
+        <>
+            <PickerRoot
+                anchorName={anchorName}
+                style={styles?.root}
+                className={[classNames?.root, className].filter(Boolean).join(" ") || undefined}
+                data-open={open || undefined}
+                data-invalid={invalid || undefined}
+                data-incomplete={range && (!rangeValue.start || !rangeValue.end) ? "true" : undefined}
+                data-disabled={disabled || undefined}
+                aria-disabled={disabled || undefined}
+            >
+                <button
+                    type="button"
+                    disabled={disabled}
+                    aria-haspopup="dialog"
+                    aria-expanded={open}
+                    aria-controls={panelId}
+                    onClick={() => (open ? handleOpenChange(false) : openPicker())}
+                    onKeyDown={handleTriggerKeyDown}
+                    className={classNames?.trigger}
+                    style={styles?.trigger}
+                >
+                    <span className={classNames?.icon} style={styles?.icon} aria-hidden>
+                        <CalendarIcon />
+                    </span>
+                    <span className={classNames?.text} style={styles?.text}>
+                        {displayText ?? resolvedPlaceholder}
+                    </span>
+                </button>
+                {trailing ? (
+                    <span className={classNames?.trailing} style={styles?.trailing}>
+                        {trailing}
+                    </span>
+                ) : null}
+                {range && open ? (
+                    <button
+                        type="button"
+                        disabled={disabled}
+                        aria-label={clearText}
+                        className={classNames?.trailingClose}
+                        onClick={clearValue}
+                    >
+                        <CloseIcon aria-hidden />
+                    </button>
+                ) : null}
+            </PickerRoot>
+            <PickerContent
+                ref={panelRef}
+                id={panelId}
+                anchorName={anchorName}
+                matchWidth={false}
+                onKeyDown={(e) => {
+                    if (e.key === "Escape") {
+                        e.preventDefault();
+                        handleOpenChange(false);
+                    }
+                }}
+                style={styles?.popover}
+                className={classNames?.popover}
+            >
+                <Calendar
+                    disabled={disabled}
+                    className={classNames?.panel}
+                    style={styles?.panel}
+                    value={range ? selectedRange.start : selected}
+                    range={range ? previewRange : undefined}
+                    weekdayLabels={weekdayLabels}
+                    monthLabels={monthLabels}
+                    visibleMonth={visibleMonth}
+                    view={view}
+                    onChange={handleSelect}
+                    onVisibleMonthChange={setVisibleMonth}
+                    onViewChange={setView}
+                    onHoverDateChange={range ? setHoveredDate : undefined}
+                    isDateDisabled={isDateDisabled}
+                    firstDayOfWeek={firstDayOfWeek}
+                    classNames={classNames?.calendar}
+                />
+                {range ? (
+                    <div className={classNames?.invalid} style={styles?.invalid} role="alert">
+                        {rangeInvalid ? invalidText : ""}
+                    </div>
+                ) : null}
+            </PickerContent>
+        </>
+    );
 }

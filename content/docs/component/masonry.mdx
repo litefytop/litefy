@@ -19,10 +19,18 @@ By default, items are balanced across equal-width columns by measured height; `l
 
 Scroll loading is data-layer orchestration: a `useLoadMore` sentinel advances `items` when the bottom is hit (see the utils docs).
 
-Item sizes are reserved from the image aspect ratio; skeletons and progressive loading are handled by Image's `loadingNode`.
+Item sizes are reserved from the image aspect ratio; skeletons and progressive loading are handled by Image's default skeleton plus a `previewSrc` low-res image.
 
 <ComponentPreview
   name="masonry-load-more"
+/>
+
+### Click to Zoom
+
+Items hand the full-size URL to Image's `fullSrc`, turning the whole image clickable and opening a fullscreen viewer; close via Esc, backdrop click, or the top-right button.
+
+<ComponentPreview
+  name="masonry-lightbox"
 />
 
 ## API Reference

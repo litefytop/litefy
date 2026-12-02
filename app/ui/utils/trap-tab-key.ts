@@ -2,7 +2,7 @@ import type { KeyboardEvent } from "react";
 export function trapTabKey(e: KeyboardEvent, container: HTMLElement | null): void {
     if (e.key !== "Tab" || !container)
         return;
-    const focusable = Array.from(container.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter((el) => el.offsetParent !== null);
+    const focusable = Array.from(container.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter((el) => (typeof el.checkVisibility === "function" ? el.checkVisibility() : el.getClientRects().length > 0));
     if (focusable.length === 0) {
         e.preventDefault();
         return;

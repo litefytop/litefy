@@ -16,7 +16,8 @@ export interface TemplateCopy {
 export const TEMPLATE_CATEGORIES: { value: string; en: string; zh: string }[] = [
   { value: "all", en: "All", zh: "全部" },
   { value: "tool", en: "Tools", zh: "工具" },
-  { value: "table", en: "Table", zh: "表格" },
+  { value: "list", en: "Lists", zh: "列表" },
+  { value: "gallery", en: "Gallery", zh: "目录" },
   { value: "settings", en: "Settings", zh: "设置" },
   { value: "dialog", en: "Dialog", zh: "弹窗" },
   { value: "login", en: "Login", zh: "登录" },
@@ -42,31 +43,15 @@ export const TEMPLATE_COPY: Record<string, TemplateCopy> = {
       },
     ],
   },
-  "data-table": {
-    title: { en: "Data Table", zh: "表格页" },
-    desc: {
-      en: "Query form above a data table, text row actions and a paginator — the admin list page.",
-      zh: "查询表单压在数据表格上方，text 行内操作加分页器——管理端列表页。",
-    },
-    category: "table",
-    thumb: "page",
-    parts: [
-      { en: "Table", zh: "Table", href: "/docs/component/table" },
-      { en: "Pagination", zh: "Pagination", href: "/docs/component/pagination" },
-      { en: "Input", zh: "Input", href: "/docs/component/input" },
-      { en: "usePagination", zh: "usePagination", href: "/docs/utils/use-pagination" },
-    ],
-  },
   settings: {
     title: { en: "Settings Form", zh: "设置表单" },
     desc: {
-      en: "One continuously scrolling settings form — grouped sections with inputs, segment, select, slider and switches, each wired to real state.",
-      zh: "单页纵向滚动的设置表单——分组区块混排输入框、分段、下拉、滑块与开关，各自挂真实状态。",
+      en: "One continuously scrolling settings form — grouped sections with segment, select, slider and switches, each wired to real state.",
+      zh: "单页纵向滚动的设置表单——分组区块混排分段、下拉、滑块与开关，各自挂真实状态。",
     },
     category: "settings",
     thumb: "page",
     parts: [
-      { en: "Input", zh: "Input", href: "/docs/component/input" },
       { en: "SegmentGroup", zh: "SegmentGroup", href: "/docs/component/segment-group" },
       { en: "Select", zh: "Select", href: "/docs/component/select" },
       { en: "Slider", zh: "Slider", href: "/docs/component/slider" },
@@ -84,7 +69,6 @@ export const TEMPLATE_COPY: Record<string, TemplateCopy> = {
     thumb: "page",
     parts: [
       { en: "Dialog", zh: "Dialog", href: "/docs/component/dialog" },
-      { en: "Input", zh: "Input", href: "/docs/component/input" },
       { en: "Select", zh: "Select", href: "/docs/component/select" },
       { en: "Switch", zh: "Switch", href: "/docs/component/switch" },
     ],
@@ -98,7 +82,6 @@ export const TEMPLATE_COPY: Record<string, TemplateCopy> = {
     category: "settings",
     thumb: "page",
     parts: [
-      { en: "Input", zh: "Input", href: "/docs/component/input" },
       { en: "Select", zh: "Select", href: "/docs/component/select" },
       { en: "Switch", zh: "Switch", href: "/docs/component/switch" },
     ],
@@ -128,6 +111,42 @@ export const TEMPLATE_COPY: Record<string, TemplateCopy> = {
       { en: "Form", zh: "Form", href: "/docs/component/form" },
       { en: "Card", zh: "Card", href: "/docs/component/card" },
       { en: "Password", zh: "Password", href: "/docs/component/password" },
+    ],
+  },
+  "article-list": {
+    title: { en: "Article List", zh: "文章列表" },
+    desc: {
+      en: "Article feed with thumbnails, category, summary, read count and time — one row per article.",
+      zh: "带缩略图、分类、摘要、阅读量与时间的文章流——每篇文章一行。",
+    },
+    category: "list",
+    thumb: "page",
+    parts: [{ en: "List", zh: "List", href: "/docs/component/list" }],
+  },
+  "download-list": {
+    title: { en: "Release Assets", zh: "下载列表" },
+    desc: {
+      en: "A GitHub Releases style section — a collapsible Assets panel with file icons, bold links, sha256 with copy, size and time on the same row, plus a reactions row.",
+      zh: "GitHub Releases 风格——可折叠的 Assets 面板：文件图标、加粗链接、sha256 与复制按钮、大小和时间同行显示，底部附表情反应行。",
+    },
+    category: "list",
+    thumb: "page",
+    parts: [
+      { en: "Disclosure", zh: "Disclosure", href: "/docs/component/disclosure" },
+      { en: "List", zh: "List", href: "/docs/component/list" },
+    ],
+  },
+  "app-gallery": {
+    title: { en: "App Gallery", zh: "应用商店" },
+    desc: {
+      en: "An app store grid — each tile centers its image on a dominant-color backdrop computed from the image via canvas, with the app name below and a download outline chip at the end of the last line.",
+      zh: "应用商店网格——每格图片居中，四周背景是 canvas 从图片算出的主色，下方一行应用名，末行末尾是 Download 描边 chip。",
+    },
+    category: "gallery",
+    thumb: "page",
+    parts: [
+      { en: "Card", zh: "Card", href: "/docs/component/card" },
+      { en: "ChipGroup", zh: "ChipGroup", href: "/docs/component/chip-group" },
     ],
   },
 };

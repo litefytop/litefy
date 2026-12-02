@@ -9,7 +9,7 @@ description: 支持加载状态、加载占位与错误处理的图片组件
 
 ## 用法
 
-预加载图片并管理加载状态，渐进淡入；根容器需显式尺寸。
+预加载图片并管理加载状态：默认自带骨架屏，可选低清图渐进加载，可选大图点击放大，加载完成直接显示；根容器需显式尺寸。
 
 <ComponentPreview 
   name="image-basic"
@@ -30,11 +30,13 @@ description: 支持加载状态、加载占位与错误处理的图片组件
 | `src`         | `string`                                        | 图片源 URL                                                                  |
 | `alt`         | `string`                                        | 图片的替代文本                                                                  |
 | `fallback`    | `React.ReactNode`                               | 图片加载失败时显示的自定义回退元素                                                        |
-| `loadingNode` | `React.ReactNode`                               | 加载占位元素（渐进的底层图，大图淡入后仍挂载其下）——常用模糊缩略图                                       |
+| `loadingNode` | `React.ReactNode`                               | 加载占位元素；不传时默认渲染骨架屏，传节点整层替换；仅在加载期间存在，成功或失败即被替换卸载            |
+| `previewSrc`  | `string`                                        | 低清预览图 URL；非必备，loading 期优先显示它（无则骨架屏），成功后被主图直接替换（不常驻）——模糊图渐进加载             |
+| `fullSrc`     | `string`                                        | 大图 URL；加载成功后整张图可点击放大，弹全屏查看层——查看层先用当前已加载的图垫底，大图加载完盖上（复用渐进加载），Esc、点背景或右上角按钮关闭 |
 | `className`   | `string`                                        | 自定义类名，作用于根容器                                                             |
 | `style`       | `React.CSSProperties`                           | 内联样式，作用于根容器                                                              |
-| `classNames`  | `{ image?: string }`                            | 图片的自定义类名                                                                 |
-| `styles`      | `{ image?: React.CSSProperties }`               | 图片的内联样式                                                                  |
+| `classNames`  | `{ view?: string; preview?: string }`           | 主图与低清预览图的自定义类名                                                            |
+| `styles`      | `{ view?: React.CSSProperties }`                | 主图的内联样式                                                                  |
 
 ---
 
@@ -49,21 +51,37 @@ description: 支持加载状态、加载占位与错误处理的图片组件
 | `className` | `string`                      | 自定义类名                  |
 | `...props`  | `React.ComponentProps<"div">` | 支持全部 div 原生属性          |
 
-#### ImageImage
+#### ImageView
 
-图片元素；骨架强制 `loading="lazy"` 与 `decoding="async"`。
+主图元素；骨架强制 `loading="lazy"` 与 `decoding="async"`。
 
-尺寸与填充方式由 `className` 决定（复合组件供给 `classNames.image`）。
+尺寸与填充方式由 `className` 决定（复合组件供给 `classNames.view`）。
 
 | Prop        | Type                          | Description            |
 | ----------- | ----------------------------- | ---------------------- |
 | `className` | `string`                      | 自定义类名                  |
 | `...props`  | `React.ComponentProps<"img">` | 支持全部 img 原生属性          |
 
+#### ImagePreview
+
+低清预览图元素（`previewSrc` 非空时渲染）；固定 `alt=""`、`aria-hidden`、`loading="lazy"` 与 `decoding="async"`，不可聚焦、对辅助技术隐藏。
+
+尺寸与填充方式由 `className` 决定（复合组件供给 `classNames.preview`）。
+
+| Prop        | Type                          | Description            |
+| ----------- | ----------------------------- | ---------------------- |
+| `className` | `string`                      | 自定义类名                  |
+| `src`       | `string`                      | 低清预览图 URL              |
+| `...props`  | `React.ComponentProps<"img">` | 支持全部 img 原生属性（`alt` 除外） |
+
 ## 键盘交互
 
-本组件不接管任何按键。它的每个零件都不挂按键处理器，渲染出的 `img` 也不可聚焦。
+不传 `fullSrc` 时本组件不接管任何按键，渲染出的 `img` 不可聚焦。
+
+传 `fullSrc` 后根节点成为可聚焦按钮（Tab 聚焦、Enter/Space 打开查看层）；查看层是原生 `dialog`，`showModal` 托管焦点，Esc 关闭，关闭按钮可 Tab 聚焦。
 
 ## 数据属性
 
-骨架不在本组件上发射任何 `data-*`。加载状态不体现为属性，而由复合组件挂载哪个子节点决定：加载中挂 `loadingNode`，失败挂 `fallback`，成功挂 `img`。
+骨架不在本组件上发射任何 `data-*`。加载状态不体现为属性，而由复合组件挂载哪个子节点决定：加载中挂 `previewSrc` 预览图（无则骨架屏），失败挂 `fallback`，成功挂 `img`——等待期元素在成功后即被替换卸载，无跨周期残留。
+
+加载成功后才可点击放大：根节点发射 `data-zoom="true"`（皮肤据此给 `cursor-zoom-in`），查看层 `dialog` 带 `data-zoom-viewer="true"`。

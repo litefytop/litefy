@@ -1,0 +1,55 @@
+---
+title: NumberRangeInput 数值区间输入
+description: 两个居中数字输入框中间以短横线连接的紧凑区间输入，受控组件，单侧留空即单边界
+---
+
+## 安装
+
+<Installation name="number-range-input" />
+
+## 用法
+
+两个居中数字输入框中间以 `-` 连接的紧凑区间输入，受控组件，单侧留空即单边界。
+
+<ComponentPreview
+  name="number-range-input-basic"
+/>
+
+### 禁用
+
+`disabled` 整帧禁用：两框不可输入，光标与选择态一并阻断。
+
+<ComponentPreview
+  name="number-range-input-disabled"
+/>
+
+## API 参考
+
+### 封装组件
+
+开箱即用的成品组件。
+
+#### NumberRangeInput
+
+紧凑数值区间输入：根帧随内容收缩（`w-fit`），两框各 5 字符宽居中显示，`maxLength` 限制可输入位数。组件是受控的——`value` 必传，编辑经 `onValueChange` 全量回传。
+
+| 属性 | 类型 | 描述 |
+| --- | --- | --- |
+| `value` | `{ start: string \| null; end: string \| null }` | 受控区间值，两侧独立编辑 |
+| `onValueChange` | `(value: { start: string \| null; end: string \| null }) => void` | 任一侧输入变化时全量回传 |
+| `startPlaceholder` | `string` | 起始框占位文案，兼作该框 `aria-label` |
+| `endPlaceholder` | `string` | 结束框占位文案，兼作该框 `aria-label` |
+| `maxLength` | `number` | 两框可输入的最大字符数（按业务上限位数给，如字段 `max: 13` 则传 2） |
+| `disabled` | `boolean` | 整帧禁用：两框原生禁用并由 JavaScript 阻断，默认 `false` |
+| `className` | `string` | 自定义类名，作用于根帧 |
+| `style` | `React.CSSProperties` | 内联样式，作用于根帧 |
+| `classNames` | `{ input?: string; separator?: string }` | 输入框与分隔符的自定义类名 |
+| `styles` | `{ input?: React.CSSProperties; separator?: React.CSSProperties }` | 同上两个插槽的内联样式 |
+
+## 数据属性
+
+| Attribute | Description |
+| --- | --- |
+| `[data-disabled]` | 位于根帧上——`disabled` 为 `true` 时携带 |
+
+两框均为原生 `<input inputMode="numeric">`，分隔符 `-` 是 `aria-hidden` 纯展示节点。

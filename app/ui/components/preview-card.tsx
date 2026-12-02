@@ -10,7 +10,8 @@ export interface PreviewCardProps extends Omit<React.ComponentProps<"div">, "cla
     trigger?: React.ReactNode;
     href?: string;
     delay?: number;
-    className?: string;
+    fullSrc?: string;
+    className?: string;
     classNames?: {
         root?: string;
         trigger?: string;
@@ -26,13 +27,13 @@ export interface PreviewCardProps extends Omit<React.ComponentProps<"div">, "cla
         description?: React.CSSProperties;
     };
 }
-export function PreviewCard({ src, alt, title, description, trigger, href = "#", delay = 200, className, classNames, styles, ...props }: PreviewCardProps) {
+export function PreviewCard({ src, alt, title, description, trigger, href = "#", delay = 200, fullSrc, className, classNames, styles, ...props }: PreviewCardProps) {
     const uid = React.useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "");
     const popoverId = `preview-${uid}`;
     const anchorName = `--preview-${uid}`;
     const wiring = useTooltipWiring({ popoverId, anchorName, delay });
     const card = (<div {...props} data-floating={trigger ? "true" : undefined} className={[classNames?.root, className].filter(Boolean).join(" ") || undefined}>
-      <Image src={src} alt={alt} classNames={classNames?.image} styles={{ image: styles?.image }}/>
+      <Image src={src} alt={alt} fullSrc={fullSrc} classNames={classNames?.image} styles={{ view: styles?.image }}/>
       <div className={classNames?.body} style={styles?.body}>
         <h3 className={classNames?.title} style={styles?.title}>
           {title}

@@ -8,3 +8,4 @@
 6. 值区：输入无边框、透明融入壳面（整面统一律），继承壳的背景与配对前景，占位符 `placeholder:text-inherit` 随壳文字档；cell 形态走定档车道 `w-control` 与步进钮同宽、随令牌缩放——零运行期计算，输入不随内容生长，超宽内容（千分位、改大的 max）在框内横向滚动，值文本 `text-center` 挂 `tabular-nums`（等宽数字宽度可预期）；其余形态转宿主车道值区 `flex-1 min-w-0` 左对齐（`px-3` 记在内层输入元素上，skin-rules 13.4）；选区 `primary` 背景色 + `primary-fg` 前景色，`aria-invalid` 时值文字转 `danger-independent`；值文本挂 `peer` 供提示卡显隐；禁用挂 `pointer-events-none`（原生 `disabled` 保留），禁用颜色由壳承担；开发者改大 `max` 时自行经 `classNames.root` 加宽值区（如 `w-22`）。
 7. 共用零件：聚焦提示卡——壳 `absolute -top-7 right-0 z-10`，整条默认隐藏、仅细指针且非窄屏（`pointer-fine:min-sm`）恢复 `flex`，随输入 `peer-focus-visible` opacity 显形（kbd.md 提示性键帽车道）；壳内两枚 `<kbd>` 键帽（`↑` `↓`）经 `hintKey` 槽接共享 `kbd` 类；禁用输入不可聚焦，提示壳不再分禁用变体。
 8. 专属令牌：无。
+- 组合导出 `numberFieldSkinProps({ disabled, cell })`：给 Filter 一类内嵌 NumberField 的组合皮肤整包注入壳串、槽位串与 Field 框（`NumberField` 皮肤本体也经它取串）。

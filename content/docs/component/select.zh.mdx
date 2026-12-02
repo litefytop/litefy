@@ -15,6 +15,18 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
   name="select-basic"
 />
 
+### 垂直标签
+
+`labelLayout="vertical"` 标签在触发器上方——传 `label` 即可，标签由字段机制渲染。
+
+<ComponentPreview name="select-vertical" />
+
+### 水平标签
+
+`labelLayout="horizontal"` 标签在触发器左侧同一行；未显式传入布局时跟随 [Form](/zh/docs/component/form) 容器，Form 外单独使用缺省 `vertical`。选型参考：`horizontal` 适合宽度足够、高度受限；`vertical` 适合宽度不足、高度足够；`cell`（标签进触发器，见变体）比 vertical 更紧凑，字段多又不希望滚动时用。
+
+<ComponentPreview name="select-horizontal" />
+
 ### 变体
 
 `data-variant="cell"` 切换设置行形态——触发器与 default 同宽，label 前置左端、选中值与箭头收拢右端，整块即点击目标。
@@ -52,11 +64,12 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
 | `open`            | `boolean`                                                               | 从外部受控面板开关——用于在别处触发的弹层，例如连体字段里的 `Ctrl` + `↓`                                                                                                                                                              |
 | `onOpenChange`    | `(open: boolean) => void`                                               | 面板每次开合都会触发，含选中项、`Escape` 与点击外部关闭                                                                                                                                                                         |
 | `placeholder`     | `string`                                                                | 未选中任何选项时显示的占位文本                                                                                                                                                                                          |
-| `label`           | `React.ReactNode`                                                       | 触发器始端前置标签（设置行形态的行首文本），随触发器内容进入可访问名                                                                                                                                                                       |
+| `label`           | `React.ReactNode`                                                       | 触发器始端前置标签（`cell` 布局的行首文本），随触发器内容进入可访问名；`labelLayout` 为 `vertical` / `horizontal` 时改由字段机制渲染为外置标签                                                                                                                                                              |
+| `labelLayout`     | `'cell' \| 'vertical' \| 'horizontal'`                                  | 标签布局：`vertical` 上方（缺省）、`horizontal` 左侧、`cell` 标签进触发器（更紧凑）；未显式传入时跟随 [Form](/zh/docs/component/form) 容器的 `labelLayout`                                                                                                                                                             |
 | `description`     | `React.ReactNode`                                                       | 渲染于触发器下方的辅助文字，校验失败时被错误信息替代                                                                                                                                                                               |
 | `validate`        | `(value: string) => FieldValidateResult`                                | 校验函数；传入即进入字段模式，提交时门禁、已有错误时变更即重验                                                                                                                                                                          |
 | `validateTrigger` | `'submit' \| 'change' \| 'blur'`                                        | 校验时机，默认 `'submit'`                                                                                                                                                                                       |
-| `name`            | `string`                                                                | 渲染携带该 name 的隐藏 input，使值参与原生表单提交；值变化时在隐藏域上派发 `change` 供 [Field](/zh/docs/component/field) 重验                                                                                                              |
+| `name`            | `string`                                                                | 渲染携带该 name 的隐藏 input，使值参与原生表单提交；值变化时在隐藏域上派发 `change` 供字段机制重验                                                                                                                                                              |
 | `data-variant`    | `'default' \| 'cell'`                                                   | 外观变体；`cell` 为设置行形态，默认 `'default'`                                                                                                                                                                        |
 | `disabled`        | `boolean`                                                               | 原生禁用触发器并强制关闭面板，默认 `false`                                                                                                                                                                    |
 | `className`       | `string`                                                                | 触发器自定义类名；默认 `w-full min-w-0 max-w-[20rem]`（最大 20rem）                                                                                                                                                                                             |

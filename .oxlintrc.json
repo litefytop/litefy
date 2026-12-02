@@ -67,7 +67,7 @@
       }
     },
     {
-      "files": ["app/ui/components/list.tsx"],
+      "files": ["app/ui/components/listbox.tsx"],
       "rules": {
         "jsx-a11y/click-events-have-key-events": "off",
         "jsx-a11y/no-noninteractive-element-to-interactive-role": "off"
@@ -162,7 +162,7 @@
       }
     },
     {
-      "files": ["app/ui/components/checkbox-card.tsx"],
+      "files": ["app/ui/components/card-select.tsx"],
       "rules": {
         "jsx-a11y/no-noninteractive-element-interactions": "off"
       }

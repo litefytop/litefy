@@ -2,6 +2,7 @@
 import * as React from "react";
 import { Check } from "./icons";
 import { Popover } from "./popover";
+import { Field, useFieldLabelLayout, type FieldClassNames, type FieldLabelLayout, type FieldValidateResult } from "./form";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 export interface MultiSelectOption {
     label: string;
@@ -16,6 +17,13 @@ export interface MultiSelectProps extends Omit<React.ComponentProps<"button">, "
     onChange?: (values: string[]) => void;
     trigger?: React.ReactNode;
     placeholder?: string;
+    label?: React.ReactNode;
+    labelLayout?: FieldLabelLayout;
+    description?: React.ReactNode;
+    validate?: (value: string) => FieldValidateResult | Promise<FieldValidateResult>;
+    validateTrigger?: "submit" | "change" | "blur";
+    fieldClassNames?: FieldClassNames;
+    name?: string;
     className?: string;
     classNames?: {
         content?: string;
@@ -32,7 +40,8 @@ export interface MultiSelectProps extends Omit<React.ComponentProps<"button">, "
     disabled?: boolean;
 }
 const NO_VALUES: string[] = [];
-export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange, trigger, placeholder = "Select options", className, classNames, checkNode, styles, disabled, ...props }: MultiSelectProps) {
+export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange, trigger, placeholder = "Select options", label, labelLayout, description, validate, validateTrigger, fieldClassNames, name, className, classNames, checkNode, styles, disabled, ...props }: MultiSelectProps) {
+    const layout = useFieldLabelLayout(labelLayout);
     const [uncontrolledValue, setValue] = React.useState<string[]>(defaultValue);
     const isControlled = value !== undefined;
     const innerValue = isControlled ? value : uncontrolledValue;
@@ -40,7 +49,18 @@ export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange
     const [highlight, setHighlight] = React.useState<number | null>(null);
     const listRef = React.useRef<HTMLUListElement>(null);
     const triggerRef = React.useRef<HTMLButtonElement>(null);
+    const hiddenRef = React.useRef<HTMLInputElement>(null);
+    const mountedRef = React.useRef(false);
     const listId = React.useId();
+    React.useEffect(() => {
+        if (!mountedRef.current) {
+            mountedRef.current = true;
+            return;
+        }
+        if (name) {
+            hiddenRef.current?.dispatchEvent(new CustomEvent("change", { bubbles: true, detail: innerValue.join(",") }));
+        }
+    }, [innerValue, name]);
     const { groups, flat, flatIndex } = React.useMemo(() => {
         const map = new Map<string, MultiSelectOption[]>();
         const flatOptions: MultiSelectOption[] = [];
@@ -122,7 +142,14 @@ export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange
             return;
         listRef.current?.querySelectorAll("[role='option']")[highlight]?.scrollIntoView({ block: "nearest" });
     }, [highlight]);
-    return (<Popover {...props} aria-haspopup="listbox" aria-controls={listId} placement={{ matchWidth: true }} open={open} onOpenChange={setOpenState} trigger={trigger ?? (innerValue.length > 0 ? `${placeholder} (${innerValue.length})` : placeholder)} contentKeyDown={handleListKeyDown} disabled={disabled} classNames={{ trigger: className, content: classNames?.content }}>
+    const valueText = innerValue.length > 0 ? `${placeholder} (${innerValue.length})` : placeholder;
+    const defaultTrigger = layout === "cell" && label !== undefined
+        ? (<>
+            <span className="mr-auto truncate">{label}</span>
+            <span className="ml-auto truncate">{valueText}</span>
+          </>)
+        : valueText;
+    const composeBody = (field?: { id: string; describedBy: string | undefined; invalid: boolean }) => (<Popover {...props} id={field?.id ?? props.id} aria-describedby={field?.describedBy ?? props["aria-describedby"]} aria-invalid={field?.invalid || undefined} aria-haspopup="listbox" aria-controls={listId} placement={{ matchWidth: true }} open={open} onOpenChange={setOpenState} trigger={trigger ?? defaultTrigger} contentKeyDown={handleListKeyDown} disabled={disabled} classNames={{ trigger: className, content: classNames?.content }}>
       <ul ref={listRef} id={listId} role="listbox" aria-multiselectable="true" aria-label={placeholder} className={classNames?.list} style={styles?.list}>
         {groups.map(([group, items]) => (<React.Fragment key={group}>
             {group && (<li role="presentation" className={classNames?.group}>{group}</li>)}
@@ -138,4 +165,18 @@ export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange
           </React.Fragment>))}
       </ul>
     </Popover>);
+    if (description === undefined && validate === undefined && !(label !== undefined && layout !== "cell")) {
+        return composeBody();
+    }
+    return (<Field
+      name={name ?? ""}
+      label={layout === "cell" ? undefined : label}
+      labelLayout={layout}
+      description={description}
+      validate={validate}
+      validateTrigger={validateTrigger}
+      fieldClassNames={fieldClassNames}
+    >
+      {(f) => composeBody({ id: f.id, describedBy: f.describedBy, invalid: f.invalid })}
+    </Field>);
 }

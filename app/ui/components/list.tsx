@@ -1,175 +1,99 @@
 "use client";
 import * as React from "react";
-import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
-export type ListControllerProps<T> = {
-    items: T[];
-    highlightIndex?: number | null;
-    onHighlightChange?: (index: number | null) => void;
-    onSelect?: (item: T, index: number) => void;
-    onScrollBottom?: () => void;
-    onItemMouseMove?: (item: T, index: number) => void;
-    isItemDisabled?: (item: T, index: number) => boolean;
-};
-function useListController<T>(props: ListControllerProps<T>) {
-    const { items, highlightIndex: controlledHighlight, onHighlightChange, onSelect, onScrollBottom, isItemDisabled } = props;
-    const rootRef = React.useRef<HTMLUListElement | HTMLDivElement>(null);
-    const [uncontrolledHighlight, setUncontrolledHighlight] = React.useState<number | null>(null);
-    const isControlled = controlledHighlight !== undefined;
-    const highlightIndex = isControlled ? controlledHighlight : uncontrolledHighlight;
-    const setHighlightIndex = (next: number | null) => {
-        if (!isControlled)
-            setUncontrolledHighlight(next);
-        onHighlightChange?.(next);
-    };
-    React.useLayoutEffect(() => {
-        if (highlightIndex === null)
-            return;
-        const el = rootRef.current?.querySelector<HTMLElement>("[data-highlighted='true']");
-        el?.scrollIntoView({ block: "nearest", behavior: "instant" });
-    }, [highlightIndex]);
-    const moveHighlight = (delta: 1 | -1) => {
-        if (items.length === 0)
-            return;
-        for (let step = 1; step <= items.length; step++) {
-            const index = highlightIndex === null
-                ? delta === 1 ? step - 1 : items.length - step
-                : (highlightIndex + delta * step + items.length * 2) % items.length;
-            if (!isItemDisabled?.(items[index], index)) {
-                setHighlightIndex(index);
-                return;
-            }
-        }
-    };
-    const handleKeyDown = (e: React.KeyboardEvent<HTMLUListElement | HTMLDivElement>) => {
-        if (items.length === 0)
-            return;
-        if (e.key === "ArrowDown") {
-            e.preventDefault();
-            moveHighlight(1);
-        }
-        else if (e.key === "ArrowUp") {
-            e.preventDefault();
-            moveHighlight(-1);
-        }
-        else if ((e.key === "Enter" || e.key === " ") && highlightIndex !== null) {
-            e.preventDefault();
-            if (!isItemDisabled?.(items[highlightIndex], highlightIndex))
-                onSelect?.(items[highlightIndex], highlightIndex);
-        }
-    };
-    const handleScroll = (e: React.UIEvent<HTMLElement>) => {
-        if (!onScrollBottom)
-            return;
-        const target = e.currentTarget;
-        const threshold = 16;
-        if (target.scrollTop + target.clientHeight >= target.scrollHeight - threshold) {
-            onScrollBottom();
-        }
-    };
-    return { rootRef, highlightIndex, setHighlightIndex, handleKeyDown, handleScroll };
+
+const LAYOUT_BREAKPOINT = 640;
+
+export type ListAccessor<T> = (row: T) => React.ReactNode;
+
+export interface ListField<T> {
+    key: keyof T & string;
+    header?: React.ReactNode;
+    render?: (row: T) => React.ReactNode;
+    primary?: boolean;
+    className?: string;
 }
 export interface ListClassNames {
-    viewport?: string;
-    item?: SlotClassName;
-    groupHeader?: string;
-    root?: string;
+    item?: string;
+    media?: string;
+    content?: string;
+    meta?: string;
+    heading?: string;
+    description?: string;
+    body?: string;
+    field?: string;
+    fieldLabel?: string;
+    fieldValue?: string;
+    footer?: string;
+    time?: string;
     empty?: string;
-    groups?: string;
 }
-export interface ListStyles {
-    item?: React.CSSProperties;
-    groupHeader?: React.CSSProperties;
-    root?: React.CSSProperties;
-    empty?: React.CSSProperties;
-    groups?: React.CSSProperties;
-}
-export interface ListProps<T> {
-    size?: "sm" | "md" | "lg" | "xl";
-    id?: string;
-    items: T[];
-    getKey?: (item: T, index: number) => React.Key;
-    getGroup?: (item: T, index: number) => string;
-    renderGroupHeader?: (groupName: string) => React.ReactNode;
-    renderItem: (item: T, index: number) => React.ReactNode;
+export interface ListProps<T> extends Omit<React.ComponentProps<"ul">, "className" | "ref"> {
+    data: T[];
+    fields: ListField<T>[];
+    rowKey?: (row: T) => string;
+    orientation?: "horizontal" | "vertical" | "auto";
+    card?: boolean;
+    media?: ListAccessor<T>;
+    meta?: ListAccessor<T>;
+    heading?: ListAccessor<T>;
+    description?: ListAccessor<T>;
+    footer?: ListAccessor<T>;
+    time?: ListAccessor<T>;
     empty?: React.ReactNode;
-    highlightIndex?: number | null;
-    onHighlightChange?: (index: number | null) => void;
-    onSelect?: (item: T, index: number) => void;
-    onScrollBottom?: () => void;
-    onItemMouseMove?: (item: T, index: number) => void;
-    isItemDisabled?: (item: T, index: number) => boolean;
+    loading?: boolean;
     className?: string;
-    style?: React.CSSProperties;
     classNames?: ListClassNames;
-    styles?: ListStyles;
-}
-export type OrderProps<T> = Omit<ListProps<T>, "getGroup" | "renderGroupHeader">;
-const EMPTY_CLASS_NAMES: ListClassNames = {};
-const EMPTY_STYLES: ListStyles = {};
-function groupItems<T>(items: T[], getGroup: (item: T, index: number) => string) {
-    const map = new Map<string, Array<{
-        item: T;
-        index: number;
-    }>>();
-    items.forEach((item, index) => {
-        const name = getGroup(item, index);
-        if (!map.has(name))
-            map.set(name, []);
-        map.get(name)!.push({ item, index });
-    });
-    return Array.from(map.entries());
-}
-function ListView<T>({ ordered = false, size = "lg", id, items, getKey, getGroup, renderGroupHeader, renderItem, empty, highlightIndex, onHighlightChange, onSelect, onScrollBottom, onItemMouseMove, isItemDisabled, className, style, classNames = EMPTY_CLASS_NAMES, styles = EMPTY_STYLES, }: ListProps<T> & {
-    ordered?: boolean;
-}) {
-    const controller = useListController({
-        items,
-        highlightIndex,
-        onHighlightChange,
-        onSelect,
-        onScrollBottom,
-        isItemDisabled,
-    });
-    const hasGroup = !ordered && typeof getGroup === "function" && typeof renderGroupHeader === "function";
-    const Tag = ordered ? "ol" : "ul";
-    const generatedId = React.useId();
-    const listBaseId = id ?? generatedId;
-    const activeDescendant = controller.highlightIndex === null || isItemDisabled?.(items[controller.highlightIndex], controller.highlightIndex)
-        ? undefined
-        : `${listBaseId}-${controller.highlightIndex}`;
-    const viewport = (content: React.ReactNode) => (<div ref={controller.rootRef as React.Ref<HTMLDivElement>} id={listBaseId} data-size={size} role="listbox" aria-activedescendant={activeDescendant} tabIndex={0} onKeyDown={controller.handleKeyDown} onScroll={controller.handleScroll} className={[classNames.viewport, className].filter(Boolean).join(" ") || undefined} style={style}>
-      {content}
-    </div>);
-    const row = (item: T, index: number) => {
-        const disabled = isItemDisabled?.(item, index) ?? false;
-        return (<li id={`${listBaseId}-${index}`} key={getKey?.(item, index) ?? index} role="option" aria-selected={controller.highlightIndex === index} data-highlighted={controller.highlightIndex === index || undefined} data-disabled={disabled || undefined} aria-disabled={disabled || undefined} onClick={disabled ? undefined : () => onSelect?.(item, index)} onMouseMove={onItemMouseMove && !disabled ? () => onItemMouseMove(item, index) : undefined} className={resolveSlotClassName(classNames.item, { disabled })} style={styles.item}>
-      {renderItem(item, index)}
-    </li>);
+    styles?: {
+        root?: React.CSSProperties;
+        item?: React.CSSProperties;
     };
-    if (items.length === 0 && empty !== undefined) {
-        return viewport(<Tag data-ordered={ordered || undefined} role="presentation" className={classNames.root}>
-        <li className={classNames.empty}>{empty}</li>
-      </Tag>);
-    }
-    if (hasGroup) {
-        return viewport(<div className={classNames.groups}>
-        {groupItems(items, getGroup!).map(([groupName, groupItemsList]) => (<div key={groupName}>
-            <div className={classNames.groupHeader} style={styles.groupHeader}>
-              {renderGroupHeader!(groupName)}
-            </div>
-            <Tag role="presentation" className={classNames.root}>
-              {groupItemsList.map(({ item, index }) => row(item, index))}
-            </Tag>
-          </div>))}
-      </div>);
-    }
-    return viewport(<Tag data-ordered={ordered || undefined} role="presentation" className={classNames.root}>
-      {items.map((item, index) => row(item, index))}
-    </Tag>);
 }
-export function List<T>(props: ListProps<T>) {
-    return <ListView {...props}/>;
-}
-export function Order<T>(props: OrderProps<T>) {
-    return <ListView ordered {...props}/>;
+export function List<T extends object>({ data, fields, rowKey, orientation = "horizontal", card = false, media: renderMedia, meta: renderMeta, heading: renderHeading, description: renderDescription, footer: renderFooter, time: renderTime, empty, loading, className, classNames, styles, ...props }: ListProps<T>) {
+    const rootRef = React.useRef<HTMLUListElement>(null);
+    const [measuredLayout, setMeasuredLayout] = React.useState<"card" | "row">("card");
+    React.useEffect(() => {
+        const el = rootRef.current;
+        if (!el)
+            return;
+        const measure = () => setMeasuredLayout(el.clientWidth >= LAYOUT_BREAKPOINT ? "row" : "card");
+        measure();
+        const observer = new ResizeObserver(measure);
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, []);
+    const layout = orientation === "horizontal" ? "row" : orientation === "vertical" ? "card" : measuredLayout;
+    const resolvedSurface = card ? "card" : "group";
+    const primaryField = fields.find((field) => field.primary) ?? fields[0];
+    const restFields = fields.filter((field) => field !== primaryField);
+    const valueOf = (field: ListField<T>, row: T) => field.render ? field.render(row) : String(row[field.key] ?? "");
+    const hasSlot = (node: React.ReactNode) => node !== null && node !== undefined;
+    return (<ul {...props} ref={rootRef} data-layout={layout} data-surface={resolvedSurface} className={className} style={styles?.root}>
+      {data.length === 0 ? (<li data-layout={layout} data-surface={resolvedSurface} className={classNames?.empty}>{empty ?? (loading ? "Loading..." : "No data")}</li>) : (data.map((row, i) => {
+        const key = rowKey ? rowKey(row) : String(i);
+        const media = renderMedia?.(row);
+        const meta = renderMeta?.(row);
+        const headingValue = renderHeading?.(row);
+        const heading = hasSlot(headingValue) ? headingValue : primaryField ? valueOf(primaryField, row) : null;
+        const description = renderDescription?.(row);
+        const footer = renderFooter?.(row);
+        const time = renderTime?.(row);
+        const compact = layout === "row" && restFields.length > 0 && !hasSlot(media) && !hasSlot(meta) && !hasSlot(description) && !hasSlot(footer) && !hasSlot(time);
+        return (<li key={key} data-layout={layout} data-surface={resolvedSurface} data-compact={compact ? "true" : "false"} className={classNames?.item} style={styles?.item}>
+              {hasSlot(media) && (<div data-layout={layout} data-surface={resolvedSurface} className={classNames?.media}>{media}</div>)}
+              <div data-layout={layout} data-surface={resolvedSurface} data-compact={compact ? "true" : "false"} className={classNames?.content}>
+                  {hasSlot(meta) && (<div data-layout={layout} data-surface={resolvedSurface} className={classNames?.meta}>{meta}</div>)}
+                  {hasSlot(heading) && (<span className={classNames?.heading}>{heading}</span>)}
+                  {hasSlot(description) && (<p data-layout={layout} data-surface={resolvedSurface} className={classNames?.description}>{description}</p>)}
+                  {restFields.length > 0 && (<div data-layout={layout} data-surface={resolvedSurface} data-compact={compact ? "true" : "false"} className={classNames?.body}>
+                      {restFields.map((field) => (<div key={field.key} data-layout={layout} data-surface={resolvedSurface} data-compact={compact ? "true" : "false"} className={[field.className, classNames?.field].filter(Boolean).join(" ")}>
+                          <span className={classNames?.fieldLabel}>{field.header ?? field.key}</span>
+                          <span className={classNames?.fieldValue}>{valueOf(field, row)}</span>
+                        </div>))}
+                    </div>)}
+                  {hasSlot(footer) && (<div data-layout={layout} data-surface={resolvedSurface} className={classNames?.footer}>{footer}</div>)}
+                  {hasSlot(time) && (<span data-layout={layout} data-surface={resolvedSurface} className={classNames?.time}>{time}</span>)}
+                </div>
+            </li>);
+    }))}
+    </ul>);
 }

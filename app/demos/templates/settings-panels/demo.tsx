@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { Input, Select, Switch, buttonVariants, cn } from "@/ui/skins";
+import { Select, Switch, buttonVariants, cn } from "@/ui/skins";
 
 const SECTIONS = [
-  { id: "personal", label: "Personal info" },
   { id: "preferences", label: "Preferences" },
   { id: "notifications", label: "Notifications" },
 ];
@@ -42,9 +41,7 @@ function Row({
 }
 
 export default function Demo() {
-  const [section, setSection] = useState("personal");
-  const [name, setName] = useState("Ada Lovelace");
-  const [email, setEmail] = useState("ada@acme.dev");
+  const [section, setSection] = useState("preferences");
   const [language, setLanguage] = useState("en-US");
   const [region, setRegion] = useState("us");
   const [emailOn, setEmailOn] = useState(true);
@@ -73,28 +70,7 @@ export default function Demo() {
         </nav>
       </aside>
 
-      <main className="mx-auto min-w-0 flex-1 px-6 py-6">
-        {section === "personal" && (
-          <>
-            <h3 className="m-0 text-h3 font-strong">Personal info</h3>
-            <div className="mt-4 flex flex-col gap-3">
-              <Input
-                label="Full name"
-                labelLayout="horizontal"
-                name="fullName"
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-              />
-              <Input
-                label="Email address"
-                labelLayout="horizontal"
-                name="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-              />
-            </div>
-          </>
-        )}
+      <div className="mx-auto min-w-0 flex-1 px-6 py-6">
         {section === "preferences" && (
           <>
             <h3 className="m-0 text-h3 font-strong">Preferences</h3>
@@ -135,7 +111,7 @@ export default function Demo() {
             </div>
           </>
         )}
-      </main>
+      </div>
     </div>
   );
 }

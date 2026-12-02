@@ -4,7 +4,7 @@ import {
   buttonTextIconFaceClasses,
 } from "./button";
 import { dialogPartClasses } from "./dialog";
-import { listOptionHoverClasses } from "./list";
+import { listBoxOptionHoverClasses } from "./listbox";
 import type {
   FilterComboboxProps,
   FilterOptionRenderArgs,
@@ -120,7 +120,7 @@ export const filterComboboxClasses = {
   list: "min-h-0 flex-1 min-w-0 overflow-y-auto p-1",
   option: cn(
     "flex min-h-control cursor-pointer select-none items-center gap-x-2 px-2 py-1.5 text-sm text-foreground",
-    listOptionHoverClasses,
+    listBoxOptionHoverClasses,
   ),
   optionLabel: "min-w-0 flex-1 truncate",
   optionDetail: "shrink-0 text-xs text-inherit",

@@ -11,7 +11,7 @@ export function DesignDocs() {
   const { pathname } = useLocation();
   const tpl = findStyleTemplateByPath(pathname);
   const zh = stripSchemePrefix(pathname).startsWith("/zh");
-  const href = `https://cdn.jsdelivr.net/gh/litefytop/litefy@main/app/ui/schemes/${tpl.slug}/design.md`;
+  const href = `https://litefy.top/r/app/ui/schemes/${tpl.slug}/design.md`;
 
   return (
     <ul className={cn("not-typography flex flex-col gap-2 not-prose")}>

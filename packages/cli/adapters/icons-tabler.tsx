@@ -4,6 +4,7 @@ import {
   IconAlertTriangle,
   IconArrowDown,
   IconArrowsUpDown,
+  IconArrowsHorizontal,
   IconArrowLeft,
   IconArrowRight,
   IconArrowUp,
@@ -44,7 +45,7 @@ import {
  * types, `icons`, `sourceNames`); the glyph section is this library's
  * adapter table — each of the 32 contract glyphs is aliased to its tabler
  * export. Glyphs a library does not have would fall back to inline lucide
- * definitions (same shape as icons-phosphor); tabler covers all 32.
+ * definitions (same shape as icons-phosphor); tabler covers all 33.
  *
  * Tabler icons default to 24px (stroke 2) instead of the lucide adapter's
  * 16px — size skeleton slots through classNames as needed.
@@ -114,7 +115,7 @@ export function createFilledIcon(displayName: string, d: string) {
   return Icon;
 }
 
-// ——— adapter table: 32 glyphs, source = @tabler/icons-react ———
+// ——— adapter table: 33 glyphs, source = @tabler/icons-react ———
 
 export const ArrowDown = IconArrowDown;
 export const ArrowLeft = IconArrowLeft;
@@ -140,6 +141,7 @@ export const GripVertical = IconGripVertical;
 export const Loader2 = IconLoader2;
 export const Minus = IconMinus;
 export const MoreHorizontal = IconDots;
+export const MoveHorizontal = IconArrowsHorizontal;
 export const Plus = IconPlus;
 export const RotateCcw = IconRotate2;
 export const Search = IconSearch;
@@ -175,6 +177,7 @@ export type IconName =
   | "loader"
   | "minus"
   | "moreHorizontal"
+  | "moveHorizontal"
   | "plus"
   | "rotateCcw"
   | "search"
@@ -207,6 +210,7 @@ export const icons = {
   loader: Loader2,
   minus: Minus,
   moreHorizontal: MoreHorizontal,
+  moveHorizontal: MoveHorizontal,
   plus: Plus,
   search: Search,
   sparkle: Sparkle,
@@ -242,6 +246,7 @@ export const sourceNames: Record<keyof typeof icons, string> = {
   loader: "Loader2",
   minus: "Minus",
   moreHorizontal: "Dots",
+  moveHorizontal: "ArrowsHorizontal",
   plus: "Plus",
   search: "Search",
   sparkle: "Sparkles",

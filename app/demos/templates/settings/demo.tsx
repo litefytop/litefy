@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { useTheme, type ThemeMode } from "@/ui/utils";
-import { Input, SegmentGroup, Select, Slider, Switch } from "@/ui/skins";
+import { SegmentGroup, Select, Slider, Switch } from "@/ui/skins";
 
 const THEME_OPTIONS = [
   { label: "Light", value: "light" },
@@ -38,8 +38,6 @@ function Row({
 
 export default function Demo() {
   const { theme, setTheme } = useTheme();
-  const [name, setName] = useState("Ada Lovelace");
-  const [email, setEmail] = useState("ada@acme.dev");
   const [scale, setScale] = useState(100);
   const [digest, setDigest] = useState("weekly");
   const [emailOn, setEmailOn] = useState(true);
@@ -48,26 +46,8 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[36rem] w-full flex-col bg-background">
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-6 py-8">
+      <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-6 py-8">
         <h2 className="m-0 text-h3 font-strong">Settings</h2>
-
-        <section className="flex flex-col gap-3">
-          <h3 className="m-0 text-sm control-label">Profile</h3>
-          <Input
-            label="Display name"
-            labelLayout="horizontal"
-            name="displayName"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-          />
-          <Input
-            label="Email"
-            labelLayout="horizontal"
-            name="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-          />
-        </section>
 
         <section className="flex flex-col gap-1">
           <h3 className="m-0 text-sm control-label">Appearance</h3>
@@ -119,7 +99,7 @@ export default function Demo() {
             <Switch aria-label="Public profile" checked={profileOn} onCheckedChange={setProfileOn} />
           </Row>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

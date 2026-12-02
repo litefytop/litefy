@@ -9,7 +9,7 @@ description: An input component with leading/trailing slots and validation state
 
 ## Usage
 
-Input fields for different data types.
+An input with leading/trailing slots.
 
 <ComponentPreview
   name="input-basic"
@@ -17,15 +17,21 @@ Input fields for different data types.
 
 ### Label Layout
 
-`labelLayout` decides where the label sits:
+`labelLayout` decides where the label sits: `vertical` (default) puts the label above and the input below; passing `labelLayout` switches the input into field mode, where validation and description text also apply.
 
-- `vertical` (default) puts the label above and the input below.
-- `horizontal` puts the label on the left, on the same line as the input, fitting compact scenes like table filters.
-- `cell`: an inline floating label — the label floats inside the input and shrinks and rises to the top when focused or already filled, and shifts right automatically to make room when a leading slot is present.
+<ComponentPreview name="input-vertical" />
 
-Passing `labelLayout` switches the input into field mode, where validation and description text also apply.
+### Horizontal Label
 
-<ComponentPreview name="input-variants" />
+`horizontal` puts the label on the left, vertically centered on the same line as the input, fitting compact scenes like table filters.
+
+<ComponentPreview name="input-horizontal" />
+
+### Floating Label
+
+`cell` is an inline floating label — the label floats inside the input and shrinks and rises to the top when focused or already filled, and shifts right automatically to make room when a leading slot is present.
+
+<ComponentPreview name="input-cell" />
 
 ### Disabled
 

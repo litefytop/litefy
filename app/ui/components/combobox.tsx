@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { List, type ListClassNames } from "./list";
+import { ListBox, type ListBoxClassNames } from "./listbox";
 import { Picker } from "./picker";
 import { Search } from "./icons";
 import { useCombobox } from "../utils/use-combobox";
@@ -33,7 +33,7 @@ export interface ComboboxProps extends Omit<React.ComponentProps<"input">, "valu
         input?: string;
         leading?: string;
         trailing?: string;
-        list?: ListClassNames;
+        list?: ListBoxClassNames;
     };
     styles?: {
         panel?: React.CSSProperties;
@@ -130,7 +130,7 @@ export function Combobox({ options, fetcher, value: controlledValue, defaultValu
             if (!e.defaultPrevented)
                 handleKeyDown(e);
         }} className={className} classNames={{ leading: classNames?.leading, input: classNames?.input, trailing: classNames?.trailing, popover: classNames?.panel }} styles={{ leading: styles?.leading, popover: styles?.panel }}>
-      <List highlightIndex={highlightIndex} onHighlightChange={setHighlightIndex} items={items} renderItem={(item) => item} getKey={(item, index) => `${item}-${index}`} empty={emptyNode} onSelect={commit} onScrollBottom={fetcher
+      <ListBox highlightIndex={highlightIndex} onHighlightChange={setHighlightIndex} items={items} renderItem={(item) => item} getKey={(item, index) => `${item}-${index}`} empty={emptyNode} onSelect={commit} onScrollBottom={fetcher
             ? () => {
                 if (remote.hasMore && !remote.loading)
                     remote.loadMore();

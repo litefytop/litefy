@@ -54,16 +54,7 @@ export default function Demo() {
             style={{ aspectRatio: `${photo.w} / ${photo.h}` }}
             src={`https://picsum.photos/seed/${photo.seed}/${photo.w}/${photo.h}`}
             alt={`Photo of ${photo.seed}`}
-            loadingNode={
-              <div className="relative h-full w-full">
-                <span className="absolute inset-0 bg-hover motion-safe:animate-pulse" />
-                <img
-                  className="relative h-full w-full object-cover"
-                  src={`https://picsum.photos/seed/${photo.seed}/30/${Math.round((30 * photo.h) / photo.w)}`}
-                  alt=""
-                />
-              </div>
-            }
+            previewSrc={`https://picsum.photos/seed/${photo.seed}/30/${Math.round((30 * photo.h) / photo.w)}`}
           />
         )}
       />

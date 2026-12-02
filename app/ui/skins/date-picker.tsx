@@ -1,36 +1,81 @@
 ﻿import { DatePicker as DatePickerHeadless } from "@/ui";
-import type { DatePickerProps } from "@/ui";
-import { cn, mergeSlots, mergeStateSlots } from "../utils/cn";
-import { pickerClasses, pickerContentLayoutClasses, pickerInputDisabledClasses, pickerRootDisabledClasses } from "./picker";
+import type { DatePickerClassNames, DatePickerProps } from "@/ui";
+import { buttonInlineClasses } from "./button";
+import { fieldGroupBaseClasses, fieldGroupDisabledClasses, fieldGroupFaceClasses } from "./input";
 import {
   calendarClasses,
   calendarInPanelClasses,
   calendarPanelWidthClasses,
   calendarPopoverWidthClasses,
 } from "./calendar";
+import { cn, mergeSlots, mergeStateSlots } from "../utils/cn";
+import { pickerContentLayoutClasses } from "./picker";
 
-
-const skin = {
-  root: pickerClasses.root,
-  input: pickerClasses.input,
-  trailing: pickerClasses.trailing,
+export const datePickerClasses = {
+  root: cn(fieldGroupBaseClasses, fieldGroupFaceClasses),
+  trigger:
+    "min-h-field min-w-0 flex-1 flex cursor-pointer items-center gap-x-1 border-0 bg-transparent p-0 text-left font-field text-sm leading-5 text-accent-fg outline-none focus-visible:outline-hidden",
+  icon: "inline-flex size-11 shrink-0 items-center justify-center text-foreground",
+  text: "min-w-0 flex-1 truncate pr-1 select-none",
+  trailing: "flex h-full items-center justify-center",
+  trailingClose: cn(
+    buttonInlineClasses,
+    "mr-2 cursor-pointer text-foreground p-0 focus-visible:focus-ring",
+    "pointer-events-auto size-7 min-h-0 min-w-0",
+  ),
   popover: cn(pickerContentLayoutClasses, calendarPopoverWidthClasses, "p-3"),
-  panel: cn(calendarInPanelClasses, calendarPanelWidthClasses),
+  panel: cn(calendarInPanelClasses, calendarPanelWidthClasses, "gap-y-1"),
+  invalid: "text-xs text-danger-independent",
 };
 
-export function DatePicker({ classNames, disabled, ...props }: DatePickerProps) {
-  const { calendar: calendarOverride, ...field } = classNames ?? {};
-  const fieldSkin = disabled
-    ? { ...skin, root: pickerRootDisabledClasses, input: pickerInputDisabledClasses }
-    : skin;
+const rootDisabledClasses = cn(fieldGroupDisabledClasses);
+
+const triggerDisabledClasses =
+  "min-h-field min-w-0 flex-1 flex cursor-not-allowed items-center gap-x-1 border-0 bg-transparent p-0 text-left font-field text-sm leading-5 text-disabled-fg outline-none focus-visible:outline-hidden";
+
+const trailingCloseDisabledClasses = cn(
+  buttonInlineClasses,
+  "mr-2 p-0 pointer-events-none",
+  "size-7 min-h-0 min-w-0",
+);
+
+export function datePickerFieldSkin(disabled?: boolean): typeof datePickerClasses {
+  return disabled
+    ? {
+        ...datePickerClasses,
+        root: rootDisabledClasses,
+        trigger: triggerDisabledClasses,
+        icon: "inline-flex size-11 shrink-0 items-center justify-center text-disabled-fg",
+        trailingClose: trailingCloseDisabledClasses,
+      }
+    : datePickerClasses;
+}
+
+/* 完整皮肤 props（字段壳 + calendar 子皮肤）——供组合皮肤（如 Filter）把
+   DatePicker 作为 headless 内嵌件时整体注入，避免日历层裸奔成零样式。 */
+export function datePickerSkinProps({
+  disabled,
+  className,
+  classNames,
+}: {
+  disabled?: boolean;
+  className?: string;
+  classNames?: DatePickerClassNames;
+} = {}): DatePickerClassNames {
+  const { calendar: calendarOverride, root: rootOverride, ...field } = classNames ?? {};
+  const fieldSkin = datePickerFieldSkin(disabled);
+  return {
+    ...mergeSlots(fieldSkin, { ...field, root: cn(fieldSkin.root, rootOverride, className) }),
+    calendar: mergeStateSlots(calendarClasses, calendarOverride),
+  };
+}
+
+export function DatePicker({ className, classNames, disabled, ...props }: DatePickerProps) {
   return (
     <DatePickerHeadless
       {...props}
       disabled={disabled}
-      classNames={{
-        ...mergeSlots(fieldSkin, field),
-        calendar: mergeStateSlots(calendarClasses, calendarOverride),
-      }}
+      classNames={datePickerSkinProps({ disabled, className, classNames })}
     />
   );
 }

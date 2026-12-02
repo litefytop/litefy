@@ -15,6 +15,28 @@ Compose a form from `Form` + `FormSubmit`; field controls plug in directly with 
   name="form-basic"
 />
 
+### Vertical labels
+
+`labelLayout="vertical"` places the label above the control — it is also the container default, so every control without an explicit layout follows the container. Set it once and Input / Select / MultiSelect and any other control that assembles the field mechanism follow uniformly.
+
+<ComponentPreview name="form-vertical" />
+
+### Horizontal labels
+
+`labelLayout="horizontal"` places the label to the left of the control on the same row; set it once and every control follows. A control's explicit `labelLayout` wins over the container, and `cell` inline forms (floating label, label inside the trigger) are declared by the control itself, never from the container.
+
+<ComponentPreview name="form-horizontal" />
+
+### Multiple columns
+
+`columns` lays the field grid out in multiple columns, each matching the field lane (20rem) and shrinking in narrower containers; put titles and descriptions in `header` and buttons in `footer` so they never compete with fields for a column. Both slots center by default.
+
+<ComponentPreview name="form-columns" />
+
+### Width
+
+Field controls and buttons carry a built-in 20rem maximum width (the field lane), and the field row inside a Form is capped at the same value: in the vertical layout the field row, the controls and the button align at equal width; in the horizontal layout the label and the control share one 20rem row. The `<form>` element itself is `w-full` with no cap (the structural lane) — width is decided by the field grid's column tracks, which match the field lane (20rem) and center within the form.
+
 ## API Reference
 
 ### High-level Components
@@ -27,14 +49,18 @@ The root form component built on top of the native `<form>` element.
 
 | Prop        | Type                                       | Description                                                                                                                                                                                              |
 | ----------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `size`       | `"sm" \| "md" \| "lg" \| "xl"`                 | Form maximum widths of 20, 24, 28 and 32rem respectively, defaults to `"lg"`                                                       |
+| `header`    | `React.ReactNode`                          | Header slot rendered above the field grid (title / description content)                               |
+| `footer`    | `React.ReactNode`                          | Footer slot rendered below the field grid (submit button and other actions) — buttons stay out of the grid so columns never squeeze them |
+| `columns`   | `number`                                   | Number of field-grid columns, defaults to `1`; each column matches the field lane (20rem) and shrinks in narrower containers |
+| `classNames` | `{ header?; body?; footer? }`              | Custom class names for the three structural slots, merged with the skin defaults (tailwind-merge resolves conflicts) |                                                       |
+| `labelLayout` | `"vertical" \| "horizontal"`                 | Container-level label layout distributed via context to controls that assemble the field mechanism; a control's explicit `labelLayout` wins over the container value, which defaults to `vertical` when not set. `cell` never comes from the container — it is a control-declared inline form (e.g. floating label, label inside the trigger) |
 | `className`  | `string`                                         | Custom class for the root form; defaults to `w-full min-w-0`                                                                   |
 | `style`      | `React.CSSProperties`                             | Inline styles for the root form                                                                                             |
 | `onSubmit`  | `(values: FormValues) => Promise<boolean>` | Async submit handler. Receives the preprocessed values, multi-value fields as arrays. Return `true` for success and to trigger `autoReset`; returning `false` or throwing keeps the current input values |
 | `autoReset` | `boolean`                                  | Resets the form automatically when `onSubmit` resolves to `true`, defaults to `true`                                                  |
 | `onReset`   | `() => void`                               | Fired when the form resets — including the `autoReset` after a successful submit and a reset via `ref.reset()`                                                                                           |
 | `ref`       | `React.Ref<FormRef>`                       | Imperative handle exposing `setValues`, `reset`, `submit`                                                     |
-| `children`  | `React.ReactNode`                          | Form content, typically field controls with `name` and `FormSubmit`                                                       |
+| `children`  | `React.ReactNode`                          | Field-grid content, typically field controls with `name`; put submit buttons and actions in `footer`                                                       |
 | `...props`  | `React.ComponentProps<"form">`             | Supports all native form props (except `action`, `onSubmit`, `ref`), spread onto the underlying form element                             |
 
 #### FormRef
@@ -81,8 +107,11 @@ The skeleton attaches no key handlers in `Form` or `FormSubmit` — the behavior
 
 ## Data Attributes
 
-The `<form>` element itself carries no `data-*`.
+The body grid container carries the structural attributes.
 
 | Attribute | Description |
 | --- | --- |
+| `[data-form-header]` / `[data-form-footer]` | Containers rendered when the `header` / `footer` slots are provided |
+| `[data-form-body]` | The field grid container, always rendered |
+| `[data-form-columns]` | Column count on the body (defaults to `1`), letting skins differentiate by column count |
 | `[data-pure-icon]` | On `FormSubmit` — present when its children are a single icon with no text (from [Button](/en/docs/component/button)) |

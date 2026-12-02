@@ -22,6 +22,7 @@ export interface TableColumn<T> {
 export interface TableClassNames {
     table?: string;
     caption?: string;
+    frame?: string;
     col?: string;
     head?: string;
     headRow?: string;
@@ -270,6 +271,8 @@ export function Table<T extends object>({ data, columns, sort: controlledSort, o
     const scrollMinWidth = selectable
         ? `calc(${SELECTION_COLUMN_WIDTH}px + ${MIN_COLUMN_WIDTH}px * ${orderedColumns.length})`
         : `calc(${MIN_COLUMN_WIDTH}px * ${orderedColumns.length})`;
+    const captionId = React.useId();
+    const hasCaption = caption !== null && caption !== undefined;
     const colGroup = (<colgroup>
       {allColumns.map((column) => {
         const isSelection = selectable && column.key === SELECTION_KEY;
@@ -282,94 +285,96 @@ export function Table<T extends object>({ data, columns, sort: controlledSort, o
     })}
     </colgroup>);
     return (<TableRoot {...props} className={className} style={{ ...styles?.wrapper }}>
-      <TableHead className={classNames?.head} style={{ minWidth: scrollMinWidth }}>
-        <TableBase className={classNames?.table} style={styles?.table}>
-          {caption !== null && caption !== undefined && <caption className={classNames?.caption}>{caption}</caption>}
-          {colGroup}
-          <thead>
-            <tr className={classNames?.headRow}>
-              {allColumns.map((column, ci) => {
-            const isSelection = selectable && ci === 0;
-            const sorted = sort?.key === column.key;
-            const SortIcon = !sorted
-                ? ArrowUpDown
-                : sort!.direction === "asc"
-                    ? ArrowUp
-                    : ArrowDown;
-            const draggable = columnDrag && !isSelection && orderedColumns.length > 1;
-            const dragOver = dragOverKey === column.key;
-            const grabbed = grabbedKey === column.key;
-            const thProps = draggable
-                ? {
-                    draggable: true,
-                    onDragStart: (event: React.DragEvent<HTMLTableCellElement>) => {
-                        dragKeyRef.current = column.key;
-                        event.dataTransfer.effectAllowed = "move";
-                        event.dataTransfer.setData("text/plain", column.key);
-                    },
-                    onDragOver: (event: React.DragEvent<HTMLTableCellElement>) => {
-                        if (!dragKeyRef.current || dragKeyRef.current === column.key)
-                            return;
-                        event.preventDefault();
-                        event.dataTransfer.dropEffect = "move";
-                        if (!dragOver)
-                            setDragOverKey(column.key);
-                    },
-                    onDrop: (event: React.DragEvent<HTMLTableCellElement>) => {
-                        event.preventDefault();
-                        const from = dragKeyRef.current;
-                        if (from)
-                            moveColumn(from, column.key);
-                        clearDrag();
-                    },
-                    onDragEnd: clearDrag,
-                }
-                : undefined;
-            return (<th key={column.key} scope="col" aria-sort={sorted ? (sort!.direction === "asc" ? "ascending" : "descending") : undefined} data-align={isSelection ? "center" : column.align ?? "left"} data-sortable={column.sortable || undefined} data-sorted={sorted || undefined} data-drag-over={dragOver || undefined} className={[column.className, classNames?.headCell].filter(Boolean).join(" ")} onClick={column.sortable ? () => handleHeaderClick(column) : undefined} {...thProps}>
-                    <span className={classNames?.headLabel} data-align={column.align ?? "left"}>
-                      {column.header ?? column.key}
-                      {column.sortable && (<SortIcon aria-hidden className={classNames?.sortIcon} data-active={sorted || undefined}/>)}
-                      {draggable && (<button type="button" aria-label={dragHandleLabel} aria-pressed={grabbed} data-grabbed={grabbed || undefined} className={classNames?.dragHandle} onClick={(event) => event.stopPropagation()} onKeyDown={(event) => handleGrabKeyDown(event, column.key)}>
-                          <GripVertical aria-hidden/>
-                        </button>)}
-                    </span>
-                  </th>);
-        })}
-            </tr>
-            {headExtra}
-          </thead>
-        </TableBase>
-      </TableHead>
-      <TableBody className={classNames?.body} style={{ minWidth: scrollMinWidth }} {...(virtual ? { ref: virtualizer.containerProps.ref, onScroll: virtualizer.containerProps.onScroll } : {})}>
-        <TableBase className={classNames?.table} style={styles?.table}>
+      {hasCaption && <div id={captionId} className={classNames?.caption}>{caption}</div>}
+      <div className={classNames?.frame}>
+        <TableHead className={classNames?.head} style={{ minWidth: scrollMinWidth }}>
+          <TableBase className={classNames?.table} style={styles?.table} aria-labelledby={hasCaption ? captionId : undefined}>
             {colGroup}
-            <tbody>
-              {rows.length === 0 ? (<tr>
-                  <td colSpan={allColumns.length} className={classNames?.empty}>
-                    {empty ?? (loading ? "Loading..." : "No data")}
-                  </td>
-                </tr>) : (<>
-                  {virtual && startIndex > 0 ? (<tr aria-hidden="true" style={{ height: startIndex * rowHeight$ }}>
-                      <td aria-label="placeholder" colSpan={allColumns.length}/>
-                    </tr>) : null}
-                  {visibleRows.map((row, ri) => {
-            const i = startIndex + ri;
-            return (<tr key={keyOf(row, i)} className={classNames?.row} data-selectable={selectable || undefined} data-zebra={zebra && i % 2 === 1 ? "odd" : undefined} onClick={selectable ? (event) => handleRowClick(event, keyOf(row, i)) : undefined}>
-                  {allColumns.map((column, ci) => {
-                const isSelection = selectable && ci === 0;
-                const value = column.render ? column.render(row) : String(row[column.key] ?? "");
-                return (<td key={column.key} data-align={isSelection ? "center" : column.align ?? "left"} data-label={isSelection || typeof column.header !== "string" ? undefined : column.header} data-selection-cell={isSelection || undefined} className={[column.className, classNames?.cell].filter(Boolean).join(" ")}>
-                      {isSelection ? (<Checkbox classNames={classNames?.checkbox} aria-label={rowLabel} checked={selectedSet.has(keyOf(row, i))} onCheckedChange={() => toggleRow(keyOf(row, i))}/>) : column.collapse ? (<CollapseCell className={classNames?.cellCollapse} content={value} title={typeof value === "string" ? value : undefined}/>) : value}
-                    </td>);
-            })}
-                </tr>);
-        })}
-                  {virtual && endIndex < rows.length ? (<tr aria-hidden="true" style={{ height: (rows.length - endIndex) * rowHeight$ }}>
-                      <td aria-label="placeholder" colSpan={allColumns.length}/>
-                    </tr>) : null}
-                </>)}
-            </tbody>
+            <thead>
+              <tr className={classNames?.headRow}>
+                {allColumns.map((column, ci) => {
+              const isSelection = selectable && ci === 0;
+              const sorted = sort?.key === column.key;
+              const SortIcon = !sorted
+                  ? ArrowUpDown
+                  : sort!.direction === "asc"
+                      ? ArrowUp
+                      : ArrowDown;
+              const draggable = columnDrag && !isSelection && orderedColumns.length > 1;
+              const dragOver = dragOverKey === column.key;
+              const grabbed = grabbedKey === column.key;
+              const thProps = draggable
+                  ? {
+                      draggable: true,
+                      onDragStart: (event: React.DragEvent<HTMLTableCellElement>) => {
+                          dragKeyRef.current = column.key;
+                          event.dataTransfer.effectAllowed = "move";
+                          event.dataTransfer.setData("text/plain", column.key);
+                      },
+                      onDragOver: (event: React.DragEvent<HTMLTableCellElement>) => {
+                          if (!dragKeyRef.current || dragKeyRef.current === column.key)
+                              return;
+                          event.preventDefault();
+                          event.dataTransfer.dropEffect = "move";
+                          if (!dragOver)
+                              setDragOverKey(column.key);
+                      },
+                      onDrop: (event: React.DragEvent<HTMLTableCellElement>) => {
+                          event.preventDefault();
+                          const from = dragKeyRef.current;
+                          if (from)
+                              moveColumn(from, column.key);
+                          clearDrag();
+                      },
+                      onDragEnd: clearDrag,
+                  }
+                  : undefined;
+              return (<th key={column.key} scope="col" aria-sort={sorted ? (sort!.direction === "asc" ? "ascending" : "descending") : undefined} data-align={isSelection ? "center" : column.align ?? "left"} data-sortable={column.sortable || undefined} data-sorted={sorted || undefined} data-drag-over={dragOver || undefined} className={[column.className, classNames?.headCell].filter(Boolean).join(" ")} onClick={column.sortable ? () => handleHeaderClick(column) : undefined} {...thProps}>
+                      <span className={classNames?.headLabel} data-align={column.align ?? "left"}>
+                        {column.header ?? column.key}
+                        {column.sortable && (<SortIcon aria-hidden className={classNames?.sortIcon} data-active={sorted || undefined}/>)}
+                        {draggable && (<button type="button" aria-label={dragHandleLabel} aria-pressed={grabbed} data-grabbed={grabbed || undefined} className={classNames?.dragHandle} onClick={(event) => event.stopPropagation()} onKeyDown={(event) => handleGrabKeyDown(event, column.key)}>
+                            <GripVertical aria-hidden/>
+                          </button>)}
+                      </span>
+                    </th>);
+          })}
+              </tr>
+              {headExtra}
+            </thead>
           </TableBase>
-      </TableBody>
+        </TableHead>
+        <TableBody className={classNames?.body} style={{ minWidth: scrollMinWidth }} {...(virtual ? { ref: virtualizer.containerProps.ref, onScroll: virtualizer.containerProps.onScroll } : {})}>
+          <TableBase className={classNames?.table} style={styles?.table} aria-labelledby={hasCaption ? captionId : undefined}>
+              {colGroup}
+              <tbody>
+                {rows.length === 0 ? (<tr>
+                    <td colSpan={allColumns.length} className={classNames?.empty}>
+                      {empty ?? (loading ? "Loading..." : "No data")}
+                    </td>
+                  </tr>) : (<>
+                    {virtual && startIndex > 0 ? (<tr aria-hidden="true" style={{ height: startIndex * rowHeight$ }}>
+                        <td aria-label="placeholder" colSpan={allColumns.length}/>
+                      </tr>) : null}
+                    {visibleRows.map((row, ri) => {
+              const i = startIndex + ri;
+              return (<tr key={keyOf(row, i)} className={classNames?.row} data-selectable={selectable || undefined} data-zebra={zebra && i % 2 === 1 ? "odd" : undefined} onClick={selectable ? (event) => handleRowClick(event, keyOf(row, i)) : undefined}>
+                    {allColumns.map((column, ci) => {
+                  const isSelection = selectable && ci === 0;
+                  const value = column.render ? column.render(row) : String(row[column.key] ?? "");
+                  return (<td key={column.key} data-align={isSelection ? "center" : column.align ?? "left"} data-label={isSelection || typeof column.header !== "string" ? undefined : column.header} data-selection-cell={isSelection || undefined} className={[column.className, classNames?.cell].filter(Boolean).join(" ")}>
+                        {isSelection ? (<Checkbox classNames={classNames?.checkbox} aria-label={rowLabel} checked={selectedSet.has(keyOf(row, i))} onCheckedChange={() => toggleRow(keyOf(row, i))}/>) : column.collapse ? (<CollapseCell className={classNames?.cellCollapse} content={value} title={typeof value === "string" ? value : undefined}/>) : value}
+                      </td>);
+              })}
+                  </tr>);
+          })}
+                    {virtual && endIndex < rows.length ? (<tr aria-hidden="true" style={{ height: (rows.length - endIndex) * rowHeight$ }}>
+                        <td aria-label="placeholder" colSpan={allColumns.length}/>
+                      </tr>) : null}
+                  </>)}
+              </tbody>
+            </TableBase>
+        </TableBody>
+      </div>
     </TableRoot>);
 }

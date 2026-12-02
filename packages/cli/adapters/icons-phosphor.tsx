@@ -6,6 +6,7 @@ import {
   ArrowRight as IconArrowRight,
   ArrowUp as IconArrowUp,
   ArrowsDownUp as IconArrowsDownUp,
+  ArrowsHorizontal as IconArrowsHorizontal,
   Calendar as IconCalendar,
   CaretDoubleLeft as IconCaretDoubleLeft,
   CaretDoubleRight as IconCaretDoubleRight,
@@ -44,7 +45,7 @@ import {
  * types, `icons`, `sourceNames`); the glyph section is this library's
  * adapter table — each of the 32 contract glyphs is aliased to its phosphor
  * export. Glyphs a library does not have would fall back to inline lucide
- * definitions copied from the default face; phosphor covers all 32.
+ * definitions copied from the default face; phosphor covers all 33.
  *
  * Phosphor icons default to 1em (context size, regular weight) instead of
  * the lucide adapter's 16px — size skeleton slots through classNames as
@@ -115,7 +116,7 @@ export function createFilledIcon(displayName: string, d: string) {
   return Icon;
 }
 
-// ——— adapter table: 32 glyphs, source = @phosphor-icons/react ———
+// ——— adapter table: 33 glyphs, source = @phosphor-icons/react ———
 
 export const ArrowDown = IconArrowDown;
 export const ArrowLeft = IconArrowLeft;
@@ -141,6 +142,7 @@ export const GripVertical = IconDotsSixVertical;
 export const Loader2 = IconCircleNotch;
 export const Minus = IconMinus;
 export const MoreHorizontal = IconDotsThree;
+export const MoveHorizontal = IconArrowsHorizontal;
 export const Plus = IconPlus;
 export const RotateCcw = IconArrowCounterClockwise;
 export const Search = IconMagnifyingGlass;
@@ -176,6 +178,7 @@ export type IconName =
   | "loader"
   | "minus"
   | "moreHorizontal"
+  | "moveHorizontal"
   | "plus"
   | "rotateCcw"
   | "search"
@@ -208,6 +211,7 @@ export const icons = {
   loader: Loader2,
   minus: Minus,
   moreHorizontal: MoreHorizontal,
+  moveHorizontal: MoveHorizontal,
   plus: Plus,
   search: Search,
   sparkle: Sparkle,
@@ -243,6 +247,7 @@ export const sourceNames: Record<keyof typeof icons, string> = {
   loader: "CircleNotch",
   minus: "Minus",
   moreHorizontal: "DotsThree",
+  moveHorizontal: "ArrowsHorizontal",
   plus: "Plus",
   search: "MagnifyingGlass",
   sparkle: "Sparkle",

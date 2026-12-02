@@ -55,13 +55,6 @@ export default {
       zh: "日历",
     },
   },
-  "card-table": {
-    name: "CardTable",
-    displayName: {
-      en: "CardTable",
-      zh: "卡片表格",
-    },
-  },
   callout: {
     name: "Callout",
     displayName: {
@@ -74,6 +67,13 @@ export default {
     displayName: {
       en: "Card",
       zh: "卡片",
+    },
+  },
+  "card-select": {
+    name: "CardSelect",
+    displayName: {
+      en: "Card Select",
+      zh: "卡片选择",
     },
   },
   cascader: {
@@ -109,13 +109,6 @@ export default {
     displayName: {
       en: "Checkbox",
       zh: "复选框",
-    },
-  },
-  "checkbox-card": {
-    name: "CheckboxCard",
-    displayName: {
-      en: "Checkbox Card",
-      zh: "复选卡片",
     },
   },
   "chip-group": {
@@ -160,13 +153,6 @@ export default {
       zh: "数字滚动",
     },
   },
-  details: {
-    name: "Details",
-    displayName: {
-      en: "Details",
-      zh: "详情披露",
-    },
-  },
   "date-picker": {
     name: "Date Picker",
     displayName: {
@@ -209,18 +195,18 @@ export default {
       zh: "浮动目录",
     },
   },
-  "date-range-picker": {
-    name: "Date Range Picker",
-    displayName: {
-      en: "Date Range Picker",
-      zh: "日期区间",
-    },
-  },
   "filter-combobox": {
     name: "Filter Combobox",
     displayName: {
       en: "Filter Combobox",
       zh: "组合筛选器",
+    },
+  },
+  filter: {
+    name: "Filter",
+    displayName: {
+      en: "Filter",
+      zh: "筛选器",
     },
   },
   form: {
@@ -270,6 +256,13 @@ export default {
     displayName: {
       en: "List",
       zh: "列表",
+    },
+  },
+  listbox: {
+    name: "ListBox",
+    displayName: {
+      en: "ListBox",
+      zh: "选择列表",
     },
   },
   masonry: {
@@ -382,13 +375,6 @@ export default {
     displayName: {
       en: "Radio",
       zh: "单选框",
-    },
-  },
-  "radio-card": {
-    name: "RadioCardGroup",
-    displayName: {
-      en: "Radio Card",
-      zh: "单选卡片",
     },
   },
   segment: {

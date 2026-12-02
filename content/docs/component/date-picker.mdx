@@ -1,6 +1,6 @@
 ---
 title: Date Picker
-description: A date picker built on native JavaScript Date — an editable input, a month panel and pointer-anchored popover in one shipped component
+description: A button trigger plus a single calendar panel — pick one date with one click, or a start/end range with `mode="range"`
 ---
 
 ## Installation
@@ -9,15 +9,31 @@ description: A date picker built on native JavaScript Date — an editable input
 
 ## Usage
 
-An input plus a month panel, on native `Date` values — no date library required.
+A button trigger plus a single calendar panel, on native `Date` values — no date library required. Click the trigger to open the panel, click again to close.
 
 <ComponentPreview
   name="date-picker-basic"
 />
 
+### Range selection
+
+`mode="range"` switches to range selection on the same calendar panel:
+
+| Stage | Behavior |
+| --- | --- |
+| Waiting for start | The first click writes the start date and moves to waiting-for-end |
+| Waiting for end | Hovering an available date previews the "start → hovered day" band; leaving the grid clears the preview |
+| Done | A second click commits and closes when the date is not earlier than the start; otherwise it becomes the new start. Start equals end is allowed |
+
+Reopening with a start but no end resumes from the end. `Esc` closes the panel but keeps the selected start for the next open.
+
+The selected range and the hover preview share the Calendar's active appearance; the `start`, `end`, and `between` roles are only kept by `data-range`.
+
+<ComponentPreview name="date-picker-range" />
+
 ### Disabled
 
-`disabled` natively disables both the input and the calendar controls; opening, input submission, date selection, and keyboard navigation are blocked by JavaScript.
+`disabled` natively disables the trigger, the close button, and the calendar controls; opening, clearing, date selection, and keyboard navigation are blocked by JavaScript.
 
 The disabled look uses `bg-disabled`, `text-disabled-fg`, and `cursor-not-allowed`.
 
@@ -31,34 +47,55 @@ Works controlled or uncontrolled; the visible month and the panel open state are
 
 | Prop | Type | Description |
 | :--- | :--- | :--- |
-| `value` | `Date \| null` | Controlled selected date |
-| `defaultValue` | `Date \| null` | Initial selected date (uncontrolled) |
-| `onValueChange` | `(date: Date) => void` | Fired when a date is committed — picked from the panel, or `Enter` after typing a complete date |
-| `placeholder` | `string` | Input placeholder text, defaults to `"Select or type a date"` |
-| `disabled` | `boolean` | Disables the input and the panel |
-| `invalid` | `boolean` | External validation-failed state — emits `aria-invalid` (also set internally when validation clears the input) |
+| `mode` | `"single" \| "range"` | Single date or range mode, defaults to `"single"` |
+| `value` | `Date \| null \| DateRange` | Controlled value — `Date \| null` in single mode, `{ start: Date \| null; end: Date \| null }` in range mode |
+| `defaultValue` | `Date \| null \| DateRange` | Initial value (uncontrolled) |
+| `onValueChange` | `(value: Date \| null \| DateRange) => void` | Called with a `Date` when a single date commits, a `DateRange` when a range completes, and the empty value when cleared |
+| `placeholder` | `string` | Placeholder text, defaults to `"Select a date"` (single) / `"Select a date range"` (range) |
+| `separator` | `string` | Separator text between both ends in range mode, defaults to `–` |
+| `clearText` | `string` | Accessible name of the built-in close icon button in range mode, defaults to `Clear` |
+| `invalidText` | `string` | Message shown when the start is later than the end, defaults to `Start must not exceed end` |
+| `disabled` | `boolean` | Disables the trigger, the close button, and the panel |
+| `invalid` | `boolean` | External validation-failed state — emits `data-invalid` |
 | `firstDayOfWeek` | `0 \| 1` | First day of the week (`0` = Sunday, `1` = Monday), defaults to `0` |
 | `isDateDisabled` | `(date: Date) => boolean` | Predicate that disables dates in the calendar |
-| `trailing` | `React.ReactNode` | Trailing decoration in the input, defaults to `CalendarIcon` |
-| `onKeyDown` | `React.KeyboardEventHandler<HTMLInputElement>` | Runs before the built-in `Enter` commit; `preventDefault()` cancels the commit |
-| `classNames` | `{ root?: string; input?: string; trailing?: string; popover?: string; panel?: string; calendar?: CalendarClassNames }` | `root` controls the field root (20rem maximum by default), `input` the inner input, `popover` the floating layer (20rem maximum width by default, constrained by the viewport width minus 1rem), and `panel` the calendar panel |
-| `styles` | `{ input?; trailing? }` — each `React.CSSProperties` | Inline styles for the input and trailing decoration only; there are no root or popover style slots |
+| `weekdayLabels` / `monthLabels` | `string[]` | Replace weekday and month names wholesale for i18n, English abbreviations / months by default |
+| `trailing` | `React.ReactNode` | Extra node to the right of the trigger (e.g. a caller-owned clear button); not rendered by default |
+| `onKeyDown` | `React.KeyboardEventHandler<HTMLElement>` | Runs before the built-in key handling; `preventDefault()` cancels it |
+| `className` | `string` | Custom class for the field root, merged with `classNames.root` |
+| `classNames` | `{ root?: string; trigger?: string; icon?: string; text?: string; trailing?: string; trailingClose?: string; popover?: string; panel?: string; invalid?: string; calendar?: CalendarClassNames }` | `root` controls the field root, `trigger` the trigger button, `icon` the calendar icon box, `text` the display text (placeholder and selected value), `trailing` / `trailingClose` the trailing node and the built-in close button, `popover` the floating layer, `panel` the calendar panel, and `invalid` the range error message |
+| `styles` | `{ root?; trigger?; icon?; text?; trailing?; popover?; panel?; invalid? }` — each `React.CSSProperties` | Inline styles per slot; there are no `trailingClose` or `calendar` style slots |
 
-While the panel is open, `ArrowDown` / `ArrowUp` move focus into the calendar's first / last control; `Escape` closes the panel and returns focus to the input.
+## Relationship with Calendar
+
+The component reuses Calendar's grid, arrow-key focus movement, and month/year views.
+
+Calendar's optional `range` / `weekdayLabels` / `monthLabels` / `onHoverDateChange` props are enabled in range mode; behavior is unchanged when omitted.
+
+The popover keeps `popover="manual"` and renders in the top layer, so it survives `overflow-hidden` table header cells.
+
+The panel is pinned to the seven-cell grid width (`7 × --width-control`; cells stay 44×44 across views); the popover hugs the panel's natural width and never compresses to a narrow trigger; only a very narrow viewport caps it with the viewport gutter and horizontal scrolling.
+
+The panel height is constant too: the days view always renders six week rows, and the month/year views stretch to the same height with taller rows — switching views never resizes the popover or triggers a reposition.
 
 ## Keyboard Interactions
 
 | Key | Description |
 | --- | --- |
-| `Enter` | Parses the typed text — commits a full valid date, or jumps to the month / year view for partial input |
-| `Escape` | Closes the panel and re-parses the typed text |
-| `ArrowDown` | Opens the panel from the input; while open, moves focus into the panel |
+| `Space` / `Enter` | Opens or closes the panel |
+| `Escape` | Closes the panel (range mode keeps the selected start) |
+| `ArrowDown` | Opens the panel and moves focus into it |
+| `Backspace` | Clears the selected value and fires `onValueChange` with the empty value |
 
-Typing a full valid date live-syncs the calendar selection without closing the panel.
+While the panel is open, `ArrowDown` / `ArrowUp` move focus into the calendar's first / last control; arrow keys move focus inside the panel and `Enter` selects.
 
 ## Data Attributes
 
 | Attribute | Description |
 | --- | --- |
 | `[data-open]` | On the root element — present while the panel is open |
+| `[data-invalid]` | On the root element — present when `invalid` is passed |
+| `[data-incomplete]` | On the root element — present in range mode with only one side selected |
 | `[data-disabled]` | On the root element — present when the entire date picker is disabled |
+| `data-range` | The cell's role in the range: `start` / `end` / `between` |
+| `data-in-range` | The cell is inside the selected or hover-previewed range |

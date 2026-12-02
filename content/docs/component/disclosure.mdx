@@ -1,0 +1,97 @@
+---
+title: Disclosure
+description: A lightweight disclosure component — a text trigger expanding content in flow, with a native details variant, reverse placement and controlled / uncontrolled open state
+---
+
+## Installation
+
+<Installation name="disclosure" />
+
+## Usage
+
+Click the text trigger to expand or collapse the content; the content stays mounted and animates by height.
+
+<ComponentPreview
+  name="disclosure-basic"
+/>
+
+### Native variant
+
+`variant="native"` renders a native `<details>` / `<summary>` pair — expanding, collapsing and the toggle event come from the browser itself, with no JavaScript state involved. Toggling is instant (no animation); pick the default variant for animated, fully controlled panels.
+
+<ComponentPreview
+  name="disclosure-native"
+/>
+
+### Native Exclusive Grouping
+
+Give several native disclosures the same `name` to form an exclusive group: opening one automatically closes the others, handled natively by the browser.
+
+Minimum versions: Chrome 126+, Safari 17.2+, Firefox 130+; older browsers fall back to independent panels.
+
+<ComponentPreview
+  name="disclosure-native-group"
+/>
+
+### Reverse disclosure
+
+`triggerPlacement="end"` sinks the trigger to the bottom and expands the content above it — after expanding, the trigger text stays at the bottom edge and newly revealed content is visible right away.
+
+<ComparePreview names={["disclosure-basic", "disclosure-end"]} labels={["Default", "Reverse"]} />
+
+### Disabled
+
+`disabled` prevents the trigger from toggling and keeps the content in its current state; expanded content remains interactive. In the native variant, `disabled` cancels trigger-row activation and preserves the current state, without taking over `open` / `onToggle`.
+
+<ComponentPreview
+  name="disclosure-disabled"
+/>
+
+<ComponentPreview
+  name="disclosure-native-disabled"
+/>
+
+## API Reference
+
+### High-level Components
+
+Ready-to-use composite components.
+
+#### Disclosure
+
+A lightweight disclosure. The default variant is a text trigger plus a grid height-animated content area without the header frame of a collapse panel; the native variant is a thin shell over the native `<details>` element — open state, exclusivity and keyboard activation are managed by the browser.
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `variant` | `"default" \| "native"` | `default` (default): JS-controlled disclosure with height animation; `native`: native `<details>` disclosure — toggling, exclusivity and keyboard activation handled by the browser, no JS state |
+| `label` | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | Trigger label; accepts a function receiving the open state (native variant resolves it against the initial open state) |
+| `icon` | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | Expand/collapse icon; accepts a function receiving the open state, defaults to `ChevronDown`; pass `null` in the native variant to render no icon |
+| `triggerPlacement` | `"start" \| "end"` | Trigger position (default variant only): `start` (default) places the trigger above and expands content downward; `end` places it below and expands content upward (reverse disclosure) |
+| `open` | `boolean` | Controlled open state (default variant); in the native variant, passed through to the native `open` attribute |
+| `defaultOpen` | `boolean` | Initial open state (uncontrolled), defaults to `false` |
+| `onOpenChange` | `(open: boolean) => void` | Called when the open state changes (default variant) |
+| `name` | `string` | Exclusive group name (native variant), passed through natively to the `<details>` element |
+| `onToggle` | `React.ReactEventHandler<HTMLElement>` | Listens to the native toggle event (native variant) |
+| `disabled` | `boolean` | Default variant: prevents the trigger from toggling and keeps the current open state. Native variant: cancels trigger-row activation and preserves the current state, content area stays interactive. Defaults to `false` |
+| `itemKey` | `string` | Suffix for the trigger and content ids (default variant), used for accessibility association |
+| `className` | `string` | Custom classes, applied to the root element |
+| `style` | `React.CSSProperties` | Inline styles, applied to the root element |
+| `classNames` | `{ trigger?: string; icon?: string; content?: string }` | Custom classes for the three slots: trigger, icon, content container (in the native variant the trigger slot lands on `<summary>`) |
+| `styles` | `{ trigger?: React.CSSProperties; icon?: React.CSSProperties; content?: React.CSSProperties }` | Inline styles for the same three slots |
+| `children` | `React.ReactNode` | Disclosure content |
+| `...props` | `React.ComponentProps<"div">` | Supports all native div props |
+
+## Keyboard Interactions
+
+| Key | Description |
+| --- | --- |
+| `Enter` / `Space` | Default variant: activates the focused enabled trigger via the native `<button>`; disabled triggers do not respond. Native variant: the native `<summary>` expands or collapses the disclosure; activation is cancelled when disabled |
+| `Tab` | Default variant: reaches the trigger and content in DOM order; a collapsed content area uses `visibility: hidden` — its focusable elements leave the tab order and accessibility tree, and are restored once expanded. Native variant: reaches the trigger row, including disabled items; disabled items stay focusable and announce `aria-disabled`, and a collapsed disclosure keeps its content mounted, so its focusable elements remain in the tab order |
+
+## Data Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `[data-open]` | Default variant: on the root container, content area and default icon — marks the open state and drives the icon rotation. Native variant: the native `[open]` attribute on the root `<details>` element, present while expanded — the skin uses it to drive icon rotation and hover tinting |
+| `[data-disabled]` | On the root element — present when `disabled` is `true` |
+| `[data-placement]` | Default variant: on the content area and default icon — `"start"` / `"end"`, the reverse disclosure flips spacing and icon direction accordingly |

@@ -1,18 +1,27 @@
 # DatePicker 骨架（app/ui/components/date-picker.tsx）
 
-- 职责：日期输入框 + 日历面板：文本解析年 / 年月 / 完整日期，选中后经 `Picker` 定位展示。
+- 职责：按钮触发器 + 单日历面板的日期选择器：`mode="single"` 点一次选一天，`mode="range"` 点两次选出起止区间。不可输入——键入解析整套已随合并删除（用户定 2026-12-01：区间不可输入则单日也不输入，DateRangePicker 整体并入本组件）。
 
 ## 行为 / 状态
 
-- `value`/`defaultValue` 为 `Date | null`；`onValueChange` 只在提交日期的 `commit` 触发（打字中的完整日期不触发）；`open` 仅内部状态，初始 false
-- 初值：`text` 取初值 `toISODate`，`selected` 取初值，`visibleMonth` 取初值月初（缺省 `currentDate`），`view="days"`；外部 `value` 变化时同步 `committedRef`、`selected`、`text`，有值时回到该月 days 视图
-- 文本解析（`parseInput`）：trim 后以 `[\s,/，]+` 归一为 `-` 分段；单段 4 位数字为年、两段为合法年月、三段经 `parseISODate` 校验为完整日期，其余非法，空串为空
-- 输入：每次改字清错误；解析为完整日期时立即写 `selected` 与 `visibleMonth`，但不提交
-- `applyParsed`：空串清错误；非法清空文本并置错误；年写该年 1 月、切 months 视图并展开；年月写月初、days 视图并展开；完整日期与 `committedRef` 相同则收起，否则 `commit`
-- `commit`：写 `selected`/`text`/`visibleMonth`、回 days 视图、关闭、更新 `committedRef`、`onValueChange(date)`
-- Enter 应用解析；面板关闭时同样应用解析，故年 / 年月文本会重新展开
-- 输入框键盘：先走外部 `onKeyDown`，再经 `usePanelFocus`（utils/use-panel-focus）在面板打开时用 ArrowDown/ArrowUp 聚焦首/尾可聚焦项，最后 Enter 应用解析
-- `Picker` 承载输入：`value=text`、`onValueChange=handleTextChange`，`placeholder` 缺省 "Select or type a date"，`aria-invalid` 由内部错误或 `invalid` 合成，`trailing` 缺省日历图标；传 `matchPanelWidth={false}`，日历面板不被字段宽度压缩
-- `Calendar`（components/calendar.tsx）接 `value=selected`、受控 `visibleMonth`、`onChange=commit`、受控 `view`；月选择写 `YYYY-MM`、年选择写年份文本并清错误；`firstDayOfWeek` 默认 0，`isDateDisabled` 透传
-- 槽位：`classNames.root/input/trailing/popover/panel/calendar`；`styles.input/trailing`；字段类槽为 string，calendar 子槽沿用 Calendar 的 `SlotClassName` 合并规则
-- 禁用遵循 `ui/schemes.md` 第 8 条：disabled 同时传 Picker 与 Calendar，commit、文本变更、解析应用、open 与键盘处理均由 JS 阻断；皮肤完整替换字段 root/input 正常类串，Calendar 按日期/月/年/导航/标题禁用态逐项替换，保留布局并显式禁用色与 `cursor-not-allowed`
+- `mode`：`"single"`（默认）/ `"range"`；值统一用 `Date` 对象——单日 `Date | null`，区间 `DateRange`（`{ start: Date | null; end: Date | null }`，本组件导出的接口，不依赖 filter-query 的 ISO 字符串 `DateRangeValue`，Filter 自行 `toISODate` / `parseISODate` 转换）
+- `value` / `defaultValue` / `onValueChange`：受控非受控皆可；`onValueChange` 单日提交回调 `Date`、清空回调 `null`，区间完成回调 `DateRange`、清空回调 `{ start: null, end: null }`
+- 触发器：`PickerRoot` 内单个 `<button type="button">`（`aria-haspopup="dialog"` + `aria-expanded` + `aria-controls`），日历图标 + 显示文本（`text` 槽 truncate）；点击开合面板；`trailing` prop 渲染为触发按钮右侧的流内 span（Filter 单日清除钮挂这里），默认不渲染——行尾日历图标是旧输入框形态遗产，合并后触发器内已有前导图标，不得复活（2026-12-01 删 `DEFAULT_TRAILING`）
+- 显示文本：单日 `toISODate(value)` 或占位（缺省 `"Select a date"`）；区间两端齐备 `start separator end`、单端单侧、空值占位（缺省 `"Select a date range"`）；`separator` 缺省 `–`
+- 暂存态：`selected`（单日）/ `selectedRange`（区间）+ `hoveredDate`（区间悬停预览）+ `picking`（区间等待端）+ `view` / `visibleMonth`；受控值经 signature（ISO 串 / `start|end` 串）变化同步暂存态并回起点月
+- 单日提交 `commitSingle`：写 `selected` / `visibleMonth`、回 days 视图、关闭、`onValueChange(date)`
+- 区间状态机 `handleSelect`：`picking === "start"` 或已有终点 → 写起点、`picking = "end"`；日期早于起点 → 重置为新起点；否则 `commitRange`（起点 = 已选起点 ?? 本次）、回 `picking = "start"` 并关闭。已有起点无终点时再打开自动从终点续选（`openPicker`）
+- 区间悬停预览：`selectedRange` 无终点且有起点时以 `hoveredDate` 合成 `previewRange` 传 `Calendar.range`；移出网格清空
+- 区间内置清除钮：面板打开时渲染（`trailingClose` 槽，`clearText` 为 `aria-label`），点击 `clearValue` 清值且面板保持打开；起点晚于终点在面板底部 `invalid` 槽行内提示（`role="alert"`，`invalidText`）——只提示不阻断
+- 键盘（触发按钮上）：外部 `onKeyDown` 先行 → `Backspace` 清值 → `Escape` 关闭 → `ArrowDown` 打开 → `usePanelFocus`（utils/use-panel-focus）面板打开时 ArrowDown/ArrowUp 聚焦首/尾可聚焦项；面板内 Escape 经 PickerContent 关闭
+- `Calendar`（components/calendar.tsx）：受控 `visibleMonth` / `view`、`onChange=handleSelect`、`firstDayOfWeek` 默认 0、`isDateDisabled` / `weekdayLabels` / `monthLabels` 透传；区间模式另传 `range=previewRange` 与 `onHoverDateChange`
+- 浮层：`PickerContent`（`matchWidth={false}`）+ `useFloatingPanel`（restoreFocus）；`data-float-*` 定位协议归 utils/floating-position
+- 槽位：`classNames.root/trigger/icon/text/trailing/trailingClose/popover/panel/invalid/calendar`；`styles` 同名（无 trailingClose / calendar）；`className` 与 `classNames.root` 合并
+- data 属性：根元素 `data-open` / `data-invalid` / `data-incomplete`（区间单侧缺值）/ `data-disabled`
+- 禁用遵循 `ui/schemes.md` 第 8 条：disabled 同时传触发按钮、内置清除钮与 Calendar，open、清空、选择与键盘处理均由 JS 阻断
+
+## 不做
+
+- 文本键入与解析（年 / 年月跳视图）——不可输入的按钮触发器，输入语义归 Input
+- 相隔天数后缀（2026-12-01 撤销，派生信息不挂行尾）
+- 折行响应式布局（恒为单行触发器）

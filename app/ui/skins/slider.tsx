@@ -34,6 +34,7 @@ const cellThumbHorizontalClasses = cn(cellThumbHorizontalLayoutClasses, "after:b
 const cellThumbVerticalClasses = cn(cellThumbVerticalLayoutClasses, "after:bg-primary cursor-grab active:cursor-grabbing");
 const cellThumbHorizontalDisabledClasses = cn(cellThumbHorizontalLayoutClasses, "after:bg-disabled-fg cursor-not-allowed");
 const cellThumbVerticalDisabledClasses = cn(cellThumbVerticalLayoutClasses, "after:bg-disabled-fg cursor-not-allowed");
+const hideIndicatorClasses = "after:hidden";
 
 const textClassesByState = (normal: string, disabledClasses: string) =>
     ({ disabled }: SlotState) => disabled ? disabledClasses : normal;
@@ -84,7 +85,10 @@ const fillClassesByState = (normal: string, disabledClasses: string) =>
 const thumbClassesByState = (normal: string, disabledClasses: string) =>
     ({ disabled }: SlotState) => disabled ? disabledClasses : normal;
 
-const sliderSlots = (variant: SliderVariant, vertical: boolean) => ({
+const sliderSlots = (variant: SliderVariant, vertical: boolean, hideIndicator: boolean) => {
+    const cellThumbNormal = vertical ? cellThumbVerticalClasses : cellThumbHorizontalClasses;
+    const cellThumbDisabled = vertical ? cellThumbVerticalDisabledClasses : cellThumbHorizontalDisabledClasses;
+    return {
     label: variant === "cell"
         ? cellLabelHorizontalClasses
         : textClassesByState(labelClasses, labelDisabledClasses),
@@ -105,16 +109,13 @@ const sliderSlots = (variant: SliderVariant, vertical: boolean) => ({
         variant === "cell" ? "absolute bg-disabled" : "absolute rounded-pill bg-disabled",
     ),
     thumb: thumbClassesByState(
-        variant === "cell"
-            ? (vertical ? cellThumbVerticalClasses : cellThumbHorizontalClasses)
-            : defaultThumbClasses,
-        variant === "cell"
-            ? (vertical ? cellThumbVerticalDisabledClasses : cellThumbHorizontalDisabledClasses)
-            : defaultThumbDisabledClasses,
+        variant === "cell" ? cn(cellThumbNormal, hideIndicator && hideIndicatorClasses) : defaultThumbClasses,
+        variant === "cell" ? cn(cellThumbDisabled, hideIndicator && hideIndicatorClasses) : defaultThumbDisabledClasses,
     ),
-});
+    };
+};
 
-export function Slider({ orientation, className, classNames, disabled, ...props }: SliderProps & { "data-variant"?: SliderVariant }) {
+export function Slider({ orientation, className, classNames, disabled, hideIndicator = false, ...props }: SliderProps & { "data-variant"?: SliderVariant; hideIndicator?: boolean }) {
     const variant: SliderVariant = props["data-variant"] === "cell" ? "cell" : "default";
     const vertical = orientation === "vertical";
     return (
@@ -124,7 +125,7 @@ export function Slider({ orientation, className, classNames, disabled, ...props 
             labelPlacement={variant === "cell" ? "inside" : "outside"}
             disabled={disabled}
             className={cn(disabled ? sliderRootDisabledClasses(variant, vertical) : sliderRootClasses(variant, vertical), className)}
-            classNames={mergeStateSlots(sliderSlots(variant, vertical), classNames)}
+            classNames={mergeStateSlots(sliderSlots(variant, vertical, hideIndicator), classNames)}
         />
     );
 }

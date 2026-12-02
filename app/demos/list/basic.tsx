@@ -2,36 +2,78 @@
 
 import { List } from "@/ui/skins";
 
-interface Task {
-  id: number;
+interface Article {
+  id: string;
+  category: string;
+  date: string;
   title: string;
-  owner: string;
-  status: string;
+  summary: string;
+  reads: string;
+  time: string;
+  tone: string;
 }
 
-const tasks: Task[] = [
-  { id: 1, title: "Design review", owner: "Alice", status: "To do" },
-  { id: 2, title: "Write tests", owner: "Bob", status: "To do" },
-  { id: 3, title: "API integration", owner: "Carol", status: "In progress" },
-  { id: 4, title: "Deploy", owner: "Dave", status: "In progress" },
-  { id: 5, title: "Release notes", owner: "Erin", status: "Done" },
+const articles: Article[] = [
+  {
+    id: "f-pattern",
+    category: "TECHNOLOGY",
+    date: "Feb 20, 2026",
+    title: "How Eye-Tracking Research Shaped Modern Web Design Patterns",
+    summary: "Nielsen Norman Group's seminal studies revealed users read web content in an F-shaped pattern.",
+    reads: "1.2k reads",
+    time: "16:30",
+    tone: "bg-primary/12",
+  },
+  {
+    id: "scan-line",
+    category: "DESIGN",
+    date: "Feb 18, 2026",
+    title: "Content Hierarchy and the First Horizontal Scan Line",
+    summary: "The first horizontal stroke of the F receives the most attention. Discover why your headline placement determines engagement rates.",
+    reads: "860 reads",
+    time: "14:05",
+    tone: "bg-primary/8",
+  },
 ];
 
-export default function ListBasicDemo() {
+function renderMedia(row: Article) {
+  return <div className={`h-full w-full ${row.tone}`} aria-hidden="true" />;
+}
+
+function renderMeta(row: Article) {
+  return <>{row.category} · {row.date}</>;
+}
+
+function renderHeading(row: Article) {
+  return row.title;
+}
+
+function renderDescription(row: Article) {
+  return row.summary;
+}
+
+function renderFooter(row: Article) {
+  return row.reads;
+}
+
+function renderTime(row: Article) {
+  return row.time;
+}
+
+export default function Demo() {
   return (
-    <div className="flex w-full flex-col items-center gap-3">
+    <div className="mx-auto flex w-full max-w-3xl flex-col items-center">
       <List
-        items={tasks}
-        getKey={(task) => task.id}
-        getGroup={(task) => task.status}
-        renderGroupHeader={(group) => group}
-        empty={<div>No data</div>}
-        renderItem={(task) => (
-          <div className="flex flex-wrap gap-2">
-            <span>{task.title}</span>
-            <span className="ms-auto">{task.owner}</span>
-          </div>
-        )}
+        aria-label="Articles"
+        data={articles}
+        rowKey={(row) => row.id}
+        fields={[{ key: "title", primary: true }]}
+        media={renderMedia}
+        meta={renderMeta}
+        heading={renderHeading}
+        description={renderDescription}
+        footer={renderFooter}
+        time={renderTime}
       />
     </div>
   );

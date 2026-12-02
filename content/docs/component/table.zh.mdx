@@ -13,6 +13,10 @@ description: 通用数据表格，表头可点击排序（本地数据），也�
 
 <ComponentPreview name="table-basic" />
 
+### 表格说明
+
+`caption` 只给展示型表格用——无任何操作（不排序、不选择）、脱离上下文单独阅读的表格才加，作为表格的说明与可访问名称；带交互的数据表格靠页面标题与列名，不传。
+
 ### 远程排序
 
 传入受控的 `sort` + `onSortChange` 即进入远程模式，排序交给数据库。
@@ -93,7 +97,7 @@ description: 通用数据表格，表头可点击排序（本地数据），也�
 | `onSortChange`         | `(sort: SortState<T>) => void`                                                                                                                                                                                  | 表头点击回调（两种模式均触发）                                                             |
 | `initialSortDirection` | `"asc" \| "desc"`                                                                                                                                                                                               | 首次点击某列使用的方向，默认 `"asc"`                                                      |
 | `empty`                | `React.ReactNode`                                                                                                                                                                                               | 数据为空时渲染的内容，默认 `"No data"`                                                   |
-| `caption`              | `React.ReactNode`                                                                                                                                                                                               | 表格说明，渲染为表头 `table` 的 `<caption>`（表体不重复），给表格一个可访问名称来源；默认样式左对齐、次级文字色、`px-3 py-2`，可用 `classNames.caption` 覆写 |
+| `caption`              | `React.ReactNode`                                                                                                                                                                                               | 表格说明，渲染为卡片上方独立说明块——无背景、居中、label 格式，经 `aria-labelledby` 作为表格可访问名称；可用 `classNames.caption` 覆写                        |
 | `selectable`           | `boolean`                                                                                                                                                                                                       | 行选择开关：44px 方形复选框列、页内全选三态，默认 `false`                                        |
 | `rowKey`               | `(row: T) => string`                                                                                                                                                                                            | 行身份键：行 React key 与选择键同源；缺省回退下标                                                  |
 | `selected`             | `string[]`                                                                                                                                                                                                      | 选中键集合（受控）                                                                   |
@@ -111,7 +115,7 @@ description: 通用数据表格，表头可点击排序（本地数据），也�
 | `selectAllLabel`       | `string`                                                                                                                                                                                                        | 全选复选框的无障碍标签，默认 `"Select all on this page"`                                  |
 | `rowLabel`             | `string`                                                                                                                                                                                                        | 行复选框的无障碍标签，默认 `"Select this row"`                                           |
 | `className`            | `string`                                                                                                                                                                                                        | 自定义类名，作用于外层框架；默认 `w-full min-w-0`                                                               |
-| `classNames`           | `table` / `col` / `caption` / `head` / `headRow` / `headCell` / `headLabel` / `sortIcon` / `dragHandle` / `body` / `row` / `cell` / `cellCollapse` / `empty` / `checkbox` | 各部分自定义类名（`head` / `body` 分别作用于表头条与表体滚动容器；`caption` 作用于表格说明；`dragHandle` 作用于列拖动手柄；`checkbox` 为复选框零件槽；`cellCollapse` 为折叠单元格） |
+| `classNames`           | `table` / `col` / `caption` / `frame` / `head` / `headRow` / `headCell` / `headLabel` / `sortIcon` / `dragHandle` / `body` / `row` / `cell` / `cellCollapse` / `empty` / `checkbox` | 各部分自定义类名（`caption` 作用于卡片上方说明块；`frame` 作用于卡片容器——边框、背景与横向滚动载体；`head` / `body` 分别作用于表头条与表体滚动容器；`dragHandle` 作用于列拖动手柄；`checkbox` 为复选框零件槽；`cellCollapse` 为折叠单元格） |
 | `styles`               | `{ wrapper?, table? }`                                                                                                                                                                                          | 外层容器与两个 table 的内联样式                                                         |
 
 #### TableColumn&lt;T&gt;
@@ -145,7 +149,7 @@ description: 通用数据表格，表头可点击排序（本地数据），也�
 
 所有零件均接受原生元素属性与 `className`。表头与表体是两张独立表格，共用同一份 `<colgroup>`，列宽不随行数变化，翻页时布局不会抖动；表体默认高度及其他观感由所加载的方案定义。
 
-滚动契约：条根是唯一横向滚动容器（y 轴不滚），表体只滚 y、滚动条也在表体；表头与表体容器按列宽下限总和撑出 `min-width`，超宽时头体同宽、由条根横向滚动兜底。
+滚动契约：卡片容器是唯一横向滚动容器（y 轴不滚），表体只滚 y、滚动条也在表体；表头与表体容器按列宽下限总和撑出 `min-width`，超宽时头体同宽、由卡片容器横向滚动兜底。
 
 滚动条外观由全局方案统一定义并常显，组件不设置任何滚动条样式。
 

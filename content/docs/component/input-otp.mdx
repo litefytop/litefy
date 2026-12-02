@@ -23,6 +23,12 @@ Renders the slots as password inputs, suited to PIN-code scenarios.
   name="input-otp-mask"
 />
 
+### Complete
+
+`onComplete` fires once with the full value the moment it reaches `length` characters — no confirm button needed. If verification fails, clearing the value lets it fire again on the next complete entry.
+
+<ComponentPreview name="input-otp-complete" />
+
 ### Disabled
 
 `disabled` natively disables every slot and marks the root with `aria-disabled`; typing, paste, focus movement and pointer handling stop.
@@ -45,6 +51,7 @@ The OTP input composed of the parts below, encapsulating value state and interac
 | `value`         | `string`                  | Current value (controlled)                                                                  |
 | `defaultValue`  | `string`                  | Initial value (uncontrolled), defaults to `""`                                              |
 | `onValueChange` | `(value: string) => void` | Called when the value changes                                                               |
+| `onComplete`    | `(value: string) => void` | Fires once with the full value the moment it reaches `length` characters                    |
 | `disabled`      | `boolean`                 | Disables all slots, defaults to `false`                                                     |
 | `invalid`       | `boolean`                 | Sets `data-invalid` on the container and `aria-invalid` on each slot                        |
 | `mask`          | `boolean`                 | Renders the slots as password inputs, defaults to `false`                                   |

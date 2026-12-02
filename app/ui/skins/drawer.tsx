@@ -22,14 +22,14 @@ const panelPlacementSlots: Record<DrawerPlacement, string> = {
 };
 
 const widthSlots: Record<DrawerSize, string> = {
-  sm: "w-full max-w-[20rem]",
-  md: "w-full max-w-[24rem]",
-  lg: "w-full max-w-[32rem]",
+  sm: "w-[20rem] max-w-full",
+  md: "w-[24rem] max-w-full",
+  lg: "w-[32rem] max-w-full",
 };
 const heightSlots: Record<DrawerSize, string> = {
-  sm: "h-full max-h-[20rem]",
-  md: "h-full max-h-[24rem]",
-  lg: "h-full max-h-[32rem]",
+  sm: "h-[20rem] max-h-full",
+  md: "h-[24rem] max-h-full",
+  lg: "h-[32rem] max-h-full",
 };
 
 const dragSlots: Record<DrawerOrientation, string> = {
@@ -37,32 +37,47 @@ const dragSlots: Record<DrawerOrientation, string> = {
   vertical: "h-4 w-full border-y-frame border-y-border before:h-1 before:w-12",
 };
 
-export function Drawer({ classNames, className, placement = "right", size = "md", ...props }: DrawerProps) {
+export interface DrawerSurfaceClasses {
+  root: string;
+  stage: string;
+  wrapper: string;
+  drag: string;
+  content: string;
+}
+
+export function drawerSurfaceClasses(placement: DrawerPlacement, size: DrawerSize): DrawerSurfaceClasses {
   const orientation: DrawerOrientation =
     placement === "left" || placement === "right" ? "horizontal" : "vertical";
-  const stageClasses = cn("grid h-[calc(100dvh+1px)] w-full", stageSlots[placement]);
-  const panelClasses = cn(
-    "@container flex min-w-0 min-h-0 overflow-hidden rounded-xl",
-    "border-frame border-border bg-accent text-accent-fg shadow-elevated",
-    "drawer-static-motion",
-    panelPlacementSlots[placement],
-    orientation === "horizontal" ? widthSlots[size] : heightSlots[size],
-  );
-  const dragClasses = cn(
-    "flex shrink-0 items-center justify-center before:content-[''] before:rounded-sm",
-    dragSlots[orientation],
-  );
-  const contentClasses = cn(
-    "flex min-h-0 min-w-0 flex-1 flex-col overflow-auto text-base leading-body",
-    orientation === "vertical" && "items-center",
-  );
+  return {
+    root: rootClasses,
+    stage: cn("grid h-[calc(100dvh+1px)] w-full", stageSlots[placement]),
+    wrapper: cn(
+      "@container flex min-w-0 min-h-0 overflow-hidden rounded-xl",
+      "border-frame border-border bg-accent text-accent-fg shadow-elevated",
+      "drawer-static-motion",
+      panelPlacementSlots[placement],
+      orientation === "horizontal" ? widthSlots[size] : heightSlots[size],
+    ),
+    drag: cn(
+      "flex shrink-0 items-center justify-center before:content-[''] before:rounded-sm",
+      dragSlots[orientation],
+    ),
+    content: cn(
+      "flex min-h-0 min-w-0 flex-1 flex-col overflow-auto text-base leading-body",
+      orientation === "vertical" && "items-center",
+    ),
+  };
+}
+
+export function Drawer({ classNames, className, placement = "right", size = "md", ...props }: DrawerProps) {
+  const surface = drawerSurfaceClasses(placement, size);
   return (
     <DrawerHeadless
       {...props}
       placement={placement}
       size={size}
-      className={cn(rootClasses, className)}
-      classNames={mergeSlots({ stage: stageClasses, wrapper: panelClasses, drag: dragClasses, content: contentClasses }, classNames)}
+      className={cn(surface.root, className)}
+      classNames={mergeSlots({ stage: surface.stage, wrapper: surface.wrapper, drag: surface.drag, content: surface.content }, classNames)}
     />
   );
 }

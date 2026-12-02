@@ -3,11 +3,7 @@ title: Chart
 description: A self-built canvas time-series engine sharing the chart-kit math layer — automatic canvas rendering, responsive width, interactive legend and hover tooltip
 ---
 
-A canvas time-series chart for large datasets; for categorical or small data see:
-
-- [Donut](/en/docs/component/donut)
-- [Radar](/en/docs/component/radar)
-- [Sparkline](/en/docs/component/sparkline)
+A canvas time-series chart for large datasets.
 
 ## Installation
 
@@ -26,7 +22,15 @@ See [use-chart-palette](/en/docs/utils/use-chart-palette) for details.
 A basic line chart over a time axis.
 
 <ComponentPreview
-  name="chart-line"
+  name="chart-basic"
+/>
+
+### Framed
+
+A framed chart that sits on the raised card face; keep it off when the chart is embedded in an existing card to avoid a double card face.
+
+<ComponentPreview
+  name="chart-framed"
 />
 
 ## API Reference
@@ -40,7 +44,8 @@ A basic line chart over a time axis.
 | height          | number                                  | Chart height in pixels; width always adapts to the container, defaults to 240                                                                         |
 | time            | boolean                                 | Whether the x axis is a time scale; when false the values are treated as plain numbers, defaults to true                                              |
 | label           | string                                  | The chart's accessible name, applied to the canvas's `role="img"` + `aria-label`; unset it joins each series `label` with `, `, falling back to `"Chart"` when all are empty |
-| zoomHint        | React.ReactNode                         | Content of the interaction hint below the canvas; pass an empty string to hide it, defaults to "Drag to zoom · double-click to reset"                     |
+| disableToolbar  | boolean                                 | Hides the toolbar above the canvas (zoom in / zoom out / pan / reset icon buttons), defaults to false |
+| framed          | boolean                                 | Wraps the chart root in the card face (accent background, border, shadow, padding) so it stands out on the page canvas; keep it off when the chart is embedded in an existing card, defaults to false                 |
 | legendPlacement | "top" \| "bottom"                       | Legend position: below the canvas (default) or above, defaults to "bottom"                                                                                |
 | className       | string                                  | Classes appended to the root element; defaults to `w-full min-w-0`                                                                                       |
 | onReady         | () => void                              | Called once after the first render completes                                                                                                              |
@@ -57,13 +62,15 @@ A basic line chart over a time axis.
 | value  | (v: number) => string       | Value formatter used in the tooltip                                                    |
 | show   | boolean                     | Whether the series is initially shown, defaults to true                                |
 
-## Keyboard Interactions
+## Pointer Interactions
 
-| Key | Description |
-| --- | --- |
-| `Double-click` | Resets the zoom |
+The toolbar above the canvas offers four icon buttons:
 
-Hovering shows the crosshair and the tooltip, and dragging draws a box zoom — both are pointer-only interactions with no keyboard equivalents.
+- Zoom in / Zoom out: one-shot clicks anchored at the center of the current view; zoom out never exceeds the full range
+- Pan: a persistent mode toggle; when active, dragging the canvas pans the view window horizontally (clamped to the data range), and switching back restores box zoom
+- Reset: clears the zoom view in one click and returns to the full range
+
+In zoom mode, dragging draws a box zoom and double-click (double tap on touch) resets — these are pointer-only interactions with no keyboard equivalents.
 
 ## Data Attributes
 
@@ -71,5 +78,6 @@ Hovering shows the crosshair and the tooltip, and dragging draws a box zoom — 
 | --- | --- |
 | `[data-hidden]` | On each legend item button — present when that series is toggled to hidden |
 | `[data-shape]` | On each legend swatch — `"line"` or `"square"`, mirroring `ChartLegend`'s `swatch` prop |
+| `[data-mode]` | On the `<canvas>` — `"zoom"` or `"pan"`, mirroring the current interaction mode |
 
-The chart root element, the canvas wrapper, the `<canvas>` and the tooltip element carry no `data-*`; only the legend parts do.
+Toolbar buttons carry the `aria-label`s `Zoom in` / `Zoom out` / `Pan` / `Reset zoom`; the pan button reflects its active state via `aria-pressed`.

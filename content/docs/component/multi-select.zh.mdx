@@ -13,6 +13,18 @@ Popover + listbox 多选控件，选项由 `options` 驱动，支持分组。
 
 <ComponentPreview name="multi-select-basic" />
 
+### 垂直标签
+
+`labelLayout="vertical"` 标签在触发器上方——传 `label` 即可，标签由字段机制渲染。
+
+<ComponentPreview name="multi-select-vertical" />
+
+### 水平标签
+
+`labelLayout="horizontal"` 标签在触发器左侧同一行；未显式传入布局时跟随 [Form](/zh/docs/component/form) 容器（容器缺省 `vertical`），Form 外单独使用缺省 `cell`（标签进触发器）。
+
+<ComponentPreview name="multi-select-horizontal" />
+
 ### 禁用
 
 组级 `disabled` 原生禁用触发器并阻止面板打开；选项级 `disabled` 独立标记 `aria-disabled`，点击与键盘切换由 JavaScript 阻断。
@@ -37,6 +49,12 @@ Popover + listbox 多选控件，选项由 `options` 驱动，支持分组。
 | `onChange`     | `(values: string[]) => void`                   | 每次切换后的全量选中值                                  |
 | `trigger`      | `React.ReactNode`                              | 自定义触发内容，缺省为占位文本钮                             |
 | `placeholder`  | `string`                                       | 占位文本，同时作面板的 `aria-label`，默认 `Select options` |
+| `label`        | `React.ReactNode`                              | 触发钮始端前置标签（`cell` 布局，随触发钮内容进入可访问名）；`labelLayout` 为 `vertical` / `horizontal` 时由字段机制渲染为外置标签；自定义 `trigger` 时不进触发钮 |
+| `labelLayout`  | `'cell' \| 'vertical' \| 'horizontal'`         | 标签布局：`cell` 标签进触发钮（缺省），`vertical` 上方、`horizontal` 左侧；未显式传入时跟随 [Form](/zh/docs/component/form) 容器的 `labelLayout` |
+| `description`  | `React.ReactNode`                              | 渲染于触发钮下方的辅助文字，校验失败时被错误信息替代 |
+| `validate`     | `(value: string) => FieldValidateResult`       | 校验函数；传入即进入字段模式，提交时门禁、已有错误时变更即重验 |
+| `validateTrigger` | `'submit' \| 'change' \| 'blur'`            | 校验时机，默认 `'submit'` |
+| `name`         | `string`                                       | 渲染携带该 name 的隐藏 input（值为选中值逗号连接），使值参与原生表单提交；值变化时在隐藏域派发 `change` 供字段重验 |
 | `disabled`     | `boolean`                                      | 禁用触发钮，默认 `false`                             |
 | `className`    | `string`                                       | 触发钮自定义类名；默认 `w-full min-w-0 max-w-[20rem]`（最大 20rem） |
 | `classNames`   | `{ content?: string; list?: string; group?: string; option?: SlotClassName; check?: SlotClassName }` | `content` 控制候选面板；`list` 控制内部列表；`option` / `check` 接收 `({ disabled }) => string`；其余槽为固定类名 |

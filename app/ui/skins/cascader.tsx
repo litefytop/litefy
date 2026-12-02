@@ -1,7 +1,7 @@
 ﻿import { Cascader as CascaderHeadless } from "@/ui";
 import type { CascaderProps } from "@/ui";
 import { cn, mergeSlots } from "../utils/cn";
-import { listClasses, listViewportClasses } from "./list";
+import { listBoxClasses, listBoxViewportClasses } from "./listbox";
 import { popoverClasses } from "./popover";
 
 
@@ -39,9 +39,9 @@ const menuClasses = cn(popoverClasses.content, "p-[var(--radius-md)]");
 
 const optionClasses = "flex items-center justify-between gap-x-2";
 
-const listClassesInPanel = {
-  ...listClasses,
-  viewport: cn(listViewportClasses, "max-h-56"),
+const listBoxClassesInPanel = {
+  ...listBoxClasses,
+  viewport: cn(listBoxViewportClasses, "max-h-56"),
 };
 
 export function Cascader({ className, classNames, disabled, ...props }: CascaderProps) {
@@ -63,7 +63,7 @@ export function Cascader({ className, classNames, disabled, ...props }: Cascader
           },
           slots,
         ),
-        list: mergeSlots(listClassesInPanel, classNames?.list),
+        list: mergeSlots(listBoxClassesInPanel, classNames?.list),
       }}
     />
   );

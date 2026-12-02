@@ -16,7 +16,30 @@ export default function Demo() {
   };
 
   return (
-    <Form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <Form
+      ref={formRef}
+      onSubmit={handleSubmit}
+      footer={
+        <div className="flex flex-wrap gap-3">
+          <Button
+            type="button"
+            data-variant="outline"
+            onClick={() => {
+              formRef.current?.setValues({
+                name: "Jane Doe",
+                plan: "pro",
+              });
+            }}
+          >
+            Fill sample
+          </Button>
+          <Button type="button" data-variant="outline" onClick={() => formRef.current?.reset()}>
+            Reset
+          </Button>
+          <FormSubmit>Submit</FormSubmit>
+        </div>
+      }
+    >
       <RadioGroup
         name="plan"
         label="Plan"
@@ -53,24 +76,6 @@ export default function Demo() {
         placeholder="Enter your password"
       />
 
-      <div className="flex flex-wrap gap-3">
-        <Button
-          type="button"
-          data-variant="outline"
-          onClick={() => {
-            formRef.current?.setValues({
-              name: "Jane Doe",
-              plan: "pro",
-            });
-          }}
-        >
-          Fill sample
-        </Button>
-        <Button type="button" data-variant="outline" onClick={() => formRef.current?.reset()}>
-          Reset
-        </Button>
-        <FormSubmit>Submit</FormSubmit>
-      </div>
     </Form>
   );
 }

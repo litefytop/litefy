@@ -7,8 +7,8 @@ import { fileURLToPath } from "node:url";
    updates do NOT flow through here — they ship by editing app/ui, adding a
    CHANGELOG section and pushing (the site build mirrors them into public/r/).
    This script is for CLI-body changes only: bump the npm version, optionally
-   open a CHANGELOG section, regenerate the registry (and the skill version
-   line). npm publish and git pushes stay manual. */
+   open a CHANGELOG section, regenerate the registry. npm publish and git
+   pushes stay manual. */
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
@@ -47,11 +47,11 @@ if (flags.includes("--changelog")) {
 }
 
 execFileSync(process.execPath, [path.join(repoRoot, "scripts", "copy-registry.js")], { stdio: "inherit" });
-console.log("release: registry.json regenerated (skill version line synced from the CHANGELOG top section)");
+console.log("release: registry.json regenerated");
 
 console.log(`
 Next steps (manual):
-  1. Review the diff — registry.json, skill frontmatter, CHANGELOG notes
+  1. Review the diff — registry.json, CHANGELOG notes
   2. pnpm types:check
   3. pnpm cli:publish
   4. Commit and push (Gitee + GitHub)`);
