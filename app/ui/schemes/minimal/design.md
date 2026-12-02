@@ -3,16 +3,16 @@ version: alpha
 name: Litefy UI — Minimal
 description: Design language of the Litefy UI soft-minimal style template (slug minimal) — a minimal skeleton over quiet soft surfaces: monochrome-first with a single brand colour, diffuse paired shadows, field shells carrying the raised `accent` face, and a 4px numeric spacing grid. The YAML block is the sole numeric authority for tokens; the prose states rules and destinations.
 colors:
-  background: 'oklch(98.5% 0 0)'
+  background: 'oklch(97% 0 0)'
   foreground: 'oklch(14.5% 0 0)'
-  surface: 'oklch(97% 0 0)'
+  surface: 'oklch(92.2% 0 0)'
   surface-fg: 'oklch(26.9% 0 0)'
-  disabled: 'oklch(92.2% 0 none)'
+  disabled: 'oklch(87% 0 none)'
   disabled-fg: 'oklch(43.9% 0 0)'
-  hover: 'oklch(87% 0 0)'
-  hover-fg: 'oklch(37.1% 0 0)'
+  hover: 'oklch(70.8% 0 0)'
+  hover-fg: 'oklch(26.9% 0 0)'
   accent: 'oklch(100% 0 0)'
-  border: 'color-mix(in oklab, oklch(87% 0 0) 50%, transparent)'
+  border: 'color-mix(in oklab, oklch(70.8% 0 0) 50%, transparent)'
   primary: 'oklch(14.5% 0 0)'
   primary-fg: 'oklch(98.5% 0 0)'
   primary-hover: 'oklch(37.1% 0 0)'
@@ -154,12 +154,12 @@ components:
 2. 色板只有 24 枚，亮暗各一套（构成与数值见 YAML）。后缀语法全系统一致：背景色不带后缀，文字色加 `-fg`；`-hover` 是强调 / 悬停背景档，没有 `-bg` 档；例外皆显式：画布用全写 `background` / `foreground`。`@theme` 的色彩映射与这 24 枚一一对应，此外没有任何颜色槽位；浮层背景 `--color-accent`（配 `--color-accent-fg`）是成对机制值，焦点环与投影也是机制值，由 `index.css` 派生，不是色板令牌。
 3. 逐 token 去处：
 
-   1. `background` — 画布：页面底层、主内容区、站点外框的默认背景色（亮档灰 50 档 98.5，暗档灰 900 档 20.5）；不再兼任最亮位——控件面、卡面与浮层读机制值 `accent`（亮档纯白，暗档灰 800 档 26.9）。实测：`foreground` 对亮画布 18.96:1、对暗画布 16.42:1（AAA）。bar 类容器（顶栏 / 侧栏 / 底栏）不用它，用 `surface`。
+   1. `background` — 画布：页面底层、主内容区、站点外框的默认背景色（亮档灰 100 档 97，暗档灰 900 档 20.5）；不再兼任最亮位——控件面、卡面与浮层读机制值 `accent`（亮档纯白，暗档灰 800 档 26.9）。实测：`foreground` 对亮画布 18.96:1、对暗画布 16.42:1（AAA）。bar 类容器（顶栏 / 侧栏 / 底栏）不用它，用 `surface`。
    2. `foreground` — 正文、标题、说明、占位符与核心图标的文字色；画布、透明背景与 `accent` 浮层统一使用它。
-   3. `surface` — 凹槽档背景色：bar 类容器（顶栏 / 侧栏 / 底栏）、轻量区块、hero、表头、斑马行、rail；亮档灰 100 档 97、暗档灰 950 档 14.5，都比画布沉一阶（ΔL 亮 1.5 / 暗 6.0 点）；不用作主内容区背景，也不给控件静置面——那归 `accent`。
+   3. `surface` — 凹槽档背景色：bar 类容器（顶栏 / 侧栏 / 底栏）、轻量区块、hero、表头、斑马行、rail；亮档灰 200 档 92.2、暗档灰 950 档 14.5，亮档比画布沉一阶（ΔL 亮 4.8 / 暗 6.0 点）；不用作主内容区背景，也不给控件静置面——那归 `accent`。
    4. `surface-fg` — `surface` 背景上的表面文字、说明与图标；禁用态文字统一读 `disabled-fg`。
-   5. `hover` — 中性强调背景色：悬停高亮、静态区块强调、骨架屏与无内容占位，也是 `border` 的派生源。没有品牌含义，不能替代 `primary` 表示动作，也不用作文字色。
-   6. `hover-fg` — `hover` 背景上的文字色。
+   5. `hover` — 中性强调背景色：悬停高亮、静态区块强调、骨架屏与无内容占位，也是 `border` 的派生源；亮档灰 400 档 70.8（对 `background` / `surface` / `accent` 明度步 26.2 / 21.4 / 29.2，全 ≥8）。没有品牌含义，不能替代 `primary` 表示动作，也不用作文字色。
+   6. `hover-fg` — `hover` 背景上的文字色；亮档灰 800 档 26.9（对 70.8 实测 5.83:1）。
    7. `border` — 全局唯一边框色（`hover` 的 50% 透明）；所有默认边框、分隔线、表格网格、行内 code 描边由它派生。
    8. `primary` — 品牌色：主按钮、选中 / 激活态、焦点环、状态标记、链接。保持稀缺（一屏一个主操作），禁止大面积铺满卡片或页面背景。
    9. `primary-fg` — `primary` 背景上的文字色。
@@ -176,10 +176,10 @@ components:
    20. `warning-fg` — `warning` 与 `warning-hover` 背景上的文字色；独立警示文字、图标与边框挂 `text-warning-independent` / `border-warning-independent`，亮档读 `warning-fg`、暗档读 `warning-hover`。
    21. `warning` — 警示提示静置背景色，日夜同值。
    22. `warning-hover` — 警示提示悬停背景色，日夜同值；暗档独立状态文字、图标与边框也读它。
-   23. `disabled` — 禁用控件背景色；四案同答固定中性灰（亮档灰 200 档 92.2，暗档灰 800 档 26.9，用户定 2026-11-26 下沉改档），不随表面档变化，也不与悬停档 `hover` 同值（亮 92.2 对 87、暗 26.9 对 37.1，各错开一阶）。
-   24. `disabled-fg` — 禁用控件文字、图标与边框色；与 `disabled` 保持可读对比（本案亮 6.19:1、暗 5.83:1）。
+   23. `disabled` — 禁用控件背景色；固定中性灰，不随表面档变化，也不与悬停档 `hover` 同值（亮档灰 300 档 87 对 400 档 70.8，暗档灰 800 档 26.9 对 700 档 37.1，各错开一阶）。
+   24. `disabled-fg` — 禁用控件文字、图标与边框色；与 `disabled` 保持可读对比（本案亮 5.26:1、暗 5.83:1）。
 
-4. 对比度：文字、图标与边框按实际背景配对，普通文字在亮、暗两档都满足 WCAG AA（≥ 4.5:1）。独立状态文字、图标与边框挂 `text-<status>-independent` / `border-<status>-independent`，亮档读 `<status>-fg`、暗档读 `<status>-hover`；语义四族背景日夜同值，同一枚 `<status>-fg` 压静置与悬停两档实测 danger 5.24 / 6.94、info 5.74 / 7.31、success 6.49 / 7.49、warning 6.57 / 7.47（实测值，`ui/schemes.md` 第 3 条）。填充及其悬停背景读对应 `<status>-fg`。层级不靠压暗文字或发光表达。
+4. 对比度：文字、图标与边框按实际背景配对，普通文字在亮、暗两档都满足 WCAG AA（≥ 4.5:1）；亮档实测 foreground 18.96、`surface-fg` 12.00、`hover-fg` 5.83、`disabled-fg` 5.26、`accent-fg` 19.79。独立状态文字、图标与边框挂 `text-<status>-independent` / `border-<status>-independent`，亮档读 `<status>-fg`、暗档读 `<status>-hover`；语义四族背景日夜同值，同一枚 `<status>-fg` 压静置与悬停两档实测 danger 5.24 / 6.94、info 5.74 / 7.31、success 6.49 / 7.49、warning 6.57 / 7.47（实测值，`ui/schemes.md` 第 3 条）。填充及其悬停背景读对应 `<status>-fg`。层级不靠压暗文字或发光表达。
 
 ## Typography
 
@@ -220,7 +220,7 @@ components:
 5. 控件边框与宿主互补：无边框宿主上的操作控件必须自带边框；已有边界线的宿主内行内控件只用文字 / 填充形态。
 6. 容器自带边界，宿主负责复位：可独立承载内容的容器（列表视口、折叠根、卡片、浮层面板）边框写在方案里，消费方不补；嵌进别的组件时宿主复位（去边框 + 去圆角）。业务侧出口 `data-border="none | solid"`。
 7. 滚动条：全方案统一 6px 常显经典滚动条——`::-webkit-scrollbar` 定宽、thumb 答 `var(--border)`、track 与 corner 透明、箭头按钮隐藏；Firefox 车道（`@-moz-document`）标准属性答 `thin` + `var(--border)`。标准属性不得出现在 Chromium——非初始值会丢弃 webkit 定档、退化为覆盖式滚动条自动隐藏；组件层一律不设 scrollbar 样式。
-8. 明度阶梯（用户定 2026-11-25，方向律与角色归属的正本在 `ui/schemes/elevation.md`）：静态中性档三档沿 Tailwind 灰族具名阶一阶一阶排布，亮档由低到高为凹槽 `surface` 灰 100 档 97 → 画布 `background` 灰 50 档 98.5 → 凸起 `accent` 纯白（画布与纯白只差一阶）；暗档同向不反相：凹槽灰 950 档 14.5 → 画布灰 900 档 20.5 → 凸起灰 800 档 26.9。相邻档实测 ΔL 亮 1.5 / 1.5 点、暗 6.0 / 6.4 点，三档静态互不相等、一眼能分即达标；`hover` 悬停档另在阶梯之外（亮灰 300 档 87、暗灰 700 档 37.1），对三档的最小道距亮 10.0 / 暗 10.2 点。`disabled` 不入阶梯，四案同答固定中性灰（亮灰 200 档 92.2、暗灰 800 档 26.9，用户定 2026-11-26 下沉改档；与静态三档不再设道距要求），与悬停档错开一阶：对 `hover` 的道距亮 5.2 / 暗 10.2 点。凸起层由皮肤显式挂 `bg-accent` 配 `text-accent-fg` 才吃到明度阶；字段壳整面（含内层输入、值区、多行域）随凸起档读 `accent`（用户定 2026-11-28 整面统一），壳层 bar / rail / 表头同读 `--color-surface`；轨道族改读 `border` 对比线（用户定 2026-11-26：凹槽与画布只差一档，细轨看不清）。
+8. 明度阶梯（方向律与角色归属的正本在 `ui/schemes/elevation.md`）：静态中性档三档沿 Tailwind 灰族具名阶一阶一阶排布，亮档由低到高为凹槽 `surface` 灰 200 档 92.2 → 画布 `background` 灰 100 档 97 → 凸起 `accent` 纯白（画布与纯白隔一阶）；暗档同向不反相且不动：凹槽灰 950 档 14.5 → 画布灰 900 档 20.5 → 凸起灰 800 档 26.9。相邻档实测 ΔL 亮 4.8 / 3.0 点、暗 6.0 / 6.4 点，三档静态互不相等、一眼能分即达标；`hover` 悬停档另在阶梯之外（亮灰 400 档 70.8、暗灰 700 档 37.1），亮档对 `background` / `surface` / `accent` 明度步 26.2 / 21.4 / 29.2、暗档最小道距 10.2 点。`disabled` 不入阶梯，固定中性灰（亮灰 300 档 87、暗灰 800 档 26.9；与静态三档不再设道距要求），与悬停档错开一阶：对 `hover` 的道距亮 16.2 / 暗 10.2 点。亮档整条下移经用户定 2026-12-02，因原亮档凹槽与画布只差 1.5 个 L 点、观感寡淡；accent 锚定不动是既定取舍。凸起层由皮肤显式挂 `bg-accent` 配 `text-accent-fg` 才吃到明度阶；字段壳整面（含内层输入、值区、多行域）随凸起档读 `accent`（用户定 2026-11-28 整面统一），壳层 bar / rail / 表头同读 `--color-surface`；轨道族改读 `border` 对比线（用户定 2026-11-26：细轨看不清，不因亮档改档撤销）。
 
 ## Motion
 

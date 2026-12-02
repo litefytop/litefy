@@ -63,6 +63,10 @@ function mdxHeading(tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6") {
 }
 
 const COL_WEIGHTS: Record<number, { key: string; weight: number }[]> = {
+  2: [
+    { key: "col-1", weight: 1 },
+    { key: "col-2", weight: 3 },
+  ],
   3: [
     { key: "col-1", weight: 1 },
     { key: "col-2", weight: 2 },

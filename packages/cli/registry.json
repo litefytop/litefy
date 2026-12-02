@@ -572,6 +572,14 @@
       "cn"
     ]
   },
+  "textarea": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/textarea.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/textarea.tsx",
+    "dependence": [
+      "form"
+    ]
+  },
   "thought-line": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/thought-line.tsx",
@@ -906,6 +914,23 @@
   "ai/changelog": {
     "type": "asset",
     "url": "https://litefy.top/r/packages/cli/CHANGELOG.md"
+  },
+  "templates/app-admin": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/app-admin/demo.tsx",
+    "installAs": "app-admin.tsx",
+    "dependence": [
+      "button",
+      "input",
+      "select",
+      "separator",
+      "switch",
+      "table",
+      "textarea",
+      "upload",
+      "cn",
+      "icons"
+    ]
   },
   "templates/app-gallery": {
     "type": "template",

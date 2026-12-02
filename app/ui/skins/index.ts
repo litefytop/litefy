@@ -95,7 +95,7 @@ export {
 export { fieldChromeClasses } from "./form";
 export { Image } from "./image";
 export type { ImageProps } from "@/ui";
-export { Input, fieldTextareaClasses } from "./input";
+export { Input } from "./input";
 export type { InputProps } from "@/ui";
 export { LatticeLoader } from "./lattice-loader";
 export type { LatticeLoaderProps } from "@/ui";
@@ -166,6 +166,8 @@ export { Table } from "./table";
 export type { TableProps } from "@/ui";
 export { Tabs } from "./tabs";
 export type { TabsProps } from "@/ui";
+export { Textarea, fieldTextareaClasses, fieldTextareaDisabledClasses } from "./textarea";
+export type { TextareaProps } from "@/ui";
 export { Timeline } from "./timeline";
 export type { TimelineProps } from "@/ui";
 export { ThoughtLine } from "./thought-line";

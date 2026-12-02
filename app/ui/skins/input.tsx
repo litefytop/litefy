@@ -66,20 +66,6 @@ export const fieldHintClasses =
   "peer-focus-visible:opacity-100";
 
 
-const fieldTextareaBaseClasses =
-  "block w-full min-w-0 max-w-[20rem] min-h-20 resize-y rounded-md border-frame border-border py-3 motion-frame font-field";
-
-export const fieldTextareaClasses = cn(
-  fieldTextareaBaseClasses,
-  "field-invalid bg-accent text-accent-fg shadow-frame placeholder:text-accent-fg focus:outline-none focus:focus-ring",
-);
-
-export const fieldTextareaDisabledClasses = cn(
-  fieldTextareaBaseClasses,
-  "cursor-not-allowed bg-disabled text-disabled-fg shadow-frame placeholder:text-disabled-fg",
-);
-
-
 export const inputPartClasses = {
   group: fieldGroupClasses,
   root: fieldInputClasses,

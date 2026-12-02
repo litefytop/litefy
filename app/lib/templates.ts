@@ -27,8 +27,8 @@ export const TEMPLATE_COPY: Record<string, TemplateCopy> = {
   "appearance-panel": {
     title: { en: "Appearance & Motion Panel", zh: "外观与动效面板" },
     desc: {
-      en: "Preferences panel — appearance, motion and palette, wired to useTheme, useMotionPreference and the color-swatch ramp.",
-      zh: "偏好面板——外观、动效与色板三节，挂 useTheme、useMotionPreference 与 ColorSwatch 色档切换。",
+      en: "Popover body anchored in topbar/sidebar — appearance, motion and palette, wired to useTheme, useMotionPreference and the color-swatch ramp; not a settings page.",
+      zh: "顶栏/侧栏 Popover 的面板内容——外观、动效与色板三节，挂 useTheme、useMotionPreference 与 ColorSwatch 色档切换；不是设置页。",
     },
     category: "tool",
     thumb: "panel",
@@ -147,6 +147,22 @@ export const TEMPLATE_COPY: Record<string, TemplateCopy> = {
     parts: [
       { en: "Card", zh: "Card", href: "/docs/component/card" },
       { en: "ChipGroup", zh: "ChipGroup", href: "/docs/component/chip-group" },
+    ],
+  },
+  "app-admin": {
+    title: { en: "App Store Admin", zh: "应用商店管理" },
+    desc: {
+      en: "An internal ops console — a section sidebar, a publish form with upload and a listed-app table with switches and row actions, all wired to local state.",
+      zh: "内网运维后台——分节侧栏、带上传的发布表单、含开关与行操作的上架应用表格，全部接本地状态。",
+    },
+    category: "gallery",
+    thumb: "page",
+    parts: [
+      { en: "Table", zh: "Table", href: "/docs/component/table" },
+      { en: "Upload", zh: "Upload", href: "/docs/component/upload" },
+      { en: "Switch", zh: "Switch", href: "/docs/component/switch" },
+      { en: "Input", zh: "Input", href: "/docs/component/input" },
+      { en: "Select", zh: "Select", href: "/docs/component/select" },
     ],
   },
 };

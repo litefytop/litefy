@@ -1,0 +1,59 @@
+---
+title: Textarea
+description: A multiline text input with label, description and validation support
+---
+
+## Installation
+
+<Installation name="textarea" />
+
+## Usage
+
+A multiline text input whose label is associated with the textarea via `htmlFor`.
+
+<ComponentPreview name="textarea-basic" />
+
+### Horizontal Label
+
+`horizontal` puts the label to the left of the textarea, top-aligned, matching the form container's label layout.
+
+<ComponentPreview name="textarea-horizontal" />
+
+### Floating Label
+
+`labelLayout="cell"` is the floating-label variant: the label floats inside the textarea's top-left corner and shrinks upward on focus or when the textarea has content, hiding the placeholder.
+
+<ComponentPreview name="textarea-cell" />
+
+### Disabled
+
+`disabled` natively disables the textarea, using the disabled colours and `cursor-not-allowed`.
+
+<ComponentPreview name="textarea-disabled" />
+
+## API Reference
+
+### Textarea
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `label` | `React.ReactNode` | Field label rendered above the textarea and associated via `htmlFor` |
+| `labelLayout` | `'cell' \| 'vertical' \| 'horizontal'` | Label layout; `vertical` puts the label above (default), `horizontal` puts the label on the left on the same line, `cell` floats the label inside the textarea's top-left corner, shrinking upward on focus or when there is content |
+| `description` | `React.ReactNode` | Helper text rendered below the textarea; replaced by the error message when validation fails |
+| `invalid` | `boolean` | Whether the textarea is in an invalid state |
+| `validate` | `(value: string) => FieldValidateResult` | Validation function; a string is the error message, `false` marks invalid with no message, `null`/`true` passes; passing it switches the textarea into field mode |
+| `validateTrigger` | `'submit' \| 'change' \| 'blur'` | When validation runs; on submit all fields gate together, and a field with an existing error revalidates on change, defaults to `'submit'` |
+| `fieldClassNames` | `FieldClassNames` | Custom class names for the label, description and error nodes |
+| `className` | `string` | Custom class for the textarea itself; defaults to `w-full min-w-0 max-w-[20rem]` (20rem maximum) |
+| `style` | `React.CSSProperties` | Inline style for the textarea |
+| `...props` | `React.ComponentProps<"textarea">` | Supports all native textarea props (except `className`) |
+
+## Keyboard Interactions
+
+The component handles no keys. Every key is handled by the native `<textarea>`.
+
+## Data Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `[data-invalid]` | On the textarea — present when the field is invalid |

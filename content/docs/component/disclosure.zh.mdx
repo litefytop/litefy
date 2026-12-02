@@ -1,6 +1,6 @@
 ---
 title: Disclosure 披露件
-description: 轻量披露件——文本触发钮在文档流内展开内容，含原生 details 变体、反向披露与受控 / 非受控开合
+description: 轻量披露件——整行可点、文字居中的文本触发钮在文档流内展开内容，含原生 details 卡片变体、反向披露与受控 / 非受控开合
 ---
 
 ## 安装
@@ -15,22 +15,22 @@ description: 轻量披露件——文本触发钮在文档流内展开内容，�
   name="disclosure-basic"
 />
 
-### 原生变体
+### 卡片变体
 
-`variant="native"` 渲染原生 `<details>` / `<summary>`——展开、收起与 toggle 事件全部来自浏览器自身，不涉及 JavaScript 状态。开合为瞬时切换（无动画）；需要动画与完全受控时选默认变体。
+`variant="card"` 渲染卡片外观的原生 `<details>` / `<summary>` 披露件——展开、收起与 toggle 事件全部来自浏览器自身，不涉及 JavaScript 状态。开合为瞬时切换（无动画）；需要动画与完全受控时选默认变体。
 
 <ComponentPreview
-  name="disclosure-native"
+  name="disclosure-card"
 />
 
-### 原生互斥分组
+### 卡片互斥分组
 
-多个原生披露件传同一个 `name` 即组成互斥组：打开一项自动关闭其余，由浏览器原生实现。
+多个卡片披露件传同一个 `name` 即组成互斥组：打开一项自动关闭其余，由浏览器原生实现。
 
 版本下限：Chrome 126+、Safari 17.2+、Firefox 130+；旧浏览器退化为独立面板。
 
 <ComponentPreview
-  name="disclosure-native-group"
+  name="disclosure-card-group"
 />
 
 ### 反向披露
@@ -41,14 +41,14 @@ description: 轻量披露件——文本触发钮在文档流内展开内容，�
 
 ### 禁用
 
-`disabled` 禁止触发钮切换，内容保持当前展开状态；已展开的内容仍可交互。原生变体下 `disabled` 取消触发行激活并保持当前状态，不接管 `open` / `onToggle`。
+`disabled` 禁止触发钮切换，内容保持当前展开状态；已展开的内容仍可交互。卡片变体下 `disabled` 取消触发行激活并保持当前状态，不接管 `open` / `onToggle`。
 
 <ComponentPreview
   name="disclosure-disabled"
 />
 
 <ComponentPreview
-  name="disclosure-native-disabled"
+  name="disclosure-card-disabled"
 />
 
 ## API 参考
@@ -59,24 +59,24 @@ description: 轻量披露件——文本触发钮在文档流内展开内容，�
 
 #### Disclosure
 
-轻量披露件。默认变体为文本触发钮 + 网格高度动画内容区，无折叠面板的头部框架；原生变体是原生 `<details>` 元素的薄壳——开合、互斥与键盘激活由浏览器管理。
+轻量披露件。默认变体为文字居中、整行可点的文本触发钮 + 网格高度动画内容区，无折叠面板的头部框架；卡片变体是原生 `<details>` 元素的卡片外观薄壳——开合、互斥与键盘激活由浏览器管理。
 
 | 属性 | 类型 | 描述 |
 | --- | --- | --- |
-| `variant` | `"default" \| "native"` | `default`（默认）：JS 受控披露，高度动画；`native`：原生 `<details>` 披露——开合、互斥与键盘激活由浏览器接管，无 JS 状态 |
-| `label` | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | 触发钮文案，支持函数接收 open 状态（原生变体按初始展开状态解析） |
-| `icon` | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | 展开收起图标，支持函数接收 open 状态，默认 `ChevronDown`；原生变体传 `null` 不渲染图标 |
+| `variant` | `"default" \| "card"` | `default`（默认）：JS 受控披露，高度动画；`card`：原生 `<details>` 卡片披露——开合、互斥与键盘激活由浏览器接管，无 JS 状态 |
+| `label` | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | 触发钮文案，支持函数接收 open 状态（卡片变体按初始展开状态解析） |
+| `icon` | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | 展开收起图标，支持函数接收 open 状态，默认 `ChevronDown`；卡片变体传 `null` 不渲染图标 |
 | `triggerPlacement` | `"start" \| "end"` | 触发钮位置（仅默认变体）：`start`（默认）触发在上、内容向下展开；`end` 触发在下、内容向上展开（反向披露） |
-| `open` | `boolean` | 受控展开状态（默认变体）；原生变体透传原生 `open` 属性 |
+| `open` | `boolean` | 受控展开状态（默认变体）；卡片变体透传原生 `open` 属性 |
 | `defaultOpen` | `boolean` | 初始展开状态（非受控），默认 `false` |
 | `onOpenChange` | `(open: boolean) => void` | 展开状态变化回调（默认变体） |
-| `name` | `string` | 互斥分组名（原生变体），原生透传给 `<details>` 元素 |
-| `onToggle` | `React.ReactEventHandler<HTMLElement>` | 监听原生 toggle 事件（原生变体） |
-| `disabled` | `boolean` | 默认变体：禁止触发钮切换并保持当前展开状态；原生变体：取消触发行激活并保持当前状态，内容区仍可交互。默认 `false` |
+| `name` | `string` | 互斥分组名（卡片变体），原生透传给 `<details>` 元素 |
+| `onToggle` | `React.ReactEventHandler<HTMLElement>` | 监听原生 toggle 事件（卡片变体） |
+| `disabled` | `boolean` | 默认变体：禁止触发钮切换并保持当前展开状态；卡片变体：取消触发行激活并保持当前状态，内容区仍可交互。默认 `false` |
 | `itemKey` | `string` | 触发钮与内容区 id 的后缀（默认变体），用于无障碍关联 |
 | `className` | `string` | 自定义类名，作用于根元素 |
 | `style` | `React.CSSProperties` | 内联样式，作用于根元素 |
-| `classNames` | `{ trigger?: string; icon?: string; content?: string }` | 触发钮、图标、内容容器三个插槽的自定义类名（原生变体下 trigger 槽落在 `<summary>` 上） |
+| `classNames` | `{ trigger?: string; icon?: string; content?: string }` | 触发钮、图标、内容容器三个插槽的自定义类名（卡片变体下 trigger 槽落在 `<summary>` 上） |
 | `styles` | `{ trigger?: React.CSSProperties; icon?: React.CSSProperties; content?: React.CSSProperties }` | 同上三个插槽的内联样式 |
 | `children` | `React.ReactNode` | 披露内容 |
 | `...props` | `React.ComponentProps<"div">` | 支持全部 div 原生属性 |
@@ -85,13 +85,13 @@ description: 轻量披露件——文本触发钮在文档流内展开内容，�
 
 | Key | Description |
 | --- | --- |
-| `Enter` / `Space` | 默认变体：由原生 `<button>` 激活当前聚焦的可用触发钮，禁用触发钮不响应；原生变体：由原生 `<summary>` 展开或收起当前披露件，禁用时取消激活 |
-| `Tab` | 默认变体：按 DOM 顺序依次到达触发钮与内容，收起的内容区以 `visibility: hidden` 收起——其内可聚焦元素移出 Tab 序与可达性树，展开后恢复；原生变体：到达触发行（含禁用项），禁用项保持可聚焦并播报 `aria-disabled`，收起的披露件内容仍挂载在 DOM 中，其内可聚焦元素保持在 Tab 序中 |
+| `Enter` / `Space` | 默认变体：由原生 `<button>` 激活当前聚焦的可用触发钮，禁用触发钮不响应；卡片变体：由原生 `<summary>` 展开或收起当前披露件，禁用时取消激活 |
+| `Tab` | 默认变体：按 DOM 顺序依次到达触发钮与内容，收起的内容区以 `visibility: hidden` 收起——其内可聚焦元素移出 Tab 序与可达性树，展开后恢复；卡片变体：到达触发行（含禁用项），禁用项保持可聚焦并播报 `aria-disabled`，收起的披露件内容仍挂载在 DOM 中，其内可聚焦元素保持在 Tab 序中 |
 
 ## 数据属性
 
 | Attribute | Description |
 | --- | --- |
-| `[data-open]` | 默认变体：位于根容器、内容区与默认图标上——标记展开状态，驱动图标旋转；原生变体：根 `<details>` 元素携带原生 `[open]` 属性，展开时存在——皮肤据此驱动图标翻转与悬停染色 |
+| `[data-open]` | 默认变体：位于根容器、内容区与默认图标上——标记展开状态，驱动图标旋转；卡片变体：根 `<details>` 元素携带原生 `[open]` 属性，展开时存在——皮肤据此驱动图标翻转与悬停染色 |
 | `[data-disabled]` | 位于根元素上——`disabled` 为 `true` 时携带 |
 | `[data-placement]` | 默认变体：位于内容区与默认图标上——取值 `"start"` / `"end"`，反向披露据此翻转间距与图标方向 |

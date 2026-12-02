@@ -143,7 +143,7 @@ export default function Demo() {
           </p>
 
           <Disclosure
-            variant="native"
+            variant="card"
             open
             className="mt-3 rounded-none border-0 bg-transparent shadow-none"
               classNames={{

@@ -1,0 +1,59 @@
+---
+title: Textarea 文本域
+description: 带标签、描述与校验支持的多行文本输入组件
+---
+
+## 安装
+
+<Installation name="textarea" />
+
+## 用法
+
+多行文本输入，标签通过 `htmlFor` 关联到文本域。
+
+<ComponentPreview name="textarea-basic" />
+
+### 水平标签
+
+`horizontal` 把标签放在文本域左侧、顶部对齐，和表单容器的标签布局一致。
+
+<ComponentPreview name="textarea-horizontal" />
+
+### 浮动标签
+
+`labelLayout="cell"` 为浮动标签变体：标签悬浮在文本域内部左上角，聚焦或已有内容时缩小上浮，占位文案隐藏。
+
+<ComponentPreview name="textarea-cell" />
+
+### 禁用
+
+`disabled` 原生禁用文本域，使用禁用色与 `cursor-not-allowed`。
+
+<ComponentPreview name="textarea-disabled" />
+
+## API 参考
+
+### Textarea
+
+| 属性 | 类型 | 描述 |
+| --- | --- | --- |
+| `label` | `React.ReactNode` | 字段标签，渲染于文本域上方并通过 `htmlFor` 关联 |
+| `labelLayout` | `'cell' \| 'vertical' \| 'horizontal'` | 标签布局；`vertical` 标签在上（默认），`horizontal` 标签在左同一行，`cell` 浮动标签悬浮于文本域内部左上角，聚焦或有值时缩小上浮 |
+| `description` | `React.ReactNode` | 渲染于文本域下方的辅助文字，校验失败时被错误信息替代 |
+| `invalid` | `boolean` | 文本域是否处于无效状态 |
+| `validate` | `(value: string) => FieldValidateResult` | 校验函数；字符串为错误文案、`false` 标红无文案、`null`/`true` 通过；传入即进入字段模式 |
+| `validateTrigger` | `'submit' \| 'change' \| 'blur'` | 校验时机；提交时全字段统一门禁，已有错误时变更即重验，默认 `'submit'` |
+| `fieldClassNames` | `FieldClassNames` | 覆盖字段标签、描述与错误节点的类名 |
+| `className` | `string` | 文本域自身的自定义类名；默认 `w-full min-w-0 max-w-[20rem]`（最大 20rem） |
+| `style` | `React.CSSProperties` | 文本域内联样式 |
+| `...props` | `React.ComponentProps<"textarea">` | 支持全部 textarea 原生属性（除 `className`） |
+
+## 键盘交互
+
+本组件不接管任何按键，按键全部由原生 `<textarea>` 处理。
+
+## 数据属性
+
+| Attribute | Description |
+| --- | --- |
+| `[data-invalid]` | 位于文本域上——字段无效时存在 |

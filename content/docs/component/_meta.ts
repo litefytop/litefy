@@ -461,6 +461,13 @@ export default {
       zh: "标签页",
     },
   },
+  textarea: {
+    name: "Textarea",
+    displayName: {
+      en: "Textarea",
+      zh: "文本域",
+    },
+  },
   "thought-line": {
     name: "Thought Line",
     displayName: {

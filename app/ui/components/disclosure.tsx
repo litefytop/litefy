@@ -18,19 +18,19 @@ export interface DisclosureProps
     extends Omit<React.ComponentProps<"div">, "className" | "style" | "children"> {
     className?: string;
     style?: React.CSSProperties;
-    /** 变体：`default`（默认）JS 受控披露；`native` 原生 `<details>` 披露，开合、互斥与键盘由浏览器接管，零 JS。 */
-    variant?: "default" | "native";
+    /** 变体：`default`（默认）JS 受控披露；`card` 原生 `<details>` 披露（卡片观感），开合、互斥与键盘由浏览器接管，零 JS。 */
+    variant?: "default" | "card";
     disabled?: boolean;
     label?: React.ReactNode | ((open: boolean) => React.ReactNode);
     icon?: React.ReactNode | ((open: boolean) => React.ReactNode);
-    /** default 变体：受控开合状态。native 变体：透传原生 `open` 属性。 */
+    /** default 变体：受控开合状态。card 变体：透传原生 `open` 属性。 */
     open?: boolean;
     defaultOpen?: boolean;
     /** default 变体：开合回调。 */
     onOpenChange?: (open: boolean) => void;
-    /** native 变体：同名 `name` 的披露件互斥展开，由浏览器原生接管（Chrome 126+ / Safari 17.2+ / Firefox 130+）。 */
+    /** card 变体：同名 `name` 的披露件互斥展开，由浏览器原生接管（Chrome 126+ / Safari 17.2+ / Firefox 130+）。 */
     name?: string;
-    /** native 变体：监听原生 toggle 事件。 */
+    /** card 变体：监听原生 toggle 事件。 */
     onToggle?: React.ReactEventHandler<HTMLElement>;
     itemKey?: string;
     /** 触发钮位置：`start`（默认）触发在上、内容向下展开；`end` 触发在下、内容向上展开（反向披露）。仅 default 变体。 */
@@ -61,7 +61,7 @@ export function Disclosure({
 }: DisclosureProps) {
     const id = React.useId();
     const [internalOpen, setInternalOpen] = React.useState(defaultOpen);
-    if (variant === "native") {
+    if (variant === "card") {
         const labelNode = typeof label === "function" ? label(defaultOpen) : label;
         const iconNode = typeof icon === "function" ? icon(defaultOpen) : icon;
         return (

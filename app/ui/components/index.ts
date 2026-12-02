@@ -63,6 +63,7 @@ export * from "./swipe-actions";
 export * from "./switch";
 export * from "./table";
 export * from "./tabs";
+export * from "./textarea";
 export * from "./timeline";
 export * from "./thought-line";
 export * from "./toast";

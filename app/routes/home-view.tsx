@@ -34,7 +34,7 @@ export const homeContent = {
       ),
       body: "Litefy UI is a modern React component library for the web: the headless base carries behaviour and accessibility, the scheme stylesheet carries the look. Iterate fast, keep everything consistent, and swap the whole page's design language whenever you want a new one.",
       componentsCta: "View components",
-      docsCta: "Color tools",
+      templatesCta: "View templates",
     },
     steps: {
       eyebrow: "how it is put together",
@@ -65,7 +65,7 @@ export const homeContent = {
       ),
       body: "Litefy UI 是面向 Web 的现代 React 组件库：无头基座交出行为与无障碍，方案样式表交出外观。助你快速迭代、保持风格一致，需要时整页换一套设计语言。",
       componentsCta: "查看组件",
-      docsCta: "颜色工具",
+      templatesCta: "查看模板",
     },
     steps: {
       eyebrow: "它是怎么拼起来的",
@@ -86,7 +86,7 @@ export const homeContent = {
 function LandingHero({ locale, pathname }: { locale: Locale; pathname: string }) {
   const { buttonVariants } = useSiteSkin();
   const t = homeContent[locale].hero;
-  const docsHref = toSchemeHref(pathname, `/${locale}/tools/color`);
+  const templatesHref = toSchemeHref(pathname, `/${locale}/docs/templates`);
   const componentsHref = toSchemeHref(pathname, `/${locale}/docs/overview`);
 
   return (
@@ -105,8 +105,8 @@ function LandingHero({ locale, pathname }: { locale: Locale; pathname: string })
               {t.componentsCta}
               <ArrowRight className="size-4" aria-hidden />
             </Link>
-            <Link to={docsHref} className={buttonVariants.outline}>
-              {t.docsCta}
+            <Link to={templatesHref} className={buttonVariants.outline}>
+              {t.templatesCta}
             </Link>
           </div>
         </header>

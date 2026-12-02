@@ -22,6 +22,13 @@ Cross-component defaults for generating UI with Litefy. Component docs cover the
 - Before rendering a multi-item block, check four things: field count per item, lines per item, whether rows must be compared across a shared header, and whether each item has its own icon + action. When the fields and lines are few, there is no shared-header comparison and the item is a self-contained object with its own action, use a card grid; when the action is absent and rows are scanned as text, use `List`.
 - Do not reach for `Table` without a comparison task. Do not hand-write a list with `<ul>` when the `List` component is installed. Do not force a catalog of icon+action objects into `List`.
 
+## Placement
+
+- Place UI in the document flow by default: a settings page is a flat page of grouped preference sections — no modal, no decorative card wrapper. Choose a page when preferences are numerous, need their own URL or deep link, or belong to primary navigation.
+- Use a modal (`Dialog` / `Drawer`) only to interrupt the current task: destructive confirmation, login or checkout, a command palette. The user must finish or abandon it before returning. "Many options" is not a reason to open a modal.
+- Use a `Popover` only for controls in persistent compact chrome (topbar, sidebar, toolbar) that apply immediately and globally — theme, motion, palette, density. No navigation, no multi-step flow, no nested floating layer. The `appearance-panel` template is the body of such a popover; its demo renders the body in the document flow for preview only, not as a page.
+- Decide placement before choosing controls: the same preference cluster becomes one Popover trigger in compact chrome and a flat page on a dedicated route — never a modal just because it has sections.
+
 ## Variants and States
 
 9. outline is used standalone: buttons in standalone spots such as the topbar or sidebar.

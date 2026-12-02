@@ -19,8 +19,8 @@ import { useSiteSkin } from "./site-skin";
 type TreeNode = Folder | Item | Separator;
 
 const LABELS = {
-  en: { toc: "On this page", menu: "Menu", docs: "Docs" },
-  zh: { toc: "本页目录", menu: "菜单", docs: "文档" },
+  en: { toc: "On this page", menu: "Menu", docs: "Docs", colorTools: "Color Tools" },
+  zh: { toc: "本页目录", menu: "菜单", docs: "文档", colorTools: "颜色工具" },
 } as const;
 
 function swapLocale(pathname: string, locale: string) {
@@ -159,7 +159,7 @@ function SidebarPanel({
             navigate={(href) => navigate(href)}
             classNames={{
               trigger: "text-surface-fg",
-              item: "text-surface-fg data-[active=true]:text-primary-fg",
+              item: "text-surface-fg data-[active=true]:text-hover-fg",
               label: "text-surface-fg",
             }}
           />
@@ -324,7 +324,7 @@ export function DocsShell({
         ...(tree.children ?? []),
         {
           type: "page",
-          name: locale === "zh" ? "颜色工具" : "Color Tools",
+          name: LABELS[locale as "zh"]?.colorTools ?? LABELS.en.colorTools,
           url: `/${locale}/tools/color`,
         } satisfies Item,
       ],
@@ -576,12 +576,20 @@ export function HomeShell({ locale, children }: { locale: string; children: Reac
           <span>
             © {new Date().getFullYear()} {appName}
           </span>
-          <Link
-            to={toSchemeHref(pathname, `/${locale}/docs`)}
-            className="hover:underline underline-offset-4"
-          >
-            {LABELS[locale as "zh"]?.docs ?? LABELS.en.docs}
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link
+              to={toSchemeHref(pathname, `/${locale}/docs`)}
+              className="hover:underline underline-offset-4"
+            >
+              {LABELS[locale as "zh"]?.docs ?? LABELS.en.docs}
+            </Link>
+            <Link
+              to={toSchemeHref(pathname, `/${locale}/tools/color`)}
+              className="hover:underline underline-offset-4"
+            >
+              {LABELS[locale as "zh"]?.colorTools ?? LABELS.en.colorTools}
+            </Link>
+          </div>
         </div>
       </footer>
     </div>

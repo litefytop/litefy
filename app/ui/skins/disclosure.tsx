@@ -4,10 +4,10 @@ import { buttonVariants } from "./button";
 import { collapseRootClasses } from "./collapse";
 import { cn } from "../utils/cn";
 
-/* —— default 变体：文本按钮触发 + grid 动画内容区 —— */
+/* —— default 变体：文本按钮触发（整行可点、文字居中）+ grid 动画内容区 —— */
 
 const triggerLayoutClasses =
-  "inline-flex min-h-control items-center gap-x-1 rounded-sm text-left text-sm";
+  "flex w-full min-h-control items-center justify-center gap-x-1 rounded-sm text-center text-sm";
 
 const iconClasses =
   "size-4 flex-none transition-transform ease-frame duration-md data-[open=true]:rotate-180 " +
@@ -24,7 +24,7 @@ export const disclosureClasses = {
   content: contentClasses,
 };
 
-/* —— native 变体：原生 <details> + <summary>，卡片框 + 触发行 + 上分隔内容体 —— */
+/* —— card 变体：原生 <details> + <summary>，卡片框 + 触发行 + 上分隔内容体 —— */
 
 const nativeSummaryBaseClasses =
   "flex min-h-control list-none items-center justify-between gap-x-2 px-3 py-3 text-left";
@@ -65,7 +65,7 @@ export function disclosureSkinProps({
   disabled?: boolean;
   variant?: DisclosureProps["variant"];
 } = {}): { className: string; classNames: { trigger: string; icon: string; content: string } } {
-  if (variant === "native") {
+  if (variant === "card") {
     return {
       className: collapseRootClasses,
       classNames: disabled
@@ -74,7 +74,7 @@ export function disclosureSkinProps({
     };
   }
   return {
-    className: "flex flex-col items-start",
+    className: "flex flex-col",
     classNames: {
       trigger: disabled ? disclosureClasses.triggerDisabled : disclosureClasses.trigger,
       icon: disclosureClasses.icon,

@@ -69,6 +69,7 @@
     "component/switch",
     "component/table",
     "component/tabs",
+    "component/textarea",
     "component/thought-line",
     "component/timeline",
     "component/toast",
