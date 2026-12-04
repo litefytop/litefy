@@ -11,7 +11,7 @@ description: 任何代码或文档改动前调用——蓝图先行，按域分�
    2. 组件/utils 文档与 demo（content/docs/component、utils，app/demos）→ `references/ui-docs.md`
    3. 指南页（content/docs 根目录六篇正文）→ `references/guide.md`
    4. 新增风格（schemes 第三套起）→ 转 new-scheme 技能
-3. 门禁：源码 `pnpm types:check` 零警告（内含 tsc 与 check-blueprint-sync / check-doc-format / check-ui-css 三道脚本门禁）+ lint 零警告；双语 `node scripts/check-i18n-sync.mjs`；交付不跑 build（翻译攒批会拦 build）。
+3. 门禁：源码 `pnpm types:check` 零警告（内含 tsc 与 check-blueprint-sync / check-doc-format / check-icon-adapters / check-ui-css / check-color-pairs / check-lane-routes / check-native-interactive 七道脚本门禁）+ lint 零警告；双语 `node scripts/check-i18n-sync.mjs`；交付不跑 build（翻译攒批会拦 build）。每次改动完成后必须跑门禁，报错当场清零，不许带违规交付。
 4. 源码门禁通过后必须走 `references/ui-docs.md` 交付 demo/文档，禁止跳过或绕开手写。
 5. 攒批判定：改中文文档只移出白名单不翻译，发布前一次性同步；一次性修复当场修——细则 `references/batching.md`。
 

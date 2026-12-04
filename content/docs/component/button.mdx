@@ -25,12 +25,12 @@ Configuring `status` switches the button to a grid: with `icon`, both cells are 
 
 ## Variants
 
-Left to right: default (primary), outlined, text, and danger.
+Left to right: default (primary), outlined, text, and destructive.
 
 <ComponentPreview name="button-variants" />
 
 - primary carries priority actions (submit, confirm).
-- danger marks high-risk actions only.
+- destructive marks high-risk actions only.
 - outline is used standalone — standalone spots such as the topbar or sidebar.
 - text is used inline with text: wherever sibling content in the same parent is text (table row actions, pagination navigator), use text.
 - For cross-component default usage, see `usage.md` inside the skill ([raw file](https://litefy.top/r/packages/cli/skill/usage.md)).
@@ -39,7 +39,7 @@ Left to right: default (primary), outlined, text, and danger.
 
 Native `disabled` or `aria-disabled` switches to a separate disabled class set.
 
-The class set includes `bg-disabled`, `text-disabled-fg`, `shadow-frame-disabled`, and `cursor-not-allowed`.
+The class set includes `bg-disabled`, `text-disabled-foreground`, `shadow-frame-disabled`, and `cursor-not-allowed`.
 
 The text variant keeps its transparent background without a grayscale filter.
 
@@ -82,6 +82,6 @@ Other wearers (a bare `a` / `Link` / `ButtonRoot`) must add both the class and t
 | Attribute | Description |
 | --- | --- |
 | `[data-variant]` | On the button — `outline` takes the outlined look, `text` takes the inline look with no background color and no border; absent means primary |
-| `[data-danger]` | On the button — for dangerous actions; block variants switch to the danger background color, while the text variant only switches the semantic foreground color (red text + danger focus ring, still no background) |
+| `[data-destructive]` | On the button — for dangerous actions; block variants switch to the destructive background color, while the text variant only switches the semantic foreground color (red text + destructive focus ring, still no background) |
 | `[data-pure-icon]` | On the button — present when `children` is omitted; the square box (44×44, zero padding) is answered by the `pure-icon` utility; `Button` adds the class automatically, other wearers write the class directly |
 | `[data-status]` | On the button — present while `status` is configured; the layout switches to grid |

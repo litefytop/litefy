@@ -17,4 +17,4 @@
 - 键盘导航：根 div `role="group"` + 可选 `aria-label`；方向键（Down/Right +1、Up/Left -1）在未禁用的 checkbox 间循环移动焦点
 - 组值逻辑沉淀为共享 hook：`useCheckboxGroupSelection`（受控/非受控值、selectedSet、toggle、FormContext 注册与外部值解析）与 `checkboxGroupArrowNav`（方向键循环移焦，查询选择器默认未禁用 checkbox）——CheckboxGroup 与卡片组 CardSelectGroup 多选形态（./card-select）共用，行为不变
 - classNames 槽位：`Checkbox` 用 input/indicator/label/icon/text（text 仅 `lineThrough` 开启时出现在 DOM）；`CheckboxGroup` 用 root/groupLabel/section/label；全部为 string，不接受状态函数
-- 禁用遵循 `ui/schemes.md` 第 8 条：input 原生 disabled，组项按 `disabled || option.disabled` 逐项着色；皮肤在正常/禁用 class map 间完整切换后用 `mergeSlots` 合并调用方覆盖，组键盘导航只查询未禁用 input
+- 禁用遵循 `ui/schemes.md`「皮肤行为契约」第 1 条：input 原生 disabled，组项按 `disabled || option.disabled` 逐项着色；皮肤在正常/禁用 class map 间完整切换后用 `mergeSlots` 合并调用方覆盖，组键盘导航只查询未禁用 input

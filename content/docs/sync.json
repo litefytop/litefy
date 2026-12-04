@@ -1,6 +1,5 @@
 {
   "synced": [
-    "component/accordion",
     "agents",
     "component/animated-content",
     "component/avatar",
@@ -19,6 +18,7 @@
     "component/checkbox",
     "component/chip-group",
     "component/collapse",
+    "component/collapse-group",
     "component/color-swatch",
     "component/combobox",
     "component/command",
@@ -68,7 +68,6 @@
     "component/swipe-actions",
     "component/switch",
     "component/table",
-    "component/tabs",
     "component/textarea",
     "component/thought-line",
     "component/timeline",
@@ -85,7 +84,6 @@
     "installation",
     "motion",
     "overview",
-    "styles",
     "templates/index",
     "utility/kbd",
     "utility/typography",

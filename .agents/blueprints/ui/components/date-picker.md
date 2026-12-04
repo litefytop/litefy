@@ -18,7 +18,7 @@
 - 浮层：`PickerContent`（`matchWidth={false}`）+ `useFloatingPanel`（restoreFocus）；`data-float-*` 定位协议归 utils/floating-position
 - 槽位：`classNames.root/trigger/icon/text/trailing/trailingClose/popover/panel/invalid/calendar`；`styles` 同名（无 trailingClose / calendar）；`className` 与 `classNames.root` 合并
 - data 属性：根元素 `data-open` / `data-invalid` / `data-incomplete`（区间单侧缺值）/ `data-disabled`
-- 禁用遵循 `ui/schemes.md` 第 8 条：disabled 同时传触发按钮、内置清除钮与 Calendar，open、清空、选择与键盘处理均由 JS 阻断
+- 禁用遵循 `ui/schemes.md`「皮肤行为契约」第 1 条：disabled 同时传触发按钮、内置清除钮与 Calendar，open、清空、选择与键盘处理均由 JS 阻断
 
 ## 不做
 

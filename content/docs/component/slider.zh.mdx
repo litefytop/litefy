@@ -19,19 +19,23 @@ div 模拟的滑块，标签、轨道与值同行排布，值文本常显、可�
 
 `data-variant="cell"` 切换单元格形态：厚轨道内嵌标签与值，填充末端细竖条指示，整行按下即拖。
 
-<ComparePreview names={["slider-basic", "slider-cell"]} labels={["默认", "Cell"]} />
+<ComponentPreview
+  name="slider-variant"
+/>
 
 ### 垂直方向
 
 `orientation="vertical"` 切纵向：纵向不渲染 `label`、只显示 value，命名用 `aria-label` 配外部图标。
 
-<ComparePreview names={["slider-basic", "slider-vertical"]} labels={["横向", "纵向"]} />
+<ComponentPreview
+  name="slider-orientation"
+/>
 
 ### 禁用
 
 `disabled` 在根元素标记 `aria-disabled`，滑块按钮原生 `disabled`，指针与键盘处理同时阻断。
 
-外观使用 `bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`。
+外观使用 `bg-disabled`、`text-disabled-foreground` 与 `cursor-not-allowed`。
 
 <ComponentPreview name="slider-disabled" />
 

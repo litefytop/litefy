@@ -18,13 +18,13 @@ export const chipBase = cn(
 );
 
 export const chipVariants = {
-  surface: "bg-accent text-accent-fg",
-  primary: "bg-primary text-primary-fg",
+  surface: "bg-background text-foreground",
+  primary: "bg-primary text-primary-foreground",
   outline: "bg-transparent text-foreground",
-  success: "bg-success text-success-fg",
-  warning: "bg-warning text-warning-fg",
-  danger: "bg-danger text-danger-fg",
-  info: "bg-info text-info-fg",
+  success: "bg-success text-success-foreground",
+  warning: "bg-warning text-warning-foreground",
+  destructive: "bg-destructive text-destructive-foreground",
+  info: "bg-info text-info-foreground",
 };
 
 export type ChipVariant = keyof typeof chipVariants;

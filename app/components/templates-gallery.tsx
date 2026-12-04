@@ -36,8 +36,8 @@ function LazyDemo({
 function GallerySkeleton() {
   return (
     <div className="flex flex-col items-center gap-2 w-full max-w-64">
-      <div className="block rounded-md bg-hover motion-safe:animate-pulse h-6 w-2/3" />
-      <div className="block rounded-md bg-hover motion-safe:animate-pulse h-2 w-full" />
+      <div className="block rounded-md bg-muted motion-safe:animate-pulse h-6 w-2/3" />
+      <div className="block rounded-md bg-muted motion-safe:animate-pulse h-2 w-full" />
     </div>
   );
 }
@@ -77,7 +77,7 @@ function TemplateCard({
           )}
         </Suspense>
       </div>
-      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1 bg-accent/85 p-4 opacity-0 transition-opacity duration-sm group-focus-visible:opacity-100 group-hover:opacity-100">
+      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1 bg-background/85 p-4 opacity-0 transition-opacity duration-sm group-focus-visible:opacity-100 group-hover:opacity-100">
         <span className="text-sm font-strong">{zh ? copy.title.zh : copy.title.en}</span>
         <span className="text-sm font-field">{zh ? copy.desc.zh : copy.desc.en}</span>
       </div>

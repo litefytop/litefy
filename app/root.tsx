@@ -29,7 +29,7 @@ export function Layout(props?: { children?: React.ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body className="flex min-h-screen flex-col bg-background">
+      <body className="flex min-h-screen flex-col bg-muted">
         <BrowserSupportGate>
           <Suspense fallback={<HydrateFallback />}>{children}</Suspense>
         </BrowserSupportGate>
@@ -77,9 +77,21 @@ function RampSync() {
   const location = useLocation();
   useEffect(() => {
     const current = findStyleTemplateByPath(location.pathname);
+    // 先写当前车道的档位；清空只针对其它车道独占的 attr——多车道共用同一
+    // attr（data-brand / data-muted）时不清，否则循环内后到的
+    // 车道会抹掉先写入的档位（历史上表现为任何导航后主题色丢失）。
+    // 圆角已回归方案签名（运行期梯移除），顺手清掉历史存储键。
+    localStorage.removeItem("radius-storage");
+    const ramps = current.palettes.map((p) => ({ attr: p.attr, storageKey: p.storageKey }));
+    const own = new Set(ramps.map((r) => r.attr));
+    for (const r of ramps) {
+      applyAttr(r.attr, loadStored(r.storageKey));
+    }
     for (const tpl of STYLE_TEMPLATES) {
-      for (const cfg of tpl.palettes) {
-        applyAttr(cfg.attr, tpl.slug === current.slug ? loadStored(cfg.storageKey) : "");
+      if (tpl.slug === current.slug) continue;
+      const others = tpl.palettes.map((p) => ({ attr: p.attr }));
+      for (const r of others) {
+        if (!own.has(r.attr)) applyAttr(r.attr, "");
       }
     }
   }, [location.pathname]);

@@ -19,19 +19,23 @@ A slider simulated with divs: label, track and value on one row, value text alwa
 
 `data-variant="cell"` switches to the cell form: a thick track with the label and value embedded, a thin vertical bar at the end of the fill as the indicator, and pressing anywhere on the row starts dragging.
 
-<ComparePreview names={["slider-basic", "slider-cell"]} labels={["Default", "Cell"]} />
+<ComponentPreview
+  name="slider-variant"
+/>
 
 ### Vertical
 
 `orientation="vertical"` switches to vertical: the vertical form does not render `label` and shows only the value; name it with `aria-label` and pair it with an external icon.
 
-<ComparePreview names={["slider-basic", "slider-vertical"]} labels={["Horizontal", "Vertical"]} />
+<ComponentPreview
+  name="slider-orientation"
+/>
 
 ### Disabled
 
 `disabled` sets `aria-disabled` on the root element and natively disables the slider button, blocking both pointer and keyboard handling.
 
-The appearance uses `bg-disabled`, `text-disabled-fg` and `cursor-not-allowed`.
+The appearance uses `bg-disabled`, `text-disabled-foreground` and `cursor-not-allowed`.
 
 <ComponentPreview name="slider-disabled" />
 

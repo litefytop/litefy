@@ -90,7 +90,7 @@ function LandingHero({ locale, pathname }: { locale: Locale; pathname: string })
   const componentsHref = toSchemeHref(pathname, `/${locale}/docs/overview`);
 
   return (
-    <section className="px-4 md:px-6 lg:px-8 py-12 md:py-16 lg:py-20 border-b bg-surface text-surface-fg">
+    <section className="px-4 md:px-6 lg:px-8 py-12 md:py-16 lg:py-20 border-b bg-background text-foreground">
       <div className="grid gap-6 mx-auto w-full max-w-320 md:grid-cols-[1.2fr_1fr] md:items-center">
         <header className="flex flex-col gap-3">
           <p className="m-0 scroll-mt-20 typo-kicker">
@@ -99,7 +99,7 @@ function LandingHero({ locale, pathname }: { locale: Locale; pathname: string })
           <h1 className="m-0 scroll-mt-20 py-4 mb-4 typo-headline">
             {t.title}
           </h1>
-          <p className="max-w-256 text-sm text-surface-fg">{t.body}</p>
+          <p className="max-w-256 text-sm text-muted-foreground">{t.body}</p>
           <div className="flex flex-wrap gap-2">
             <Link to={componentsHref} className={buttonVariants.primary}>
               {t.componentsCta}

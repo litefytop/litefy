@@ -16,7 +16,7 @@ export function StyleSwitchOverlay({ lang, visible }: { lang: "zh" | "en"; visib
     <div
       role="status"
       aria-live="polite"
-      className="fixed inset-0 z-100 flex items-center justify-center bg-surface text-surface-fg"
+      className="fixed inset-0 z-100 flex items-center justify-center bg-muted text-muted-foreground"
     >
       <div className="flex items-center gap-3 text-sm leading-5 font-field">
         <Loader2 ref={spinRef} className="size-5 shrink-0" aria-hidden />

@@ -27,4 +27,4 @@
 - `DocsArticle` 两头各挂一块壳件：头部是页题工具条（复制 Markdown 与打开菜单），末尾是上一页 / 下一页跳转块 `site/widgets/docs-page-nav.md`（文档树由路由经 `tree` 传入，不传即不渲染）；跳转块自带 `not-typography`，工具条只含按钮件、不吃正文链接排版。
 - 正文标题（h2–h6）统一下间距 `mb-5`：标题与后续任意块（正文、Tabs、代码块、预览件）都有衔接间距——正文块的 `mt-5` 与之塌陷不叠加，块级演示件（无自身外距）由标题下间距兜底。
 - 正文表格单元格（`td`/`th`）挂 `overflow-wrap: anywhere` 兜底：固定布局列内的无词界长串（URL 式 token、超长类型）允许任意字符处换行，词界换行由 MDX 渲染层（`site/shell/mdx.md`）的 `<wbr>` 承担。
-24. 文字色配对（`site/shell/contrast.md`）：顶栏、侧栏、浮动条、跳转链接聚焦态与页脚铺 `bg-surface` 时统一继承或显式挂 `text-surface-fg`，侧栏与顶栏 logo 的 `fill` 同读 `surface-fg`；按钮自己的前景色不得覆盖表面配对。正文画布上的描述、表头以外的次要文字与目录读 `foreground`；文档表头改实色 `bg-surface text-surface-fg`，不用半透明表面色配深字。侧栏内 Tree 的行、触发钮与分组标签由消费方覆盖为 `text-surface-fg`，激活行覆盖为 `text-hover-fg`（激活背景走 hover 变量档，与方案选中观感同源）。
+24. 文字色配对（`site/shell/contrast.md`）：顶栏、侧栏、浮动条、跳转链接聚焦态与页脚铺 `bg-muted` 时统一继承或显式挂 `text-muted-foreground`，侧栏与顶栏 logo 的 `fill` 同读 `muted-foreground`；按钮自己的前景色不得覆盖表面配对。正文画布上的描述、表头以外的次要文字与目录读 `foreground`；文档表头改实色 `bg-muted text-muted-foreground`，不用半透明表面色配深字。侧栏内 Tree 的行、触发钮与分组标签由消费方覆盖为 `text-muted-foreground`，激活行覆盖为 `text-accent-foreground`（激活背景走 hover 变量档，与方案选中观感同源）。

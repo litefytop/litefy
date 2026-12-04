@@ -13,7 +13,7 @@ const inputDisabledClasses = fieldInputDisabledClasses + " appearance-none peer"
 const toggleLayoutClasses =
   "inline-flex size-11 -my-px shrink-0 items-center justify-center rounded-sm px-3";
 
-const toggleClasses = cn(toggleLayoutClasses, "cursor-pointer hover:bg-hover hover:text-hover-fg");
+const toggleClasses = cn(toggleLayoutClasses, "cursor-pointer hover:bg-accent hover:text-accent-foreground");
 const toggleDisabledClasses = cn(toggleLayoutClasses, "pointer-events-none");
 
 const toggleIconClasses = "flex-none size-4";
@@ -33,7 +33,7 @@ export const passwordPartClasses = {
   toggle: toggleClasses,
   toggleIcon: toggleIconClasses,
   hint: hintShellClasses,
-  hintKey: "kbd",
+  hintKey: "kbd bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground",
 };
 
 export function Password({ className, classNames, disabled, ...props }: PasswordProps) {

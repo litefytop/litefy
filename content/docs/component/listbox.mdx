@@ -41,7 +41,7 @@ A keyboard-driven selection list with scrolling; the maximum width defaults to 2
 | `classNames`        | `{ root?: string; viewport?: string; empty?: string; groups?: string; item?: SlotClassName; groupHeader?: string }` | `root` controls the inner `ul` or grouped `div`; `viewport` controls the outer scroll viewport; `item` accepts `({ disabled }) => string` |
 | `styles`            | `{ root?: React.CSSProperties; empty?: React.CSSProperties; groups?: React.CSSProperties; item?: React.CSSProperties; groupHeader?: React.CSSProperties }` | `root` controls the inner list, `empty` the empty state and `groups` the group container; `item` and `groupHeader` control rows and group headers |
 
-Disabled rows use `bg-disabled`, `text-disabled-fg` and `cursor-not-allowed`, with no opacity or grayscale filter.
+Disabled rows use `bg-disabled`, `text-disabled-foreground` and `cursor-not-allowed`, with no opacity or grayscale filter.
 
 Row separation is decided by the scheme (the component never forces it); pair it with [ScrollShadow](/en/docs/component/scroll-shadow) yourself when you want scroll-edge shadows.
 

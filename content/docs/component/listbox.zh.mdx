@@ -41,7 +41,7 @@ description: 支持键盘导航、高亮、选中与滚动到底回调的选择�
 | `classNames`        | `{ root?: string; viewport?: string; empty?: string; groups?: string; item?: SlotClassName; groupHeader?: string }` | `root` 控制内层 `ul` 或分组 `div`；`viewport` 控制外层滚动视口；`item` 接收 `({ disabled }) => string` |
 | `styles`            | `{ root?: React.CSSProperties; empty?: React.CSSProperties; groups?: React.CSSProperties; item?: React.CSSProperties; groupHeader?: React.CSSProperties }` | `root` 控制内层列表，`empty` 控制空态，`groups` 控制分组容器；`item` 与 `groupHeader` 控制行与组标题 |
 
-禁用行使用 `bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`，不叠加透明度或灰度滤镜。
+禁用行使用 `bg-disabled`、`text-disabled-foreground` 与 `cursor-not-allowed`，不叠加透明度或灰度滤镜。
 
 行分隔由方案决定（组件不强制）；需要滚动边缘阴影时自行搭配 [ScrollShadow](/zh/docs/component/scroll-shadow)。
 

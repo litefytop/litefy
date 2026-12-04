@@ -12,11 +12,11 @@ const slotBoxClasses =
 const slotClasses = cn(
   slotBoxClasses,
   "text-foreground text-center text-label leading-label font-strong outline-none shadow-frame motion-frame focus:focus-ring",
-  "field-invalid aria-[invalid=true]:text-danger-independent",
+  "field-invalid aria-[invalid=true]:text-destructive-independent",
 );
 const slotDisabledClasses = cn(
   slotBoxClasses,
-  "cursor-not-allowed bg-disabled text-center text-label leading-label font-strong text-disabled-fg shadow-frame",
+  "cursor-not-allowed bg-disabled text-center text-label leading-label font-strong text-disabled-foreground shadow-frame",
 );
 
 export function InputOtp({ className, classNames, disabled, ...props }: InputOtpProps) {

@@ -1,6 +1,6 @@
 ---
 title: Collapse
-description: A single collapsible panel component with controlled and uncontrolled open state
+description: A single collapsible panel component with controlled and uncontrolled open state, border variants and an upward expand direction
 ---
 
 ## Installation
@@ -15,12 +15,30 @@ A single collapsible panel — click the trigger row to expand or collapse the c
   name="collapse-basic"
 />
 
+> Disclosure is the lightweight parallel option: it is implemented over native `<details>` + `<summary>`, the open state is managed by the DOM with no controlled API, and toggling is instant (no animation); use Collapse when you need controlled open state (`open` / `onOpenChange` driving the state) or a height animation — its panel and state handling are slightly heavier. Choose one of the two per scenario.
+
 ### Disabled
 
 `disabled` preserves the current open state and only prevents the trigger from toggling; the panel content remains interactive.
 
 <ComponentPreview
   name="collapse-disabled"
+/>
+
+### Variants
+
+`variant` switches the look: `bordered` (default) keeps the card frame, background and surface shadow; `borderless` drops the frame chrome and keeps only the trigger row and body.
+
+<ComponentPreview
+  name="collapse-borderless"
+/>
+
+### Expand direction
+
+`direction="up"` renders the panel above the trigger; the trigger row stays at the bottom edge.
+
+<ComponentPreview
+  name="collapse-direction"
 />
 
 ## API Reference
@@ -37,6 +55,8 @@ A single collapsible panel with a built-in trigger and an animated collapsible p
 | -------------- | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
 | `label`        | `React.ReactNode \| ((open: boolean) => React.ReactNode)`                                                                | Content shown on the header trigger; accepts a function receiving the open state             |
 | `icon`         | `React.ReactNode \| ((open: boolean) => React.ReactNode)`                                                                | Expand/collapse icon; accepts a function receiving the open state, defaults to `ChevronDown` |
+| `variant`      | `"bordered" \| "borderless"`                                                                                              | Look variant: `bordered` keeps the card frame, background and surface shadow; `borderless` drops the frame chrome, defaults to `"bordered"` |
+| `direction`    | `"down" \| "up"`                                                                                                          | Expand direction: `down` renders the panel below the trigger; `up` above it, defaults to `"down"` |
 | `open`         | `boolean`                                                                                                                | Controlled open state                                                                        |
 | `defaultOpen`  | `boolean`                                                                                                                | Initial open state (uncontrolled), defaults to `false`                                       |
 | `onOpenChange` | `(open: boolean) => void`                                                                                                | Called when the open state changes                                                           |
@@ -98,4 +118,5 @@ The collapsible panel: the outer `<section>` is the animated grid clip layer, `c
 | Attribute | Description |
 | --- | --- |
 | `[data-open]` | On the panel — `"true"` or `"false"`, drives the open/close animation; also carried by the default collapse icon |
+| `[data-direction]` | On the root node — `"down"` or `"up"`, marks the expand direction |
 | `[data-disabled]` | On the root node — present when `disabled` is `true` |

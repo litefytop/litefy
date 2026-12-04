@@ -10,7 +10,7 @@ const ROWS = [
 ];
 
 const ACTIONS = {
-  danger: { label: "Delete" },
+  destructive: { label: "Delete" },
   primary: { label: "Archive", dismiss: true },
 };
 
@@ -41,7 +41,7 @@ export default function Demo() {
         <SwipeActions
           key={row.id}
           enter={row.returning}
-          danger={ACTIONS.danger}
+          destructive={ACTIONS.destructive}
           primary={ACTIONS.primary}
           label={row.title}
           height={ROW_HEIGHT}

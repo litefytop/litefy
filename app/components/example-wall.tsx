@@ -113,9 +113,9 @@ function useNearViewport<T extends HTMLElement>(rootMargin: string, initial = fa
 function DemoSkeleton() {
   return (
     <div className="flex flex-col items-center gap-2 w-full max-w-64">
-      <div className="block rounded-md bg-hover motion-safe:animate-pulse h-6 w-2/3" />
-      <div className="block rounded-md bg-hover motion-safe:animate-pulse h-2 w-full" />
-      <div className="block rounded-md bg-hover motion-safe:animate-pulse h-2 w-3/4" />
+      <div className="block rounded-md bg-muted motion-safe:animate-pulse h-6 w-2/3" />
+      <div className="block rounded-md bg-muted motion-safe:animate-pulse h-2 w-full" />
+      <div className="block rounded-md bg-muted motion-safe:animate-pulse h-2 w-3/4" />
     </div>
   );
 }

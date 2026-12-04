@@ -13,11 +13,11 @@ Inline-action swipe row: one physics for touch and mouse — drag to reveal the 
 
 <ComponentPreview name="swipe-actions-basic" />
 
-Actions are declared in five semantic slots (`primary` / `info` / `success` / `warning` / `danger`), each color at most once, locked in by the props structure.
+Actions are declared in five semantic slots (`primary` / `info` / `success` / `warning` / `destructive`), each color at most once, locked in by the props structure.
 
-The rail orders slots by intent cost, light to deep = primary → info → success → warning → danger.
+The rail orders slots by intent cost, light to deep = primary → info → success → warning → destructive.
 
-The full-swipe commit is fixed to the danger slot — the leap + `onCommit` belong to danger only; with no danger there is no full swipe.
+The full-swipe commit is fixed to the destructive slot — the leap + `onCommit` belong to destructive only; with no destructive there is no full swipe.
 
 Secondary slots fire `onSelect` on press (a declared `dismiss` folds the row).
 
@@ -33,7 +33,7 @@ Pass `enter` on a re-inserted row and it grows out of the collapsed state, with 
 
 ### Disabled
 
-`disabled` uses `bg-disabled`, `text-disabled-fg` and `cursor-not-allowed`. Action buttons and the toggle button use native `disabled`, and swipe, keyboard, action and commit input are all blocked.
+`disabled` uses `bg-disabled`, `text-disabled-foreground` and `cursor-not-allowed`. Action buttons and the toggle button use native `disabled`, and swipe, keyboard, action and commit input are all blocked.
 
 <ComponentPreview name="swipe-actions-disabled" />
 
@@ -47,7 +47,7 @@ Pass `enter` on a re-inserted row and it grows out of the collapsed state, with 
 | `info` | `SwipeActionConfig` | The info semantic slot |
 | `success` | `SwipeActionConfig` | The success semantic slot |
 | `warning` | `SwipeActionConfig` | The warning semantic slot |
-| `danger` | `SwipeActionConfig` | The deepest slot = the full-swipe commit block (always danger); pressing it or dragging past the commit point folds the row; with no danger there is no full swipe |
+| `destructive` | `SwipeActionConfig` | The deepest slot = the full-swipe commit block (always destructive); pressing it or dragging past the commit point folds the row; with no destructive there is no full swipe |
 | `direction` | `"left" \| "right"` | Swipe direction; mirrors all layout and keys, defaults to `"left"` |
 | `height` | `number` | Row height in px; the fold closes from this height, defaults to `64` |
 | `actionWidth` | `number` | Width of one action in px, which is the total drawer width, defaults to `80` |
@@ -97,7 +97,7 @@ Pass `enter` on a re-inserted row and it grows out of the collapsed state, with 
 | Attribute | Description |
 | :--- | :--- |
 | `[data-direction]` | On the root — `"left"` or `"right"` |
-| `[data-tone]` | On the action buttons — `"primary"` / `"info"` / `"success"` / `"warning"` / `"danger"`; the skin derives the semantic pair from it |
+| `[data-tone]` | On the action buttons — `"primary"` / `"info"` / `"success"` / `"warning"` / `"destructive"`; the skin derives the semantic pair from it |
 | `[data-open]` | On the root — the drawer is open |
 | `[data-collapsed]` | On the root — present during the `entering` grow-out and `collapsing` fold phases |
 | `[data-hidden]` | On the swipe hint arrow — present while the drawer is open or the component is disabled |

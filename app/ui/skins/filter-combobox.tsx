@@ -50,12 +50,12 @@ const triggerLayoutClasses = "items-center gap-x-1 px-2 py-1 text-sm";
 const triggerClasses = cn(
   fieldGroupBaseClasses,
   triggerLayoutClasses,
-  "cursor-pointer focus-visible:focus-ring border-border bg-accent text-accent-fg shadow-frame",
+  "cursor-pointer focus-visible:focus-ring border-border bg-background text-foreground shadow-frame",
 );
 const triggerDisabledClasses = cn(
   fieldGroupBaseClasses,
   triggerLayoutClasses,
-  "cursor-not-allowed border-border bg-disabled text-disabled-fg shadow-frame",
+  "cursor-not-allowed border-border bg-disabled text-disabled-foreground shadow-frame",
 );
 
 // 面板 = Dialog content，宽度与外观完全沿用 Dialog 内容卡；高度固定（flex 列 + 固定高），
@@ -70,7 +70,7 @@ const barLayoutClasses =
   "flex min-h-field min-w-0 flex-wrap items-center gap-1 rounded-md px-2 py-1";
 const barDisabledClasses = cn(
   barLayoutClasses,
-  "cursor-not-allowed bg-disabled text-disabled-fg shadow-frame",
+  "cursor-not-allowed bg-disabled text-disabled-foreground shadow-frame",
 );
 
 // 条件行 = list 里的普通 option 行（骨架渲染），无 chip 外观、无 hover 下划线；行尾移除钮复用 chipRemove 槽
@@ -80,11 +80,11 @@ const draftLayoutClasses =
   "inline-flex h-7 max-w-full min-w-0 shrink-0 truncate items-center gap-x-0.5 whitespace-nowrap rounded-md border-hair border-dashed px-1 text-sm";
 const draftClasses = cn(
   draftLayoutClasses,
-  "border-border bg-accent text-accent-fg",
+  "border-border bg-background text-foreground",
 );
 const draftDisabledClasses = cn(
   draftLayoutClasses,
-  "border-border bg-disabled text-disabled-fg",
+  "border-border bg-disabled text-disabled-foreground",
 );
 
 const inputLayoutClasses =
@@ -129,10 +129,10 @@ export const filterComboboxClasses = {
   clear: clearClasses,
   hint: hintClasses,
   hintKeys: "inline-flex shrink-0 items-center gap-x-1",
-  hintKey: "kbd",
+  hintKey: "kbd bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground",
   footer: footerClasses,
   status: "min-h-5 px-2 text-sm text-foreground",
-  error: "text-danger-independent",
+  error: "text-destructive-independent",
 };
 
 // 候选行：与 cmd item 同款 hover/键盘高亮
@@ -162,8 +162,8 @@ const filterComboboxDisabledClasses = {
   submit: filterTextButtonDisabledClasses,
   cancel: filterTextButtonDisabledClasses,
   clear: clearDisabledClasses,
-  status: "min-h-5 px-2 text-sm text-disabled-fg",
-  error: "text-disabled-fg",
+  status: "min-h-5 px-2 text-sm text-disabled-foreground",
+  error: "text-disabled-foreground",
 };
 
 export function FilterCombobox({ className, classNames, renderOption, disabled, ...props }: FilterComboboxProps) {

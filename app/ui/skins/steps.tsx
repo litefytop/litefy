@@ -14,14 +14,14 @@ const markerLayoutClasses =
   "border-frame text-xs/4 font-strong [&>svg]:size-3.5";
 const markerClasses = cn(
   markerLayoutClasses,
-  "bg-primary text-primary-fg cursor-pointer",
+  "bg-primary text-primary-foreground cursor-pointer",
   "hover:bg-primary-hover thumb-hit",
-  "upcoming:bg-transparent upcoming:text-inherit upcoming:hover:bg-hover",
+  "upcoming:bg-transparent upcoming:text-inherit upcoming:hover:bg-accent",
 );
 
 const markerDisabledClasses = cn(
   markerLayoutClasses,
-  "cursor-not-allowed bg-disabled text-disabled-fg shadow-frame-disabled",
+  "cursor-not-allowed bg-disabled text-disabled-foreground shadow-frame-disabled",
 );
 
 const markerClassesByState = ({ disabled }: SlotState) =>
@@ -39,8 +39,8 @@ const titleBaseClasses =
   "control-label data-[state=upcoming]:text-foreground data-[clickable=true]:cursor-pointer";
 const titleHorizontalClasses = cn(titleBaseClasses, "text-xs leading-none text-center");
 const titleVerticalClasses = cn(titleBaseClasses, "text-start text-sm leading-none");
-const titleDisabledHorizontalClasses = "control-label cursor-not-allowed text-xs leading-none text-center text-disabled-fg";
-const titleDisabledVerticalClasses = "control-label cursor-not-allowed text-start text-sm leading-none text-disabled-fg";
+const titleDisabledHorizontalClasses = "control-label cursor-not-allowed text-xs leading-none text-center text-disabled-foreground";
+const titleDisabledVerticalClasses = "control-label cursor-not-allowed text-start text-sm leading-none text-disabled-foreground";
 
 const titleClassesByState = (
   vertical: boolean,

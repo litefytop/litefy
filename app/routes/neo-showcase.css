@@ -8,6 +8,7 @@
  * panel and its palette grid) — plus the hero's marching-ants bar.
  */
 @import "tailwindcss" source(none);
+@import "../ui/schemes/base.css";
 @import "../ui/schemes/neo-brutalist/index.css";
 @source "../ui/skins";
 @source "./neo-showcase.tsx";

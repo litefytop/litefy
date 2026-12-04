@@ -42,7 +42,7 @@ ContextMenu.open(options: ContextMenuOpenOptions): void
 | `classNames`   | `{ content?: string }`                 | 根面板自定义类名；默认 `w-48 min-w-0`（12rem），最大宽度为 20rem 与视口宽度减 1rem 的较小值         |
 | `styles`       | `{ content?: React.CSSProperties }`    | 根面板内联样式，可覆盖宽度；定位属性由组件内部管理                                                  |
 
-每个菜单项的 `disabled` 独立生效：按钮原生禁用，不触发选择或打开子菜单，键盘导航跳过；外观使用 `text-disabled-fg` 与 `cursor-not-allowed`。
+每个菜单项的 `disabled` 独立生效：按钮原生禁用，不触发选择或打开子菜单，键盘导航跳过；外观使用 `text-disabled-foreground` 与 `cursor-not-allowed`。
 
 #### ContextMenu.dismiss
 

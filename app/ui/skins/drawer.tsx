@@ -53,8 +53,10 @@ export function drawerSurfaceClasses(placement: DrawerPlacement, size: DrawerSiz
     stage: cn("grid h-[calc(100dvh+1px)] w-full", stageSlots[placement]),
     wrapper: cn(
       "@container flex min-w-0 min-h-0 overflow-hidden rounded-xl",
-      "border-frame border-border bg-accent text-accent-fg shadow-elevated",
-      "drawer-static-motion",
+      "border-frame border-border bg-popover text-popover-foreground shadow-elevated",
+      "data-[static]:duration-md data-[static]:ease-frame " +
+      "group-data-[duration=sm]/drawer:data-[static]:duration-sm! " +
+      "group-data-[duration=lg]/drawer:data-[static]:duration-lg!",
       panelPlacementSlots[placement],
       orientation === "horizontal" ? widthSlots[size] : heightSlots[size],
     ),

@@ -1,6 +1,6 @@
 ---
 title: Collapse 折叠面板
-description: 单体折叠面板组件，支持受控与非受控的展开收起
+description: 单体折叠面板组件，支持受控与非受控的展开收起，含边框变体与向上展开方向
 ---
 
 ## 安装
@@ -15,12 +15,30 @@ description: 单体折叠面板组件，支持受控与非受控的展开收起
   name="collapse-basic"
 />
 
+> Disclosure 是与 Collapse 平行的轻量选项：由原生 `<details>` + `<summary>` 实现，开合状态由 DOM 接管、不支持受控，开合为瞬时切换（无动画）；需要受控开合（`open` / `onOpenChange` 驱动状态）或高度动画时使用 Collapse，其面板与状态管理体积稍大。两者按场景选择其一即可。
+
 ### 禁用
 
 `disabled` 保持当前展开状态，只禁止触发器切换，面板内容仍可交互。
 
 <ComponentPreview
   name="collapse-disabled"
+/>
+
+### 变体
+
+`variant` 切换外观：`bordered`（默认）保留卡片框、背景与面层阴影；`borderless` 去除框体装饰，仅保留触发行与内容体。
+
+<ComponentPreview
+  name="collapse-borderless"
+/>
+
+### 展开方向
+
+`direction="up"` 让面板在触发器上方展开，展开后触发行保持在底部。
+
+<ComponentPreview
+  name="collapse-direction"
 />
 
 ## API 参考
@@ -37,6 +55,8 @@ description: 单体折叠面板组件，支持受控与非受控的展开收起
 | -------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
 | `label`        | `React.ReactNode \| ((open: boolean) => React.ReactNode)`                                                                | 头部触发器显示内容，支持函数接收 open 状态                   |
 | `icon`         | `React.ReactNode \| ((open: boolean) => React.ReactNode)`                                                                | 展开收起图标，支持函数接收 open 状态，默认 `ChevronDown`     |
+| `variant`      | `"bordered" \| "borderless"`                                                                                              | 外观变体：`bordered` 带卡片框、背景与面层阴影；`borderless` 去除框体装饰，默认 `"bordered"` |
+| `direction`    | `"down" \| "up"`                                                                                                          | 内容展开方向：`down` 面板在触发器下方展开；`up` 面板在触发器上方展开，默认 `"down"` |
 | `open`         | `boolean`                                                                                                                | 受控展开状态                                     |
 | `defaultOpen`  | `boolean`                                                                                                                | 初始展开状态（非受控），默认 `false`                     |
 | `onOpenChange` | `(open: boolean) => void`                                                                                                | 展开状态变化回调                                   |
@@ -98,4 +118,5 @@ description: 单体折叠面板组件，支持受控与非受控的展开收起
 | Attribute | Description |
 | --- | --- |
 | `[data-open]` | 位于面板上——取值 `"true"` 或 `"false"`，驱动展开/收起动画；默认折叠图标上同样携带 |
+| `[data-direction]` | 位于根节点上——取值 `"down"` 或 `"up"`，标记内容展开方向 |
 | `[data-disabled]` | 位于根节点上——`disabled` 为 `true` 时携带 |

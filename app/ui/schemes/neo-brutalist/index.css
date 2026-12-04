@@ -2,18 +2,18 @@
   color-scheme: light;
   --litefy-scheme: "neo-brutalist";
 
-  --paper-surface: #ffffff;
-  --paper-ink: #000000;
+  --paper-surface: #fafafa;
+  --paper-ink: #0a0a0a;
 
   /* Fill lane (blueprint rule 4) — pure-colour scheme: every role answers none,
      so the isomorphic bg-* utilities render exactly like no fill. */
   --fill-background: none;
-  --fill-surface: none;
+  --fill-muted: none;
   --fill-primary: none;
   --fill-primary-hover: none;
-  --fill-hover: none;
-  --fill-danger: none;
-  --fill-danger-hover: none;
+  --fill-accent: none;
+  --fill-destructive: none;
+  --fill-destructive-hover: none;
   --fill-info: none;
   --fill-info-hover: none;
   --fill-success: none;
@@ -24,30 +24,35 @@
   --swipe-action-w: 4rem;
 
   --background: oklch(96% 0.014 85);
-  --foreground: #000000;
-  --surface: oklch(89.7% 0.196 126.665);
-  --surface-fg: #000000;
-  --disabled: oklch(92.2% 0 none); /* 禁用档固定中性灰 200 档，不随身份色 surface 走 */
-  --disabled-fg: oklch(43.9% 0 none);
-  --accent: #ffffff;
-  --accent-fg: #000000;
-  --hover: oklch(90.5% 0.182 98.111);
+  --foreground: #0a0a0a;
+  --muted: oklch(89.7% 0.196 126.665);
+  --muted-foreground: #0a0a0a;
+  --disabled: oklch(92.2% 0 none); /* 禁用档固定中性灰 200 档，不随身份色 muted 走 */
+  --disabled-foreground: oklch(43.9% 0 none);
+  --accent: oklch(90.5% 0.182 98.111);
 
-  --border: #000000;
+  --border: #0a0a0a;
+
+  /* shadcn-aligned alias slots (schemes.md target state 2026-12-04 rule 2) */
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --input: var(--border);
   --shadow-color: var(--foreground);
 
   --primary: oklch(52.5% 0.223 3.958);
   --primary-hover: oklch(40.8% 0.153 2.432);
-  --primary-fg: #ffffff;
-  --hover-fg: #000000;
+  --primary-foreground: #fafafa;
+  --accent-foreground: #0a0a0a;
 
-  --danger-fg: oklch(39.6% 0.141 25.723);
-  --info-fg: oklch(37.9% 0.146 265.522);
-  --warning-fg: oklch(42.1% 0.095 57.708);
-  --success-fg: oklch(39.3% 0.095 152.535);
+  --destructive-foreground: oklch(39.6% 0.141 25.723);
+  --info-foreground: oklch(37.9% 0.146 265.522);
+  --warning-foreground: oklch(42.1% 0.095 57.708);
+  --success-foreground: oklch(39.3% 0.095 152.535);
 
-  --danger: oklch(80.8% 0.114 19.571);
-  --danger-hover: oklch(88.5% 0.062 18.334);
+  --destructive: oklch(80.8% 0.114 19.571);
+  --destructive-hover: oklch(88.5% 0.062 18.334);
   --info: oklch(80.9% 0.105 251.813);
   --info-hover: oklch(88.2% 0.059 254.128);
   --warning: oklch(90.5% 0.182 98.111);
@@ -55,14 +60,16 @@
   --success: oklch(87.1% 0.15 154.449);
   --success-hover: oklch(92.5% 0.084 155.995);
 
-  --text-danger-independent: var(--danger-fg);
-  --text-info-independent: var(--info-fg);
-  --text-success-independent: var(--success-fg);
-  --text-warning-independent: var(--warning-fg);
+  --text-destructive-independent: var(--destructive-foreground);
+  --text-info-independent: var(--info-foreground);
+  --text-success-independent: var(--success-foreground);
+  --text-warning-independent: var(--warning-foreground);
+  --ring: var(--foreground);
+
 
   --focus-outline: 2px solid var(--foreground);
   --focus-offset: 2px;
-  --focus-outline-danger: 2px solid var(--foreground);
+  --focus-outline-destructive: 2px solid var(--foreground);
   --focus-glow: none;
   --focus-glow-inset: none;
 
@@ -71,13 +78,13 @@
   --shadow-frame: var(--shadow-brutal-4);
   --shadow-frame-hover: var(--shadow-brutal-6);
   --shadow-frame-focus: var(--shadow-brutal-6);
-  --shadow-frame-focus-danger: var(--shadow-brutal-6);
+  --shadow-frame-focus-destructive: var(--shadow-brutal-6);
   --shadow-frame-active: none;
   --shadow-frame-disabled: none;
   --shadow-block: var(--shadow-brutal-4);
   --shadow-block-hover: var(--shadow-hover-6);
   --shadow-checked: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
-  --shadow-unchecked: var(--shadow-frame), 0 0 0 2px var(--background), 0 0 0 4px var(--surface-fg);
+  --shadow-unchecked: var(--shadow-frame), 0 0 0 2px var(--background), 0 0 0 4px var(--muted-foreground);
   --radius-field-inner: max(0px, calc(var(--radius-md) - var(--border-width-frame)));
   --stroke-cap: butt;
   --stroke-join: miter;
@@ -96,6 +103,19 @@
   --duration-sm: 0ms;
   --duration-md: 150ms;
   --duration-lg: 200ms;
+
+
+  /* Substrate answer slots — shared utilities read these. */
+  --typo-title-weight: var(--font-weight-black);
+  --typo-display-weight: var(--font-weight-black);
+  --typo-section-weight: var(--font-weight-bold);
+  --typo-kicker-weight: var(--font-weight-strong);
+  --typo-overline-weight: var(--font-weight-strong);
+  --typo-quote-padding: 1rem;
+  --scrollbar-size: 12px;
+  --scrollbar-thumb-bg: var(--foreground);
+  --scrollbar-thumb-border: 2px solid var(--background);
+  --scrollbar-color: var(--foreground);
 }
 
 @media (width >= 48rem) {
@@ -113,32 +133,30 @@
 .dark {
   color-scheme: dark;
 
-  /* Night board — canvas and ink reversed, surface and brand hues swapped, yellow hover lane fixed. */
-  --background: #000000;
-  --foreground: #ffffff;
-  --surface: oklch(52.5% 0.223 3.958);
-  --surface-fg: #ffffff;
+  /* Night board — canvas and ink reversed, muted and brand hues swapped, yellow hover lane fixed. */
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --muted: oklch(52.5% 0.223 3.958);
+  --muted-foreground: #fafafa;
   --disabled: oklch(26.9% 0 none); /* 禁用档固定中性灰 800 档 */
-  --disabled-fg: oklch(70.8% 0 none);
-  --accent: oklch(20.5% 0 none);
-  --accent-fg: #ffffff;
-  --hover: oklch(90.5% 0.182 98.111);
+  --disabled-foreground: oklch(70.8% 0 none);
+  --accent: oklch(90.5% 0.182 98.111);
 
-  --border: #ffffff;
+  --border: #fafafa;
 
   --primary: oklch(89.7% 0.196 126.665);
   --primary-hover: oklch(76.8% 0.233 130.85);
-  --primary-fg: #000000;
-  --hover-fg: #000000;
+  --primary-foreground: #0a0a0a;
+  --accent-foreground: #0a0a0a;
 
-  --text-danger-independent: var(--danger-hover);
+  --text-destructive-independent: var(--destructive-hover);
   --text-info-independent: var(--info-hover);
   --text-success-independent: var(--success-hover);
   --text-warning-independent: var(--warning-hover);
 }
 
 /* Runtime brand ramp (blueprint rule 23). Brand tiers answer
-   --primary / --primary-hover only; --primary-fg stays single-sourced above.
+   --primary / --primary-hover only; --primary-foreground stays single-sourced above.
    Day: primary reuses the minimal day stop, hover deepens by oklch L×0.82
    (the 800 stops fall short of the ≥0.06 deepening lane). Night: 300 → 500
    deepening pair. Every tier measured ≥4.5:1 with a ≥0.06 lane
@@ -298,56 +316,9 @@
   --primary-hover: oklch(60.6% 0.25 292.717);
 }
 
-@custom-variant dark (&:where(.dark, .dark *));
-@custom-variant upcoming (&[data-state="upcoming"]);
-@custom-variant quiet (&:is([data-variant="outline"], [data-variant="trigger"], [aria-haspopup]));
-@custom-variant plain (&:is([data-variant="text"]));
-
-@custom-variant borderless (&:where([data-border="none"]));
-@custom-variant bordered (&:where([data-border="solid"]));
-
-@custom-variant motion-safe {
-  @media (prefers-reduced-motion: no-preference) {
-    @slot;
-  }
-  &:where(:root[data-motion="full"] *) {
-    @slot;
-  }
-}
-
+/* ③ Theme presets — design values only. Colour mapping, variants, role
+   utilities and the reading-scope base contract live in ../base.css. */
 @theme {
-  --color-*: initial;
-
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-border: var(--border);
-  --color-surface: var(--surface);
-  --color-surface-fg: var(--surface-fg);
-  --color-disabled: var(--disabled);
-  --color-disabled-fg: var(--disabled-fg);
-  --color-accent: var(--accent);
-  --color-accent-fg: var(--accent-fg);
-  --color-hover: var(--hover);
-  --color-hover-fg: var(--hover-fg);
-  --color-primary: var(--primary);
-  --color-primary-hover: var(--primary-hover);
-  --color-primary-fg: var(--primary-fg);
-  --color-danger-fg: var(--danger-fg);
-  --color-info-fg: var(--info-fg);
-  --color-warning-fg: var(--warning-fg);
-  --color-success-fg: var(--success-fg);
-  --color-danger: var(--danger);
-  --color-danger-hover: var(--danger-hover);
-  --color-info: var(--info);
-  --color-info-hover: var(--info-hover);
-  --color-success: var(--success);
-  --color-success-hover: var(--success-hover);
-  --color-warning: var(--warning);
-  --color-warning-hover: var(--warning-hover);
-  --color-danger-independent: var(--text-danger-independent);
-  --color-info-independent: var(--text-info-independent);
-  --color-success-independent: var(--text-success-independent);
-  --color-warning-independent: var(--text-warning-independent);
 
   --font-sans: Inter, system-ui, sans-serif;
   --font-mono:
@@ -391,7 +362,6 @@
   --leading-head: 1.1;
   --leading-body: 1.625;
   --leading-headline: 1;
-
 
   --shadow-*: initial;
   --shadow-brutal-2: 2px 2px 0 0 var(--shadow-color);
@@ -472,605 +442,48 @@
   --ease-frame: ease-out;
 }
 
-@theme inline {
-  --animate-lattice: lattice-wave var(--lattice-loop, 1080ms) var(--ease-frame)
-    var(--lattice-cell-delay, 0ms) infinite;
-  --animate-swipe-hint: swipe-hint-nudge 5s var(--ease-frame) infinite;
-}
-
-@utility case-label {
-  text-transform: var(--text-transform-label);
-}
-
-@utility font-label {
-  font-family: var(--font-mono);
-  font-weight: var(--font-weight-strong);
-}
-
-@utility control-label {
-  font-family: var(--font-mono);
-  font-weight: var(--font-weight-strong);
-  letter-spacing: var(--tracking-label);
-  text-transform: var(--text-transform-label);
-}
-
-@utility control-text {
-  font-size: var(--text-label);
-  line-height: var(--leading-label);
-  font-family: var(--font-mono);
-  font-weight: var(--font-weight-strong);
-  letter-spacing: var(--tracking-label);
-  text-transform: var(--text-transform-label);
-}
-
-@utility group-seam {
-  & > *:not(:first-child):not(:last-child) {
-    border-radius: 0;
-  }
-  & > *:first-child:not(:last-child) {
-    border-start-end-radius: 0;
-    border-end-end-radius: 0;
-  }
-  & > *:last-child:not(:first-child) {
-    border-start-start-radius: 0;
-    border-end-start-radius: 0;
-  }
-}
-
-
-@utility field-label-float {
-  position: absolute;
-  inset-inline-start: calc(var(--spacing) * 3);
-  top: calc(var(--spacing) * 1);
-  z-index: 10;
-  transform-origin: left;
-  translate: 0 calc(var(--spacing) * 2);
-  font-size: var(--text-sm);
-  line-height: calc(var(--spacing) * 5);
-  color: var(--color-surface-fg);
-  transition-property: translate, scale;
-  transition-duration: var(--duration-sm);
-  transition-timing-function: var(--ease-frame);
-  &:has(~ input:focus),
-  &:has(~ input:not(:placeholder-shown)),
-  &:has(~ textarea:focus),
-  &:has(~ textarea:not(:placeholder-shown)) {
-    translate: 0 0;
-    scale: 75%;
-  }
-}
-
-@utility tree-item {
-  padding-inline-start: var(--litefy-indent);
-  --litefy-indent: calc(var(--spacing) * 4 + var(--spacing) * 2 * var(--litefy-depth, 0));
-  &::before {
-    position: absolute;
-    inset-block: calc(var(--spacing) * 2);
-    width: var(--spacing);
-    border-radius: var(--radius-pill);
-    background-color: transparent;
-    inset-inline-start: calc(var(--spacing) * 4 + var(--spacing) * 2 * var(--litefy-depth, 0) - var(--spacing) * 2);
-  }
-  &[data-active="true"] {
-    background-color: var(--color-hover);
-    color: var(--color-hover-fg);
-    &::before {
-      background-color: var(--color-primary);
-    }
-    &:hover {
-      background-color: var(--color-hover);
-    }
-  }
-}
-
-@utility card-plain {
-  &:is([data-variant="text"]) {
-    background-color: transparent;
-    border-color: transparent;
-    box-shadow: none;
-  }
-  &:is([data-variant="text"]):hover {
-    border-color: var(--color-border);
-  }
-}
-
-@utility drawer-static-motion {
-  &[data-static] {
-    transition-duration: var(--duration-md);
-    transition-timing-function: var(--ease-frame);
-  }
-  .group\/drawer[data-duration="sm"] &[data-static] {
-    transition-duration: var(--duration-sm) !important;
-  }
-  .group\/drawer[data-duration="lg"] &[data-static] {
-    transition-duration: var(--duration-lg) !important;
-  }
-}
-
-@utility field-invalid {
-  &:is([data-invalid="true"], [aria-invalid="true"]) {
-    border-color: var(--color-danger-independent);
-  }
-  &:is([data-invalid="true"], [aria-invalid="true"]):focus-within {
-    outline: var(--focus-outline-danger);
-    outline-offset: var(--focus-offset);
-    box-shadow: var(--shadow-frame-focus-danger);
-  }
-}
-
-@utility pure-icon {
-  &[data-pure-icon="true"] {
-    aspect-ratio: 1 / 1;
-    padding: 0;
-  }
-}
-
-@utility motion-frame {
-  transition-property: var(--transition-frame-properties);
-  transition-duration: var(--transition-duration-frame);
-  transition-timing-function: var(--ease-frame);
-}
-
-@utility lift {
-  translate: var(--translate-lift) var(--translate-lift);
-}
-
-@utility crush {
-  translate: var(--translate-crush) var(--translate-crush);
-  filter: var(--press-filter);
-}
-
-@utility press-frame {
-  @apply hover:lift hover:shadow-frame-hover active:crush active:shadow-frame-active;
-}
-
-@utility shadow-frame {
-  box-shadow: var(--shadow-frame);
-}
-
-@utility shadow-frame-hover {
-  box-shadow: var(--shadow-frame-hover);
-}
-
-@utility shadow-frame-active {
-  box-shadow: var(--shadow-frame-active);
-}
-
-@utility shadow-frame-disabled {
-  box-shadow: var(--shadow-frame-disabled);
-}
-
-@utility shadow-block {
-  box-shadow: var(--shadow-block);
-}
-
-@utility shadow-block-hover {
-  box-shadow: var(--shadow-block-hover);
-}
-
-@utility shadow-elevated {
-  box-shadow: var(--shadow-elevated);
-}
-
-@utility shadow-hint {
-  box-shadow: var(--shadow-hint);
-}
-
-@utility shadow-surface {
-  box-shadow: var(--shadow-surface);
-}
-
-@utility shadow-checked {
-  box-shadow: var(--shadow-checked);
-}
-
-@utility shadow-unchecked {
-  box-shadow: var(--shadow-unchecked);
-}
-
-@utility focus-ring {
-  outline: var(--focus-outline);
-  outline-offset: var(--focus-offset);
-  box-shadow: var(--shadow-frame-focus);
-}
-
-@utility focus-ring-danger {
-  outline: var(--focus-outline-danger);
-  outline-offset: var(--focus-offset);
-  box-shadow: var(--shadow-frame-focus-danger);
-}
-
-@utility focus-ring-inset {
-  outline: var(--focus-outline);
-  outline-offset: calc(-1 * var(--focus-offset));
-  box-shadow: var(--focus-glow-inset);
-}
-
-@utility thumb-hit {
-  &::after {
-    content: "";
-    position: absolute;
-    inset: calc(50% - var(--height-control) / 2);
-  }
-}
-
-@utility line-cap {
-  stroke-linecap: var(--stroke-cap);
-}
-
-@utility line-join {
-  stroke-linejoin: var(--stroke-join);
-}
-
-/* Typography lane (schemes/typography.md): single-hang characters. The reading
-   scope @apply-s these as-is — no extra rhythm. */
-@utility typo-h1 {
-  font-family: var(--font-sans);
-  font-size: var(--text-h1);
-  font-weight: var(--font-weight-black);
-  line-height: var(--leading-head);
-  letter-spacing: var(--tracking-tight);
-}
-
-@utility typo-h2 {
-  font-family: var(--font-sans);
-  font-size: var(--text-h2);
-  font-weight: var(--font-weight-black);
-  line-height: var(--leading-head);
-  letter-spacing: var(--tracking-tight);
-}
-
-@utility typo-h3 {
-  font-family: var(--font-sans);
-  font-size: var(--text-h3);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--leading-head);
-}
-
-@utility typo-h4 {
-  font-family: var(--font-sans);
-  font-size: var(--text-h4);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--leading-head);
-}
-
-@utility typo-h5 {
-  font-family: var(--font-sans);
-  font-size: var(--text-h5);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--leading-head);
-}
-
-@utility typo-h6 {
-  font-family: var(--font-sans);
-  font-size: var(--text-h6);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--leading-head);
-}
-
-@utility typo-headline {
-  font-family: var(--font-sans);
-  font-size: var(--text-headline);
-  font-weight: var(--font-weight-black);
-  line-height: var(--leading-headline);
-  letter-spacing: var(--tracking-headline);
-}
-
-@utility typo-overline {
-  font-size: var(--text-overline);
-  font-weight: var(--font-weight-strong);
-  line-height: var(--leading-label);
-  letter-spacing: var(--tracking-overline);
-  text-transform: uppercase;
-}
-
-@utility typo-kicker {
-  font-size: var(--text-kicker);
-  font-weight: var(--font-weight-strong);
-  line-height: var(--leading-headline);
-  letter-spacing: var(--tracking-overline);
-  text-transform: uppercase;
-}
-
-@utility typo-body {
-  font-size: var(--text-base);
-  line-height: var(--leading-body);
-  color: var(--foreground);
-}
-
-@utility typo-quote {
-  line-height: var(--leading-body);
-  color: var(--foreground);
-  border-inline-start: 2px solid var(--border);
-  padding-inline: 1rem;
-}
-
-@utility typo-list {
-  line-height: var(--leading-body);
-  padding-inline-start: 1.5rem;
-  &:is(ul) {
-    list-style-type: disc;
-  }
-  &:is(ol) {
-    list-style-type: decimal;
-  }
-}
-
-@utility typo-code {
-  margin: 0;
-  padding-inline: 0.375rem;
-  padding-block: 0.125rem;
-  border: 2px solid var(--border);
-  background-color: var(--surface);
-  color: var(--surface-fg);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-weight: var(--font-weight-medium);
-  line-height: 1.25rem;
-}
-
-@utility typo-link {
-  color: var(--info-fg);
-  &:where(.dark, .dark *) {
-    color: var(--info-hover);
-  }
-  text-decoration-line: underline;
-  text-underline-offset: 2px;
-}
-
-/* Kbd keycap (schemes/kbd.md): single-hang keycap form. */
-@utility kbd {
-  display: inline-flex;
-  vertical-align: middle;
-  align-items: center;
-  justify-content: center;
-  height: calc(var(--spacing) * 5);
-  min-width: calc(var(--spacing) * 5);
-  padding-inline: calc(var(--spacing) * 2);
-  padding-block: 0;
-  border: var(--border-width-frame) solid var(--color-border);
-  border-radius: calc(var(--spacing) * 1);
-  background-color: var(--color-accent);
-  color: var(--color-accent-fg);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: var(--font-weight-strong);
-  line-height: calc(var(--spacing) * 4);
-  letter-spacing: var(--tracking-label);
-  box-shadow: var(--shadow-subtle);
-}
-
-@property --litefy-percent {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
-/* Isomorphic bg-* family (blueprint rule 4): solid token as background-color,
-   fill variable as background-image. Pure-colour scheme — every --fill-* answers
-   none, so these render exactly like the core-generated utilities. Variants
-   compose the same body, so every state paints the same (non-)fill. */
-@utility bg-background {
-  background-color: var(--color-background);
-  background-image: var(--fill-background, none);
-}
-
-@utility bg-disabled {
-  background-color: var(--color-disabled);
-  background-image: none;
-}
-
-@utility bg-surface {
-  background-color: var(--color-surface);
-  background-image: var(--fill-surface, none);
-}
-
-@utility bg-primary {
-  background-color: var(--color-primary);
-  background-image: var(--fill-primary, none);
-}
-
-@utility bg-primary-hover {
-  background-color: var(--color-primary-hover);
-  background-image: var(--fill-primary-hover, none);
-}
-
-@utility bg-primary-solid {
-  background-color: var(--color-primary);
-  background-image: none;
-}
-
-@utility bg-hover {
-  background-color: var(--color-hover);
-  background-image: var(--fill-hover, none);
-}
-
-@utility bg-danger {
-  background-color: var(--color-danger);
-  background-image: var(--fill-danger, none);
-}
-
-@utility bg-danger-hover {
-  background-color: var(--color-danger-hover);
-  background-image: var(--fill-danger-hover, none);
-}
-
-@utility bg-info {
-  background-color: var(--color-info);
-  background-image: var(--fill-info, none);
-}
-
-@utility bg-info-hover {
-  background-color: var(--color-info-hover);
-  background-image: var(--fill-info-hover, none);
-}
-
-@utility bg-success {
-  background-color: var(--color-success);
-  background-image: var(--fill-success, none);
-}
-
-@utility bg-success-hover {
-  background-color: var(--color-success-hover);
-  background-image: var(--fill-success-hover, none);
-}
-
-@utility bg-warning {
-  background-color: var(--color-warning);
-  background-image: var(--fill-warning, none);
-}
-
-@utility bg-warning-hover {
-  background-color: var(--color-warning-hover);
-  background-image: var(--fill-warning-hover, none);
-}
+/* ④ Signature patches — reduced motion, selection and this scheme's lattice
+   wave. Swipe-hint keyframes and print takeover are shared in base.css. */
 
 @layer base {
-  *,
-  ::before,
-  ::after,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--border);
-  }
-
-  body {
-    background-color: var(--background);
-    color: var(--foreground);
-  }
-
   ::selection {
     background-color: var(--primary);
-    color: var(--primary-fg);
+    color: var(--primary-foreground);
+  }
+}
+
+/* Reduced motion — unlayered: the duration tokens live in an unlayered :root
+   block, so zeroing must sit outside @layer base to outrank them. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) {
+    --duration-sm: 0ms;
+    --duration-md: 0ms;
+    --duration-lg: 0ms;
+    --transition-duration-frame: 0ms;
   }
 
-  ::-webkit-scrollbar {
-    width: 12px;
-    height: 12px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--foreground);
-    border: 2px solid var(--background);
-  }
-
-  ::-webkit-scrollbar-button {
-    display: none;
-    width: 0;
-    height: 0;
-  }
-
-  ::-webkit-scrollbar-corner {
-    background: transparent;
-  }
-
-  /* Firefox 车道：webkit 伪元素不生效，走标准属性。 */
-  @-moz-document url-prefix("") {
-    * {
-      scrollbar-width: thin;
-      scrollbar-color: var(--foreground) transparent;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    :root:not([data-motion="full"]) *,
-    :root:not([data-motion="full"]) *::before,
-    :root:not([data-motion="full"]) *::after {
-      transition-duration: 1ms !important;
-      animation-duration: 1ms !important;
-      animation-iteration-count: 1 !important;
-    }
-  }
-
-  :root[data-motion="reduce"] *,
-  :root[data-motion="reduce"] *::before,
-  :root[data-motion="reduce"] *::after {
+  :root:not([data-motion="full"]) *,
+  :root:not([data-motion="full"]) *::before,
+  :root:not([data-motion="full"]) *::after {
     transition-duration: 1ms !important;
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
   }
-
-  @scope (.typography) to (.not-typography) {
-    h1 {
-      @apply typo-h1;
-    }
-
-    h2 {
-      @apply typo-h2;
-    }
-
-    h3 {
-      @apply typo-h3;
-    }
-
-    h4 {
-      @apply typo-h4;
-    }
-
-    h5 {
-      @apply typo-h5;
-    }
-
-    h6 {
-      @apply typo-h6;
-    }
-
-    p {
-      @apply typo-body;
-    }
-
-    ul,
-    ol {
-      @apply typo-list;
-    }
-
-    blockquote {
-      @apply typo-quote;
-    }
-
-    code {
-      @apply typo-code;
-    }
-
-    pre code {
-      padding: 0;
-      border: 0;
-      background-color: transparent;
-      color: inherit;
-      font-size: inherit;
-      line-height: inherit;
-    }
-
-    a {
-      @apply typo-link;
-    }
-  }
 }
 
-@keyframes swipe-hint-nudge {
-  0%,
-  8% {
-    translate: 0 0;
-  }
-  20%,
-  30% {
-    translate: calc(var(--hint-nudge-x, -4px) / 2) 0;
-  }
-  50%,
-  58% {
-    translate: var(--hint-nudge-x, -4px) 0;
-  }
-  70%,
-  80% {
-    translate: calc(var(--hint-nudge-x, -4px) / 2) 0;
-  }
-  100% {
-    translate: 0 0;
-  }
+:root[data-motion="reduce"] {
+  --duration-sm: 0ms;
+  --duration-md: 0ms;
+  --duration-lg: 0ms;
+  --transition-duration-frame: 0ms;
+}
+
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] *::before,
+:root[data-motion="reduce"] *::after {
+  transition-duration: 1ms !important;
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
 }
 
 @keyframes lattice-wave {
@@ -1080,12 +493,8 @@
   }
   50.1%,
   100% {
-    background-color: var(--color-surface);
+    background-color: var(--color-muted);
   }
 }
 
-@media print {
-  :root {
-    color-scheme: light;
-  }
-}
+/* ⑤ Runtime palette ramps and tokens stay above; no second component source. */

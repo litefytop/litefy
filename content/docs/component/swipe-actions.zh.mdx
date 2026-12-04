@@ -13,11 +13,11 @@ description: 物理滑动行——拖动行露出动作抽屉，快滑按速度�
 
 <ComponentPreview name="swipe-actions-basic" />
 
-动作按五个语义槽声明（`primary` / `info` / `success` / `warning` / `danger`），每色至多一次，由 props 结构锁死。
+动作按五个语义槽声明（`primary` / `info` / `success` / `warning` / `destructive`），每色至多一次，由 props 结构锁死。
 
-轨道按意图成本排布，浅 → 深 = primary → info → success → warning → danger。
+轨道按意图成本排布，浅 → 深 = primary → info → success → warning → destructive。
 
-全滑提交固定 danger 槽——跃迁铺满 + `onCommit` 只属于 danger，未填 danger 则无全滑。
+全滑提交固定 destructive 槽——跃迁铺满 + `onCommit` 只属于 destructive，未填 destructive 则无全滑。
 
 次级槽按下走 `onSelect`（`dismiss` 声明时折叠行）。
 
@@ -33,7 +33,7 @@ description: 物理滑动行——拖动行露出动作抽屉，快滑按速度�
 
 ### 禁用
 
-`disabled` 使用 `bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`，动作钮与切换钮原生禁用，滑动、键盘、动作和提交输入均被阻断。
+`disabled` 使用 `bg-disabled`、`text-disabled-foreground` 与 `cursor-not-allowed`，动作钮与切换钮原生禁用，滑动、键盘、动作和提交输入均被阻断。
 
 <ComponentPreview name="swipe-actions-disabled" />
 
@@ -47,7 +47,7 @@ description: 物理滑动行——拖动行露出动作抽屉，快滑按速度�
 | `info`          | `SwipeActionConfig`                                                                         | info 语义槽位                                  |
 | `success`       | `SwipeActionConfig`                                                                         | success 语义槽位                               |
 | `warning`       | `SwipeActionConfig`                                                                         | warning 语义槽位                               |
-| `danger`        | `SwipeActionConfig`                                                                         | 最深槽位 = 全滑提交块（恒 danger），按下或拖越提交点即折叠行；未填则无全滑 |
+| `destructive`        | `SwipeActionConfig`                                                                         | 最深槽位 = 全滑提交块（恒 destructive），按下或拖越提交点即折叠行；未填则无全滑 |
 | `direction`     | `"left" \| "right"`                                                                         | 滑动方向，镜像全部布局与键位，默认 `"left"`                 |
 | `height`        | `number`                                                                                    | 行高 px，折叠从此高度收起，默认 `64`                     |
 | `actionWidth`   | `number`                                                                                    | 单动作宽 px，即抽屉总宽，默认 `80`                      |
@@ -97,7 +97,7 @@ description: 物理滑动行——拖动行露出动作抽屉，快滑按速度�
 | 属性 | 描述 |
 | :--- | :--- |
 | `[data-direction]` | 位于根元素——`"left"` 或 `"right"` |
-| `[data-tone]` | 位于动作钮——`"primary"` / `"info"` / `"success"` / `"warning"` / `"danger"`，皮肤据此派语义对 |
+| `[data-tone]` | 位于动作钮——`"primary"` / `"info"` / `"success"` / `"warning"` / `"destructive"`，皮肤据此派语义对 |
 | `[data-open]` | 位于根元素——抽屉展开 |
 | `[data-collapsed]` | 位于根元素——`entering` 长出与 `collapsing` 折叠阶段存在 |
 | `[data-hidden]` | 位于滑动提示箭头上——抽屉展开或组件禁用时存在 |

@@ -33,11 +33,11 @@ Cross-component defaults for generating UI with Litefy. Component docs cover the
 
 9. outline is used standalone: buttons in standalone spots such as the topbar or sidebar.
 10. text is used inline with text content: when sibling content under the same parent is text (table row actions, pagination), use text whenever the same row contains text.
-11. primary carries priority (submit, confirm); danger marks high-risk actions only.
+11. primary carries priority (submit, confirm); destructive marks high-risk actions only.
 12. The text variant has exactly two forms: plain text (no background color, no shadow or border) and text wrapping a chip (using the skin's exported `chipBase` / `chipVariants`).
 13. `ButtonRoot` is only for skeleton assembly or appearance-free buttons that truly need arbitrary children; business code does not use it to bypass the appearance contract.
 14. For disabled states prefer native `disabled`; custom interactive entries use `data-disabled` / `aria-disabled` with JavaScript blocking; do not use `pointer-events-none` as a general disabled solution; disabling adds no DOM.
-15. Paired states: changing the background color must pair with the text color — `hover:bg-hover` always comes with `hover:text-hover-fg`.
+15. Paired states: changing the background color must pair with the text color — `hover:bg-accent` always comes with `hover:text-accent-foreground`.
 16. Semantic colors only express state — never decoration, never hierarchy.
 
 ## Choice Controls and Space

@@ -17,9 +17,9 @@ Restrict selectable dates with `isDateDisabled`; dates outside the allowed range
 
 ### Restricted Dates
 
-- Dates outside the visible month use the `bg-surface` background and `text-surface-fg` text color; selected dates and dates in a range consistently use `bg-primary` and `text-primary-fg` when active
+- Dates outside the visible month use the `bg-muted` background and `text-muted-foreground` text color; selected dates and dates in a range consistently use `bg-primary` and `text-primary-foreground` when active
 - All date cells have no rounded corners; only the outer calendar container has rounded corners
-- Disabled dates exclusively use `rounded-none`, `bg-disabled`, `text-disabled-fg`, and `cursor-not-allowed`, without hover, active, or outside-month styles, and cannot be focused or selected
+- Disabled dates exclusively use `rounded-none`, `bg-disabled`, `text-disabled-foreground`, and `cursor-not-allowed`, without hover, active, or outside-month styles, and cannot be focused or selected
 
 <ComponentPreview name="calendar-disabled" />
 
@@ -173,7 +173,7 @@ A single date cell rendered as a button.
 | Prop | Type | Description |
 | --- | --- | --- |
 | `date` | `Date` | The date this cell renders (shows `date.getDate()`) |
-| `outsideMonth` | `boolean` | Mutes cells outside the visible month with the `bg-surface` background and `text-surface-fg` text color, defaults to `false` |
+| `outsideMonth` | `boolean` | Mutes cells outside the visible month with the `bg-muted` background and `text-muted-foreground` text color, defaults to `false` |
 | `selected` | `boolean` | Highlights the cell as selected, defaults to `false` |
 | `tabStop` | `boolean` | Roving tabindex: `true` makes the cell the only tab stop; omit to keep native tab behavior |
 | `rangeRole` | `"start" \| "end" \| "between"` | Range role, emits `data-range` and joins `aria-selected`; omit to be outside any range |
@@ -198,7 +198,7 @@ Crossing the visible range pages the view and restores focus; each grid is a sin
 
 | Attribute | Description |
 | --- | --- |
-| `[data-outside-month]` | On a day cell — present when the day belongs to the adjacent month; uses `bg-surface` and `text-surface-fg`, has no rounded corners, and retains selection and focus behavior |
+| `[data-outside-month]` | On a day cell — present when the day belongs to the adjacent month; uses `bg-muted` and `text-muted-foreground`, has no rounded corners, and retains selection and focus behavior |
 | `[data-disabled]` | On the root element — present when the entire calendar is disabled |
 | `[data-view]` | On the month / year grids — `"month"` or `"year"`; absent on the day grid |
 | `[data-active]` | On the title buttons — present on the one whose view is current |

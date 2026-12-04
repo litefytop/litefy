@@ -20,4 +20,4 @@
 - key 取 `getKey?.(item, index) ?? index`
 - 槽位：`classNames: viewport / item / groupHeader / root / empty / groups`；`styles: item / groupHeader / root / empty / groups`
 - `classNames.item` 为 `SlotClassName`（string 或 `(state: SlotState) => string | undefined`），用 `resolveSlotClassName` 按 `{ disabled }` 解析；`mergeStateSlots` 对 string/string 静态 `cn`，含 function 时返回状态函数，双方按同一状态求值后 `cn`
-- 禁用遵循 `ui/schemes.md` 第 8 条：皮肤逐项完整替换正常行类串，使用禁用色与 `cursor-not-allowed` 并移除 hover/active 类；不使用 `pointer-events-none`
+- 禁用遵循 `ui/schemes.md`「皮肤行为契约」第 1 条：皮肤逐项完整替换正常行类串，使用禁用色与 `cursor-not-allowed` 并移除 hover/active 类；不使用 `pointer-events-none`

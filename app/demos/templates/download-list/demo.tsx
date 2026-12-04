@@ -1,6 +1,6 @@
 "use client";
 
-import { Disclosure, List } from "@/ui/skins";
+import { Button, Disclosure, List, chipClasses } from "@/ui/skins";
 import { Copy, FileText, Package } from "@/components/icons";
 
 interface Download {
@@ -86,9 +86,9 @@ function renderName(row: Download) {
   return (
     <span className="inline-flex min-w-0 items-center gap-2">
       {row.sha256 ? (
-        <Package className="size-4 shrink-0 text-surface-fg" />
+        <Package className="size-4 shrink-0 text-muted-foreground" />
       ) : (
-        <FileText className="size-4 shrink-0 text-surface-fg" />
+        <FileText className="size-4 shrink-0 text-muted-foreground" />
       )}
       <a href={row.url} className="min-w-0 truncate font-strong text-primary">
         {row.name}
@@ -102,24 +102,23 @@ function renderChecksum(row: Download) {
   if (!hash) return null;
   return (
     <span className="inline-flex min-w-0 items-center gap-1">
-      <span className="min-w-0 max-w-[250px] truncate font-mono text-xs text-surface-fg">
+      <span className="min-w-0 max-w-[250px] truncate font-mono text-xs text-muted-foreground">
         sha256:{hash}
       </span>
-      <button
-        type="button"
+      <Button
+        data-variant="text"
         aria-label={`Copy checksum of ${row.name}`}
-        className="shrink-0 cursor-pointer rounded-sm p-1 text-surface-fg hover:bg-hover"
+        className="shrink-0 px-1 hover:no-underline"
+        icon={<Copy aria-hidden />}
         onClick={() => navigator.clipboard?.writeText(`sha256:${hash}`)}
-      >
-        <Copy className="size-4" />
-      </button>
+      />
     </span>
   );
 }
 
 function renderSize(row: Download) {
   if (!row.size) return null;
-  return <span className="shrink-0 text-surface-fg">{row.size}</span>;
+  return <span className="shrink-0 text-muted-foreground">{row.size}</span>;
 }
 
 export default function Demo() {
@@ -130,7 +129,7 @@ export default function Demo() {
           <div className="flex items-center justify-between gap-3 py-1">
             <div className="flex min-w-0 items-center gap-2">
               <h2 className="m-0 text-h3 font-strong">v4.3.5</h2>
-              <span className="rounded-pill bg-primary px-2 py-0.5 text-xs text-primary-fg">
+              <span className="rounded-pill bg-primary px-2 py-0.5 text-xs text-primary-foreground">
                 Latest
               </span>
             </div>
@@ -143,17 +142,17 @@ export default function Demo() {
           </p>
 
           <Disclosure
-            variant="card"
-            open
-            className="mt-3 rounded-none border-0 bg-transparent shadow-none"
+            variant="borderless"
+            defaultOpen
+            className="mt-3"
               classNames={{
                 trigger: "px-0 py-2 justify-start [&>span:last-child]:order-first",
-                content: "border-t-0 p-0",
+                body: "p-0",
               }}
               label={
                 <span className="flex items-center gap-2">
                   <span className="text-h3 font-strong">Assets</span>
-                  <span className="rounded-pill bg-surface px-2 py-0.5 text-xs font-field text-surface-fg">
+                  <span className="rounded-pill bg-muted px-2 py-0.5 text-xs font-field text-muted-foreground">
                     {DOWNLOADS.length}
                   </span>
                 </span>
@@ -191,7 +190,7 @@ export default function Demo() {
                   {
                     key: "updated",
                     header: "",
-                    className: "shrink-0 text-surface-fg",
+                    className: "shrink-0 text-muted-foreground",
                   },
                 ]}
               />
@@ -199,15 +198,14 @@ export default function Demo() {
 
             <div className="mt-3 flex flex-wrap items-center gap-2">
               {REACTIONS.map((reaction) => (
-                <button
+                <span
                   key={reaction.emoji}
-                  type="button"
-                  aria-label={`${reaction.count} ${reaction.label} reactions`}
-                  className="inline-flex cursor-pointer items-center gap-1 rounded-pill border-hair border-border bg-accent px-2 py-0.5 text-xs shadow-frame press-frame hover:bg-hover"
+                  className={chipClasses}
+                  title={`${reaction.count} ${reaction.label} reactions`}
                 >
                   <span aria-hidden>{reaction.emoji}</span>
                   {reaction.count}
-                </button>
+                </span>
               ))}
               <span className="text-xs font-field">23 people reacted</span>
             </div>

@@ -45,9 +45,9 @@ export function ShowcaseCard({
       />
       <span className="flex items-baseline gap-2">
         <span className="text-base font-medium">{zh ? tpl.name.zh : tpl.name.en}</span>
-        {zh && <span className="text-sm text-surface-fg">{tpl.name.en}</span>}
+        {zh && <span className="text-sm text-muted-foreground">{tpl.name.en}</span>}
       </span>
-      <span className="line-clamp-3 min-h-[3lh] text-sm text-surface-fg">
+      <span className="line-clamp-3 min-h-[3lh] text-sm text-muted-foreground">
         {zh ? tpl.desc.zh : tpl.desc.en}
       </span>
       <span className="flex gap-2">
@@ -57,7 +57,7 @@ export function ShowcaseCard({
           </span>
         ))}
       </span>
-      <span className="flex items-center gap-1 text-sm font-medium text-surface-fg">
+      <span className="flex items-center gap-1 text-sm font-medium text-muted-foreground">
         {t.open}
         <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </span>

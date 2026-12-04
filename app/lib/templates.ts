@@ -15,23 +15,129 @@ export interface TemplateCopy {
 
 export const TEMPLATE_CATEGORIES: { value: string; en: string; zh: string }[] = [
   { value: "all", en: "All", zh: "全部" },
-  { value: "tool", en: "Tools", zh: "工具" },
-  { value: "list", en: "Lists", zh: "列表" },
-  { value: "gallery", en: "Gallery", zh: "目录" },
+  { value: "layout", en: "Layout", zh: "布局" },
+  { value: "dashboard", en: "Dashboard", zh: "看板" },
+  { value: "content", en: "Content", zh: "内容" },
   { value: "settings", en: "Settings", zh: "设置" },
-  { value: "dialog", en: "Dialog", zh: "弹窗" },
-  { value: "login", en: "Login", zh: "登录" },
+  { value: "marketing", en: "Marketing", zh: "营销" },
+  { value: "auth", en: "Auth", zh: "登录" },
 ];
 
 export const TEMPLATE_COPY: Record<string, TemplateCopy> = {
+  "bento-grid": {
+    title: { en: "Bento Grid Page", zh: "Bento 布局页" },
+    desc: {
+      en: "A changelog-style page built as a card mosaic — headline, hero and side cards in one row, four feature cells, three stat cells and a footer; structure ships reviewed, content fills in.",
+      zh: "更新日志风格的卡片拼贴整页——标题区、hero 主卡与侧卡同排、四格特性卡、三格统计条与页脚说明；结构审定一次，内容填槽。",
+    },
+    category: "layout",
+    thumb: "page",
+    parts: [],
+  },
+  "f-pattern": {
+    title: { en: "F-Pattern Reading Page", zh: "F 型阅读页" },
+    desc: {
+      en: "An article page following the F-shaped scan — a full-width masthead, one long main column flowing down the left, and a quiet rail with table of contents, related links and tags beside it.",
+      zh: "遵循 F 型扫读动线的文章页——通栏页头，左侧纵向内容主列连续分节，右侧随行辅助栏承载目录、相关阅读与标签。",
+    },
+    category: "layout",
+    thumb: "page",
+    parts: [],
+  },
+  editorial: {
+    title: { en: "Editorial Feature", zh: "杂志专题页" },
+    desc: {
+      en: "A magazine feature page — a large serif headline over an asymmetric masthead, two-column flowing body, a freestanding pull quote, and generous rhythm between sections.",
+      zh: "杂志专题页——大字号衬线标题压不对称页头，双栏正文自然流，独立拉引大字，区块间强留白节奏。",
+    },
+    category: "layout",
+    thumb: "page",
+    parts: [],
+  },
+  "swiss-grid": {
+    title: { en: "Swiss Spec Sheet", zh: "规格网格页" },
+    desc: {
+      en: "An engineering-style measurement sheet — a full brand-color hero block, numbered spec cells with monospaced figures and hairline separators, and a revision footer.",
+      zh: "工程感规格表——整块品牌色 hero、编号 + 等宽数字的规格格、发丝分隔线与修订页脚。",
+    },
+    category: "layout",
+    thumb: "page",
+    parts: [],
+  },
+  "hero-split": {
+    title: { en: "Hero Split Landing", zh: "落地页" },
+    desc: {
+      en: "A classic landing page — copy and a primary/outline CTA pair on the left, a rounded framed image on the right, and a stack that puts text first on narrow screens.",
+      zh: "经典左文右图落地页——左侧文案与 primary / outline 双 CTA，右侧圆角卡面图片，窄屏文案优先堆叠。",
+    },
+    category: "layout",
+    thumb: "page",
+    parts: [{ en: "Button", zh: "Button", href: "/docs/component/button" }],
+  },
+  "center-stage": {
+    title: { en: "Center Stage", zh: "居中舞台页" },
+    desc: {
+      en: "A single-focal-point page — one centered card carries the whole message with a lone CTA, and the surrounding whitespace does the rest.",
+      zh: "单焦点大区块页——整页居中一张卡承载全部信息与唯一 CTA，环绕留白承托焦点。",
+    },
+    category: "layout",
+    thumb: "page",
+    parts: [{ en: "Button", zh: "Button", href: "/docs/component/button" }],
+  },
+  dashboard: {
+    title: { en: "Overview Dashboard", zh: "数据看板" },
+    desc: {
+      en: "An overview page — a row of stat cards with monospaced figures and trends, a recent-activity list below, headers and footers trimmed to the essentials.",
+      zh: "概览页——等宽数字与趋势说明的 stat 卡行，下方接最近活动列表，页头页脚只留必需。",
+    },
+    category: "dashboard",
+    thumb: "page",
+    parts: [{ en: "List", zh: "List", href: "/docs/component/list" }],
+  },
+  "article-list": {
+    title: { en: "Article List", zh: "文章列表" },
+    desc: {
+      en: "Article feed with thumbnails, category, summary, read count and time — one row per article.",
+      zh: "带缩略图、分类、摘要、阅读量与时间的文章流——每篇文章一行。",
+    },
+    category: "content",
+    thumb: "page",
+    parts: [{ en: "List", zh: "List", href: "/docs/component/list" }],
+  },
+  "download-list": {
+    title: { en: "Release Assets", zh: "下载列表" },
+    desc: {
+      en: "A GitHub Releases style section — a collapsible Assets panel with file icons, bold links, sha256 with copy, size and time on the same row, plus a reactions row.",
+      zh: "GitHub Releases 风格——可折叠的 Assets 面板：文件图标、加粗链接、sha256 与复制按钮、大小和时间同行显示，底部附表情反应行。",
+    },
+    category: "content",
+    thumb: "page",
+    parts: [
+      { en: "Disclosure", zh: "Disclosure", href: "/docs/component/disclosure" },
+      { en: "List", zh: "List", href: "/docs/component/list" },
+    ],
+  },
+  "app-gallery": {
+    title: { en: "App Gallery", zh: "应用商店" },
+    desc: {
+      en: "An app store grid — each tile centers its image on a dominant-color backdrop computed from the image via canvas, with the app name below and a download outline chip at the end of the last line.",
+      zh: "应用商店网格——每格图片居中，四周背景是 canvas 从图片算出的主色，下方一行应用名，末行末尾是 Download 描边 chip。",
+    },
+    category: "content",
+    thumb: "page",
+    parts: [
+      { en: "Card", zh: "Card", href: "/docs/component/card" },
+      { en: "ChipGroup", zh: "ChipGroup", href: "/docs/component/chip-group" },
+    ],
+  },
   "appearance-panel": {
     title: { en: "Appearance & Motion Panel", zh: "外观与动效面板" },
     desc: {
-      en: "Popover body anchored in topbar/sidebar — appearance, motion and palette, wired to useTheme, useMotionPreference and the color-swatch ramp; not a settings page.",
-      zh: "顶栏/侧栏 Popover 的面板内容——外观、动效与色板三节，挂 useTheme、useMotionPreference 与 ColorSwatch 色档切换；不是设置页。",
+      en: "A shell preference panel shown anchored to a topbar avatar button in its open state — appearance, motion and palette wired to useTheme, useMotionPreference and the color-swatch ramp. Not a settings page, and never tiled flat into content.",
+      zh: "壳层偏好面板——以打开态挂在顶栏头像钮下方展示：外观、动效与色板三节，挂 useTheme、useMotionPreference 与 ColorSwatch 色档切换；不是设置页，也不会平铺进内容区。",
     },
-    category: "tool",
-    thumb: "panel",
+    category: "settings",
+    thumb: "page",
     parts: [
       { en: "SegmentGroup", zh: "SegmentGroup", href: "/docs/component/segment-group" },
       { en: "ColorSwatch", zh: "ColorSwatch", href: "/docs/component/color-swatch" },
@@ -59,20 +165,6 @@ export const TEMPLATE_COPY: Record<string, TemplateCopy> = {
       { en: "useTheme", zh: "useTheme", href: "/docs/utils/use-theme" },
     ],
   },
-  "settings-dialog": {
-    title: { en: "Settings Dialog", zh: "设置弹窗" },
-    desc: {
-      en: "Preferences inside a modal — a section list on the left swaps the pane on the right, so configuration happens without leaving the page.",
-      zh: "模态容器里的偏好设置——左侧分节列表切换右侧面板，不离开当前页完成配置。",
-    },
-    category: "settings",
-    thumb: "page",
-    parts: [
-      { en: "Dialog", zh: "Dialog", href: "/docs/component/dialog" },
-      { en: "Select", zh: "Select", href: "/docs/component/select" },
-      { en: "Switch", zh: "Switch", href: "/docs/component/switch" },
-    ],
-  },
   "settings-panels": {
     title: { en: "Settings Panels", zh: "设置面板" },
     desc: {
@@ -82,22 +174,20 @@ export const TEMPLATE_COPY: Record<string, TemplateCopy> = {
     category: "settings",
     thumb: "page",
     parts: [
+      { en: "Tabs", zh: "Tabs", href: "/docs/component/tabs" },
       { en: "Select", zh: "Select", href: "/docs/component/select" },
       { en: "Switch", zh: "Switch", href: "/docs/component/switch" },
     ],
   },
-  "confirm-delete": {
-    title: { en: "Confirm Delete", zh: "危险确认" },
+  pricing: {
+    title: { en: "Pricing Page", zh: "定价页" },
     desc: {
-      en: "A destructive entry opens a confirmation dialog — consequence in the body, danger confirm, text cancel.",
-      zh: "删除入口弹确认框——正文说清后果，danger 确认、text 取消。",
+      en: "A three-tier pricing page — identical accent cards where emphasis comes from a Popular badge and a primary CTA, feature lists as plain rows, and a centered header.",
+      zh: "三档定价页——同构卡面，强调只靠 Popular 徽标与 primary 实心 CTA，特性清单纯文本行，页头居中。",
     },
-    category: "dialog",
+    category: "marketing",
     thumb: "page",
-    parts: [
-      { en: "Dialog", zh: "Dialog", href: "/docs/component/dialog" },
-      { en: "Button", zh: "Button", href: "/docs/component/button" },
-    ],
+    parts: [{ en: "Button", zh: "Button", href: "/docs/component/button" }],
   },
   login: {
     title: { en: "Login", zh: "登录页" },
@@ -105,64 +195,12 @@ export const TEMPLATE_COPY: Record<string, TemplateCopy> = {
       en: "A centered card hosting a vertical login form with a full-width submit.",
       zh: "居中卡片承载纵向登录表单，全宽提交键。",
     },
-    category: "login",
+    category: "auth",
     thumb: "page",
     parts: [
       { en: "Form", zh: "Form", href: "/docs/component/form" },
       { en: "Card", zh: "Card", href: "/docs/component/card" },
       { en: "Password", zh: "Password", href: "/docs/component/password" },
-    ],
-  },
-  "article-list": {
-    title: { en: "Article List", zh: "文章列表" },
-    desc: {
-      en: "Article feed with thumbnails, category, summary, read count and time — one row per article.",
-      zh: "带缩略图、分类、摘要、阅读量与时间的文章流——每篇文章一行。",
-    },
-    category: "list",
-    thumb: "page",
-    parts: [{ en: "List", zh: "List", href: "/docs/component/list" }],
-  },
-  "download-list": {
-    title: { en: "Release Assets", zh: "下载列表" },
-    desc: {
-      en: "A GitHub Releases style section — a collapsible Assets panel with file icons, bold links, sha256 with copy, size and time on the same row, plus a reactions row.",
-      zh: "GitHub Releases 风格——可折叠的 Assets 面板：文件图标、加粗链接、sha256 与复制按钮、大小和时间同行显示，底部附表情反应行。",
-    },
-    category: "list",
-    thumb: "page",
-    parts: [
-      { en: "Disclosure", zh: "Disclosure", href: "/docs/component/disclosure" },
-      { en: "List", zh: "List", href: "/docs/component/list" },
-    ],
-  },
-  "app-gallery": {
-    title: { en: "App Gallery", zh: "应用商店" },
-    desc: {
-      en: "An app store grid — each tile centers its image on a dominant-color backdrop computed from the image via canvas, with the app name below and a download outline chip at the end of the last line.",
-      zh: "应用商店网格——每格图片居中，四周背景是 canvas 从图片算出的主色，下方一行应用名，末行末尾是 Download 描边 chip。",
-    },
-    category: "gallery",
-    thumb: "page",
-    parts: [
-      { en: "Card", zh: "Card", href: "/docs/component/card" },
-      { en: "ChipGroup", zh: "ChipGroup", href: "/docs/component/chip-group" },
-    ],
-  },
-  "app-admin": {
-    title: { en: "App Store Admin", zh: "应用商店管理" },
-    desc: {
-      en: "An internal ops console — a section sidebar, a publish form with upload and a listed-app table with switches and row actions, all wired to local state.",
-      zh: "内网运维后台——分节侧栏、带上传的发布表单、含开关与行操作的上架应用表格，全部接本地状态。",
-    },
-    category: "gallery",
-    thumb: "page",
-    parts: [
-      { en: "Table", zh: "Table", href: "/docs/component/table" },
-      { en: "Upload", zh: "Upload", href: "/docs/component/upload" },
-      { en: "Switch", zh: "Switch", href: "/docs/component/switch" },
-      { en: "Input", zh: "Input", href: "/docs/component/input" },
-      { en: "Select", zh: "Select", href: "/docs/component/select" },
     ],
   },
 };

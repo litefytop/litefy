@@ -344,19 +344,21 @@ async function generateRegistry() {
       const scheme = schemeEntry.name;
       const cdn = (f) => repoUrl(`app/ui/schemes/${scheme}/${f}`);
 
-      // One scheme = one theme stylesheet: `index.css` holds the tokens, base behaviour,
-      // variants and @utility primitives, so `base` and `preset` are the same file — the
-      // scheme is installed whole. The looks live in app/ui/skins/*.tsx, one copy shared
-      // by every scheme, and the registry still has no type that places them.
+      // One scheme = shared substrate + one thin theme file. Every install
+      // carries ../base.css so the role utilities resolve; index.css owns only
+      // tokens, runtime ramps and signature patches. The looks live in
+      // app/ui/skins/*.tsx, one copy shared by every scheme.
+      const baseCss = repoUrl("app/ui/schemes/base.css");
+      const themeCss = cdn("index.css");
       registry[`style/${scheme}/base`] = {
         type: "css",
-        url: cdn("index.css"),
-        files: [cdn("index.css")],
+        url: themeCss,
+        files: [baseCss, themeCss],
       };
       registry[`style/${scheme}/preset`] = {
         type: "css",
-        url: cdn("index.css"),
-        files: [cdn("index.css")],
+        url: themeCss,
+        files: [baseCss, themeCss],
       };
       counts.css += 2;
       // The per-scheme design language file is reference-only: served through

@@ -30,7 +30,7 @@ Composed from Popover + Menu; dependencies are resolved automatically at CLI ins
 | `itemClassName` | `SlotClassName`                                               | Applied to every menu item's `role="menuitem"` button and accepts `({ disabled }) => string`; submenu items are included, and an item's own `className` takes precedence                                                               |
 | `classNames`    | `{ content?; item?; label?; itemButton?: SlotClassName; sub?; menuRoot?; chevron? }` | `content` controls the root panel and defaults to `w-48 min-w-0` (12rem), with a maximum width of the lesser of 20rem and the viewport width minus 1rem; `menuRoot` is the `<ul role="menu">` inside the panel; `itemButton` accepts `({ disabled }) => string`; there are no `styles` slots |
 
-Each menu item's `disabled` state applies independently: its button is natively disabled, selection and submenu opening do not fire, and keyboard navigation skips it. Disabled appearance uses `text-disabled-fg` and `cursor-not-allowed`.
+Each menu item's `disabled` state applies independently: its button is natively disabled, selection and submenu opening do not fire, and keyboard navigation skips it. Disabled appearance uses `text-disabled-foreground` and `cursor-not-allowed`.
 
 ## Keyboard Interactions
 

@@ -89,17 +89,17 @@ export function IconAdapterPlayground() {
         {glyphEntries(g).map(([name, Icon]) => {
           const label = (g.sourceNames as Record<string, string>)[name] ?? name;
           return (
-            <button
+            <Button
               key={name}
-              type="button"
+              data-variant="text"
               onClick={() => copyLabel(label)}
-              className="flex min-w-0 items-center gap-2 rounded-sm border border-border bg-background px-3 py-2 text-start"
+              className="min-w-0 h-auto items-start gap-2 rounded-sm border border-border bg-background px-3 py-2 text-start hover:bg-accent hover:no-underline"
             >
-              <Icon className="size-5 shrink-0" aria-hidden />
+              <Icon aria-hidden />
               <span className="font-mono text-sm text-foreground">
                 {copied === label ? t.copied : label}
               </span>
-            </button>
+            </Button>
           );
         })}
       </div>

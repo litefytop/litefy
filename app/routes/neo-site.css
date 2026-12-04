@@ -5,6 +5,7 @@
 @import "../styles/shiki.css";
 
 @import "tailwindcss" source(none);
+@import "../ui/schemes/base.css";
 @import "../ui/schemes/neo-brutalist/index.css";
 
 @source "../components";

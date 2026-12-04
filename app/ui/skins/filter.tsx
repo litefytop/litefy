@@ -20,13 +20,13 @@ const triggerLayoutClasses = "gap-x-2 text-sm";
 const countBaseClasses =
   "inline-flex min-w-6 items-center justify-center rounded-full px-2 text-xs leading-none";
 
-const countIdleClasses = cn(countBaseClasses, "bg-primary text-primary-fg");
+const countIdleClasses = cn(countBaseClasses, "bg-primary text-primary-foreground");
 
-const countDisabledClasses = cn(countBaseClasses, "bg-disabled text-disabled-fg");
+const countDisabledClasses = cn(countBaseClasses, "bg-disabled text-disabled-foreground");
 
 /* 枚举行 = Polaris 旧版筛选面板的纯文本全宽选项行（用户定 2026-12-02 弃用 Checkbox 行） */
 const optionRowClasses =
-  "flex min-h-control w-full cursor-pointer items-center gap-x-2 text-left text-sm text-accent-fg " +
+  "flex min-h-control w-full cursor-pointer items-center gap-x-2 text-left text-sm text-foreground " +
   "hover:underline underline-offset-4 [&_svg]:size-4 data-[selected=true]:font-strong";
 
 export const filterClasses = {
@@ -39,7 +39,7 @@ export const filterClasses = {
   footer: "shrink-0 border-t-hair border-border px-4 py-3",
   close: cn(buttonVariants.outline, "w-full"),
   section: "flex flex-col gap-1",
-  sectionTitle: "flex items-center gap-x-2 text-xs font-strong uppercase text-accent-fg",
+  sectionTitle: "flex items-center gap-x-2 text-xs font-strong uppercase text-foreground",
   titleIcon: "flex size-4 items-center justify-center [&_svg]:size-4",
   option: optionRowClasses,
   advanced: "flex flex-col gap-1 pt-1",

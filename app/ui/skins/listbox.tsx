@@ -23,13 +23,13 @@ const itemBaseClasses =
   "px-3 py-snug border-b-hair border-border text-sm leading-5 font-field text-foreground " +
   "cursor-pointer last:border-b-0";
 export const listBoxOptionHoverClasses =
-  "hover:bg-hover hover:text-hover-fg data-[highlighted=true]:bg-hover data-[highlighted=true]:text-hover-fg";
+  "hover:bg-accent hover:text-accent-foreground data-[highlighted=true]:bg-accent data-[highlighted=true]:text-accent-foreground";
 
 const itemClasses = cn(itemBaseClasses, listBoxOptionHoverClasses);
 
 const itemDisabledClasses = cn(
   itemBaseClasses,
-  "cursor-not-allowed bg-disabled text-disabled-fg",
+  "cursor-not-allowed bg-disabled text-disabled-foreground",
 );
 
 export const listBoxItemClasses = ({ disabled }: SlotState) =>

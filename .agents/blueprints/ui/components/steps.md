@@ -16,4 +16,4 @@
 - 样式合并：`li` 的 className 为 `className + classNames.item`，style 为 `styles.item` 被外部 `style` 覆盖；其余节点只取槽位
 - 槽位：`classNames` 与 `styles` 同键：item / marker / rail / connector / texts / title / description / body
 - `classNames.marker/title` 为 `SlotClassName`（string 或 `(state: SlotState) => string | undefined`），状态为 `{ disabled: !clickable }`；`mergeStateSlots` 对 string/string 静态 `cn`，含 function 时返回状态函数，双方按同一状态求值后 `cn`
-- 禁用遵循 `ui/schemes.md` 第 8 条：不可点击 marker 原生 disabled，标题降为 span；皮肤完整替换 marker/title 正常类串，移除 hover/active 类并显式禁用色与 `cursor-not-allowed`
+- 禁用遵循 `ui/schemes.md`「皮肤行为契约」第 1 条：不可点击 marker 原生 disabled，标题降为 span；皮肤完整替换 marker/title 正常类串，移除 hover/active 类并显式禁用色与 `cursor-not-allowed`

@@ -40,14 +40,14 @@ const optionClasses = cn(
 
 const optionDisabledClasses = cn(
   optionLayoutClasses,
-  "cursor-not-allowed bg-disabled text-disabled-fg",
+  "cursor-not-allowed bg-disabled text-disabled-foreground",
 );
 
 const optionClassesByState = ({ disabled }: SlotState) =>
   disabled ? optionDisabledClasses : optionClasses;
 
 const checkClasses = "size-4 shrink-0 text-primary";
-const checkDisabledClasses = "size-4 shrink-0 text-disabled-fg";
+const checkDisabledClasses = "size-4 shrink-0 text-disabled-foreground";
 
 export function MultiSelect({
   className,
@@ -64,7 +64,7 @@ export function MultiSelect({
       classNames={mergeStateSlots(
         {
           content:
-            "w-fit min-w-0 max-w-[min(20rem,calc(100vw_-_1rem))] rounded-md border-frame border-border bg-accent text-accent-fg shadow-elevated p-[var(--radius-md)]",
+            "w-fit min-w-0 max-w-[min(20rem,calc(100vw_-_1rem))] rounded-md border-frame border-border bg-popover text-popover-foreground shadow-elevated p-[var(--radius-md)]",
           list: listClasses,
           group: groupClasses,
           option: optionClassesByState,

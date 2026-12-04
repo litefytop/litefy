@@ -32,4 +32,4 @@
 - 外壳零内联几何——宽度全由皮肤静态档承担，值区宽度不随 min / max / step / thousands 运行期计算，开发者改大 max 自行经 `classNames.root` 加宽值区
 - 槽位：`classNames: leading / trailing / root / stepper / stepperIcon / hint / hintKey`；`styles: leading / trailing / root / stepper / hint / hintKey`
 - `classNames.root/stepper/hint` 为 `SlotClassName`（string 或 `(state: SlotState) => string | undefined`），经 `resolveSlotClassName` 按 `{ disabled }` 解析，`stepper` 态含该钮边界禁用；`leading` / `trailing` / `stepperIcon` / `hintKey` 为 string
-- 禁用遵循 `ui/schemes.md` 第 8 条：输入原生禁用，编辑、方向键、滚轮与值变更由内核 JS 阻断
+- 禁用遵循 `ui/schemes.md`「皮肤行为契约」第 1 条：输入原生禁用，编辑、方向键、滚轮与值变更由内核 JS 阻断

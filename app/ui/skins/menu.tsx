@@ -23,13 +23,13 @@ const itemButtonClasses = cn(
   "active:crush",
   itemButtonSubClasses,
   "cursor-pointer data-has-sub:cursor-default " +
-    "hover:bg-hover hover:text-hover-fg data-active:bg-hover data-active:text-hover-fg",
+    "hover:bg-accent hover:text-accent-foreground data-active:bg-accent data-active:text-accent-foreground",
 );
 
 const itemButtonDisabledClasses = cn(
   itemButtonBaseClasses,
   itemButtonSubClasses,
-  "cursor-not-allowed text-disabled-fg",
+  "cursor-not-allowed text-disabled-foreground",
 );
 
 export const menuItemButtonClasses = ({ disabled }: SlotState) =>
@@ -37,7 +37,7 @@ export const menuItemButtonClasses = ({ disabled }: SlotState) =>
 
 const subClasses = cn(
   popoverWidthClasses,
-  "rounded-md border-frame border-border bg-accent text-accent-fg shadow-elevated p-[var(--radius-md)]",
+  "rounded-md border-frame border-border bg-popover text-popover-foreground shadow-elevated p-[var(--radius-md)]",
 );
 
 const chevronClasses = "size-4 shrink-0 text-foreground";

@@ -1,14 +1,15 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-export type WatermarkColor = "surface" | "surface-fg" | "primary" | "primary-fg" | "secondary" | "secondary-foreground" | "hover" | (string & Record<never, never>);
+export type WatermarkColor = "foreground" | "muted-foreground" | "primary-foreground" | "accent-foreground" | "destructive-foreground" | "info-foreground" | "success-foreground" | "warning-foreground" | (string & Record<never, never>);
 const COLOR_VAR_MAP: Record<string, string> = {
-    surface: "--surface",
-    "surface-fg": "--surface-fg",
-    primary: "--primary",
-    "primary-fg": "--color-primary-fg",
-    secondary: "--secondary",
-    "secondary-foreground": "--secondary-foreground",
-    hover: "--hover",
+    foreground: "--color-foreground",
+    "muted-foreground": "--color-muted-foreground",
+    "primary-foreground": "--color-primary-foreground",
+    "accent-foreground": "--color-accent-foreground",
+    "destructive-foreground": "--color-destructive-foreground",
+    "info-foreground": "--color-info-foreground",
+    "success-foreground": "--color-success-foreground",
+    "warning-foreground": "--color-warning-foreground",
 };
 export type WatermarkRootProps = Omit<React.ComponentProps<"div">, "className"> & {
     className?: string;
@@ -27,7 +28,7 @@ export type WatermarkCanvasProps = Omit<React.ComponentProps<"canvas">, "classNa
     opacity?: number;
     className?: string;
 };
-export function WatermarkCanvas({ text, fontSize = 16, color = "surface-fg", fontFamily = "sans-serif", rotate = -30, gap = 100, padding = 20, opacity = 0.3, className, ...props }: WatermarkCanvasProps) {
+export function WatermarkCanvas({ text, fontSize = 16, color = "muted-foreground", fontFamily = "sans-serif", rotate = -30, gap = 100, padding = 20, opacity = 0.3, className, ...props }: WatermarkCanvasProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const [colorScheme, setColorScheme] = useState<"light" | "dark">(() => {
         if (typeof window === "undefined")
@@ -72,7 +73,7 @@ export function WatermarkCanvas({ text, fontSize = 16, color = "surface-fg", fon
                 fillColor = computedColor;
             }
             else {
-                fillColor = colorScheme === "dark" ? "rgba(255, 255, 255, 0.6)" : "rgba(0, 0, 0, 0.6)";
+                fillColor = colorScheme === "dark" ? "rgba(250, 250, 250, 0.6)" : "rgba(10, 10, 10, 0.6)";
             }
         }
         else {

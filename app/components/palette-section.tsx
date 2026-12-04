@@ -4,7 +4,7 @@ import { ColorSwatch } from "@/ui/skins";
 import { applyAttr, loadStored } from "@/lib/ramp-attrs";
 import type { PaletteConfig } from "../lib/style-templates";
 
-function useRamp(cfg: PaletteConfig): [string, (v: string) => void] {
+function useRamp(cfg: { storageKey: string; attr: string }): [string, (v: string) => void] {
   const [value, setValue] = React.useState("");
   const valueRef = React.useRef("");
   React.useEffect(() => {
@@ -54,7 +54,7 @@ function SwatchRow({
   );
 }
 
-const LIVE_TOKENS = ["--primary", "--background", "--success-fg", "--info-fg", "--warning-fg", "--danger-fg"] as const;
+const LIVE_TOKENS = ["--primary", "--background", "--success-foreground", "--info-foreground", "--warning-foreground", "--destructive-foreground"] as const;
 
 const LIVE_LABELS = {
   en: { colors: "Colors", fixed: "Fixed palette" },
@@ -73,7 +73,7 @@ function LiveSwatches({ lang }: { lang: "en" | "zh" }) {
     const mo = new MutationObserver(read);
     mo.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ["class", "data-brand", "data-surface"],
+      attributeFilter: ["class", "data-brand", "data-muted"],
     });
     return () => mo.disconnect();
   }, []);
@@ -102,9 +102,9 @@ export function PaletteSection({
   palettes: PaletteConfig[];
   lang: "en" | "zh";
 }) {
-  if (palettes.length === 0) return <LiveSwatches lang={lang} />;
   return (
     <div className="flex flex-col gap-3">
+      {palettes.length === 0 ? <LiveSwatches lang={lang} /> : null}
       {palettes.map((cfg) => (
         <SwatchRow key={cfg.storageKey} cfg={cfg} lang={lang}
         />

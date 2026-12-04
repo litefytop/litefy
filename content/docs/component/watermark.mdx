@@ -29,7 +29,7 @@ The composite watermark: a root container (styled through `classNames.root`), a 
 | :----------- | :--------------------------------------------------------- | :------------------------------------------------------------------------------ |
 | `text`       | `string`                                                   | Watermark text content                                                          |
 | `fontSize`   | `number`                                                   | Watermark text font size (px), defaults to `16`                                 |
-| `color`      | `WatermarkColor`                                           | Watermark text color, defaults to `"surface-fg"`                                |
+| `color`      | `WatermarkColor`                                           | Watermark text color, defaults to `"muted-foreground"`                                |
 | `fontFamily` | `string`                                                   | Watermark text font family, defaults to `"sans-serif"`                          |
 | `rotate`     | `number`                                                   | Rotation angle (degrees), defaults to `-30`                                     |
 | `gap`        | `number`                                                   | Minimum spacing (px) between adjacent watermark tiles, defaults to `100`        |
@@ -44,10 +44,10 @@ The composite watermark: a root container (styled through `classNames.root`), a 
 
 `WatermarkColor` accepts semantic tokens or any custom CSS color string:
 
-- `"surface"`
-- `"surface-fg"`
+- `"muted"`
+- `"muted-foreground"`
 - `"primary"`
-- `"primary-fg"`
+- `"primary-foreground"`
 - `"secondary"`
 - `"secondary-foreground"`
 - `"hover"`
@@ -73,7 +73,7 @@ The `canvas` that draws the tiled watermark text; its parent should be a positio
 | :----------- | :----------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
 | `text`       | `string`                                         | Watermark text content                                                                                                                  |
 | `fontSize`   | `number`                                         | Watermark text font size (px), defaults to `16`                                                                                         |
-| `color`      | `WatermarkColor`                                 | Watermark text color, defaults to `"surface-fg"`                                                                                        |
+| `color`      | `WatermarkColor`                                 | Watermark text color, defaults to `"muted-foreground"`                                                                                        |
 | `fontFamily` | `string`                                         | Watermark text font family, defaults to `"sans-serif"`                                                                                  |
 | `rotate`     | `number`                                         | Rotation angle (degrees), defaults to `-30`                                                                                             |
 | `gap`        | `number`                                         | Minimum spacing (px) between adjacent watermark tiles, defaults to `100`                                                                |

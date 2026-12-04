@@ -13,4 +13,4 @@
 - 无键盘与焦点逻辑，全部落在 Button 与跳页输入
 - 槽位：`PaginationPages` 为 `classNames.page/ellipsis` 与同名 `styles`；`Pagination` 为 `classNames.controls/nav/boundary/pages/page/ellipsis/summary/pageInput/pageTotal` 与同名 `styles`——`nav` 只给 Prev / Next，`boundary` 只给 First / Last（两者在页码档分道：页码列出现时首末钮让位），`pageInput` 给跳页输入、`pageTotal` 给总页数
 - `nav` 与 `boundary` 为 `SlotClassName`，四个导航原子件的 `className` 同为 `SlotClassName`，原子件用 `resolveSlotClassName` 按 `Boolean(disabled)` 解析；`mergeStateSlots` 对 string/string 静态 `cn`，含 function 时返回状态函数，双方按同一状态求值后 `cn`
-- 禁用遵循 `ui/schemes.md` 第 8 条：`disabled` 由骨架发，皮肤按各钮状态完整替换类串，保留纯图标几何并移除 hover/active 类
+- 禁用遵循 `ui/schemes.md`「皮肤行为契约」第 1 条：`disabled` 由骨架发，皮肤按各钮状态完整替换类串，保留纯图标几何并移除 hover/active 类

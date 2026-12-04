@@ -23,8 +23,8 @@ const mainClasses =
   "group-data-[align=leftRight]/chat:data-[user=true]:items-end";
 
 const avatarClasses =
-  "mt-0.5 block size-8 shrink-0 overflow-hidden rounded-pill border-hair border-border bg-surface " +
-  "object-cover text-center text-sm leading-8 text-surface-fg";
+  "mt-0.5 block size-8 shrink-0 overflow-hidden rounded-pill border-hair border-border bg-muted " +
+  "object-cover text-center text-sm leading-8 text-muted-foreground";
 
 const nameClasses = "text-xs leading-4 text-foreground";
 
@@ -32,14 +32,14 @@ const contentClasses =
   "flex max-w-full flex-col gap-y-2 text-left text-sm leading-5";
 
 const contentBubbleUserClasses =
-  "rounded-xl rounded-br-sm bg-hover text-hover-fg px-3 py-2";
+  "rounded-xl rounded-br-sm bg-muted text-muted-foreground px-3 py-2";
 
 const contentBubbleAssistantClasses =
-  "rounded-xl rounded-bl-sm bg-surface text-surface-fg px-3 py-2";
+  "rounded-xl rounded-bl-sm bg-muted text-muted-foreground px-3 py-2";
 
 const contentPlainClasses = "text-foreground";
 
-const contentErrorClasses = "text-danger-independent";
+const contentErrorClasses = "text-destructive-independent";
 
 const contentItemClasses = cn(
   "min-w-0",

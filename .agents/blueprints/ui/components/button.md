@@ -9,4 +9,4 @@
 - 网格模式内的格子：`icon` 已传 → 两格恒在，`active` 为真时 icon 格原位换成 `status.icon`（皮肤强制统一图标尺寸，零位移）；`icon` 未传 → 闲置仅 children 一格居中，`active` 为真时 icon 格出现变两列
 - status 语义边界：纯展示格，不置 `aria-busy`、不禁用按钮；状态由消费方逐实例自管（每个实例独立的 state，不共用），等待期禁用与播报由消费方声明（`FormSubmit` 内置 `disabled` + `aria-busy` + 默认旋转 `Loader2`，见 form 蓝图）
 - 类型：`ButtonProps` = `ButtonRootProps` + `icon` / `status`
-- 禁用遵循 `ui/schemes.md` 第 8 条：原生 `disabled` 阻断交互；皮肤在 `disabled`、`aria-disabled=true` / `"true"` 时选择完整禁用类串，text 变体用 `disabledText`，其余用 `disabled`，替换正常颜色与 hover/active/focus 类但保留帧、圆角、边框与纯图标布局，并显式禁用色与 `cursor-not-allowed`
+- 禁用遵循 `ui/schemes.md`「皮肤行为契约」第 1 条：原生 `disabled` 阻断交互；皮肤在 `disabled`、`aria-disabled=true` / `"true"` 时选择完整禁用类串，text 变体用 `disabledText`，其余用 `disabled`，替换正常颜色与 hover/active/focus 类但保留帧、圆角、边框与纯图标布局，并显式禁用色与 `cursor-not-allowed`

@@ -8,7 +8,7 @@ description: 新增或修改任何禁用态组件、禁用 demo 或禁用样式�
 1. 先判断交互件是单容器还是双容器，再按对应规则实现；现有组件蓝图与本技能冲突时先裁决。
 2. 单容器组件（Button 等）：
    1. 基础类串只保留布局、尺寸、圆角、边框、阴影等恒常结构。
-   2. 正常态与禁用态分别定义完整类串；禁用态使用 `bg-disabled`、`text-disabled-fg`、`cursor-not-allowed` 和对应禁用阴影。
+   2. 正常态与禁用态分别定义完整类串；禁用态使用 `bg-disabled`、`text-disabled-foreground`、`cursor-not-allowed` 和对应禁用阴影。
    3. 禁用时只选择禁用类串，不挂载正常态的 hover、active、focus 或按压变体。
    4. 原生按钮使用原生 `disabled`；不使用 `pointer-events-none`、`inert`、`dim` 或 `hover:not-disabled:` 兜底。
 3. 双容器组件（Input 等）：

@@ -3,16 +3,16 @@ import type { AvatarProps } from "@/ui";
 import { cn, mergeSlots } from "../utils/cn";
 
 const rootClasses =
-  "size-11 shrink-0 overflow-hidden rounded-disc border-hair border-border bg-surface shadow-base";
+  "size-11 shrink-0 overflow-hidden rounded-disc border-hair border-border bg-muted shadow-base";
 
 const imageClasses = "size-full object-cover";
 
 const fallbackClasses =
-  "flex size-full items-center justify-center bg-hover p-3 text-base control-label text-hover-fg";
+  "flex size-full items-center justify-center bg-muted p-3 text-base control-label text-muted-foreground";
 
-const skeletonDefaultClasses = "block size-full bg-hover motion-safe:animate-pulse";
+const skeletonDefaultClasses = "block size-full bg-muted motion-safe:animate-pulse";
 
-const fallbackDefaultClasses = "block size-full bg-hover";
+const fallbackDefaultClasses = "block size-full bg-muted";
 
 export function Avatar({ className, classNames, skeleton, fallback, ...props }: AvatarProps) {
   return (

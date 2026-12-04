@@ -13,7 +13,7 @@ const inputClasses = cn(inputLayoutClasses, "cursor-pointer");
 const inputDisabledClasses = cn(inputLayoutClasses, "cursor-not-allowed");
 
 const indicatorBaseClasses =
-  "group relative inline-flex size-4 shrink-0 items-center justify-center rounded-pill bg-accent shadow-unchecked " +
+  "group relative inline-flex size-4 shrink-0 items-center justify-center rounded-pill bg-background shadow-unchecked " +
   "border-hair motion-frame";
 const indicatorStateClasses =
   "has-[:checked]:border-0 has-[:checked]:bg-primary-solid has-[:checked]:shadow-checked " +
@@ -26,7 +26,7 @@ const labelClasses =
   "flex min-h-control cursor-pointer select-none items-center gap-x-4 font-field text-foreground";
 
 const labelDisabledClasses =
-  "flex min-h-control cursor-not-allowed select-none items-center gap-x-4 font-field text-disabled-fg";
+  "flex min-h-control cursor-not-allowed select-none items-center gap-x-4 font-field text-disabled-foreground";
 
 const indicatorDisabledClasses =
   "group relative inline-flex size-4 shrink-0 items-center justify-center rounded-pill border-hair border-border bg-disabled shadow-unchecked motion-frame";

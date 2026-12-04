@@ -12,7 +12,7 @@ export default function Demo() {
       {ROWS.map((row) => (
         <SwipeActions
           key={row.id}
-          danger={{ label: "Delete" }}
+          destructive={{ label: "Delete" }}
           primary={{ label: "Archive", dismiss: true }}
           label={row.title}
           height={64}

@@ -22,7 +22,7 @@ description: 纯 UI 进度条组件，只渲染你交给它的那一次读数—
 | 属性           | 类型                  | 描述                                                           |
 | :----------- | :------------------ | :----------------------------------------------------------- |
 | `current`    | `number`            | 宽度百分比（0–100，超出自动截断），条子唯一的真相来源                                |
-| `isAbort`    | `boolean`           | 中止：最后一次读数留在屏上，填充条改 danger 语义色；优先级高于 `paused`，默认 `false`     |
+| `isAbort`    | `boolean`           | 中止：最后一次读数留在屏上，填充条改 destructive 语义色；优先级高于 `paused`，默认 `false`     |
 | `isComplete` | `boolean`           | 完成：强制宽度 100%；优先级高于 `paused`，默认 `false`                       |
 | `paused`     | `boolean`           | 暂停：读数冻结，填充条改 warning 语义色；三个状态中优先级最低，默认 `false`              |
 | `hideValue`  | `boolean`           | 隐藏尾随百分比读数；读数 `aria-hidden`，进度值恒由 `aria-valuenow` 表达，默认 `false`    |

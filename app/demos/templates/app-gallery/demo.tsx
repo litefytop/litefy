@@ -65,11 +65,7 @@ const APPS: AppEntry[] = [
    `useDominantColor` hook (@/ui/utils): canvas sampling with a neutral
    fallback for tainted canvases or failed loads. */
 
-const downloadChip = cn(
-  chipBase,
-  chipVariants.outline,
-  "cursor-pointer press-frame hover:bg-hover focus-visible:focus-ring",
-);
+const downloadChip = cn(chipBase, chipVariants.outline);
 
 export default function Demo() {
   return (
@@ -110,9 +106,7 @@ function GalleryTile({ app }: { app: AppEntry }) {
       <h3 className="m-0 truncate text-sm font-strong">{app.name}</h3>
       <div className="flex items-center justify-end">
         {app.price === "Free" ? (
-          <button type="button" className={downloadChip} aria-label={`Download ${app.name}`}>
-            Download
-          </button>
+          <span className={downloadChip}>Download</span>
         ) : (
           <span className="text-xs font-field">{app.price}</span>
         )}

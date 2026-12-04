@@ -13,7 +13,7 @@ export interface MeterProps extends Omit<React.ComponentProps<"div">, "role"> {
         value?: string;
     };
 }
-type MeterZone = "success" | "warning" | "danger";
+type MeterZone = "success" | "warning" | "destructive";
 const clamp = (num: number, min: number, max: number) => Math.min(max, Math.max(min, num));
 const resolveZone = (value: number, min: number, max: number, low: number, high: number, optimum: number): MeterZone => {
     const lo = clamp(low, min, max);
@@ -23,14 +23,14 @@ const resolveZone = (value: number, min: number, max: number, low: number, high:
         if (value < lo)
             return "success";
         if (value > hi)
-            return "danger";
+            return "destructive";
         return "warning";
     }
     if (opt > hi) {
         if (value > hi)
             return "success";
         if (value < lo)
-            return "danger";
+            return "destructive";
         return "warning";
     }
     return value >= lo && value <= hi ? "success" : "warning";

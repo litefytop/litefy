@@ -10,24 +10,24 @@ const fieldTextareaCellLayoutClasses =
 
 export const fieldTextareaClasses = cn(
   fieldTextareaBaseClasses,
-  "field-invalid bg-accent text-accent-fg shadow-frame placeholder:text-accent-fg focus:outline-none focus:focus-ring",
+  "field-invalid bg-background text-foreground shadow-frame placeholder:text-foreground focus:outline-none focus:focus-ring",
 );
 
 export const fieldTextareaCellClasses = cn(
   fieldTextareaBaseClasses,
   fieldTextareaCellLayoutClasses,
-  "field-invalid bg-accent text-accent-fg shadow-frame focus:outline-none focus:focus-ring",
+  "field-invalid bg-background text-foreground shadow-frame focus:outline-none focus:focus-ring",
 );
 
 export const fieldTextareaDisabledClasses = cn(
   fieldTextareaBaseClasses,
-  "cursor-not-allowed bg-disabled text-disabled-fg shadow-frame placeholder:text-disabled-fg",
+  "cursor-not-allowed bg-disabled text-disabled-foreground shadow-frame placeholder:text-disabled-foreground",
 );
 
 export const fieldTextareaCellDisabledClasses = cn(
   fieldTextareaBaseClasses,
   fieldTextareaCellLayoutClasses,
-  "cursor-not-allowed bg-disabled text-disabled-fg shadow-frame",
+  "cursor-not-allowed bg-disabled text-disabled-foreground shadow-frame",
 );
 
 export function Textarea({ className, disabled, labelLayout, fieldClassNames, ...props }: TextareaProps) {
@@ -48,7 +48,7 @@ export function Textarea({ className, disabled, labelLayout, fieldClassNames, ..
           ? {
               ...fieldChromeClasses,
               label: disabled
-                ? cn(fieldChromeClasses.label, fieldFloatingLabelClasses, "text-disabled-fg")
+                ? cn(fieldChromeClasses.label, fieldFloatingLabelClasses, "text-disabled-foreground")
                 : cn(fieldChromeClasses.label, fieldFloatingLabelClasses),
             }
           : fieldChromeClasses,

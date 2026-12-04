@@ -1,6 +1,6 @@
 ---
 title: Callout
-description: A block for callout semantics — info by default, with success / warning / danger via data-variant.
+description: A block for callout semantics — info by default, with success / warning / destructive via data-variant.
 ---
 
 ## Installation
@@ -9,7 +9,7 @@ description: A block for callout semantics — info by default, with success / w
 
 ## Usage
 
-A block-level callout container; `data-variant` switches the `success` / `warning` / `danger` semantic colors.
+A block-level callout container; `data-variant` switches the `success` / `warning` / `destructive` semantic colors.
 
 <ComponentPreview
   name="callout-basic"
@@ -36,4 +36,4 @@ The component handles no keys and is not focusable — a pure display block; int
 
 | Attribute        | Description                                                            |
 | ---------------- | ---------------------------------------------------------------------- |
-| `[data-variant]` | Semantic variant: `success` / `warning` / `danger`; unset means `info`; lays the matching semantic resting background tier (the same value in light and dark) as the background, a dark vertical line on the start side, and the icon and title take the paired `*-fg` |
+| `[data-variant]` | Semantic variant: `success` / `warning` / `destructive`; unset means `info`; lays the matching semantic resting background tier (the same value in light and dark) as the background, a dark vertical line on the start side, and the icon and title take the paired `*-fg` |

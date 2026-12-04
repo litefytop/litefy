@@ -11,7 +11,7 @@
 9. 分组语义：选项组用 `role="radiogroup"` / `role="group"` 加 `aria-label`（`radio.tsx`、`checkbox.tsx`、`segment.tsx`）
 10. 输入目的要标注：登录、邮箱、电话、验证码这类字段要写 `autocomplete`（`input-otp.tsx` 给 `one-time-code`；`Input` 按 `type` 缺省 email/tel/url/search，`Password` 缺省 `current-password`，均已接，外部值优先）；类型用 `type` 与 `inputMode` 表达，不靠占位符暗示
 11. 错误三件套：识别（`aria-invalid` + `role="alert"`，`field.tsx`）、定位（说清哪个字段）、建议（怎么改，如「需 8 位以上」）；只把边框标红不算报错
-12. 高风险动作要可撤销或先确认（删除、放弃修改、清空）：走 `data-danger` 按钮并配确认或撤销路径；表单超时不许静默丢数据
+12. 高风险动作要可撤销或先确认（删除、放弃修改、清空）：走 `data-destructive` 按钮并配确认或撤销路径；表单超时不许静默丢数据
 13. 一致命名与一致呈现：同一动作全站同一叫法，同一角色组件的外观钩子与属性名一致；文档站的「复制代码」「查看源码」这类按钮词不许一处一套
 14. 帮助与状态入口位置一致：同类控件的帮助链接、错误位置、加载提示放同一处，不按页面各自发挥
 15. 重复输入要省掉：多步流程把已填内容带下去（`wizard` 的状态是车道），搜索与筛选条件在返回时保留

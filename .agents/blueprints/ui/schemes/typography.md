@@ -16,7 +16,8 @@
 10. 块间距与行宽由使用方自答：文档站正文壳（docs-shell article）用子代工具类（`[&_p]:mt-5` 一类）自答散文节奏；demo 用 `gap-*`；行宽挂 `max-w-[40em]`（车道见 delivery `references/skin-rules.md` 16.1），排版域自身不带宽度。
 11. 专属令牌：无——全部引用各方案 typography 令牌。
 12. 无组件、无导出、无安装：类名即约定，直接写在标记上；文档只说明用法，不放安装模块。
-13. 正文字色：`typo-body` / `typo-quote` 落在文档画布，文字色读 `foreground`；`surface-fg` 只配实际表面背景，不承担长文正文或引文色。
+13. 正文字色：`typo-body` / `typo-quote` 落在文档画布，文字色读 `foreground`；`muted-foreground` 只配实际表面背景，不承担长文正文或引文色。
+14. `typo-code` 专属答值槽族：`--typo-code-border / -radius / -bg / -foreground` 四槽是 code 名下的机制值通道（同 `--link` / `--focus-*` 先例，不是色板槽位），兜底 `1px solid var(--border)` / 各案 `@theme` 的 `--radius-xs`（minimal 0.25rem、flat-minimal / neo-brutalist 0、neon-gradient 0.375rem）/ `muted` / `muted-foreground`——code 芯片按表面配对律是 muted 小面用法（muted-foreground 配表面墨色，非次级文字弱化，用户定 2026-12-04）。radius 槽值走令牌不写字面量（用户定 2026-12-04：方案圆角是 0 就处处 0，代码块不得自带圆角）；各案可整族答值覆盖，neon-gradient 先例四槽全答（bg / border 答带 alpha 紫调机制值字面，foreground / radius 走令牌引用）。
 
 ## 待定项
 

@@ -32,20 +32,20 @@ const rootClasses = cn(
 const rootDisabledClasses = cn(
   cardClasses,
   rootLayoutClasses,
-  "cursor-not-allowed bg-disabled text-disabled-fg",
+  "cursor-not-allowed bg-disabled text-disabled-foreground",
 );
 
 // 卡片版 indicator：与 radio/checkbox 现用 indicator 同源，
 // 但不含 focus-ring（焦点环由卡片根的 has-[:focus-visible]:focus-ring 统一绘制）。
 const radioIndicatorClasses =
-  "group relative inline-flex size-4 shrink-0 items-center justify-center rounded-pill bg-accent shadow-unchecked " +
+  "group relative inline-flex size-4 shrink-0 items-center justify-center rounded-pill bg-background shadow-unchecked " +
   "border-hair motion-frame " +
   "has-[:checked]:border-0 has-[:checked]:bg-primary-solid has-[:checked]:shadow-checked";
 
 const checkboxIndicatorClasses =
-  "relative inline-flex size-4 shrink-0 items-center justify-center rounded-xs border-hair bg-accent shadow-unchecked " +
+  "relative inline-flex size-4 shrink-0 items-center justify-center rounded-xs border-hair bg-background shadow-unchecked " +
   "text-foreground motion-frame " +
-  "data-selected:border-0 data-selected:bg-primary-solid data-selected:text-primary-fg data-selected:shadow-checked";
+  "data-selected:border-0 data-selected:bg-primary-solid data-selected:text-primary-foreground data-selected:shadow-checked";
 
 const indicatorHiddenClasses = "sr-only";
 

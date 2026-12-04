@@ -1,6 +1,7 @@
 "use client";
 import * as React from "react";
 import { Check } from "@/components/icons";
+import { useSiteSkin } from "./site-skin";
 import { copyText } from "@/lib/clipboard";
 
 export function useTokenRaw(tokens: readonly { token: string }[]) {
@@ -16,7 +17,7 @@ export function useTokenRaw(tokens: readonly { token: string }[]) {
     const mo = new MutationObserver(read);
     mo.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ["class", "data-brand", "data-surface"],
+      attributeFilter: ["class", "data-brand", "data-muted"],
     });
     return () => mo.disconnect();
   }, [tokens]);
@@ -38,10 +39,11 @@ export function CopySwatch({
 }) {
   const [copied, setCopied] = React.useState(false);
   const timer = React.useRef<number | undefined>(undefined);
+  const { Button, cn } = useSiteSkin();
   React.useEffect(() => () => window.clearTimeout(timer.current), []);
   return (
-    <button
-      type="button"
+    <Button
+      data-variant="text"
       disabled={!value}
       title={value || undefined}
       onClick={() => {
@@ -54,7 +56,7 @@ export function CopySwatch({
           return undefined;
         });
       }}
-      className={`relative cursor-pointer text-start focus-visible:focus-ring disabled:cursor-not-allowed ${className ?? ""}`}
+      className={cn("relative px-0 text-start hover:no-underline", className)}
       style={style}
     >
       {children}
@@ -63,7 +65,7 @@ export function CopySwatch({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 flex items-center justify-center"
         >
-          <span className="inline-flex size-8 items-center justify-center rounded-full bg-success text-success-fg">
+          <span className="inline-flex size-8 items-center justify-center rounded-full bg-success text-success-foreground">
             <Check />
           </span>
         </span>
@@ -71,6 +73,6 @@ export function CopySwatch({
       <span role="status" className="sr-only">
         {copied ? copiedLabel : ""}
       </span>
-    </button>
+    </Button>
   );
 }

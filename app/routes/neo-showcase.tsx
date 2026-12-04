@@ -120,17 +120,17 @@ const COPY: Record<
       swatches: [
         { token: "--primary", role: "CTA / Selected" },
         { token: "--primary-hover", role: "CTA pressed" },
-        { token: "--surface", role: "Hero / Headers" },
-        { token: "--hover", role: "Hover / Focus" },
-        { token: "--danger", role: "Danger fill" },
+        { token: "--muted", role: "Hero / Headers" },
+        { token: "--accent", role: "Hover / Focus" },
+        { token: "--destructive", role: "Destructive fill" },
         { token: "--info", role: "Info fill" },
         { token: "--success", role: "Success fill" },
         { token: "--warning", role: "Warning fill" },
       ],
       pairs: [
-        { label: "BRAND TEXT ON BRAND", fg: "--primary-fg", bg: "--primary" },
-        { label: "SURFACE TEXT ON SURFACE", fg: "--surface-fg", bg: "--surface" },
-        { label: "ACCENT TEXT ON ACCENT", fg: "--hover-fg", bg: "--hover" },
+        { label: "BRAND TEXT ON BRAND", fg: "--primary-foreground", bg: "--primary" },
+        { label: "SURFACE TEXT ON MUTED", fg: "--muted-foreground", bg: "--muted" },
+        { label: "ACCENT TEXT ON ACCENT", fg: "--accent-foreground", bg: "--accent" },
         { label: "BODY ON CANVAS", fg: "--foreground", bg: "--background" },
       ],
     },
@@ -151,7 +151,7 @@ const COPY: Record<
           tag: "Rule 02 — Brutal Snap",
           color: GREEN_N,
           dark: false,
-          code: "bg-background hover:bg-hover hover:text-hover-fg transition-[box-shadow,translate] duration-150 ease-out",
+          code: "bg-background hover:bg-accent hover:text-accent-foreground transition-[box-shadow,translate] duration-150 ease-out",
           desc: "Instant hard-cut background switch on hover. NO gradients, NO opacity fade. Sharp instantaneous snap.",
           demo: "HOVER ME",
         },
@@ -167,7 +167,7 @@ const COPY: Record<
           tag: "Rule 04 — Heavy Hover",
           color: ORANGE_N,
           dark: false,
-          code: "shadow-[8px_8px_0_0_var(--color-background)] hover:shadow-[12px_12px_0_0_var(--color-primary)] hover:bg-hover hover:text-hover-fg",
+          code: "shadow-[8px_8px_0_0_var(--color-background)] hover:shadow-[12px_12px_0_0_var(--color-primary)] hover:bg-accent hover:text-accent-foreground",
           desc: "Cards on hover: shadow grows one notch (8 → 12) AND switches to pink. Background snaps. Physical impact.",
           demo: "",
         },
@@ -220,7 +220,7 @@ const COPY: Record<
         "shadow-brutal-4 / hover:shadow-brutal-6 — hard offset shadow, zero blur",
         "rounded-none — zero border radius always",
         "font-black for headings, sans for body",
-        "hover:bg-hover hover:text-hover-fg — hard instant colour snap",
+        "hover:bg-accent hover:text-accent-foreground — hard instant colour snap",
         "active:translate-x-2 active:translate-y-2 active:shadow-none — crushing press",
         "hover:shadow-[6px_6px_0_0_var(--color-background)] — hover only deepens the shadow, without displacement",
         "transition-[box-shadow,translate] duration-150 ease-out — fast, brutal timing",
@@ -286,17 +286,17 @@ const COPY: Record<
       swatches: [
         { token: "--primary", role: "CTA / 选中" },
         { token: "--primary-hover", role: "品牌按压" },
-        { token: "--surface", role: "Hero / 表头" },
-        { token: "--hover", role: "悬停 / 聚焦" },
-        { token: "--danger", role: "危险填充" },
+        { token: "--muted", role: "Hero / 表头" },
+        { token: "--accent", role: "悬停 / 聚焦" },
+        { token: "--destructive", role: "危险填充" },
         { token: "--info", role: "信息填充" },
         { token: "--success", role: "成功填充" },
         { token: "--warning", role: "警示填充" },
       ],
       pairs: [
-        { label: "品牌文字 压 品牌色", fg: "--primary-fg", bg: "--primary" },
-        { label: "表面文字 压 表面色", fg: "--surface-fg", bg: "--surface" },
-        { label: "强调文字 压 强调色", fg: "--hover-fg", bg: "--hover" },
+        { label: "品牌文字 压 品牌色", fg: "--primary-foreground", bg: "--primary" },
+        { label: "表面文字 压 凹槽底", fg: "--muted-foreground", bg: "--muted" },
+        { label: "强调文字 压 强调色", fg: "--accent-foreground", bg: "--accent" },
         { label: "正文 压 画布", fg: "--foreground", bg: "--background" },
       ],
     },
@@ -317,7 +317,7 @@ const COPY: Record<
           tag: "法则 02 — 野兽硬切",
           color: GREEN_N,
           dark: false,
-          code: "bg-background hover:bg-hover hover:text-hover-fg transition-[box-shadow,translate] duration-150 ease-out",
+          code: "bg-background hover:bg-accent hover:text-accent-foreground transition-[box-shadow,translate] duration-150 ease-out",
           desc: "悬停背景色瞬间硬切。不用渐变、不用透明度淡出，切换就是切换。",
           demo: "悬停我",
         },
@@ -333,7 +333,7 @@ const COPY: Record<
           tag: "法则 04 — 重磅悬停",
           color: ORANGE_N,
           dark: false,
-          code: "shadow-[8px_8px_0_0_var(--color-background)] hover:shadow-[12px_12px_0_0_var(--color-primary)] hover:bg-hover hover:text-hover-fg",
+          code: "shadow-[8px_8px_0_0_var(--color-background)] hover:shadow-[12px_12px_0_0_var(--color-primary)] hover:bg-accent hover:text-accent-foreground",
           desc: "卡片悬停：阴影升一档（8 → 12）并换成粉色。背景色硬切。物理冲击。",
           demo: "",
         },
@@ -386,7 +386,7 @@ const COPY: Record<
         "shadow-brutal-4 / hover:shadow-brutal-6——硬边位移阴影，模糊半径 0",
         "rounded-none——永远零圆角",
         "标题 font-black，正文 sans",
-        "hover:bg-hover hover:text-hover-fg——背景色瞬间硬切",
+        "hover:bg-accent hover:text-accent-foreground——背景色瞬间硬切",
         "active:translate-x-2 active:translate-y-2 active:shadow-none——碾压按压",
         "hover:shadow-[6px_6px_0_0_var(--color-background)]——悬停只增重，不位移",
         "transition-[box-shadow,translate] duration-150 ease-out——快、狠、准",
@@ -429,9 +429,9 @@ export default function NeoShowcasePage() {
   const t = COPY[lang === "zh" ? "zh" : "en"];
   return (
     <SiteSkinProvider skin={siteSkin}>
-      <div className="bg-background font-sans text-foreground antialiased">
+      <div className="bg-muted font-sans text-muted-foreground antialiased">
         <SiteHeader t={t} lang={lang === "zh" ? "zh" : "en"} />
-        <main>
+        <main className="bg-background text-foreground">
           <Hero t={t} lang={lang === "zh" ? "zh" : "en"} />
           <PaletteWall t={t} />
           <LawsSection t={t} />
@@ -458,7 +458,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
     navigate(`${location.pathname.replace(/^\/neo\/(en|zh)/u, `/neo/${otherLang}`)}${location.hash}${location.search}`);
   };
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b-4 border-border bg-background">
+    <header className="fixed inset-x-0 top-0 z-50 border-b-4 border-border">
       <div className="mx-auto flex h-14 max-w-288 items-center gap-1 px-2 md:h-16 md:gap-2 md:px-4">
         <Link
           to={`/neo/${lang}`}
@@ -469,7 +469,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
           <span className="bg-foreground px-1.5 py-1 text-sm font-black uppercase tracking-widest text-background md:text-base">
             {t.brand[0]}
           </span>
-          <span className="max-sm:hidden bg-primary px-1.5 py-1 text-sm font-black uppercase tracking-widest text-primary-fg md:text-base">
+          <span className="max-sm:hidden bg-primary px-1.5 py-1 text-sm font-black uppercase tracking-widest text-primary-foreground md:text-base">
             {t.brand[1]}
           </span>
         </Link>
@@ -514,14 +514,14 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
 function Hero({ t, lang }: { t: T; lang: Lang }) {
   const { buttonVariants } = useSiteSkin();
   return (
-    <section className="relative overflow-hidden border-b-4 border-border bg-surface pt-12 pb-0 text-surface-fg md:pt-14">
+    <section className="relative overflow-hidden border-b-4 border-border bg-muted pt-12 pb-0 text-muted-foreground md:pt-14">
       <div className="brutal-march-anim absolute left-0 right-0 top-14 h-1 md:top-16" />
       <div className="relative mx-auto max-w-288 px-2 pt-6 pb-0 md:px-4 md:pt-10">
-        <span className="mb-3 inline-flex items-center gap-1 border-2 border-foreground bg-foreground px-2 py-1 text-xs font-black uppercase tracking-overline text-background dark:text-surface">
+        <span className="mb-3 inline-flex items-center gap-1 border-2 border-foreground bg-foreground px-2 py-1 text-xs font-black uppercase tracking-overline text-background dark:text-background">
           <SwatchBook className="size-4" />
           {t.hero.badge}
         </span>
-        <h1 className="mb-3 typo-headline uppercase text-surface-fg">
+        <h1 className="mb-3 typo-headline uppercase text-muted-foreground">
           {t.hero.title[0]}
           <br />
           {t.hero.title[1]}
@@ -530,7 +530,7 @@ function Hero({ t, lang }: { t: T; lang: Lang }) {
             {t.hero.title[2]}
           </span>
         </h1>
-        <p className={`mb-4 max-w-168 ${LEAD} text-surface-fg`}>{t.hero.lead}</p>
+        <p className={`mb-4 max-w-168 ${LEAD} text-muted-foreground`}>{t.hero.lead}</p>
         <div className="mb-6 border-4 border-foreground bg-background p-3 text-foreground">
           <h2 className="mb-1 text-sm font-black uppercase tracking-widest">{t.hero.ramp}</h2>
           <p className="mb-3 font-mono text-xs leading-relaxed">{t.hero.rampDesc}</p>
@@ -551,10 +551,10 @@ function Hero({ t, lang }: { t: T; lang: Lang }) {
               key={label}
               className={`border-foreground p-2.5 md:p-4 ${i < 3 ? "border-r-4" : ""} ${i === 2 ? "max-md:border-r-0" : ""} ${i < 2 ? "max-md:border-b-4" : ""}`}
             >
-              <div className="mb-0.5 text-3xl font-black text-surface-fg md:text-4xl">
+              <div className="mb-0.5 text-3xl font-black text-muted-foreground md:text-4xl">
                 {value}
               </div>
-              <div className="text-xs font-black tracking-widest text-surface-fg uppercase">
+              <div className="text-xs font-black tracking-widest text-muted-foreground uppercase">
                 {label}
               </div>
             </div>
@@ -657,7 +657,7 @@ function LawsSection({ t }: { t: T }) {
                 {i === 0 ? (
                   <div className="flex items-center justify-center border-2 border-background/20 bg-background/5 py-3">
                     <div className="text-center">
-                      <div className="mb-2 inline-block cursor-pointer border-4 border-background bg-primary px-4 py-2 text-base font-black uppercase tracking-wider text-primary-fg shadow-[8px_8px_0_0_var(--color-background)] hover:shadow-[12px_12px_0_0_var(--color-background)] active:translate-x-2 active:translate-y-2 active:shadow-none transition-[box-shadow,translate] duration-150 ease-out">
+                      <div className="mb-2 inline-block cursor-pointer border-4 border-background bg-primary px-4 py-2 text-base font-black uppercase tracking-wider text-primary-foreground shadow-[8px_8px_0_0_var(--color-background)] hover:shadow-[12px_12px_0_0_var(--color-background)] active:translate-x-2 active:translate-y-2 active:shadow-none transition-[box-shadow,translate] duration-150 ease-out">
                         {rule.demo}
                       </div>
                       <p className="font-mono text-xs text-background/60 uppercase">{l.crushNote}</p>
@@ -666,7 +666,7 @@ function LawsSection({ t }: { t: T }) {
                 ) : i === 1 ? (
                   <div className="flex items-center justify-center border-2 border-background/20 bg-background/5 py-3">
                     <div className="text-center">
-                      <div className="mb-2 inline-block cursor-pointer border-4 border-background bg-background px-4 py-2 text-base font-black uppercase tracking-wider text-foreground shadow-[8px_8px_0_0_var(--color-surface)] hover:bg-hover hover:text-hover-fg hover:shadow-[12px_12px_0_0_var(--color-surface)] active:translate-x-2 active:translate-y-2 active:shadow-none transition-[box-shadow,translate] duration-150 ease-out">
+                      <div className="mb-2 inline-block cursor-pointer border-4 border-background bg-background px-4 py-2 text-base font-black uppercase tracking-wider text-foreground shadow-[8px_8px_0_0_var(--color-background)] hover:bg-accent hover:text-accent-foreground hover:shadow-[12px_12px_0_0_var(--color-background)] active:translate-x-2 active:translate-y-2 active:shadow-none transition-[box-shadow,translate] duration-150 ease-out">
                         {rule.demo}
                       </div>
                       <p className="font-mono text-xs text-background/60 uppercase">{l.snapNote}</p>
@@ -677,7 +677,7 @@ function LawsSection({ t }: { t: T }) {
                     <div className="mb-2.5">
                       <span className="mb-1 block font-mono text-xs text-background/70 uppercase">{l.brutal}</span>
                       <div className="group relative h-8 overflow-hidden border-2 border-background/20 bg-background/10">
-                        <div className="absolute top-0 bottom-0 left-0 w-full -translate-x-full border-r-2 border-background bg-hover transition-transform duration-150 ease-out group-hover:translate-x-0" />
+                        <div className="absolute top-0 bottom-0 left-0 w-full -translate-x-full border-r-2 border-background bg-accent transition-transform duration-150 ease-out group-hover:translate-x-0" />
                       </div>
                     </div>
                     <div>
@@ -691,7 +691,7 @@ function LawsSection({ t }: { t: T }) {
                 ) : (
                   <div className="flex items-center justify-center border-2 border-background/20 bg-background/5 py-3">
                     <div className="w-full px-2 text-center">
-                      <div className="mb-2 cursor-pointer border-4 border-background bg-background p-2.5 text-left text-foreground shadow-[8px_8px_0_0_var(--color-background)] transition-[box-shadow,translate] duration-150 ease-out hover:bg-hover hover:text-hover-fg hover:shadow-[12px_12px_0_0_var(--color-primary)]">
+                      <div className="mb-2 cursor-pointer border-4 border-background bg-background p-2.5 text-left text-foreground shadow-[8px_8px_0_0_var(--color-background)] transition-[box-shadow,translate] duration-150 ease-out hover:bg-accent hover:text-accent-foreground hover:shadow-[12px_12px_0_0_var(--color-primary)]">
                         <div className="mb-0.5 text-sm font-black uppercase">{l.cardTitle}</div>
                         <div className="font-mono text-xs opacity-60">{l.cardBody}</div>
                       </div>
@@ -818,7 +818,7 @@ function RulesSection({ t }: { t: T }) {
         <div className="grid grid-cols-1 gap-0 border-4 border-border md:grid-cols-2">
           <div className="border-border p-3 md:border-r-4 md:p-5">
             <div className="mb-3 flex items-center gap-1.5 border-b-4 border-border pb-2">
-              <div className="flex size-8 items-center justify-center border-4 border-border bg-surface text-surface-fg">
+              <div className="flex size-8 items-center justify-center border-4 border-border bg-muted text-muted-foreground">
                 <Check className="size-4" />
               </div>
               <h3 className="text-lg font-black tracking-widest uppercase">{r.doTitle}</h3>
@@ -826,7 +826,7 @@ function RulesSection({ t }: { t: T }) {
             <ul className="space-y-3">
               {r.do.map((item) => (
                 <li key={item} className="flex items-start gap-1.5 font-mono text-sm leading-relaxed">
-                  <span className="mt-0.75 size-2 shrink-0 border-2 border-border bg-surface" />
+                  <span className="mt-0.75 size-2 shrink-0 border-2 border-border bg-muted" />
                   {item}
                 </li>
               ))}
@@ -834,7 +834,7 @@ function RulesSection({ t }: { t: T }) {
           </div>
           <div className="p-3 md:p-5 max-md:border-t-4 max-md:border-border">
             <div className="mb-3 flex items-center gap-1.5 border-b-4 border-border pb-2">
-              <div className="flex size-8 items-center justify-center border-4 border-border bg-primary text-primary-fg">
+              <div className="flex size-8 items-center justify-center border-4 border-border bg-primary text-primary-foreground">
                 <X className="size-4" />
               </div>
               <h3 className="text-lg font-black tracking-widest uppercase">{r.dontTitle}</h3>
@@ -860,11 +860,11 @@ function ClosingSection({ t }: { t: T }) {
     <section className={`border-b-4 border-border bg-primary ${SECTION}`}>
       <div className="mx-auto max-w-288">
         <div className="mb-1">
-          <span className={`${EYEBROW} text-primary-fg`}>{c.eyebrow}</span>
-          <h2 className={`${HEADLINE} mb-1 text-primary-fg`}>{c.title}</h2>
+          <span className={`${EYEBROW} text-primary-foreground`}>{c.eyebrow}</span>
+          <h2 className={`${HEADLINE} mb-1 text-primary-foreground`}>{c.title}</h2>
         </div>
         <div className="mb-6">
-          <p className={`max-w-168 ${LEAD} text-primary-fg`}>{c.lead}</p>
+          <p className={`max-w-168 ${LEAD} text-primary-foreground`}>{c.lead}</p>
         </div>
         <div className="grid grid-cols-1 gap-0 border-4 border-border sm:grid-cols-2 md:grid-cols-3">
           {c.cards.map((card, i) => {
@@ -903,11 +903,11 @@ function ClosingSection({ t }: { t: T }) {
 function SiteFooter({ t, lang }: { t: T; lang: Lang }) {
   const { buttonVariants, cn } = useSiteSkin();
   return (
-    <footer className="border-t-0 bg-foreground text-background">
+    <footer className="border-t-0 text-foreground">
       <div className="flex h-3">
         <div className="flex-1" style={{ backgroundColor: "var(--primary)" }} />
-        <div className="flex-1" style={{ backgroundColor: "var(--surface)" }} />
-        <div className="flex-1" style={{ backgroundColor: "var(--hover)" }} />
+        <div className="flex-1" style={{ backgroundColor: "var(--muted)" }} />
+        <div className="flex-1" style={{ backgroundColor: "var(--accent)" }} />
       </div>
       <div className="mx-auto max-w-288 px-2 pt-6 pb-5 md:px-4 md:pt-8 md:pb-7">
         <div className="mb-6 flex flex-col items-start justify-between gap-5 border-b-4 border-background/20 pb-6 md:flex-row">
@@ -916,13 +916,13 @@ function SiteFooter({ t, lang }: { t: T; lang: Lang }) {
               <div className="bg-background px-1.5 py-1 text-base font-black tracking-widest text-foreground uppercase">
                 {t.brand[0]}
               </div>
-              <div className="bg-primary px-1.5 py-1 text-base font-black tracking-widest text-primary-fg uppercase">
+              <div className="bg-primary px-1.5 py-1 text-base font-black tracking-widest text-primary-foreground uppercase">
                 {t.brand[1]}
               </div>
             </div>
             <p className="font-mono text-sm leading-relaxed text-background/60">{t.footer.desc}</p>
             <div className="flex gap-1">
-              {["--primary", "--surface", "--hover"].map((token) => (
+              {["--primary", "--muted", "--accent"].map((token) => (
                 <div
                   key={token}
                   className="size-5 border-2 border-background"

@@ -5,6 +5,7 @@
  * renders (appearance panel, palette grid, style menu, 404 fallback, icons).
  */
 @import "tailwindcss" source(none);
+@import "../ui/schemes/base.css";
 @import "../ui/schemes/flat-minimal/index.css";
 @source "../ui/skins";
 @source "./flat-showcase.tsx";

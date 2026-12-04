@@ -25,12 +25,12 @@ description: 网格布局的按钮组件，icon 与 children 各占一格
 
 ## 变体
 
-从左到右依次是默认（primary）、outlined、text 与 danger。
+从左到右依次是默认（primary）、outlined、text 与 destructive。
 
 <ComponentPreview name="button-variants" />
 
 - primary 给有优先级的动作（提交、确认）。
-- danger 只标高风险操作。
+- destructive 只标高风险操作。
 - outline 独立使用——topbar、sidebar 等独立位置。
 - text 与文字同行使用：同一父容器内兄弟内容是文字（表格行内操作、分页导航器）就用 text。
 - 跨组件默认用法见技能内 usage.md（[原文直链](https://litefy.top/r/packages/cli/skill/usage.md)）。
@@ -39,7 +39,7 @@ description: 网格布局的按钮组件，icon 与 children 各占一格
 
 原生 `disabled` 或 `aria-disabled` 切换为独立禁用类串。
 
-类串含 `bg-disabled`、`text-disabled-fg`、`shadow-frame-disabled` 与 `cursor-not-allowed`。
+类串含 `bg-disabled`、`text-disabled-foreground`、`shadow-frame-disabled` 与 `cursor-not-allowed`。
 
 text 变体保留透明背景，不叠加灰度滤镜。
 
@@ -82,6 +82,6 @@ text 变体保留透明背景，不叠加灰度滤镜。
 | Attribute | Description |
 | --- | --- |
 | `[data-variant]` | 位于按钮上——`outline` 取描边外观，`text` 取无背景色无框的行内外观；不写就是 primary |
-| `[data-danger]` | 位于按钮上——危险动作用；块状变体换危险背景色，text 变体只换语义前景色（红字 + danger 焦点环，仍无背景） |
+| `[data-destructive]` | 位于按钮上——危险动作用；块状变体换危险背景色，text 变体只换语义前景色（红字 + destructive 焦点环，仍无背景） |
 | `[data-pure-icon]` | 位于按钮上——不传 `children` 时存在；方盒（44×44、零内距）由 `pure-icon` utility 作答，`Button` 自动补挂该类，其余穿戴者直写该类 |
 | `[data-status]` | 位于按钮上——配置 `status` 时存在，布局切换为网格 |

@@ -17,4 +17,4 @@
 - 打开时高亮停在当前选中项，否则首项；无选项时为 null
 - 槽位：`classNames.panel/label/option/value/chevron/empty`；`styles.panel`；`label` 指面板组眉
 - 图标通道：`chevronNode` 覆盖触发钮尾部 chevron（缺省 `ChevronDown`，契约见 ui/components.md）
-- 禁用遵循 `ui/schemes.md` 第 8 条：`open = !disabled && openState`，trigger 原生 disabled，setOpen、commit 与键盘处理均由 JS 阻断；皮肤按 default/cell 外观完整替换 trigger 正常类串并显式禁用色与 `cursor-not-allowed`
+- 禁用遵循 `ui/schemes.md`「皮肤行为契约」第 1 条：`open = !disabled && openState`，trigger 原生 disabled，setOpen、commit 与键盘处理均由 JS 阻断；皮肤按 default/cell 外观完整替换 trigger 正常类串并显式禁用色与 `cursor-not-allowed`

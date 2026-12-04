@@ -23,4 +23,4 @@ description: 写或改任何组件皮肤、交互结构、表单件、站点页�
 
 # 最小示例
 
-按钮皮肤一条过：命中区 `min-h-control`（44），图标内容随控件文字（`[&_svg]:size-[1em]`），环由方案 `focus-visible:focus-ring`，危险态用 `data-danger` 捕危险环，纯图标件补 `aria-label` 且可见文字要进名字——正本在 `app/ui/skins/button.tsx`。
+按钮皮肤一条过：命中区 `min-h-control`（44），图标内容随控件文字（`[&_svg]:size-[1em]`），环由方案 `focus-visible:focus-ring`，危险态用 `data-destructive` 捕危险环，纯图标件补 `aria-label` 且可见文字要进名字——正本在 `app/ui/skins/button.tsx`。

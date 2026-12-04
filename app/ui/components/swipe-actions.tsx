@@ -51,7 +51,7 @@ export interface SwipeActionsProps extends React.ComponentProps<"div"> {
     info?: SwipeActionConfig;
     success?: SwipeActionConfig;
     warning?: SwipeActionConfig;
-    danger?: SwipeActionConfig;
+    destructive?: SwipeActionConfig;
     direction?: "left" | "right";
     height?: number;
     actionWidth?: number;
@@ -83,7 +83,7 @@ type Grip = {
     touch: boolean;
 };
 
-export function SwipeActions({ primary, info, success, warning, danger, direction = "left", height = 64, actionWidth = 80, snapBounce = 0.2, resistance = 0.55, collapseMs = 200, commitAt = 0.6, fullSwipe = true, disabled = false, enter = false, open: openProp, onOpenChange, onAction, onCommit, closeOnAction = true, haptic = true, label = "List item", toggleLabel, className, style, children, classNames, onKeyDown, ref: consumerRef, ...props }: SwipeActionsProps) {
+export function SwipeActions({ primary, info, success, warning, destructive, direction = "left", height = 64, actionWidth = 80, snapBounce = 0.2, resistance = 0.55, collapseMs = 200, commitAt = 0.6, fullSwipe = true, disabled = false, enter = false, open: openProp, onOpenChange, onAction, onCommit, closeOnAction = true, haptic = true, label = "List item", toggleLabel, className, style, children, classNames, onKeyDown, ref: consumerRef, ...props }: SwipeActionsProps) {
     const { reduced } = useMotionPreference();
     const s = direction === "left" ? -1 : 1;
     const A = actionWidth;
@@ -93,7 +93,7 @@ export function SwipeActions({ primary, info, success, warning, danger, directio
         { tone: "success", action: success },
         { tone: "warning", action: warning },
     ].filter((slot): slot is { tone: SwipeActionTone; action: SwipeActionConfig } => !!slot.action);
-    const n = secondarySlots.length + (danger ? 1 : 0);
+    const n = secondarySlots.length + (destructive ? 1 : 0);
     const D = n * A;
     const c = clamp(resistance, 0.05, 1);
     const [openState, setOpenState] = React.useState(false);
@@ -123,7 +123,7 @@ export function SwipeActions({ primary, info, success, warning, danger, directio
 
     const exposedOf = () => s * x.current;
     const commitPoint = () => Math.max(commitAt * w.current, D + A / 2);
-    const canCommit = () => fullSwipe && !!danger && commitPoint() <= w.current;
+    const canCommit = () => fullSwipe && !!destructive && commitPoint() <= w.current;
     const setRefs = (el: HTMLDivElement | null) => {
         rootRef.current = el;
         if (typeof consumerRef === "function")
@@ -224,8 +224,8 @@ export function SwipeActions({ primary, info, success, warning, danger, directio
         if ((spread.current === 1) === on)
             return;
         animate("spread", setSpreadValue, () => spread.current, on ? 1 : 0, { duration: 0.3 }, true);
-        if (on && danger) {
-            setSay(`Release to ${danger.label}`);
+        if (on && destructive) {
+            setSay(`Release to ${destructive.label}`);
             if (haptic && grip.current?.touch)
                 navigator.vibrate?.(8);
         }
@@ -239,7 +239,7 @@ export function SwipeActions({ primary, info, success, warning, danger, directio
     };
     const commit = (action: SwipeActionConfig, viaKey: boolean, v = 0) => {
         if (disabled) return;
-        const leap = action === danger;
+        const leap = action === destructive;
         const fold = () => {
             setPhase("collapsing");
             foldTimer.current = setTimeout(() => {
@@ -274,7 +274,7 @@ export function SwipeActions({ primary, info, success, warning, danger, directio
         w.current = el.offsetWidth || w.current;
         if (process.env.NODE_ENV !== "production" && !warnedOverflow && n > 0 && n * A > w.current) {
             warnedOverflow = true;
-            console.warn("[swipe-actions] drawer width (" + n + " × " + A + "px) exceeds the row width (" + w.current + "px) — trailing actions can never be revealed. Keep at most five semantic actions (primary/info/success/warning/danger).");
+            console.warn("[swipe-actions] drawer width (" + n + " × " + A + "px) exceeds the row width (" + w.current + "px) — trailing actions can never be revealed. Keep at most five semantic actions (primary/info/success/warning/destructive).");
         }
         const observer = new ResizeObserver((entries) => {
             const width = entries[0]?.contentRect.width;
@@ -424,8 +424,8 @@ export function SwipeActions({ primary, info, success, warning, danger, directio
             }
             return;
         }
-        if (danger && canCommit() && ex >= commitPoint()) {
-            commit(danger, false, v);
+        if (destructive && canCommit() && ex >= commitPoint()) {
+            commit(destructive, false, v);
             return;
         }
         const target = Math.abs(v) >= FLICK ? (v > 0 ? D : 0) : ex + project(v) > D / 2 ? D : 0;
@@ -444,7 +444,7 @@ export function SwipeActions({ primary, info, success, warning, danger, directio
         if (disabled || phase !== "idle")
             return;
         onAction?.(action);
-        if (action === danger || action.dismiss) {
+        if (action === destructive || action.dismiss) {
             commit(action, e.detail === 0);
             return;
         }
@@ -486,9 +486,9 @@ export function SwipeActions({ primary, info, success, warning, danger, directio
             e.preventDefault();
             closeNow();
         }
-        else if ((e.key === "Delete" || e.key === "Backspace") && open && danger && canCommit()) {
+        else if ((e.key === "Delete" || e.key === "Backspace") && open && destructive && canCommit()) {
             e.preventDefault();
-            commit(danger, true);
+            commit(destructive, true);
         }
     };
     const onToggleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -517,11 +517,11 @@ export function SwipeActions({ primary, info, success, warning, danger, directio
                 <span>{action.label}</span>
               </span>
             </button>))}
-          {danger ? (<div ref={blockRef} className={classNames?.block}>
-              <button ref={glyphRef} type="button" disabled={disabled} data-tone="danger" className={classNames?.commit} onClick={(e) => act(danger, e)}>
+          {destructive ? (<div ref={blockRef} className={classNames?.block}>
+              <button ref={glyphRef} type="button" disabled={disabled} data-tone="destructive" className={classNames?.commit} onClick={(e) => act(destructive, e)}>
                 <span className={classNames?.actionContent}>
-                  {danger.icon ? <span aria-hidden="true">{danger.icon}</span> : null}
-                  <span>{danger.label}</span>
+                  {destructive.icon ? <span aria-hidden="true">{destructive.icon}</span> : null}
+                  <span>{destructive.label}</span>
                 </span>
               </button>
             </div>) : null}

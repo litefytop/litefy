@@ -9,19 +9,19 @@ const toggleClasses = cn(
   toggleLayoutClasses,
   "cursor-pointer",
   "text-sm control-label text-foreground motion-frame",
-  "aria-pressed:bg-primary aria-pressed:text-primary-fg",
+  "aria-pressed:bg-primary aria-pressed:text-primary-foreground",
 );
 
 const toggleDisabledClasses = cn(
   toggleLayoutClasses,
-  "cursor-not-allowed text-disabled-fg",
+  "cursor-not-allowed text-disabled-foreground",
 );
 
 const toggleClassesByState = (disabled: boolean | undefined) =>
   disabled ? toggleDisabledClasses : toggleClasses;
 
 const groupClasses =
-  "grid w-full grid-flow-col auto-cols-fr overflow-hidden rounded-pill border-hair border-border bg-accent text-accent-fg select-none text-nowrap";
+  "grid w-full grid-flow-col auto-cols-fr overflow-hidden rounded-pill border-hair border-border bg-background text-foreground select-none text-nowrap";
 
 const itemLayoutClasses =
   "flex min-h-control min-w-control items-center justify-center gap-x-2 " +
@@ -30,12 +30,12 @@ const itemLayoutClasses =
 
 const groupItemClasses = cn(
   itemLayoutClasses,
-  "cursor-pointer text-foreground hover:bg-hover hover:text-hover-fg " +
-    "active:crush aria-pressed:bg-primary aria-pressed:text-primary-fg aria-pressed:hover:bg-primary-hover",
+  "cursor-pointer text-foreground hover:bg-accent hover:text-accent-foreground " +
+    "active:crush aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary-hover",
 );
 const groupItemDisabledClasses = cn(
   itemLayoutClasses,
-  "cursor-not-allowed bg-disabled text-disabled-fg",
+  "cursor-not-allowed bg-disabled text-disabled-foreground",
 );
 const groupItemClassesByState = (disabled: boolean) =>
   disabled ? groupItemDisabledClasses : groupItemClasses;

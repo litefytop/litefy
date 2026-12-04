@@ -1,4 +1,4 @@
-﻿import { LatticeLoader as LatticeLoaderHeadless } from "@/ui";
+import { LatticeLoader as LatticeLoaderHeadless } from "@/ui";
 import type { LatticeLoaderProps } from "@/ui";
 import { cn, mergeSlots } from "../utils/cn";
 
@@ -10,7 +10,7 @@ const latticeClasses = "relative inline-grid gap-1";
 export const latticeLoaderRootClasses = rootClasses;
 
 const cellClasses = cn(
-  "size-1.5 rounded-pill bg-surface transition-colors duration-sm",
+  "size-1.5 rounded-pill bg-muted transition-colors duration-sm",
   "group-data-[shape=square]/lattice:rounded-none",
   "motion-safe:group-data-[status=working]/lattice:animate-lattice",
   "group-data-[status=done]/lattice:bg-background group-data-[status=error]/lattice:bg-background",
@@ -26,7 +26,7 @@ const markStatusShowClasses =
 
 const markClasses = cn(
   markBaseClasses,
-  "data-[status=error]:text-danger-independent",
+  "data-[status=error]:text-destructive-independent",
   markStatusShowClasses,
 );
 

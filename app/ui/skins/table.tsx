@@ -8,7 +8,7 @@ const rootClasses = "w-full min-w-0";
 
 const frameClasses =
   "@container overflow-x-auto overflow-y-hidden " +
-  "border-frame border-border bg-accent text-accent-fg shadow-surface";
+  "border-frame border-border bg-background text-foreground shadow-surface";
 
 const headClasses = "overflow-hidden";
 
@@ -18,12 +18,12 @@ const bodyClasses =
 const baseClasses = "m-0 w-full border-collapse text-sm leading-5 tabular-nums";
 
 const headRowClasses =
-  "border-b-hair border-border bg-surface text-surface-fg";
+  "border-b-hair border-border bg-muted text-muted-foreground";
 
 const headCellSortClasses =
   "data-sortable:cursor-pointer data-sortable:select-none " +
-  "data-sortable:hover:bg-hover data-sortable:hover:text-hover-fg " +
-  "data-drag-over:bg-hover data-drag-over:text-hover-fg";
+  "data-sortable:hover:bg-accent data-sortable:hover:text-accent-foreground " +
+  "data-drag-over:bg-accent data-drag-over:text-accent-foreground";
 
 const headCellClasses = cn(
   "h-control border-0 px-3 text-left text-sm/5 control-label",
@@ -41,10 +41,10 @@ const dragHandleClasses =
   "focus-visible:focus-ring [&_svg]:size-3.5";
 
 const rowClasses =
-  "group/table border-b-hair border-border last:border-b-0 text-foreground hover:bg-hover hover:text-hover-fg " +
+  "group/table border-b-hair border-border last:border-b-0 text-foreground hover:bg-accent hover:text-accent-foreground " +
   "data-[selectable]:cursor-pointer " +
-  "data-[zebra=odd]:bg-surface data-[zebra=odd]:text-surface-fg " +
-  "hover:data-[zebra=odd]:bg-hover hover:data-[zebra=odd]:text-hover-fg";
+  "data-[zebra=odd]:bg-muted data-[zebra=odd]:text-muted-foreground " +
+  "hover:data-[zebra=odd]:bg-accent hover:data-[zebra=odd]:text-accent-foreground";
 
 const cellClasses =
   "h-control border-0 px-3 text-left align-middle break-words " +

@@ -89,7 +89,7 @@ void main() {
 }
 `;
 
-const COLOR_TOKENS = ["--surface", "--primary", "--primary-hover", "--info", "--hover"] as const;
+const COLOR_TOKENS = ["--muted", "--primary", "--primary-hover", "--info", "--accent"] as const;
 
 function compileShader(gl: WebGLRenderingContext, type: number, source: string) {
   const shader = gl.createShader(type);
@@ -299,7 +299,7 @@ export function ShaderBackground({ speed = 0.12, strength = 0.25, className }: S
   }, [reduced]);
 
   if (failed) {
-    return <div aria-hidden="true" className={cn("size-full bg-surface", className)} />;
+    return <div aria-hidden="true" className={cn("size-full bg-muted", className)} />;
   }
   return <div ref={containerRef} aria-hidden="true" className={cn("pointer-events-none size-full", className)} />;
 }

@@ -2,18 +2,18 @@
   color-scheme: light;
   --litefy-scheme: "flat-minimal";
 
-  --paper-surface: #ffffff;
-  --paper-ink: #000000;
+  --paper-surface: #fafafa;
+  --paper-ink: #0a0a0a;
 
   /* Fill lane (blueprint rule 4) — pure-colour scheme: every role answers none,
      so the isomorphic bg-* utilities render exactly like no fill. */
   --fill-background: none;
-  --fill-surface: none;
+  --fill-muted: none;
   --fill-primary: none;
   --fill-primary-hover: none;
-  --fill-hover: none;
-  --fill-danger: none;
-  --fill-danger-hover: none;
+  --fill-accent: none;
+  --fill-destructive: none;
+  --fill-destructive-hover: none;
   --fill-info: none;
   --fill-info-hover: none;
   --fill-success: none;
@@ -25,22 +25,29 @@
 
   --background: oklch(97.7% 0.009 236);
   --foreground: oklch(17.5% 0.032 243);
-  --surface: oklch(95.1% 0.018 236);
-  --surface-fg: oklch(29.4% 0.066 243.157);
-  --disabled: oklch(92.2% 0 none); /* 禁用档固定中性灰 200 档，不随 surface 走 */
-  --disabled-fg: oklch(43.9% 0.066 243.157);
-  --accent: oklch(100% 0 0);
-  --accent-fg: var(--foreground);
-  --hover: oklch(82.8% 0.09 240.876); /* derived: brand default day hue */
-  --hover-fg: oklch(29.4% 0.066 243.157);
+  --muted: oklch(95.1% 0.018 236);
+  --muted-foreground: oklch(29.4% 0.066 243.157);
+  --disabled: oklch(92.2% 0 none); /* 禁用档固定中性灰 200 档，不随 muted 走 */
+  --disabled-foreground: oklch(43.9% 0.066 243.157);
+  --accent: oklch(82.8% 0.09 240.876); /* derived: brand default day hue */
+  --accent-foreground: oklch(29.4% 0.066 243.157);
   --border: color-mix(in oklab, var(--foreground) 14%, transparent);
 
+  /* shadcn-aligned alias slots (schemes.md target state 2026-12-04 rule 2) */
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --input: var(--border);
+
   --primary: oklch(39.1% 0.09 240.876);
-  --primary-fg: oklch(99.2% 0.005 236);
+  --primary-foreground: oklch(99.2% 0.005 236);
   --primary-hover: oklch(37.9% 0.078 243.435);
+  --ring: var(--primary);
+
   --focus-outline: 2px solid var(--primary);
   --focus-offset: 2px;
-  --focus-outline-danger: 2px solid var(--danger-fg);
+  --focus-outline-destructive: 2px solid var(--destructive-foreground);
   --focus-glow: none;
   --focus-glow-inset: none;
   --press-filter: brightness(0.95);
@@ -55,41 +62,48 @@
   --shadow-frame: none;
   --shadow-frame-hover: none;
   --shadow-frame-focus: none;
-  --shadow-frame-focus-danger: none;
+  --shadow-frame-focus-destructive: none;
   --shadow-frame-active: none;
   --shadow-frame-disabled: none;
   --shadow-block: none;
   --shadow-block-hover: none;
   --shadow-surface: none;
   --shadow-checked: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
-  --shadow-unchecked: 0 0 0 2px var(--background), 0 0 0 4px var(--surface-fg);
+  --shadow-unchecked: 0 0 0 2px var(--background), 0 0 0 4px var(--muted-foreground);
   --radius-field-inner: max(0px, calc(var(--radius-md) - var(--border-width-frame)));
   --stroke-cap: butt;
   --stroke-join: miter;
 
-  --danger-fg: oklch(39.6% 0.141 25.723);
-  --danger: oklch(80.8% 0.114 19.571);
-  --danger-hover: oklch(88.5% 0.062 18.334);
-  --info-fg: oklch(37.9% 0.146 265.522);
+  --destructive-foreground: oklch(39.6% 0.141 25.723);
+  --destructive: oklch(80.8% 0.114 19.571);
+  --destructive-hover: oklch(88.5% 0.062 18.334);
+  --info-foreground: oklch(37.9% 0.146 265.522);
   --info: oklch(80.9% 0.105 251.813);
   --info-hover: oklch(88.2% 0.059 254.128);
-  --success-fg: oklch(39.3% 0.095 152.535);
+  --success-foreground: oklch(39.3% 0.095 152.535);
   --success: oklch(87.1% 0.15 154.449);
   --success-hover: oklch(92.5% 0.084 155.995);
-  --warning-fg: oklch(42.1% 0.095 57.708);
+  --warning-foreground: oklch(42.1% 0.095 57.708);
   --warning: oklch(90.5% 0.182 98.111);
   --warning-hover: oklch(94.5% 0.129 101.54);
 
-  --text-danger-independent: var(--danger-fg);
-  --text-info-independent: var(--info-fg);
-  --text-success-independent: var(--success-fg);
-  --text-warning-independent: var(--warning-fg);
+  --text-destructive-independent: var(--destructive-foreground);
+  --text-info-independent: var(--info-foreground);
+  --text-success-independent: var(--success-foreground);
+  --text-warning-independent: var(--warning-foreground);
 
   --pad-block: 3rem;
 
   --duration-sm: 120ms;
   --duration-md: 240ms;
   --duration-lg: 480ms;
+
+
+  /* Substrate answer slots — shared utilities read these. */
+  --typo-title-weight: var(--font-weight-strong);
+  --typo-section-weight: var(--font-weight-semibold);
+  --typo-title-tracking: var(--tracking-tight);
+  --scrollbar-size: 6px;
 }
 
 @media (min-width: 48rem) {
@@ -109,31 +123,29 @@
 
   --background: oklch(21.5% 0.04 243);
   --foreground: oklch(96% 0.012 236);
-  --surface: oklch(16.5% 0.03 243);
-  --surface-fg: oklch(90.1% 0.058 230.902);
+  --muted: oklch(16.5% 0.03 243);
+  --muted-foreground: oklch(90.1% 0.058 230.902);
   --disabled: oklch(26.9% 0 none); /* 禁用档固定中性灰 800 档 */
-  --disabled-fg: oklch(70.8% 0.058 230.902);
-  --accent: oklch(29.4% 0.066 243.157);
-  --accent-fg: var(--foreground);
-  --hover: oklch(37.9% 0.078 237.323); /* derived: brand default night hue */
-  --hover-fg: oklch(90.1% 0.058 230.902);
+  --disabled-foreground: oklch(70.8% 0.058 230.902);
+  --accent: oklch(37.9% 0.078 237.323); /* derived: brand default night hue */
+  --accent-foreground: oklch(90.1% 0.058 230.902);
   --border: color-mix(in oklab, var(--foreground) 14%, transparent);
 
   /* Dark-mode brand inversion (design.md Colors §4): deep sky on the navy canvas
      drops under the 3:1 non-text floor, so the brand reads bright sky + dark ink. */
   --primary: oklch(68.5% 0.169 237.323);
-  --primary-fg: oklch(16.5% 0.03 243);
+  --primary-foreground: oklch(16.5% 0.03 243);
   --primary-hover: oklch(74.6% 0.16 232.661);
-  --focus-outline-danger: 2px solid var(--danger);
+  --focus-outline-destructive: 2px solid var(--destructive);
 
-  --text-danger-independent: var(--danger-hover);
+  --text-destructive-independent: var(--destructive-hover);
   --text-info-independent: var(--info-hover);
   --text-success-independent: var(--success-hover);
   --text-warning-independent: var(--warning-hover);
 }
 
 /* Runtime brand ramp (blueprint rule 5). Tiers answer --primary /
-   --primary-hover only; --primary-fg stays single-sourced above. Day: primary
+   --primary-hover only; --primary-foreground stays single-sourced above. Day: primary
    reuses the minimal day stop, hover deepens by oklch L×0.82 (the 800 stops
    fall short of the ≥0.06 deepening lane). Night: the minimal dark pair
    verbatim — a lightening hover, same direction as this scheme's own default.
@@ -143,235 +155,188 @@
 [data-brand="default"] {
   --primary: oklch(39.1% 0.09 240.876);
   --primary-hover: oklch(37.9% 0.078 243.435);
-  --hover: oklch(82.8% 0.09 240.876);
+  --accent: oklch(82.8% 0.09 240.876);
 }
 
 .dark [data-brand="default"],
 .dark[data-brand="default"] {
   --primary: oklch(68.5% 0.169 237.323);
   --primary-hover: oklch(74.6% 0.16 232.661);
-  --hover: oklch(37.9% 0.078 237.323);
+  --accent: oklch(37.9% 0.078 237.323);
 }
 
 [data-brand="amber"] {
   --primary: oklch(55.5% 0.163 48.998);
   --primary-hover: oklch(45.5% 0.163 48.998);
-  --hover: oklch(82.8% 0.09 48.998);
+  --accent: oklch(82.8% 0.09 48.998);
 }
 
 .dark [data-brand="amber"],
 .dark[data-brand="amber"] {
   --primary: oklch(76.9% 0.188 70.08);
   --primary-hover: oklch(82.8% 0.189 84.429);
-  --hover: oklch(37.9% 0.078 70.08);
+  --accent: oklch(37.9% 0.078 70.08);
 }
 
 [data-brand="cyan"] {
   --primary: oklch(49.7% 0.105 223.128);
   --primary-hover: oklch(40.8% 0.105 223.128);
-  --hover: oklch(82.8% 0.09 223.128);
+  --accent: oklch(82.8% 0.09 223.128);
 }
 
 .dark [data-brand="cyan"],
 .dark[data-brand="cyan"] {
   --primary: oklch(71.5% 0.143 215.221);
   --primary-hover: oklch(78.9% 0.154 211.53);
-  --hover: oklch(37.9% 0.078 215.221);
+  --accent: oklch(37.9% 0.078 215.221);
 }
 
 [data-brand="emerald"] {
   --primary: oklch(50.8% 0.118 165.612);
   --primary-hover: oklch(41.7% 0.118 165.612);
-  --hover: oklch(82.8% 0.09 165.612);
+  --accent: oklch(82.8% 0.09 165.612);
 }
 
 .dark [data-brand="emerald"],
 .dark[data-brand="emerald"] {
   --primary: oklch(76.5% 0.177 163.223);
   --primary-hover: oklch(84.5% 0.143 164.978);
-  --hover: oklch(37.9% 0.078 163.223);
+  --accent: oklch(37.9% 0.078 163.223);
 }
 
 [data-brand="fuchsia"] {
   --primary: oklch(50.6% 0.253 323.949);
   --primary-hover: oklch(41.5% 0.253 323.949);
-  --hover: oklch(82.8% 0.09 323.949);
+  --accent: oklch(82.8% 0.09 323.949);
 }
 
 .dark [data-brand="fuchsia"],
 .dark[data-brand="fuchsia"] {
   --primary: oklch(74% 0.238 322.16);
   --primary-hover: oklch(83.3% 0.145 321.434);
-  --hover: oklch(37.9% 0.078 322.16);
+  --accent: oklch(37.9% 0.078 322.16);
 }
 
 [data-brand="indigo"] {
   --primary: oklch(45.8% 0.262 276.966);
   --primary-hover: oklch(37.6% 0.262 276.966);
-  --hover: oklch(82.8% 0.09 276.966);
+  --accent: oklch(82.8% 0.09 276.966);
 }
 
 .dark [data-brand="indigo"],
 .dark[data-brand="indigo"] {
   --primary: oklch(78.5% 0.115 274.713);
   --primary-hover: oklch(87% 0.065 274.039);
-  --hover: oklch(37.9% 0.078 274.713);
+  --accent: oklch(37.9% 0.078 274.713);
 }
 
 [data-brand="lime"] {
   --primary: oklch(53.2% 0.157 131.589);
   --primary-hover: oklch(43.6% 0.157 131.589);
-  --hover: oklch(82.8% 0.09 131.589);
+  --accent: oklch(82.8% 0.09 131.589);
 }
 
 .dark [data-brand="lime"],
 .dark[data-brand="lime"] {
   --primary: oklch(76.8% 0.233 130.85);
   --primary-hover: oklch(84.1% 0.238 128.85);
-  --hover: oklch(37.9% 0.078 130.85);
+  --accent: oklch(37.9% 0.078 130.85);
 }
 
 [data-brand="orange"] {
   --primary: oklch(52% 0.222 41.116);
   --primary-hover: oklch(42.6% 0.222 41.116);
-  --hover: oklch(82.8% 0.09 41.116);
+  --accent: oklch(82.8% 0.09 41.116);
 }
 
 .dark [data-brand="orange"],
 .dark[data-brand="orange"] {
   --primary: oklch(70.5% 0.213 47.604);
   --primary-hover: oklch(75% 0.183 55.934);
-  --hover: oklch(37.9% 0.078 47.604);
+  --accent: oklch(37.9% 0.078 47.604);
 }
 
 [data-brand="pink"] {
   --primary: oklch(52.5% 0.223 3.958);
   --primary-hover: oklch(43.1% 0.223 3.958);
-  --hover: oklch(82.8% 0.09 3.958);
+  --accent: oklch(82.8% 0.09 3.958);
 }
 
 .dark [data-brand="pink"],
 .dark[data-brand="pink"] {
   --primary: oklch(71.8% 0.202 349.761);
   --primary-hover: oklch(82.3% 0.12 346.018);
-  --hover: oklch(37.9% 0.078 349.761);
+  --accent: oklch(37.9% 0.078 349.761);
 }
 
 [data-brand="purple"] {
   --primary: oklch(47.5% 0.288 302.321);
   --primary-hover: oklch(39% 0.288 302.321);
-  --hover: oklch(82.8% 0.09 302.321);
+  --accent: oklch(82.8% 0.09 302.321);
 }
 
 .dark [data-brand="purple"],
 .dark[data-brand="purple"] {
   --primary: oklch(71.4% 0.203 305.504);
   --primary-hover: oklch(82.7% 0.119 306.383);
-  --hover: oklch(37.9% 0.078 305.504);
+  --accent: oklch(37.9% 0.078 305.504);
 }
 
 [data-brand="rose"] {
   --primary: oklch(51.4% 0.222 16.935);
   --primary-hover: oklch(42.2% 0.222 16.935);
-  --hover: oklch(82.8% 0.09 16.935);
+  --accent: oklch(82.8% 0.09 16.935);
 }
 
 .dark [data-brand="rose"],
 .dark[data-brand="rose"] {
   --primary: oklch(71.2% 0.194 13.428);
   --primary-hover: oklch(81% 0.117 11.638);
-  --hover: oklch(37.9% 0.078 13.428);
+  --accent: oklch(37.9% 0.078 13.428);
 }
 
 [data-brand="sky"] {
   --primary: oklch(48.8% 0.134 242.749);
   --primary-hover: oklch(40% 0.134 242.749);
-  --hover: oklch(82.8% 0.09 242.749);
+  --accent: oklch(82.8% 0.09 242.749);
 }
 
 .dark [data-brand="sky"],
 .dark[data-brand="sky"] {
   --primary: oklch(74.6% 0.16 232.661);
   --primary-hover: oklch(82.8% 0.111 230.318);
-  --hover: oklch(37.9% 0.078 232.661);
+  --accent: oklch(37.9% 0.078 232.661);
 }
 
 [data-brand="teal"] {
   --primary: oklch(51.1% 0.096 186.391);
   --primary-hover: oklch(41.9% 0.096 186.391);
-  --hover: oklch(82.8% 0.09 186.391);
+  --accent: oklch(82.8% 0.09 186.391);
 }
 
 .dark [data-brand="teal"],
 .dark[data-brand="teal"] {
   --primary: oklch(70.4% 0.14 182.503);
   --primary-hover: oklch(77.7% 0.152 181.912);
-  --hover: oklch(37.9% 0.078 182.503);
+  --accent: oklch(37.9% 0.078 182.503);
 }
 
 [data-brand="violet"] {
   --primary: oklch(54.1% 0.281 293.009);
   --primary-hover: oklch(44.4% 0.281 293.009);
-  --hover: oklch(82.8% 0.09 293.009);
+  --accent: oklch(82.8% 0.09 293.009);
 }
 
 .dark [data-brand="violet"],
 .dark[data-brand="violet"] {
   --primary: oklch(70.2% 0.183 293.541);
   --primary-hover: oklch(81.1% 0.111 293.571);
-  --hover: oklch(37.9% 0.078 293.541);
+  --accent: oklch(37.9% 0.078 293.541);
 }
 
-@custom-variant dark (&:where(.dark, .dark *));
-@custom-variant upcoming (&[data-state="upcoming"]);
-@custom-variant quiet (&:is([data-variant="outline"], [data-variant="trigger"], [aria-haspopup]));
-@custom-variant plain (&:is([data-variant="text"]));
-
-@custom-variant borderless (&:where([data-border="none"]));
-@custom-variant bordered (&:where([data-border="solid"]));
-
-@custom-variant motion-safe {
-  @media (prefers-reduced-motion: no-preference) {
-    @slot;
-  }
-  &:where(:root[data-motion="full"] *) {
-    @slot;
-  }
-}
-
+/* ③ Theme presets — design values only. Colour mapping, variants, role
+   utilities and the reading-scope base contract live in ../base.css. */
 @theme {
-  --color-*: initial;
-
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
-  --color-surface-fg: var(--surface-fg);
-  --color-disabled: var(--disabled);
-  --color-disabled-fg: var(--disabled-fg);
-  --color-accent: var(--accent);
-  --color-accent-fg: var(--accent-fg);
-  --color-hover: var(--hover);
-  --color-hover-fg: var(--hover-fg);
-  --color-border: var(--border);
-  --color-primary: var(--primary);
-  --color-primary-fg: var(--primary-fg);
-  --color-primary-hover: var(--primary-hover);
-  --color-danger: var(--danger);
-  --color-danger-fg: var(--danger-fg);
-  --color-danger-hover: var(--danger-hover);
-  --color-info: var(--info);
-  --color-info-fg: var(--info-fg);
-  --color-info-hover: var(--info-hover);
-  --color-success: var(--success);
-  --color-success-fg: var(--success-fg);
-  --color-success-hover: var(--success-hover);
-  --color-warning: var(--warning);
-  --color-warning-fg: var(--warning-fg);
-  --color-warning-hover: var(--warning-hover);
-  --color-danger-independent: var(--text-danger-independent);
-  --color-info-independent: var(--text-info-independent);
-  --color-success-independent: var(--text-success-independent);
-  --color-warning-independent: var(--text-warning-independent);
 
   --shadow-*: initial;
   --shadow-faint: none;
@@ -456,557 +421,18 @@
   --ease-frame: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@theme inline {
-  --animate-lattice: lattice-wave var(--lattice-loop, 1080ms) var(--ease-frame)
-    var(--lattice-cell-delay, 0ms) infinite;
-  --animate-swipe-hint: swipe-hint-nudge 5s var(--ease-frame) infinite;
-}
-
-@utility case-label {
-  text-transform: var(--text-transform-label);
-}
-
-@utility font-label {
-  font-family: var(--font-mono);
-  font-weight: var(--font-weight-strong);
-}
-
-@utility control-label {
-  font-family: var(--font-mono);
-  font-weight: var(--font-weight-strong);
-  letter-spacing: var(--tracking-label);
-  text-transform: var(--text-transform-label);
-}
-
-@utility control-text {
-  font-size: var(--text-label);
-  line-height: var(--leading-label);
-  font-family: var(--font-mono);
-  font-weight: var(--font-weight-strong);
-  letter-spacing: var(--tracking-label);
-  text-transform: var(--text-transform-label);
-}
-
-@utility group-seam {
-  & > *:not(:first-child):not(:last-child) {
-    border-radius: 0;
-  }
-  & > *:first-child:not(:last-child) {
-    border-start-end-radius: 0;
-    border-end-end-radius: 0;
-  }
-  & > *:last-child:not(:first-child) {
-    border-start-start-radius: 0;
-    border-end-start-radius: 0;
-  }
-}
-
-
-@utility field-label-float {
-  position: absolute;
-  inset-inline-start: calc(var(--spacing) * 3);
-  top: calc(var(--spacing) * 1);
-  z-index: 10;
-  transform-origin: left;
-  translate: 0 calc(var(--spacing) * 2);
-  font-size: var(--text-sm);
-  line-height: calc(var(--spacing) * 5);
-  color: var(--color-surface-fg);
-  transition-property: translate, scale;
-  transition-duration: var(--duration-sm);
-  transition-timing-function: var(--ease-frame);
-  &:has(~ input:focus),
-  &:has(~ input:not(:placeholder-shown)),
-  &:has(~ textarea:focus),
-  &:has(~ textarea:not(:placeholder-shown)) {
-    translate: 0 0;
-    scale: 75%;
-  }
-}
-
-@utility tree-item {
-  padding-inline-start: var(--litefy-indent);
-  --litefy-indent: calc(var(--spacing) * 4 + var(--spacing) * 2 * var(--litefy-depth, 0));
-  &::before {
-    position: absolute;
-    inset-block: calc(var(--spacing) * 2);
-    width: var(--spacing);
-    border-radius: var(--radius-pill);
-    background-color: transparent;
-    inset-inline-start: calc(var(--spacing) * 4 + var(--spacing) * 2 * var(--litefy-depth, 0) - var(--spacing) * 2);
-  }
-  &[data-active="true"] {
-    background-color: var(--color-hover);
-    color: var(--color-hover-fg);
-    &::before {
-      background-color: var(--color-primary);
-    }
-    &:hover {
-      background-color: var(--color-hover);
-    }
-  }
-}
-
-@utility card-plain {
-  &:is([data-variant="text"]) {
-    background-color: transparent;
-    border-color: transparent;
-    box-shadow: none;
-  }
-  &:is([data-variant="text"]):hover {
-    border-color: var(--color-border);
-  }
-}
-
-@utility drawer-static-motion {
-  &[data-static] {
-    transition-duration: var(--duration-md);
-    transition-timing-function: var(--ease-frame);
-  }
-  .group\/drawer[data-duration="sm"] &[data-static] {
-    transition-duration: var(--duration-sm) !important;
-  }
-  .group\/drawer[data-duration="lg"] &[data-static] {
-    transition-duration: var(--duration-lg) !important;
-  }
-}
-
-@utility field-invalid {
-  &:is([data-invalid="true"], [aria-invalid="true"]) {
-    border-color: var(--color-danger-independent);
-  }
-  &:is([data-invalid="true"], [aria-invalid="true"]):focus-within {
-    outline: var(--focus-outline-danger);
-    outline-offset: var(--focus-offset);
-    box-shadow: var(--shadow-frame-focus-danger);
-  }
-}
-
-@utility pure-icon {
-  &[data-pure-icon="true"] {
-    aspect-ratio: 1 / 1;
-    padding: 0;
-  }
-}
-
-@utility motion-frame {
-  transition-property: var(--transition-frame-properties);
-  transition-duration: var(--transition-duration-frame);
-  transition-timing-function: var(--ease-frame);
-}
-
-@utility lift {
-  translate: var(--translate-lift) var(--translate-lift);
-}
-
-@utility crush {
-  translate: var(--translate-crush) var(--translate-crush);
-  filter: var(--press-filter);
-}
-
-@utility press-frame {
-  @apply hover:lift hover:shadow-frame-hover active:crush active:shadow-frame-active;
-}
-
-@utility shadow-frame {
-  box-shadow: var(--shadow-frame);
-}
-
-@utility shadow-frame-hover {
-  box-shadow: var(--shadow-frame-hover);
-}
-
-@utility shadow-frame-active {
-  box-shadow: var(--shadow-frame-active);
-}
-
-@utility shadow-frame-disabled {
-  box-shadow: var(--shadow-frame-disabled);
-}
-
-@utility shadow-block {
-  box-shadow: var(--shadow-block);
-}
-
-@utility shadow-block-hover {
-  box-shadow: var(--shadow-block-hover);
-}
-
-@utility shadow-surface {
-  box-shadow: var(--shadow-surface);
-}
-
-@utility shadow-checked {
-  box-shadow: var(--shadow-checked);
-}
-
-@utility shadow-unchecked {
-  box-shadow: var(--shadow-unchecked);
-}
-
-@utility focus-ring {
-  outline: var(--focus-outline);
-  outline-offset: var(--focus-offset);
-  box-shadow: var(--shadow-frame-focus);
-}
-
-@utility focus-ring-danger {
-  outline: var(--focus-outline-danger);
-  outline-offset: var(--focus-offset);
-  box-shadow: var(--shadow-frame-focus-danger);
-}
-
-@utility focus-ring-inset {
-  outline: var(--focus-outline);
-  outline-offset: calc(-1 * var(--focus-offset));
-  box-shadow: var(--focus-glow-inset);
-}
-
-@utility thumb-hit {
-  &::after {
-    content: "";
-    position: absolute;
-    inset: calc(50% - var(--height-control) / 2);
-  }
-}
-
-@utility line-cap {
-  stroke-linecap: var(--stroke-cap);
-}
-
-@utility line-join {
-  stroke-linejoin: var(--stroke-join);
-}
-
-/* Typography lane (schemes/typography.md): single-hang characters. The reading
-   scope @apply-s these as-is — no extra rhythm. */
-@utility typo-h1 {
-  font-size: var(--text-h1);
-  font-weight: var(--font-weight-strong);
-  line-height: var(--leading-head);
-  letter-spacing: var(--tracking-tight);
-}
-
-@utility typo-h2 {
-  font-size: var(--text-h2);
-  font-weight: var(--font-weight-strong);
-  line-height: var(--leading-head);
-  letter-spacing: var(--tracking-tight);
-}
-
-@utility typo-h3 {
-  font-size: var(--text-h3);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--leading-head);
-}
-
-@utility typo-h4 {
-  font-size: var(--text-h4);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--leading-head);
-}
-
-@utility typo-h5 {
-  font-size: var(--text-h5);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--leading-head);
-}
-
-@utility typo-h6 {
-  font-size: var(--text-h6);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--leading-head);
-}
-
-@utility typo-headline {
-  font-size: var(--text-headline);
-  font-weight: var(--font-weight-strong);
-  line-height: var(--leading-headline);
-  letter-spacing: var(--tracking-headline);
-}
-
-@utility typo-overline {
-  font-size: var(--text-overline);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--leading-label);
-  letter-spacing: var(--tracking-overline);
-  text-transform: uppercase;
-}
-
-@utility typo-kicker {
-  font-size: var(--text-kicker);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--leading-headline);
-  letter-spacing: var(--tracking-overline);
-  text-transform: uppercase;
-}
-
-@utility typo-body {
-  font-size: var(--text-base);
-  line-height: var(--leading-body);
-  color: var(--foreground);
-}
-
-@utility typo-quote {
-  line-height: var(--leading-body);
-  color: var(--foreground);
-  border-inline-start: 2px solid var(--border);
-  padding-inline-start: 1rem;
-}
-
-@utility typo-list {
-  line-height: var(--leading-body);
-  padding-inline-start: 1.5rem;
-  &:is(ul) {
-    list-style-type: disc;
-  }
-  &:is(ol) {
-    list-style-type: decimal;
-  }
-}
-
-@utility typo-code {
-  margin: 0;
-  padding-inline: 0.375rem;
-  padding-block: 0.125rem;
-  border: 1px solid var(--border);
-  border-radius: 0px;
-  background-color: var(--surface);
-  color: var(--surface-fg);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-weight: var(--font-weight-medium);
-  font-variant-numeric: tabular-nums;
-  line-height: 1.25rem;
-}
-
-@utility typo-link {
-  color: var(--primary);
-  text-decoration-line: underline;
-  text-underline-offset: 2px;
-}
-
-/* Kbd keycap (schemes/kbd.md): single-hang keycap form. */
-@utility kbd {
-  display: inline-flex;
-  vertical-align: middle;
-  align-items: center;
-  justify-content: center;
-  height: calc(var(--spacing) * 5);
-  min-width: calc(var(--spacing) * 5);
-  padding-inline: calc(var(--spacing) * 2);
-  padding-block: 0;
-  border: var(--border-width-frame) solid var(--color-border);
-  border-radius: calc(var(--spacing) * 1);
-  background-color: var(--color-accent);
-  color: var(--color-accent-fg);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: var(--font-weight-strong);
-  line-height: calc(var(--spacing) * 4);
-  letter-spacing: var(--tracking-label);
-  box-shadow: var(--shadow-subtle);
-}
-
-@property --litefy-percent {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
-/* Isomorphic bg-* family (blueprint rule 4): solid token as background-color,
-   fill variable as background-image. Pure-colour scheme — every --fill-* answers
-   none, so these render exactly like the core-generated utilities. Variants
-   compose the same body, so every state paints the same (non-)fill. */
-@utility bg-background {
-  background-color: var(--color-background);
-  background-image: var(--fill-background, none);
-}
-
-@utility bg-disabled {
-  background-color: var(--color-disabled);
-  background-image: none;
-}
-
-@utility bg-surface {
-  background-color: var(--color-surface);
-  background-image: var(--fill-surface, none);
-}
-
-@utility bg-primary {
-  background-color: var(--color-primary);
-  background-image: var(--fill-primary, none);
-}
-
-@utility bg-primary-hover {
-  background-color: var(--color-primary-hover);
-  background-image: var(--fill-primary-hover, none);
-}
-
-@utility bg-primary-solid {
-  background-color: var(--color-primary);
-  background-image: none;
-}
-
-@utility bg-hover {
-  background-color: var(--color-hover);
-  background-image: var(--fill-hover, none);
-}
-
-@utility bg-danger {
-  background-color: var(--color-danger);
-  background-image: var(--fill-danger, none);
-}
-
-@utility bg-danger-hover {
-  background-color: var(--color-danger-hover);
-  background-image: var(--fill-danger-hover, none);
-}
-
-@utility bg-info {
-  background-color: var(--color-info);
-  background-image: var(--fill-info, none);
-}
-
-@utility bg-info-hover {
-  background-color: var(--color-info-hover);
-  background-image: var(--fill-info-hover, none);
-}
-
-@utility bg-success {
-  background-color: var(--color-success);
-  background-image: var(--fill-success, none);
-}
-
-@utility bg-success-hover {
-  background-color: var(--color-success-hover);
-  background-image: var(--fill-success-hover, none);
-}
-
-@utility bg-warning {
-  background-color: var(--color-warning);
-  background-image: var(--fill-warning, none);
-}
-
-@utility bg-warning-hover {
-  background-color: var(--color-warning-hover);
-  background-image: var(--fill-warning-hover, none);
-}
+/* ④ Signature patches — reduced motion, selection and this scheme's lattice
+   wave. Swipe-hint keyframes and print takeover are shared in base.css. */
 
 @layer base {
-  *,
-  ::before,
-  ::after,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--border);
-  }
-
-  html {
-    font-family: var(--font-sans);
-  }
-
-  /* Flat-minimal scrollbars: 全方案统一 6px 常显经典滚动条（webkit 强制经典）；
-     标准 scrollbar-* 只进 Firefox 车道，Chrome 下设标准属性会丢弃 webkit 定档。 */
-  *::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--border);
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--surface-fg);
-  }
-
-  ::-webkit-scrollbar-button {
-    display: none;
-    width: 0;
-    height: 0;
-  }
-
-  ::-webkit-scrollbar-corner {
-    background: transparent;
-  }
-
-  @-moz-document url-prefix("") {
-    * {
-      scrollbar-width: thin;
-      scrollbar-color: var(--border) transparent;
-    }
-  }
-
-  body {
-    background-color: var(--background);
-    color: var(--foreground);
-  }
-
-  @scope (.typography) to (.not-typography) {
-    h1 {
-      @apply typo-h1;
-    }
-
-    h2 {
-      @apply typo-h2;
-    }
-
-    h3 {
-      @apply typo-h3;
-    }
-
-    h4 {
-      @apply typo-h4;
-    }
-
-    h5 {
-      @apply typo-h5;
-    }
-
-    h6 {
-      @apply typo-h6;
-    }
-
-    p {
-      @apply typo-body;
-    }
-
-    ul,
-    ol {
-      @apply typo-list;
-    }
-
-    blockquote {
-      @apply typo-quote;
-    }
-
-    code {
-      @apply typo-code;
-    }
-
-    pre code {
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background-color: transparent;
-      font-size: inherit;
-      line-height: inherit;
-      color: inherit;
-    }
-
-    a {
-      @apply typo-link;
-    }
+  ::selection {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
   }
 }
 
-/* Unlayered: the duration tokens live in an unlayered :root block, so the
-   zeroing must sit outside @layer base to outrank them. */
+/* Reduced motion — unlayered: the duration tokens live in an unlayered :root
+   block, so zeroing must sit outside @layer base to outrank them. */
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion="full"]) {
     --duration-sm: 0ms;
@@ -1018,6 +444,7 @@
   :root:not([data-motion="full"]) *,
   :root:not([data-motion="full"]) *::before,
   :root:not([data-motion="full"]) *::after {
+    transition-duration: 1ms !important;
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
   }
@@ -1033,35 +460,14 @@
 :root[data-motion="reduce"] *,
 :root[data-motion="reduce"] *::before,
 :root[data-motion="reduce"] *::after {
+  transition-duration: 1ms !important;
   animation-duration: 1ms !important;
   animation-iteration-count: 1 !important;
 }
 
-@keyframes swipe-hint-nudge {
-  0%,
-  8% {
-    translate: 0 0;
-  }
-  20%,
-  30% {
-    translate: calc(var(--hint-nudge-x, -4px) / 2) 0;
-  }
-  50%,
-  58% {
-    translate: var(--hint-nudge-x, -4px) 0;
-  }
-  70%,
-  80% {
-    translate: calc(var(--hint-nudge-x, -4px) / 2) 0;
-  }
-  100% {
-    translate: 0 0;
-  }
-}
-
 @keyframes lattice-wave {
   0% {
-    background-color: var(--color-surface);
+    background-color: var(--color-muted);
   }
   12.5%,
   37.5% {
@@ -1069,12 +475,8 @@
   }
   50%,
   100% {
-    background-color: var(--color-surface);
+    background-color: var(--color-muted);
   }
 }
 
-@media print {
-  :root {
-    color-scheme: light;
-  }
-}
+/* ⑤ Runtime palette ramps and tokens stay above; no second component source. */

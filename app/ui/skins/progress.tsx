@@ -14,7 +14,7 @@ const trackClasses =
 
 const fillClasses =
   "h-full rounded-pill bg-primary " +
-  "group-data-[abort=true]:bg-danger group-data-[complete=true]:bg-success group-data-[paused=true]:bg-warning " +
+  "group-data-[abort=true]:bg-destructive group-data-[complete=true]:bg-success group-data-[paused=true]:bg-warning " +
   "transition-[width] duration-md ease-out";
 
 const valueClasses =

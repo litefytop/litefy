@@ -11,7 +11,7 @@ const segmentClasses =
 
 const tipClasses =
   "pointer-events-none absolute bottom-full left-1/2 mb-1.5 -translate-x-1/2 whitespace-nowrap rounded-md " +
-  "border-frame border-border bg-accent px-2 py-0.5 text-xs text-accent-fg " +
+  "border-frame border-border bg-background px-2 py-0.5 text-xs text-foreground " +
   "opacity-0 transition-opacity duration-sm group-hover/meter:opacity-100";
 
 const legendClasses = "flex flex-wrap gap-x-4 gap-y-1 text-xs text-foreground";

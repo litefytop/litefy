@@ -1,11 +1,4 @@
 export default {
-  accordion: {
-    name: "Accordion",
-    displayName: {
-      en: "Accordion",
-      zh: "手风琴",
-    },
-  },
   "animated-content": {
     name: "AnimatedContent",
     displayName: {
@@ -123,6 +116,13 @@ export default {
     displayName: {
       en: "Collapse",
       zh: "折叠面板",
+    },
+  },
+  "collapse-group": {
+    name: "Collapse Group",
+    displayName: {
+      en: "Collapse Group",
+      zh: "折叠面板组",
     },
   },
   combobox: {

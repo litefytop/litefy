@@ -35,7 +35,7 @@ The dialog's own header row (title plus built-in ESC button) is hidden — `plac
 | --- | --- | --- |
 | `items` | `(CommandItemConfig \| CommandGroupConfig)[]` | Commands or grouped commands |
 | `trigger` | `React.ReactNode` | Trigger content, rendered as a `type="button"` that opens the dialog: it carries `aria-haspopup="dialog"` (write the native attribute to override it) and `aria-expanded`, and every other native button prop you pass lands on it; omit it to control `open` yourself |
-| `disabled` | `boolean` | Disables the trigger button; only prevents the button from opening the panel and does not change item behavior inside the panel; uses `bg-disabled`, `text-disabled-fg`, and `cursor-not-allowed` |
+| `disabled` | `boolean` | Disables the trigger button; only prevents the button from opening the panel and does not change item behavior inside the panel; uses `bg-disabled`, `text-disabled-foreground`, and `cursor-not-allowed` |
 | `open` | `boolean` | Controlled dialog state; pair it with `onOpenChange` to wire app-level hotkeys (such as `⌘K`) — the palette never binds a global key itself |
 | `defaultOpen` | `boolean` | Initial state (uncontrolled), defaults to `false` |
 | `onOpenChange` | `(open: boolean) => void` | Dialog state callback |
@@ -65,7 +65,7 @@ The structure of a single command; entries inside a group use it too.
 | `icon` | `React.ReactNode` | Leading icon |
 | `shortcut` | `React.ReactNode` | Keyboard hint, rendered on the right as a native `<kbd>` key cap styled by the current scheme; hidden on touch devices and narrow screens |
 | `keywords` | `string[]` | Extra filter-only keywords |
-| `disabled` | `boolean` | Per-item disablement: uses `bg-disabled`, `text-disabled-fg`, and `cursor-not-allowed`; not selectable and skipped by keyboard navigation; the whole row is removed from the list while the keyword is non-empty |
+| `disabled` | `boolean` | Per-item disablement: uses `bg-disabled`, `text-disabled-foreground`, and `cursor-not-allowed`; not selectable and skipped by keyboard navigation; the whole row is removed from the list while the keyword is non-empty |
 
 #### CommandGroupConfig
 

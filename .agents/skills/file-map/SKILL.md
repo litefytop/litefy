@@ -14,10 +14,10 @@ description: AI 需要了解项目结构、判断新文件落位、找某个职�
 1. `app/` — 文档站与组件库的全部源码
    1. `app/ui/components/` — 无头组件骨架：零样式，只发逻辑 `data-*` 与 aria
    2. `app/ui/skins/` — 皮肤正本：全部组件一份类串，方案只切 token
-   3. `app/ui/schemes/<slug>/` — 方案包：只有 `index.css` 与 `design.md`（设计语言正本，中英两份，英文攒批翻译）
+   3. `app/ui/schemes/<slug>/` — 方案包：只有 `index.css` 与 `design.md`（设计语言正本，中英两份，英文攒批翻译）；四案同构的共享样式基底在 `app/ui/schemes/base.css`，方案文件只留令牌值、运行期梯与签名补丁
    4. `app/ui/utils/` — 无头 hooks 与工具
    5. `app/components/` — 文档站业务壳
-   6. `app/demos/` — 组件示例，文档代码块唯一来源；`templates/` 子目录为场景模板 demo（一模板一目录一 `demo.tsx`）
+   6. `app/demos/` — 组件示例，文档代码块唯一来源；`templates/` 子目录为场景模板 demo（一模板一目录一 `demo.tsx`），布局类整页模板同住此层（`category: "layout"`）
    7. `app/routes/` — 路由模块，每条车道只 link 自己的样式入口
    8. `app/lib/` — 文档站共享工具（i18n、seo、clipboard、demo-table 等）
    9. `app/llms/` — llms.txt 路由模块

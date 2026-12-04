@@ -10,12 +10,12 @@ const rootLayoutClasses =
 
 const rootClasses = cn(
   rootLayoutClasses,
-  "border-border bg-accent text-accent-fg focus-within:focus-ring",
+  "border-border bg-background text-foreground focus-within:focus-ring",
 );
 
 const rootDisabledClasses = cn(
   rootLayoutClasses,
-  "border-border bg-disabled text-disabled-fg cursor-not-allowed",
+  "border-border bg-disabled text-disabled-foreground cursor-not-allowed",
 );
 
 const breadcrumbClasses = "w-full min-w-0 overflow-x-auto";

@@ -13,5 +13,5 @@
 - `labelLayout: cell | vertical | horizontal`：`cell` 把 Field 标签放进字段壳形成 Bootstrap 式内联浮动标签，聚焦或有值时上浮；`vertical` 为上方标签（默认）；`horizontal` 为左侧标签同一行
 - 无内部状态：装饰与样式相关 props 之外的全部 props（含 `data-*`）与 `ref` 透传给 input
 - 槽位：`classNames: group / leading / trailing / root`；`styles: leading / trailing / root`；classNames 全为 string
-- 禁用遵循 `ui/schemes.md` 第 8 条：disabled 透传原生 input；皮肤完整替换 fieldGroup / fieldInput 正常类串后用 `mergeSlots` 合并覆盖，保留布局与边框并显式禁用色与 `cursor-not-allowed`
+- 禁用遵循 `ui/schemes.md`「皮肤行为契约」第 1 条：disabled 透传原生 input；皮肤完整替换 fieldGroup / fieldInput 正常类串后用 `mergeSlots` 合并覆盖，保留布局与边框并显式禁用色与 `cursor-not-allowed`
 - 禁用不获得焦点：点击字段壳不向 input 转发焦点，原生 disabled 输入框不能通过点击、标签、键盘或程序调用获得焦点

@@ -15,4 +15,4 @@
 - 组标签：`RadioGroup` 可选 `label`（ReactNode）与 `classNames.label`；有 `label` 时在选项之前渲染组标签 `<span>`（`useId` 生成 id，容器 `aria-labelledby` 指向该 id），无 `label` 时沿用可选 `aria-label`
 - 无障碍：容器 `role="radiogroup"`，方向键移动依赖原生同名 radio 分组
 - 槽位：`classNames: root / groupLabel / label / input / indicator`；`styles: indicator / label`；全部为 string，不接受状态函数
-- 禁用遵循 `ui/schemes.md` 第 8 条：input 原生 disabled，组项按 `disabled || option.disabled` 取或；皮肤逐项完整替换 input/indicator/label 正常类串，保留布局并显式禁用色与 `cursor-not-allowed`
+- 禁用遵循 `ui/schemes.md`「皮肤行为契约」第 1 条：input 原生 disabled，组项按 `disabled || option.disabled` 取或；皮肤逐项完整替换 input/indicator/label 正常类串，保留布局并显式禁用色与 `cursor-not-allowed`

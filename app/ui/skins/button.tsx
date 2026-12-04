@@ -30,16 +30,16 @@ export const buttonTextIconFaceClasses =
   "cursor-pointer text-foreground focus-visible:focus-ring";
 
 export const buttonDangerTextFaceClasses =
-  "cursor-pointer text-danger px-2 " +
-  "hover:underline underline-offset-4 focus-visible:focus-ring-danger";
+  "cursor-pointer text-destructive px-2 " +
+  "hover:underline underline-offset-4 focus-visible:focus-ring-destructive";
 
 export const buttonDisabledTextFaceClasses =
-  "text-disabled-fg px-2 cursor-not-allowed";
+  "text-disabled-foreground px-2 cursor-not-allowed";
 
 const frame = cn(buttonTextFieldClasses, "px-pill-x");
 const outlineFaceClasses =
-  "cursor-pointer border-hair bg-accent text-accent-fg shadow-frame " +
-  blockMotion + " hover:bg-hover hover:text-hover-fg focus-visible:focus-ring";
+  "cursor-pointer border-hair bg-background text-foreground shadow-frame " +
+  blockMotion + " hover:bg-accent hover:text-accent-foreground focus-visible:focus-ring";
 
 export const buttonSquareFieldClasses = cn(
   buttonLayoutClasses,
@@ -53,22 +53,22 @@ export const buttonSquareFieldClasses = cn(
 export const buttonVariants = {
   primary: cn(
     frame,
-    "cursor-pointer border-control bg-primary text-primary-fg shadow-frame",
+    "cursor-pointer border-control bg-primary text-primary-foreground shadow-frame",
     blockMotion,
     "hover:bg-primary-hover focus-visible:focus-ring",
   ),
   outline: cn(frame, outlineFaceClasses),
   text: cn(frame, buttonTextFaceClasses),
-  dangerText: cn(frame, buttonDangerTextFaceClasses),
-  danger: cn(
+  destructiveText: cn(frame, buttonDangerTextFaceClasses),
+  destructive: cn(
     frame,
-    "cursor-pointer border-hair bg-danger text-danger-fg shadow-frame",
+    "cursor-pointer border-hair bg-destructive text-destructive-foreground shadow-frame",
     blockMotion,
-    "hover:bg-danger-hover focus-visible:focus-ring-danger",
+    "hover:bg-destructive-hover focus-visible:focus-ring-destructive",
   ),
   disabled: cn(
     frame,
-    "border-control bg-disabled text-disabled-fg shadow-frame-disabled cursor-not-allowed",
+    "border-control bg-disabled text-disabled-foreground shadow-frame-disabled cursor-not-allowed",
   ),
   disabledText: cn(frame, buttonDisabledTextFaceClasses),
 };
@@ -79,8 +79,8 @@ function pickVariant(props: Record<string, unknown>): ButtonVariant {
   if (props["disabled"] === true || props["aria-disabled"] === true || props["aria-disabled"] === "true") {
     return props["data-variant"] === "text" ? "disabledText" : "disabled";
   }
-  if (props["data-danger"]) {
-    return props["data-variant"] === "text" ? "dangerText" : "danger";
+  if (props["data-destructive"]) {
+    return props["data-variant"] === "text" ? "destructiveText" : "destructive";
   }
   const variant = props["data-variant"];
   return typeof variant === "string" && variant in buttonVariants

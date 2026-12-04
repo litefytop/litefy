@@ -115,7 +115,7 @@ function SidebarPanel({
           to={toSchemeHref(pathname, `/${locale}`)}
           className="flex items-center gap-2 font-medium"
         >
-          <span dangerouslySetInnerHTML={{ __html: logoRaw }} className="size-8 fill-surface-fg" />
+          <span dangerouslySetInnerHTML={{ __html: logoRaw }} className="size-8 fill-muted-foreground" />
           {appName}
         </Link>
         {onCollapse && (
@@ -125,7 +125,7 @@ function SidebarPanel({
             aria-label={locale === "zh" ? "收起侧栏" : "Collapse sidebar"}
             title={locale === "zh" ? "收起侧栏" : "Collapse sidebar"}
             onClick={onCollapse}
-            className="ms-auto text-surface-fg"
+            className="ms-auto text-muted-foreground"
             icon={<PanelLeft className="size-4" aria-hidden />}
           />
         )}
@@ -136,7 +136,7 @@ function SidebarPanel({
             aria-label={LABELS[locale as "zh"]?.menu ?? LABELS.en.menu}
             title={LABELS[locale as "zh"]?.menu ?? LABELS.en.menu}
             onClick={onClose}
-            className="ms-auto text-surface-fg"
+            className="ms-auto text-muted-foreground"
             icon={<X className="size-4" aria-hidden />}
           />
         )}
@@ -158,9 +158,9 @@ function SidebarPanel({
             value={pathname}
             navigate={(href) => navigate(href)}
             classNames={{
-              trigger: "text-surface-fg",
-              item: "text-surface-fg data-[active=true]:text-hover-fg",
-              label: "text-surface-fg",
+              trigger: "text-muted-foreground",
+              item: "text-muted-foreground",
+              label: "text-muted-foreground",
             }}
           />
         </nav>
@@ -185,7 +185,7 @@ function ShellFloatingBar({
   return (
     <div
       className={
-        "mx-4 my-2 flex items-center gap-1 p-1 justify-self-start rounded-md border bg-surface text-surface-fg shadow-base [grid-area:topbar] " +
+        "mx-4 my-2 flex items-center gap-1 p-1 justify-self-start rounded-md border bg-muted text-muted-foreground shadow-base [grid-area:topbar] " +
         (className ?? "")
       }
     >
@@ -195,7 +195,7 @@ function ShellFloatingBar({
         aria-label={LABELS[locale as "zh"]?.menu ?? LABELS.en.menu}
         title={LABELS[locale as "zh"]?.menu ?? LABELS.en.menu}
         onClick={onOpenSidebar}
-        className="text-surface-fg"
+        className="text-muted-foreground"
         icon={<PanelLeft className="size-4" aria-hidden />}
       />
       <Button
@@ -204,7 +204,7 @@ function ShellFloatingBar({
         aria-label={locale === "zh" ? "搜索文档" : "Search docs"}
         title={locale === "zh" ? "搜索文档" : "Search docs"}
         onClick={onOpenSearch}
-        className="text-surface-fg"
+        className="text-muted-foreground"
         icon={<Search className="size-4" aria-hidden />}
       />
     </div>
@@ -262,13 +262,13 @@ function ShellHeader({
 }) {
   const { pathname } = useLocation();
   return (
-    <header className="sticky top-0 z-40 border-b bg-surface text-surface-fg">
+    <header className="sticky top-0 z-40 border-b text-muted-foreground">
       <div className="flex h-14 items-center gap-3 px-4 md:px-6 lg:px-8 mx-auto w-full max-w-320">
         <Link
           to={toSchemeHref(pathname, `/${locale}`)}
           className="flex min-w-0 items-center gap-2 font-medium"
         >
-          <span dangerouslySetInnerHTML={{ __html: logoRaw }} className="size-8 shrink-0 fill-surface-fg" />
+          <span dangerouslySetInnerHTML={{ __html: logoRaw }} className="size-8 shrink-0 fill-muted-foreground" />
           <span className="min-w-0 truncate">{appName}</span>
         </Link>
         <div className="flex ms-auto items-center gap-3">
@@ -378,10 +378,10 @@ export function DocsShell({
   }, [location.pathname]);
 
   return (
-    <div className="grid h-dvh overflow-hidden grid-rows-[auto_1fr] grid-cols-1 lg:grid-cols-[auto_1fr] [grid-template-areas:'topbar_topbar'_'sidebar_main'] max-lg:[grid-template-areas:'topbar'_'main'] bg-background text-foreground">
+    <div className="grid h-dvh overflow-hidden grid-rows-[auto_1fr] grid-cols-1 lg:grid-cols-[auto_1fr] [grid-template-areas:'topbar_topbar'_'sidebar_main'] max-lg:[grid-template-areas:'topbar'_'main'] bg-muted text-muted-foreground">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-md focus:border focus:bg-surface focus:px-4 focus:py-2 focus:text-surface-fg focus:shadow-base"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-md focus:border focus:bg-muted focus:px-4 focus:py-2 focus:text-muted-foreground focus:shadow-base"
       >
         {locale === "zh" ? "跳到主要内容" : "Skip to content"}
       </a>
@@ -390,7 +390,7 @@ export function DocsShell({
       <Sidebar
         open={sidebarOpen}
         onOpenChange={setSidebarOpen}
-        className={cn("hidden w-64 border-r text-surface-fg [grid-area:sidebar]", sidebarOpen && "lg:flex")}
+        className={cn("hidden w-64 border-r text-muted-foreground [grid-area:sidebar]", sidebarOpen && "lg:flex")}
       >
         <SidebarPanel
           tree={navTree}
@@ -427,7 +427,7 @@ export function DocsShell({
         id="main-content"
         tabIndex={-1}
         data-scroll-root=""
-        className="flex min-w-0 items-start overflow-y-auto scroll-pt-6 py-4 px-4 md:px-6 md:py-6 lg:px-8 xl:gap-6 [grid-area:main]"
+        className="flex min-w-0 items-start overflow-y-auto scroll-pt-6 bg-background text-foreground py-4 px-4 md:px-6 md:py-6 lg:px-8 xl:gap-6 [grid-area:main]"
       >
         {children}
         {toc.length > 0 && (
@@ -477,7 +477,7 @@ export function DocsArticle({
     }
   };
   return (
-    <article className="typography min-w-0 mx-auto w-full max-w-160 [&>*:first-child]:mt-0 [&>blockquote]:mt-5 [&>blockquote]:max-w-[40em] [&>div>table]:w-full [&>div>table]:border-collapse [&>div>table]:text-sm [&>div>table_td]:border [&>div>table_td]:p-2 [&>div>table_td]:wrap-anywhere [&>div>table_th]:border [&>div>table_th]:bg-surface [&>div>table_th]:text-surface-fg [&>div>table_th]:p-2 [&>div>table_th]:text-start [&>div>table_th]:wrap-anywhere [&>div:has(>table)]:mt-5 [&>h2]:mt-14 [&>h3]:mt-11 [&>h4]:mt-8 [&>h5]:mt-8 [&>h6]:mt-8 [&>h2]:mb-5 [&>h3]:mb-5 [&>h4]:mb-5 [&>h5]:mb-5 [&>h6]:mb-5 [&>hr]:mb-8 [&>hr]:mt-8 [&>ol]:mt-5 [&>ol]:max-w-[40em] [&>p]:mt-5 [&>p]:max-w-[40em] [&>ul]:mt-5 [&>ul]:max-w-[40em] [&>ol>li+li]:mt-1.5 [&>ul>li+li]:mt-1.5">
+    <article className="typography min-w-0 mx-auto w-full max-w-160 [&>*:first-child]:mt-0 [&>blockquote]:mt-5 [&>blockquote]:max-w-[40em] [&>div>table]:w-full [&>div>table]:border-collapse [&>div>table]:text-sm [&>div>table_td]:border [&>div>table_td]:p-2 [&>div>table_td]:wrap-anywhere [&>div>table_th]:border [&>div>table_th]:bg-muted [&>div>table_th]:text-muted-foreground [&>div>table_th]:p-2 [&>div>table_th]:text-start [&>div>table_th]:wrap-anywhere [&>div:has(>table)]:mt-5 [&>h2]:mt-14 [&>h3]:mt-11 [&>h4]:mt-8 [&>h5]:mt-8 [&>h6]:mt-8 [&>h2]:mb-5 [&>h3]:mb-5 [&>h4]:mb-5 [&>h5]:mb-5 [&>h6]:mb-5 [&>hr]:mb-8 [&>hr]:mt-8 [&>ol]:mt-5 [&>ol]:max-w-[40em] [&>p]:mt-5 [&>p]:max-w-[40em] [&>ul]:mt-5 [&>ul]:max-w-[40em] [&>ol>li+li]:mt-1.5 [&>ul>li+li]:mt-1.5">
       <h1
         style={{ marginBlockEnd: "calc(var(--spacing) * 2)" }}
       >
@@ -567,11 +567,11 @@ export function HomeShell({ locale, children }: { locale: string; children: Reac
   const toggleSearch = React.useCallback(() => setSearchOpen((prev) => !prev), []);
   useSearchHotkey(toggleSearch);
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex min-h-screen flex-col bg-muted text-muted-foreground">
       <ShellHeader locale={locale} showSearch onOpenSearch={toggleSearch} />
       <DocsSearchDialog open={searchOpen} onOpenChange={setSearchOpen} locale={locale} />
-      <main className="flex flex-col flex-1">{children}</main>
-      <footer className="py-6 border-t bg-surface text-surface-fg">
+      <main className="flex flex-col flex-1 bg-background text-foreground">{children}</main>
+      <footer className="py-6 border-t text-muted-foreground">
         <div className="flex items-center justify-between px-4 md:px-6 lg:px-8 mx-auto w-full max-w-320 text-sm">
           <span>
             © {new Date().getFullYear()} {appName}

@@ -17,7 +17,7 @@ Renders the chip row and collapses overflowing chips; the hidden set is yours to
 
 ### Variants
 
-- Variants are pure skin states selected by skin-layer JavaScript, not part of the skeleton API: `ChipGroup` reads the group-level `data-variant` (`surface` / `primary` / `outline` / `success` / `warning` / `danger` / `info`, defaulting to `surface`) and picks one color treatment to hand to all chips
+- Variants are pure skin states selected by skin-layer JavaScript, not part of the skeleton API: `ChipGroup` reads the group-level `data-variant` (`surface` / `primary` / `outline` / `success` / `warning` / `destructive` / `info`, defaulting to `surface`) and picks one color treatment to hand to all chips
 - When composing directly on any element, merge the skin's exported `chipBase` (layout and typography) with `chipVariants.<variant>` (colors) through `cn`, as in `cn(chipBase, chipVariants.outline)`
 - The default chip class string `chipClasses` is equivalent to `cn(chipBase, chipVariants.surface)`
 

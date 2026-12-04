@@ -9,5 +9,5 @@
 - roving tabindex：选中且未禁用项为 0；无有效选中时首个未禁用项为 0；其余 -1
 - 键盘在容器 `onKeyDown` 统一处理：在未禁用项间循环，`ArrowRight|ArrowDown` 前进、`ArrowLeft|ArrowUp` 后退、`Home|End` 跳首尾；`preventDefault` 后聚焦并立即选中
 - `disabled` 组级与项级取或并透传按钮原生 disabled；单项 className 取 `option.className ?? itemClassName`
-- 禁用遵循 `ui/schemes.md` 第 8 条：皮肤按 `disabled || option.disabled` 逐项完整选择正常/禁用类串，再叠加单项 className，保留布局并移除 hover/active 与选中色
+- 禁用遵循 `ui/schemes.md`「皮肤行为契约」第 1 条：皮肤按 `disabled || option.disabled` 逐项完整选择正常/禁用类串，再叠加单项 className，保留布局并移除 hover/active 与选中色
 - 槽位：无

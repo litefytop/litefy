@@ -37,13 +37,13 @@ const weekClasses = "grid grid-cols-7 data-[cols=3]:grid-cols-3";
 
 const weekdayClasses = ({ disabled }: SlotState) =>
   "flex h-8 items-center justify-center text-xs control-label " +
-  (disabled ? "text-disabled-fg" : "text-foreground");
+  (disabled ? "text-disabled-foreground" : "text-foreground");
 
 const dayBaseClasses =
   "flex min-h-control cursor-pointer items-center justify-center rounded-none text-sm font-field tabular-nums select-none focus-visible:focus-ring-inset";
 
 const dayDisabledClasses =
-  "flex min-h-control cursor-not-allowed items-center justify-center rounded-none bg-disabled text-sm font-field tabular-nums select-none text-disabled-fg";
+  "flex min-h-control cursor-not-allowed items-center justify-center rounded-none bg-disabled text-sm font-field tabular-nums select-none text-disabled-foreground";
 
 
 export const calendarRootClasses = rootClasses;
@@ -77,16 +77,16 @@ export const calendarClasses = {
     disabled
       ? dayDisabledClasses
       : active
-        ? cn(dayBaseClasses, "bg-primary text-primary-fg")
+        ? cn(dayBaseClasses, "bg-primary text-primary-foreground")
         : outsideMonth
-          ? cn(dayBaseClasses, "bg-surface text-surface-fg")
-          : cn(dayBaseClasses, "hover:bg-hover hover:text-hover-fg"),
+          ? cn(dayBaseClasses, "bg-muted text-muted-foreground")
+          : cn(dayBaseClasses, "hover:bg-accent hover:text-accent-foreground"),
 };
 
 export const calendarPartClasses = calendarClasses;
 
 const rootDisabledClasses =
-  "flex w-full min-w-0 max-w-[calc(7*var(--width-control)+6*var(--spacing))] flex-col rounded-lg border-frame bg-disabled p-3 text-disabled-fg shadow-surface";
+  "flex w-full min-w-0 max-w-[calc(7*var(--width-control)+6*var(--spacing))] flex-col rounded-lg border-frame bg-disabled p-3 text-disabled-foreground shadow-surface";
 
 const rootClassesByState = (disabled: boolean | undefined) =>
   disabled ? rootDisabledClasses : rootClasses;

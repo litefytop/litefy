@@ -64,7 +64,7 @@ function NoticeBar({
   return (
     <div
       ref={reportVisibility}
-      className="[grid-area:topbar] border-b bg-surface text-surface-fg data-[modal-open=true]:invisible"
+      className="[grid-area:topbar] border-b bg-muted text-muted-foreground data-[modal-open=true]:invisible"
       data-modal-open={modalOpen || undefined}
     >
       <div className="relative flex min-h-control flex-wrap items-center justify-center gap-x-2 gap-y-1 ps-4 pe-14 py-2 text-center text-sm md:ps-6 lg:ps-8 lg:pe-14">
@@ -92,7 +92,7 @@ function NoticeBar({
           onClick={onDismiss}
           aria-label={locale === "zh" ? "关闭提示" : "Dismiss notice"}
           title={locale === "zh" ? "关闭提示" : "Dismiss notice"}
-          className="absolute end-1 top-1/2 -translate-y-1/2 text-surface-fg md:end-3 lg:end-5"
+          className="absolute end-1 top-1/2 -translate-y-1/2 text-muted-foreground md:end-3 lg:end-5"
         />
       </div>
     </div>

@@ -1,6 +1,6 @@
 ---
 title: Disclosure 披露件
-description: 轻量披露件——整行可点、文字居中的文本触发钮在文档流内展开内容，含原生 details 卡片变体、反向披露与受控 / 非受控开合
+description: 原生 details + summary 轻量披露件——开合由浏览器接管、不支持受控，支持手风琴分组、无边框变体与向上展开
 ---
 
 ## 安装
@@ -9,46 +9,52 @@ description: 轻量披露件——整行可点、文字居中的文本触发钮�
 
 ## 用法
 
-点击文本触发钮展开或收起内容，内容不卸载、只做高度动画。
+原生 `<details>` + `<summary>` 披露件，开合、互斥与键盘激活由浏览器接管，状态在 DOM 中、不支持受控。
 
 <ComponentPreview
   name="disclosure-basic"
 />
 
-### 卡片变体
+> Disclosure 与 Collapse 保持平行：Disclosure 由原生元素实现、零 JS 状态，开合为瞬时切换（无动画）；需要受控开合（`open` / `onOpenChange` 驱动状态）或高度动画时选 Collapse，其面板与状态管理体积稍大。两者按场景选择其一即可。
 
-`variant="card"` 渲染卡片外观的原生 `<details>` / `<summary>` 披露件——展开、收起与 toggle 事件全部来自浏览器自身，不涉及 JavaScript 状态。开合为瞬时切换（无动画）；需要动画与完全受控时选默认变体。
+### 变体
 
-<ComponentPreview
-  name="disclosure-card"
-/>
-
-### 卡片互斥分组
-
-多个卡片披露件传同一个 `name` 即组成互斥组：打开一项自动关闭其余，由浏览器原生实现。
-
-版本下限：Chrome 126+、Safari 17.2+、Firefox 130+；旧浏览器退化为独立面板。
+`variant` 切换外观：`bordered`（默认）保留卡片框与内容体分隔；`borderless` 为纯文本触发行，无框体装饰，悬停以下划线反馈。
 
 <ComponentPreview
-  name="disclosure-card-group"
+  name="disclosure-borderless"
 />
 
-### 反向披露
+### 展开方向
 
-`triggerPlacement="end"` 让触发钮沉底、内容在触发钮上方展开——展开后触发文字保持在底部，新露出内容立即可见。
+`direction="up"` 让内容在触发器上方展开，展开后触发器保持在底部。
 
-<ComparePreview names={["disclosure-basic", "disclosure-end"]} labels={["默认", "反向"]} />
+<ComponentPreview
+  name="disclosure-direction"
+/>
 
 ### 禁用
 
-`disabled` 禁止触发钮切换，内容保持当前展开状态；已展开的内容仍可交互。卡片变体下 `disabled` 取消触发行激活并保持当前状态，不接管 `open` / `onToggle`。
+`disabled` 取消触发器激活并保持当前展开状态，内容区仍可交互。
 
 <ComponentPreview
   name="disclosure-disabled"
 />
 
+### 折叠面板组
+
+`DisclosureGroup` 以 `items` 数据驱动渲染一组披露件，各项默认独立展开。
+
 <ComponentPreview
-  name="disclosure-card-disabled"
+  name="disclosure-group"
+/>
+
+### 手风琴分组
+
+组级 `accordion` 开启互斥：每项挂同一原生 `name`，打开一项自动关闭其余，可全部收起。版本下限：Chrome 126+、Safari 17.2+、Firefox 130+；旧浏览器退化为独立面板。
+
+<ComponentPreview
+  name="disclosure-group-accordion"
 />
 
 ## API 参考
@@ -59,39 +65,69 @@ description: 轻量披露件——整行可点、文字居中的文本触发钮�
 
 #### Disclosure
 
-轻量披露件。默认变体为文字居中、整行可点的文本触发钮 + 网格高度动画内容区，无折叠面板的头部框架；卡片变体是原生 `<details>` 元素的卡片外观薄壳——开合、互斥与键盘激活由浏览器管理。
+原生 `<details>` 披露件。开合状态由 DOM 接管，不支持受控 `open`；`onOpenChange` 仅通知，无法反向驱动状态。
 
 | 属性 | 类型 | 描述 |
 | --- | --- | --- |
-| `variant` | `"default" \| "card"` | `default`（默认）：JS 受控披露，高度动画；`card`：原生 `<details>` 卡片披露——开合、互斥与键盘激活由浏览器接管，无 JS 状态 |
-| `label` | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | 触发钮文案，支持函数接收 open 状态（卡片变体按初始展开状态解析） |
-| `icon` | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | 展开收起图标，支持函数接收 open 状态，默认 `ChevronDown`；卡片变体传 `null` 不渲染图标 |
-| `triggerPlacement` | `"start" \| "end"` | 触发钮位置（仅默认变体）：`start`（默认）触发在上、内容向下展开；`end` 触发在下、内容向上展开（反向披露） |
-| `open` | `boolean` | 受控展开状态（默认变体）；卡片变体透传原生 `open` 属性 |
-| `defaultOpen` | `boolean` | 初始展开状态（非受控），默认 `false` |
-| `onOpenChange` | `(open: boolean) => void` | 展开状态变化回调（默认变体） |
-| `name` | `string` | 互斥分组名（卡片变体），原生透传给 `<details>` 元素 |
-| `onToggle` | `React.ReactEventHandler<HTMLElement>` | 监听原生 toggle 事件（卡片变体） |
-| `disabled` | `boolean` | 默认变体：禁止触发钮切换并保持当前展开状态；卡片变体：取消触发行激活并保持当前状态，内容区仍可交互。默认 `false` |
-| `itemKey` | `string` | 触发钮与内容区 id 的后缀（默认变体），用于无障碍关联 |
-| `className` | `string` | 自定义类名，作用于根元素 |
+| `label` | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | 触发器显示内容，支持函数接收 open 状态（状态镜像自原生 toggle 事件） |
+| `icon` | `React.ReactNode \| ((open: boolean) => React.ReactNode) \| null` | 展开收起图标，默认 `ChevronDown` 随原生 open 态旋转；传 `null` 不渲染图标 |
+| `variant` | `"bordered" \| "borderless"` | 外观变体：`bordered` 带卡片框与内容体分隔；`borderless` 为纯文本触发行，默认 `"bordered"` |
+| `direction` | `"down" \| "up"` | 内容展开方向：`down` 在触发器下方展开；`up` 在触发器上方展开，默认 `"down"` |
+| `defaultOpen` | `boolean` | 初始展开状态，映射原生 `open` 属性，默认 `false` |
+| `onOpenChange` | `(open: boolean) => void` | 开合通知回调，仅监听、不控制状态 |
+| `onToggle` | `React.ReactEventHandler<HTMLDetailsElement>` | 监听原生 toggle 事件 |
+| `name` | `string` | 原生互斥分组名，同名披露件组成手风琴组（Chrome 126+ / Safari 17.2+ / Firefox 130+） |
+| `disabled` | `boolean` | 取消触发器激活并保持当前展开状态，内容区仍可交互，默认 `false` |
+| `itemKey` | `string` | 触发器与面板 id 的后缀，用于无障碍关联 |
+| `className` | `string` | 自定义类名，作用于根 `<details>` 元素 |
 | `style` | `React.CSSProperties` | 内联样式，作用于根元素 |
-| `classNames` | `{ trigger?: string; icon?: string; content?: string }` | 触发钮、图标、内容容器三个插槽的自定义类名（卡片变体下 trigger 槽落在 `<summary>` 上） |
-| `styles` | `{ trigger?: React.CSSProperties; icon?: React.CSSProperties; content?: React.CSSProperties }` | 同上三个插槽的内联样式 |
+| `classNames` | `{ trigger?: string; icon?: string; panel?: string; body?: string }` | 触发器（`<summary>`）、图标、面板容器、内容体四个插槽的自定义类名 |
+| `styles` | `{ trigger?: React.CSSProperties; icon?: React.CSSProperties; panel?: React.CSSProperties; body?: React.CSSProperties }` | 同上四个插槽的内联样式 |
 | `children` | `React.ReactNode` | 披露内容 |
+| `...props` | `React.ComponentProps<"details">` | 支持全部 details 原生属性（`open` 除外——开合状态由 DOM 接管） |
+
+#### DisclosureGroup
+
+披露件组，容器为普通 `<div>`，各项默认独立展开。
+
+| 属性 | 类型 | 描述 |
+| --- | --- | --- |
+| `items` | `DisclosureItemConfig[]` | 披露件配置项数组 **必填** |
+| `accordion` | `boolean` | 开启手风琴互斥模式（原生 `name` 分组），同一时间最多展开一项，默认 `false` |
+| `variant` | `"bordered" \| "borderless"` | 外观变体：`bordered` 外根带卡片框、条目间下分隔；`borderless` 去除框体装饰，默认 `"bordered"` |
+| `direction` | `"down" \| "up"` | 组级内容展开方向：`down` 在触发器下方展开；`up` 在上方展开，默认 `"down"`，item 级可覆盖 |
+| `disabled` | `boolean` | 禁用整组切换并保持当前展开状态，默认 `false` |
+| `defaultActiveKeys` | `string[]` | 初始展开项（非受控）；item 级 `defaultOpen` 优先 |
+| `common` | `{ className?: string; classNames?: { trigger?: string; icon?: string; panel?: string; body?: string }; styles?: { trigger?: React.CSSProperties; icon?: React.CSSProperties; panel?: React.CSSProperties; body?: React.CSSProperties }; icon?: React.ReactNode \| ((open: boolean) => React.ReactNode) }` | 统一应用到每个选项的配置，子项自身的配置优先 |
+| `className` | `string` | 容器自定义样式；默认 `w-full min-w-0` |
 | `...props` | `React.ComponentProps<"div">` | 支持全部 div 原生属性 |
+
+#### DisclosureItemConfig
+
+继承除 `children`、`itemKey`、`name` 外的所有 `Disclosure` 属性。
+
+| 字段 | 类型 | 描述 |
+| --- | --- | --- |
+| `itemKey` | `string` | 项目唯一标识符 **必填** |
+| `panel` | `React.ReactNode` | 内容面板显示内容 **必填** |
+| `label` | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | 触发器显示内容，支持函数接收 open 状态 |
+| `icon` | `React.ReactNode \| ((open: boolean) => React.ReactNode) \| null` | 展开收起图标，默认 `ChevronDown`；传 `null` 不渲染图标 |
+| `disabled` | `boolean` | 禁止该项切换并保持当前展开状态；整组禁用时同样生效 |
+| `defaultOpen` | `boolean` | 该项初始展开，优先于组级 `defaultActiveKeys` |
+| `direction` | `"down" \| "up"` | 该项内容展开方向，覆盖组级 `direction` |
 
 ## 键盘交互
 
 | Key | Description |
 | --- | --- |
-| `Enter` / `Space` | 默认变体：由原生 `<button>` 激活当前聚焦的可用触发钮，禁用触发钮不响应；卡片变体：由原生 `<summary>` 展开或收起当前披露件，禁用时取消激活 |
-| `Tab` | 默认变体：按 DOM 顺序依次到达触发钮与内容，收起的内容区以 `visibility: hidden` 收起——其内可聚焦元素移出 Tab 序与可达性树，展开后恢复；卡片变体：到达触发行（含禁用项），禁用项保持可聚焦并播报 `aria-disabled`，收起的披露件内容仍挂载在 DOM 中，其内可聚焦元素保持在 Tab 序中 |
+| `Enter` / `Space` | 由原生 `<summary>` 展开或收起当前披露件；禁用项取消激活，保持可聚焦并播报 `aria-disabled` |
+| `Tab` | 到达触发行（含禁用项）；收起的披露件内容由浏览器隐藏，其内可聚焦元素移出 Tab 序与可达性树，展开后恢复 |
 
 ## 数据属性
 
 | Attribute | Description |
 | --- | --- |
-| `[data-open]` | 默认变体：位于根容器、内容区与默认图标上——标记展开状态，驱动图标旋转；卡片变体：根 `<details>` 元素携带原生 `[open]` 属性，展开时存在——皮肤据此驱动图标翻转与悬停染色 |
+| `[open]` | 原生属性——展开时存在于根 `<details>` 元素，皮肤据此驱动图标旋转与悬停染色 |
+| `[data-open]` | 位于根元素上——镜像原生开合状态，随 toggle 事件更新 |
+| `[data-direction]` | 位于根元素上——取值 `"down"` 或 `"up"`，标记内容展开方向 |
 | `[data-disabled]` | 位于根元素上——`disabled` 为 `true` 时携带 |
-| `[data-placement]` | 默认变体：位于内容区与默认图标上——取值 `"start"` / `"end"`，反向披露据此翻转间距与图标方向 |

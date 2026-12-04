@@ -32,7 +32,7 @@ function renderPriority(row: Task) {
     <span
       className={
         row.priority === "high"
-          ? "font-medium text-danger-independent group-hover/table:text-inherit"
+          ? "font-medium text-destructive-independent group-hover/table:text-inherit"
           : row.priority === "medium"
             ? "text-warning-independent"
             : "text-foreground"

@@ -4,10 +4,10 @@
 2. 原生激活优先：`<button>` 自带 Enter / Space，不再自己接 keydown；`role="button"` 的非按钮元素必须自己补这两键
 3. 无键盘陷阱：模态件内 Tab 循环用 `trap-tab-key`（`dialog`、`drawer` 已接）；非模态浮层禁止锁 Tab
 4. 焦点顺序 = DOM 顺序 = 视觉顺序：禁止 `tabIndex` 取正值重排，要改顺序就改 DOM
-5. 焦点可见：只在 `focus-visible` 出环；方案不设全局 `:focus-visible` 兜底，每个可聚焦件由皮肤显式挂 `focus-visible:focus-ring`（danger 件挂 `focus-ring-danger`，外壳洪泛 / `focus-within` 自答亦可）——内层件不挂即无环，无需压制，也禁止裸 `outline: none`
-6. 危险件换危险环：用 `data-danger` 这类语义属性捕捉，不在皮肤里写死红环颜色
+5. 焦点可见：只在 `focus-visible` 出环；方案不设全局 `:focus-visible` 兜底，每个可聚焦件由皮肤显式挂 `focus-visible:focus-ring`（destructive 件挂 `focus-ring-destructive`，外壳洪泛 / `focus-within` 自答亦可）——内层件不挂即无环，无需压制，也禁止裸 `outline: none`
+6. 危险件换危险环：用 `data-destructive` 这类语义属性捕捉，不在皮肤里写死红环颜色
 7. 焦点不被遮挡：sticky 头部与工具条不许盖住当前焦点件（`docs-shell.tsx` 的 sticky 头部就是遮挡源）；给可聚焦容器配 `scroll-mt`，滚动后实测焦点件完整可见
-8. 命中区下限：可独立点击的目标按 44×44（`var(--height-control)`；2.5.5 Target Size Enhanced，AAA）执行；硬底线 24×24（2.5.8 Target Size Minimum，AA），标准设五类豁免（间距 / 等价控件 / 行内 / 用户代理 / 必要），本库只认行内与等价两条（见 10、11、23），其余三类不作为缩水理由。命中档位的具体取值属尺寸法（`ui/schemes.md` 第 11 条与 skins/button.md），不在本文件答值
+8. 命中区下限：可独立点击的目标按 44×44（`var(--height-control)`；2.5.5 Target Size Enhanced，AAA）执行；硬底线 24×24（2.5.8 Target Size Minimum，AA），标准设五类豁免（间距 / 等价控件 / 行内 / 用户代理 / 必要），本库只认行内与等价两条（见 10、11、23），其余三类不作为缩水理由。命中档位的具体取值属尺寸法（`ui/schemes.md`「风格包形态」第 6 条与 skins/button.md），不在本文件答值
 9. 行控件整行不小于 44，用 `padding-block: calc((var(--height-control) - 行高) / 2)` 反解，不写死 `height`
 10. 画到 44 会毁密度的件（拇指、图标、角标）用伪元素外扩：`content: ""; position: absolute; inset: calc(50% - var(--height-control) / 2)`；相邻目标净间距小于 12px 时外扩互压，此路失效，退回真实尺寸
 11. Checkbox / Radio / Switch 的热区由 label 行盒承担，禁止把隐藏 input 放大到 44

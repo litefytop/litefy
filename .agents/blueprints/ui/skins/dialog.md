@@ -5,6 +5,6 @@
 3. 面板（content）：流内卡片（去 fixed 定位，改 `relative` 承载右上角骑线关闭钮），`pointer-events-auto` 接回指针（指针事件沿子树继承，卡片内容交互不受定界层穿透影响），宽度走浮层车道 `w-full max-w-[28rem]`，视口两侧由 `calc(100%_-_--spacing(8))` 的上限自动让位，不写死下限（写死的 `min-w` 在更窄视口会撑破）；宽形态由消费方把上限档换 32rem。`my-4` 呼吸（超出视口的卡片由壳滚动到达），`rounded-xl` 圆角 + `border-frame` 描边 + `accent` 面 + `shadow-elevated` 浮起，面板内边距固定 `p-4`（按恒定的 `--spacing` 定值，体量差异由圆角档承担），`text-base` + `leading-body`。
 4. 头行：两端对齐 + `mb-3`；标题 `text-h3` + `leading-head` + 最重字重（strong）+ `case-label`，截断（ellipsis + nowrap），`mr-auto` 给关闭钮让位。
 5. 关闭钮：两种形态共享文字钮底子——引用 `buttonVariants.text` 再叠差异：`hover:no-underline`（下划线会划过键帽，hover 反馈交给 focus-ring 与钮面本身）、`data-[inline=true]:static data-[inline=true]:shrink-0` 回文档流；钮内节点由骨架渲染、皮肤经槽逐节点着装——kbd 形态键帽走 `closeKey` 槽落 `kbd` 工具类，icon 形态 X 图标走 `closeIcon` 槽落 `size-4`；44 命中由文字钮 `h-control` 承担，不另写定位与描边。
-6. 状态图标：标题行内 `data-status` 装饰件，与标题文字同行前置——`inline-flex items-center gap-x-2`，svg `size-4` 且 `shrink-0`，按语义取 `success` / `danger` / `warning` / `info` 文字色——状态色当文字色不当背景色。
+6. 状态图标：标题行内 `data-status` 装饰件，与标题文字同行前置——`inline-flex items-center gap-x-2`，svg `size-4` 且 `shrink-0`，按语义取 `success` / `destructive` / `warning` / `info` 文字色——状态色当文字色不当背景色。
 7. 组合导出：`dialogPartClasses` 供 Command 面板等宿主装配；`dialog.success / error / warning / info` 命令入口整包接入同一皮肤。
 8. 专属令牌：无。

@@ -8,7 +8,6 @@ import { IconAdapterPlayground } from "./icon-adapter-playground";
 import { Installation } from "./installation";
 import { PackageManagerTabs } from "./package-manager-tabs";
 import { ComponentPreview } from "./component-preview";
-import { ComparePreview } from "./compare-preview";
 import { MotionPreferenceStatus } from "./motion-preference-status";
 import { Source } from "./source";
 import { useSiteSkin } from "./site-skin";
@@ -167,7 +166,6 @@ export function useMDXComponents(components?: MDXComponents) {
     table: MdxTable,
     pre: DocsCodeBlockShaped,
     ComponentPreview,
-    ComparePreview,
     MotionPreferenceStatus,
     PackageManagerTabs,
     Source,

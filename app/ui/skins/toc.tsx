@@ -20,11 +20,11 @@ const scrollClasses =
 const listClasses = "flex flex-col text-inherit";
 
 const itemClasses =
-  "block py-1 ps-3 data-[depth=1]:control-label data-[depth=2]:control-label hover:bg-hover hover:text-hover-fg " +
+  "block py-1 ps-3 data-[depth=1]:control-label data-[depth=2]:control-label hover:bg-accent hover:text-accent-foreground " +
   "data-[depth=3]:ps-6 data-[depth=4]:ps-9 data-[depth=5]:ps-12 data-[depth=6]:ps-15";
 
 const itemClassesByVariant = {
-  fill: cn(itemClasses, "data-active:bg-primary data-active:text-primary-fg data-active:hover:bg-primary-hover"),
+  fill: cn(itemClasses, "data-active:bg-primary data-active:text-primary-foreground data-active:hover:bg-primary-hover"),
   line: cn(itemClasses, "data-active:text-foreground"),
 };
 
@@ -38,8 +38,8 @@ const statusFixedClasses =
 const statusClasses = cn(
   statusFixedClasses,
   "p-2 px-3 rounded-xl border-frame border-border",
-  "bg-accent text-accent-fg text-xs/4 font-field " +
-    "cursor-pointer hover:bg-hover hover:text-hover-fg focus-visible:focus-ring",
+  "bg-background text-foreground text-xs/4 font-field " +
+    "cursor-pointer hover:bg-accent hover:text-accent-foreground focus-visible:focus-ring",
 );
 
 const chevronClasses =
@@ -49,7 +49,7 @@ const chevronClasses =
    this scheme, and it is its own scroller — the list can be longer than the viewport. */
 const panelClasses = cn(
   "xl:hidden min-w-32 max-w-[min(--spacing(64),calc(100vw_-_--spacing(8)))] max-h-[min(--spacing(96),60vh)] overflow-auto",
-  "rounded-xl border-frame border-border p-1 bg-accent text-accent-fg shadow-elevated",
+  "rounded-xl border-frame border-border p-1 bg-background text-foreground shadow-elevated",
 );
 
 const ringClasses = "size-5 shrink-0";

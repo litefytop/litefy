@@ -6,7 +6,7 @@ export default function Demo() {
       <Button>Submit</Button>
       <Button data-variant="outline">Cancel</Button>
       <Button data-variant="text">Learn more</Button>
-      <Button data-danger>Delete</Button>
+      <Button data-destructive>Delete</Button>
     </div>
   );
 }

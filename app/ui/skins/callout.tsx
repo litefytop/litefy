@@ -5,21 +5,21 @@ import { cn } from "../utils/cn";
 
 export interface CalloutProps extends Omit<React.ComponentProps<"div">, "className"> {
   className?: string;
-  "data-variant"?: "info" | "success" | "warning" | "danger";
+  "data-variant"?: "info" | "success" | "warning" | "destructive";
 }
 
 const meta: Record<Exclude<NonNullable<CalloutProps["data-variant"]>, undefined>, { name: IconName; label: string }> = {
   info: { name: "circleInfo", label: "Info" },
   success: { name: "circleCheck", label: "Success" },
   warning: { name: "triangleAlert", label: "Warning" },
-  danger: { name: "circleAlert", label: "Danger" },
+  destructive: { name: "circleAlert", label: "Destructive" },
 };
 
 const tone = {
-  info: { box: "bg-info text-info-fg border-s-4 border-s-info-fg", mark: "text-info-fg" },
-  success: { box: "bg-success text-success-fg border-s-4 border-s-success-fg", mark: "text-success-fg" },
-  warning: { box: "bg-warning text-warning-fg border-s-4 border-s-warning-fg", mark: "text-warning-fg" },
-  danger: { box: "bg-danger text-danger-fg border-s-4 border-s-danger-fg", mark: "text-danger-fg" },
+  info: { box: "bg-info text-info-foreground border-s-4 border-s-info-foreground", mark: "text-info-foreground" },
+  success: { box: "bg-success text-success-foreground border-s-4 border-s-success-foreground", mark: "text-success-foreground" },
+  warning: { box: "bg-warning text-warning-foreground border-s-4 border-s-warning-foreground", mark: "text-warning-foreground" },
+  destructive: { box: "bg-destructive text-destructive-foreground border-s-4 border-s-destructive-foreground", mark: "text-destructive-foreground" },
 };
 
 const boxClasses =

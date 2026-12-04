@@ -1,4 +1,4 @@
-export * from "./accordion";
+export * from "./collapse-group";
 export * from "./animated-content";
 export * from "./avatar";
 export * from "./banner";

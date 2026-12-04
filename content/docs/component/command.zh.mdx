@@ -35,7 +35,7 @@ description: 对话框式命令面板——点击触发器（或应用快捷键�
 | ------------------ | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `items`            | `(CommandItemConfig \| CommandGroupConfig)[]`                                                            | 命令或分组命令                                                                                                                                                              |
 | `trigger`          | `React.ReactNode`                                                                                        | 触发器内容，渲染为一个打开对话框的 `type="button"`：它带 `aria-haspopup="dialog"`（直接写原生属性即可覆写）与 `aria-expanded`，你传入的其余原生按钮属性全部落在它身上；省略则自行控制 `open`                                       |
-| `disabled`         | `boolean`                                                                                                | 禁用触发按钮，仅阻止按钮打开面板，不改变面板内条目的行为；使用 `bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`                                                                                                                                                |
+| `disabled`         | `boolean`                                                                                                | 禁用触发按钮，仅阻止按钮打开面板，不改变面板内条目的行为；使用 `bg-disabled`、`text-disabled-foreground` 与 `cursor-not-allowed`                                                                                                                                                |
 | `open`             | `boolean`                                                                                                | 受控对话框状态；与 `onOpenChange` 配对就能接应用级热键（如 `⌘K`）——面板自己从不绑定全局按键                                                                                                            |
 | `defaultOpen`      | `boolean`                                                                                                | 初始状态（非受控），默认 `false`                                                                                                                                                 |
 | `onOpenChange`     | `(open: boolean) => void`                                                                                | 对话框状态回调                                                                                                                                                              |
@@ -65,7 +65,7 @@ description: 对话框式命令面板——点击触发器（或应用快捷键�
 | `icon`     | `React.ReactNode` | 行首图标                               |
 | `shortcut` | `React.ReactNode` | 快捷键提示，右侧渲染为原生 `<kbd>` 键帽，外观由当前方案提供；移动端（触屏或窄屏）不显示 |
 | `keywords` | `string[]`        | 仅用于筛选的补充关键词                        |
-| `disabled` | `boolean`         | 逐项禁用：使用 `bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`，不可选中且键盘导航跳过；关键词非空时整行从列表移除 |
+| `disabled` | `boolean`         | 逐项禁用：使用 `bg-disabled`、`text-disabled-foreground` 与 `cursor-not-allowed`，不可选中且键盘导航跳过；关键词非空时整行从列表移除 |
 
 #### CommandGroupConfig
 

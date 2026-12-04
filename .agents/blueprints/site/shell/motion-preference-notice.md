@@ -9,4 +9,4 @@
 - 右侧关闭按钮卸载横幅，共享行让位给浮动 topbar；两者都无内容时网格行塌缩归零；`motion` 纯文档页自身不显示。
 - 关闭状态按标签页会话记录（`sessionStorage`），同一会话内导航或重载不再出现；关闭只影响提示，不改变应用或系统偏好。
 - 目标语言页面存在时链当前语言；否则链中文正本并在链接文字标明中文。
-- 横幅铺 `bg-surface`，根与内容继承 `text-surface-fg`；关闭钮复用 text 按钮时显式覆盖为 `text-surface-fg`，不让按钮默认 `foreground` 落在霓虹表面渐变上。
+- 横幅铺 `bg-muted`，根与内容继承 `text-muted-foreground`；关闭钮复用 text 按钮时显式覆盖为 `text-muted-foreground`，不让按钮默认 `foreground` 落在霓虹表面渐变上。

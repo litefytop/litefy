@@ -48,13 +48,13 @@
   }
 
   .diff.remove {
-    --shiki-counter-color: var(--text-danger-independent);
-    background-color: color-mix(in oklab, var(--danger) 10%, transparent);
+    --shiki-counter-color: var(--text-destructive-independent);
+    background-color: color-mix(in oklab, var(--destructive) 10%, transparent);
   }
 
   .diff.remove::before {
     content: '-';
-    color: var(--text-danger-independent);
+    color: var(--text-destructive-independent);
   }
 
   .diff.add {

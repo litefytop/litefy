@@ -4,7 +4,10 @@ import { cn } from "../utils/cn";
 
 
 const rootClasses =
-  "grid w-fit grid-flow-col auto-cols-fr *:min-w-0 group-seam";
+  "grid w-fit grid-flow-col auto-cols-fr *:min-w-0 " +
+  "[&>*:not(:first-child):not(:last-child)]:rounded-none " +
+  "[&>*:first-child:not(:last-child)]:rounded-e-none " +
+  "[&>*:last-child:not(:first-child)]:rounded-s-none";
 
 export function Group({ className, children, ...props }: GroupProps) {
   return (

@@ -17,17 +17,17 @@ description: 基于 options 驱动、支持多种变体和方向设置的标签�
 
 ### 变体
 
-`variant` 切换触发器样式，默认 `line`（基础 demo 即该形态）；`primary` 为选中项铺 `primary` 对。
+`variant` 切换触发器样式，默认 `line`（基础 demo 即该形态）：未选中项 hover 文字与下横线转 `primary-hover`，选中项 `primary` 文字加横线；`primary` 选中项铺 `primary` 对，未选中项 hover 吃 `hover` 底色档。
 
 <ComponentPreview
-  name="tabs-variants"
+  name="tabs-primary"
 />
 
 ### 禁用
 
 每个选项卡的 `disabled` 独立原生禁用触发器，方向键跳过。
 
-`trigger` 使用 `text-disabled-fg` 与 `cursor-not-allowed`，`primary` 变体使用 `bg-disabled`。
+`trigger` 使用 `text-disabled-foreground` 与 `cursor-not-allowed`，`primary` 变体使用 `bg-disabled`。
 
 <ComponentPreview name="tabs-disabled" />
 
@@ -44,6 +44,7 @@ options 驱动的容器组件，管理活动值并以参数形式向 `TabsList`�
 | Prop             | Type                                                            | Description                                         |
 | ---------------- | --------------------------------------------------------------- | --------------------------------------------------- |
 | `options`        | `TabsOptionConfig[]`                                            | 标签定义                                                |
+| `variant`        | `'line' \| 'primary'`                                           | 触发器样式，默认 `'line'`：未选中项 hover 文字与下横线转 `primary-hover`、选中项 `primary` 文字加横线；`primary` 选中项铺 `primary` 对，未选中项 hover 吃 `hover` 底色档 |
 | `defaultValue`   | `string`                                                        | 初始活动标签值（非受控模式），缺省时取第一个选项的值                          |
 | `value`          | `string`                                                        | 活动标签值（受控模式）                                         |
 | `onValueChange`  | `(value: string) => void`                                       | 活动标签变化时的回调                                          |

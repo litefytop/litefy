@@ -12,7 +12,7 @@ const stageClasses =
 
 const contentClasses = cn(
   "pointer-events-auto relative w-full my-4 max-w-[min(28rem,calc(100%_-_--spacing(8)))]",
-  "rounded-xl border-frame border-border bg-accent p-4 text-accent-fg text-base leading-body shadow-elevated",
+  "rounded-xl border-frame border-border bg-popover p-4 text-popover-foreground text-base leading-body shadow-elevated",
 );
 
 const headerClasses = "mb-3 flex items-center justify-between gap-x-3";
@@ -28,13 +28,13 @@ const closeClasses = cn(
 
 const closeIconClasses = "size-4";
 
-const closeKeyClasses = "kbd";
+const closeKeyClasses = "kbd bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground";
 
 
 const titleIconClasses = cn(
   "inline-flex items-center gap-x-2 [&_svg]:size-4 [&_svg]:shrink-0",
   "data-[status^=s]:text-success-independent " +
-  "data-[status^=e]:text-danger-independent " +
+  "data-[status^=e]:text-destructive-independent " +
   "data-[status^=w]:text-warning-independent " +
   "data-[status^=i]:text-info-independent",
 );

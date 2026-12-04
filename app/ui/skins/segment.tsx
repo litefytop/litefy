@@ -14,12 +14,12 @@ const segmentClasses = cn(
   segmentLayoutClasses,
   "cursor-pointer",
   "control-text text-foreground motion-frame",
-  "aria-checked:bg-primary aria-checked:text-primary-fg",
+  "aria-checked:bg-primary aria-checked:text-primary-foreground",
 );
 
 const segmentDisabledClasses = cn(
   segmentLayoutClasses,
-  "cursor-not-allowed text-disabled-fg",
+  "cursor-not-allowed text-disabled-foreground",
 );
 
 export const segmentVariants = segmentClasses;
@@ -29,7 +29,7 @@ const borderedShellClasses =
   "control-text text-nowrap text-foreground underline-offset-4";
 
 const borderedCheckedBoxClasses =
-  "aria-checked:border-control aria-checked:bg-primary aria-checked:text-primary-fg aria-checked:shadow-frame";
+  "aria-checked:border-control aria-checked:bg-primary aria-checked:text-primary-foreground aria-checked:shadow-frame";
 const borderedCheckedHoverClasses = "aria-checked:hover:bg-primary-hover";
 
 const borderedItemClasses = cn(
@@ -41,7 +41,7 @@ const borderedItemClasses = cn(
 
 const borderedItemDisabledClasses = cn(
   buttonLayoutClasses,
-  "h-control cursor-not-allowed px-2 text-disabled-fg motion-frame rounded-sm",
+  "h-control cursor-not-allowed px-2 text-disabled-foreground motion-frame rounded-sm",
 );
 
 const borderlessGroupClasses =

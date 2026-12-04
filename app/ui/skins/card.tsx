@@ -24,7 +24,7 @@ export interface CardButtonProps extends Omit<React.ComponentProps<"button">, "c
 }
 
 export const cardClasses =
-  "block w-full min-w-0 rounded-lg bg-accent text-accent-fg border-frame border-border shadow-block";
+  "block w-full min-w-0 rounded-lg bg-card text-card-foreground border-frame border-border shadow-block";
 
 export const cardInnerClasses: Record<ContentSize, string> = {
   sm: "flex flex-col gap-3 p-3",
@@ -36,7 +36,8 @@ export const cardInnerClasses: Record<ContentSize, string> = {
 export const cardButtonClasses = cn(
   "w-full cursor-pointer text-left [font:inherit] motion-frame",
   "hover:lift hover:shadow-block-hover focus-visible:focus-ring active:crush active:shadow-frame-active",
-  "card-plain",
+  "data-[variant=text]:bg-transparent data-[variant=text]:border-transparent data-[variant=text]:shadow-none",
+  "hover:data-[variant=text]:border-border",
 );
 
 const cardButtonPadClasses: Record<ContentSize, string> = {

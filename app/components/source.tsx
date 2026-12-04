@@ -25,6 +25,7 @@ for (const glob of [
   import.meta.glob("../ui/components/*.@(tsx|ts)", { query: "?raw", import: "default" }),
   import.meta.glob("../ui/utils/*.@(tsx|ts)", { query: "?raw", import: "default" }),
   import.meta.glob("../ui/skins/*.@(tsx|ts)", { query: "?raw", import: "default" }),
+  import.meta.glob("../ui/schemes/*.css", { query: "?raw", import: "default" }),
   import.meta.glob("../ui/schemes/*/index.css", { query: "?raw", import: "default" }),
 ]) {
   for (const [key, load] of Object.entries(glob)) {

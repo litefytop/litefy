@@ -32,27 +32,27 @@ const cellThumbHorizontalLayoutClasses = cn(cellThumbLayoutClasses, "h-control w
 const cellThumbVerticalLayoutClasses = cn(cellThumbLayoutClasses, "w-control h-6 after:h-[3px] after:w-5");
 const cellThumbHorizontalClasses = cn(cellThumbHorizontalLayoutClasses, "after:bg-primary cursor-grab active:cursor-grabbing");
 const cellThumbVerticalClasses = cn(cellThumbVerticalLayoutClasses, "after:bg-primary cursor-grab active:cursor-grabbing");
-const cellThumbHorizontalDisabledClasses = cn(cellThumbHorizontalLayoutClasses, "after:bg-disabled-fg cursor-not-allowed");
-const cellThumbVerticalDisabledClasses = cn(cellThumbVerticalLayoutClasses, "after:bg-disabled-fg cursor-not-allowed");
+const cellThumbHorizontalDisabledClasses = cn(cellThumbHorizontalLayoutClasses, "after:bg-disabled-foreground cursor-not-allowed");
+const cellThumbVerticalDisabledClasses = cn(cellThumbVerticalLayoutClasses, "after:bg-disabled-foreground cursor-not-allowed");
 const hideIndicatorClasses = "after:hidden";
 
 const textClassesByState = (normal: string, disabledClasses: string) =>
     ({ disabled }: SlotState) => disabled ? disabledClasses : normal;
 
 const cellLabelHorizontalClasses = textClassesByState(
-    "z-10 absolute whitespace-nowrap px-3 py-1 text-xs text-surface-fg start-0",
-    "z-10 absolute whitespace-nowrap px-3 py-1 text-xs text-disabled-fg start-0",
+    "z-10 absolute whitespace-nowrap px-3 py-1 text-xs text-muted-foreground start-0",
+    "z-10 absolute whitespace-nowrap px-3 py-1 text-xs text-disabled-foreground start-0",
 );
-const cellValueNormalClasses = "z-10 absolute pointer-events-none whitespace-nowrap px-3 py-1 text-xs tabular-nums text-surface-fg";
-const cellValueDisabledClasses = "z-10 absolute pointer-events-none whitespace-nowrap px-3 py-1 text-xs tabular-nums text-disabled-fg";
+const cellValueNormalClasses = "z-10 absolute pointer-events-none whitespace-nowrap px-3 py-1 text-xs tabular-nums text-muted-foreground";
+const cellValueDisabledClasses = "z-10 absolute pointer-events-none whitespace-nowrap px-3 py-1 text-xs tabular-nums text-disabled-foreground";
 const cellValueHorizontalClasses = textClassesByState(cn(cellValueNormalClasses, "end-0"), cn(cellValueDisabledClasses, "end-0"));
 const cellValueVerticalClasses = textClassesByState(cn(cellValueNormalClasses, "top-0 inset-x-0 text-center"), cn(cellValueDisabledClasses, "top-0 inset-x-0 text-center"));
 
 const labelClasses = "shrink-0 whitespace-nowrap text-xs text-foreground";
-const labelDisabledClasses = "shrink-0 whitespace-nowrap text-xs text-disabled-fg";
+const labelDisabledClasses = "shrink-0 whitespace-nowrap text-xs text-disabled-foreground";
 const valueLayoutClasses = "pointer-events-none shrink-0 whitespace-nowrap text-xs tabular-nums";
 const valueClasses = cn(valueLayoutClasses, "text-foreground");
-const valueDisabledClasses = cn(valueLayoutClasses, "text-disabled-fg");
+const valueDisabledClasses = cn(valueLayoutClasses, "text-disabled-foreground");
 
 const trackBaseClasses = "relative touch-none select-none";
 const trackDefaultHorizontalClasses = cn(trackBaseClasses, "rounded-pill bg-border h-1 w-112 grow min-w-0 max-w-112");
@@ -60,18 +60,18 @@ const trackDefaultHorizontalDisabledClasses = cn(trackBaseClasses, "rounded-pill
 const trackDefaultVerticalClasses = cn(trackBaseClasses, "rounded-pill bg-border w-1 h-64 shrink-0");
 const trackDefaultVerticalDisabledClasses = cn(trackBaseClasses, "rounded-pill bg-disabled w-1 h-64 shrink-0");
 const trackCellFaceClasses = "rounded-sm border-frame border-border shadow-frame overflow-hidden";
-const trackCellHorizontalClasses = cn(trackBaseClasses, trackCellFaceClasses, "focus-within:focus-ring bg-surface text-surface-fg h-control w-full min-w-0 max-w-112");
-const trackCellHorizontalDisabledClasses = cn(trackBaseClasses, trackCellFaceClasses, "bg-disabled text-disabled-fg h-control w-full min-w-0 max-w-112");
-const trackCellVerticalClasses = cn(trackBaseClasses, trackCellFaceClasses, "focus-within:focus-ring bg-surface text-surface-fg w-control h-64 shrink-0");
-const trackCellVerticalDisabledClasses = cn(trackBaseClasses, trackCellFaceClasses, "bg-disabled text-disabled-fg w-control h-64 shrink-0");
+const trackCellHorizontalClasses = cn(trackBaseClasses, trackCellFaceClasses, "focus-within:focus-ring bg-muted text-muted-foreground h-control w-full min-w-0 max-w-112");
+const trackCellHorizontalDisabledClasses = cn(trackBaseClasses, trackCellFaceClasses, "bg-disabled text-disabled-foreground h-control w-full min-w-0 max-w-112");
+const trackCellVerticalClasses = cn(trackBaseClasses, trackCellFaceClasses, "focus-within:focus-ring bg-muted text-muted-foreground w-control h-64 shrink-0");
+const trackCellVerticalDisabledClasses = cn(trackBaseClasses, trackCellFaceClasses, "bg-disabled text-disabled-foreground w-control h-64 shrink-0");
 
 const defaultThumbLayoutClasses =
     "absolute block size-6 rounded-pill touch-none " +
     "border-frame border-border shadow-base motion-frame";
 const defaultThumbClasses = cn(
     defaultThumbLayoutClasses,
-    "cursor-grab active:cursor-grabbing bg-accent",
-    "active:bg-hover focus-visible:focus-ring thumb-hit",
+    "cursor-grab active:cursor-grabbing bg-background",
+    "active:bg-accent focus-visible:focus-ring thumb-hit",
 );
 const defaultThumbDisabledClasses = cn(
     defaultThumbLayoutClasses,

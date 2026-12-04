@@ -46,11 +46,22 @@ export { ChipGroup, chipBase, chipClasses, chipVariants } from "./chip-group";
 export type { ChipVariant } from "./chip-group";
 export type { ChipGroupProps } from "@/ui";
 export type { SliderVariant } from "./slider";
-export { Collapse, collapseRootClasses, collapseItemClasses, collapsePartClasses } from "./collapse";
-export { Disclosure, disclosureClasses, disclosureSkinProps } from "./disclosure";
+export {
+  Collapse,
+  collapseBorderlessRootClasses,
+  collapseDisabledItemClasses,
+  collapseFrameClasses,
+  collapseItemClasses,
+  collapsePartClasses,
+  collapseRootClasses,
+  collapseRootDisabledClasses,
+} from "./collapse";
+export type { CollapseDirection, CollapseVariant } from "./collapse";
+export { Disclosure, DisclosureGroup } from "./disclosure";
+export type { DisclosureVariant } from "./disclosure";
 export type { CollapseProps } from "@/ui";
-export { Accordion } from "./accordion";
-export type { AccordionProps, CollapseItemConfig } from "@/ui";
+export { CollapseGroup } from "./collapse-group";
+export type { CollapseGroupProps, CollapseItemConfig, DisclosureProps, DisclosureGroupProps, DisclosureItemConfig } from "@/ui";
 export { Combobox } from "./combobox";
 export type { ComboboxProps, ComboboxFetcher } from "@/ui";
 export { Command } from "./command";

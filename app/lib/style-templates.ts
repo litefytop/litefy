@@ -51,7 +51,7 @@ const BRAND_OPTIONS: PaletteOption[] = [
   { name: "violet", label: "Violet", swatch: "oklch(60.6% 0.25 292.717)" },
 ];
 
-const SURFACE_OPTIONS: PaletteOption[] = [
+const MUTED_OPTIONS: PaletteOption[] = [
   { name: "default", label: "Default" },
   { name: "gray", label: "Gray", swatch: "oklch(55.1% 0.027 264.364)" },
   { name: "mauve", label: "Mauve", swatch: "oklch(55% 0.02 325.68)" },
@@ -82,11 +82,11 @@ export const STYLE_TEMPLATES: StyleTemplate[] = [
         options: BRAND_OPTIONS,
       },
       {
-        storageKey: "surface-storage",
-        attr: "data-surface",
-        label: { zh: "表面色板", en: "Surface palette" },
-        dotVar: "--surface",
-        options: SURFACE_OPTIONS,
+        storageKey: "muted-storage",
+        attr: "data-muted",
+        label: { zh: "次要背景色", en: "Muted palette" },
+        dotVar: "--muted",
+        options: MUTED_OPTIONS,
       },
     ],
   },

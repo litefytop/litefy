@@ -17,9 +17,9 @@ description: 基于原生 JavaScript Date 的日历面板组件，支持受控�
 
 ### 限制日期
 
-- 非当月日期使用 `bg-surface` 背景色与 `text-surface-fg` 文字色；选中或处于日期区间时统一使用 `bg-primary` 与 `text-primary-fg` 激活
+- 非当月日期使用 `bg-muted` 背景色与 `text-muted-foreground` 文字色；选中或处于日期区间时统一使用 `bg-primary` 与 `text-primary-foreground` 激活
 - 所有日期格均无圆角，圆角只由日历外容器承担
-- 禁用日期独占 `rounded-none`、`bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`，不叠加悬停、激活或月外样式，不可聚焦、不可选择
+- 禁用日期独占 `rounded-none`、`bg-disabled`、`text-disabled-foreground` 与 `cursor-not-allowed`，不叠加悬停、激活或月外样式，不可聚焦、不可选择
 
 <ComponentPreview name="calendar-disabled" />
 
@@ -173,7 +173,7 @@ Calendar.calendarMonthLabels = ["一月", "二月", /* ... */];
 | 属性             | 类型                               | 描述                                                                           |
 | -------------- | -------------------------------- | ---------------------------------------------------------------------------- |
 | `date`         | `Date`                           | 该格子渲染的日期（显示 `date.getDate()`）                                                |
-| `outsideMonth` | `boolean`                        | 使用 `bg-surface` 背景色与 `text-surface-fg` 文字色弱化非当月格子，默认 `false`               |
+| `outsideMonth` | `boolean`                        | 使用 `bg-muted` 背景色与 `text-muted-foreground` 文字色弱化非当月格子，默认 `false`               |
 | `selected`     | `boolean`                        | 将格子高亮为激活状态，默认 `false`                                             |
 | `tabStop`      | `boolean`                        | Roving tabindex：`true` 使该格子成为唯一 Tab 停靠点；省略则保持原生 Tab 行为                       |
 | `rangeRole`    | `"start" \| "end" \| "between"` | 区间角色，发射 `data-range` 并参与 `aria-selected`；省略即不在区间内                    |
@@ -198,7 +198,7 @@ Calendar.calendarMonthLabels = ["一月", "二月", /* ... */];
 
 | Attribute | Description |
 | --- | --- |
-| `[data-outside-month]` | 位于日期格子上——该日期属于相邻月份时存在，使用 `bg-surface` 与 `text-surface-fg`，无圆角，保留选择与焦点行为 |
+| `[data-outside-month]` | 位于日期格子上——该日期属于相邻月份时存在，使用 `bg-muted` 与 `text-muted-foreground`，无圆角，保留选择与焦点行为 |
 | `[data-disabled]` | 位于根元素上——整个日历禁用时存在 |
 | `[data-view]` | 位于月 / 年网格上——取值 `"month"` 或 `"year"`；日网格上不存在 |
 | `[data-active]` | 位于标题按钮上——当前视图对应的那个按钮存在 |

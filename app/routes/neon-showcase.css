@@ -4,6 +4,7 @@
  * scans the shared skins lane plus the route's own source and the shared chrome it renders.
  */
 @import "tailwindcss" source(none);
+@import "../ui/schemes/base.css";
 @import "../ui/schemes/neon-gradient/index.css";
 @source "../ui/skins";
 @source "./neon-showcase.tsx";

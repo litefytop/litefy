@@ -16,4 +16,4 @@
 - `depth` 以 `--litefy-depth` 变量下发（分隔行、trigger、item、branch 各输出）；`aria-level = depth + 1`；`icon` 可传函数按 `open` 渲染，分支固定尾部 `ChevronRight`（`data-open`）
 - 槽位：`classNames: trigger / item / label / group / node / labelText / icon / branch / clip`；`styles: trigger / item / label`
 - `classNames.trigger/item` 为 `SlotClassName`（string 或 `(state: SlotState) => string | undefined`），用 `resolveSlotClassName` 按节点 disabled 解析；`mergeStateSlots` 对 string/string 静态 `cn`，含 function 时返回状态函数，双方按同一状态求值后 `cn`
-- 禁用遵循 `ui/schemes.md` 第 8 条：branch 原生 disabled；link 去掉 href、`tabIndex=-1` 并输出 `aria-disabled`，点击 `preventDefault`；皮肤逐节点完整替换 trigger/item 正常类串，保留布局并使用禁用色与 `cursor-not-allowed`
+- 禁用遵循 `ui/schemes.md`「皮肤行为契约」第 1 条：branch 原生 disabled；link 去掉 href、`tabIndex=-1` 并输出 `aria-disabled`，点击 `preventDefault`；皮肤逐节点完整替换 trigger/item 正常类串，保留布局并使用禁用色与 `cursor-not-allowed`

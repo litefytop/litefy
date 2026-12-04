@@ -15,7 +15,7 @@ export default function Demo() {
             key={`${direction}-${round}`}
             direction={direction}
             distance={32}
-            className="flex h-16 w-32 items-center justify-center rounded-lg border bg-surface text-surface-fg text-sm font-medium"
+            className="flex h-16 w-32 items-center justify-center rounded-lg border bg-muted text-muted-foreground text-sm font-medium"
           >
             {direction}
           </AnimatedContent>

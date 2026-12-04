@@ -32,11 +32,11 @@ type Lang = "zh" | "en";
 const TOKENS: { token: string; en: string; zh: string }[] = [
   { token: "--background", en: "Page canvas", zh: "页面画布" },
   { token: "--foreground", en: "Body text", zh: "正文" },
-  { token: "--surface-fg", en: "Surface text", zh: "表面文字" },
-  { token: "--success-fg", en: "Success", zh: "成功" },
-  { token: "--info-fg", en: "Info", zh: "信息" },
-  { token: "--warning-fg", en: "Warning", zh: "警告" },
-  { token: "--danger-fg", en: "Danger", zh: "危险" },
+  { token: "--muted-foreground", en: "Surface text", zh: "表面文字" },
+  { token: "--success-foreground", en: "Success", zh: "成功" },
+  { token: "--info-foreground", en: "Info", zh: "信息" },
+  { token: "--warning-foreground", en: "Warning", zh: "警告" },
+  { token: "--destructive-foreground", en: "Destructive", zh: "危险" },
 ];
 
 const COPY: Record<
@@ -521,8 +521,8 @@ function TemplateScene({
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <header className="sticky top-0 z-40 border-b bg-surface text-surface-fg">
+    <div className="flex min-h-screen flex-col bg-muted text-muted-foreground">
+      <header className="sticky top-0 z-40 border-b text-muted-foreground">
         <div className="mx-auto flex h-14 w-full max-w-320 items-center gap-2 px-4 md:px-6 lg:px-8">
           <Link
             to={homeHref}
@@ -532,7 +532,7 @@ function TemplateScene({
           >
             <span className="flex items-center rounded-sm border border-border text-xs font-bold tracking-tight">
               <span className="bg-foreground px-2 py-1 text-background">SOFT</span>
-              <span className="max-sm:hidden bg-primary px-2 py-1 text-primary-fg">MINIMAL</span>
+              <span className="max-sm:hidden bg-primary px-2 py-1 text-primary-foreground">MINIMAL</span>
             </span>
           </Link>
           <NavBar
@@ -567,13 +567,13 @@ function TemplateScene({
         </div>
       </header>
 
-      <main className="flex flex-col flex-1 w-full">
-        <section className="px-4 md:px-6 lg:px-8 py-12 md:py-16 lg:py-20 border-b bg-surface text-surface-fg">
+      <main className="flex flex-col flex-1 w-full bg-background text-foreground">
+        <section className="px-4 md:px-6 lg:px-8 py-12 md:py-16 lg:py-20 border-b bg-background text-foreground">
           <div className="grid gap-6 mx-auto w-full max-w-320 md:grid-cols-[1.2fr_1fr] md:items-center">
             <header className="flex flex-col gap-3">
               <p className="typo-kicker">{t.hero.eyebrow}</p>
               <h1 className="typo-headline">{templateTitle(tpl, lang)}</h1>
-              <p className="max-w-256 text-sm text-surface-fg">{tpl.desc[lang]}</p>
+              <p className="max-w-256 text-sm text-muted-foreground">{tpl.desc[lang]}</p>
               <div className="flex flex-wrap gap-2">
                 <Link to={`${docsHref}/overview`} className={buttonVariants.primary}>
                   {t.hero.cta}
@@ -586,7 +586,7 @@ function TemplateScene({
             </header>
             <Card className="flex flex-col gap-3">
               <h2 className="text-sm font-medium">{t.hero.ramp}</h2>
-              <p className="text-xs text-surface-fg">{t.hero.rampDesc}</p>
+              <p className="text-xs text-muted-foreground">{t.hero.rampDesc}</p>
               <PaletteSection palettes={tpl.palettes} lang={lang} />
             </Card>
           </div>
@@ -599,13 +599,13 @@ function TemplateScene({
         <RulesBlock t={t} />
       </main>
 
-      <footer className="px-4 md:px-6 lg:px-8 py-12 md:py-16 lg:py-20 border-t bg-surface text-surface-fg">
+      <footer className="px-4 md:px-6 lg:px-8 py-12 md:py-16 lg:py-20 border-t text-muted-foreground">
         <div className="flex flex-col gap-4 mx-auto w-full max-w-320">
           <div className="flex flex-wrap items-center gap-4">
             <span className="flex items-center gap-2 font-medium">
               <Flag className="size-4 text-primary" aria-hidden />
               Litefy
-              <span className="text-xs text-surface-fg">{t.footer.tagline}</span>
+              <span className="text-xs text-muted-foreground">{t.footer.tagline}</span>
             </span>
             <nav className="flex flex-wrap ms-auto gap-3">
               <Link className="text-sm hover:underline" to={docsHref}>
@@ -632,7 +632,7 @@ function TemplateScene({
           </div>
           <Separator />
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-surface-fg">{t.footer.rights}</span>
+            <span className="text-xs text-muted-foreground">{t.footer.rights}</span>
             <Link to={homeHref} className={cn(textLinkClass, "ms-auto")}>
               <House className="size-4" aria-hidden />
               {t.home}
@@ -881,7 +881,7 @@ function DemoBrick({ demo, cta }: { demo: DemoKind; cta: string }) {
     return (
       <button
         type="button"
-        className="flex h-11 w-full cursor-pointer items-center justify-center rounded-pill bg-surface text-sm text-surface-fg shadow-frame motion-frame hover:lift active:crush active:shadow-frame-active focus-visible:focus-ring"
+        className="flex h-11 w-full cursor-pointer items-center justify-center rounded-pill bg-muted text-sm text-muted-foreground shadow-frame motion-frame hover:lift active:crush active:shadow-frame-active focus-visible:focus-ring"
       >
         {cta}
       </button>
@@ -891,7 +891,7 @@ function DemoBrick({ demo, cta }: { demo: DemoKind; cta: string }) {
     return (
       <button
         type="button"
-        className="flex h-11 w-full cursor-pointer items-center justify-center rounded-pill bg-surface text-sm text-surface-fg motion-frame hover:bg-primary hover:text-primary-fg focus-visible:focus-ring"
+        className="flex h-11 w-full cursor-pointer items-center justify-center rounded-pill bg-muted text-sm text-muted-foreground motion-frame hover:bg-primary hover:text-primary-foreground focus-visible:focus-ring"
       >
         {cta}
       </button>
@@ -900,7 +900,7 @@ function DemoBrick({ demo, cta }: { demo: DemoKind; cta: string }) {
   return (
     <button
       type="button"
-      className="flex h-11 w-full cursor-pointer items-center justify-center rounded-pill bg-primary text-sm text-primary-fg motion-frame hover:lift hover:bg-primary-hover focus-visible:focus-ring"
+      className="flex h-11 w-full cursor-pointer items-center justify-center rounded-pill bg-primary text-sm text-primary-foreground motion-frame hover:lift hover:bg-primary-hover focus-visible:focus-ring"
     >
       {cta}
     </button>
@@ -960,7 +960,7 @@ function RulesBlock({ t }: { t: Copy }) {
         </div>
         <Card className="flex flex-col gap-3 lg:col-span-2">
           <div className="flex items-center gap-2">
-            <span className={cn(chipBase, chipVariants.danger)}>
+            <span className={cn(chipBase, chipVariants.destructive)}>
               {r.anti}
             </span>
             <span className="text-xs text-foreground">{r.antiDesc}</span>

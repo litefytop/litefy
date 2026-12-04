@@ -12,7 +12,7 @@
 
 - `value` 钳入 `[min, max]`；`percent = (value − min) / (max − min) × 100` 钳 0–100；`max ≤ min` 视为退化量程，percent 恒 0
 - 分档按 HTML meter 规则（resolveZone 保留）：`low` / `high` / `optimum` 先各自钳入 `[min, max]`，`low > high` 时取 `low = high`；`optimum` 缺省取量程中点
-  - `optimum < low`：`value < low` → success；`value > high` → danger；其余 warning
-  - `optimum > high`：`value > high` → success；`value < low` → danger；其余 warning
+  - `optimum < low`：`value < low` → success；`value > high` → destructive；其余 warning
+  - `optimum > high`：`value > high` → success；`value < low` → destructive；其余 warning
   - 其余（`low ≤ optimum ≤ high`）：`low ≤ value ≤ high` → success；否则 warning
-- 根元素输出 `data-zone`（`success` / `warning` / `danger` 三值——原生 meter 恒分档、无 primary 档）；骨架不做 JS 补间，宽度随渲染直接跳变（过渡由皮肤 duration-md 表达）
+- 根元素输出 `data-zone`（`success` / `warning` / `destructive` 三值——原生 meter 恒分档、无 primary 档）；骨架不做 JS 补间，宽度随渲染直接跳变（过渡由皮肤 duration-md 表达）

@@ -12,4 +12,4 @@
 - 无障碍：dropzone `role="button"`，`tabIndex` 为 0（disabled 时 −1），`Enter` / `Space` 触发选取；`aria-disabled`、`data-dragging`、`data-disabled`
 - 缺省子内容为 label + hint 两行文案，传 `children` 整体替换；动作经 `actionsRef` 暴露
 - 槽位：`classNames.dropzone/hiddenInput/label/hint`；`styles.dropzone/hiddenInput`；classNames 全为 string
-- 禁用遵循 `ui/schemes.md` 第 8 条：隐藏 input 原生 disabled，dropzone 输出 `aria-disabled` / `data-disabled` 且 `tabIndex=-1`；皮肤用 `mergeSlots` 完整替换 dropzone/hint 正常类串，保留布局并显式禁用色与 `cursor-not-allowed`
+- 禁用遵循 `ui/schemes.md`「皮肤行为契约」第 1 条：隐藏 input 原生 disabled，dropzone 输出 `aria-disabled` / `data-disabled` 且 `tabIndex=-1`；皮肤用 `mergeSlots` 完整替换 dropzone/hint 正常类串，保留布局并显式禁用色与 `cursor-not-allowed`

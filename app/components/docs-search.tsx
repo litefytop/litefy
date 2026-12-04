@@ -151,7 +151,7 @@ export function DocsSearchTrigger({
         {label}
       </span>
       <kbd
-        className={cn("kbd pointer-coarse:hidden", compactOnMobile && "max-sm:hidden")}
+        className={cn("kbd bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground pointer-coarse:hidden", compactOnMobile && "max-sm:hidden")}
       >
         Ctrl K
       </kbd>

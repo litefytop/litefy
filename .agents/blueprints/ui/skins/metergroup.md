@@ -6,7 +6,7 @@
 
 1. 根（组合皮肤）：`flex w-full flex-col gap-2`
 2. `track`：`flex h-2 w-full rounded-pill bg-border`——对比线（用户定 2026-11-26：轨道族一律 `border`，见 `ui/schemes/elevation.md`「轨道车道」）；不设 overflow-hidden（hover 提示要逃出轨道），段端圆角由段按位置答
-3. `segment`：`group/meter relative h-full transition-[width] duration-md ease-out` + 端角 `first-of-type:rounded-l-pill` / `last-of-type:rounded-r-pill`（中段直角相连，末段圆角即填充收尾——Progress 填充先例）；`tip` 是段内独立提示 span，使用 `pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 whitespace-nowrap rounded-md border-frame border-border bg-accent px-2 py-0.5 text-xs text-foreground`，`opacity-0` → `group-hover/meter:opacity-100`，`transition-opacity duration-sm`
+3. `segment`：`group/meter relative h-full transition-[width] duration-md ease-out` + 端角 `first-of-type:rounded-l-pill` / `last-of-type:rounded-r-pill`（中段直角相连，末段圆角即填充收尾——Progress 填充先例）；`tip` 是段内独立提示 span，使用 `pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 whitespace-nowrap rounded-md border-frame border-border bg-background px-2 py-0.5 text-xs text-foreground`，`opacity-0` → `group-hover/meter:opacity-100`，`transition-opacity duration-sm`
 4. `legend`：`flex flex-wrap gap-x-4 gap-y-1 text-xs text-foreground`——换行流式组两轴 gap 齐备，窄容器逐项换行
 5. `legendItem`：`inline-flex items-center gap-1.5`
 6. `swatch`：`size-1.5 rounded-pill`

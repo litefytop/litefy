@@ -56,8 +56,8 @@ function DemoCode({ load, hint }: { load: () => Promise<string>; hint: string })
 function GallerySkeleton() {
   return (
     <div className="flex flex-col items-center gap-2 w-full max-w-64">
-      <div className="block rounded-md bg-hover motion-safe:animate-pulse h-6 w-2/3" />
-      <div className="block rounded-md bg-hover motion-safe:animate-pulse h-2 w-full" />
+      <div className="block rounded-md bg-muted motion-safe:animate-pulse h-6 w-2/3" />
+      <div className="block rounded-md bg-muted motion-safe:animate-pulse h-2 w-full" />
     </div>
   );
 }
@@ -94,7 +94,7 @@ export function TemplatesDetail({ slug }: { slug: string }) {
         <h1 className="m-0 text-h2 font-strong">{zh ? copy.title.zh : copy.title.en}</h1>
         <p className="m-0 text-sm font-field">{zh ? copy.desc.zh : copy.desc.en}</p>
         <div className="flex items-center gap-2">
-          <code className="min-w-0 truncate whitespace-nowrap rounded-md border border-border bg-hover px-3 py-1.5 font-mono text-sm text-foreground">
+          <code className="min-w-0 truncate whitespace-nowrap rounded-md border border-border bg-muted px-3 py-1.5 font-mono text-sm text-muted-foreground">
             {pullCommand}
           </code>
           <Button

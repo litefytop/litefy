@@ -21,7 +21,7 @@ Switching languages at runtime only requires swapping the `texts` object — the
 
 `disabled` natively disables the trigger and all action buttons, marks the root element with `aria-disabled`, keeps the panel from opening, and stops rule editing, the suggestion list and input handling.
 
-The disabled appearance uses `bg-disabled`, `text-disabled-fg` and `cursor-not-allowed`.
+The disabled appearance uses `bg-disabled`, `text-disabled-foreground` and `cursor-not-allowed`.
 
 <ComponentPreview name="filter-combobox-disabled" />
 
@@ -42,7 +42,7 @@ Top to bottom inside the panel: the token input flow, the list area (dual-state 
 - **The panel height is fixed** (flex column + fixed height, capped at 24rem), so content growing or shrinking never jumps; the list area is always rendered with `flex-1` and keeps its height even when empty, the hint row stays pinned to the panel's bottom, and rules or suggestions scroll inside the list area when they overflow.
 - **The list area serves double duty**: with no input (the `field` stage with an empty input) it shows the committed rule list (plain list rows stacked vertically); once typing starts it switches to suggestions, and clearing switches back; in the `field` stage with empty input, Space or `→` switches to the field suggestions (`Backspace` goes back).
 - The input flow is one wrappable single-line flow: a search icon prefix (a 44px touch target, negative-margin bleed), the dashed draft chip, the input, and the confirm / discard buttons in order, all wrapping with the content; committed rules are not part of the input flow.
-- The clear button is the **suffix segment** of the input group container (a 44px touch target): a negative-margin bleed hugging the bar's right end and corner radius, with a background matching the panel (`bg-accent`), shown once committed rules exist.
+- The clear button is the **suffix segment** of the input group container (a 44px touch target): a negative-margin bleed hugging the bar's right end and corner radius, with a background matching the panel (`bg-background`), shown once committed rules exist.
 - Clicking any blank spot in the input area focuses the input.
 
 **The hint row** matches `command`'s footer: a separate row at the panel's bottom (`border-t` separator, hidden as a whole row on touch and narrow screens), with fixed ↑↓ key caps on the left and a dynamic hint on the right that changes by stage — the rule-list state hints "↵ edit / Del delete / Space → filter columns", the `field` / `operator` stages hint "↵ select / esc cancel", and the `value` stage shows date-format and separator key caps (text fields have no dynamic hint). The dynamic hint may span several items: the hint row wraps, the right hint group can shrink and wrap, and the key-cap group is never compressed — a taller hint row only compresses the list area and never overflows the panel horizontally.

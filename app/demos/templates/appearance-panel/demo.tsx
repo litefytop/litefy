@@ -50,10 +50,10 @@ const PALETTE_ROWS: PaletteRowConfig[] = [
     ],
   },
   {
-    storageKey: "surface-storage",
-    attr: "data-surface",
-    label: "Surface palette",
-    dotVar: "--surface",
+    storageKey: "muted-storage",
+    attr: "data-muted",
+    label: "Muted palette",
+    dotVar: "--muted",
     options: [
       { name: "default", label: "Default" },
       { name: "gray", label: "Gray", swatch: "oklch(55.1% 0.027 264.364)" },
@@ -122,32 +122,49 @@ export default function Demo() {
   const motion = useMotionPreference();
 
   return (
-    <div className="flex w-96 max-w-full flex-col gap-4 rounded-md border-frame border-border bg-accent p-4 text-accent-fg shadow-elevated">
-      <Section label="Appearance">
-        <SegmentGroup
-          aria-label="Appearance"
-          className="w-full"
-          value={theme}
-          onValueChange={(value) => setTheme(value as ThemeMode)}
-          options={THEME_OPTIONS}
-        />
-      </Section>
-      <Section label="Motion">
-        <SegmentGroup
-          aria-label="Motion"
-          className="w-full"
-          value={motion.mode}
-          onValueChange={(value) => motion.setMode(value as MotionMode)}
-          options={MOTION_OPTIONS}
-        />
-      </Section>
-      <Section label="Palette">
-        <div className="flex flex-col gap-3">
-          {PALETTE_ROWS.map((config) => (
-            <SwatchRow key={config.storageKey} config={config} />
-          ))}
-        </div>
-      </Section>
+    <div className="flex min-h-[36rem] w-full flex-col bg-background">
+      <header className="relative flex h-14 w-full items-center justify-between bg-muted px-4 text-muted-foreground">
+        <p className="m-0 text-sm font-strong">Acme workspace</p>
+        <span
+          aria-hidden="true"
+          className="flex size-8 items-center justify-center rounded-full bg-background text-foreground border-frame border-border text-sm"
+        >
+          AZ
+        </span>
+        <section className="absolute right-4 top-full z-10 mt-2 flex w-96 max-w-[calc(100vw_-_2rem)] flex-col gap-4 rounded-md border-frame border-border bg-background p-4 text-foreground shadow-elevated">
+          <Section label="Appearance">
+            <SegmentGroup
+              aria-label="Appearance"
+              className="w-full"
+              value={theme}
+              onValueChange={(value) => setTheme(value as ThemeMode)}
+              options={THEME_OPTIONS}
+            />
+          </Section>
+          <Section label="Motion">
+            <SegmentGroup
+              aria-label="Motion"
+              className="w-full"
+              value={motion.mode}
+              onValueChange={(value) => motion.setMode(value as MotionMode)}
+              options={MOTION_OPTIONS}
+            />
+          </Section>
+          <Section label="Palette">
+            <div className="flex flex-col gap-3">
+              {PALETTE_ROWS.map((config) => (
+                <SwatchRow key={config.storageKey} config={config} />
+              ))}
+            </div>
+          </Section>
+        </section>
+      </header>
+
+      <div className="flex flex-1 flex-col gap-4 p-6">
+        <div className="h-6 w-48 rounded-md bg-muted" />
+        <div className="h-6 w-80 max-w-full rounded-md bg-muted" />
+        <div className="h-6 w-64 rounded-md bg-muted" />
+      </div>
     </div>
   );
 }

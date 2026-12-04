@@ -13,14 +13,14 @@ const dropzoneFaceClasses =
 const dropzoneClasses = cn(
   dropzoneBaseClasses,
   dropzoneFaceClasses,
-  "cursor-pointer bg-accent text-accent-fg focus-visible:focus-ring " +
-  "[&:is(:hover,[data-dragging])]:bg-hover [&:is(:hover,[data-dragging])]:text-hover-fg",
+  "cursor-pointer bg-background text-foreground focus-visible:focus-ring " +
+  "[&:is(:hover,[data-dragging])]:bg-accent [&:is(:hover,[data-dragging])]:text-accent-foreground",
 );
 
 const dropzoneDisabledClasses = cn(
   dropzoneBaseClasses,
   dropzoneFaceClasses,
-  "cursor-not-allowed bg-disabled text-disabled-fg",
+  "cursor-not-allowed bg-disabled text-disabled-foreground",
 );
 
 const hiddenInputClasses =
@@ -30,7 +30,7 @@ const hiddenInputDisabledClasses = cn(hiddenInputClasses, "cursor-not-allowed");
 const labelClasses = "text-sm leading-5 control-label";
 
 const hintClasses = "text-xs leading-body font-field text-foreground";
-const hintDisabledClasses = "text-xs leading-body font-field text-disabled-fg";
+const hintDisabledClasses = "text-xs leading-body font-field text-disabled-foreground";
 
 export function Upload({ className, classNames, disabled, ...props }: UploadProps) {
   return (

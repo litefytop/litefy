@@ -91,40 +91,37 @@ const LABELS = {
 const TOKEN_NAMES = [
   "background",
   "foreground",
-  "surface",
-  "surface-fg",
+  "muted",
+  "muted-foreground",
   "accent",
-  "accent-fg",
+  "accent-foreground",
   "disabled",
-  "disabled-fg",
-  "hover",
-  "hover-fg",
-  "border",
+  "disabled-foreground",
+    "border",
   "primary",
-  "primary-fg",
+  "primary-foreground",
   "primary-hover",
-  "danger",
-  "danger-fg",
-  "danger-hover",
+  "destructive",
+  "destructive-foreground",
+  "destructive-hover",
   "info",
-  "info-fg",
+  "info-foreground",
   "info-hover",
   "success",
-  "success-fg",
+  "success-foreground",
   "success-hover",
   "warning",
-  "warning-fg",
+  "warning-foreground",
   "warning-hover",
 ] as const;
 
 const TOKEN_PAIRS = [
   "background",
-  "surface",
+  "muted",
   "accent",
   "disabled",
-  "primary",
-  "hover",
-  "danger",
+  "primary",
+  "destructive",
   "info",
   "success",
   "warning",
@@ -253,10 +250,11 @@ function PaletteTile({
 }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
+  const { Button } = useSiteSkin();
   useEffect(() => () => window.clearTimeout(timer.current), []);
   return (
-    <button
-      type="button"
+    <Button
+      data-variant="text"
       disabled={!raw}
       title={raw || undefined}
       aria-label={`${name}${raw ? ` — ${raw}` : ""}`}
@@ -270,7 +268,7 @@ function PaletteTile({
           return undefined;
         });
       }}
-      className="flex min-w-0 cursor-pointer flex-col items-stretch gap-1 rounded-sm border border-border bg-background p-1 text-start focus-visible:focus-ring disabled:cursor-not-allowed"
+      className="min-w-0 h-auto flex-col justify-start items-stretch gap-1 rounded-sm border border-border bg-background p-1 text-start hover:no-underline"
     >
       <span
         aria-hidden="true"
@@ -278,7 +276,7 @@ function PaletteTile({
         style={{ backgroundColor: `var(--${name})` }}
       >
         {copied && (
-          <span className="inline-flex size-8 items-center justify-center rounded-full bg-success text-success-fg">
+          <span className="inline-flex size-8 items-center justify-center rounded-full bg-success text-success-foreground">
             <Check />
           </span>
         )}
@@ -289,7 +287,7 @@ function PaletteTile({
       <span role="status" className="sr-only">
         {copied ? copiedLabel : ""}
       </span>
-    </button>
+    </Button>
   );
 }
 
@@ -312,7 +310,7 @@ function TokenPairs({ lang }: { lang: "en" | "zh" }) {
     const mo = new MutationObserver(read);
     mo.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ["class", "data-brand", "data-surface"],
+      attributeFilter: ["class", "data-brand", "data-muted"],
     });
     return () => mo.disconnect();
   }, []);
@@ -342,7 +340,7 @@ function TokenPairs({ lang }: { lang: "en" | "zh" }) {
                     {ratio === null ? "—" : ratio.toFixed(2)}
                   </span>
                   <span
-                    className={`inline-flex h-5 items-center rounded-sm px-1.5 text-xs leading-4 font-medium ${g.pass ? "bg-success text-success-fg" : "bg-danger text-danger-fg"}`}
+                    className={`inline-flex h-5 items-center rounded-sm px-1.5 text-xs leading-4 font-medium ${g.pass ? "bg-success text-success-foreground" : "bg-destructive text-destructive-foreground"}`}
                   >
                     {g.text}
                   </span>
@@ -425,7 +423,7 @@ export function ColorToolsView() {
 
   const ratio = computed?.ratio ?? null;
   const badge = (label: string, need: number, pass: boolean) => (
-    <span key={label} className={`inline-flex h-5 items-center gap-1 rounded-sm px-2 text-xs leading-4 font-medium whitespace-nowrap ${pass ? "bg-success text-success-fg" : "bg-danger text-danger-fg"}`}>
+    <span key={label} className={`inline-flex h-5 items-center gap-1 rounded-sm px-2 text-xs leading-4 font-medium whitespace-nowrap ${pass ? "bg-success text-success-foreground" : "bg-destructive text-destructive-foreground"}`}>
       {label} {need} {pass ? "✓" : "✗"}
     </span>
   );
@@ -490,13 +488,13 @@ export function ColorToolsView() {
                 />
               </div>
             </div>
-            <div className="flex items-center gap-4 p-4 rounded-lg border bg-surface text-surface-fg">
+            <div className="flex items-center gap-4 p-4 rounded-lg border bg-muted text-muted-foreground">
               <Swatch color={computed?.composite ?? null} className={DENSITY.resultSwatch} />
               <div className="flex flex-col gap-1" style={{ minWidth: 0 }}>
                 <span className="font-mono text-sm font-medium truncate">
                   {computed?.composite ? toHex(computed.composite) : t.invalid}
                 </span>
-                <span className="truncate font-mono text-xs text-surface-fg">
+                <span className="truncate font-mono text-xs text-muted-foreground">
                   {computed?.composite ? toRgbString(computed.composite) : "—"}
                 </span>
               </div>
@@ -504,7 +502,7 @@ export function ColorToolsView() {
                 <Button
                   data-variant="outline"
                   icon={<Copy aria-hidden />}
-                  status={{ icon: <Check className="rounded-full bg-success text-success-fg p-0.5" />, active: hexCopied }}
+                  status={{ icon: <Check className="rounded-full bg-success text-success-foreground p-0.5" />, active: hexCopied }}
                   disabled={!computed?.composite}
                   onClick={() => {
                     if (computed?.composite) flashHex(toHex(computed.composite));

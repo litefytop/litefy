@@ -10,7 +10,7 @@ const toolbarClasses = "flex items-center justify-end gap-1 mb-1";
 
 const toolbarButtonClasses =
   "flex h-7 w-7 items-center justify-center rounded-md border border-border text-foreground " +
-  "cursor-pointer hover:bg-hover aria-pressed:bg-primary aria-pressed:text-primary-fg " +
+  "cursor-pointer hover:bg-accent aria-pressed:bg-primary aria-pressed:text-primary-foreground " +
   "aria-pressed:hover:bg-primary-hover";
 
 const bodyClasses = "relative mt-2 mb-2";
@@ -21,8 +21,8 @@ const canvasClasses =
   "w-full cursor-crosshair touch-none select-none data-[mode=pan]:cursor-grab";
 
 const tooltipClasses =
-  "pointer-events-none absolute top-0 left-0 hidden rounded-xl border-frame border-border bg-accent " +
-  "px-2 py-1.5 text-xs leading-4 text-accent-fg shadow-elevated";
+  "pointer-events-none absolute top-0 left-0 hidden rounded-xl border-frame border-border bg-popover " +
+  "px-2 py-1.5 text-xs leading-4 text-foreground shadow-elevated";
 
 const tooltipHeaderClasses = "mb-1 text-xs font-semibold tracking-label case-label";
 
@@ -33,7 +33,7 @@ const tooltipSwatchClasses = "w-2.5 h-0.5 rounded-sm border-control border-borde
 const tooltipValueClasses = "ml-auto font-strong tabular-nums";
 
 const framedClasses =
-  "rounded-lg bg-accent text-accent-fg border-frame border-border shadow-block p-3";
+  "rounded-lg bg-popover text-popover-foreground border-frame border-border shadow-block p-3";
 
 export interface ChartSkinProps extends ChartProps {
   framed?: boolean;

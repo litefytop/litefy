@@ -8,7 +8,7 @@ const trackClasses = "grow min-w-0 h-2 overflow-hidden rounded-pill bg-border";
 
 const fillClasses =
   "h-full rounded-pill bg-success " +
-  "group-data-[zone=warning]/meter:bg-warning group-data-[zone=danger]/meter:bg-danger " +
+  "group-data-[zone=warning]/meter:bg-warning group-data-[zone=destructive]/meter:bg-destructive " +
   "transition-[width] duration-md ease-out";
 
 const valueClasses = "shrink-0 whitespace-nowrap text-xs tabular-nums text-foreground";

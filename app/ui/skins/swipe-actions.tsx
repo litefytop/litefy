@@ -8,12 +8,12 @@ const rootClasses =
   "data-collapsed:h-0! data-collapsed:mb-0! data-collapsed:opacity-0";
 
 const rowClasses =
-  "relative h-full overflow-hidden border-hair bg-surface text-surface-fg shadow-frame";
+  "relative h-full overflow-hidden border-hair bg-muted text-muted-foreground shadow-frame";
 const rowDisabledClasses =
-  "relative h-full overflow-hidden border-hair bg-disabled text-disabled-fg shadow-frame";
+  "relative h-full overflow-hidden border-hair bg-disabled text-disabled-foreground shadow-frame";
 
 const railClasses =
-  "absolute inset-0 bg-surface text-surface-fg";
+  "absolute inset-0 bg-muted text-muted-foreground";
 
 const actionLayoutClasses =
   "group/action absolute top-0 grid h-full w-(--swipe-a) touch-manipulation place-items-center border-0 p-0 select-none motion-frame";
@@ -24,10 +24,10 @@ const actionContentClasses =
   "group-active/action:scale-[0.97] motion-reduce:group-active/action:scale-100";
 
 const actionBaseClasses = cn(actionLayoutClasses, "cursor-pointer focus-visible:focus-ring");
-const actionPrimaryClasses = cn(actionBaseClasses, "bg-primary text-primary-fg hover:bg-primary-hover");
-const actionInfoClasses = cn(actionBaseClasses, "bg-info text-info-fg hover:bg-info-hover");
-const actionSuccessClasses = cn(actionBaseClasses, "bg-success text-success-fg hover:bg-success-hover");
-const actionWarningClasses = cn(actionBaseClasses, "bg-warning text-warning-fg hover:bg-warning-hover");
+const actionPrimaryClasses = cn(actionBaseClasses, "bg-primary text-primary-foreground hover:bg-primary-hover");
+const actionInfoClasses = cn(actionBaseClasses, "bg-info text-info-foreground hover:bg-info-hover");
+const actionSuccessClasses = cn(actionBaseClasses, "bg-success text-success-foreground hover:bg-success-hover");
+const actionWarningClasses = cn(actionBaseClasses, "bg-warning text-warning-foreground hover:bg-warning-hover");
 const actionClassesByTone = {
   primary: actionPrimaryClasses,
   info: actionInfoClasses,
@@ -37,7 +37,7 @@ const actionClassesByTone = {
 
 const actionDisabledClasses = cn(
   actionLayoutClasses,
-  "cursor-not-allowed bg-disabled text-disabled-fg",
+  "cursor-not-allowed bg-disabled text-disabled-foreground",
 );
 
 const commitLayoutClasses =
@@ -46,37 +46,37 @@ const commitLayoutClasses =
 
 const commitClasses = cn(
   commitLayoutClasses,
-  "cursor-pointer text-inherit hover:bg-danger-hover hover:text-danger-fg focus-visible:focus-ring",
+  "cursor-pointer text-inherit hover:bg-destructive-hover hover:text-destructive-foreground focus-visible:focus-ring",
 );
 
 const commitDisabledClasses = cn(
   commitLayoutClasses,
-  "cursor-not-allowed text-disabled-fg",
+  "cursor-not-allowed text-disabled-foreground",
 );
 
 const blockLayoutClasses =
   "absolute top-0 h-full w-full " +
   "group-data-[direction=left]/swipe:left-[calc(100%-var(--swipe-a))] group-data-[direction=right]/swipe:right-[calc(100%-var(--swipe-a))]";
-const blockClasses = cn(blockLayoutClasses, "bg-danger text-danger-fg");
-const blockDisabledClasses = cn(blockLayoutClasses, "bg-disabled text-disabled-fg");
+const blockClasses = cn(blockLayoutClasses, "bg-destructive text-destructive-foreground");
+const blockDisabledClasses = cn(blockLayoutClasses, "bg-disabled text-disabled-foreground");
 
 const surfaceLayoutClasses =
   "relative z-10 flex h-full touch-pan-y items-center gap-x-3 px-4 " +
   "group-data-[dragging]/swipe:**:select-none " +
   "group-data-[dragging]/swipe:select-none";
-const surfaceClasses = cn(surfaceLayoutClasses, "bg-surface text-surface-fg");
-const surfaceDisabledClasses = cn(surfaceLayoutClasses, "bg-disabled text-disabled-fg");
+const surfaceClasses = cn(surfaceLayoutClasses, "bg-muted text-muted-foreground");
+const surfaceDisabledClasses = cn(surfaceLayoutClasses, "bg-disabled text-disabled-foreground");
 
 const hintClasses =
-  "flex size-4 shrink-0 items-center text-surface-fg [&_svg]:size-full " +
+  "flex size-4 shrink-0 items-center text-muted-foreground [&_svg]:size-full " +
   "motion-safe:animate-swipe-hint [--hint-nudge-x:-4px] group-data-[direction=right]/swipe:[--hint-nudge-x:4px] " +
   "group-data-[direction=right]/swipe:order-first group-data-[dragging]/swipe:hidden data-hidden:hidden";
 
 const toggleClasses =
   "sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-1/2 focus-visible:h-6 " +
   "focus-visible:-translate-y-1/2 focus-visible:rounded-pill focus-visible:px-2.5 " +
-  "focus-visible:text-xs focus-visible:bg-hover focus-visible:text-hover-fg focus-visible:focus-ring text-foreground";
-const toggleDisabledClasses = "sr-only cursor-not-allowed text-disabled-fg";
+  "focus-visible:text-xs focus-visible:bg-accent focus-visible:text-accent-foreground focus-visible:focus-ring text-foreground";
+const toggleDisabledClasses = "sr-only cursor-not-allowed text-disabled-foreground";
 
 const liveClasses = "sr-only";
 

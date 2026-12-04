@@ -15,7 +15,7 @@ export default function Demo() {
             key={`${duration}-${round}`}
             duration={duration}
             distance={32}
-            className="flex h-12 w-24 items-center justify-center rounded-md border bg-surface text-surface-fg text-xs font-medium"
+            className="flex h-12 w-24 items-center justify-center rounded-md border bg-muted text-muted-foreground text-xs font-medium"
           >
             {duration}
           </AnimatedContent>

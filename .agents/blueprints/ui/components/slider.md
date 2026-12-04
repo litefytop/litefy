@@ -26,4 +26,4 @@
 - thumb：`role="slider"`、`aria-valuemin|max|now`、`aria-orientation`、`aria-disabled`，`tabIndex` 非禁用 0 / 禁用 -1 且带 `disabled`
 - 根禁用时输出 `data-disabled` / `aria-disabled`，不挂 inert；thumb 原生 disabled、`tabIndex=-1`，值变更、轨道 pointerdown、thumb pointerdown 与键盘处理均由 JS 阻断；传 `name` 时输出隐藏 input 承载当前值
 - `classNames.track/fill/thumb/label/value` 为 `SlotClassName`（string 或 `(state: SlotState) => string | undefined`），bubble 为 string；`mergeStateSlots` 对 string/string 静态 `cn`，含 function 时返回状态函数，双方按同一状态求值后 `cn`
-- 禁用遵循 `ui/schemes.md` 第 8 条：皮肤完整替换 thumb/label/value 正常类串，track/fill 背景改用禁用色，保留几何并显式禁用色与 `cursor-not-allowed`
+- 禁用遵循 `ui/schemes.md`「皮肤行为契约」第 1 条：皮肤完整替换 thumb/label/value 正常类串，track/fill 背景改用禁用色，保留几何并显式禁用色与 `cursor-not-allowed`

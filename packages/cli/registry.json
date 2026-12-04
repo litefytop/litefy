@@ -1,12 +1,4 @@
 {
-  "accordion": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/accordion.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/accordion.tsx",
-    "dependence": [
-      "collapse"
-    ]
-  },
   "animated-content": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/animated-content.tsx",
@@ -117,6 +109,14 @@
     "url": "https://litefy.top/r/app/ui/components/chip-group.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/chip-group.tsx"
   },
+  "collapse-group": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/collapse-group.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/collapse-group.tsx",
+    "dependence": [
+      "collapse"
+    ]
+  },
   "collapse": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/collapse.tsx",
@@ -200,8 +200,8 @@
     "skin": "https://litefy.top/r/app/ui/skins/disclosure.tsx",
     "dependence": [
       "icons",
-      "button",
-      "collapse"
+      "collapse",
+      "button"
     ]
   },
   "donut": {
@@ -833,6 +833,7 @@
     "type": "css",
     "url": "https://litefy.top/r/app/ui/schemes/flat-minimal/index.css",
     "files": [
+      "https://litefy.top/r/app/ui/schemes/base.css",
       "https://litefy.top/r/app/ui/schemes/flat-minimal/index.css"
     ]
   },
@@ -840,6 +841,7 @@
     "type": "css",
     "url": "https://litefy.top/r/app/ui/schemes/flat-minimal/index.css",
     "files": [
+      "https://litefy.top/r/app/ui/schemes/base.css",
       "https://litefy.top/r/app/ui/schemes/flat-minimal/index.css"
     ]
   },
@@ -851,6 +853,7 @@
     "type": "css",
     "url": "https://litefy.top/r/app/ui/schemes/minimal/index.css",
     "files": [
+      "https://litefy.top/r/app/ui/schemes/base.css",
       "https://litefy.top/r/app/ui/schemes/minimal/index.css"
     ]
   },
@@ -858,6 +861,7 @@
     "type": "css",
     "url": "https://litefy.top/r/app/ui/schemes/minimal/index.css",
     "files": [
+      "https://litefy.top/r/app/ui/schemes/base.css",
       "https://litefy.top/r/app/ui/schemes/minimal/index.css"
     ]
   },
@@ -869,6 +873,7 @@
     "type": "css",
     "url": "https://litefy.top/r/app/ui/schemes/neo-brutalist/index.css",
     "files": [
+      "https://litefy.top/r/app/ui/schemes/base.css",
       "https://litefy.top/r/app/ui/schemes/neo-brutalist/index.css"
     ]
   },
@@ -876,6 +881,7 @@
     "type": "css",
     "url": "https://litefy.top/r/app/ui/schemes/neo-brutalist/index.css",
     "files": [
+      "https://litefy.top/r/app/ui/schemes/base.css",
       "https://litefy.top/r/app/ui/schemes/neo-brutalist/index.css"
     ]
   },
@@ -887,6 +893,7 @@
     "type": "css",
     "url": "https://litefy.top/r/app/ui/schemes/neon-gradient/index.css",
     "files": [
+      "https://litefy.top/r/app/ui/schemes/base.css",
       "https://litefy.top/r/app/ui/schemes/neon-gradient/index.css"
     ]
   },
@@ -894,6 +901,7 @@
     "type": "css",
     "url": "https://litefy.top/r/app/ui/schemes/neon-gradient/index.css",
     "files": [
+      "https://litefy.top/r/app/ui/schemes/base.css",
       "https://litefy.top/r/app/ui/schemes/neon-gradient/index.css"
     ]
   },
@@ -915,23 +923,6 @@
     "type": "asset",
     "url": "https://litefy.top/r/packages/cli/CHANGELOG.md"
   },
-  "templates/app-admin": {
-    "type": "template",
-    "url": "https://litefy.top/r/app/demos/templates/app-admin/demo.tsx",
-    "installAs": "app-admin.tsx",
-    "dependence": [
-      "button",
-      "input",
-      "select",
-      "separator",
-      "switch",
-      "table",
-      "textarea",
-      "upload",
-      "cn",
-      "icons"
-    ]
-  },
   "templates/app-gallery": {
     "type": "template",
     "url": "https://litefy.top/r/app/demos/templates/app-gallery/demo.tsx",
@@ -951,13 +942,25 @@
       "list"
     ]
   },
-  "templates/confirm-delete": {
+  "templates/bento-grid": {
     "type": "template",
-    "url": "https://litefy.top/r/app/demos/templates/confirm-delete/demo.tsx",
-    "installAs": "confirm-delete.tsx",
+    "url": "https://litefy.top/r/app/demos/templates/bento-grid/demo.tsx",
+    "installAs": "bento-grid.tsx"
+  },
+  "templates/center-stage": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/center-stage/demo.tsx",
+    "installAs": "center-stage.tsx",
     "dependence": [
-      "button",
-      "dialog"
+      "button"
+    ]
+  },
+  "templates/dashboard": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/dashboard/demo.tsx",
+    "installAs": "dashboard.tsx",
+    "dependence": [
+      "list"
     ]
   },
   "templates/download-list": {
@@ -965,9 +968,29 @@
     "url": "https://litefy.top/r/app/demos/templates/download-list/demo.tsx",
     "installAs": "download-list.tsx",
     "dependence": [
+      "button",
       "disclosure",
       "list",
+      "chip-group",
       "icons"
+    ]
+  },
+  "templates/editorial": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/editorial/demo.tsx",
+    "installAs": "editorial.tsx"
+  },
+  "templates/f-pattern": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/f-pattern/demo.tsx",
+    "installAs": "f-pattern.tsx"
+  },
+  "templates/hero-split": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/hero-split/demo.tsx",
+    "installAs": "hero-split.tsx",
+    "dependence": [
+      "button"
     ]
   },
   "templates/login": {
@@ -982,6 +1005,14 @@
       "password"
     ]
   },
+  "templates/pricing": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/pricing/demo.tsx",
+    "installAs": "pricing.tsx",
+    "dependence": [
+      "button"
+    ]
+  },
   "templates/settings": {
     "type": "template",
     "url": "https://litefy.top/r/app/demos/templates/settings/demo.tsx",
@@ -994,18 +1025,6 @@
       "switch"
     ]
   },
-  "templates/settings-dialog": {
-    "type": "template",
-    "url": "https://litefy.top/r/app/demos/templates/settings-dialog/demo.tsx",
-    "installAs": "settings-dialog.tsx",
-    "dependence": [
-      "button",
-      "dialog",
-      "select",
-      "switch",
-      "cn"
-    ]
-  },
   "templates/settings-panels": {
     "type": "template",
     "url": "https://litefy.top/r/app/demos/templates/settings-panels/demo.tsx",
@@ -1013,8 +1032,12 @@
     "dependence": [
       "select",
       "switch",
-      "button",
-      "cn"
+      "tabs"
     ]
+  },
+  "templates/swiss-grid": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/swiss-grid/demo.tsx",
+    "installAs": "swiss-grid.tsx"
   }
 }

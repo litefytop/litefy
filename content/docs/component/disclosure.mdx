@@ -1,6 +1,6 @@
 ---
 title: Disclosure
-description: A lightweight disclosure component — a centered full-row text trigger expanding content in flow, with a native details card variant, reverse placement and controlled / uncontrolled open state
+description: A lightweight disclosure over native details + summary — open state managed by the browser with no controlled API, with accordion grouping, a borderless variant and upward expansion
 ---
 
 ## Installation
@@ -9,46 +9,52 @@ description: A lightweight disclosure component — a centered full-row text tri
 
 ## Usage
 
-Click the text trigger to expand or collapse the content; the content stays mounted and animates by height.
+A native `<details>` + `<summary>` disclosure — expanding, exclusivity and keyboard activation come from the browser, the state lives in the DOM and there is no controlled API.
 
 <ComponentPreview
   name="disclosure-basic"
 />
 
-### Card variant
+> Disclosure and Collapse stay parallel: Disclosure is implemented over native elements with zero JS state and toggles instantly (no animation); pick Collapse when you need controlled open state (`open` / `onOpenChange` driving the state) or a height animation — its panel and state handling are slightly heavier. Choose one of the two per scenario.
 
-`variant="card"` renders a card-framed disclosure over a native `<details>` / `<summary>` pair — expanding, collapsing and the toggle event come from the browser itself, with no JavaScript state involved. Toggling is instant (no animation); pick the default variant for animated, fully controlled panels.
+### Variants
 
-<ComponentPreview
-  name="disclosure-card"
-/>
-
-### Card Exclusive Grouping
-
-Give several card disclosures the same `name` to form an exclusive group: opening one automatically closes the others, handled natively by the browser.
-
-Minimum versions: Chrome 126+, Safari 17.2+, Firefox 130+; older browsers fall back to independent panels.
+`variant` switches the look: `bordered` (default) keeps the card frame with the body separator; `borderless` is a plain text trigger without any frame, giving hover feedback through an underline.
 
 <ComponentPreview
-  name="disclosure-card-group"
+  name="disclosure-borderless"
 />
 
-### Reverse disclosure
+### Expand direction
 
-`triggerPlacement="end"` sinks the trigger to the bottom and expands the content above it — after expanding, the trigger text stays at the bottom edge and newly revealed content is visible right away.
+`direction="up"` expands the content above the trigger; the trigger stays at the bottom edge.
 
-<ComparePreview names={["disclosure-basic", "disclosure-end"]} labels={["Default", "Reverse"]} />
+<ComponentPreview
+  name="disclosure-direction"
+/>
 
 ### Disabled
 
-`disabled` prevents the trigger from toggling and keeps the content in its current state; expanded content remains interactive. In the card variant, `disabled` cancels trigger-row activation and preserves the current state, without taking over `open` / `onToggle`.
+`disabled` cancels trigger activation and preserves the current open state; the content area remains interactive.
 
 <ComponentPreview
   name="disclosure-disabled"
 />
 
+### Collapse group
+
+`DisclosureGroup` renders a group of disclosures data-driven through `items`; every item expands independently by default.
+
 <ComponentPreview
-  name="disclosure-card-disabled"
+  name="disclosure-group"
+/>
+
+### Accordion grouping
+
+The group-level `accordion` enables exclusivity: every item gets the same native `name`, opening one closes the others, and everything may be closed. Minimum versions: Chrome 126+, Safari 17.2+, Firefox 130+; older browsers fall back to independent panels.
+
+<ComponentPreview
+  name="disclosure-group-accordion"
 />
 
 ## API Reference
@@ -59,39 +65,69 @@ Ready-to-use composite components.
 
 #### Disclosure
 
-A lightweight disclosure. The default variant is a centered, full-row-clickable text trigger plus a grid height-animated content area without the header frame of a collapse panel; the card variant is a card-framed thin shell over the native `<details>` element — open state, exclusivity and keyboard activation are managed by the browser.
+A native `<details>` disclosure. The open state is managed by the DOM and cannot be controlled; `onOpenChange` only notifies and never drives the state.
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `variant` | `"default" \| "card"` | `default` (default): JS-controlled disclosure with height animation; `card`: native `<details>` disclosure with card chrome — toggling, exclusivity and keyboard activation handled by the browser, no JS state |
-| `label` | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | Trigger label; accepts a function receiving the open state (card variant resolves it against the initial open state) |
-| `icon` | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | Expand/collapse icon; accepts a function receiving the open state, defaults to `ChevronDown`; pass `null` in the card variant to render no icon |
-| `triggerPlacement` | `"start" \| "end"` | Trigger position (default variant only): `start` (default) places the trigger above and expands content downward; `end` places it below and expands content upward (reverse disclosure) |
-| `open` | `boolean` | Controlled open state (default variant); in the card variant, passed through to the native `open` attribute |
-| `defaultOpen` | `boolean` | Initial open state (uncontrolled), defaults to `false` |
-| `onOpenChange` | `(open: boolean) => void` | Called when the open state changes (default variant) |
-| `name` | `string` | Exclusive group name (card variant), passed through natively to the `<details>` element |
-| `onToggle` | `React.ReactEventHandler<HTMLElement>` | Listens to the native toggle event (card variant) |
-| `disabled` | `boolean` | Default variant: prevents the trigger from toggling and keeps the current open state. Card variant: cancels trigger-row activation and preserves the current state, content area stays interactive. Defaults to `false` |
-| `itemKey` | `string` | Suffix for the trigger and content ids (default variant), used for accessibility association |
-| `className` | `string` | Custom classes, applied to the root element |
+| `label` | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | Trigger label; accepts a function receiving the open state (mirrored from the native toggle event) |
+| `icon` | `React.ReactNode \| ((open: boolean) => React.ReactNode) \| null` | Expand/collapse icon, defaults to `ChevronDown` rotating with the native open state; pass `null` to render no icon |
+| `variant` | `"bordered" \| "borderless"` | Look variant: `bordered` keeps the card frame and body separator; `borderless` is a plain text trigger, defaults to `"bordered"` |
+| `direction` | `"down" \| "up"` | Expand direction: `down` expands below the trigger; `up` above it, defaults to `"down"` |
+| `defaultOpen` | `boolean` | Initial open state mapped to the native `open` attribute, defaults to `false` |
+| `onOpenChange` | `(open: boolean) => void` | Open-state notification callback (listen-only) |
+| `onToggle` | `React.ReactEventHandler<HTMLDetailsElement>` | Listens to the native toggle event |
+| `name` | `string` | Native exclusive group name; disclosures sharing a name form an accordion group (Chrome 126+ / Safari 17.2+ / Firefox 130+) |
+| `disabled` | `boolean` | Cancels trigger activation and preserves the current open state; the content area stays interactive, defaults to `false` |
+| `itemKey` | `string` | Suffix for the trigger and panel ids, used for accessibility association |
+| `className` | `string` | Custom classes, applied to the root `<details>` element |
 | `style` | `React.CSSProperties` | Inline styles, applied to the root element |
-| `classNames` | `{ trigger?: string; icon?: string; content?: string }` | Custom classes for the three slots: trigger, icon, content container (in the card variant the trigger slot lands on `<summary>`) |
-| `styles` | `{ trigger?: React.CSSProperties; icon?: React.CSSProperties; content?: React.CSSProperties }` | Inline styles for the same three slots |
+| `classNames` | `{ trigger?: string; icon?: string; panel?: string; body?: string }` | Custom classes for the four slots: trigger (`<summary>`), icon, panel container, body |
+| `styles` | `{ trigger?: React.CSSProperties; icon?: React.CSSProperties; panel?: React.CSSProperties; body?: React.CSSProperties }` | Inline styles for the same four slots |
 | `children` | `React.ReactNode` | Disclosure content |
+| `...props` | `React.ComponentProps<"details">` | Supports all native details props (except `open` — the state is managed by the DOM) |
+
+#### DisclosureGroup
+
+A disclosure group rendered into a plain `<div>` container; every item expands independently by default.
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `items` | `DisclosureItemConfig[]` | Array of disclosure config items **Required** |
+| `accordion` | `boolean` | Enables exclusive accordion mode (native `name` grouping) with at most one item open, defaults to `false` |
+| `variant` | `"bordered" \| "borderless"` | Look variant: `bordered` keeps the card frame on the group root with separators between items; `borderless` drops the frame, defaults to `"bordered"` |
+| `direction` | `"down" \| "up"` | Group-level expand direction: `down` expands below the trigger; `up` above it, defaults to `"down"`, item-level takes precedence |
+| `disabled` | `boolean` | Disables toggling for the entire group and preserves the current expanded state, defaults to `false` |
+| `defaultActiveKeys` | `string[]` | Initially open items (uncontrolled); item-level `defaultOpen` takes precedence |
+| `common` | `{ className?: string; classNames?: { trigger?: string; icon?: string; panel?: string; body?: string }; styles?: { trigger?: React.CSSProperties; icon?: React.CSSProperties; panel?: React.CSSProperties; body?: React.CSSProperties }; icon?: React.ReactNode \| ((open: boolean) => React.ReactNode) }` | Uniform configuration applied to every item; the item's own configuration takes precedence |
+| `className` | `string` | Custom styles for the container; defaults to `w-full min-w-0` |
 | `...props` | `React.ComponentProps<"div">` | Supports all native div props |
+
+#### DisclosureItemConfig
+
+Extends all `Disclosure` props except `children`, `itemKey`, and `name`.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `itemKey` | `string` | Unique identifier of the item **Required** |
+| `panel` | `React.ReactNode` | Content shown in the panel **Required** |
+| `label` | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | Trigger label; accepts a function receiving the open state |
+| `icon` | `React.ReactNode \| ((open: boolean) => React.ReactNode) \| null` | Expand/collapse icon, defaults to `ChevronDown`; pass `null` to render no icon |
+| `disabled` | `boolean` | Prevents toggling for this item and preserves its current expanded state; also applies when the entire group is disabled |
+| `defaultOpen` | `boolean` | Initial open state of this item, takes precedence over the group-level `defaultActiveKeys` |
+| `direction` | `"down" \| "up"` | Expand direction of this item, overrides the group-level `direction` |
 
 ## Keyboard Interactions
 
 | Key | Description |
 | --- | --- |
-| `Enter` / `Space` | Default variant: activates the focused enabled trigger via the native `<button>`; disabled triggers do not respond. Card variant: the native `<summary>` expands or collapses the disclosure; activation is cancelled when disabled |
-| `Tab` | Default variant: reaches the trigger and content in DOM order; a collapsed content area uses `visibility: hidden` — its focusable elements leave the tab order and accessibility tree, and are restored once expanded. Card variant: reaches the trigger row, including disabled items; disabled items stay focusable and announce `aria-disabled`, and a collapsed disclosure keeps its content mounted, so its focusable elements remain in the tab order |
+| `Enter` / `Space` | The native `<summary>` expands or collapses the disclosure; activation is cancelled when disabled, and disabled items stay focusable while announcing `aria-disabled` |
+| `Tab` | Reaches the trigger rows, including disabled items; the content of a collapsed disclosure is hidden by the browser, so its focusable elements leave the tab order and accessibility tree and are restored once expanded |
 
 ## Data Attributes
 
 | Attribute | Description |
 | --- | --- |
-| `[data-open]` | Default variant: on the root container, content area and default icon — marks the open state and drives the icon rotation. Card variant: the native `[open]` attribute on the root `<details>` element, present while expanded — the skin uses it to drive icon rotation and hover tinting |
+| `[open]` | Native attribute — present on the root `<details>` element while expanded; the skin uses it to drive icon rotation and hover tinting |
+| `[data-open]` | On the root element — mirrors the native open state, updated with the toggle event |
+| `[data-direction]` | On the root element — `"down"` or `"up"`, marks the expand direction |
 | `[data-disabled]` | On the root element — present when `disabled` is `true` |
-| `[data-placement]` | Default variant: on the content area and default icon — `"start"` / `"end"`, the reverse disclosure flips spacing and icon direction accordingly |

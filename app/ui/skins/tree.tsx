@@ -11,16 +11,21 @@ const listClasses = "[--litefy-depth:0] m-0 flex w-full min-w-0 list-none flex-c
 const rowClasses =
   "relative flex min-h-control w-full min-w-0 items-center gap-x-2 " +
   "text-start text-sm leading-body font-field no-underline " +
-  "focus-visible:focus-ring pe-3 py-2";
+  "focus-visible:focus-ring pe-3 py-2 " +
+  `ps-(--litefy-indent) ${depthEval} ` +
+  "before:absolute before:inset-y-2 before:w-(--spacing) before:rounded-(--radius-pill) " +
+  "before:bg-transparent before:start-[calc(var(--litefy-indent)-var(--spacing)*2)]";
 
 const rowInteractiveClasses = cn(
   rowClasses,
-  "tree-item cursor-pointer text-foreground",
-  "hover:bg-hover hover:text-hover-fg",
+  "cursor-pointer text-foreground",
+  "hover:bg-accent hover:text-accent-foreground",
+  "data-[active=true]:bg-accent data-[active=true]:text-accent-foreground",
+  "data-[active=true]:before:bg-primary",
 );
 const rowDisabledClasses = cn(
   rowClasses,
-  "tree-item cursor-not-allowed bg-disabled text-disabled-fg",
+  "cursor-not-allowed bg-disabled text-disabled-foreground",
 );
 const rowClassesByState = (normal: string, disabled: string) =>
   ({ disabled: isDisabled }: SlotState) => isDisabled ? disabled : normal;

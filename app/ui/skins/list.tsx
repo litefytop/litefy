@@ -8,7 +8,7 @@ const rootClass = [
     "data-[layout=card]:gap-5 data-[layout=row]:gap-0",
   ),
   cn(
-    "data-[surface=group]:gap-0 data-[surface=group]:rounded-lg data-[surface=group]:bg-accent data-[surface=group]:text-accent-fg",
+    "data-[surface=group]:gap-0 data-[surface=group]:rounded-lg data-[surface=group]:bg-background data-[surface=group]:text-foreground",
     "data-[surface=group]:border-frame data-[surface=group]:border-border data-[surface=group]:shadow-block data-[surface=group]:p-4",
   ),
 ].join(" ");
@@ -20,7 +20,7 @@ const itemClasses = [
     "data-[layout=card]:flex-col data-[layout=card]:gap-3",
   ),
   cn(
-    "data-[surface=card]:rounded-lg data-[surface=card]:bg-accent data-[surface=card]:text-accent-fg",
+    "data-[surface=card]:rounded-lg data-[surface=card]:bg-card data-[surface=card]:text-card-foreground",
     "data-[surface=card]:border-frame data-[surface=card]:border-border data-[surface=card]:shadow-block data-[surface=card]:p-4",
   ),
   cn(

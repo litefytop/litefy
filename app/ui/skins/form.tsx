@@ -26,7 +26,13 @@ export function Form({ className, classNames, ...props }: React.ComponentProps<t
   return <FormHeadless {...props} className={cn(formClasses, className)} classNames={{ header: cn(formHeaderClasses, classNames?.header), body: cn(formBodyClasses, classNames?.body), footer: cn(formFooterClasses, classNames?.footer) }} />;
 }
 
-export const fieldFloatingLabelClasses = "field-label-float";
+export const fieldFloatingLabelClasses =
+  "absolute start-3 top-1 z-10 origin-left text-sm leading-5 " +
+  "translate-y-2 transition-[translate,scale] duration-sm ease-frame " +
+  "[&:has(~_input:focus)]:translate-y-0 [&:has(~_input:focus)]:scale-75 " +
+  "[&:has(~_input:not(:placeholder-shown))]:translate-y-0 [&:has(~_input:not(:placeholder-shown))]:scale-75 " +
+  "[&:has(~_textarea:focus)]:translate-y-0 [&:has(~_textarea:focus)]:scale-75 " +
+  "[&:has(~_textarea:not(:placeholder-shown))]:translate-y-0 [&:has(~_textarea:not(:placeholder-shown))]:scale-75";
 
 export const fieldChromeClasses = {
   root:
@@ -36,9 +42,9 @@ export const fieldChromeClasses = {
   label:
     "block ps-2 select-none text-sm control-label " +
     "data-[label-layout=horizontal]:flex data-[label-layout=horizontal]:min-h-control data-[label-layout=horizontal]:items-center",
-  required: "text-danger-independent",
+  required: "text-destructive-independent",
   description: "block h-5 ps-2 text-sm leading-body font-field text-foreground",
   error:
-    "pointer-events-none absolute inset-0 z-10 flex items-center overflow-hidden px-control-x rounded-md border-frame border-danger-independent " +
-    "bg-accent text-sm leading-5 font-field text-danger-independent truncate transition-opacity duration-sm opacity-0 data-[error=true]:opacity-100",
+    "pointer-events-none absolute inset-0 z-10 flex items-center overflow-hidden px-control-x rounded-md border-frame border-destructive-independent " +
+    "bg-background text-sm leading-5 font-field text-destructive-independent truncate transition-opacity duration-sm opacity-0 data-[error=true]:opacity-100",
 };

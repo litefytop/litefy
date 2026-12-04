@@ -9,7 +9,7 @@ export const fieldGroupBaseClasses =
   "relative flex min-h-control w-full min-w-0 max-w-[20rem] items-center rounded-md border-frame motion-frame borderless:border-0";
 
 export const fieldGroupFaceClasses =
-  "border-border bg-accent text-accent-fg shadow-frame focus-within:focus-ring field-invalid";
+  "border-border bg-background text-foreground shadow-frame focus-within:focus-ring field-invalid";
 
 export const fieldGroupClasses = cn(
   fieldGroupBaseClasses,
@@ -19,7 +19,7 @@ export const fieldGroupClasses = cn(
 
 export const fieldGroupDisabledClasses = cn(
   fieldGroupBaseClasses,
-  "cursor-not-allowed select-none border-border bg-disabled text-disabled-fg shadow-frame",
+  "cursor-not-allowed select-none border-border bg-disabled text-disabled-foreground shadow-frame",
 );
 
 const fieldGroupClassesByState = (disabled: boolean | undefined) =>
@@ -28,7 +28,7 @@ const fieldGroupClassesByState = (disabled: boolean | undefined) =>
 
 const fieldInputLayoutClasses =
   "min-w-0 grow basis-0 self-stretch border-0 px-3 focus:outline-hidden " +
-  "font-field placeholder:font-field selection:bg-primary selection:text-primary-fg";
+  "font-field placeholder:font-field selection:bg-primary selection:text-primary-foreground";
 
 export const fieldInputClasses = cn(
   fieldInputLayoutClasses,
@@ -62,7 +62,7 @@ export const fieldTrailingClasses =
 
 export const fieldHintClasses =
   "pointer-events-none absolute -top-7 right-0 z-10 flex items-center gap-x-1 text-nowrap " +
-  "rounded-sm border-frame border-border bg-accent text-accent-fg px-2 py-1 text-xs/4 tracking-label case-label opacity-0 shadow-subtle " +
+  "rounded-sm border-frame border-border bg-background text-foreground px-2 py-1 text-xs/4 tracking-label case-label opacity-0 shadow-subtle " +
   "peer-focus-visible:opacity-100";
 
 
@@ -80,7 +80,7 @@ export function Input({ className, classNames, disabled, labelLayout, leading, .
       fieldChromeClasses.label,
       labelLayout === "cell" && !disabled && fieldFloatingLabelClasses,
       labelLayout === "cell" && leading && "start-14",
-      labelLayout === "cell" && disabled && "text-disabled-fg",
+      labelLayout === "cell" && disabled && "text-disabled-foreground",
     ),
   };
   return (

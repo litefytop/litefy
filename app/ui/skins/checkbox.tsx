@@ -13,11 +13,11 @@ const inputClasses = cn(inputLayoutClasses, "cursor-pointer");
 const inputDisabledClasses = cn(inputLayoutClasses, "cursor-not-allowed");
 
 const indicatorBaseClasses =
-  "relative inline-flex size-4 shrink-0 items-center justify-center rounded-xs border-hair bg-accent shadow-unchecked " +
+  "relative inline-flex size-4 shrink-0 items-center justify-center rounded-xs border-hair bg-background shadow-unchecked " +
   "text-foreground motion-frame";
 const indicatorClasses = cn(
   indicatorBaseClasses,
-  "data-selected:border-0 data-selected:bg-primary-solid data-selected:text-primary-fg data-selected:shadow-checked",
+  "data-selected:border-0 data-selected:bg-primary-solid data-selected:text-primary-foreground data-selected:shadow-checked",
   "has-[:focus-visible]:focus-ring",
 );
 
@@ -33,7 +33,7 @@ const labelBaseClasses =
 const labelClasses = labelBaseClasses;
 const labelDisabledClasses = cn(
   "group/label flex min-h-control min-w-control cursor-not-allowed select-none items-center gap-x-4 " +
-    "font-field text-disabled-fg",
+    "font-field text-disabled-foreground",
 );
 
 const textClasses =
@@ -51,7 +51,7 @@ export const checkboxPartClasses = {
 export const checkboxDisabledPartClasses = {
   input: inputDisabledClasses,
   indicator:
-    "relative inline-flex size-4 shrink-0 items-center justify-center rounded-xs border-hair border-border bg-disabled text-disabled-fg shadow-unchecked motion-frame",
+    "relative inline-flex size-4 shrink-0 items-center justify-center rounded-xs border-hair border-border bg-disabled text-disabled-foreground shadow-unchecked motion-frame",
   icon: iconClasses,
   text: textClasses,
   label: labelDisabledClasses,

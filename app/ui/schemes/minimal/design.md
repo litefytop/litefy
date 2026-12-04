@@ -1,45 +1,43 @@
 ---
 version: alpha
 name: Litefy UI — Minimal
-description: Design language of the Litefy UI soft-minimal style template (slug minimal) — a minimal skeleton over quiet soft surfaces: monochrome-first with a single brand colour, diffuse paired shadows, field shells carrying the raised `accent` face, and a 4px numeric spacing grid. The YAML block is the sole numeric authority for tokens; the prose states rules and destinations.
+description: Design language of the Litefy UI soft-minimal style template (slug minimal) — a minimal skeleton over quiet soft surfaces: monochrome-first with a single brand colour, diffuse paired shadows, field shells carrying the two-layer base with hover-only `accent`, and a 4px numeric spacing grid. The YAML block is the sole numeric authority for tokens; the prose states rules and destinations.
 colors:
-  background: 'oklch(97% 0 0)'
-  foreground: 'oklch(14.5% 0 0)'
-  surface: 'oklch(92.2% 0 0)'
-  surface-fg: 'oklch(26.9% 0 0)'
+  background: 'oklch(97% 0 none)'
+  foreground: 'oklch(14.5% 0 none)'
+  muted: 'oklch(92.2% 0 none)'
+  muted-foreground: 'oklch(26.9% 0 none)'
   disabled: 'oklch(87% 0 none)'
-  disabled-fg: 'oklch(43.9% 0 0)'
-  hover: 'oklch(70.8% 0 0)'
-  hover-fg: 'oklch(26.9% 0 0)'
-  accent: 'oklch(100% 0 0)'
-  border: 'color-mix(in oklab, oklch(70.8% 0 0) 50%, transparent)'
-  primary: 'oklch(14.5% 0 0)'
-  primary-fg: 'oklch(98.5% 0 0)'
+  disabled-foreground: 'oklch(43.9% 0 none)'
+  accent: 'oklch(70.8% 0 none)'
+  accent-foreground: 'oklch(26.9% 0 none)'
+  border: 'color-mix(in oklab, var(--accent) 50%, transparent)'
+  primary: 'oklch(14.5% 0 none)'
+  primary-foreground: 'oklch(98.5% 0 none)'
   primary-hover: 'oklch(37.1% 0 0)'
-  danger-fg: 'oklch(39.6% 0.141 25.723)'
-  danger: 'oklch(80.8% 0.114 19.571)'
-  danger-hover: 'oklch(88.5% 0.062 18.334)'
-  info-fg: 'oklch(37.9% 0.146 265.522)'
+  destructive-foreground: 'oklch(39.6% 0.141 25.723)'
+  destructive: 'oklch(80.8% 0.114 19.571)'
+  destructive-hover: 'oklch(88.5% 0.062 18.334)'
+  info-foreground: 'oklch(37.9% 0.146 265.522)'
   info: 'oklch(80.9% 0.105 251.813)'
   info-hover: 'oklch(88.2% 0.059 254.128)'
-  success-fg: 'oklch(39.3% 0.095 152.535)'
+  success-foreground: 'oklch(39.3% 0.095 152.535)'
   success: 'oklch(87.1% 0.15 154.449)'
   success-hover: 'oklch(92.5% 0.084 155.995)'
-  warning-fg: 'oklch(42.1% 0.095 57.708)'
+  warning-foreground: 'oklch(42.1% 0.095 57.708)'
   warning: 'oklch(90.5% 0.182 98.111)'
   warning-hover: 'oklch(94.5% 0.129 101.54)'
-  dark-background: 'oklch(20.5% 0 0)'
+  dark-background: 'oklch(20.5% 0 none)'
   dark-foreground: 'oklch(97% 0 0)'
-  dark-surface: 'oklch(14.5% 0 0)'
-  dark-surface-fg: 'oklch(92.2% 0 0)'
+  dark-muted: 'oklch(14.5% 0 none)'
+  dark-muted-foreground: 'oklch(92.2% 0 none)'
   dark-disabled: 'oklch(26.9% 0 none)'
-  dark-disabled-fg: 'oklch(70.8% 0 0)'
-  dark-hover: 'oklch(37.1% 0 0)'
-  dark-hover-fg: 'oklch(87% 0 0)'
-  dark-accent: 'oklch(26.9% 0 0)'
-  dark-border: 'color-mix(in oklab, oklch(37.1% 0 0) 50%, transparent)'
-  dark-primary: 'oklch(98.5% 0 0)'
-  dark-primary-fg: 'oklch(14.5% 0 0)'
+  dark-disabled-foreground: 'oklch(70.8% 0 none)'
+  dark-accent: 'oklch(37.1% 0 none)'
+  dark-accent-foreground: 'oklch(87% 0 none)'
+  dark-border: 'color-mix(in oklab, var(--accent) 50%, transparent)'
+  dark-primary: 'oklch(98.5% 0 none)'
+  dark-primary-foreground: 'oklch(14.5% 0 none)'
   dark-primary-hover: 'oklch(87% 0 0)'
 typography:
   sans:
@@ -143,43 +141,18 @@ components:
 
 ## 总览
 
-1. 整体观感：扁平的浅灰中性面、发丝软边界、扩散柔影、8–24px 大圆角、亮档近黑（暗档近白）的一支品牌色、充裕留白、零多余颜色；字段族整面统一凸起档 `accent`——壳与内层件同面。识别点七条：**单色优先、发丝软边界、扩散柔影、同色凹槽、大圆角阶梯、一处品牌色、留白分层**。
-2. 设计意图：柔和极简是「极简骨架 × 软表面」的混合语言——骨架层无色即品牌，颜色永远携带含义，说不出某块颜色标的是哪种状态或动作，它就不该出现；表面层借轻新拟态的思路表达凹凸（凹槽底色沉一阶），不做高对比立体。层级由字号、留白、边界线与凹凸沉浮建立，禁止靠降低透明度或调淡文字表达；服务信息密度高的产品界面（工具、控制台、文档、表单）。
+1. 整体观感：扁平的浅灰中性面、发丝软边界、扩散柔影、8–24px 大圆角、亮档近黑（暗档近白）的一支品牌色、充裕留白、零多余颜色；字段族整面统一background——壳与内层件同面。识别点七条：**单色优先、发丝软边界、扩散柔影、同色muted、大圆角阶梯、一处品牌色、留白分层**。
+2. 设计意图：柔和极简是「极简骨架 × 软表面」的混合语言——骨架层无色即品牌，颜色永远携带含义，说不出某块颜色标的是哪种状态或动作，它就不该出现；表面层借轻新拟态的思路表达凹凸（muted底色沉一阶），不做高对比立体。层级由字号、留白、边界线与凹凸沉浮建立，禁止靠降低透明度或调淡文字表达；服务信息密度高的产品界面（工具、控制台、文档、表单）。
 3. 权威分工：文件头 YAML 块是 token **数值的唯一权威**；本方案 `index.css` 的 `@theme` 是其实现，两边逐档对齐，不一致以 YAML 为准并报告冲突。组件槽位与角色档位归 `.agents/blueprints/ui/skins/<name>.md`；通用外观律归 delivery 技能；无障碍下限归 ui-rules 技能——本文件只答方案数值与方案语言边界。
 4. 冲突裁决：用户明确要求 > 本规范 > 模型自己的品味；用户要求违反硬性禁令时，先说明并给出合规替代，再按用户最终决定执行。代码审计只记录问题、不自动修复，等待指令处理。
 
 ## Colors
 
-1. 面积预算 **60 / 30 / 10**：约 60% 画布（`background` / `foreground`——方案常量，亮暗各一套定值，不随表面色板移动）；约 30% 次要面与内容容器（`surface` / `hover` 的 bar 容器与悬停填充，加机制值 `accent` 的控件面、卡面与浮层——亮档恒纯白、暗档比画布抬亮一阶，不随表面色板移动，明度分层律见 `ui/schemes.md` 第 21 条）；≤10% `primary` 与状态色。表面色板只改写 `surface` / `surface-fg` / `hover` 三件，画布与卡面不随它移动。骨架屏与无内容占位背景色归 `hover`，空态提示文字归 `foreground`。
-2. 色板只有 24 枚，亮暗各一套（构成与数值见 YAML）。后缀语法全系统一致：背景色不带后缀，文字色加 `-fg`；`-hover` 是强调 / 悬停背景档，没有 `-bg` 档；例外皆显式：画布用全写 `background` / `foreground`。`@theme` 的色彩映射与这 24 枚一一对应，此外没有任何颜色槽位；浮层背景 `--color-accent`（配 `--color-accent-fg`）是成对机制值，焦点环与投影也是机制值，由 `index.css` 派生，不是色板令牌。
-3. 逐 token 去处：
-
-   1. `background` — 画布：页面底层、主内容区、站点外框的默认背景色（亮档灰 100 档 97，暗档灰 900 档 20.5）；不再兼任最亮位——控件面、卡面与浮层读机制值 `accent`（亮档纯白，暗档灰 800 档 26.9）。实测：`foreground` 对亮画布 18.96:1、对暗画布 16.42:1（AAA）。bar 类容器（顶栏 / 侧栏 / 底栏）不用它，用 `surface`。
-   2. `foreground` — 正文、标题、说明、占位符与核心图标的文字色；画布、透明背景与 `accent` 浮层统一使用它。
-   3. `surface` — 凹槽档背景色：bar 类容器（顶栏 / 侧栏 / 底栏）、轻量区块、hero、表头、斑马行、rail；亮档灰 200 档 92.2、暗档灰 950 档 14.5，亮档比画布沉一阶（ΔL 亮 4.8 / 暗 6.0 点）；不用作主内容区背景，也不给控件静置面——那归 `accent`。
-   4. `surface-fg` — `surface` 背景上的表面文字、说明与图标；禁用态文字统一读 `disabled-fg`。
-   5. `hover` — 中性强调背景色：悬停高亮、静态区块强调、骨架屏与无内容占位，也是 `border` 的派生源；亮档灰 400 档 70.8（对 `background` / `surface` / `accent` 明度步 26.2 / 21.4 / 29.2，全 ≥8）。没有品牌含义，不能替代 `primary` 表示动作，也不用作文字色。
-   6. `hover-fg` — `hover` 背景上的文字色；亮档灰 800 档 26.9（对 70.8 实测 5.83:1）。
-   7. `border` — 全局唯一边框色（`hover` 的 50% 透明）；所有默认边框、分隔线、表格网格、行内 code 描边由它派生。
-   8. `primary` — 品牌色：主按钮、选中 / 激活态、焦点环、状态标记、链接。保持稀缺（一屏一个主操作），禁止大面积铺满卡片或页面背景。
-   9. `primary-fg` — `primary` 背景上的文字色。
-   10. `primary-hover` — 品牌深化档：激活 / 按压态、焦点高亮；焦点环由它派生。不用作常态背景色。
-   11. `danger-fg` — `danger` 与 `danger-hover` 背景上的文字色；独立错误文字、图标与边框挂 `text-danger-independent` / `border-danger-independent`，亮档读 `danger-fg`、暗档读 `danger-hover`。
-   12. `danger` — 错误提示静置背景色，日夜同值。
-   13. `danger-hover` — 错误提示悬停背景色，日夜同值；暗档独立状态文字、图标与边框也读它。
-   14. `info-fg` — `info` 与 `info-hover` 背景上的文字色；独立信息文字、图标与边框挂 `text-info-independent` / `border-info-independent`，亮档读 `info-fg`、暗档读 `info-hover`。
-   15. `info` — 信息提示静置背景色，日夜同值。
-   16. `info-hover` — 信息提示悬停背景色，日夜同值；暗档独立状态文字、图标与边框也读它。
-   17. `success-fg` — `success` 与 `success-hover` 背景上的文字色；独立成功文字、图标与边框挂 `text-success-independent` / `border-success-independent`，亮档读 `success-fg`、暗档读 `success-hover`。
-   18. `success` — 成功提示静置背景色，日夜同值。
-   19. `success-hover` — 成功提示悬停背景色，日夜同值；暗档独立状态文字、图标与边框也读它。
-   20. `warning-fg` — `warning` 与 `warning-hover` 背景上的文字色；独立警示文字、图标与边框挂 `text-warning-independent` / `border-warning-independent`，亮档读 `warning-fg`、暗档读 `warning-hover`。
-   21. `warning` — 警示提示静置背景色，日夜同值。
-   22. `warning-hover` — 警示提示悬停背景色，日夜同值；暗档独立状态文字、图标与边框也读它。
-   23. `disabled` — 禁用控件背景色；固定中性灰，不随表面档变化，也不与悬停档 `hover` 同值（亮档灰 300 档 87 对 400 档 70.8，暗档灰 800 档 26.9 对 700 档 37.1，各错开一阶）。
-   24. `disabled-fg` — 禁用控件文字、图标与边框色；与 `disabled` 保持可读对比（本案亮 5.26:1、暗 5.83:1）。
-
-4. 对比度：文字、图标与边框按实际背景配对，普通文字在亮、暗两档都满足 WCAG AA（≥ 4.5:1）；亮档实测 foreground 18.96、`surface-fg` 12.00、`hover-fg` 5.83、`disabled-fg` 5.26、`accent-fg` 19.79。独立状态文字、图标与边框挂 `text-<status>-independent` / `border-<status>-independent`，亮档读 `<status>-fg`、暗档读 `<status>-hover`；语义四族背景日夜同值，同一枚 `<status>-fg` 压静置与悬停两档实测 danger 5.24 / 6.94、info 5.74 / 7.31、success 6.49 / 7.49、warning 6.57 / 7.47（实测值，`ui/schemes.md` 第 3 条）。填充及其悬停背景读对应 `<status>-fg`。层级不靠压暗文字或发光表达。
+1. 常驻底色只有两枚：`muted` 是基底与局部容器，`background` 是阅读画布。页面根容器固定 `muted`；topbar / sidebar / footer 不设背景色、继承根层；main / hero 显式 `background`。dialog / popover 面板统一 `background`，靠遮罩或阴影分层。
+2. `accent` / `accent-foreground` 只作 hover 交互态，不做静态区块背景；骨架屏、聊天气泡、代码片等静态块读 `muted`。`primary` / `primary-foreground` / `primary-hover` 只给选中态、主按钮、CTA 与高亮文字。
+3. 轨道与进度槽镂空透出底层 `muted`，靠 `border` 对比线识别；不要求 `background` 与 `muted` 达 3:1。控件静置面与画布同色，靠 `border` 与 focus ring 分离。
+4. 四案 `muted` 运行期梯全开（`data-muted`）；`primary` 品牌梯保持现案（`data-brand`）。禁用档固定中性灰，不随身份色移动；状态四族与 `-fg` 配对不变。`destructive` 词形保留，不引入 `card` / `popover`；`secondary` 不设（用户定 2026-12-04：非主按钮走 outline 变体）。
+5. 色板数值的唯一权威是文件头 YAML；下表数值来自本方案 `index.css` 的 `:root` / `.dark`，两处已对齐。渐变只由 `--fill-*` 附加通道提供，基础令牌保持纯色。
 
 ## Typography
 
@@ -213,14 +186,14 @@ components:
 
 ## Elevation & Depth
 
-1. 阴影严格分级，与圆角一一配对，语义四级住 `--elevation-*`：`faint`（sm，发丝元素、极小占位）/ `subtle`（sm，小标签、紧凑行内控件、轻悬浮）/ `base`（md，按钮、输入框、标准卡片静止态）/ `elevated`（xl，弹窗、抽屉、浮层、顶级面板）；第五枚 `--elevation-pressed` 按压内阴影只归组件层。亮档以扩散黑投影为底（柔和扩散、低不透明度，弥散不锐利；可见足迹上限 24px、全端一套值，见蓝图 `ui/schemes.md` 第 27 条），subtle / base / elevated 各追加一层品牌染色柔光——负扩散的 `color-mix(in oklab, var(--primary) 8% / 14% / 20%, transparent)`（示例值，faint 不加）：默认近黑品牌下柔光呈更大更软的扩散层，品牌换色柔光随主色相染色；暗档不加染色层（着色投影与加倍加深律冲突），每档维持淡白亮环（subtle 7% → elevated 14%）与顶部内高光，投影与亮档严格同形同尺寸、不透明度加倍加深——纯黑投影画在同深度暗画布上需约 2 倍强度才可辨（经验规则）；语义四级之外的自造档位与任意值阴影一律不出现。轻提示角色 `shadow-hint`（Tooltip / Toast 皮肤点名）答 `elevated` 同值，不另设第五档。选中/未选中环 `shadow-checked` / `shadow-unchecked`（Radio / Checkbox / ColorSwatch）是 blur 0 双环不是阴影，几何四案同构、足迹同档，不占阴影档位。
-2. 焦点（机制值，`index.css` 的 `--focus-*`）：1px `primary` outline 加 3px `primary` 50% 透明阴影；invalid / danger 在亮档转 `danger-fg`、暗档转 `danger`，轮廓与光晕同形。零间隙网格控件（日历日期格）另有内画档 `focus-ring-inset`：outline 与光晕同形内画（offset 取 `--focus-offset` 负值、光晕读 `--focus-glow-inset`），聚焦足迹不超 44×44 控件盒。方案不设全局 `:focus-visible` 兜底——每个可聚焦件由皮肤显式挂 `focus-visible:focus-ring`（danger 挂 `focus-ring-danger`），内层件不挂即无环；环是方案层机制，皮肤只挂角色类、不自绘样式。
+1. 阴影严格分级，与圆角一一配对，语义四级住 `--elevation-*`：`faint`（sm，发丝元素、极小占位）/ `subtle`（sm，小标签、紧凑行内控件、轻悬浮）/ `base`（md，按钮、输入框、标准卡片静止态）/ `elevated`（xl，弹窗、抽屉、浮层、顶级面板）；第五枚 `--elevation-pressed` 按压内阴影只归组件层。亮档以扩散黑投影为底（柔和扩散、低不透明度，弥散不锐利；可见足迹上限 24px、全端一套值，见蓝图 `ui/schemes.md`「逐案签名」第 5 条），subtle / base / elevated 各追加一层品牌染色柔光——负扩散的 `color-mix(in oklab, var(--primary) 8% / 14% / 20%, transparent)`（示例值，faint 不加）：默认近黑品牌下柔光呈更大更软的扩散层，品牌换色柔光随主色相染色；暗档不加染色层（着色投影与加倍加深律冲突），每档维持淡白亮环（subtle 7% → elevated 14%）与顶部内高光，投影与亮档严格同形同尺寸、不透明度加倍加深——纯黑投影画在同深度暗画布上需约 2 倍强度才可辨（经验规则）；语义四级之外的自造档位与任意值阴影一律不出现。轻提示角色 `shadow-hint`（Tooltip / Toast 皮肤点名）答 `elevated` 同值，不另设第五档。选中/未选中环 `shadow-checked` / `shadow-unchecked`（Radio / Checkbox / ColorSwatch）是 blur 0 双环不是阴影，几何四案同构、足迹同档，不占阴影档位。
+2. 焦点（机制值，`index.css` 的 `--focus-*`）：1px `primary` outline 加 3px `primary` 50% 透明阴影；invalid / destructive 在亮档转 `destructive-foreground`、暗档转 `destructive`，轮廓与光晕同形。零间隙网格控件（日历日期格）另有内画档 `focus-ring-inset`：outline 与光晕同形内画（offset 取 `--focus-offset` 负值、光晕读 `--focus-glow-inset`），聚焦足迹不超 44×44 控件盒。方案不设全局 `:focus-visible` 兜底——每个可聚焦件由皮肤显式挂 `focus-visible:focus-ring`（destructive 挂 `focus-ring-destructive`），内层件不挂即无环；环是方案层机制，皮肤只挂角色类、不自绘样式。
 3. 边界系统（发丝是唯一宽度）：全局中性组件默认边框 = `var(--border)`；品牌交互组件统一走 Brand 色板。输入类规范形态「边框 + `base` 阴影」成套，边框不裸用；裸边框只给微小指示器（Checkbox / Radio / Steps marker）、虚线占位、分隔结构线、浮层内嵌面板。
 4. 边框与阴影二选一：带边框的盒子再叠大阴影即 Ghost card，出现即改。
 5. 控件边框与宿主互补：无边框宿主上的操作控件必须自带边框；已有边界线的宿主内行内控件只用文字 / 填充形态。
 6. 容器自带边界，宿主负责复位：可独立承载内容的容器（列表视口、折叠根、卡片、浮层面板）边框写在方案里，消费方不补；嵌进别的组件时宿主复位（去边框 + 去圆角）。业务侧出口 `data-border="none | solid"`。
 7. 滚动条：全方案统一 6px 常显经典滚动条——`::-webkit-scrollbar` 定宽、thumb 答 `var(--border)`、track 与 corner 透明、箭头按钮隐藏；Firefox 车道（`@-moz-document`）标准属性答 `thin` + `var(--border)`。标准属性不得出现在 Chromium——非初始值会丢弃 webkit 定档、退化为覆盖式滚动条自动隐藏；组件层一律不设 scrollbar 样式。
-8. 明度阶梯（方向律与角色归属的正本在 `ui/schemes/elevation.md`）：静态中性档三档沿 Tailwind 灰族具名阶一阶一阶排布，亮档由低到高为凹槽 `surface` 灰 200 档 92.2 → 画布 `background` 灰 100 档 97 → 凸起 `accent` 纯白（画布与纯白隔一阶）；暗档同向不反相且不动：凹槽灰 950 档 14.5 → 画布灰 900 档 20.5 → 凸起灰 800 档 26.9。相邻档实测 ΔL 亮 4.8 / 3.0 点、暗 6.0 / 6.4 点，三档静态互不相等、一眼能分即达标；`hover` 悬停档另在阶梯之外（亮灰 400 档 70.8、暗灰 700 档 37.1），亮档对 `background` / `surface` / `accent` 明度步 26.2 / 21.4 / 29.2、暗档最小道距 10.2 点。`disabled` 不入阶梯，固定中性灰（亮灰 300 档 87、暗灰 800 档 26.9；与静态三档不再设道距要求），与悬停档错开一阶：对 `hover` 的道距亮 16.2 / 暗 10.2 点。亮档整条下移经用户定 2026-12-02，因原亮档凹槽与画布只差 1.5 个 L 点、观感寡淡；accent 锚定不动是既定取舍。凸起层由皮肤显式挂 `bg-accent` 配 `text-accent-fg` 才吃到明度阶；字段壳整面（含内层输入、值区、多行域）随凸起档读 `accent`（用户定 2026-11-28 整面统一），壳层 bar / rail / 表头同读 `--color-surface`；轨道族改读 `border` 对比线（用户定 2026-11-26：细轨看不清，不因亮档改档撤销）。
+8. 两层底色：常驻底色只有 `muted`（基底与局部容器）与 `background`（阅读画布）；静态块一律不占 `accent`，`accent` / `accent-foreground` 只在 hover 态出现。`primary` 给选中态与主操作；轨道镂空靠 `border` 识别，不要求两层底色达 3:1。逐案实测数值见文件头 YAML 与 `ui/schemes/elevation.md`。
 
 ## Motion
 
@@ -229,7 +202,7 @@ components:
 3. 按压唯一入口是 `crush` 工具类（translate 归零 + `brightness(0.95)`，内凹阴影经 `--press-inset-delay` 80ms 延迟跟进——先落回再内凹，释放走基础 `motion-frame` 立即回弹）；禁止手写 `translate-(--translate-crush)` 丢掉压暗。
 4. 悬停阴影两车道：按钮类不升档（`shadow-frame-hover` 与静止同档，反馈靠 lift 纵向上移半步 / crush）；容器与交互卡升一档（`shadow-block-hover` 即 elevated）。滑块拇指、对话框关闭钮这类小控件按按钮类处理，禁止 hover 升 elevated。
 5. 减动效契约：`prefers-reduced-motion: reduce` 或 `data-motion="reduce"` 时全部时长令牌清零、CSS 动画压到 1ms；JS 侧动效读 `useMotionPreference`。任何绕过令牌的时长都等于绕过契约。
-6. 透明度豁免清单（全方案仅此五条，其余弱化态不在其中）：`border` 令牌自身的 50% 洗边、悬停显现过渡的 0↔100（tooltip、toast 关闭钮、字段提示）、遮罩渐隐（scroll-shadow 的画布色渐变）、图表数据编码的透明度（`fill-opacity` 与 donut / radar 的降权 dim——图表以透明度叠色为媒介）、日历外月日期文字的 50% 透明（`text-foreground/50` 文字色 alpha 而非元素 opacity，对画布实测约 3.7:1，用户接受取舍 2026-11-20）。其余弱化态按背景配对选择 `foreground` / `surface-fg`，或用图形差异（划线、换色）表达，不用 opacity。
+6. 透明度豁免清单（全方案仅此五条，其余弱化态不在其中）：`border` 令牌自身的 50% 洗边、悬停显现过渡的 0↔100（tooltip、toast 关闭钮、字段提示）、遮罩渐隐（scroll-shadow 的画布色渐变）、图表数据编码的透明度（`fill-opacity` 与 donut / radar 的降权 dim——图表以透明度叠色为媒介）、日历外月日期文字的 50% 透明（`text-foreground/50` 文字色 alpha 而非元素 opacity，对画布实测约 3.7:1，用户接受取舍 2026-11-20）。其余弱化态按背景配对选择 `foreground` / `muted-foreground`，或用图形差异（划线、换色）表达，不用 opacity。
 
 ## Shapes
 
@@ -246,11 +219,11 @@ components:
 
    1. Input / Select 触发器 / 字段壳：`background` 背景色 + `foreground` 前景色，`md` 圆角 + `base` 阴影，`--height-field` 下限。
    2. Card：`background` 背景色 + `foreground` 前景色，`lg` 圆角，盒内 `p-4`（固定档，体量差异由圆角档承担），流体尺寸。
-   3. 浮层（Dialog / Drawer / Menu / Popover / Tooltip / 命令面板）：浮层背景（机制值 `accent`：亮档纯白、暗档比画布提亮一档）+ `foreground` 文字色，`xl` 圆角 + `border-frame` 描边 + `elevated` 阴影——浮层一律带框，无框派不出现。
-   4. bar 形态容器（顶栏 / 侧栏 / 底栏 / hero）：`surface` 背景色 + `surface-fg` 前景色，靠边界线分区，不叠阴影。
+   3. 浮层（Dialog / Drawer / Menu / Popover / Tooltip / 命令面板）：浮层背景 `popover`（shadcn 别名槽，与画布同值，靠描边与阴影分离）+ `foreground` 文字色，`xl` 圆角 + `border-frame` 描边 + `elevated` 阴影——浮层一律带框，无框派不出现。
+   4. bar 形态容器（顶栏 / 侧栏 / 底栏 / hero）：`muted` 背景色 + `muted-foreground` 前景色，靠边界线分区，不叠阴影。
    5. 状态块与状态标签：静态背景取 `<status>` 静置背景色，文字取对应 `<status>-fg`；状态色只用于状态，不作装饰、不当大面积背景色。
    6. Toc：长文栏 80rem 分界线归它自己，不占 Layout 三档断点。
-4. 组容器凹陷（recess）：凹陷不设独立色档——第四档「井」随三档阶梯撤销（用户定 2026-11-25）。字段族自 2026-11-28 整面统一：壳整面挂凸起档 `bg-accent` 配 `text-accent-fg`，输入元素、值区、多行域透明融入壳面、继承壳的文字档（占位符挂 `placeholder:text-inherit`），不再挂 `bg-surface` 凹槽档与同心内圆角；`--radius-field-inner` 只留 NumberField 步进钮端帽。字段壳不挂框距（旧 `--padding-well` 随井档删除，四案同答 0，删后无位移）。
+4. 组容器凹陷（recess）：凹陷不设独立色档——井档随两层底色撤销（用户定 2026-11-25）。字段族自 2026-11-28 整面统一：壳整面挂background `bg-background` 配 `text-foreground`，输入元素、值区、多行域透明融入壳面、继承壳的文字档（占位符挂 `placeholder:text-inherit`），不再挂 `bg-background` muted与同心内圆角；`--radius-field-inner` 只留 NumberField 步进钮端帽。字段壳不挂框距（旧 `--padding-well` 随井档删除，四案同答 0，删后无位移）。
 
 ## Do / Don't（方案语言边界）
 
@@ -258,7 +231,7 @@ components:
 2. 阴影档与圆角档成对出现；边框与阴影二选一——「边框 + 大阴影」叠用即 Ghost card，出现即改；静态 Card 加 hover 动效同禁。
 3. 焦点环原样保留——它是无障碍的下限。
 4. 亮 / 暗两档镜像同一套语义，暗档靠提亮浮层表面与白亮环表达深度；禁止白色模糊外发光。
-5. 层级禁止表达成透明度调深浅 / 灰字弱化；非当前态的弱化（图例隐藏、降权图标）按背景配对选择 `foreground` / `surface-fg`，或用图形差异表达，不用 opacity——透明度只出现在 Motion §6 的豁免清单里（日历外月见其第六条）。
+5. 层级禁止表达成透明度调深浅 / 灰字弱化；非当前态的弱化（图例隐藏、降权图标）按背景配对选择 `foreground` / `muted-foreground`，或用图形差异表达，不用 opacity——透明度只出现在 Motion §6 的豁免清单里（日历外月见其第六条）。
 6. 禁止手写焦点 / 禁用 / hover / 按压样式：交互态归方案层。
 7. 通用外观禁令见 delivery 技能，无障碍下限见 ui-rules 技能，此处不重述。
 8. 交付自检：替换示例内容后页面仍一眼识别为极简——**灰阶 + 一处品牌色 + 发丝边界 + 扩散柔影 + 大圆角**；没有任一元素跳出五档间距或四级阴影；亮 / 暗两档来回切无破相。克制不等于空：密度靠排版与留白建立，不靠把元素调淡——宁可少一种颜色，不可少一个状态。

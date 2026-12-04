@@ -1,13 +1,16 @@
 #!/usr/bin/env node
-// 色板成对门禁：扫 app/ui/schemes/*/index.css 的 :root 与 .dark 色板段（蓝图 ui/schemes.md 第 24 条）
-// 规则 1 字面性：24 枚色板令牌只答字面色值——hex 或 oklch 三元组；color-mix()、alpha 斜杠、
-//         指向另一枚色板令牌的 var() 都算衍生，报错；border 是机制值通道（第 24 条豁免），只核图形可见性
+// 色板成对门禁：扫 app/ui/schemes/*/index.css 的 :root 与 .dark 色板段（蓝图 ui/schemes.md「词表」2026-12-04）
+// 规则 1 字面性：核心色板令牌只答字面色值——hex 或 oklch 三元组；color-mix()、alpha 斜杠、
+//         指向另一枚色板令牌的 var() 都算衍生，报错；border 是机制值通道（豁免），只核图形可见性；
+//         shadcn 对齐别名槽（card / popover / input / ring）允许 var() 引用，不核字面性
+// 规则 1a 纯黑纯白禁令（用户定 2026-12-04）：墨答 neutral-950 #0a0a0a、纸白答 #fafafa；
+//         paper 纸面机制值同核；阴影等带 alpha 机制值不在色板扫描范围，天然豁免
 // 规则 2 成套（含补全律）：每枚背景档必须有它的配对前景档，缺档直接报错（不再静默跳过）；
-//         实测 ≥4.5:1 为 AA 硬下限，-hover 悬停档与静置档共用主体 -fg，两档都核
-// 规则 3 车道可辨：悬停档必须看得见——hover 对每枚静止背景 OKLab 距离 ≥0.08；
-//         同族深化 <role> → <role>-hover ≥0.06；彩色方案 hover 彩度 C ≥0.08，中性方案改核明度步 ≥8 个 L 点
-// 规则 4 禁用档：disabled 始终保持中性灰（彩度 C ≤0.02，不随表面档走）；禁用填充沉向静态背景是
-//         预期语义，对三档静态背景与悬停档都不设门禁阈值（用户定 2026-11-26），错开一阶由
+//         实测 ≥4.5:1 为 AA 硬下限；accent 为交互态（hover + 弱强调面），与 fg 成套
+// 规则 3 车道可辨：交互态 accent 对每枚静止背景 OKLab 距离 ≥0.08；
+//         同族深化 <role> → <role>-hover ≥0.06；彩色方案 accent 彩度 C ≥0.08，中性方案改核明度步 ≥8 个 L 点
+//         规则 4 禁用档：disabled 始终保持中性灰（彩度 C ≤0.02，不随表面档走）；禁用填充沉向静态背景是
+//         预期语义，对两层底色与交互态都不设门禁阈值（用户定 2026-11-26），错开一阶由
 //         elevation.md 禁用档判据与各案 design.md 实测记录约束；
 // 机制值（focus、elevation、shadow、text-<status>-independent 别名）不参与本门禁。
 // 未迁移方案的违规按 EXEMPT 名单逐条登记并带原因。
@@ -20,44 +23,49 @@ const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..", "app", "ui
 
 const PALETTE = [
   "background", "foreground",
-  "surface", "surface-fg",
-  "hover", "hover-fg",
+  "card", "card-foreground",
+  "popover", "popover-foreground",
+  "primary", "primary-foreground", "primary-hover",
+  "muted", "muted-foreground",
+  "accent", "accent-foreground",
+  "destructive", "destructive-foreground", "destructive-hover",
+  "info", "info-foreground", "info-hover",
+  "success", "success-foreground", "success-hover",
+  "warning", "warning-foreground", "warning-hover",
+  "disabled", "disabled-foreground",
   "border",
-  "primary", "primary-fg", "primary-hover",
-  "danger", "danger-fg", "danger-hover",
-  "info", "info-fg", "info-hover",
-  "success", "success-fg", "success-hover",
-  "warning", "warning-fg", "warning-hover",
-  "disabled", "disabled-fg",
 ];
 
-// 浮层成对槽：受成对律约束，不受字面性约束（可以是 var 引用）
-const RAISED = "accent";
-const RAISED_FG = "accent-fg";
+// shadcn 对齐别名槽：允许 var() 引用（同值兼容），不核字面性；成对律仍核
+const ALIAS = new Set([
+  "card", "card-foreground",
+  "popover", "popover-foreground",
+]);
 
-// 背景档 → 配对前景档（补全律的正方清单；-hover 档由主体 -fg 兼任配对）
+// 背景档 → 配对前景档（补全律的正方清单；-hover 档由主体 -foreground 兼任配对）
 const PARTNER = new Map([
   ["background", "foreground"],
-  ["surface", "surface-fg"],
-  [RAISED, RAISED_FG],
-  ["hover", "hover-fg"],
-  ["primary", "primary-fg"],
-  ["primary-hover", "primary-fg"],
-  ["danger", "danger-fg"],
-  ["danger-hover", "danger-fg"],
-  ["info", "info-fg"],
-  ["info-hover", "info-fg"],
-  ["success", "success-fg"],
-  ["success-hover", "success-fg"],
-  ["warning", "warning-fg"],
-  ["warning-hover", "warning-fg"],
-  ["disabled", "disabled-fg"],
+  ["card", "card-foreground"],
+  ["popover", "popover-foreground"],
+  ["primary", "primary-foreground"],
+  ["primary-hover", "primary-foreground"],
+  ["muted", "muted-foreground"],
+  ["accent", "accent-foreground"],
+  ["destructive", "destructive-foreground"],
+  ["destructive-hover", "destructive-foreground"],
+  ["info", "info-foreground"],
+  ["info-hover", "info-foreground"],
+  ["success", "success-foreground"],
+  ["success-hover", "success-foreground"],
+  ["warning", "warning-foreground"],
+  ["warning-hover", "warning-foreground"],
+  ["disabled", "disabled-foreground"],
 ]);
 
 // 悬停/强调面可能压上的静止背景（跨车道核可见性）
-const LANE_BASES = ["background", "surface", RAISED];
+const LANE_BASES = ["background", "muted"];
 // 同族深化档：静置背景 → 悬停背景
-const ROLES = ["primary", "danger", "info", "success", "warning"];
+const ROLES = ["primary", "destructive", "info", "success", "warning"];
 
 // 方案色板性质（第 24 条车道可辨律）：彩色核彩度，中性以明度步替代
 const KIND = new Map([
@@ -71,10 +79,10 @@ const KIND = new Map([
 const EXEMPT = new Map([
   ["flat-minimal", {
     literal: [], pair: [], lane: ["primary×primary-hover"],
-    reason: "未迁移（本轮只落 neo-brutalist）：品牌深化档 39.1 → 37.9 亦只作边框级深化，迁移该案时按新阈值复核",
+    reason: "品牌深化档 primary 39.1 → primary-hover 37.9 道距不足同族 0.06，深化只作边框级差异，登记豁免（四案均已迁移，按现值复核维持）",
   }],
   ["neon-gradient", {
-    literal: [], pair: [], lane: ["danger×danger-hover"],
+    literal: [], pair: [], lane: ["destructive×destructive-hover"],
     reason: "发布方案保留豁免：危险块静置 #f87171 → 悬停 #fb7185 的 OKLab 深化步仅 0.027（同为浅红，靠彩度而非明度区分），未达到同族 0.06 阈值",
   }],
 ]);
@@ -209,12 +217,27 @@ for (const scheme of schemes) {
 
   for (const tier of [["day", day], ["night", merged]]) {
     const vars = tier[1];
-    // 规则 1：字面性（border 为机制值通道，按第 24 条豁免）
+    // 规则 1a：纯黑纯白禁令——墨答 #0a0a0a、纸白答 #fafafa（paper 纸面同核）
+    for (const token of [...PALETTE, "paper-surface", "paper-ink"]) {
+      if (!vars.has(token)) continue;
+      const raw = vars.get(token).trim().toLowerCase();
+      const pure =
+        /^#0{3}(0{3})?$/u.test(raw) ||
+        /^#f{3}(f{3})?$/u.test(raw) ||
+        raw === "black" ||
+        raw === "white" ||
+        /^oklch\(\s*(0+(?:\.0+)?%?|0*\.0+%?)\s/u.test(raw) ||
+        /^oklch\(\s*(100%|1(?:\.0+)?%?)\s/u.test(raw);
+      if (pure) {
+        problems.push(`${scheme}/index.css [${tier[0]}] 规则1a 纯黑纯白禁令：--${token} = ${vars.get(token).trim()}（墨答 #0a0a0a / 纸白答 #fafafa）`);
+      }
+    }
+    // 规则 1：字面性（border 为机制值通道豁免；shadcn 别名槽允许 var 引用）
     for (const token of PALETTE) {
-      if (!vars.has(token) || token === "border") continue;
+      if (!vars.has(token) || token === "border" || ALIAS.has(token)) continue;
       const c = classify(vars.get(token));
       const derived = c.kind === "derived" || (c.kind === "ref" && PALETTE.includes(c.target));
-      if (derived && !exempt.literal.includes(token)) {
+      if (derived && !ALIAS.has(token) && !exempt.literal.includes(token)) {
         const why = c.kind === "ref" ? `指向色板令牌 --${c.target}` : c.why;
         problems.push(`${scheme}/index.css [${tier[0]}] 规则1 色板令牌 --${token} 非字面值：${why}`);
       }
@@ -222,8 +245,7 @@ for (const scheme of schemes) {
     // 规则 2：成套与补全——背景档在，配对前景档就必须在，且两档比值达标
     for (const [bg, fg] of PARTNER) {
       if (!vars.has(bg)) continue;
-      const inPalette = PALETTE.includes(bg) || bg === RAISED;
-      if (!inPalette) continue;
+      if (!PALETTE.includes(bg)) continue;
       if (!vars.has(fg)) {
         if (!exempt.pair.includes(bg)) {
           problems.push(`${scheme}/index.css [${tier[0]}] 规则2 补全律：背景档 --${bg} 缺配对前景档 --${fg}`);
@@ -266,12 +288,12 @@ for (const scheme of schemes) {
         }
       }
     };
-    if (vars.has("hover")) {
-      checkLanes("hover");
+    if (vars.has("accent")) {
+      checkLanes("accent");
       if (kind === "chromatic") {
-        const c = chroma(rgbOf(vars, "hover"));
-        if (c < CHROMA_FLOOR && !exempt.lane.includes("hover-chroma")) {
-          problems.push(`${scheme}/index.css [${tier[0]}] 规则3 彩色方案 --hover 彩度 C ${c}，低于 ${CHROMA_FLOOR}（悬停档不许答成近中性深色）`);
+        const c = chroma(rgbOf(vars, "accent"));
+        if (c < CHROMA_FLOOR && !exempt.lane.includes("accent-chroma")) {
+          problems.push(`${scheme}/index.css [${tier[0]}] 规则3 彩色方案 --accent 彩度 C ${c}，低于 ${CHROMA_FLOOR}（交互态 --accent 不许答成近中性深色）`);
         }
       }
     }

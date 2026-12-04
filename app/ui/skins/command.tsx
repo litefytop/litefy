@@ -32,7 +32,7 @@ const footerClasses = cn(
 
 const hintClasses = "flex items-center gap-x-2 text-xs text-foreground";
 
-const hintKeyClasses = "kbd";
+const hintKeyClasses = "kbd bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground";
 
 const viewportClasses = cn(
   "w-full min-w-0 overflow-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>div]:block",
@@ -50,7 +50,7 @@ const itemClasses = cn(
 
 const itemDisabledClasses = cn(
   itemLayoutClasses,
-  "cursor-not-allowed bg-disabled text-disabled-fg",
+  "cursor-not-allowed bg-disabled text-disabled-foreground",
 );
 
 const itemClassesByState = ({ disabled }: SlotState) =>
@@ -80,7 +80,7 @@ export function Command({ classNames, ...props }: CommandProps) {
         label: cn(labelClasses, classNames?.label),
         itemIcon: cn(itemIconClasses, classNames?.itemIcon),
         itemLabel: cn(itemLabelClasses, classNames?.itemLabel),
-        shortcut: cn("kbd", "pointer-coarse:hidden max-sm:hidden", classNames?.shortcut),
+        shortcut: cn("kbd bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground", "pointer-coarse:hidden max-sm:hidden", classNames?.shortcut),
         empty: cn(emptyClasses, classNames?.empty),
         footer: cn(footerClasses, classNames?.footer),
         hint: cn(hintClasses, classNames?.hint),

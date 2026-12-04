@@ -14,21 +14,21 @@ const inputClasses = cn(
   inputBaseClasses,
   inputFaceClasses,
   inputTrailingClasses,
-  "field-invalid cursor-pointer placeholder:text-foreground focus-visible:focus-ring aria-invalid:text-danger-independent",
+  "field-invalid cursor-pointer placeholder:text-foreground focus-visible:focus-ring aria-invalid:text-destructive-independent",
 );
 
 const inputDisabledClasses = cn(
   inputBaseClasses,
   inputFaceClasses,
   inputTrailingClasses,
-  "cursor-not-allowed bg-disabled text-disabled-fg placeholder:text-disabled-fg",
+  "cursor-not-allowed bg-disabled text-disabled-foreground placeholder:text-disabled-foreground",
 );
 
 const trailingClasses =
   "pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 ";
 
 export const pickerContentLayoutClasses =
-  "rounded-md border-frame border-border bg-accent text-accent-fg shadow-elevated p-[var(--radius-md)] " +
+  "rounded-md border-frame border-border bg-popover text-popover-foreground shadow-elevated p-[var(--radius-md)] " +
   "[&>div:has(ol)]:max-h-64 [&>div:has(ul)]:max-h-64";
 
 const contentClasses = cn(

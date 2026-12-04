@@ -11,7 +11,7 @@ export type { NumberFieldProps } from "@/ui";
 
 const valueFaceClasses = "text-sm leading-5 font-field outline-none peer";
 const valueStateClasses =
-  "placeholder:text-inherit selection:bg-primary selection:text-primary-fg aria-invalid:text-danger-independent focus:text-inherit dark:focus:text-inherit";
+  "placeholder:text-inherit selection:bg-primary selection:text-primary-foreground aria-invalid:text-destructive-independent focus:text-inherit dark:focus:text-inherit";
 
 const stepperValueClasses = cn(
   "w-control border-0 text-center rounded-none tabular-nums",
@@ -42,7 +42,7 @@ const stepperLayoutClasses = cn(
 
 const stepperClasses = cn(
   stepperLayoutClasses,
-  "cursor-pointer bg-transparent text-inherit hover:bg-hover hover:text-hover-fg active:crush focus:outline-none",
+  "cursor-pointer bg-transparent text-inherit hover:bg-accent hover:text-accent-foreground active:crush focus:outline-none",
 );
 
 const stepperDisabledClasses = cn(
@@ -62,7 +62,7 @@ const hintShellClasses =
 const shellChromeClasses =
   "relative min-h-[calc(var(--height-field)+2px)] items-stretch rounded-md border-frame motion-frame borderless:border-0";
 const shellDisabledFaceClasses =
-  "border-border bg-disabled text-disabled-fg shadow-frame select-none cursor-not-allowed";
+  "border-border bg-disabled text-disabled-foreground shadow-frame select-none cursor-not-allowed";
 const shellStepperLayoutClasses = "inline-flex w-fit max-w-full [&>*]:m-0";
 const shellPlainLayoutClasses = "flex w-full min-w-0 max-w-[20rem] [&>*]:m-0";
 
@@ -104,7 +104,7 @@ export function numberFieldSkinProps({
       leading: plainLeadingClasses,
       trailing: plainTrailingClasses,
       hint: hintShellClasses,
-      hintKey: "kbd",
+      hintKey: "kbd bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground",
     },
     fieldClassNames: fieldChromeClasses,
   };

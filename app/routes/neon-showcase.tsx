@@ -48,34 +48,34 @@ const textLinkClass = cn(buttonVariants.text, "px-3", "text-inherit");
 const TOKENS: { token: string; zh: string; en: string }[] = [
   { token: "--background", zh: "页面画布", en: "Page canvas" },
   { token: "--foreground", zh: "正文文字", en: "Body text" },
-  { token: "--surface", zh: "次要容器", en: "Secondary surface" },
-  { token: "--surface-fg", zh: "表面文字", en: "Surface text" },
-  { token: "--hover", zh: "强调背景", en: "Accent fill" },
-  { token: "--hover-fg", zh: "强调文字", en: "Accent text" },
+  { token: "--muted", zh: "次要容器", en: "Secondary surface" },
+  { token: "--muted-foreground", zh: "表面文字", en: "Surface text" },
+  { token: "--accent", zh: "强调背景", en: "Accent fill" },
+  { token: "--accent-foreground", zh: "强调文字", en: "Accent text" },
   { token: "--border", zh: "边框描边", en: "Border stroke" },
   { token: "--primary", zh: "品牌色", en: "Brand" },
-  { token: "--primary-fg", zh: "品牌文字", en: "Brand text" },
+  { token: "--primary-foreground", zh: "品牌文字", en: "Brand text" },
   { token: "--primary-hover", zh: "品牌悬停档", en: "Brand hover" },
-  { token: "--danger", zh: "危险静置", en: "Danger rest" },
-  { token: "--danger-fg", zh: "危险文字", en: "Danger text" },
-  { token: "--danger-hover", zh: "危险悬停", en: "Danger hover" },
+  { token: "--destructive", zh: "危险静置", en: "Destructive rest" },
+  { token: "--destructive-foreground", zh: "危险文字", en: "Destructive text" },
+  { token: "--destructive-hover", zh: "危险悬停", en: "Destructive hover" },
   { token: "--info", zh: "信息静置", en: "Info rest" },
-  { token: "--info-fg", zh: "信息文字", en: "Info text" },
+  { token: "--info-foreground", zh: "信息文字", en: "Info text" },
   { token: "--info-hover", zh: "信息悬停", en: "Info hover" },
   { token: "--success", zh: "成功静置", en: "Success rest" },
-  { token: "--success-fg", zh: "成功文字", en: "Success text" },
+  { token: "--success-foreground", zh: "成功文字", en: "Success text" },
   { token: "--success-hover", zh: "成功悬停", en: "Success hover" },
   { token: "--warning", zh: "警示静置", en: "Warning rest" },
-  { token: "--warning-fg", zh: "警示文字", en: "Warning text" },
+  { token: "--warning-foreground", zh: "警示文字", en: "Warning text" },
   { token: "--warning-hover", zh: "警示悬停", en: "Warning hover" },
 ];
 
 const FILLS: { name: string; zh: string; en: string }[] = [
   { name: "primary", zh: "品牌循环色流", en: "Brand cyclic flow" },
   { name: "primary-hover", zh: "品牌悬停色流", en: "Brand hover flow" },
-  { name: "surface", zh: "表面斜向渐变", en: "Surface diagonal" },
+  { name: "muted", zh: "表面斜向渐变", en: "Surface diagonal" },
   { name: "hover", zh: "强调斜向渐变", en: "Accent diagonal" },
-  { name: "danger", zh: "危险家族渐变", en: "Danger family" },
+  { name: "destructive", zh: "危险家族渐变", en: "Destructive family" },
   { name: "success", zh: "成功家族渐变", en: "Success family" },
   { name: "warning", zh: "警示家族渐变", en: "Warning family" },
   { name: "info", zh: "信息家族渐变", en: "Info family" },
@@ -182,10 +182,10 @@ const COPY: Record<
       lead: "背景三档分日夜：浅紫画布配深字、深蓝画布配白字，色块实时读取令牌值。品牌与语义 17 枚只答一套饱和霓虹——站内日/夜开关不重绘按钮、标签与状态块。下方填充带直接展示八族渐变：渐变是这套方案的身份，不是装饰。",
       pairs: "前景 / 背景对比对",
       pairLabels: [
-        ["品牌文字 压 品牌色", "primary-fg / primary"],
+        ["品牌文字 压 品牌色", "primary-foreground / primary"],
         ["正文 压 画布", "foreground / background"],
-        ["次级文字 压 表面", "surface-fg / surface"],
-        ["强调文字 压 强调背景", "hover-fg / hover"],
+        ["次级文字 压 表面", "muted-foreground / surface"],
+        ["强调文字 压 强调背景", "accent-foreground / accent"],
       ],
       fills: "渐变填充车道",
     },
@@ -206,7 +206,7 @@ const COPY: Record<
         },
         {
           tag: "法则 03 — 焦点光晕环",
-          code: "focus-visible:focus-ring / focus-ring-danger",
+          code: "focus-visible:focus-ring / focus-ring-destructive",
           desc: "2px 青色实线环加同族投影，offset 2px；危险件转 rose 同形。日档 cyan-700 柔影、夜档 cyan-400 光晕。焦点只换形态，从不移除。",
         },
         {
@@ -328,10 +328,10 @@ const COPY: Record<
       lead: "Three background tiers, split by appearance: a pale-purple canvas with deep ink, a deep-blue canvas with white — every swatch reads the live token value. The seventeen brand and semantic tokens answer one saturated neon set in both tiers, so the day/night toggle never repaints a button, a chip or a status block. The fill band below shows the eight gradient families directly: gradient is this scheme's identity, not decoration.",
       pairs: "Foreground / background pairs",
       pairLabels: [
-        ["Brand text on brand", "primary-fg / primary"],
+        ["Brand text on brand", "primary-foreground / primary"],
         ["Body on canvas", "foreground / background"],
-        ["Secondary on surface", "surface-fg / surface"],
-        ["Accent text on hover", "hover-fg / hover"],
+        ["Secondary on surface", "muted-foreground / surface"],
+        ["Accent text on hover", "accent-foreground / accent"],
       ],
       fills: "Gradient fill lane",
     },
@@ -352,8 +352,8 @@ const COPY: Record<
         },
         {
           tag: "Law 03 — The haloed focus ring",
-          code: "focus-visible:focus-ring / focus-ring-danger",
-          desc: "A 2px solid cyan outline plus a same-family shadow, offset 2px; danger controls switch to rose in the same shape. cyan-700 soft shadow by day, cyan-400 glow by night. Focus is restyled, never removed.",
+          code: "focus-visible:focus-ring / focus-ring-destructive",
+          desc: "A 2px solid cyan outline plus a same-family shadow, offset 2px; destructive controls switch to rose in the same shape. cyan-700 soft shadow by day, cyan-400 glow by night. Focus is restyled, never removed.",
         },
         {
           tag: "Law 04 — Family elevation by family",
@@ -366,7 +366,7 @@ const COPY: Record<
       pressDemo: "Press me",
       pressNote: "Lit on press, out on release — displacement stays 0",
       focusDemo: "Focus me",
-      focusDangerDemo: "Danger",
+      focusDangerDemo: "Destructive",
       focusNote: "Press Tab to see the halo ring — cyan / rose families",
       glowBrand: "Brand piece",
       glowBlock: "Surface block",
@@ -472,9 +472,9 @@ function NeonShowcasePage() {
   const normalized: Lang = lang === "zh" ? "zh" : "en";
   const t = COPY[normalized];
   return (
-    <div className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
+    <div className="flex min-h-screen flex-col bg-muted font-sans text-muted-foreground antialiased">
       <SiteHeader t={t} lang={normalized} />
-      <main className="flex flex-1 flex-col">
+      <main className="flex flex-1 flex-col bg-background text-foreground">
         <Hero t={t} lang={normalized} />
         <PaletteBlock t={t} lang={normalized} />
         <LawsBlock t={t} />
@@ -497,7 +497,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
     );
   };
   return (
-    <header className="sticky top-0 z-40 border-b-control border-border bg-surface text-surface-fg">
+    <header className="sticky top-0 z-40 border-b-control border-border text-muted-foreground">
       <div className="mx-auto flex h-14 w-full max-w-320 items-center gap-2 px-4 md:px-6 lg:px-8">
         <Link
           to={`/neon/${lang}`}
@@ -506,7 +506,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
           className="flex shrink-0 items-center no-underline"
         >
           <span className="control-label flex items-center rounded-sm border-control border-border text-sm font-black tracking-tight">
-            <span className="bg-primary px-2 py-1 text-primary-fg">NEON</span>
+            <span className="bg-primary px-2 py-1 text-primary-foreground">NEON</span>
             <span className="max-sm:hidden bg-background px-2 py-1 text-foreground">GRADIENT</span>
           </span>
         </Link>
@@ -546,7 +546,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
 
 function Hero({ t, lang }: { t: T; lang: Lang }) {
   return (
-    <section className="relative overflow-hidden border-b-control border-border bg-surface px-4 py-12 md:px-6 md:py-16 lg:px-8 lg:py-20 text-surface-fg">
+    <section className="relative overflow-hidden border-b-control border-border bg-muted px-4 py-12 md:px-6 md:py-16 lg:px-8 lg:py-20 text-muted-foreground">
       <div className="absolute inset-0" aria-hidden="true">
         <ShaderBackground />
       </div>
@@ -597,7 +597,7 @@ function SectionHead({
   lead: string;
   onSurface?: boolean;
 }) {
-  const sub = onSurface ? "text-surface-fg" : "text-foreground";
+  const sub = onSurface ? "text-muted-foreground" : "text-foreground";
   return (
     <div className="flex flex-col gap-2">
       <p className={cn(EYEBROW, sub)}>{eyebrow}</p>
@@ -611,10 +611,10 @@ function PaletteBlock({ t, lang }: { t: T; lang: Lang }) {
   const p = t.palette;
   const raws = useTokenRaw(TOKENS);
   const pairs = [
-    "bg-primary text-primary-fg",
+    "bg-primary text-primary-foreground",
     "bg-background text-foreground",
-    "bg-surface text-surface-fg",
-    "bg-hover text-hover-fg",
+    "bg-muted text-muted-foreground",
+    "bg-accent text-accent-foreground",
   ];
   return (
     <section id="palette" className={SECTION}>
@@ -685,7 +685,7 @@ function PaletteBlock({ t, lang }: { t: T; lang: Lang }) {
 
 const DEMO_BRAND =
   "inline-flex h-11 cursor-pointer items-center justify-center rounded-pill border-control border-border bg-primary px-6 " +
-  "control-text text-primary-fg shadow-frame motion-frame " +
+  "control-text text-primary-foreground shadow-frame motion-frame " +
   "hover:bg-primary-hover hover:shadow-frame-hover focus-visible:focus-ring";
 
 /* Inset press light cannot interpolate against the outer glow, so the press
@@ -693,7 +693,7 @@ const DEMO_BRAND =
    out on release, with no half-duration discrete flip in between. */
 const DEMO_PRESS =
   "inline-flex h-11 cursor-pointer items-center justify-center rounded-pill border-control border-border bg-primary px-6 " +
-  "control-text text-primary-fg shadow-frame " +
+  "control-text text-primary-foreground shadow-frame " +
   "[transition-property:color,background-color,border-color,background-position,box-shadow] " +
   "[transition-duration:300ms,300ms,300ms,500ms,0ms] ease-frame " +
   "hover:bg-primary-hover hover:shadow-frame-hover active:shadow-frame-active focus-visible:focus-ring";
@@ -718,7 +718,7 @@ function FlowTrack({ linear, label }: { linear?: boolean; label: string }) {
 function LawsBlock({ t }: { t: T }) {
   const l = t.laws;
   return (
-    <section id="laws" className={cn(SECTION, "bg-surface text-surface-fg")}>
+    <section id="laws" className={cn(SECTION, "bg-muted text-muted-foreground")}>
       <AnimatedContent className={cn(CONTAINER, "flex flex-col gap-6")}>
         <SectionHead eyebrow={l.eyebrow} title={l.title} lead={l.lead} onSurface />
         <div className="grid gap-4 md:grid-cols-2">
@@ -728,10 +728,10 @@ function LawsBlock({ t }: { t: T }) {
                 <span className={cn(chipBase, chipVariants.primary)}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="text-sm font-bold text-surface-fg">{item.tag}</h3>
+                <h3 className="text-sm font-bold text-muted-foreground">{item.tag}</h3>
               </div>
-              <p className="font-mono text-xs break-all text-surface-fg">{item.code}</p>
-              <p className="text-sm text-surface-fg">{item.desc}</p>
+              <p className="font-mono text-xs break-all text-muted-foreground">{item.code}</p>
+              <p className="text-sm text-muted-foreground">{item.desc}</p>
               <div className="flex flex-col items-center gap-2 rounded-lg border-control border-border bg-background p-4 text-foreground">
                 {i === 0 && (
                   <>
@@ -768,7 +768,7 @@ function LawsBlock({ t }: { t: T }) {
                       </button>
                       <button
                         type="button"
-                        className="inline-flex h-11 cursor-pointer items-center justify-center rounded-pill border-control border-border bg-danger px-6 text-xs font-bold text-danger-fg focus-visible:focus-ring-danger"
+                        className="inline-flex h-11 cursor-pointer items-center justify-center rounded-pill border-control border-border bg-destructive px-6 text-xs font-bold text-destructive-foreground focus-visible:focus-ring-destructive"
                       >
                         {l.focusDangerDemo}
                       </button>
@@ -785,7 +785,7 @@ function LawsBlock({ t }: { t: T }) {
                       >
                         {l.glowBrand}
                       </button>
-                      <div className="rounded-lg border-control border-border bg-surface px-4 py-2 text-xs font-bold text-surface-fg shadow-block transition-shadow duration-frame ease-frame hover:shadow-block-hover">
+                      <div className="rounded-lg border-control border-border bg-muted px-4 py-2 text-xs font-bold text-muted-foreground shadow-block transition-shadow duration-frame ease-frame hover:shadow-block-hover">
                         {l.glowBlock}
                       </div>
                     </div>
@@ -948,7 +948,7 @@ function ClosingBlock({ t }: { t: T }) {
   const c = t.closing;
   const icons = [Sun, SwatchBook, Sparkles, ArrowRight, CircleCheck, Printer];
   return (
-    <section className={cn(SECTION, "bg-surface text-surface-fg")}>
+    <section className={cn(SECTION, "bg-muted text-muted-foreground")}>
       <AnimatedContent className={cn(CONTAINER, "flex flex-col gap-6")}>
         <SectionHead eyebrow={c.eyebrow} title={c.title} lead={c.lead} onSurface />
         <div className="grid grid-cols-1 overflow-hidden rounded-lg border-control border-border bg-background text-foreground sm:grid-cols-2 lg:grid-cols-3">
@@ -966,7 +966,7 @@ function ClosingBlock({ t }: { t: T }) {
                   i < 3 ? "lg:border-b-control" : "lg:border-b-0",
                 )}
               >
-                <div className="mb-3 flex size-10 items-center justify-center rounded-md border-control border-border bg-surface text-surface-fg">
+                <div className="mb-3 flex size-10 items-center justify-center rounded-md border-control border-border bg-muted text-muted-foreground">
                   <Icon className="size-5" aria-hidden />
                 </div>
                 <h3 className="mb-1 text-sm font-bold">{card.title}</h3>
@@ -983,30 +983,30 @@ function ClosingBlock({ t }: { t: T }) {
 function SiteFooter({ t, lang }: { t: T; lang: Lang }) {
   const otherLang = lang === "zh" ? "en" : "zh";
   return (
-    <footer className="border-t-control border-border bg-surface px-4 py-8 md:px-6 lg:px-8 text-surface-fg">
+    <footer className="border-t-control border-border px-4 py-8 md:px-6 lg:px-8 text-muted-foreground">
       <div className={cn(CONTAINER, "flex flex-col gap-4")}>
         <div className="flex flex-wrap items-center gap-4">
-          <span className="flex items-center gap-2 text-sm font-bold text-surface-fg">
-            <span className="flex size-6 items-center justify-center bg-primary text-xs font-black text-primary-fg">
+          <span className="flex items-center gap-2 text-sm font-bold text-muted-foreground">
+            <span className="flex size-6 items-center justify-center bg-primary text-xs font-black text-primary-foreground">
               N
             </span>
             Litefy
-            <span className="text-xs font-normal text-surface-fg">{t.footer.tagline}</span>
+            <span className="text-xs font-normal text-muted-foreground">{t.footer.tagline}</span>
           </span>
           <nav className="ms-auto flex flex-wrap gap-3">
-            <Link className="text-sm text-surface-fg hover:underline" to={`/neon/${lang}/docs`}>
+            <Link className="text-sm text-muted-foreground hover:underline" to={`/neon/${lang}/docs`}>
               {t.footer.docs}
             </Link>
-            <Link className="text-sm text-surface-fg hover:underline" to={`/neon/${lang}/docs/styles`}>
+            <Link className="text-sm text-muted-foreground hover:underline" to={`/neon/${lang}/docs/styles`}>
               {t.footer.styles}
             </Link>
-            <Link className="text-sm text-surface-fg hover:underline" to={`/neon/${lang}/docs/installation`}>
+            <Link className="text-sm text-muted-foreground hover:underline" to={`/neon/${lang}/docs/installation`}>
               {t.footer.install}
             </Link>
           </nav>
         </div>
         <div className="flex flex-wrap items-center gap-2 border-t-control border-border pt-4">
-          <span className="text-xs text-surface-fg">{t.footer.rights}</span>
+          <span className="text-xs text-muted-foreground">{t.footer.rights}</span>
           <Link to={`/neon/${lang}`} aria-label={t.home} title={t.home} className={cn(textLinkClass, "ms-auto")}>
             <House className="size-4" aria-hidden />
             {t.home}

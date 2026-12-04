@@ -14,7 +14,7 @@ import { pickerContentLayoutClasses } from "./picker";
 export const datePickerClasses = {
   root: cn(fieldGroupBaseClasses, fieldGroupFaceClasses),
   trigger:
-    "min-h-field min-w-0 flex-1 flex cursor-pointer items-center gap-x-1 border-0 bg-transparent p-0 text-left font-field text-sm leading-5 text-accent-fg outline-none focus-visible:outline-hidden",
+    "min-h-field min-w-0 flex-1 flex cursor-pointer items-center gap-x-1 border-0 bg-transparent p-0 text-left font-field text-sm leading-5 text-foreground outline-none focus-visible:outline-hidden",
   icon: "inline-flex size-11 shrink-0 items-center justify-center text-foreground",
   text: "min-w-0 flex-1 truncate pr-1 select-none",
   trailing: "flex h-full items-center justify-center",
@@ -25,13 +25,13 @@ export const datePickerClasses = {
   ),
   popover: cn(pickerContentLayoutClasses, calendarPopoverWidthClasses, "p-3"),
   panel: cn(calendarInPanelClasses, calendarPanelWidthClasses, "gap-y-1"),
-  invalid: "text-xs text-danger-independent",
+  invalid: "text-xs text-destructive-independent",
 };
 
 const rootDisabledClasses = cn(fieldGroupDisabledClasses);
 
 const triggerDisabledClasses =
-  "min-h-field min-w-0 flex-1 flex cursor-not-allowed items-center gap-x-1 border-0 bg-transparent p-0 text-left font-field text-sm leading-5 text-disabled-fg outline-none focus-visible:outline-hidden";
+  "min-h-field min-w-0 flex-1 flex cursor-not-allowed items-center gap-x-1 border-0 bg-transparent p-0 text-left font-field text-sm leading-5 text-disabled-foreground outline-none focus-visible:outline-hidden";
 
 const trailingCloseDisabledClasses = cn(
   buttonInlineClasses,
@@ -45,7 +45,7 @@ export function datePickerFieldSkin(disabled?: boolean): typeof datePickerClasse
         ...datePickerClasses,
         root: rootDisabledClasses,
         trigger: triggerDisabledClasses,
-        icon: "inline-flex size-11 shrink-0 items-center justify-center text-disabled-fg",
+        icon: "inline-flex size-11 shrink-0 items-center justify-center text-disabled-foreground",
         trailingClose: trailingCloseDisabledClasses,
       }
     : datePickerClasses;
