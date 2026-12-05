@@ -15,7 +15,6 @@ colors:
   primary: 'oklch(14.5% 0 none)'
   primary-foreground: 'oklch(98.5% 0 none)'
   primary-hover: 'oklch(37.1% 0 0)'
-  primary-light: 'oklch(84% 0 none)'
   destructive-foreground: 'oklch(39.6% 0.141 25.723)'
   destructive: 'oklch(80.8% 0.114 19.571)'
   destructive-hover: 'oklch(88.5% 0.062 18.334)'
@@ -40,7 +39,6 @@ colors:
   dark-primary: 'oklch(98.5% 0 none)'
   dark-primary-foreground: 'oklch(14.5% 0 none)'
   dark-primary-hover: 'oklch(87% 0 0)'
-  dark-primary-light: 'oklch(30% none 0)'
 typography:
   sans:
     fontFamily: '"Gill Sans", "Gill Sans MT", Calibri, sans-serif'
@@ -151,9 +149,9 @@ components:
 ## Colors
 
 1. 常驻底色只有两枚：`muted` 是基底与局部容器，`background` 是阅读画布。页面根容器固定 `muted`；topbar / sidebar / footer 不设背景色、继承根层；main / hero 显式 `background`。dialog / popover 面板统一 `background`，靠遮罩或阴影分层。
-2. `accent` / `accent-foreground` 只作 hover 交互态，不做静态区块背景；骨架屏、聊天气泡、代码片等静态块读 `muted`。`primary` / `primary-foreground` / `primary-hover` / `primary-light` 四件按用户定 2026-12-05 三令牌方案作答：`primary` 强色变体走 solid 方案（控件激活面 `bg-primary` + `text-primary-foreground`：主按钮 / Segment / Toggle / Tabs primary 变体 / checked 态 / 日历选中日），并承担品牌文字（toc / tree 激活行、tabs line 变体、当前页 / 内链 / 勾选标）与行首 marker / 进度开关滑块填充 / 时间线圆点等图标级强指示；`primary-light` 浅色变体走 fill 方案（listbox 族选中包裹 `bg-primary-light`，亮档浅 wash、暗档暗芯片）；`primary-hover` 同源深化档；`primary-foreground` 强色块配对前景。焦点描边、ring 与 shadow-checked 等笔画角色读 `primary` 强色档，亮暗档画布可读；`primary` 稀缺使用，不做大面积常驻区块背景。
+2. `accent` / `accent-foreground` 只作 hover 交互态，不做静态区块背景；骨架屏、聊天气泡、代码片等静态块读 `muted`。`primary` / `primary-foreground` / `primary-hover` 三件按用户定 2026-12-05 三令牌方案作答：`primary` 强色变体走 solid 方案（控件激活面 `bg-primary` + `text-primary-foreground`：主按钮 / Segment / Toggle / Tabs primary 变体 / checked 态 / 日历选中日），并承担品牌文字（toc / tree / listbox 激活行、tabs line 变体、当前页 / 内链 / 勾选标）与行首 marker / 进度开关滑块填充 / 时间线圆点等图标级强指示——阅读面激活（toc / tree / listbox）是 marker + `text-primary`、不铺包裹底（`primary-light` 浅色变体与 fill 方案包裹机制已删除，用户定 2026-12-05）；`primary-hover` 同源深化档；`primary-foreground` 强色块配对前景。焦点描边、ring 与 shadow-checked 等笔画角色读 `primary` 强色档，亮暗档画布可读；`primary` 稀缺使用，不做大面积常驻区块背景。
 3. 轨道与进度槽镂空透出底层 `muted`，靠 `border` 对比线识别；不要求 `background` 与 `muted` 达 3:1。控件静置面与画布同色，靠 `border` 与 focus ring 分离。
-4. 四案 `muted` 运行期梯全开（`data-muted`）；`primary` 品牌梯（`data-brand`）13 色相全部按三令牌方案重答（用户定 2026-12-05）：每档自答 `--primary`（该色相 500 深档，solid 方案）与 `--primary-hover`（同源深化）、`--primary-light`（该色相浅 wash，fill 方案），昼夜异答（夜档 `primary` 取亮档），`default` 档并入 `:root` / `.dark` 基答（独立块撤销）；`-foreground` 由 `:root` / `.dark` 全局作答不随档变。禁用档固定中性灰，不随身份色移动；状态四族与 `-fg` 配对不变。`destructive` 词形保留，不引入 `card` / `popover`；`secondary` 不设（用户定 2026-12-04：非主按钮走 outline 变体）。
+4. 四案 `muted` 运行期梯全开（`data-muted`）；`primary` 品牌梯（`data-brand`）13 色相全部按三令牌方案重答（用户定 2026-12-05）：每档自答 `--primary`（该色相 500 深档，solid 方案）与 `--primary-hover`（同源深化），昼夜异答（夜档 `primary` 取亮档），`default` 档并入 `:root` / `.dark` 基答（独立块撤销）；`-foreground` 由 `:root` / `.dark` 全局作答不随档变。禁用档固定中性灰，不随身份色移动；状态四族与 `-fg` 配对不变。`destructive` 词形保留，不引入 `card` / `popover`；`secondary` 不设（用户定 2026-12-04：非主按钮走 outline 变体）。
 5. 色板数值的唯一权威是文件头 YAML；下表数值来自本方案 `index.css` 的 `:root` / `.dark`，两处已对齐。渐变只由 `--fill-*` 附加通道提供，基础令牌保持纯色。
 
 ## Typography

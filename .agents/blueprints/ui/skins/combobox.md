@@ -5,6 +5,6 @@
 3. 前缀（`leading`）：控制档槽位 `inline-flex w-control shrink-0 self-stretch items-center justify-center`——44×44 整槽、图标居中（视觉内缩不贴边），骨架缺省 `Search` 图标。
 4. 后缀（`trailing`）：控制档槽位钉在容器右端 `pointer-events-none absolute inset-y-0 right-0 inline-flex w-control items-center justify-center`——44×44 整槽、图标居中（视觉内缩不贴边）；有 trailing 时输入框 `data-[trailing=true]:pr-9` 给图标让位。
 5. 面板：`pickerClasses.content`（圆角补偿 `p-[var(--radius-md)]` 已随配方自带，律见 `ui/schemes.md`「浮层与面板」第 1 条），锚定字段组容器、宽度锁容器。
-6. 面板内视口：`listBoxViewportClasses` + `max-h-64` 上限——去 ListBox 自己的框（`border-0`）且不设自身圆角（圆角归面板，行 hover 由面板内边距兜住）；行吃 `listBoxClasses.item`（随 listbox 族选中走 fill 方案：`bg-primary-light` 包裹、暗档品牌字，见 `ui/skins/listbox.md`）。`list` 槽逐键经 `mergeSlots` 与默认合并（viewport 合入 `viewportInPanel`、item 合入 `listBoxClasses.item`），消费方覆盖只写差异类、不整串替换——合并律同全库槽位约定（用户定 2026-11-28）。
+6. 面板内视口：`listBoxViewportClasses` + `max-h-64` 上限——去 ListBox 自己的框（`border-0`）且不设自身圆角（圆角归面板，行 hover 由面板内边距兜住）；行吃 `listBoxClasses.item`（宿主菜单行不进独立列表的选中通道，键盘高亮仍吃共用 accent 配方，见 `ui/skins/listbox.md`）。`list` 槽逐键经 `mergeSlots` 与默认合并（viewport 合入 `viewportInPanel`、item 合入 `listBoxClasses.item`），消费方覆盖只写差异类、不整串替换——合并律同全库槽位约定（用户定 2026-11-28）。
 7. 面板与面板内默认组件一律 `background`（用户定 2026-11-26）：面板沿用 Picker 的 background 底；面板内视口与条目透明融进面板、读面板继承的前景色，不铺 `muted`；自带面的件才挂 `bg-muted` 配 `muted-foreground`。
 8. 专属令牌：无。

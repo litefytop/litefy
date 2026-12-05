@@ -39,13 +39,11 @@
 
   /* primary family answers the user-set 2026-12-05 trio: --primary is the
      strong variant — the solid lane (bg-primary + text-primary-foreground)
-     and the brand text / marker / stroke colour; --primary-light is the
-     light variant — the fill lane (listbox selection wrap); the foreground
-     pairs with the strong block. */
+     and the brand text / marker / stroke colour; the foreground pairs with
+     the strong block. */
   --primary: oklch(14.5% 0 none);
   --primary-foreground: oklch(98.5% 0 none);
   --primary-hover: oklch(37.1% 0 0);
-  --primary-light: oklch(84% 0 none);
   --ring: color-mix(in oklab, var(--primary) 50%, transparent);
   --focus-outline: 1px solid var(--primary);
   --focus-offset: 2px;
@@ -145,7 +143,6 @@
   --primary: oklch(98.5% 0 none);
   --primary-foreground: oklch(14.5% 0 none);
   --primary-hover: oklch(87% 0 0);
-  --primary-light: oklch(30% none 0);
   --ring: color-mix(in oklab, var(--primary) 50%, transparent);
   --focus-outline: 1px solid var(--primary);
   --focus-glow: 0 0 0 3px color-mix(in oklab, var(--primary) 50%, transparent);
@@ -171,14 +168,12 @@
   --elevation-pressed: inset 0 1px 0 0 oklch(100% 0 0 / 9%), inset 0 -2px 6px 0 oklch(0% 0 0 / 45%);
 }
 
-/* Brand tiers answer the same trio: each hue answers the strong block
-   (--primary / --primary-hover) and the light wash (--primary-light); the
-   foreground stays single-sourced above. Night re-answers the strong block
-   only — the dark fill chip is scheme-level and stays neutral. */
+/* Brand tiers answer the strong pair: each hue answers the strong block
+   (--primary / --primary-hover); the foreground stays single-sourced above.
+   Night re-answers the strong block only. */
 [data-brand="amber"] {
   --primary: oklch(55.5% 0.163 48.998);
   --primary-hover: oklch(47.3% 0.137 46.201);
-  --primary-light: oklch(86% 0.09 49);
 }
 
 .dark [data-brand="amber"],
@@ -190,7 +185,6 @@
 [data-brand="cyan"] {
   --primary: oklch(49.7% 0.105 223.128);
   --primary-hover: oklch(45% 0.085 224.283);
-  --primary-light: oklch(85% 0.055 223);
 }
 
 .dark [data-brand="cyan"],
@@ -202,7 +196,6 @@
 [data-brand="emerald"] {
   --primary: oklch(50.8% 0.118 165.612);
   --primary-hover: oklch(43.2% 0.095 166.913);
-  --primary-light: oklch(85% 0.06 165.6);
 }
 
 .dark [data-brand="emerald"],
@@ -214,7 +207,6 @@
 [data-brand="fuchsia"] {
   --primary: oklch(50.6% 0.253 323.949);
   --primary-hover: oklch(45.2% 0.211 324.591);
-  --primary-light: oklch(86% 0.085 324);
 }
 
 .dark [data-brand="fuchsia"],
@@ -226,7 +218,6 @@
 [data-brand="indigo"] {
   --primary: oklch(45.8% 0.262 276.966);
   --primary-hover: oklch(42.5% 0.24 277.023);
-  --primary-light: oklch(85% 0.07 277);
 }
 
 .dark [data-brand="indigo"],
@@ -238,7 +229,6 @@
 [data-brand="lime"] {
   --primary: oklch(53.2% 0.157 131.589);
   --primary-hover: oklch(45.3% 0.124 130.933);
-  --primary-light: oklch(86% 0.075 131.6);
 }
 
 .dark [data-brand="lime"],
@@ -250,7 +240,6 @@
 [data-brand="orange"] {
   --primary: oklch(52% 0.222 41.116);
   --primary-hover: oklch(46% 0.2 41.116);
-  --primary-light: oklch(86% 0.09 41);
 }
 
 .dark [data-brand="orange"],
@@ -262,7 +251,6 @@
 [data-brand="pink"] {
   --primary: oklch(52.5% 0.223 3.958);
   --primary-hover: oklch(45.9% 0.187 3.815);
-  --primary-light: oklch(86% 0.085 4);
 }
 
 .dark [data-brand="pink"],
@@ -274,7 +262,6 @@
 [data-brand="purple"] {
   --primary: oklch(47.5% 0.288 302.321);
   --primary-hover: oklch(43% 0.265 301.924);
-  --primary-light: oklch(85% 0.085 302);
 }
 
 .dark [data-brand="purple"],
@@ -286,7 +273,6 @@
 [data-brand="rose"] {
   --primary: oklch(51.4% 0.222 16.935);
   --primary-hover: oklch(45.5% 0.188 13.697);
-  --primary-light: oklch(86% 0.085 16.9);
 }
 
 .dark [data-brand="rose"],
@@ -298,7 +284,6 @@
 [data-brand="sky"] {
   --primary: oklch(48.8% 0.134 242.749);
   --primary-hover: oklch(43.5% 0.11 240.79);
-  --primary-light: oklch(85% 0.06 242.7);
 }
 
 .dark [data-brand="sky"],
@@ -310,7 +295,6 @@
 [data-brand="teal"] {
   --primary: oklch(51.1% 0.096 186.391);
   --primary-hover: oklch(43.7% 0.078 188.216);
-  --primary-light: oklch(85% 0.045 186.4);
 }
 
 .dark [data-brand="teal"],
@@ -322,7 +306,6 @@
 [data-brand="violet"] {
   --primary: oklch(54.1% 0.281 293.009);
   --primary-hover: oklch(49.1% 0.27 292.581);
-  --primary-light: oklch(86% 0.085 293);
 }
 
 .dark [data-brand="violet"],

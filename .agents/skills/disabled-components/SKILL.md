@@ -18,10 +18,4 @@ description: 新增或修改任何禁用态组件、禁用 demo 或禁用样式�
 4. 两类组件都只切换类串，不新增包裹层、副本节点或仅用于禁用的 HTML；`aria-disabled` 不能替代原生 `disabled` 的交互阻断。
 5. 定制交互条目使用 `data-disabled` / `aria-disabled` 配合 JavaScript 阻断点击、键盘和导航；不把 `pointer-events-none` 当作通用禁用方案。
 6. 验收时确认禁用态背景色、文字色与光标正确，正常态变体未残留，且 DOM 节点数量不因禁用态增加。
-
-最小示例：
-
-```tsx
-const classes = disabled ? disabledClasses : normalClasses;
-return <button disabled={disabled} className={classes}>{children}</button>;
-```
+7. 单容器与双容器两类禁用示范的正本在蓝图 `.agents/blueprints/ui/schemes.md`「皮肤行为契约」第 1 条，此处不复制。

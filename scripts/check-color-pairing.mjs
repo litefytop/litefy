@@ -14,15 +14,13 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const APP = join(ROOT, "app");
 
-// 背景角色 → 配对前景（与 check-color-pairs.mjs 的 PARTNER 同源，-hover 档共用本族 -foreground；
-// primary-light 是 fill 车道（用户定 2026-12-05）：日档 wrap 配墨色 foreground、夜档芯片配品牌 primary，两伙伴均合法）
+// 背景角色 → 配对前景（与 check-color-pairs.mjs 的 PARTNER 同源，-hover 档共用本族 -foreground）
 const PARTNER = new Map([
   ["background", ["foreground"]],
   ["card", ["card-foreground"]],
   ["popover", ["popover-foreground"]],
   ["primary", ["primary-foreground"]],
   ["primary-hover", ["primary-foreground"]],
-  ["primary-light", ["primary", "foreground"]],
   ["muted", ["muted-foreground"]],
   ["accent", ["accent-foreground"]],
   ["disabled", ["disabled-foreground"]],

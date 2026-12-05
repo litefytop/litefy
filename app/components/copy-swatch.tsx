@@ -4,34 +4,21 @@ import { Check } from "@/components/icons";
 import { useSiteSkin } from "./site-skin";
 import { copyText } from "@/lib/clipboard";
 
-export function useTokenRaw(tokens: readonly { token: string }[]) {
-  const [raws, setRaws] = React.useState<Record<string, string>>({});
-  React.useEffect(() => {
-    const read = () => {
-      const cs = getComputedStyle(document.documentElement);
-      setRaws(
-        Object.fromEntries(tokens.map(({ token }) => [token, cs.getPropertyValue(token).trim()])),
-      );
-    };
-    read();
-    const mo = new MutationObserver(read);
-    mo.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class", "data-brand", "data-muted"],
-    });
-    return () => mo.disconnect();
-  }, [tokens]);
-  return raws;
+/* Reads a semantic token's raw value off the root element at call time — never
+   converted to HEX, so a copy always matches the token definition verbatim. */
+function readTokenRaw(token: string) {
+  if (typeof window === "undefined") return "";
+  return getComputedStyle(document.documentElement).getPropertyValue(token).trim();
 }
 
 export function CopySwatch({
-  value,
+  token,
   copiedLabel,
   children,
   className,
   style,
 }: {
-  value: string;
+  token: string;
   copiedLabel: string;
   children: React.ReactNode;
   className?: string;
@@ -44,11 +31,10 @@ export function CopySwatch({
   return (
     <Button
       data-variant="text"
-      disabled={!value}
-      title={value || undefined}
+      title={token}
+      aria-label={`${token} — ${copiedLabel}`}
       onClick={() => {
-        if (!value) return;
-        void copyText(value).then((ok) => {
+        void copyText(readTokenRaw(token)).then((ok) => {
           if (!ok) return;
           setCopied(true);
           window.clearTimeout(timer.current);

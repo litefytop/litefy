@@ -5,7 +5,7 @@ import { cn } from "../utils/cn";
 
 const rootClasses =
   "grid w-fit grid-flow-col auto-cols-fr *:min-w-0 rounded-pill shadow-frame " +
-  "*:shadow-none [&>*+*]:-ms-px " +
+  "[&>*]:shadow-none! [&>*:hover]:translate-none! [&>*+*]:-ms-px " +
   "[&>*:not(:first-child):not(:last-child)]:rounded-none " +
   "[&>*:first-child:not(:last-child)]:rounded-e-none " +
   "[&>*:last-child:not(:first-child)]:rounded-s-none";

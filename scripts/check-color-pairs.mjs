@@ -25,7 +25,7 @@ const PALETTE = [
   "background", "foreground",
   "card", "card-foreground",
   "popover", "popover-foreground",
-  "primary", "primary-foreground", "primary-hover", "primary-light",
+  "primary", "primary-foreground", "primary-hover",
   "muted", "muted-foreground",
   "accent", "accent-foreground",
   "destructive", "destructive-foreground", "destructive-hover",
@@ -42,16 +42,13 @@ const ALIAS = new Set([
   "popover", "popover-foreground",
 ]);
 
-// 背景档 → 配对前景档（补全律的正方清单；-hover 档由主体 -foreground 兼任配对；
-// primary-light 是 fill 车道（用户定 2026-12-05）：日档 wrap 配墨色 foreground、夜档芯片配品牌 primary，
-// 两伙伴都须在档，对比度取可达伙伴的最大值过 AA）
+// 背景档 → 配对前景档（补全律的正方清单；-hover 档由主体 -foreground 兼任配对）
 const PARTNER = new Map([
   ["background", ["foreground"]],
   ["card", ["card-foreground"]],
   ["popover", ["popover-foreground"]],
   ["primary", ["primary-foreground"]],
   ["primary-hover", ["primary-foreground"]],
-  ["primary-light", ["primary", "foreground"]],
   ["muted", ["muted-foreground"]],
   ["accent", ["accent-foreground"]],
   ["destructive", ["destructive-foreground"]],

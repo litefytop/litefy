@@ -15,7 +15,6 @@ colors:
   primary: 'oklch(39.1% 0.09 240.876)'
   primary-foreground: 'oklch(99.2% 0.005 236)'
   primary-hover: 'oklch(37.9% 0.078 243.435)'
-  primary-light: 'oklch(85% 0.06 240.876)'
   destructive-foreground: 'oklch(39.6% 0.141 25.723)'
   destructive: 'oklch(80.8% 0.114 19.571)'
   destructive-hover: 'oklch(88.5% 0.062 18.334)'
@@ -40,7 +39,6 @@ colors:
   dark-primary: 'oklch(68.5% 0.169 237.323)'
   dark-primary-foreground: 'oklch(16.5% 0.03 243)'
   dark-primary-hover: 'oklch(74.6% 0.16 232.661)'
-  dark-primary-light: 'oklch(30% 0.059 237.323)'
 typography:
   sans:
     fontFamily: 'Inter, system-ui, sans-serif'
@@ -154,16 +152,16 @@ components:
 
 1. 整体观感：冷白画布、浅天蓝表面、深天蓝品牌色、1px 发丝边界、全直角、零阴影、充裕留白。识别点七条：**冷调蓝系、发丝边界、全直角、零阴影、边界建层级、颜色带语义、克制**。
 2. 设计意图：为企业后台与信息密集应用设计——信息密度高、状态必须一眼分明、操作不容歧义。层级由边界线、两层底色与留白建立，禁止靠阴影、透明度或调淡文字表达；颜色永远携带含义，说不出某块颜色标的是哪种状态或动作，它就不该出现。
-3. 运行期换色：开 `[data-brand]` 梯（用户定 2026-11-26；2026-12-05 随 primary 三令牌方案整梯重写）——每档自答 `--primary`（该色相 500 深档，solid 方案）、`--primary-hover`（同源深化）、`--primary-light`（该色相浅 wash，fill 方案），昼夜异答，`-foreground` 全局作答不随档变；13 色相档值住 `index.css` 的 ramp 块，`default` 档并入 `:root` 基答（独立块撤销）。悬停车道随品牌同色相派生（用户定 2026-11-26）：每档加答 `--accent`，日档 `oklch(82.8% 0.09 <该档色相>)`、夜档 `oklch(37.9% 0.078 <该档色相>)`——L/C 锚定只换色相；`--accent-foreground` 单源由 `:root` / `.dark` 作答不随档变。成对达标由 `scripts/check-color-pairs.mjs` 全档核算。
+3. 运行期换色：开 `[data-brand]` 梯（用户定 2026-11-26；2026-12-05 随 primary 三令牌方案整梯重写）——每档自答 `--primary`（该色相 500 深档，solid 方案）与 `--primary-hover`（同源深化），昼夜异答，`-foreground` 全局作答不随档变；13 色相档值住 `index.css` 的 ramp 块，`default` 档并入 `:root` 基答（独立块撤销）。悬停车道随品牌同色相派生（用户定 2026-11-26）：每档加答 `--accent`，日档 `oklch(82.8% 0.09 <该档色相>)`、夜档 `oklch(37.9% 0.078 <该档色相>)`——L/C 锚定只换色相；`--accent-foreground` 单源由 `:root` / `.dark` 作答不随档变。成对达标由 `scripts/check-color-pairs.mjs` 全档核算。
 4. 权威分工：文件头 YAML 块是 token **数值的唯一权威**；本方案 `index.css` 的 `@theme` 是其实现，两边逐档对齐，不一致以 YAML 为准并报告冲突。组件槽位与角色档位归 `.agents/blueprints/ui/skins/<name>.md`；通用外观律归 delivery 技能；无障碍下限归 ui-rules 技能——本文件只答方案数值与方案语言边界。
 5. 冲突裁决：用户明确要求 > 本规范 > 模型自己的品味；用户要求违反硬性禁令时，先说明并给出合规替代，再按用户最终决定执行。代码审计只记录问题、不自动修复，等待指令处理。
 
 ## Colors
 
 1. 常驻底色只有两枚：`muted` 是基底与局部容器，`background` 是阅读画布。页面根容器固定 `muted`；topbar / sidebar / footer 不设背景色、继承根层；main / hero 显式 `background`。dialog / popover 面板统一 `background`，靠遮罩或阴影分层。
-2. `accent` / `accent-foreground` 只作 hover 交互态，不做静态区块背景；骨架屏、聊天气泡、代码片等静态块读 `muted`。`primary` / `primary-foreground` / `primary-hover` / `primary-light` 四件按用户定 2026-12-05 三令牌方案作答：`primary` 强色变体走 solid 方案（控件激活面 `bg-primary` + `text-primary-foreground`：主按钮 / Segment / Toggle / Tabs primary 变体 / checked 态 / 日历选中日），并承担品牌文字（toc / tree 激活行、tabs line 变体、当前页 / 内链 / 勾选标）与行首 marker / 进度开关滑块填充 / 时间线圆点等图标级强指示；`primary-light` 浅色变体走 fill 方案（listbox 族选中包裹 `bg-primary-light`，亮档浅 wash、暗档暗芯片）；`primary-hover` 同源深化档；`primary-foreground` 强色块配对前景。焦点描边、ring 与 shadow-checked 等笔画角色读 `primary` 强色档，亮暗档画布可读；`primary` 稀缺使用，不做大面积常驻区块背景。
+2. `accent` / `accent-foreground` 只作 hover 交互态，不做静态区块背景；骨架屏、聊天气泡、代码片等静态块读 `muted`。`primary` / `primary-foreground` / `primary-hover` 三件按用户定 2026-12-05 三令牌方案作答：`primary` 强色变体走 solid 方案（控件激活面 `bg-primary` + `text-primary-foreground`：主按钮 / Segment / Toggle / Tabs primary 变体 / checked 态 / 日历选中日），并承担品牌文字（toc / tree / listbox 激活行、tabs line 变体、当前页 / 内链 / 勾选标）与行首 marker / 进度开关滑块填充 / 时间线圆点等图标级强指示——阅读面激活（toc / tree / listbox）是 marker + `text-primary`、不铺包裹底（`primary-light` 浅色变体与 fill 方案包裹机制已删除，用户定 2026-12-05）；`primary-hover` 同源深化档；`primary-foreground` 强色块配对前景。焦点描边、ring 与 shadow-checked 等笔画角色读 `primary` 强色档，亮暗档画布可读；`primary` 稀缺使用，不做大面积常驻区块背景。
 3. 轨道与进度槽镂空透出底层 `muted`，靠 `border` 对比线识别；不要求 `background` 与 `muted` 达 3:1。控件静置面与画布同色，靠 `border` 与 focus ring 分离。
-4. 四案 `muted` 运行期梯全开（`data-muted`）；`primary` 品牌梯（`data-brand`）随 2026-12-05 三令牌方案整梯自答 `--primary` / `--primary-hover` / `--primary-light` 三件。禁用档固定中性灰，不随身份色移动；状态四族与 `-fg` 配对不变。`destructive` 词形保留，不引入 `card` / `popover`；`secondary` 不设（用户定 2026-12-04：非主按钮走 outline 变体）。
+4. 四案 `muted` 运行期梯全开（`data-muted`）；`primary` 品牌梯（`data-brand`）随 2026-12-05 三令牌方案整梯自答 `--primary` / `--primary-hover` 两件。禁用档固定中性灰，不随身份色移动；状态四族与 `-fg` 配对不变。`destructive` 词形保留，不引入 `card` / `popover`；`secondary` 不设（用户定 2026-12-04：非主按钮走 outline 变体）。
 5. 色板数值的唯一权威是文件头 YAML；下表数值来自本方案 `index.css` 的 `:root` / `.dark`，两处已对齐。渐变只由 `--fill-*` 附加通道提供，基础令牌保持纯色。
 
 ## Typography

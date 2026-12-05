@@ -2,7 +2,7 @@ import * as React from "react";
 import type { LinksFunction, MetaFunction } from "react-router";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { AppearancePanel } from "../components/appearance-panel";
-import { CopySwatch, useTokenRaw } from "../components/copy-swatch";
+import { CopySwatch } from "../components/copy-swatch";
 import { PaletteSection } from "../components/palette-section";
 import { StyleMenu } from "../components/style-select";
 import { SiteSkinProvider, useSiteSkin } from "@/components/site-skin";
@@ -590,11 +590,6 @@ function SectionHead({ eyebrow, title, lead, hover, dark }: { eyebrow: string; t
   );
 }
 function PaletteWall({ t }: { t: T }) {
-  const tokens = React.useMemo(
-    () => [...t.palette.swatches, ...t.palette.pairs.flatMap((p) => [{ token: p.fg }, { token: p.bg }])],
-    [t],
-  );
-  const raws = useTokenRaw(tokens);
   return (
     <section id="palette" className={SECTION}>
       <div className="mx-auto max-w-288">
@@ -604,15 +599,19 @@ function PaletteWall({ t }: { t: T }) {
           lead={t.palette.lead}
           hover="var(--color-primary)"
         />
-        <div className="mb-4 grid grid-cols-2 border-4 border-border md:grid-cols-3 lg:grid-cols-6">
+        <div className="mb-4 grid grid-cols-2 border-4 border-border sm:grid-cols-4">
           {t.palette.swatches.map((s, i) => (
             <CopySwatch
               key={s.token}
-              value={raws[s.token] ?? ""}
+              token={s.token}
               copiedLabel={t.copied}
-              className={`border-border ${i % 2 === 0 ? "max-lg:border-r-4" : ""} ${i < 6 ? "max-lg:border-b-4" : ""} ${(i < 5 || i === 6) ? "lg:border-r-4" : ""}`}
+              className={`flex h-auto flex-col items-stretch border-border ${i % 2 === 0 ? "max-sm:border-r-4" : ""} ${i < 6 ? "max-sm:border-b-4" : ""} ${i % 4 !== 3 ? "sm:border-r-4" : ""} ${i < 4 ? "sm:border-b-4" : ""}`}
             >
-              <span aria-hidden="true" className="block h-24 md:h-32" style={{ backgroundColor: `var(${s.token})` }} />
+              <span
+                aria-hidden="true"
+                className="block h-24 w-full md:h-32"
+                style={{ backgroundColor: `var(${s.token})` }}
+              />
               <span className="block bg-background p-1.5">
                 <span className="block font-mono text-xs text-foreground">{s.token}</span>
                 <span className="mt-0.5 inline-block border-2 border-border px-0.75 py-0.25 text-xs font-black uppercase">

@@ -47,14 +47,12 @@
      (blueprint `ui/schemes.md` 第 16 条); `.dark` does not restate the
      strong block. --primary is the strong variant — the solid lane
      (bg-primary + text-primary-foreground, riding the --fill-primary flow)
-     and the brand text / marker / stroke colour; --primary-light is the
-     light variant — the fill lane (listbox selection wrap). */
+     and the brand text / marker / stroke colour. */
   --accent: #f472b6; /* pink-400 */
   --accent-foreground: #0f0a1e;
   --primary: #c084fc; /* purple-500 */
   --primary-hover: #ec4899; /* pink-500 — the hover paint */
   --primary-foreground: #0f0a1e; /* deep ink: white reads only 1.8:1 on the cyan-400 flow stop */
-  --primary-light: #f3e8ff; /* purple-100 — the flat wrap under deep ink */
 
   /* Semantic four — the hover step is the same family one shade deeper, and the
      block ink stays the deep `#0f0a1e`. */
@@ -189,7 +187,6 @@
   /* Night answers the fill lane with a dark purple chip so bright
      text-primary stays readable on the deep blue canvas; the strong block
      and strokes are restated above. */
-  --primary-light: #38263d;
 
   --text-destructive-independent: var(--destructive);
   --text-info-independent: var(--info);

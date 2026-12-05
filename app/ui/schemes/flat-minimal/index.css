@@ -39,13 +39,11 @@
 
   /* primary family answers the user-set 2026-12-05 trio: --primary is the
      strong variant — the solid lane (bg-primary + text-primary-foreground)
-     and the brand text / marker / stroke colour; --primary-light is the
-     light variant — the fill lane (listbox selection wrap); the foreground
-     pairs with the strong block. */
+     and the brand text / marker / stroke colour; the foreground pairs with
+     the strong block. */
   --primary: oklch(39.1% 0.09 240.876);
   --primary-foreground: oklch(99.2% 0.005 236);
   --primary-hover: oklch(37.9% 0.078 243.435);
-  --primary-light: oklch(85% 0.06 240.876);
   --ring: var(--primary);
   --focus-outline: 2px solid var(--primary);
   --focus-offset: 2px;
@@ -137,7 +135,6 @@
   --primary: oklch(68.5% 0.169 237.323);
   --primary-foreground: oklch(16.5% 0.03 243);
   --primary-hover: oklch(74.6% 0.16 232.661);
-  --primary-light: oklch(30% 0.059 237.323);
   --ring: var(--primary);
   --focus-outline: 2px solid var(--primary);
   --shadow-checked: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
@@ -148,16 +145,15 @@
   --text-warning-independent: var(--warning-hover);
 }
 
-/* Runtime brand ramp (blueprint rule 5). Tiers answer the same trio: each
-   hue answers the strong block (--primary / --primary-hover) and the light
-   wash (--primary-light); the foreground stays single-sourced above; the
-   hover lane (--accent) keeps its day/night answers. Every tier measured
-   ≥4.5:1 — see design.md for the registered figures. */
+/* Runtime brand ramp (blueprint rule 5). Tiers answer the strong pair: each
+   hue answers the strong block (--primary / --primary-hover); the foreground
+   stays single-sourced above; the hover lane (--accent) keeps its day/night
+   answers. Every tier measured ≥4.5:1 — see design.md for the registered
+   figures. */
 
 [data-brand="amber"] {
   --primary: oklch(55.5% 0.163 48.998);
   --primary-hover: oklch(45.5% 0.163 48.998);
-  --primary-light: oklch(86% 0.09 49);
   --accent: oklch(82.8% 0.09 48.998);
 }
 
@@ -175,7 +171,6 @@
 [data-brand="cyan"] {
   --primary: oklch(49.7% 0.105 223.128);
   --primary-hover: oklch(40.8% 0.105 223.128);
-  --primary-light: oklch(85% 0.055 223);
   --accent: oklch(82.8% 0.09 223.128);
 }
 
@@ -193,7 +188,6 @@
 [data-brand="emerald"] {
   --primary: oklch(50.8% 0.118 165.612);
   --primary-hover: oklch(41.7% 0.118 165.612);
-  --primary-light: oklch(85% 0.06 165.612);
   --accent: oklch(82.8% 0.09 165.612);
 }
 
@@ -211,7 +205,6 @@
 [data-brand="fuchsia"] {
   --primary: oklch(50.6% 0.253 323.949);
   --primary-hover: oklch(41.5% 0.253 323.949);
-  --primary-light: oklch(86% 0.085 323.949);
   --accent: oklch(82.8% 0.09 323.949);
 }
 
@@ -229,7 +222,6 @@
 [data-brand="indigo"] {
   --primary: oklch(45.8% 0.262 276.966);
   --primary-hover: oklch(37.6% 0.262 276.966);
-  --primary-light: oklch(85% 0.07 276.966);
   --accent: oklch(82.8% 0.09 276.966);
 }
 
@@ -247,7 +239,6 @@
 [data-brand="lime"] {
   --primary: oklch(53.2% 0.157 131.589);
   --primary-hover: oklch(43.6% 0.157 131.589);
-  --primary-light: oklch(86% 0.075 131.589);
   --accent: oklch(82.8% 0.09 131.589);
 }
 
@@ -265,7 +256,6 @@
 [data-brand="orange"] {
   --primary: oklch(52% 0.222 41.116);
   --primary-hover: oklch(42.6% 0.222 41.116);
-  --primary-light: oklch(86% 0.09 41.116);
   --accent: oklch(82.8% 0.09 41.116);
 }
 
@@ -283,7 +273,6 @@
 [data-brand="pink"] {
   --primary: oklch(52.5% 0.223 3.958);
   --primary-hover: oklch(43.1% 0.223 3.958);
-  --primary-light: oklch(86% 0.085 3.958);
   --accent: oklch(82.8% 0.09 3.958);
 }
 
@@ -301,7 +290,6 @@
 [data-brand="purple"] {
   --primary: oklch(47.5% 0.288 302.321);
   --primary-hover: oklch(39% 0.288 302.321);
-  --primary-light: oklch(85% 0.085 302.321);
   --accent: oklch(82.8% 0.09 302.321);
 }
 
@@ -319,7 +307,6 @@
 [data-brand="rose"] {
   --primary: oklch(51.4% 0.222 16.935);
   --primary-hover: oklch(42.2% 0.222 16.935);
-  --primary-light: oklch(86% 0.085 16.935);
   --accent: oklch(82.8% 0.09 16.935);
 }
 
@@ -337,7 +324,6 @@
 [data-brand="sky"] {
   --primary: oklch(48.8% 0.134 242.749);
   --primary-hover: oklch(40% 0.134 242.749);
-  --primary-light: oklch(85% 0.06 242.749);
   --accent: oklch(82.8% 0.09 242.749);
 }
 
@@ -355,7 +341,6 @@
 [data-brand="teal"] {
   --primary: oklch(51.1% 0.096 186.391);
   --primary-hover: oklch(41.9% 0.096 186.391);
-  --primary-light: oklch(85% 0.045 186.391);
   --accent: oklch(82.8% 0.09 186.391);
 }
 
@@ -373,7 +358,6 @@
 [data-brand="violet"] {
   --primary: oklch(54.1% 0.281 293.009);
   --primary-hover: oklch(44.4% 0.281 293.009);
-  --primary-light: oklch(86% 0.085 293.009);
   --accent: oklch(82.8% 0.09 293.009);
 }
 

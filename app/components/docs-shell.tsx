@@ -9,7 +9,6 @@ import { schemePrefixOf, stripSchemePrefix, toSchemeHref } from "../lib/style-te
 import { copyText } from "../lib/clipboard";
 import { Github } from "@/components/icons";
 import { AppearancePanel } from "./appearance-panel";
-import { Group } from "@/ui/skins";
 import { StyleMenu, StyleSelect } from "./style-select";
 import { DocsSearchDialog, DocsSearchTrigger, useSearchHotkey } from "./docs-search";
 import { MotionPreferenceNotice } from "./motion-preference-notice";
@@ -184,13 +183,18 @@ function ShellFloatingBar({
 }) {
   const { Button } = useSiteSkin();
   return (
-    <Group
+    <div
+      role="group"
       aria-label={locale === "zh" ? "文档工具" : "Docs tools"}
-      className={"fixed top-4 left-4 z-40 " + (className ?? "")}
+      className={
+        "fixed top-4 left-4 z-40 flex w-fit [&>*+*]:-ms-px " +
+        (className ?? "")
+      }
     >
       <Button
         type="button"
         data-variant="outline"
+        className="rounded-s-md rounded-e-none"
         aria-label={LABELS[locale as "zh"]?.menu ?? LABELS.en.menu}
         title={LABELS[locale as "zh"]?.menu ?? LABELS.en.menu}
         onClick={onOpenSidebar}
@@ -199,12 +203,13 @@ function ShellFloatingBar({
       <Button
         type="button"
         data-variant="outline"
+        className="rounded-e-md rounded-s-none"
         aria-label={locale === "zh" ? "搜索文档" : "Search docs"}
         title={locale === "zh" ? "搜索文档" : "Search docs"}
         onClick={onOpenSearch}
         icon={<Search className="size-4" aria-hidden />}
       />
-    </Group>
+    </div>
   );
 }
 

@@ -7,7 +7,7 @@ import { ShaderBackground } from "../components/shader-background";
 import { AppearancePanel } from "../components/appearance-panel";
 import { StyleMenu } from "../components/style-select";
 import { BareNotFound } from "../components/bare-not-found";
-import { CopySwatch, useTokenRaw } from "../components/copy-swatch";
+import { CopySwatch } from "../components/copy-swatch";
 import { SiteSkinProvider } from "@/components/site-skin";
 import { siteSkin } from "@/components/site-skin-bundle";
 import { findStyleTemplate } from "../lib/style-templates";
@@ -609,7 +609,6 @@ function SectionHead({
 
 function PaletteBlock({ t, lang }: { t: T; lang: Lang }) {
   const p = t.palette;
-  const raws = useTokenRaw(TOKENS);
   const pairs = [
     "bg-primary text-primary-foreground",
     "bg-background text-foreground",
@@ -624,9 +623,9 @@ function PaletteBlock({ t, lang }: { t: T; lang: Lang }) {
           {TOKENS.map(({ token, ...roles }) => (
             <CopySwatch
               key={token}
-              value={raws[token] ?? ""}
+              token={token}
               copiedLabel={t.copied}
-              className="flex flex-col items-stretch overflow-hidden rounded-md border-control border-border bg-background"
+              className="flex h-auto flex-col items-stretch overflow-hidden rounded-md border-control border-border bg-background"
             >
               <span
                 aria-hidden="true"

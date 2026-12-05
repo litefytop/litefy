@@ -18,7 +18,7 @@ import { PaletteSection } from "../components/palette-section";
 import { AppearancePanel } from "../components/appearance-panel";
 import { StyleMenu } from "../components/style-select";
 import { BareNotFound } from "../components/bare-not-found";
-import { CopySwatch, useTokenRaw } from "../components/copy-swatch";
+import { CopySwatch } from "../components/copy-swatch";
 import { SiteSkinProvider } from "@/components/site-skin";
 import { siteSkin } from "@/components/site-skin-bundle";
 
@@ -32,11 +32,16 @@ type Lang = "zh" | "en";
 const TOKENS: { token: string; en: string; zh: string }[] = [
   { token: "--background", en: "Page canvas", zh: "页面画布" },
   { token: "--foreground", en: "Body text", zh: "正文" },
+  { token: "--muted", en: "Secondary surface", zh: "次要容器" },
   { token: "--muted-foreground", en: "Surface text", zh: "表面文字" },
-  { token: "--success-foreground", en: "Success", zh: "成功" },
-  { token: "--info-foreground", en: "Info", zh: "信息" },
-  { token: "--warning-foreground", en: "Warning", zh: "警告" },
-  { token: "--destructive-foreground", en: "Destructive", zh: "危险" },
+  { token: "--primary", en: "Brand", zh: "品牌色" },
+  { token: "--primary-hover", en: "Brand pressed", zh: "品牌按压" },
+  { token: "--accent", en: "Accent fill", zh: "强调背景" },
+  { token: "--border", en: "Border stroke", zh: "边框描边" },
+  { token: "--destructive", en: "Destructive", zh: "危险" },
+  { token: "--info", en: "Info", zh: "信息" },
+  { token: "--success", en: "Success", zh: "成功" },
+  { token: "--warning", en: "Warning", zh: "警示" },
 ];
 
 const COPY: Record<
@@ -47,7 +52,6 @@ const COPY: Record<
     hero: { eyebrow: string; cta: string; cta2: string; ramp: string; rampDesc: string };
     nav: {
       palette: string;
-      tokens: string;
       type: string;
       interact: string;
       rules: string;
@@ -55,21 +59,11 @@ const COPY: Record<
     };
     navTitle: {
       palette: string;
-      tokens: string;
       type: string;
       interact: string;
       rules: string;
     };
-    palette: { eyebrow: string; title: string; desc: string; semantic: string; ramp: string };
-    tokens: {
-      eyebrow: string;
-      title: string;
-      desc: string;
-      semantic: string;
-      ramp: string;
-      colToken: string;
-      colRole: string;
-    };
+    palette: { eyebrow: string; title: string; desc: string };
     type: {
       eyebrow: string;
       title: string;
@@ -106,9 +100,8 @@ const COPY: Record<
       eyebrow: string;
       title: string;
       desc: string;
-      anti: string;
-      antiDesc: string;
-      items: { title: string; body: string }[];
+      do: { title: string; items: string[] };
+      dont: { title: string; items: string[] };
     };
     footer: {
       tagline: string;
@@ -118,7 +111,6 @@ const COPY: Record<
       components: string;
       rights: string;
     };
-    misc: { antiItems: string[] };
   }
 > = {
   en: {
@@ -134,7 +126,6 @@ const COPY: Record<
     },
     nav: {
       palette: "Palette",
-      tokens: "Tokens",
       type: "Type",
       interact: "Interaction",
       rules: "Rules",
@@ -142,26 +133,14 @@ const COPY: Record<
     },
     navTitle: {
       palette: "01 · Palette — the colours, nothing else",
-      tokens: "02 · Tokens — every variable name and its role",
-      type: "03 · Type — the ladder and the reading scope",
-      interact: "04 · Interaction — the laws you can feel",
-      rules: "05 · The design rules this scheme enforces",
+      type: "02 · Type — the ladder and the reading scope",
+      interact: "03 · Interaction — the laws you can feel",
+      rules: "04 · The design rules this scheme enforces",
     },
     palette: {
-      eyebrow: "01 — Palette",
+      eyebrow: "01 — Colour system",
       title: "Colour wall",
-      desc: "This band is colour only. Names, roles and the attributes that switch them live in the next band.",
-      semantic: "Semantic colours",
-      ramp: "Scheme ramps",
-    },
-    tokens: {
-      eyebrow: "02 — Tokens",
-      title: "Token & attribute list",
-      desc: "The scheme ships semantic tokens only, and this list is the fixed core — canvas, secondary ink and status. The brand and surface lanes ride the palette attributes below. Restating a hex code in page CSS is a contract violation — pick a role, never a colour.",
-      semantic: "Semantic tokens",
-      ramp: "Ramp attributes",
-      colToken: "Token",
-      colRole: "Role",
+      desc: "Tiles read the live token values — click a tile to copy the raw value. The brand and muted ramps switch in the hero; every tile repaints.",
     },
     type: {
       eyebrow: "03 — Type",
@@ -222,54 +201,24 @@ const COPY: Record<
       eyebrow: "05 — Design rules",
       title: "Design rules of this scheme",
       desc: "Each rule is a token or an attribute the scheme enforces — not a note in a style guide. Change the scheme, change the rule.",
-      anti: "Anti-patterns",
-      antiDesc: "Rejected by the scheme, in any page.",
-      items: [
-        {
-          title: "One source of style",
-          body: "Every pixel of the look comes from the tokens the scheme holds; the page writes none.",
-        },
-        {
-          title: "Soft radius ladder",
-          body: "Four steps plus a pill: sm 8 / md 12 / lg 16 / xl 24px, pill by default for buttons. Each step pairs with a shadow level.",
-        },
-        {
-          title: "Numeric whitespace",
-          body: "Gap and padding are written as numbers — gap-3, p-6 — off a 0.25rem base. The scheme's five steps (0.25 / 0.5 / 0.75 / 1 / 1.5rem) say which are in style; a gap off the scale is a mistake, not a nuance.",
-        },
-        {
-          title: "Block rhythm is responsive",
-          body: "Section padding steps with the viewport: py-12 → md:py-16 → lg:py-20. --pad-block carries the same three numbers for the few inline styles a class cannot reach — the two must stay equal.",
-        },
-        {
-          title: "Tinted soft shadows",
-          body: "faint / subtle / base / elevated. Light diffusion layers carry a brand-tinted soft glow — switch the brand ramp and the glow follows the hue. Dark keeps pure black plus a white rim — never a white blur glow.",
-        },
-        {
-          title: "Surface layering",
-          body: "Bars and bands take surface, the canvas takes background, floating overlays take accent. Primary is never a surface.",
-        },
-        {
-          title: "Hand-tuned contrast",
-          body: "Light and dark are two authored token sets; the status hues are authored once and answer both modes — resting and hover pairs each clear AA.",
-        },
-        {
-          title: "Dividers are hairlines",
-          body: "One 1px border at --border (hover at 50%). No double rules, no shadow-as-border.",
-        },
-        {
-          title: "Focus is a ring plus a halo",
-          body: "--focus-outline 1px solid --primary with a 3px --focus-glow. Focus is never removed, only restyled.",
-        },
-        {
-          title: "Settle, then sink",
-          body: "--press-filter darkens by 5%; --translate-crush is 0; the inset shadow follows --press-inset-delay late and release snaps back. The half-step hover lift belongs to buttons and interactive cards — static surfaces never lift.",
-        },
-        {
-          title: "Three motion steps",
-          body: "150 / 300 / 500ms, and prefers-reduced-motion collapses all three to 0ms.",
-        },
-      ],
+      do: {
+        title: "Do",
+        items: [
+          "Style comes from the tokens the scheme holds — the page writes none",
+          "Radius and shadow come in matched tiers: sm 8 / md 12 / lg 16 / xl 24",
+          "Hover lifts half a step; press settles, then sinks",
+          "Gaps ride the numeric scale, motion answers 150 / 300 / 500ms",
+        ],
+      },
+      dont: {
+        title: "Don't",
+        items: [
+          "gradient text",
+          "hover-to-reveal control",
+          "raw hex in page CSS",
+          "double border",
+        ],
+      },
     },
     footer: {
       tagline: "A style scheme is a CSS package, not a config file.",
@@ -278,14 +227,6 @@ const COPY: Record<
       install: "Installation",
       components: "Components",
       rights: "Litefy UI — scheme showcase rendered from the scheme's own tokens.",
-    },
-    misc: {
-      antiItems: [
-        "gradient text",
-        "hover-to-reveal control",
-        "raw hex in page CSS",
-        "double border",
-      ],
     },
   },
   zh: {
@@ -299,35 +240,22 @@ const COPY: Record<
       rampDesc: "切换色阶后本页全部重绘——色值由方案持有，页面一个都不写。",
     },
     nav: {
-      palette: "色盘",
-      tokens: "令牌",
+      palette: "色彩",
       type: "排版",
       interact: "交互",
       rules: "规则",
       more: "导航",
     },
     navTitle: {
-      palette: "01 · 色盘——只看颜色",
-      tokens: "02 · 令牌——每个变量名与它的角色",
-      type: "03 · 排版——字阶与长文作用域",
-      interact: "04 · 交互——可感知的四条法则",
-      rules: "05 · 这套方案强制执行的设计规则",
+      palette: "01 · 色彩——只看颜色",
+      type: "02 · 排版——字阶与长文作用域",
+      interact: "03 · 交互——可感知的四条法则",
+      rules: "04 · 这套方案强制执行的设计规则",
     },
     palette: {
-      eyebrow: "01 — 色盘",
+      eyebrow: "01 — 色彩系统",
       title: "颜色总览",
-      desc: "这一屏只放颜色。变量名、角色与切换它们用的属性，都在下一屏的令牌清单里。",
-      semantic: "语义色",
-      ramp: "方案色阶",
-    },
-    tokens: {
-      eyebrow: "02 — 令牌",
-      title: "令牌与属性清单",
-      desc: "方案只发布语义令牌，此处只列固定不变的语义核心——画布、次要文字与状态色；品牌与表面车道随下方色阶属性切换。在页面 CSS 里重写一个色值就是违约——选角色，不选颜色。",
-      semantic: "语义令牌",
-      ramp: "色阶属性",
-      colToken: "令牌",
-      colRole: "角色",
+      desc: "色卡读取实时令牌值，点击色卡复制令牌原值。品牌与次要背景色阶在首屏切换，色卡全部重绘。",
     },
     type: {
       eyebrow: "03 — 排版",
@@ -388,45 +316,19 @@ const COPY: Record<
       eyebrow: "05 — 设计规则",
       title: "本方案的设计规则",
       desc: "每条规则都是方案持有的令牌或属性，而不是风格手册里的口头约定——换方案，规则就换。",
-      anti: "反模式",
-      antiDesc: "方案一律拒绝，任何页面都不例外。",
-      items: [
-        { title: "样式单一来源", body: "观感的每一像素都来自方案持有的令牌，页面一个都不写。" },
-        {
-          title: "大圆角阶梯",
-          body: "四档加胶囊：sm 8 / md 12 / lg 16 / xl 24px，按钮族默认胶囊。每一档与一个阴影等级一一配对。",
-        },
-        {
-          title: "留白写数字",
-          body: "gap 与 p 直接写数字——gap-3、p-6——基准 0.25rem。方案的五档（0.25 / 0.5 / 0.75 / 1 / 1.5rem）说明哪些在风格内；不在刻度上的间距是错误，不是细腻。",
-        },
-        {
-          title: "区块节奏按断点",
-          body: "纵向留白随视口升档：py-12 → md:py-16 → lg:py-20。同一组数值另有 --pad-block（3 / 4 / 5rem）供类位置到不了的内联样式读取——两者必须同值。",
-        },
-        {
-          title: "染色柔影",
-          body: "faint / subtle / base / elevated。亮档扩散层带品牌染色柔光——换品牌色阶柔光随主色相染色；暗档维持纯黑投影加白亮环，绝不用白色模糊假造高度。",
-        },
-        {
-          title: "表面分层",
-          body: "顶栏、色带与 hero 用 surface，画布用 background，浮动层用 accent。primary 永不做表面。",
-        },
-        { title: "手工调校对比度", body: "浅深两套令牌各自成立；状态色日夜同值，静置与悬停两档配对都过 AA。" },
-        {
-          title: "分隔只用细线",
-          body: "1px 的 --border（hover 50%）。不加双线，也不用阴影当边框。",
-        },
-        {
-          title: "焦点是环加光晕",
-          body: "--focus-outline 取 1px 的 --primary，配 3px --focus-glow。焦点不移除，只换样式。",
-        },
-        {
-          title: "先落回再内凹",
-          body: "--press-filter 变暗 5%，--translate-crush 为 0；内凹阴影经 --press-inset-delay 延迟跟进，松开立即回弹。悬停上移半步归按钮与交互卡，静态表面永不抬升。",
-        },
-        { title: "三档动效", body: "150 / 300 / 500ms，prefers-reduced-motion 下三档全部归零。" },
-      ],
+      do: {
+        title: "Do",
+        items: [
+          "样式的每一像素都来自方案持有的令牌，页面一个都不写",
+          "圆角与阴影逐档配对：sm 8 / md 12 / lg 16 / xl 24",
+          "悬停上移半步，按压先落回再内凹",
+          "留白走数字刻度，动效只答 150 / 300 / 500ms",
+        ],
+      },
+      dont: {
+        title: "Don't",
+        items: ["渐变文字", "悬停才显示的控件", "页面写死色值", "双线边框"],
+      },
     },
     footer: {
       tagline: "风格方案是一份 CSS 包，不是一个配置文件。",
@@ -436,13 +338,10 @@ const COPY: Record<
       components: "组件",
       rights: "Litefy UI — 本页观感全部由方案自身令牌渲染。",
     },
-    misc: {
-      antiItems: ["渐变文字", "悬停才显示的控件", "页面写死色值", "双线边框"],
-    },
   },
 };
 
-const BLOCKS = ["palette", "tokens", "type", "interact", "rules"] as const;
+const BLOCKS = ["palette", "type", "interact", "rules"] as const;
 
 /* Teaching bricks for the interaction laws (blueprint: 法则演示画布豁免).
    Literal class strings so Tailwind can see every utility. */
@@ -592,8 +491,7 @@ function TemplateScene({
           </div>
         </section>
 
-        <PaletteBlock tpl={tpl} lang={lang} />
-        <TokensBlock tpl={tpl} lang={lang} />
+        <PaletteBlock lang={lang} />
         <TypeBlock t={t} />
         <InteractionBlock t={t} />
         <RulesBlock t={t} />
@@ -654,9 +552,8 @@ function SectionHead({ eyebrow, title, desc }: { eyebrow: string; title: string;
   );
 }
 
-function PaletteBlock({ tpl, lang }: { tpl: StyleTemplate; lang: Lang }) {
+function PaletteBlock({ lang }: { lang: Lang }) {
   const t = COPY[lang].palette;
-  const raws = useTokenRaw(TOKENS);
   return (
     <section
       id="palette"
@@ -664,98 +561,24 @@ function PaletteBlock({ tpl, lang }: { tpl: StyleTemplate; lang: Lang }) {
     >
       <AnimatedContent className="flex flex-col gap-6 mx-auto w-full max-w-320">
         <SectionHead eyebrow={t.eyebrow} title={t.title} desc={t.desc} />
-
-        <Card className="flex flex-col gap-3">
-          <h3 className="text-sm font-medium">{t.semantic}</h3>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-            {TOKENS.map(({ token, ...roles }) => (
-              <CopySwatch
-                key={token}
-                value={raws[token] ?? ""}
-                copiedLabel={COPY[lang].copied}
-                className="h-14 rounded-sm border"
-              >
-                <span
-                  aria-hidden="true"
-                  className="block size-full"
-                  style={{ backgroundColor: `var(${token})` }}
-                />
-                <span className="sr-only">{`${token} · ${roles[lang]}`}</span>
-              </CopySwatch>
-            ))}
-          </div>
-        </Card>
-
-        <div className="grid gap-4 lg:grid-cols-3">
-          {tpl.palettes.map((cfg) => (
-            <Card key={cfg.storageKey} className="flex flex-col gap-3">
-              <h3 className="text-sm font-medium">{cfg.label[lang]}</h3>
-              <div className="flex flex-wrap gap-3">
-                {cfg.options.map((o) => (
-                  <span
-                    key={o.name}
-                    {...{ [cfg.attr]: o.name }}
-                    title={o.label}
-                    className="size-10 rounded-sm border"
-                    style={{ backgroundColor: `var(${cfg.dotVar})` }}
-                  />
-                ))}
-              </div>
-            </Card>
-          ))}
-        </div>
-      </AnimatedContent>
-    </section>
-  );
-}
-
-function TokensBlock({ tpl, lang }: { tpl: StyleTemplate; lang: Lang }) {
-  const t = COPY[lang].tokens;
-  const rows = TOKENS.map(({ token, ...roles }) => ({ token, role: roles[lang] }));
-
-  return (
-    <section
-      id="tokens"
-      className="px-4 md:px-6 lg:px-8 py-12 md:py-16 lg:py-20 scroll-mt-16 border-b"
-    >
-      <AnimatedContent className="flex flex-col gap-6 mx-auto w-full max-w-320">
-        <SectionHead eyebrow={t.eyebrow} title={t.title} desc={t.desc} />
-
-        <Card className="flex flex-col gap-3">
-          <h3 className="text-sm font-medium">{t.semantic}</h3>
-          <div className="flex flex-col divide-y">
-            <div className="flex gap-2 py-2 text-xs uppercase text-foreground">
-              <span className="flex-1">{t.colToken}</span>
-              <span className="shrink-0">{t.colRole}</span>
-            </div>
-            {rows.map((row) => (
-              <div key={row.token} className="flex items-center gap-2 py-2">
-                <span
-                  className="size-4 shrink-0 rounded-sm border"
-                  style={{ backgroundColor: `var(${row.token})` }}
-                  aria-hidden="true"
-                />
-                <code className="flex-1 truncate text-xs">{row.token}</code>
-                <span className="shrink-0 text-xs text-foreground">{row.role}</span>
-              </div>
-            ))}
-          </div>
-        </Card>
-
-        <div className="grid gap-4 lg:grid-cols-3">
-          {tpl.palettes.map((cfg) => (
-            <Card key={cfg.storageKey} className="flex flex-col gap-3">
-              <h3 className="text-sm font-medium">{t.ramp}</h3>
-              <code className="text-xs text-primary-hover">{cfg.attr}</code>
-              <div className="flex flex-wrap gap-1">
-                {cfg.options.map((o) => (
-                  <code key={o.name} className="text-xs text-foreground">
-                    {o.name}
-                  </code>
-                ))}
-              </div>
-              <span className="text-xs text-foreground">{cfg.label[lang]}</span>
-            </Card>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {TOKENS.map(({ token, ...roles }) => (
+            <CopySwatch
+              key={token}
+              token={token}
+              copiedLabel={COPY[lang].copied}
+              className="flex h-auto flex-col items-stretch overflow-hidden rounded-sm border"
+            >
+              <span
+                aria-hidden="true"
+                className="block h-24 w-full"
+                style={{ backgroundColor: `var(${token})` }}
+              />
+              <span className="flex flex-col gap-0.5 border-t p-2">
+                <code className="truncate text-xs">{token}</code>
+                <span className="text-xs text-foreground">{roles[lang]}</span>
+              </span>
+            </CopySwatch>
           ))}
         </div>
       </AnimatedContent>
@@ -809,7 +632,7 @@ function TypeBlock({ t }: { t: Copy }) {
         <SectionHead eyebrow={ty.eyebrow} title={ty.title} desc={ty.desc} />
 
         <div className="grid gap-4 lg:grid-cols-3">
-          <Card className="flex flex-col gap-3">
+          <Card className="flex flex-col gap-3 h-full max-w-none">
             <h3 className="text-sm font-medium">{ty.ladder}</h3>
             <div className="flex flex-col gap-5">
               {groups.map(({ caption, rows }) => (
@@ -833,7 +656,7 @@ function TypeBlock({ t }: { t: Copy }) {
             </div>
           </Card>
 
-          <Card className="flex flex-col gap-3 lg:col-span-2">
+          <Card className="flex flex-col gap-3 h-full max-w-none lg:col-span-2">
             <h3 className="text-sm font-medium">{ty.prose}</h3>
             <div className="typography max-w-[40em] [&_p]:mt-4 [&_h2]:mt-7 [&_h3]:mt-6 [&_ul]:mt-4 [&_blockquote]:mt-5 [&_li+li]:mt-2 [&>:first-child]:mt-0">
               <h2>{ty.essayTitle}</h2>
@@ -918,7 +741,7 @@ function InteractionBlock({ t }: { t: Copy }) {
         <SectionHead eyebrow={it.eyebrow} title={it.title} desc={it.desc} />
         <div className="grid gap-4 md:grid-cols-2">
           {it.items.map((item) => (
-            <Card key={item.n} className="flex flex-col gap-3">
+            <Card key={item.n} className="flex flex-col gap-3 h-full max-w-none">
               <div className="flex items-center gap-2">
                 <span className={cn(chipBase, chipVariants.outline)}>
                   {item.n}
@@ -937,7 +760,10 @@ function InteractionBlock({ t }: { t: Copy }) {
 
 function RulesBlock({ t }: { t: Copy }) {
   const r = t.rules;
-  const m = t.misc;
+  const lists = [
+    { ...r.do, mark: "✓", markClass: "text-success-foreground" },
+    { ...r.dont, mark: "×", markClass: "text-destructive-foreground" },
+  ] as const;
   return (
     <section
       id="rules"
@@ -946,33 +772,25 @@ function RulesBlock({ t }: { t: Copy }) {
       <AnimatedContent className="flex flex-col gap-6 mx-auto w-full max-w-320">
         <SectionHead eyebrow={r.eyebrow} title={r.title} desc={r.desc} />
         <div className="grid gap-4 md:grid-cols-2">
-          {r.items.map((item, i) => (
-            <Card key={item.title} className="flex flex-col gap-2">
-              <div className="flex items-center gap-2">
-                <span className={cn(chipBase, chipVariants.outline)}>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="text-sm font-medium">{item.title}</h3>
-              </div>
-              <p className="text-sm text-foreground">{item.body}</p>
+          {lists.map((list) => (
+            <Card key={list.title} className="flex flex-col gap-3 h-full max-w-none">
+              <h3 className="text-sm font-medium text-muted-foreground">{list.title}</h3>
+              <ul className="flex flex-col divide-y">
+                {list.items.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-2 py-2 text-sm text-foreground"
+                  >
+                    <span aria-hidden className={list.markClass}>
+                      {list.mark}
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </Card>
           ))}
         </div>
-        <Card className="flex flex-col gap-3 lg:col-span-2">
-          <div className="flex items-center gap-2">
-            <span className={cn(chipBase, chipVariants.destructive)}>
-              {r.anti}
-            </span>
-            <span className="text-xs text-foreground">{r.antiDesc}</span>
-          </div>
-          <div className="flex flex-wrap gap-1">
-            {m.antiItems.map((bad) => (
-              <span key={bad} className={cn(chipBase, chipVariants.outline)}>
-                {bad}
-              </span>
-            ))}
-          </div>
-        </Card>
       </AnimatedContent>
     </section>
   );

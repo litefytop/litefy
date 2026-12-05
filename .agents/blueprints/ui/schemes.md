@@ -4,12 +4,12 @@
 
 ## 词表（shadcn v4 对齐 + 兼容扩展）
 
-1. 核心色板（每案 `:root` / `.dark` 各一套，逐枚字面定色，禁衍生——不写 `color-mix()`、不带 alpha 斜杠、不指向另一枚色板令牌）：`background` / `foreground`、`card` / `card-foreground`、`popover` / `popover-foreground`、`primary` / `primary-foreground`、`muted` / `muted-foreground`、`accent` / `accent-foreground`、`destructive` / `destructive-foreground`、`border`、`input`、`ring`、`radius` 族。色板与别名槽之外不设颜色槽位（已删槽 `panel` / `quiet` / `paper` 等缺省不设，确有必要先修订本节纳回，未恢复前存量消费随重构清除）；字面值禁纯黑纯白（`#000000` / `#ffffff` / `oklch(0% …)` / `oklch(100% …)`，用户定 2026-12-04）——墨色答 neutral-950 `#0a0a0a`、纸白答 `#fafafa` 一类近档，阴影机制值的带 alpha 黑白例外（投影只做透明度层，不作为表面色）。
+1. 核心色板（每案 `:root` / `.dark` 各一套，逐枚字面定色，禁衍生——不写 `color-mix()`、不带 alpha 斜杠、不指向另一枚色板令牌）：`background` / `foreground`、`card` / `card-foreground`、`popover` / `popover-foreground`、`primary` / `primary-foreground`、`muted` / `muted-foreground`、`accent` / `accent-foreground`、`destructive` / `destructive-foreground`、`border`、`input`、`ring`、`radius` 族。色板与别名槽之外不设颜色槽位（已删槽 `panel` / `quiet` / `paper` / `primary-light` 等缺省不设，确有必要先修订本节纳回，未恢复前存量消费随重构清除）；字面值禁纯黑纯白（`#000000` / `#ffffff` / `oklch(0% …)` / `oklch(100% …)`，用户定 2026-12-04）——墨色答 neutral-950 `#0a0a0a`、纸白答 `#fafafa` 一类近档，阴影机制值的带 alpha 黑白例外（投影只做透明度层，不作为表面色）。
 2. shadcn 对齐别名槽（不受禁衍生约束，答 var() 引用）：`card` / `card-foreground` → `background` / `foreground`；`popover` / `popover-foreground` → `background` / `foreground`；`input` → `border`；`ring` → 各案焦点色（minimal 为 primary 50% 透明混合，neo 为 `foreground`，flat 为 `primary`，neon 随画布分档）。只声明在 `:root`，暗档经宿主令牌自动跟随。
-3. 模型外扩展 token（shadcn 兼容扩展，成套律同核）：`disabled` / `disabled-foreground`、语义四族 `destructive` / `info` / `success` / `warning` 各三件（静置背景、`-foreground` 块上文字、`-hover` 悬停背景档）、`primary-hover`（primary 的同源深化档）、`primary-light`（primary 的浅色变体，fill 方案专用：亮档同色相浅 wash、暗档同色相暗芯片；成套对双伙伴 `primary` / `foreground`，取可达最大值过 AA）、独立状态文字机制别名 `--text-<status>-independent`（映射进 `@theme` 为 `--color-<status>-independent`）。
+3. 模型外扩展 token（shadcn 兼容扩展，成套律同核）：`disabled` / `disabled-foreground`、语义四族 `destructive` / `info` / `success` / `warning` 各三件（静置背景、`-foreground` 块上文字、`-hover` 悬停背景档）、`primary-hover`（primary 的同源深化档）、独立状态文字机制别名 `--text-<status>-independent`（映射进 `@theme` 为 `--color-<status>-independent`）。
 4. 语义四族 `.dark` 不声明、`:root` 单源作答（日夜同值）；`<status>` 300 档做静置、`-hover` 200 档、`-foreground` 900 档深字（neon 为霓虹值）。独立状态文字不落在语义块上时挂 `text-<status>-independent`，由各方案按实际背景映射。
 5. 后缀约定：背景色不带后缀，前景 `-foreground`，悬停背景档 `-hover`；不采用 shadcn 的 `/90` 透明度悬停写法（自定义 `bg-*` utility 不支持修饰符）。
-6. 语义分派：`muted` 基底 / 局部容器，`background` 阅读画布，`card` 卡面，`popover` 浮层面板，`accent` 交互态（hover + 弱强调面），`primary` 强色变体（选中标记 / 主按钮 / CTA / 品牌文字 / marker，solid 方案背景即它）、`primary-light` 浅色变体（listbox 族选中包裹，fill 方案）、`border` 边框，`input` 输入描边，`ring` 焦点环。两层底色法则、根容器 / main 分派与轨道镂空见 `ui/schemes/elevation.md`。
+6. 语义分派：`muted` 基底 / 局部容器，`background` 阅读画布，`card` 卡面，`popover` 浮层面板，`accent` 交互态（hover + 弱强调面），`primary` 强色变体（选中标记 / 主按钮 / CTA / 品牌文字 / marker，solid 方案背景即它；阅读面激活 toc / tree / listbox 是品牌文字 + marker、不铺包裹底），`border` 边框，`input` 输入描边，`ring` 焦点环。两层底色法则、根容器 / main 分派与轨道镂空见 `ui/schemes/elevation.md`。
 
 ## 圆角
 
@@ -20,7 +20,17 @@
 
 ## 皮肤行为契约
 
-1. 禁用观感（全部皮肤遵循）：皮肤为正常态与禁用态分别定义类串，已知禁用状态时以禁用类串替换正常颜色、状态与 hover / active 类，保留原有圆角、边框、阴影与布局结构，并显式挂 `cursor-not-allowed`；逐选项组件按每一项的禁用状态分别选类。单容器禁用不使用 `pointer-events: none`；双容器禁用在外层挂禁用背景色、文字色与 `cursor-not-allowed`，内层原生交互件保留原生 `disabled` 并挂 `pointer-events-none`。两类禁用都不额外渲染包裹层或副本，不用 `inert` / `dim` 代替禁用样式，也不使用 `hover:not-disabled:` 等排除式门控。原生控件使用原生 `disabled`；自定义交互控件的 `aria-disabled` / `data-disabled` 必须配合 JavaScript 阻断点击、键盘和导航动作。
+1. 禁用观感（全部皮肤遵循）：皮肤为正常态与禁用态分别定义类串，已知禁用状态时以禁用类串替换正常颜色、状态与 hover / active 类，保留原有圆角、边框、阴影与布局结构，并显式挂 `cursor-not-allowed`；逐选项组件按每一项的禁用状态分别选类。单容器禁用不使用 `pointer-events: none`；双容器禁用在外层挂禁用背景色、文字色与 `cursor-not-allowed`，内层原生交互件保留原生 `disabled` 并挂 `pointer-events-none`。两类禁用都不额外渲染包裹层或副本，不用 `inert` / `dim` 代替禁用样式，也不使用 `hover:not-disabled:` 等排除式门控。原生控件使用原生 `disabled`；自定义交互控件的 `aria-disabled` / `data-disabled` 必须配合 JavaScript 阻断点击、键盘和导航动作。两类示范：
+
+   ```tsx
+   {/* 单容器：整串替换 + 原生 disabled */}
+   <button disabled={disabled} className={disabled ? disabledClasses : normalClasses}>{children}</button>
+
+   {/* 双容器：外层壳换禁用串，内层原生件保 disabled + pointer-events-none */}
+   <div className={disabled ? shellDisabledClasses : shellClasses}>
+     <input disabled={disabled} className="pointer-events-none" />
+   </div>
+   ```
 2. 态色（`aria-selected` / `aria-[checked=true]` / `data-[range=…]` 等）与单纯 hover 同特异性 (0,1,0)，靠源序（态选择器居后）压过 hover，无需反制门控；需压过态色的复合 hover（如 checked-hover）挂 `hover:aria-[checked=true]:` 这类 (0,2,0) 复合变体。
 3. 按压反馈不设全局 `button:active`：按压由各皮肤显式挂 `active:` utilities（`crush` / `shadow-frame-active` / `press-frame`），未挂即无按压。
 
@@ -57,7 +67,7 @@
 1. 共享样式基底 `app/ui/schemes/base.css` 一份：`@custom-variant` 全家、`@theme` 色彩映射骨架（`--color-*: initial` 后一一映射核心色板 + 别名槽 + 扩展族）、`@theme inline` 动画档、`@utility` 角色类全家、`@layer base` 通用契约、共享 keyframes 与 `@property`。
 2. 每案 `app/ui/schemes/<slug>/index.css` 只保留：① `:root` / `.dark` 令牌值、机制值与别名槽（含 `--litefy-scheme`）；② `[data-brand]` / `[data-muted]` 运行期梯；③ 方案专属补丁——`@theme` 个案重答（排版 / 字重 / 圆角 / 阴影 / 动效档）、`::selection`、reduced-motion 零化、个案 keyframes。四案不得复制基底的 `@custom-variant`、`@utility` 或 `@theme inline`。
 3. 入口接线：7 条样式入口（`app/global.css` 与 6 个 route CSS）先 `@import` 基底，再 `@import` 对应方案 `index.css`。分发（registry / CLI）里方案项含共享基底文件。
-4. `bg-*` 家族本体固定两行：`background-color: var(--color-<角色>)` + `background-image: var(--fill-<角色>, none)`；`bg-disabled` 的 image 通道固定 `none`；`bg-primary` / `bg-primary-hover` 额外读 `--bg-primary-*` 位移档；`bg-primary-light` 读 `--color-primary-light` 且 image 通道固定 `none`。primary 三令牌的方案分工（用户定 2026-12-05）：`--primary` 强色变体走 solid 方案（控件激活面 + 品牌文字 / marker / 描边），`--primary-light` 浅色变体走 fill 方案（listbox 族选中包裹，亮档浅 wash、暗档暗芯片），`--primary-foreground` 为强色块配对前景；分工细则见 `ui/schemes/base.md` 职责 4。四案各答 primary 三件 + `--primary-light` + `--fill-*`，不重写本体。
+4. `bg-*` 家族本体固定两行：`background-color: var(--color-<角色>)` + `background-image: var(--fill-<角色>, none)`；`bg-disabled` 的 image 通道固定 `none`；`bg-primary` / `bg-primary-hover` 额外读 `--bg-primary-*` 位移档。primary 三令牌的方案分工（用户定 2026-12-05）：`--primary` 强色变体走 solid 方案（控件激活面 + 品牌文字 / marker / 描边；阅读面激活 toc / tree / listbox 是品牌文字 + marker、不铺包裹底），`--primary-foreground` 为强色块配对前景；分工细则见 `ui/schemes/base.md` 职责 4。四案各答 primary 三件 + `--fill-*`，不重写本体。
 5. `@utility` 只声明结构、几何、动效与机制值，不写 `background-color` / `color` 配色；配色一律由皮肤 class 串显式给出。单组件角色不占全局 utility（`tree-item` / `field-label-float` / `card-plain` / `drawer-static-motion` / `group-seam` 已回写各自皮肤）；跨组件角色（`kbd` / `pure-icon` / `field-invalid` / `focus-ring` / `motion-frame` / `typo-*` / `bg-*` / `shadow-*` 系 / `control-label` / `control-text` / `case-label` / `font-label` / `lift` / `crush` / `press-frame` / `thumb-hit` / `line-cap` / `line-join`）保留。
 6. `index.css` 六块定序：① `:root` / `.dark` 令牌与机制值；② 运行期 ramp；③ `@custom-variant`（各案随基底共享，仅补丁差异时重答）；④ `@theme` 个案重答；⑤ 方案专属 `@utility` 覆盖（neo 硬阴影、neon 滚动条渐变等）；⑥ `@layer base` 补丁。几何令牌全端恒定，无媒体 ramp，`--height-control` / `--height-field` 2.75rem（44×44，AAA）；间距走 `--spacing` 数字乘道，不自造命名刻度。
 

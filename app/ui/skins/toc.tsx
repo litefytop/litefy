@@ -4,10 +4,10 @@ import { cn, mergeSlots } from "../utils/cn";
 
 /* The two shapes are both in the DOM; the loaded scheme decides which one shows
    at which width. 80rem is the docs reading column's own break, not a Tailwind stop.
-   Every look the two styles disagree on is a role name: the item's indent ladder and
-   active pair (activation is the marker + brand text reading, same as tree — the
-   left-edge thumb is the marker in front of the active range, the text reads
-   primary, no wrap), the status pill's voice and focus shadow, and the panel's bounds.
+   Every look the two styles disagree on is a role name: the item's indent ladder
+   (every depth shares the sidebar row's field voice; only the indent differs) and
+   active pair (activation is the brand text reading, same as tree — the left-edge
+   thumb is the active range's only indicator, the text reads primary, no wrap), the status pill's voice and focus shadow, and the panel's bounds.
    The headless writes the thumb's `transform` inline (measured offset + scale); the
    class only states where the transform is anchored and how fast it retimes. */
 const railClasses =
@@ -21,11 +21,10 @@ const scrollClasses =
 const listClasses = "flex flex-col text-inherit";
 
 const itemClasses =
-  "relative block py-1 ps-3 data-[depth=1]:control-label data-[depth=2]:control-label hover:bg-accent hover:text-accent-foreground " +
-  "before:absolute before:inset-y-1 before:w-0.5 before:rounded-sm before:bg-transparent before:left-1 " +
-  "data-active:text-primary data-active:hover:text-primary data-active:hover:bg-transparent data-active:before:bg-primary " +
-  "data-[depth=3]:ps-6 data-[depth=3]:before:left-4 data-[depth=4]:ps-9 data-[depth=4]:before:left-7 " +
-  "data-[depth=5]:ps-12 data-[depth=5]:before:left-10 data-[depth=6]:ps-15 data-[depth=6]:before:left-13";
+  "relative block py-1 ps-3 text-sm leading-body font-field text-foreground " +
+  "hover:bg-accent hover:text-accent-foreground " +
+  "data-active:text-primary data-active:hover:text-primary data-active:hover:bg-transparent " +
+  "data-[depth=3]:ps-6 data-[depth=4]:ps-9 data-[depth=5]:ps-12 data-[depth=6]:ps-15";
 
 const thumbClasses =
   "absolute -left-px top-0 h-full w-0.5 rounded-sm bg-primary " +

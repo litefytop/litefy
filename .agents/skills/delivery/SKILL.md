@@ -27,7 +27,3 @@ description: 任何代码或文档改动前调用——蓝图先行，按域分�
 8. `references/motion.md`——定时长 / 缓动、写过渡与动画前读
 9. `references/decoration.md`——写渐变背景 / 光晕 / 着色器 / 动态背景前读
 10. `references/doc-format.md` / `demo-format.md` / `i18n-gate.md`——写正文 / 写 demo / 双语门禁时读
-
-# 最小示例
-
-按钮皮肤改动一条过：blueprint 定蓝图 → ui-source 施工（皮肤读 skin-rules）→ 门禁零警告 → ui-docs 改 demo/文档 → i18n-gate 登记白名单。

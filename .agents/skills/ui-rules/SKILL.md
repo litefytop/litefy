@@ -20,7 +20,3 @@ description: 写或改任何组件皮肤、交互结构、表单件、站点页�
 3. 缺口当场补，补不动就在对应蓝图记一行，别在技能里留待办
 4. 业务层指文档站外壳、页面与 demo（`app/components`、`app/routes`、`app/demos`），不是 UI 库本体。业务层禁止写原生交互件：`button` / `input` / `select` 一律用 `app/ui/skins` 的封装组件；`div` 不限，`<a>` 穿按钮变体（`buttonVariants`）是许可用法
 5. 适配只做大小不改布局（约束业务层与仍在开发的组件）：窄屏与窄容器靠滚动、箭头提示可拖与尺寸伸缩表达；断点、容器查询与运行期测量不切换布局方向、排列、堆叠，这些只由 prop 固定。豁免：蓝图声明双形态、已完整且无后续开发计划的库组件（如 Toc、Pagination）可按断点 / 容器查询切换两套形态，但形态类名必须按形态分离、形态关键槽位不开放消费方覆盖（见各组件蓝图）
-
-# 最小示例
-
-按钮皮肤一条过：命中区 `min-h-control`（44），图标内容随控件文字（`[&_svg]:size-[1em]`），环由方案 `focus-visible:focus-ring`，危险态用 `data-destructive` 捕危险环，纯图标件补 `aria-label` 且可见文字要进名字——正本在 `app/ui/skins/button.tsx`。

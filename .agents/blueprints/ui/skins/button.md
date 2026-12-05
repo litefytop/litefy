@@ -5,6 +5,14 @@
 3. primary（默认）：`primary` 强色实底 + `primary-foreground` 前景色 + `shadow-frame` 承重，hover 换 `primary-hover`——主按钮走 solid 方案（`primary` 深色档实底配 `primary-foreground` 前景，用户定 2026-12-05，分工见 schemes/base.md 职责 4），不吃方案的包裹底与渐变填充；块状变体的抬升、悬停阴影、压平与按压阴影统一挂四案同构 utility `press-frame`，不再在皮肤串中展开四条状态类。
 4. destructive（`data-destructive`）：`destructive` 背景色 + `destructive-foreground` 前景色 + 发丝描边 + `shadow-frame` 承重（可交换按钮一律承重，text 例外），hover 换 `destructive-hover`、文字保持 `destructive-foreground`（`-foreground` 叠 `<status>` 与 `-hover` 两档背景实测均过 AA，见 `ui/schemes.md`「词表」第 3 条），描边不随悬停换档，焦点环转 destructive。
 5. outline（`data-variant="outline"`）：`accent` 背景色 + `accent-foreground` 前景色（控件静置面归 background，见 `ui/schemes/elevation.md`）+ 发丝描边，hover 换 `accent` 背景色；另导出 `buttonSquareFieldClasses`——与 outline 同外观，圆角答 `rounded-md` 且省略 `px-pill-x`，供 command 触发件改挂 `px-control-x`，避免同元素两套横向内距竞争与圆角相互取消。
-6. text（`data-variant="text"`）：无背景色、无框，有可见文字时文字色恒为 `foreground`，hover 加下划线（`underline-offset-4`）；纯图标 text 钮复用 `buttonTextIconFaceClasses`，不挂不可见下划线。不挂抬升/压平动效，不声明按压——text 角色零按压反应（按压由皮肤显式挂 `active:` utilities，text 不挂）。text 只有两种合法形态（用户定 2026-11-27）：①纯 text 文本——不改背景色，允许语义前景色：`data-destructive` 与 text 组合经 `pickVariant` 选 `destructiveText` 帧（纯文字 + `text-destructive` 前景 + destructive 焦点环 + hover 下划线，无背景无阴影，`focus-ring-destructive` 由焦点环令牌作答）；②text 按钮内套 chip 组成 chip 按钮（chip 类串见 `ui/skins/chip-group.md`）。禁给 text 按钮上背景色、阴影或边框。
+6. text（`data-variant="text"`）：无背景色、无框，有可见文字时文字色恒为 `foreground`，hover 加下划线（`underline-offset-4`）；纯图标 text 钮复用 `buttonTextIconFaceClasses`，不挂不可见下划线。不挂抬升/压平动效，不声明按压——text 角色零按压反应（按压由皮肤显式挂 `active:` utilities，text 不挂）。text 只有两种合法形态（用户定 2026-11-27）：①纯 text 文本——不改背景色，允许语义前景色：`data-destructive` 与 text 组合经 `pickVariant` 选 `destructiveText` 帧（纯文字 + `text-destructive` 前景 + destructive 焦点环 + hover 下划线，无背景无阴影，`focus-ring-destructive` 由焦点环令牌作答）；②text 按钮内套 chip 组成 chip 按钮（chip 类串见 `ui/skins/chip-group.md`）。禁给 text 按钮上背景色、阴影或边框。两形态示范：
+
+   ```tsx
+   <Button data-variant="text" onClick={onEdit}>编辑</Button>
+   <Button data-variant="text" data-destructive onClick={onDelete}>删除</Button>
+   <Button data-variant="text" onClick={onOpen}>
+     <span className={cn(chipBase, chipVariants.success)}>已启用</span>
+   </Button>
+   ```
 7. 禁用：`buttonVariants` 新增独立 `disabled` 与 `disabledText` 变体，`pickVariant` 在 `disabled` / `aria-disabled` 为真时直接选禁用变体，text 选 `disabledText`，不再从正常类串上叠加 `disabled:` 覆盖。块状禁用变体使用 `bg-disabled`、`text-disabled-foreground`、`cursor-not-allowed` 与禁用阴影；文字禁用变体保持透明背景、透明边框和无阴影，只换文字与光标。两者都不挂 hover / active / crush，也不使用 `pointer-events: none`；保留 pill 圆角、控件高度与字号结构。`bg-disabled` 清空渐变填充；链接式按钮经 `aria-disabled` 与点击守卫达到同等阻断。
 8. 专属令牌：无。

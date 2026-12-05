@@ -6,7 +6,7 @@ import { buttonVariants, chipBase, chipVariants, cn } from "@/ui/skins";
 import { AppearancePanel } from "../components/appearance-panel";
 import { StyleMenu } from "../components/style-select";
 import { BareNotFound } from "../components/bare-not-found";
-import { CopySwatch, useTokenRaw } from "../components/copy-swatch";
+import { CopySwatch } from "../components/copy-swatch";
 import { PaletteSection } from "../components/palette-section";
 import { SiteSkinProvider } from "@/components/site-skin";
 import { siteSkin } from "@/components/site-skin-bundle";
@@ -593,7 +593,6 @@ function SectionHead({
 
 function PaletteBlock({ t, lang }: { t: T; lang: Lang }) {
   const p = t.palette;
-  const raws = useTokenRaw(TOKENS);
   const pairs = [
     "bg-primary text-primary-foreground",
     "bg-background text-foreground",
@@ -608,9 +607,9 @@ function PaletteBlock({ t, lang }: { t: T; lang: Lang }) {
           {TOKENS.map(({ token, ...roles }) => (
             <CopySwatch
               key={token}
-              value={raws[token] ?? ""}
+              token={token}
               copiedLabel={t.copied}
-              className="flex flex-col items-stretch border border-border bg-background"
+              className="flex h-auto flex-col items-stretch border border-border bg-background"
             >
               <span
                 aria-hidden="true"

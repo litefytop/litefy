@@ -56,7 +56,7 @@ function SwatchRow({
   );
 }
 
-const LIVE_TOKENS = ["--primary", "--background", "--success-foreground", "--info-foreground", "--warning-foreground", "--destructive-foreground"] as const;
+const LIVE_TOKENS = ["--primary", "--background", "--success", "--info", "--warning", "--destructive"] as const;
 
 const LIVE_LABELS = {
   en: { colors: "Colors", fixed: "Fixed palette" },
