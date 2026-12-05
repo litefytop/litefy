@@ -22,9 +22,9 @@ const panelPlacementSlots: Record<DrawerPlacement, string> = {
 };
 
 const widthSlots: Record<DrawerSize, string> = {
-  sm: "w-[20rem] max-w-full",
-  md: "w-[24rem] max-w-full",
-  lg: "w-[32rem] max-w-full",
+  sm: "w-[20rem] max-w-[80vw]",
+  md: "w-[24rem] max-w-[80vw]",
+  lg: "w-[32rem] max-w-[80vw]",
 };
 const heightSlots: Record<DrawerSize, string> = {
   sm: "h-[20rem] max-h-full",

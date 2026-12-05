@@ -450,7 +450,7 @@ function FlatShowcasePage() {
   const normalized: Lang = lang === "zh" ? "zh" : "en";
   const t = COPY[normalized];
   return (
-    <div className="flex min-h-screen flex-col bg-muted font-sans text-muted-foreground antialiased">
+    <div className="flex min-h-screen flex-col bg-muted text-muted-foreground antialiased">
       <SiteHeader t={t} lang={normalized} />
       <main className="flex flex-1 flex-col bg-background text-foreground">
         <Hero t={t} lang={normalized} />
@@ -475,7 +475,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
     );
   };
   return (
-    <header className="sticky top-0 z-40 border-b border-border text-muted-foreground">
+    <header className="sticky top-0 z-40 border-b border-border bg-background text-foreground">
       <div className="mx-auto flex h-14 w-full max-w-320 items-center gap-2 px-4 md:px-6 lg:px-8">
         <Link
           to={`/flat/${lang}`}

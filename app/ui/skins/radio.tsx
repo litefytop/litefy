@@ -16,7 +16,7 @@ const indicatorBaseClasses =
   "group relative inline-flex size-4 shrink-0 items-center justify-center rounded-pill bg-background shadow-unchecked " +
   "border-hair motion-frame";
 const indicatorStateClasses =
-  "has-[:checked]:border-0 has-[:checked]:bg-primary-solid has-[:checked]:shadow-checked " +
+  "has-[:checked]:border-0 has-[:checked]:bg-primary has-[:checked]:shadow-checked " +
   "has-[:focus-visible]:focus-ring";
 
 const indicatorClasses = cn(indicatorBaseClasses, indicatorStateClasses);

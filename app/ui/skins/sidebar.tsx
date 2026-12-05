@@ -4,7 +4,7 @@ import { cn } from "../utils/cn";
 
 
 const rootClasses =
-  "flex flex-col h-full overflow-hidden bg-muted data-[open=false]:hidden";
+  "flex flex-col h-full overflow-hidden bg-background data-[open=false]:hidden";
 
 export function Sidebar({ className, ...props }: SidebarProps) {
   return <SidebarHeadless {...props} className={cn(rootClasses, className)} />;

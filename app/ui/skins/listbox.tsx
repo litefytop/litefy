@@ -25,7 +25,19 @@ const itemBaseClasses =
 export const listBoxOptionHoverClasses =
   "hover:bg-accent hover:text-accent-foreground data-[highlighted=true]:bg-accent data-[highlighted=true]:text-accent-foreground";
 
-const itemClasses = cn(itemBaseClasses, listBoxOptionHoverClasses);
+/* The standalone list reads its selection through data-highlighted, and that
+   selection is the fill scheme (user-set 2026-12-05): the light variant
+   --primary-light wraps the row (light wash by day, dark chip by night).
+   The text keeps the shared highlight ink by day and turns brand-bright
+   text-primary by night (the dark variant emits after the shared attr/hover
+   variants, so the brand answer wins without extra pins). Plain hover stays
+   accent. */
+const listBoxItemSelectedClasses =
+  "data-[highlighted=true]:bg-primary-light " +
+  "data-[highlighted=true]:hover:bg-primary-light " +
+  "dark:data-[highlighted=true]:text-primary dark:data-[highlighted=true]:hover:text-primary";
+
+const itemClasses = cn(itemBaseClasses, listBoxOptionHoverClasses, listBoxItemSelectedClasses);
 
 const itemDisabledClasses = cn(
   itemBaseClasses,

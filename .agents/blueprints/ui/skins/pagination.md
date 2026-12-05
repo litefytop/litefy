@@ -6,7 +6,7 @@
    - 页码档 `≥ @3xl`：页码簇 `‹ 1 … n … 总 ›`，边缘页（3 枚页位 + 1 省略号）实测 304px、中间页（5 枚页位 + 2 省略号）实测 460px；首末钮与跳页件让位，首页、末页与总页数由页码列首末项承担（首末项恒渲染且可点）
    - 下界取「最宽页码簇 460px + 簇间距 12px + 概要预算 296px = 768px」正好落在标准档 `@3xl`：低于此宽时概要换行而不裁剪，故文档 demo 舞台（实测 590px）恒在跳页档，页码档只在更宽的宿主（全宽表格等）出现
 3. 形态类名集中在皮肤常量、按形态分离：首末钮 `@3xl:hidden`、页码列 `hidden @3xl:flex`、跳页输入与总页数 `@3xl:hidden`；概要不带形态类（不定基、不截断）。消费方覆盖同名槽即改写形态，这是唯一的强制手段——组件不设形态 prop。
-4. 页码档页码列：text 角色按钮 + `w-control px-0`（44px 方格命中区）+ `tabular-nums` + `text-sm`，hover 随 text 角色加下划线；当前页由 `[aria-current=page]` 直答：文字转 `primary` + 最重字重（`font-strong`）+ 下划线，不改背景色；动效束随按钮档。
+4. 页码档页码列：text 角色按钮 + `w-control px-0`（44px 方格命中区）+ `tabular-nums` + `text-sm`，hover 随 text 角色加下划线；当前页由 `[aria-current=page]` 直答：文字转 `primary`（品牌文字读 `primary` 深色档，亮暗档画布可读，用户定 2026-12-05）+ 最重字重（`font-strong`）+ 下划线，不改背景色；动效束随按钮档。
 5. 跳页档翻页钮（nav 与首末钮）：text 角色按钮 + `w-control`（44px 方格，图标居中由 `pure-icon` utility 作答，骨架钩子只发射属性）+ `text-sm`；禁用极由骨架 `disabled` 驱动，皮肤整串替换为 `text-disabled-foreground` + `cursor-not-allowed` 并去掉 hover。
 6. 省略号：控件方格（`size-control min-w-control`）无按钮框，`foreground` 文字色 + `size-4` 图形——与两侧页码同盒同高；非交互件，无 hover。
 7. 概要行：`shrink-0 max-w-full text-sm leading-5 font-field text-foreground`——自然宽占位，与翻页簇挤不进同一行时整段挪到首行；概要自身比容器还长时 `max-w-full` 让它折行读完。不设省略号、不挂 `title`：`title` 在触屏与键盘通道都不显示（可操作律第 26 条），不能作为被裁文本的兜底。

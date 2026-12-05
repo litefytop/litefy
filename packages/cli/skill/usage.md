@@ -42,7 +42,7 @@ Cross-component defaults for generating UI with Litefy. Component docs cover the
 
 ## Choice Controls and Space
 
-17. Match the choice control to the option count: exactly 2 exclusive options use Switch or a single icon Button that flips state (e.g. theme inversion); 3 options use Segment or Toggle; 4-6 exclusive options use Radio (Checkbox when multi-select); more use Select.
+17. Choose by scenario, not option count (user decision 2026-12-05: the old "3 → Segment/Toggle, 4-6 → Radio/Checkbox, more → Select" count rule is cancelled): tab-like switching of visible panels or views uses Segment / Toggle at any count; forms choosing among values use Radio (Checkbox when multi-select); a long list of unrelated values uses Select. Exactly 2 exclusive options may use Switch or a single icon Button that flips state (e.g. theme inversion).
 18. The count rule yields to space: when space is ample (a settings page, a wide panel) render the controls directly — do not wrap them in a picker for its own sake.
 19. In space-constrained homes (topbar, sidebar, mobile) a cluster of settings — e.g. an appearance panel holding mode, motion and color — collapses into one Dropdown Menu entry instead of spreading across the bar as separate options; judge space from the layout context in code: the breakpoints in use and how many items the bar already carries.
 20. Color choice inside such a panel uses ColorSwatch, not a Select listing color names.

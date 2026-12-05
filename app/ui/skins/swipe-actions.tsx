@@ -64,7 +64,7 @@ const surfaceLayoutClasses =
   "relative z-10 flex h-full touch-pan-y items-center gap-x-3 px-4 " +
   "group-data-[dragging]/swipe:**:select-none " +
   "group-data-[dragging]/swipe:select-none";
-const surfaceClasses = cn(surfaceLayoutClasses, "bg-muted text-muted-foreground");
+const surfaceClasses = cn(surfaceLayoutClasses, "bg-background text-foreground");
 const surfaceDisabledClasses = cn(surfaceLayoutClasses, "bg-disabled text-disabled-foreground");
 
 const hintClasses =

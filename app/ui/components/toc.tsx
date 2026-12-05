@@ -100,8 +100,11 @@ export function Toc({ items, title, className, classNames, styles, ...props }: T
         const activeSet = new Set(activeIds);
         const itemIdSet = new Set(itemIds);
         const update = () => {
-            const actives = Array.from(root.querySelectorAll<HTMLElement>("[data-active]"))
-                .filter((el) => activeSet.has(el.id) && itemIdSet.has(el.id));
+            const actives = Array.from(root.querySelectorAll<HTMLAnchorElement>("a[data-active]"))
+                .filter((el) => {
+                    const id = el.getAttribute("href")?.slice(1) ?? "";
+                    return activeSet.has(id) && itemIdSet.has(id);
+                });
             if (actives.length === 0) {
                 setThumb((prev) => (prev === null ? prev : null));
                 return;

@@ -9,12 +9,13 @@ colors:
   muted-foreground: 'oklch(26.9% 0 none)'
   disabled: 'oklch(87% 0 none)'
   disabled-foreground: 'oklch(43.9% 0 none)'
-  accent: 'oklch(70.8% 0 none)'
+  accent: 'oklch(87% 0 none)'
   accent-foreground: 'oklch(26.9% 0 none)'
   border: 'color-mix(in oklab, var(--accent) 50%, transparent)'
   primary: 'oklch(14.5% 0 none)'
   primary-foreground: 'oklch(98.5% 0 none)'
   primary-hover: 'oklch(37.1% 0 0)'
+  primary-light: 'oklch(84% 0 none)'
   destructive-foreground: 'oklch(39.6% 0.141 25.723)'
   destructive: 'oklch(80.8% 0.114 19.571)'
   destructive-hover: 'oklch(88.5% 0.062 18.334)'
@@ -39,6 +40,7 @@ colors:
   dark-primary: 'oklch(98.5% 0 none)'
   dark-primary-foreground: 'oklch(14.5% 0 none)'
   dark-primary-hover: 'oklch(87% 0 0)'
+  dark-primary-light: 'oklch(30% none 0)'
 typography:
   sans:
     fontFamily: '"Gill Sans", "Gill Sans MT", Calibri, sans-serif'
@@ -149,9 +151,9 @@ components:
 ## Colors
 
 1. 常驻底色只有两枚：`muted` 是基底与局部容器，`background` 是阅读画布。页面根容器固定 `muted`；topbar / sidebar / footer 不设背景色、继承根层；main / hero 显式 `background`。dialog / popover 面板统一 `background`，靠遮罩或阴影分层。
-2. `accent` / `accent-foreground` 只作 hover 交互态，不做静态区块背景；骨架屏、聊天气泡、代码片等静态块读 `muted`。`primary` / `primary-foreground` / `primary-hover` 只给选中态、主按钮、CTA 与高亮文字。
+2. `accent` / `accent-foreground` 只作 hover 交互态，不做静态区块背景；骨架屏、聊天气泡、代码片等静态块读 `muted`。`primary` / `primary-foreground` / `primary-hover` / `primary-light` 四件按用户定 2026-12-05 三令牌方案作答：`primary` 强色变体走 solid 方案（控件激活面 `bg-primary` + `text-primary-foreground`：主按钮 / Segment / Toggle / Tabs primary 变体 / checked 态 / 日历选中日），并承担品牌文字（toc / tree 激活行、tabs line 变体、当前页 / 内链 / 勾选标）与行首 marker / 进度开关滑块填充 / 时间线圆点等图标级强指示；`primary-light` 浅色变体走 fill 方案（listbox 族选中包裹 `bg-primary-light`，亮档浅 wash、暗档暗芯片）；`primary-hover` 同源深化档；`primary-foreground` 强色块配对前景。焦点描边、ring 与 shadow-checked 等笔画角色读 `primary` 强色档，亮暗档画布可读；`primary` 稀缺使用，不做大面积常驻区块背景。
 3. 轨道与进度槽镂空透出底层 `muted`，靠 `border` 对比线识别；不要求 `background` 与 `muted` 达 3:1。控件静置面与画布同色，靠 `border` 与 focus ring 分离。
-4. 四案 `muted` 运行期梯全开（`data-muted`）；`primary` 品牌梯保持现案（`data-brand`）。禁用档固定中性灰，不随身份色移动；状态四族与 `-fg` 配对不变。`destructive` 词形保留，不引入 `card` / `popover`；`secondary` 不设（用户定 2026-12-04：非主按钮走 outline 变体）。
+4. 四案 `muted` 运行期梯全开（`data-muted`）；`primary` 品牌梯（`data-brand`）13 色相全部按三令牌方案重答（用户定 2026-12-05）：每档自答 `--primary`（该色相 500 深档，solid 方案）与 `--primary-hover`（同源深化）、`--primary-light`（该色相浅 wash，fill 方案），昼夜异答（夜档 `primary` 取亮档），`default` 档并入 `:root` / `.dark` 基答（独立块撤销）；`-foreground` 由 `:root` / `.dark` 全局作答不随档变。禁用档固定中性灰，不随身份色移动；状态四族与 `-fg` 配对不变。`destructive` 词形保留，不引入 `card` / `popover`；`secondary` 不设（用户定 2026-12-04：非主按钮走 outline 变体）。
 5. 色板数值的唯一权威是文件头 YAML；下表数值来自本方案 `index.css` 的 `:root` / `.dark`，两处已对齐。渐变只由 `--fill-*` 附加通道提供，基础令牌保持纯色。
 
 ## Typography
@@ -186,8 +188,8 @@ components:
 
 ## Elevation & Depth
 
-1. 阴影严格分级，与圆角一一配对，语义四级住 `--elevation-*`：`faint`（sm，发丝元素、极小占位）/ `subtle`（sm，小标签、紧凑行内控件、轻悬浮）/ `base`（md，按钮、输入框、标准卡片静止态）/ `elevated`（xl，弹窗、抽屉、浮层、顶级面板）；第五枚 `--elevation-pressed` 按压内阴影只归组件层。亮档以扩散黑投影为底（柔和扩散、低不透明度，弥散不锐利；可见足迹上限 24px、全端一套值，见蓝图 `ui/schemes.md`「逐案签名」第 5 条），subtle / base / elevated 各追加一层品牌染色柔光——负扩散的 `color-mix(in oklab, var(--primary) 8% / 14% / 20%, transparent)`（示例值，faint 不加）：默认近黑品牌下柔光呈更大更软的扩散层，品牌换色柔光随主色相染色；暗档不加染色层（着色投影与加倍加深律冲突），每档维持淡白亮环（subtle 7% → elevated 14%）与顶部内高光，投影与亮档严格同形同尺寸、不透明度加倍加深——纯黑投影画在同深度暗画布上需约 2 倍强度才可辨（经验规则）；语义四级之外的自造档位与任意值阴影一律不出现。轻提示角色 `shadow-hint`（Tooltip / Toast 皮肤点名）答 `elevated` 同值，不另设第五档。选中/未选中环 `shadow-checked` / `shadow-unchecked`（Radio / Checkbox / ColorSwatch）是 blur 0 双环不是阴影，几何四案同构、足迹同档，不占阴影档位。
-2. 焦点（机制值，`index.css` 的 `--focus-*`）：1px `primary` outline 加 3px `primary` 50% 透明阴影；invalid / destructive 在亮档转 `destructive-foreground`、暗档转 `destructive`，轮廓与光晕同形。零间隙网格控件（日历日期格）另有内画档 `focus-ring-inset`：outline 与光晕同形内画（offset 取 `--focus-offset` 负值、光晕读 `--focus-glow-inset`），聚焦足迹不超 44×44 控件盒。方案不设全局 `:focus-visible` 兜底——每个可聚焦件由皮肤显式挂 `focus-visible:focus-ring`（destructive 挂 `focus-ring-destructive`），内层件不挂即无环；环是方案层机制，皮肤只挂角色类、不自绘样式。
+1. 阴影严格分级，与圆角一一配对，语义四级住 `--elevation-*`：`faint`（sm，发丝元素、极小占位）/ `subtle`（sm，小标签、紧凑行内控件、轻悬浮）/ `base`（md，按钮、输入框、标准卡片静止态）/ `elevated`（xl，弹窗、抽屉、浮层、顶级面板）；第五枚 `--elevation-pressed` 按压内阴影只归组件层。亮档以扩散黑投影为底（柔和扩散、低不透明度，弥散不锐利；可见足迹上限 24px、全端一套值，见蓝图 `ui/schemes.md`「逐案签名」第 5 条），subtle / base / elevated 各追加一层品牌染色柔光——负扩散的 `color-mix(in oklab, var(--primary) 8% / 14% / 20%, transparent)`（示例值，faint 不加）：默认近黑品牌下柔光呈更大更软的扩散层，品牌换色柔光随主色相染色；暗档不加染色层（着色投影与加倍加深律冲突），每档维持淡白亮环（subtle 7% → elevated 14%）与顶部内高光，投影与亮档严格同形同尺寸、不透明度加倍加深——纯黑投影画在同深度暗画布上需约 2 倍强度才可辨（经验规则）；语义四级之外的自造档位与任意值阴影一律不出现。轻提示角色 `shadow-hint`（Tooltip / Toast 皮肤点名）答 `elevated` 同值，不另设第五档。选中/未选中环 `shadow-checked`（昼阅读 `primary` 强色档）与 `shadow-unchecked`（Radio / Checkbox / ColorSwatch）是 blur 0 双环不是阴影，几何四案同构、足迹同档，不占阴影档位。
+2. 焦点（机制值，`index.css` 的 `--focus-*`）：1px outline 加 3px 50% 透明光晕，昼夜同读 `primary` 强色档（亮暗档画布可读）；invalid / destructive 在亮档转 `destructive-foreground`、暗档转 `destructive`，轮廓与光晕同形。零间隙网格控件（日历日期格）另有内画档 `focus-ring-inset`：outline 与光晕同形内画（offset 取 `--focus-offset` 负值、光晕读 `--focus-glow-inset`），聚焦足迹不超 44×44 控件盒。方案不设全局 `:focus-visible` 兜底——每个可聚焦件由皮肤显式挂 `focus-visible:focus-ring`（destructive 挂 `focus-ring-destructive`），内层件不挂即无环；环是方案层机制，皮肤只挂角色类、不自绘样式。
 3. 边界系统（发丝是唯一宽度）：全局中性组件默认边框 = `var(--border)`；品牌交互组件统一走 Brand 色板。输入类规范形态「边框 + `base` 阴影」成套，边框不裸用；裸边框只给微小指示器（Checkbox / Radio / Steps marker）、虚线占位、分隔结构线、浮层内嵌面板。
 4. 边框与阴影二选一：带边框的盒子再叠大阴影即 Ghost card，出现即改。
 5. 控件边框与宿主互补：无边框宿主上的操作控件必须自带边框；已有边界线的宿主内行内控件只用文字 / 填充形态。

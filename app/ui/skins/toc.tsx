@@ -5,28 +5,27 @@ import { cn, mergeSlots } from "../utils/cn";
 /* The two shapes are both in the DOM; the loaded scheme decides which one shows
    at which width. 80rem is the docs reading column's own break, not a Tailwind stop.
    Every look the two styles disagree on is a role name: the item's indent ladder and
-   active pair (the ink style fills the active row, the wash style brands its ink),
-   the status pill's voice and focus shadow, and the panel's bounds. The headless
-   writes the thumb's `transform` inline (measured offset + scale); the class only
-   states where the transform is anchored and how fast it retimes. */
+   active pair (activation is the marker + brand text reading, same as tree — the
+   left-edge thumb is the marker in front of the active range, the text reads
+   primary, no wrap), the status pill's voice and focus shadow, and the panel's bounds.
+   The headless writes the thumb's `transform` inline (measured offset + scale); the
+   class only states where the transform is anchored and how fast it retimes. */
 const railClasses =
   "hidden xl:block sticky top-8 self-start w-56 shrink-0 text-sm leading-5";
 
-const titleClasses = "mb-3 font-strong";
+const titleClasses = "mb-3";
 
 const scrollClasses =
-  "relative max-h-[calc(100vh-8rem)] overflow-y-auto border-l-frame border-l-border";
+  "relative max-h-[calc(100vh-8rem)] overflow-y-auto border-l-frame border-l-muted";
 
 const listClasses = "flex flex-col text-inherit";
 
 const itemClasses =
-  "block py-1 ps-3 data-[depth=1]:control-label data-[depth=2]:control-label hover:bg-accent hover:text-accent-foreground " +
-  "data-[depth=3]:ps-6 data-[depth=4]:ps-9 data-[depth=5]:ps-12 data-[depth=6]:ps-15";
-
-const itemClassesByVariant = {
-  fill: cn(itemClasses, "data-active:bg-primary data-active:text-primary-foreground data-active:hover:bg-primary-hover"),
-  line: cn(itemClasses, "data-active:text-foreground"),
-};
+  "relative block py-1 ps-3 data-[depth=1]:control-label data-[depth=2]:control-label hover:bg-accent hover:text-accent-foreground " +
+  "before:absolute before:inset-y-1 before:w-0.5 before:rounded-sm before:bg-transparent before:left-1 " +
+  "data-active:text-primary data-active:hover:text-primary data-active:hover:bg-transparent data-active:before:bg-primary " +
+  "data-[depth=3]:ps-6 data-[depth=3]:before:left-4 data-[depth=4]:ps-9 data-[depth=4]:before:left-7 " +
+  "data-[depth=5]:ps-12 data-[depth=5]:before:left-10 data-[depth=6]:ps-15 data-[depth=6]:before:left-13";
 
 const thumbClasses =
   "absolute -left-px top-0 h-full w-0.5 rounded-sm bg-primary " +
@@ -56,7 +55,7 @@ const ringClasses = "size-5 shrink-0";
 
 /* The ring's contract: the track is the quiet surface, the arc is the brand — the
    lightness step between them is the reading, in both schemes. */
-const ringTrackClasses = "fill-none stroke-border stroke-1.5";
+const ringTrackClasses = "fill-none stroke-muted stroke-1.5";
 
 const ringProgressClasses =
   "fill-none stroke-primary stroke-1.5 " +
@@ -80,11 +79,7 @@ const skinClassNames = {
   panel: panelClasses,
 };
 
-export interface TocSkinProps extends TocProps {
-  variant?: "fill" | "line";
-}
-
-export function Toc({ variant = "fill", classNames, styles, ...props }: TocSkinProps) {
+export function Toc({ classNames, styles, ...props }: TocProps) {
   const overridableClasses = { ...classNames };
   delete overridableClasses.rail;
   delete overridableClasses.status;
@@ -97,10 +92,7 @@ export function Toc({ variant = "fill", classNames, styles, ...props }: TocSkinP
     <TocHeadless
       {...props}
       styles={overridableStyles}
-      classNames={mergeSlots(
-        { ...skinClassNames, item: itemClassesByVariant[variant] },
-        overridableClasses,
-      )}
+      classNames={mergeSlots(skinClassNames, overridableClasses)}
     />
   );
 }

@@ -44,7 +44,9 @@ function SwatchRow({
         options={cfg.options.map((o) => ({
           value: o.name,
           label: o.label,
-          color: o.swatch ?? `var(${cfg.dotVar})`,
+          /* Swatches are fixed literals, `default` included — a runtime var
+             would track the selected tier, the mode and the lane. */
+          color: o.swatch,
           attrs: o.name === "default" ? { [cfg.attr]: "default" } : undefined,
         }))}
         value={active === "" ? "default" : active}

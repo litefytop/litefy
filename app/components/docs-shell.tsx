@@ -9,6 +9,7 @@ import { schemePrefixOf, stripSchemePrefix, toSchemeHref } from "../lib/style-te
 import { copyText } from "../lib/clipboard";
 import { Github } from "@/components/icons";
 import { AppearancePanel } from "./appearance-panel";
+import { Group } from "@/ui/skins";
 import { StyleMenu, StyleSelect } from "./style-select";
 import { DocsSearchDialog, DocsSearchTrigger, useSearchHotkey } from "./docs-search";
 import { MotionPreferenceNotice } from "./motion-preference-notice";
@@ -147,7 +148,7 @@ function SidebarPanel({
       <div className="flex-1 overflow-y-auto">
         <nav
           aria-label={LABELS[locale as "zh"]?.docs ?? LABELS.en.docs}
-          className="flex flex-col"
+          className="flex flex-col border-l-frame border-l-muted"
           style={{ paddingBlockEnd: "calc(var(--spacing) * 6)" }}
           onClick={(e) => {
             if (onClose && (e.target as HTMLElement).closest("a")) onClose();
@@ -183,31 +184,27 @@ function ShellFloatingBar({
 }) {
   const { Button } = useSiteSkin();
   return (
-    <div
-      className={
-        "mx-4 my-2 flex items-center gap-1 p-1 justify-self-start rounded-md border bg-muted text-muted-foreground shadow-base [grid-area:topbar] " +
-        (className ?? "")
-      }
+    <Group
+      aria-label={locale === "zh" ? "文档工具" : "Docs tools"}
+      className={"fixed top-4 left-4 z-40 " + (className ?? "")}
     >
       <Button
         type="button"
-        data-variant="text"
+        data-variant="outline"
         aria-label={LABELS[locale as "zh"]?.menu ?? LABELS.en.menu}
         title={LABELS[locale as "zh"]?.menu ?? LABELS.en.menu}
         onClick={onOpenSidebar}
-        className="text-muted-foreground"
         icon={<PanelLeft className="size-4" aria-hidden />}
       />
       <Button
         type="button"
-        data-variant="text"
+        data-variant="outline"
         aria-label={locale === "zh" ? "搜索文档" : "Search docs"}
         title={locale === "zh" ? "搜索文档" : "Search docs"}
         onClick={onOpenSearch}
-        className="text-muted-foreground"
         icon={<Search className="size-4" aria-hidden />}
       />
-    </div>
+    </Group>
   );
 }
 
@@ -262,7 +259,7 @@ function ShellHeader({
 }) {
   const { pathname } = useLocation();
   return (
-    <header className="sticky top-0 z-40 border-b text-muted-foreground">
+    <header className="sticky top-0 z-40 border-b bg-background">
       <div className="flex h-14 items-center gap-3 px-4 md:px-6 lg:px-8 mx-auto w-full max-w-320">
         <Link
           to={toSchemeHref(pathname, `/${locale}`)}
@@ -427,13 +424,12 @@ export function DocsShell({
         id="main-content"
         tabIndex={-1}
         data-scroll-root=""
-        className="flex min-w-0 items-start overflow-y-auto scroll-pt-6 bg-background text-foreground py-4 px-4 md:px-6 md:py-6 lg:px-8 xl:gap-6 [grid-area:main]"
+        className="flex min-w-0 items-start overflow-y-auto scroll-pt-6 bg-background text-foreground py-4 max-lg:pt-14 px-4 md:px-6 md:py-6 lg:px-8 xl:gap-6 [grid-area:main]"
       >
         {children}
         {toc.length > 0 && (
           <div className="sticky top-8 self-start shrink-0">
             <Toc
-              variant="line"
               items={toTocItems(toc)}
               title={LABELS[locale as "zh"]?.toc ?? LABELS.en.toc}
               styles={{
@@ -571,7 +567,7 @@ export function HomeShell({ locale, children }: { locale: string; children: Reac
       <ShellHeader locale={locale} showSearch onOpenSearch={toggleSearch} />
       <DocsSearchDialog open={searchOpen} onOpenChange={setSearchOpen} locale={locale} />
       <main className="flex flex-col flex-1 bg-background text-foreground">{children}</main>
-      <footer className="py-6 border-t text-muted-foreground">
+      <footer className="py-6 border-t bg-muted text-muted-foreground">
         <div className="flex items-center justify-between px-4 md:px-6 lg:px-8 mx-auto w-full max-w-320 text-sm">
           <span>
             © {new Date().getFullYear()} {appName}

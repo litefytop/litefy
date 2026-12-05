@@ -472,7 +472,7 @@ function NeonShowcasePage() {
   const normalized: Lang = lang === "zh" ? "zh" : "en";
   const t = COPY[normalized];
   return (
-    <div className="flex min-h-screen flex-col bg-muted font-sans text-muted-foreground antialiased">
+    <div className="flex min-h-screen flex-col bg-muted text-muted-foreground antialiased">
       <SiteHeader t={t} lang={normalized} />
       <main className="flex flex-1 flex-col bg-background text-foreground">
         <Hero t={t} lang={normalized} />
@@ -497,7 +497,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
     );
   };
   return (
-    <header className="sticky top-0 z-40 border-b-control border-border text-muted-foreground">
+    <header className="sticky top-0 z-40 border-b-control border-border bg-background text-foreground">
       <div className="mx-auto flex h-14 w-full max-w-320 items-center gap-2 px-4 md:px-6 lg:px-8">
         <Link
           to={`/neon/${lang}`}
@@ -505,7 +505,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
           title={t.home}
           className="flex shrink-0 items-center no-underline"
         >
-          <span className="control-label flex items-center rounded-sm border-control border-border text-sm font-black tracking-tight">
+          <span className="flex items-center rounded-sm border-control border-border text-sm font-black tracking-tight">
             <span className="bg-primary px-2 py-1 text-primary-foreground">NEON</span>
             <span className="max-sm:hidden bg-background px-2 py-1 text-foreground">GRADIENT</span>
           </span>

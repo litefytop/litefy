@@ -16,16 +16,16 @@
 1. `muted` — 基底：根容器、壳层 bar（顶栏 / 侧栏 / 底栏）、rail、表头、斑马纹行、代码块、demo 预览井、轻量分区带。文字读 `muted-foreground`。
 2. `background` — 阅读画布：`main` / `hero`、正文列、控件静置面、字段壳与内层输入 / 值区 / 多行域、Chip。文字读 `foreground`。
 3. `card` / `popover` — shadcn 对齐别名槽，四案默认与 `background` / `foreground` 同值：`Card` / List 卡面读 `card`；Dialog / Drawer / Popover / Menu / Tooltip / Toast / 命令面板 / 下拉列表及其内默认组件读 `popover`。文字读 `card-foreground` / `popover-foreground`。
-4. 轨道族不占底色档：一律镂空、不设背景色，透出底层 `muted`；识别靠 `border` 对比线（轨道车道规则），不设 `background` 与 `muted` 的 3:1 对比约束。
+4. 轨道族一律 `muted` 底色（用户定 2026-12-04，取代 2026-11-26 的 `border` 镂空规则），不设 `background` 与 `muted` 的 3:1 对比约束。
 5. `disabled` 不入两层，固定中性灰，按各案禁用档取值与 `disabled-foreground` 配对。
 
 ## 交互态
 
 1. `accent` / `accent-foreground` 是交互态色，shadcn 双角色（用户定 2026-12-04）：hover 态 + 弱强调面（列表选中、ghost 按钮、高亮行）；不做大面积常驻区块背景。
-2. `primary` / `primary-foreground` / `primary-hover` 是品牌三件：`primary` 用于选中标记、主按钮、高亮文字，稀缺使用，不铺大面积背景。
+2. `primary` / `primary-foreground` / `primary-hover` / `primary-light` 是品牌四件（用户定 2026-12-05 三令牌方案）：`primary` 强色变体（solid 方案：控件激活面 `bg-primary` + `text-primary-foreground`；品牌文字 / marker / 描边同读它）、`primary-foreground` 强色块配对前景、`primary-hover` 同源深化档、`primary-light` 浅色变体（fill 方案：listbox 族选中包裹，亮档浅 wash、暗档暗芯片）；笔画角色（ring / focus outline / shadow-checked / 品牌染色柔光）读 `primary` 强色档，亮暗档画布可读；`primary` 稀缺使用，不做大面积常驻区块背景。
 3. 语义四族维持静置 / 悬停 / 块上文字三件成套，语义只用于状态。
 4. 悬停换底时同步换文字：换哪档背景就写哪档的配对前景（`hover:bg-accent hover:text-accent-foreground`）；`primary` 悬停换 `primary-hover` 而非 `accent`。
-5. 交互车道可辨：`accent` 对它可能压上的 `background` / `muted` 满足各案既有可辨判据（中性案 ≥8 个 L 点、彩色案 OKLab 距离 ≥0.08 且彩度 ≥0.08），由 `check-color-pairs` 门禁核验。
+5. 交互车道可辨：`accent` 对它可能压上的 `background` / `muted` 满足各案既有可辨判据（中性案 ≥5 个 L 点，用户定 2026-12-05 从 8 下调：5 点肉眼已可分辨；彩色案 OKLab 距离 ≥0.08 且彩度 ≥0.08），由 `check-color-pairs` 门禁核验。WCAG 1.4.11 的 3:1 是禁用豁免的非文本对比判据，本条明度步是项目自定替代判据，两者不同源。
 
 ## 选色与配对律
 
@@ -34,14 +34,14 @@
 3. 同一状态上背景与文字不得同角色：`bg-primary` 不可配 `text-primary`；换背景档就在同一元素同一状态换上该档配对文字。
 4. 选色自由度限于 `primary` / `muted` / `accent` / `background` 四个通用角色（别名槽随宿主令牌）：它们可独立取值，但不能取语义四族（`destructive` / `info` / `success` / `warning`）的值，语义色只用于状态表达。
 5. `primary-hover` 是 `primary` 的同源深化档，配 `primary-foreground`，不算「重复选择同一颜色」；语义 `-hover` 同理共用本族 `-foreground`。
-6. 状态语义：悬浮用 `accent`，激活与选中用 `primary`，禁用用 `disabled`，状态提示用语义四族。底层画布用 `muted`，其余承载阅读的容器用 `background`，轨道用 `muted` 透出实现镂空。
+6. 状态语义：悬浮用 `accent`，激活与选中用 `primary`，禁用用 `disabled`，状态提示用语义四族。底层画布用 `muted`，其余承载阅读的容器用 `background`，轨道读 `muted`。导航树与目录（Tree / TOC）的激活行按本条以 primary 包裹落法：`bg-primary` + `text-primary-foreground`，未加新令牌（包裹用的三件现成）；Tree 的子菜单激活行另在父枝线位点亮墨色竖条（贴线，顶层只有包裹无线条），TOC 保留左缘滑标骑轨（用户定 2026-12-05）。
 7. 配色写在组件皮肤 class 串与业务层 class 串里，不藏进 `@utility`；utility 只负责结构、几何、动效与机制值。看类名即可读出背景与文字的配对。
 
 ## 轨道车道
 
-1. 轨道族（Slider 槽、Progress / Meter / MeterGroup 未填充底、Toc 进度环轨、Steps 未走完连线、FloatingToc 游标底、Switch 轨描边、Tabs / Segment 轨道）一律镂空 + `border` 对比线，不设背景色。
+1. 轨道族（Slider 槽、Progress / Meter / MeterGroup 未填充底、Toc 进度环轨、Steps 未走完连线、FloatingToc 游标底、Switch 轨）一律 `muted` 底色。
 2. 轨道禁用态整条换 `disabled`。
-3. SwipeActions 行体是承载文字与操作的槽面，不是细轨，读 `muted`。
+3. SwipeActions 内容层表面读 `background` 配 `foreground`；行体与动作轨读 `muted` 配 `muted-foreground`。
 4. Chart 轨道线是 SVG `stroke`，读 `border` 对比线，不引底色令牌。
 
 ## 禁用档
@@ -61,7 +61,7 @@
 ## 逐案取值
 
 1. 四案全部令牌的具体数值以各案 design.md 的 YAML 为唯一权威；`card` / `popover` / `input` / `ring` 是方案 `:root` 的别名槽，引用宿主令牌，不另设字面值。
-2. minimal 亮档 `muted` 200 档 92.2 / `background` 100 档 97.0 / `accent` 400 档 70.8；暗档 `muted` 950 档 14.5 / `background` 900 档 20.5 / `accent` 700 档 37.1。
+2. minimal 亮档 `muted` 200 档 92.2 / `background` 100 档 97.0 / `accent` 300 档 87（用户定 2026-12-05 从 400 档 70.8 提一档；对 muted 明度步 5.2 点，按新门槛 ≥5 过门禁；与 `disabled` 87 同值属预期，二者不同时出现）；暗档 `muted` 950 档 14.5 / `background` 900 档 20.5 / `accent` 700 档 37.1。
 3. flat-minimal、neo-brutalist、neon-gradient 的 `accent` / `accent-foreground` 取各自交互值，画布与品牌身份保持现案形态；neo-brutalist 的 `primary` 保留粉绿色身份。
 4. `[data-muted]` 梯仅 minimal 开：每档只重指向 `muted` / `muted-foreground`，不改 `background`；圆角是方案签名、不设运行期梯（`ui/schemes.md`「圆角」第 3 条），形态签名不随运行期梯变。
 5. 墨色与描边禁纯黑纯白（用户定 2026-12-04）：neo 日夜的 `foreground` / `border` / `muted-foreground` 与各配对前景答 `#0a0a0a` / `#fafafa` 近档（neutral-950 / neutral-50），夜画布同答 neutral-950；`--paper-*` 纸白墨黑同答近档。
@@ -70,4 +70,4 @@
 
 1. 令牌层：shadcn v4 词表 + 扩展族落位，旧 `hover` / `hover-fg` / `-fg` 后缀 / `danger` 全库零残留。
 2. 对比：四案 × 亮暗两档的 `muted` 对 `background` 可辨；`accent` 交互车道可辨；正文 4.5:1；门禁零警告。
-3. 观感：dev 站四案 × 亮暗 × 首页 / 文档页 / 示例墙逐页核对——两层底色一眼可分、控件靠描边分离、轨道镂空可辨、浮层与画布同色但能读出浮起。
+3. 观感：dev 站四案 × 亮暗 × 首页 / 文档页 / 示例墙逐页核对——两层底色一眼可分、控件靠描边分离、轨道 muted 可辨、浮层与画布同色但能读出浮起。

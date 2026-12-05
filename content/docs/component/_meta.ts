@@ -125,6 +125,13 @@ export default {
       zh: "折叠面板组",
     },
   },
+  "color-swatch": {
+    name: "ColorSwatch",
+    displayName: {
+      en: "Color Swatch",
+      zh: "色板选择器",
+    },
+  },
   combobox: {
     name: "Combobox",
     displayName: {
@@ -167,6 +174,13 @@ export default {
       zh: "对话框",
     },
   },
+  disclosure: {
+    name: "Disclosure",
+    displayName: {
+      en: "Disclosure",
+      zh: "披露件",
+    },
+  },
   donut: {
     name: "Donut",
     displayName: {
@@ -188,11 +202,11 @@ export default {
       zh: "下拉菜单",
     },
   },
-  "floating-toc": {
-    name: "Floating Toc",
+  filter: {
+    name: "Filter",
     displayName: {
-      en: "Floating Toc",
-      zh: "浮动目录",
+      en: "Filter",
+      zh: "筛选器",
     },
   },
   "filter-combobox": {
@@ -202,11 +216,11 @@ export default {
       zh: "组合筛选器",
     },
   },
-  filter: {
-    name: "Filter",
+  "floating-toc": {
+    name: "Floating Toc",
     displayName: {
-      en: "Filter",
-      zh: "筛选器",
+      en: "Floating Toc",
+      zh: "浮动目录",
     },
   },
   form: {
@@ -312,6 +326,13 @@ export default {
     displayName: {
       en: "Number Field",
       zh: "数字输入框",
+    },
+  },
+  "number-range-input": {
+    name: "Number Range Input",
+    displayName: {
+      en: "Number Range Input",
+      zh: "数值区间输入",
     },
   },
   pager: {
@@ -424,13 +445,6 @@ export default {
     displayName: {
       en: "Steps",
       zh: "步骤条",
-    },
-  },
-  "color-swatch": {
-    name: "ColorSwatch",
-    displayName: {
-      en: "Color Swatch",
-      zh: "色板选择器",
     },
   },
   "swipe-actions": {

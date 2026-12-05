@@ -49,8 +49,8 @@ description: 双面板穿梭框，通过复选框勾选在来源与目标列表�
 | `size`           | `"sm" \| "md" \| "lg" \| "xl" \| "2xl"`                                                                    | 最大宽度依次为 20、24、28、32、40rem，默认 `"2xl"`                               |
 | `style`          | `React.CSSProperties`                                                                          | 根元素内联样式                                                        |
 | `className`      | `string`                                                                      | 自定义类名，应用于根元素                                  |
-| `classNames`     | `{ panel?: string; header?: string; count?: string; body?: string; empty?: string; item?: CheckboxClassNames \| ((state: SlotState) => CheckboxClassNames); actions?: string; move?: SlotClassName }` | `item` 按条目的 `{ disabled }` 返回 Checkbox 槽位；`move` 按按钮的 `{ disabled }` 返回类串；其余槽为固定类名 |
-| `styles`        | `{ panel?: React.CSSProperties; header?: React.CSSProperties; body?: React.CSSProperties; item?: React.CSSProperties; actions?: React.CSSProperties }` | 各面板与操作按钮内联样式；没有 `root` 槽位 |
+| `classNames`     | `{ panel?: string; header?: string; head?: string; count?: string; body?: string; empty?: string; item?: CheckboxClassNames \| ((state: SlotState) => CheckboxClassNames); move?: SlotClassName }` | `head` 包住头行起端的标题与计数；`item` 按条目的 `{ disabled }` 返回 Checkbox 槽位；`move` 按按钮的 `{ disabled }` 返回类串；其余槽为固定类名 |
+| `styles`        | `{ panel?: React.CSSProperties; header?: React.CSSProperties; body?: React.CSSProperties; item?: React.CSSProperties }` | 各面板、头行、列表体与条目的内联样式；没有 `root` 槽位 |
 
 ### TransferItemConfig
 

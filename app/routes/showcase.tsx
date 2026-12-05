@@ -522,7 +522,7 @@ function TemplateScene({
 
   return (
     <div className="flex min-h-screen flex-col bg-muted text-muted-foreground">
-      <header className="sticky top-0 z-40 border-b text-muted-foreground">
+      <header className="sticky top-0 z-40 border-b bg-background text-foreground">
         <div className="mx-auto flex h-14 w-full max-w-320 items-center gap-2 px-4 md:px-6 lg:px-8">
           <Link
             to={homeHref}

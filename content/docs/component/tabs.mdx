@@ -23,6 +23,12 @@ Uncontrolled tabs driven by `options` (`value` / `label` / `content`).
   name="tabs-primary"
 />
 
+### Orientation
+
+`orientation` switches the tab strip layout and defaults to `horizontal` (the left cell uses this form); `vertical` stacks the triggers and content panels.
+
+<ComponentPreview name="tabs-orientation" />
+
 ### Disabled
 
 Each tab's `disabled` independently and natively disables its trigger, and the arrow keys skip it.
@@ -47,6 +53,7 @@ One shape at every width: when labels do not fit, the bar scrolls horizontally a
 | `defaultValue` | `string` | Initial active tab value (uncontrolled mode); falls back to the first option's value when omitted |
 | `value` | `string` | Active tab value (controlled mode) |
 | `onValueChange` | `(value: string) => void` | Callback when the active tab changes |
+| `variant` | `'line' \| 'primary'` | Trigger style, defaults to `'line'`: unselected items turn hover text and underline to `primary-hover`, selected items get `primary` text and underline; `primary` paints selected items with the `primary` pair, and unselected items take the `hover` tier on hover |
 | `orientation` | `'horizontal' \| 'vertical'` | Layout orientation, defaults to `'horizontal'` |
 | `unmountOnHide` | `boolean` | Unmount the panel while its tab is inactive; `false` keeps it mounted and hides it — use it for panels holding search, pagination or scroll state, defaults to `true` |
 | `panelClassName` | `string` | Class applied to every panel this component renders |

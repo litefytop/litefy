@@ -1,7 +1,6 @@
 :root {
   color-scheme: light;
   --litefy-scheme: "flat-minimal";
-
   --paper-surface: #fafafa;
   --paper-ink: #0a0a0a;
 
@@ -20,9 +19,7 @@
   --fill-success-hover: none;
   --fill-warning: none;
   --fill-warning-hover: none;
-
   --swipe-action-w: 4rem;
-
   --background: oklch(97.7% 0.009 236);
   --foreground: oklch(17.5% 0.032 243);
   --muted: oklch(95.1% 0.018 236);
@@ -40,18 +37,22 @@
   --popover-foreground: var(--foreground);
   --input: var(--border);
 
+  /* primary family answers the user-set 2026-12-05 trio: --primary is the
+     strong variant — the solid lane (bg-primary + text-primary-foreground)
+     and the brand text / marker / stroke colour; --primary-light is the
+     light variant — the fill lane (listbox selection wrap); the foreground
+     pairs with the strong block. */
   --primary: oklch(39.1% 0.09 240.876);
   --primary-foreground: oklch(99.2% 0.005 236);
   --primary-hover: oklch(37.9% 0.078 243.435);
+  --primary-light: oklch(85% 0.06 240.876);
   --ring: var(--primary);
-
   --focus-outline: 2px solid var(--primary);
   --focus-offset: 2px;
   --focus-outline-destructive: 2px solid var(--destructive-foreground);
   --focus-glow: none;
   --focus-glow-inset: none;
   --press-filter: brightness(0.95);
-
   --text-transform-label: none;
   --transition-frame-properties:
     color, background-color, border-color, outline-color, text-decoration-color, fill, stroke,
@@ -73,7 +74,6 @@
   --radius-field-inner: max(0px, calc(var(--radius-md) - var(--border-width-frame)));
   --stroke-cap: butt;
   --stroke-join: miter;
-
   --destructive-foreground: oklch(39.6% 0.141 25.723);
   --destructive: oklch(80.8% 0.114 19.571);
   --destructive-hover: oklch(88.5% 0.062 18.334);
@@ -86,14 +86,11 @@
   --warning-foreground: oklch(42.1% 0.095 57.708);
   --warning: oklch(90.5% 0.182 98.111);
   --warning-hover: oklch(94.5% 0.129 101.54);
-
   --text-destructive-independent: var(--destructive-foreground);
   --text-info-independent: var(--info-foreground);
   --text-success-independent: var(--success-foreground);
   --text-warning-independent: var(--warning-foreground);
-
   --pad-block: 3rem;
-
   --duration-sm: 120ms;
   --duration-md: 240ms;
   --duration-lg: 480ms;
@@ -120,7 +117,6 @@
 
 .dark {
   color-scheme: dark;
-
   --background: oklch(21.5% 0.04 243);
   --foreground: oklch(96% 0.012 236);
   --muted: oklch(16.5% 0.03 243);
@@ -131,43 +127,37 @@
   --accent-foreground: oklch(90.1% 0.058 230.902);
   --border: color-mix(in oklab, var(--foreground) 14%, transparent);
 
-  /* Dark-mode brand inversion (design.md Colors §4): deep sky on the navy canvas
-     drops under the 3:1 non-text floor, so the brand reads bright sky + dark ink. */
+  /* The soft primary trio is mode-constant (same answer as the semantic
+     tints); night only retargets the stroke roles at the tint. The solid
+     lane lifts to the lighter azure block so the strong voice stays visible
+     on the dark canvas. */
+  /* Night lifts the strong block to a lighter azure + deep ink and answers
+     the fill lane with a dark azure chip so bright text-primary stays
+     readable; stroke roles read the strong block. */
   --primary: oklch(68.5% 0.169 237.323);
   --primary-foreground: oklch(16.5% 0.03 243);
   --primary-hover: oklch(74.6% 0.16 232.661);
+  --primary-light: oklch(30% 0.059 237.323);
+  --ring: var(--primary);
+  --focus-outline: 2px solid var(--primary);
+  --shadow-checked: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
   --focus-outline-destructive: 2px solid var(--destructive);
-
   --text-destructive-independent: var(--destructive-hover);
   --text-info-independent: var(--info-hover);
   --text-success-independent: var(--success-hover);
   --text-warning-independent: var(--warning-hover);
 }
 
-/* Runtime brand ramp (blueprint rule 5). Tiers answer --primary /
-   --primary-hover only; --primary-foreground stays single-sourced above. Day: primary
-   reuses the minimal day stop, hover deepens by oklch L×0.82 (the 800 stops
-   fall short of the ≥0.06 deepening lane). Night: the minimal dark pair
-   verbatim — a lightening hover, same direction as this scheme's own default.
-   Every tier measured ≥4.5:1 with a ≥0.06 lane distance — see design.md for
-   the registered figures. */
-
-[data-brand="default"] {
-  --primary: oklch(39.1% 0.09 240.876);
-  --primary-hover: oklch(37.9% 0.078 243.435);
-  --accent: oklch(82.8% 0.09 240.876);
-}
-
-.dark [data-brand="default"],
-.dark[data-brand="default"] {
-  --primary: oklch(68.5% 0.169 237.323);
-  --primary-hover: oklch(74.6% 0.16 232.661);
-  --accent: oklch(37.9% 0.078 237.323);
-}
+/* Runtime brand ramp (blueprint rule 5). Tiers answer the same trio: each
+   hue answers the strong block (--primary / --primary-hover) and the light
+   wash (--primary-light); the foreground stays single-sourced above; the
+   hover lane (--accent) keeps its day/night answers. Every tier measured
+   ≥4.5:1 — see design.md for the registered figures. */
 
 [data-brand="amber"] {
   --primary: oklch(55.5% 0.163 48.998);
   --primary-hover: oklch(45.5% 0.163 48.998);
+  --primary-light: oklch(86% 0.09 49);
   --accent: oklch(82.8% 0.09 48.998);
 }
 
@@ -175,12 +165,17 @@
 .dark[data-brand="amber"] {
   --primary: oklch(76.9% 0.188 70.08);
   --primary-hover: oklch(82.8% 0.189 84.429);
+}
+
+.dark [data-brand="amber"],
+.dark[data-brand="amber"] {
   --accent: oklch(37.9% 0.078 70.08);
 }
 
 [data-brand="cyan"] {
   --primary: oklch(49.7% 0.105 223.128);
   --primary-hover: oklch(40.8% 0.105 223.128);
+  --primary-light: oklch(85% 0.055 223);
   --accent: oklch(82.8% 0.09 223.128);
 }
 
@@ -188,12 +183,17 @@
 .dark[data-brand="cyan"] {
   --primary: oklch(71.5% 0.143 215.221);
   --primary-hover: oklch(78.9% 0.154 211.53);
+}
+
+.dark [data-brand="cyan"],
+.dark[data-brand="cyan"] {
   --accent: oklch(37.9% 0.078 215.221);
 }
 
 [data-brand="emerald"] {
   --primary: oklch(50.8% 0.118 165.612);
   --primary-hover: oklch(41.7% 0.118 165.612);
+  --primary-light: oklch(85% 0.06 165.612);
   --accent: oklch(82.8% 0.09 165.612);
 }
 
@@ -201,12 +201,17 @@
 .dark[data-brand="emerald"] {
   --primary: oklch(76.5% 0.177 163.223);
   --primary-hover: oklch(84.5% 0.143 164.978);
+}
+
+.dark [data-brand="emerald"],
+.dark[data-brand="emerald"] {
   --accent: oklch(37.9% 0.078 163.223);
 }
 
 [data-brand="fuchsia"] {
   --primary: oklch(50.6% 0.253 323.949);
   --primary-hover: oklch(41.5% 0.253 323.949);
+  --primary-light: oklch(86% 0.085 323.949);
   --accent: oklch(82.8% 0.09 323.949);
 }
 
@@ -214,12 +219,17 @@
 .dark[data-brand="fuchsia"] {
   --primary: oklch(74% 0.238 322.16);
   --primary-hover: oklch(83.3% 0.145 321.434);
+}
+
+.dark [data-brand="fuchsia"],
+.dark[data-brand="fuchsia"] {
   --accent: oklch(37.9% 0.078 322.16);
 }
 
 [data-brand="indigo"] {
   --primary: oklch(45.8% 0.262 276.966);
   --primary-hover: oklch(37.6% 0.262 276.966);
+  --primary-light: oklch(85% 0.07 276.966);
   --accent: oklch(82.8% 0.09 276.966);
 }
 
@@ -227,12 +237,17 @@
 .dark[data-brand="indigo"] {
   --primary: oklch(78.5% 0.115 274.713);
   --primary-hover: oklch(87% 0.065 274.039);
+}
+
+.dark [data-brand="indigo"],
+.dark[data-brand="indigo"] {
   --accent: oklch(37.9% 0.078 274.713);
 }
 
 [data-brand="lime"] {
   --primary: oklch(53.2% 0.157 131.589);
   --primary-hover: oklch(43.6% 0.157 131.589);
+  --primary-light: oklch(86% 0.075 131.589);
   --accent: oklch(82.8% 0.09 131.589);
 }
 
@@ -240,12 +255,17 @@
 .dark[data-brand="lime"] {
   --primary: oklch(76.8% 0.233 130.85);
   --primary-hover: oklch(84.1% 0.238 128.85);
+}
+
+.dark [data-brand="lime"],
+.dark[data-brand="lime"] {
   --accent: oklch(37.9% 0.078 130.85);
 }
 
 [data-brand="orange"] {
   --primary: oklch(52% 0.222 41.116);
   --primary-hover: oklch(42.6% 0.222 41.116);
+  --primary-light: oklch(86% 0.09 41.116);
   --accent: oklch(82.8% 0.09 41.116);
 }
 
@@ -253,12 +273,17 @@
 .dark[data-brand="orange"] {
   --primary: oklch(70.5% 0.213 47.604);
   --primary-hover: oklch(75% 0.183 55.934);
+}
+
+.dark [data-brand="orange"],
+.dark[data-brand="orange"] {
   --accent: oklch(37.9% 0.078 47.604);
 }
 
 [data-brand="pink"] {
   --primary: oklch(52.5% 0.223 3.958);
   --primary-hover: oklch(43.1% 0.223 3.958);
+  --primary-light: oklch(86% 0.085 3.958);
   --accent: oklch(82.8% 0.09 3.958);
 }
 
@@ -266,12 +291,17 @@
 .dark[data-brand="pink"] {
   --primary: oklch(71.8% 0.202 349.761);
   --primary-hover: oklch(82.3% 0.12 346.018);
+}
+
+.dark [data-brand="pink"],
+.dark[data-brand="pink"] {
   --accent: oklch(37.9% 0.078 349.761);
 }
 
 [data-brand="purple"] {
   --primary: oklch(47.5% 0.288 302.321);
   --primary-hover: oklch(39% 0.288 302.321);
+  --primary-light: oklch(85% 0.085 302.321);
   --accent: oklch(82.8% 0.09 302.321);
 }
 
@@ -279,12 +309,17 @@
 .dark[data-brand="purple"] {
   --primary: oklch(71.4% 0.203 305.504);
   --primary-hover: oklch(82.7% 0.119 306.383);
+}
+
+.dark [data-brand="purple"],
+.dark[data-brand="purple"] {
   --accent: oklch(37.9% 0.078 305.504);
 }
 
 [data-brand="rose"] {
   --primary: oklch(51.4% 0.222 16.935);
   --primary-hover: oklch(42.2% 0.222 16.935);
+  --primary-light: oklch(86% 0.085 16.935);
   --accent: oklch(82.8% 0.09 16.935);
 }
 
@@ -292,12 +327,17 @@
 .dark[data-brand="rose"] {
   --primary: oklch(71.2% 0.194 13.428);
   --primary-hover: oklch(81% 0.117 11.638);
+}
+
+.dark [data-brand="rose"],
+.dark[data-brand="rose"] {
   --accent: oklch(37.9% 0.078 13.428);
 }
 
 [data-brand="sky"] {
   --primary: oklch(48.8% 0.134 242.749);
   --primary-hover: oklch(40% 0.134 242.749);
+  --primary-light: oklch(85% 0.06 242.749);
   --accent: oklch(82.8% 0.09 242.749);
 }
 
@@ -305,12 +345,17 @@
 .dark[data-brand="sky"] {
   --primary: oklch(74.6% 0.16 232.661);
   --primary-hover: oklch(82.8% 0.111 230.318);
+}
+
+.dark [data-brand="sky"],
+.dark[data-brand="sky"] {
   --accent: oklch(37.9% 0.078 232.661);
 }
 
 [data-brand="teal"] {
   --primary: oklch(51.1% 0.096 186.391);
   --primary-hover: oklch(41.9% 0.096 186.391);
+  --primary-light: oklch(85% 0.045 186.391);
   --accent: oklch(82.8% 0.09 186.391);
 }
 
@@ -318,12 +363,17 @@
 .dark[data-brand="teal"] {
   --primary: oklch(70.4% 0.14 182.503);
   --primary-hover: oklch(77.7% 0.152 181.912);
+}
+
+.dark [data-brand="teal"],
+.dark[data-brand="teal"] {
   --accent: oklch(37.9% 0.078 182.503);
 }
 
 [data-brand="violet"] {
   --primary: oklch(54.1% 0.281 293.009);
   --primary-hover: oklch(44.4% 0.281 293.009);
+  --primary-light: oklch(86% 0.085 293.009);
   --accent: oklch(82.8% 0.09 293.009);
 }
 
@@ -331,6 +381,10 @@
 .dark[data-brand="violet"] {
   --primary: oklch(70.2% 0.183 293.541);
   --primary-hover: oklch(81.1% 0.111 293.571);
+}
+
+.dark [data-brand="violet"],
+.dark[data-brand="violet"] {
   --accent: oklch(37.9% 0.078 293.541);
 }
 
@@ -344,7 +398,6 @@
   --shadow-base: none;
   --shadow-elevated: none;
   --shadow-hint: none;
-
   --radius-*: initial;
   --radius: 0px;
   --radius-xs: 0px;
@@ -357,52 +410,41 @@
   --radius-4xl: 0px;
   --radius-pill: 0px;
   --radius-disc: 0px;
-
   --font-sans: Inter, system-ui, sans-serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
     monospace;
-
   --text-h1: 1.75rem;
   --text-h2: 1.375rem;
   --text-h3: 1.25rem;
   --text-h4: 1.125rem;
   --text-h5: 1.0625rem;
   --text-h6: 1rem;
-
   --text-table-code: 0.8125rem;
   --text-headline: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
   --text-kicker: 1.625rem;
   --text-overline: 0.75rem;
-
   --tracking-tight: -0.01em;
   --tracking-headline: -0.015em;
   --tracking-overline: 0.1em;
-
   --spacing: 0.25rem;
   --leading-head: 1.4;
   --leading-body: 1.7;
   --leading-headline: 1.15;
-
   --padding-tight: calc((var(--height-control) - 1.2rem) / 2);
   --padding-snug: calc((var(--height-control) - 1.25rem) / 2);
   --padding-loose: calc((var(--height-control) - 1.625rem) / 2);
   --padding-panel: 1.5rem;
-
   --height-control: 2.75rem;
   --height-field: 2.75rem;
-
   --min-width-control: var(--height-control);
   --width-control: var(--height-control);
   --size-control: var(--height-control);
-
   --transition-duration-sm: var(--duration-sm);
   --transition-duration-md: var(--duration-md);
   --transition-duration-lg: var(--duration-lg);
-
   --default-transition-duration: 120ms;
   --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-
   --border-width-control: 1px;
   --border-width-hair: 1px;
   --border-width-frame: 1px;

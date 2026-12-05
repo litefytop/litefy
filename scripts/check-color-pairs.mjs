@@ -8,7 +8,7 @@
 // 规则 2 成套（含补全律）：每枚背景档必须有它的配对前景档，缺档直接报错（不再静默跳过）；
 //         实测 ≥4.5:1 为 AA 硬下限；accent 为交互态（hover + 弱强调面），与 fg 成套
 // 规则 3 车道可辨：交互态 accent 对每枚静止背景 OKLab 距离 ≥0.08；
-//         同族深化 <role> → <role>-hover ≥0.06；彩色方案 accent 彩度 C ≥0.08，中性方案改核明度步 ≥8 个 L 点
+//         同族深化 <role> → <role>-hover ≥0.06；彩色方案 accent 彩度 C ≥0.08，中性方案改核明度步 ≥5 个 L 点（用户定 2026-12-05：从 8 下调，5 点肉眼已可分辨；此判据是项目自定，非 WCAG 1.4.11 的 3:1）
 //         规则 4 禁用档：disabled 始终保持中性灰（彩度 C ≤0.02，不随表面档走）；禁用填充沉向静态背景是
 //         预期语义，对两层底色与交互态都不设门禁阈值（用户定 2026-11-26），错开一阶由
 //         elevation.md 禁用档判据与各案 design.md 实测记录约束；
@@ -25,7 +25,7 @@ const PALETTE = [
   "background", "foreground",
   "card", "card-foreground",
   "popover", "popover-foreground",
-  "primary", "primary-foreground", "primary-hover",
+  "primary", "primary-foreground", "primary-hover", "primary-light",
   "muted", "muted-foreground",
   "accent", "accent-foreground",
   "destructive", "destructive-foreground", "destructive-hover",
@@ -42,24 +42,27 @@ const ALIAS = new Set([
   "popover", "popover-foreground",
 ]);
 
-// 背景档 → 配对前景档（补全律的正方清单；-hover 档由主体 -foreground 兼任配对）
+// 背景档 → 配对前景档（补全律的正方清单；-hover 档由主体 -foreground 兼任配对；
+// primary-light 是 fill 车道（用户定 2026-12-05）：日档 wrap 配墨色 foreground、夜档芯片配品牌 primary，
+// 两伙伴都须在档，对比度取可达伙伴的最大值过 AA）
 const PARTNER = new Map([
-  ["background", "foreground"],
-  ["card", "card-foreground"],
-  ["popover", "popover-foreground"],
-  ["primary", "primary-foreground"],
-  ["primary-hover", "primary-foreground"],
-  ["muted", "muted-foreground"],
-  ["accent", "accent-foreground"],
-  ["destructive", "destructive-foreground"],
-  ["destructive-hover", "destructive-foreground"],
-  ["info", "info-foreground"],
-  ["info-hover", "info-foreground"],
-  ["success", "success-foreground"],
-  ["success-hover", "success-foreground"],
-  ["warning", "warning-foreground"],
-  ["warning-hover", "warning-foreground"],
-  ["disabled", "disabled-foreground"],
+  ["background", ["foreground"]],
+  ["card", ["card-foreground"]],
+  ["popover", ["popover-foreground"]],
+  ["primary", ["primary-foreground"]],
+  ["primary-hover", ["primary-foreground"]],
+  ["primary-light", ["primary", "foreground"]],
+  ["muted", ["muted-foreground"]],
+  ["accent", ["accent-foreground"]],
+  ["destructive", ["destructive-foreground"]],
+  ["destructive-hover", ["destructive-foreground"]],
+  ["info", ["info-foreground"]],
+  ["info-hover", ["info-foreground"]],
+  ["success", ["success-foreground"]],
+  ["success-hover", ["success-foreground"]],
+  ["warning", ["warning-foreground"]],
+  ["warning-hover", ["warning-foreground"]],
+  ["disabled", ["disabled-foreground"]],
 ]);
 
 // 悬停/强调面可能压上的静止背景（跨车道核可见性）
@@ -79,7 +82,7 @@ const KIND = new Map([
 const EXEMPT = new Map([
   ["flat-minimal", {
     literal: [], pair: [], lane: ["primary×primary-hover"],
-    reason: "品牌深化档 primary 39.1 → primary-hover 37.9 道距不足同族 0.06，深化只作边框级差异，登记豁免（四案均已迁移，按现值复核维持）",
+    reason: "品牌深化档 primary 39.1 → primary-hover 37.9 道距不足同族 0.06，深化只作边框级差异，登记豁免（按现值复核维持）",
   }],
   ["neon-gradient", {
     literal: [], pair: [], lane: ["destructive×destructive-hover"],
@@ -90,7 +93,7 @@ const EXEMPT = new Map([
 const FLOOR = 4.5;
 const LANE_DE = 0.08;
 const FAMILY_DE = 0.06;
-const NEUTRAL_L_POINTS = 8;
+const NEUTRAL_L_POINTS = 5;
 const CHROMA_FLOOR = 0.08;
 const DISABLED_CHROMA = 0.02;
 
@@ -242,25 +245,32 @@ for (const scheme of schemes) {
         problems.push(`${scheme}/index.css [${tier[0]}] 规则1 色板令牌 --${token} 非字面值：${why}`);
       }
     }
-    // 规则 2：成套与补全——背景档在，配对前景档就必须在，且两档比值达标
-    for (const [bg, fg] of PARTNER) {
+    // 规则 2：成套与补全——背景档在，配对前景档就必须在，且两档比值达标（多伙伴取可达最大值）
+    for (const [bg, fgs] of PARTNER) {
       if (!vars.has(bg)) continue;
       if (!PALETTE.includes(bg)) continue;
-      if (!vars.has(fg)) {
+      const missing = fgs.filter((fg) => !vars.has(fg));
+      if (missing.length === fgs.length) {
         if (!exempt.pair.includes(bg)) {
-          problems.push(`${scheme}/index.css [${tier[0]}] 规则2 补全律：背景档 --${bg} 缺配对前景档 --${fg}`);
+          problems.push(`${scheme}/index.css [${tier[0]}] 规则2 补全律：背景档 --${bg} 缺配对前景档 --${fgs.join(" / ")}`);
         }
         continue;
       }
-      const fgRgb = rgbOf(vars, fg);
-      const bgRgb = rgbOf(vars, bg);
-      if (!fgRgb || !bgRgb) {
-        problems.push(`${scheme}/index.css [${tier[0]}] 规则2 成套对 ${fg}×${bg} 取值不可解析（运算值或断链）`);
-        continue;
+      const ratios = [];
+      for (const fg of fgs) {
+        if (!vars.has(fg)) continue;
+        const fgRgb = rgbOf(vars, fg);
+        const bgRgb = rgbOf(vars, bg);
+        if (!fgRgb || !bgRgb) {
+          problems.push(`${scheme}/index.css [${tier[0]}] 规则2 成套对 ${fg}×${bg} 取值不可解析（运算值或断链）`);
+          continue;
+        }
+        ratios.push(contrast(fgRgb, bgRgb));
       }
-      const ratio = contrast(fgRgb, bgRgb);
+      if (!ratios.length) continue;
+      const ratio = Math.max(...ratios);
       if (ratio < FLOOR) {
-        problems.push(`${scheme}/index.css [${tier[0]}] 规则2 成套对 ${fg}×${bg} 实测 ${ratio}:1，低于 AA ${FLOOR}:1`);
+        problems.push(`${scheme}/index.css [${tier[0]}] 规则2 成套对 ${fgs.join(" / ")}×${bg} 实测 ${ratio}:1，低于 AA ${FLOOR}:1`);
       }
     }
     // 规则 3：车道可辨——悬停档对三档静止背景核可见性

@@ -2,8 +2,8 @@
 import type { TransferProps } from "@/ui";
 import type { ReactNode } from "react";
 import { cn, mergeSlots, mergeStateSlots, type SlotState } from "../utils/cn";
-import { checkboxClasses } from "./checkbox";
 import { buttonVariants } from "./button";
+import { checkboxClasses } from "./checkbox";
 
 
 const transferSizeClasses = {
@@ -16,20 +16,21 @@ const transferSizeClasses = {
 
 const rootClasses = "flex w-full min-w-0 items-center gap-x-3";
 
-const titleClasses = "truncate";
+const headClasses = "flex min-w-0 items-baseline gap-x-1.5";
+const titleClasses = "min-w-0 truncate";
 
-const moveClasses = cn(buttonVariants.outline, "pure-icon");
-const moveDisabledClasses = cn(buttonVariants.disabled, "pure-icon");
+const moveClasses = ({ disabled }: SlotState) =>
+  cn(disabled ? buttonVariants.disabledText : buttonVariants.text, "pure-icon");
 
 const partClasses = {
   panel: "flex min-w-0 flex-1 flex-col rounded-lg border-frame border-border shadow-surface",
   header:
     "flex items-center justify-between gap-x-3 border-b-frame border-border px-3 py-2 text-sm control-label leading-body text-foreground",
-  count: "text-xs leading-none font-field text-foreground",
+  head: headClasses,
+  count: "shrink-0 text-xs leading-none font-field text-foreground",
   body: "flex h-64 flex-col overflow-auto p-1",
   empty: "m-0 px-3 py-2 text-sm leading-body text-foreground",
-  actions: "flex flex-col items-center gap-x-2",
-  move: ({ disabled }: SlotState) => disabled ? moveDisabledClasses : moveClasses,
+  move: moveClasses,
 };
 
 const wrapTitle = (text: ReactNode | undefined, fallback: string): ReactNode =>

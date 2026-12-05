@@ -5,7 +5,7 @@ import { Card } from "@/ui/skins";
 
 export default function Demo() {
   return (
-    <Watermark className="w-full" text="litefy">
+    <Watermark className="max-w-[28rem]" text="litefy">
       <Card>
         <h3>Quarterly Report</h3>
         <p>

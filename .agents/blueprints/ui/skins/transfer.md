@@ -1,7 +1,7 @@
 # Transfer 皮肤（app/ui/skins/transfer.tsx）
 
-1. 根：`flex w-full min-w-0 max-w-[40rem] items-center gap-x-3`，`size` 可选 `sm` 20rem / `md` 24rem / `lg` 28rem / `xl` 32rem / `2xl` 40rem（默认）；左右两栏 + 中列动作，窄容器由面板 `min-w-0` 收缩。
-2. 面板：纵向弹列 `rounded-lg` + `border-frame` 描边 + 底色方案自答 + `shadow-surface` 浮起；头行两端对齐 + `border-b-frame` 下分隔——标题由骨架直渲、皮肤包进自有 span 承担截断（`truncate`，字号字重走头行），缺省 `Source` / `Target` 由皮肤提供；计数 `text-xs` + `foreground`；体 `h-64` 滚动 + `p-1`；空态 `foreground`。
+1. 根：`flex w-full min-w-0 max-w-[40rem] items-center gap-x-3`，`size` 可选 `sm` 20rem / `md` 24rem / `lg` 28rem / `xl` 32rem / `2xl` 40rem（默认）；左右两栏直接相邻，无中列动作（用户定 2026-12-05，省横向空间），窄容器由面板 `min-w-0` 收缩。
+2. 面板：纵向弹列 `rounded-lg` + `border-frame` 描边 + 底色方案自答 + `shadow-surface` 浮起；头行两端对齐 + `border-b-frame` 下分隔——左侧 `head` 容器 `flex min-w-0 items-baseline gap-x-1.5` 内标题紧跟计数：标题由骨架直渲、皮肤包进自有 span 承担截断（`truncate`，字号字重走头行），缺省 `Source` / `Target` 由皮肤提供；计数 `text-xs` + `foreground` + `shrink-0`；右端移动钮占 header 尾部（当前列无勾选时禁用）；体 `h-64` 滚动 + `p-1`；空态 `foreground`。
 3. 行：headless 渲染的 Checkbox——皮肤经 `item` 通道中继 Checkbox 零件并叠行 delta（`w-full` + `rounded-sm` + `px-3 py-2` + accent 悬停态悬停（并写它的配对前景 `accent-foreground`））；悬停染色落在 label 行盒上，框不吃行悬停。
-4. 移动钮：outline 按钮直叠 `move` 槽，纯图标态（骨架发 `data-pure-icon`）方型与零内距由 `pure-icon` utility 作答 ，不另覆盖按钮文字色；骨架 `showMoveLabels` 开启时移动钮渲图标 + 可见文字（children 非空，纯图标态自动退出）；压平由按钮类自带，皮肤不重复声明；动作列纵排 `gap-2`。
+4. 移动钮：text 按钮直叠 `move` 槽（用户定 2026-12-05：原 outline 改 text），收进各面板 header 右端（源面板右移、目标面板左移）；皮肤 `move` 槽按 `disabled` 自答完整按钮外观——可用 `cn(buttonVariants.text, "pure-icon")`（`cursor-pointer` + `text-foreground` + hover 下划线），禁用 `cn(buttonVariants.disabledText, "pure-icon")`（`cursor-not-allowed` + `text-disabled-foreground`，仅前景变淡）。**不用 `data-variant` / `pickVariant` 通道**（用户定 2026-12-05 纠正）：transfer 骨架导入的是 headless `Button`（`@/ui/components/button.tsx`），它不消费 `data-variant`、也不跑 skins 层 `pickVariant`；皮肤若只答 `pure-icon` 会把按钮外观与光标全丢（实测 computed cursor 为 `default`）。骨架仍传 `data-variant="text"` 作语义标记，但样式通道在皮肤槽。纯图标态（骨架发 `data-pure-icon`）方型与零内距由 `pure-icon` utility 作答；骨架 `showMoveLabels` 开启时移动钮渲图标 + 可见文字（children 非空，纯图标态自动退出），头行文字档随之变宽、标题保留截断。
 5. 专属令牌：无。

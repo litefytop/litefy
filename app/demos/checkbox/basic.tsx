@@ -1,5 +1,15 @@
-import { Checkbox } from "@/ui/skins";
+import { CheckboxGroup } from "@/ui/skins";
 
 export default function Demo() {
-  return <Checkbox defaultChecked>Accept terms</Checkbox>;
+  return (
+    <CheckboxGroup
+      label="Colors"
+      defaultValue={["emerald"]}
+      options={[
+        { label: "Emerald", value: "emerald" },
+        { label: "Cyan", value: "cyan" },
+        { label: "Indigo", value: "indigo" },
+      ]}
+    />
+  );
 }

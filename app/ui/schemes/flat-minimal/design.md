@@ -15,6 +15,7 @@ colors:
   primary: 'oklch(39.1% 0.09 240.876)'
   primary-foreground: 'oklch(99.2% 0.005 236)'
   primary-hover: 'oklch(37.9% 0.078 243.435)'
+  primary-light: 'oklch(85% 0.06 240.876)'
   destructive-foreground: 'oklch(39.6% 0.141 25.723)'
   destructive: 'oklch(80.8% 0.114 19.571)'
   destructive-hover: 'oklch(88.5% 0.062 18.334)'
@@ -39,6 +40,7 @@ colors:
   dark-primary: 'oklch(68.5% 0.169 237.323)'
   dark-primary-foreground: 'oklch(16.5% 0.03 243)'
   dark-primary-hover: 'oklch(74.6% 0.16 232.661)'
+  dark-primary-light: 'oklch(30% 0.059 237.323)'
 typography:
   sans:
     fontFamily: 'Inter, system-ui, sans-serif'
@@ -152,16 +154,16 @@ components:
 
 1. 整体观感：冷白画布、浅天蓝表面、深天蓝品牌色、1px 发丝边界、全直角、零阴影、充裕留白。识别点七条：**冷调蓝系、发丝边界、全直角、零阴影、边界建层级、颜色带语义、克制**。
 2. 设计意图：为企业后台与信息密集应用设计——信息密度高、状态必须一眼分明、操作不容歧义。层级由边界线、两层底色与留白建立，禁止靠阴影、透明度或调淡文字表达；颜色永远携带含义，说不出某块颜色标的是哪种状态或动作，它就不该出现。
-3. 运行期换色：开 `[data-brand]` 梯（用户定 2026-11-26，原「固定色不设梯」作废；蓝图 `ui/schemes.md`「运行期梯与 RampSync」第 2 条）——品牌三件里 ramp 只重答 `--primary` / `--primary-hover`，`--primary-foreground` 由 `:root` / `.dark` 单源作答；画布与表面保持冷灰蓝身份色，不设 `[data-surface]`，亮暗两档镜像同一套语义。梯档 14 档（default + 13 色相），值住 `index.css` 的 ramp 块：日档 `--primary` 复用 minimal 日档同名值（深色阶，白字），`--primary-hover` 按 oklch L×0.82 深化派生；夜档复用 minimal 夜档同名值原对（提亮方向与本案默认 sky-500 → sky-400 一致），default 档与 `:root` / `.dark` 同值。悬停车道随品牌同色相派生（用户定 2026-11-26）：每档加答 `--accent`，日档 `oklch(82.8% 0.09 <该档日 primary 色相>)`、夜档 `oklch(37.9% 0.078 <该档夜 primary 色相>)`——L/C 锚定原固定字面只换色相，default 档字面 224 / 243.435 随之退役（归入 240.876 / 237.323）；`--accent-foreground` 同 `--primary-foreground` 单源由 `:root` / `.dark` 作答不随档变。成套实测（临时脚本逐档核算，实测值）：日档白字对静置与 `-hover` 两档最低 4.85 / 7.29，夜档深字最低 6.65 / 8.09，同族道距最低 0.061；派生 hover 对 `accent-foreground` 日档 7.84–8.46、夜档 7.27–7.89，全档 PASS（temp/flat-hover-derive.mjs）。
+3. 运行期换色：开 `[data-brand]` 梯（用户定 2026-11-26；2026-12-05 随 primary 三令牌方案整梯重写）——每档自答 `--primary`（该色相 500 深档，solid 方案）、`--primary-hover`（同源深化）、`--primary-light`（该色相浅 wash，fill 方案），昼夜异答，`-foreground` 全局作答不随档变；13 色相档值住 `index.css` 的 ramp 块，`default` 档并入 `:root` 基答（独立块撤销）。悬停车道随品牌同色相派生（用户定 2026-11-26）：每档加答 `--accent`，日档 `oklch(82.8% 0.09 <该档色相>)`、夜档 `oklch(37.9% 0.078 <该档色相>)`——L/C 锚定只换色相；`--accent-foreground` 单源由 `:root` / `.dark` 作答不随档变。成对达标由 `scripts/check-color-pairs.mjs` 全档核算。
 4. 权威分工：文件头 YAML 块是 token **数值的唯一权威**；本方案 `index.css` 的 `@theme` 是其实现，两边逐档对齐，不一致以 YAML 为准并报告冲突。组件槽位与角色档位归 `.agents/blueprints/ui/skins/<name>.md`；通用外观律归 delivery 技能；无障碍下限归 ui-rules 技能——本文件只答方案数值与方案语言边界。
 5. 冲突裁决：用户明确要求 > 本规范 > 模型自己的品味；用户要求违反硬性禁令时，先说明并给出合规替代，再按用户最终决定执行。代码审计只记录问题、不自动修复，等待指令处理。
 
 ## Colors
 
 1. 常驻底色只有两枚：`muted` 是基底与局部容器，`background` 是阅读画布。页面根容器固定 `muted`；topbar / sidebar / footer 不设背景色、继承根层；main / hero 显式 `background`。dialog / popover 面板统一 `background`，靠遮罩或阴影分层。
-2. `accent` / `accent-foreground` 只作 hover 交互态，不做静态区块背景；骨架屏、聊天气泡、代码片等静态块读 `muted`。`primary` / `primary-foreground` / `primary-hover` 只给选中态、主按钮、CTA 与高亮文字。
+2. `accent` / `accent-foreground` 只作 hover 交互态，不做静态区块背景；骨架屏、聊天气泡、代码片等静态块读 `muted`。`primary` / `primary-foreground` / `primary-hover` / `primary-light` 四件按用户定 2026-12-05 三令牌方案作答：`primary` 强色变体走 solid 方案（控件激活面 `bg-primary` + `text-primary-foreground`：主按钮 / Segment / Toggle / Tabs primary 变体 / checked 态 / 日历选中日），并承担品牌文字（toc / tree 激活行、tabs line 变体、当前页 / 内链 / 勾选标）与行首 marker / 进度开关滑块填充 / 时间线圆点等图标级强指示；`primary-light` 浅色变体走 fill 方案（listbox 族选中包裹 `bg-primary-light`，亮档浅 wash、暗档暗芯片）；`primary-hover` 同源深化档；`primary-foreground` 强色块配对前景。焦点描边、ring 与 shadow-checked 等笔画角色读 `primary` 强色档，亮暗档画布可读；`primary` 稀缺使用，不做大面积常驻区块背景。
 3. 轨道与进度槽镂空透出底层 `muted`，靠 `border` 对比线识别；不要求 `background` 与 `muted` 达 3:1。控件静置面与画布同色，靠 `border` 与 focus ring 分离。
-4. 四案 `muted` 运行期梯全开（`data-muted`）；`primary` 品牌梯保持现案（`data-brand`）。禁用档固定中性灰，不随身份色移动；状态四族与 `-fg` 配对不变。`destructive` 词形保留，不引入 `card` / `popover`；`secondary` 不设（用户定 2026-12-04：非主按钮走 outline 变体）。
+4. 四案 `muted` 运行期梯全开（`data-muted`）；`primary` 品牌梯（`data-brand`）随 2026-12-05 三令牌方案整梯自答 `--primary` / `--primary-hover` / `--primary-light` 三件。禁用档固定中性灰，不随身份色移动；状态四族与 `-fg` 配对不变。`destructive` 词形保留，不引入 `card` / `popover`；`secondary` 不设（用户定 2026-12-04：非主按钮走 outline 变体）。
 5. 色板数值的唯一权威是文件头 YAML；下表数值来自本方案 `index.css` 的 `:root` / `.dark`，两处已对齐。渐变只由 `--fill-*` 附加通道提供，基础令牌保持纯色。
 
 ## Typography
@@ -201,7 +203,7 @@ components:
 2. 层级三车道，只靠它们建立：**边界线**（1px `border`，control / hair / frame 同值 1px）、**两层底色**（`muted` 基底与局部容器、`background` 阅读画布，逐案数值见 YAML 与 `ui/schemes/elevation.md`）、**留白**。禁止用阴影或透明度补深度。
 3. 浮层（Dialog / Drawer / Menu / Popover / Tooltip / 命令面板）一律带框：`border-frame` 描边 + `accent` 背景，无阴影派不出现；轻提示（Tooltip / Toast）同样只有描边（`shadow-hint` 答 `none`），Toast 卡面为语义浅底（状态块规则）。
 4. 无边框宿主上的操作控件必须自带边界：控件默认形态「填充或文字 + 1px 边框」，承重面不裸放。容器自带边界宿主复位；业务侧出口 `data-border="none | solid"`。
-5. 焦点（机制值，`index.css` 的 `--focus-*`）：2px `primary` 实线 outline、offset 2px、无阴影 glow；invalid / destructive 在亮档转 `destructive-foreground`、暗档转 `destructive`，保持同形。方案不设全局 `:focus-visible` 兜底——每个可聚焦件由皮肤显式挂 `focus-visible:focus-ring`（destructive 挂 `focus-ring-destructive`），内层件不挂即无环；环是方案层机制，皮肤只挂角色类、不自绘样式。焦点环禁止消失，允许换形态，不得只去掉 outline 而不给替代。
+5. 焦点（机制值，`index.css` 的 `--focus-*`）：2px 实线 outline、offset 2px、无阴影 glow，昼夜同读 `primary` 强色档（亮暗档画布可读）；invalid / destructive 在亮档转 `destructive-foreground`、暗档转 `destructive`，保持同形。方案不设全局 `:focus-visible` 兜底——每个可聚焦件由皮肤显式挂 `focus-visible:focus-ring`（destructive 挂 `focus-ring-destructive`），内层件不挂即无环；环是方案层机制，皮肤只挂角色类、不自绘样式。焦点环禁止消失，允许换形态，不得只去掉 outline 而不给替代。
 6. 滚动条：全方案统一 6px 常显经典滚动条——`::-webkit-scrollbar` 定宽、thumb 答 `var(--border)`、track 与 corner 透明、箭头按钮隐藏；Firefox 车道（`@-moz-document`）标准属性答 `thin` + `var(--border)`。标准属性不得出现在 Chromium——非初始值会丢弃 webkit 定档、退化为覆盖式滚动条自动隐藏；组件层一律不设 scrollbar 样式。
 
 ## Motion

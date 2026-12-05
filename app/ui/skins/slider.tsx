@@ -55,9 +55,9 @@ const valueClasses = cn(valueLayoutClasses, "text-foreground");
 const valueDisabledClasses = cn(valueLayoutClasses, "text-disabled-foreground");
 
 const trackBaseClasses = "relative touch-none select-none";
-const trackDefaultHorizontalClasses = cn(trackBaseClasses, "rounded-pill bg-border h-1 w-112 grow min-w-0 max-w-112");
+const trackDefaultHorizontalClasses = cn(trackBaseClasses, "rounded-pill bg-muted h-1 w-112 grow min-w-0 max-w-112");
 const trackDefaultHorizontalDisabledClasses = cn(trackBaseClasses, "rounded-pill bg-disabled h-1 w-112 grow min-w-0 max-w-112");
-const trackDefaultVerticalClasses = cn(trackBaseClasses, "rounded-pill bg-border w-1 h-64 shrink-0");
+const trackDefaultVerticalClasses = cn(trackBaseClasses, "rounded-pill bg-muted w-1 h-64 shrink-0");
 const trackDefaultVerticalDisabledClasses = cn(trackBaseClasses, "rounded-pill bg-disabled w-1 h-64 shrink-0");
 const trackCellFaceClasses = "rounded-sm border-frame border-border shadow-frame overflow-hidden";
 const trackCellHorizontalClasses = cn(trackBaseClasses, trackCellFaceClasses, "focus-within:focus-ring bg-muted text-muted-foreground h-control w-full min-w-0 max-w-112");

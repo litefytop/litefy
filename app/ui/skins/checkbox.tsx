@@ -17,7 +17,7 @@ const indicatorBaseClasses =
   "text-foreground motion-frame";
 const indicatorClasses = cn(
   indicatorBaseClasses,
-  "data-selected:border-0 data-selected:bg-primary-solid data-selected:text-primary-foreground data-selected:shadow-checked",
+  "data-selected:border-0 data-selected:bg-primary data-selected:text-primary-foreground data-selected:shadow-checked",
   "has-[:focus-visible]:focus-ring",
 );
 

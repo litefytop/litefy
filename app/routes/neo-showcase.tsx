@@ -429,7 +429,7 @@ export default function NeoShowcasePage() {
   const t = COPY[lang === "zh" ? "zh" : "en"];
   return (
     <SiteSkinProvider skin={siteSkin}>
-      <div className="bg-muted font-sans text-muted-foreground antialiased">
+      <div className="bg-muted text-muted-foreground antialiased">
         <SiteHeader t={t} lang={lang === "zh" ? "zh" : "en"} />
         <main className="bg-background text-foreground">
           <Hero t={t} lang={lang === "zh" ? "zh" : "en"} />
@@ -458,7 +458,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
     navigate(`${location.pathname.replace(/^\/neo\/(en|zh)/u, `/neo/${otherLang}`)}${location.hash}${location.search}`);
   };
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b-4 border-border">
+    <header className="fixed inset-x-0 top-0 z-50 border-b-4 border-border bg-background">
       <div className="mx-auto flex h-14 max-w-288 items-center gap-1 px-2 md:h-16 md:gap-2 md:px-4">
         <Link
           to={`/neo/${lang}`}
@@ -474,8 +474,14 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
           </span>
         </Link>
         <NavBar
-          className="neo-nav-fit gap-0 divide-x-2 divide-border border-2 border-border"
+          className="neo-nav-fit gap-0 border-2 border-border [&>*:not(:first-child)]:border-s-2 [&>*:not(:first-child)]:border-border"
           styles={{ root: { gap: 0 } }}
+          classNames={{
+            more:
+              "h-auto gap-x-1 px-2 py-1 text-xs! font-sans! font-black! tracking-widest! " +
+              "hover:no-underline hover:bg-foreground hover:text-background",
+            chevron: "size-3.5",
+          }}
           items={NAV_ANCHORS.map((id, i) => ({ id, label: t.nav[i] }))}
           getKey={(item) => item.id}
           more={t.navMore}

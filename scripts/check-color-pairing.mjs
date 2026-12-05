@@ -14,28 +14,30 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const APP = join(ROOT, "app");
 
-// 背景角色 → 配对前景（与 check-color-pairs.mjs 的 PARTNER 同源，-hover 档共用本族 -foreground）
+// 背景角色 → 配对前景（与 check-color-pairs.mjs 的 PARTNER 同源，-hover 档共用本族 -foreground；
+// primary-light 是 fill 车道（用户定 2026-12-05）：日档 wrap 配墨色 foreground、夜档芯片配品牌 primary，两伙伴均合法）
 const PARTNER = new Map([
-  ["background", "foreground"],
-  ["card", "card-foreground"],
-  ["popover", "popover-foreground"],
-  ["primary", "primary-foreground"],
-  ["primary-hover", "primary-foreground"],
-  ["muted", "muted-foreground"],
-  ["accent", "accent-foreground"],
-  ["disabled", "disabled-foreground"],
-  ["destructive", "destructive-foreground"],
-  ["destructive-hover", "destructive-foreground"],
-  ["info", "info-foreground"],
-  ["info-hover", "info-foreground"],
-  ["success", "success-foreground"],
-  ["success-hover", "success-foreground"],
-  ["warning", "warning-foreground"],
-  ["warning-hover", "warning-foreground"],
+  ["background", ["foreground"]],
+  ["card", ["card-foreground"]],
+  ["popover", ["popover-foreground"]],
+  ["primary", ["primary-foreground"]],
+  ["primary-hover", ["primary-foreground"]],
+  ["primary-light", ["primary", "foreground"]],
+  ["muted", ["muted-foreground"]],
+  ["accent", ["accent-foreground"]],
+  ["disabled", ["disabled-foreground"]],
+  ["destructive", ["destructive-foreground"]],
+  ["destructive-hover", ["destructive-foreground"]],
+  ["info", ["info-foreground"]],
+  ["info-hover", ["info-foreground"]],
+  ["success", ["success-foreground"]],
+  ["success-hover", ["success-foreground"]],
+  ["warning", ["warning-foreground"]],
+  ["warning-hover", ["warning-foreground"]],
 ]);
 
 const TEXT_COLOR = new Set([
-  ...new Set(PARTNER.values()),
+  ...new Set([...PARTNER.values()].flat()),
   "foreground", "inherit", "current", "transparent",
   "destructive-independent", "info-independent", "success-independent", "warning-independent",
 ]);
@@ -104,8 +106,8 @@ for (const file of walk(APP)) {
         const expect = PARTNER.get(bg.role);
         // 独立语义前景是机制别名，按实际背景映射过 AA（contrast.md 第 4 条），不占成套律
         if (text.role.endsWith("-independent")) continue;
-        if (text.role !== expect) {
-          problems.push(`${rel}:${line} 错配：bg-${bg.role} 应配 text-${expect}，实为 text-${text.role} [${bg.state || "base"}]`);
+        if (!expect.includes(text.role)) {
+          problems.push(`${rel}:${line} 错配：bg-${bg.role} 应配 text-${expect.join(" / ")}，实为 text-${text.role} [${bg.state || "base"}]`);
         }
       }
     }

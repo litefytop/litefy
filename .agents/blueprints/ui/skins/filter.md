@@ -1,7 +1,7 @@
 # Filter 皮肤（app/ui/skins/filter.tsx）
 
 1. `Filter` 包装 headless `Filter`，注入 `filterClasses`；根（`root`）只承载触发钮与抽屉，无页面布局职责；抽屉面板几何与外观复用 Drawer 皮肤档——`drawerSurfaceClasses(placement, "sm")`（用户定收窄至 20rem），filter 皮肤按传入 `placement`（默认 `left`）解析方向槽并经 `drawer` 对象槽注入 stage / wrapper / content 串，不复制字面值。
-2. 触发钮（`trigger`）：复用按钮皮肤 outline 变体帧 + 文案 + 激活数徽标（`count`：小圆档 `rounded-full bg-primary px-2 text-xs text-primary-foreground`，0 时不渲染由骨架保证；禁用换 `bg-disabled text-disabled-foreground`）。
+2. 触发钮（`trigger`）：复用按钮皮肤 outline 变体帧 + 文案 + 激活数徽标（`count`：小圆档 `rounded-full bg-primary px-2 text-xs text-primary-foreground`，solid 方案，0 时不渲染由骨架保证；禁用换 `bg-disabled text-disabled-foreground`）。
 3. 字段栈（`panel`）：`flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4`——栈是抽屉 content 内唯一的滚动区（用户定内容滚动、footer 固定），内容长时面板自身出滚动条；纵向以间距分节。
 4. 底部操作行（`footer`）：`shrink-0 border-t-hair border-border px-4 py-3`——不参与滚动的固定 footer，发丝线分节（Polaris 参考）；`close` 关闭钮 `buttonVariants.outline + w-full` 通栏 outline 钮。抽屉 content 槽在本皮肤覆盖为 `overflow-hidden`（tailwind-merge 压掉 Drawer 档的 `overflow-auto`），滚动职责整体移交 `panel`。
 5. 搜索框：复用 Input 字段壳（`fieldGroupClasses`，禁用换 `fieldGroupDisabledClasses` + `fieldInputDisabledClasses`），`w-full`；`Search` 图标走 `trailing` 尾随附件槽（`fieldAddonClasses`，用户定 2026-12-02 对齐 Polaris 截图：图标在输入框右侧）；占位文案来自 `texts.searchPlaceholder`。字段壳通栏档（`w-full max-w-[20rem]`）在抽屉面板内以面板宽为上限随 `w-full` 收缩，不溢出。

@@ -40,12 +40,12 @@ const rootDisabledClasses = cn(
 const radioIndicatorClasses =
   "group relative inline-flex size-4 shrink-0 items-center justify-center rounded-pill bg-background shadow-unchecked " +
   "border-hair motion-frame " +
-  "has-[:checked]:border-0 has-[:checked]:bg-primary-solid has-[:checked]:shadow-checked";
+  "has-[:checked]:border-0 has-[:checked]:bg-primary has-[:checked]:shadow-checked";
 
 const checkboxIndicatorClasses =
   "relative inline-flex size-4 shrink-0 items-center justify-center rounded-xs border-hair bg-background shadow-unchecked " +
   "text-foreground motion-frame " +
-  "data-selected:border-0 data-selected:bg-primary-solid data-selected:text-primary-foreground data-selected:shadow-checked";
+  "data-selected:border-0 data-selected:bg-primary data-selected:text-primary-foreground data-selected:shadow-checked";
 
 const indicatorHiddenClasses = "sr-only";
 

@@ -46,6 +46,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--primary-hover);
   --color-destructive: var(--destructive);
@@ -368,7 +369,13 @@
 
 /* Isomorphic bg-* family: solid token as background-color, fill variable as
    background-image. --fill-* answers are scheme-owned; neon's 200% flow uses
-   the two primary-only position/size answers below. */
+   the two primary-only position/size answers below. The primary family is
+   the user-set 2026-12-05 trio: --primary is the strong variant — the solid
+   lane (control-owned activation surfaces and icon-grade indicators read
+   bg-primary + text-primary-foreground) and the brand text / marker / line
+   / stroke colour; --primary-light is the light variant — the fill lane
+   (listbox-family selection wraps in bg-primary-light, ink text by day and
+   brand text-primary by night). */
 @utility bg-background {
   background-color: var(--color-background);
   background-image: var(--fill-background, none);
@@ -398,8 +405,8 @@
   background-position: var(--bg-primary-hover-position, center);
 }
 
-@utility bg-primary-solid {
-  background-color: var(--color-primary);
+@utility bg-primary-light {
+  background-color: var(--color-primary-light);
   background-image: none;
 }
 

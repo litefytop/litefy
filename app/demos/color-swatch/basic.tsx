@@ -15,7 +15,7 @@ export default function Demo() {
       options={cfg.options.map((o) => ({
         value: o.name,
         label: o.label,
-        color: o.swatch ?? `var(${cfg.dotVar})`,
+        color: o.swatch,
       }))}
       value={active}
       onValueChange={setActive}

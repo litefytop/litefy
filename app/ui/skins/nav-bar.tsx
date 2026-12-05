@@ -7,7 +7,7 @@ import { buttonVariants } from "./button";
 
 const itemClasses = "whitespace-nowrap";
 
-const moreClasses = cn(buttonVariants.text, "group/more");
+const moreClasses = cn(buttonVariants.text, "px-3 text-inherit", "group/more");
 const chevronClasses =
   "shrink-0 transition-transform duration-sm group-data-[open]/more:rotate-180";
 

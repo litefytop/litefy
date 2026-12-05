@@ -44,12 +44,17 @@
   --input: var(--border);
 
   /* Brand and semantic families — one saturated neon set for both tiers
-     (blueprint `ui/schemes.md` 第 16 条); `.dark` does not restate them. */
+     (blueprint `ui/schemes.md` 第 16 条); `.dark` does not restate the
+     strong block. --primary is the strong variant — the solid lane
+     (bg-primary + text-primary-foreground, riding the --fill-primary flow)
+     and the brand text / marker / stroke colour; --primary-light is the
+     light variant — the fill lane (listbox selection wrap). */
   --accent: #f472b6; /* pink-400 */
   --accent-foreground: #0f0a1e;
   --primary: #c084fc; /* purple-500 */
   --primary-hover: #ec4899; /* pink-500 — the hover paint */
   --primary-foreground: #0f0a1e; /* deep ink: white reads only 1.8:1 on the cyan-400 flow stop */
+  --primary-light: #f3e8ff; /* purple-100 — the flat wrap under deep ink */
 
   /* Semantic four — the hover step is the same family one shade deeper, and the
      block ink stays the deep `#0f0a1e`. */
@@ -90,9 +95,9 @@
   /* Fill lane (blueprint rule 4) — values come from design.md `gradients` YAML.
      Brand, hover and the semantic families answer the neon set in both tiers;
      only the muted fill re-depths with the canvas. The brand fill keeps the
-     cyclic to-r flow at 200% size; hover slides position. --fill-background
+     cyclic 30deg flow at 200% size; hover slides position. --fill-background
      stays undeclared: the canvas is solid. */
-  --fill-primary: linear-gradient(90deg, #22d3ee, #ec4899, #22d3ee);
+  --fill-primary: linear-gradient(30deg, #22d3ee, #ec4899, #22d3ee);
   --fill-primary-hover: var(--fill-primary);
   --fill-muted: linear-gradient(135deg, #e9d5ff, #fbcfe8, #fecdd3);
   --fill-accent: linear-gradient(135deg, #f472b6, #a855f7);
@@ -180,6 +185,11 @@
   --disabled: oklch(43.9% 0 none);
   --disabled-foreground: #e9d5ff;
   --border: #fbbf24; /* yellow-400 — the contrast wire (9.65:1) */
+
+  /* Night answers the fill lane with a dark purple chip so bright
+     text-primary stays readable on the deep blue canvas; the strong block
+     and strokes are restated above. */
+  --primary-light: #38263d;
 
   --text-destructive-independent: var(--destructive);
   --text-info-independent: var(--info);

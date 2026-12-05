@@ -12,15 +12,19 @@ const rowClasses =
   "relative flex min-h-control w-full min-w-0 items-center gap-x-2 " +
   "text-start text-sm leading-body font-field no-underline " +
   "focus-visible:focus-ring pe-3 py-2 " +
-  `ps-(--litefy-indent) ${depthEval} ` +
-  "before:absolute before:inset-y-2 before:w-(--spacing) before:rounded-(--radius-pill) " +
-  "before:bg-transparent before:start-[calc(var(--litefy-indent)-var(--spacing)*2)]";
+  "ps-(--litefy-indent) " + depthEval + " " +
+  "before:absolute before:inset-y-1 before:w-0.5 before:rounded-sm before:bg-transparent " +
+  "before:left-[calc(var(--litefy-indent)_-_var(--spacing)_*_2_-_1px)]";
 
 const rowInteractiveClasses = cn(
   rowClasses,
   "cursor-pointer text-foreground",
   "hover:bg-accent hover:text-accent-foreground",
-  "data-[active=true]:bg-accent data-[active=true]:text-accent-foreground",
+  /* Activation is the marker + brand text reading (user-set 2026-12-05, same
+     as toc): no wrap — the ::before bar turns brand on the active row and the
+     text reads primary; hovering the active row stays quiet. */
+  "data-[active=true]:text-primary data-[active=true]:hover:text-primary",
+  "data-[active=true]:hover:bg-transparent",
   "data-[active=true]:before:bg-primary",
 );
 const rowDisabledClasses = cn(
@@ -30,7 +34,7 @@ const rowDisabledClasses = cn(
 const rowClassesByState = (normal: string, disabled: string) =>
   ({ disabled: isDisabled }: SlotState) => isDisabled ? disabled : normal;
 
-const treeClasses = {
+const treeSlots = {
   trigger: rowClassesByState(rowInteractiveClasses, rowDisabledClasses),
 
   item: rowClassesByState(rowInteractiveClasses, rowDisabledClasses),
@@ -44,8 +48,8 @@ const treeClasses = {
   clip: "min-w-0",
   branch:
     "relative transition-[grid-template-rows] duration-md ease-frame" +
-    " before:absolute before:z-10 before:content-[''] before:inset-y-1 before:w-px" +
-    " before:bg-border" +
+    " before:absolute before:content-[''] before:inset-y-1 before:w-px" +
+    " before:bg-muted" +
     " before:left-(--litefy-indent) " +
     depthEval,
   icon:
@@ -60,7 +64,7 @@ export function Tree({ className, classNames, ...props }: TreeProps) {
     <TreeHeadless
       {...props}
       className={cn(listClasses, className)}
-      classNames={mergeStateSlots(treeClasses, classNames)}
+      classNames={mergeStateSlots(treeSlots, classNames)}
     />
   );
 }

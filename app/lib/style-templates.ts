@@ -5,22 +5,24 @@ export const LANGUAGES: string[] = [...i18n.languages];
 export interface PaletteOption {
   name: string;
   label: string;
-  /* Swatch identity colour — a fixed representative, because the runtime ramp
-     values are color-mix derivatives that flip with the mode and must not be
-     sampled as "the hue". Brand names take their Tailwind scale stop (500).
-     Surface families are near-neutral greys, so their swatch keeps the family's
-     own ramp hue and chroma lifted to 500 lightness — no vivid stops. `default`
-     stays undefined and previews the scheme's own var. */
-  swatch?: string;
+  /* Swatch identity colour — one fixed literal per option, `default` included
+     (user-set 2026-12-05, locked in the blueprint): a swatch must never paint
+     a runtime variable — ramp values are color-mix derivatives that flip with
+     the selected tier, the mode and the lane. Brand names take their Tailwind
+     scale stop (500). Surface families are near-neutral greys, so their swatch
+     keeps the family's own ramp hue and chroma lifted to 500 lightness — no
+     vivid stops. `default` is the base scheme's own value, written as the
+     same fixed literal forever. */
+  swatch: string;
 }
 
 export interface PaletteConfig {
   storageKey: string;
   attr: string;
   label: { zh: string; en: string };
-  /* The colour variable a swatch paints, read on the swatch itself. A `bg-primary`
-     utility would be fixed at the root value, because the scheme maps colours in
-     `@theme`; the per-swatch ramp only retargets the bare variables. */
+  /* The colour variable the showcase preview brick paints, scoped per option
+     on the brick itself — not the swatch: swatches are fixed literals, see
+     `PaletteOption.swatch`. */
   dotVar: string;
   options: PaletteOption[];
 }
@@ -35,7 +37,7 @@ export interface StyleTemplate {
 }
 
 const BRAND_OPTIONS: PaletteOption[] = [
-  { name: "default", label: "Default" },
+  { name: "default", label: "Default", swatch: "oklch(84% 0 none)" },
   { name: "amber", label: "Amber", swatch: "oklch(76.9% 0.188 70.08)" },
   { name: "cyan", label: "Cyan", swatch: "oklch(71.5% 0.143 215.221)" },
   { name: "emerald", label: "Emerald", swatch: "oklch(69.6% 0.17 162.48)" },
@@ -52,7 +54,7 @@ const BRAND_OPTIONS: PaletteOption[] = [
 ];
 
 const MUTED_OPTIONS: PaletteOption[] = [
-  { name: "default", label: "Default" },
+  { name: "default", label: "Default", swatch: "oklch(92.2% 0 none)" },
   { name: "gray", label: "Gray", swatch: "oklch(55.1% 0.027 264.364)" },
   { name: "mauve", label: "Mauve", swatch: "oklch(55% 0.02 325.68)" },
   { name: "mist", label: "Mist", swatch: "oklch(55% 0.015 219.6)" },

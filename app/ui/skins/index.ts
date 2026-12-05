@@ -186,7 +186,6 @@ export type { ThoughtLineProps } from "@/ui";
 export { Toaster } from "./toast";
 export { Toc } from "./toc";
 export type { TocProps } from "@/ui";
-export type { TocSkinProps } from "./toc";
 export { Toggle, ToggleGroup } from "./toggle";
 export type { ToggleProps, ToggleGroupProps } from "@/ui";
 export { Tooltip, TooltipTrigger, TooltipContent } from "./tooltip";

@@ -22,8 +22,7 @@ interface PaletteRowConfig {
   storageKey: string;
   attr: string;
   label: string;
-  dotVar: string;
-  options: { name: string; label: string; swatch?: string }[];
+  options: { name: string; label: string; swatch: string }[];
 }
 
 const PALETTE_ROWS: PaletteRowConfig[] = [
@@ -31,9 +30,8 @@ const PALETTE_ROWS: PaletteRowConfig[] = [
     storageKey: "brand-storage",
     attr: "data-brand",
     label: "Brand color",
-    dotVar: "--primary",
     options: [
-      { name: "default", label: "Default" },
+      { name: "default", label: "Default", swatch: "oklch(84% 0 none)" },
       { name: "amber", label: "Amber", swatch: "oklch(76.9% 0.188 70.08)" },
       { name: "cyan", label: "Cyan", swatch: "oklch(71.5% 0.143 215.221)" },
       { name: "emerald", label: "Emerald", swatch: "oklch(69.6% 0.17 162.48)" },
@@ -53,9 +51,8 @@ const PALETTE_ROWS: PaletteRowConfig[] = [
     storageKey: "muted-storage",
     attr: "data-muted",
     label: "Muted palette",
-    dotVar: "--muted",
     options: [
-      { name: "default", label: "Default" },
+      { name: "default", label: "Default", swatch: "oklch(92.2% 0 none)" },
       { name: "gray", label: "Gray", swatch: "oklch(55.1% 0.027 264.364)" },
       { name: "mauve", label: "Mauve", swatch: "oklch(55% 0.02 325.68)" },
       { name: "mist", label: "Mist", swatch: "oklch(55% 0.015 219.6)" },
@@ -98,7 +95,7 @@ function SwatchRow({ config }: { config: PaletteRowConfig }) {
         options={config.options.map((option) => ({
           value: option.name,
           label: option.label,
-          color: option.swatch ?? config.dotVar,
+          color: option.swatch,
           attrs: option.name === "default" ? { [config.attr]: "default" } : undefined,
         }))}
         value={active === "" ? "default" : active}
