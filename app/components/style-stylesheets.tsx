@@ -1,5 +1,5 @@
 import { useLocation } from "react-router";
-import { findStyleTemplateByPath } from "@/lib/style-templates";
+import { findStyleTemplateByPath, schemeDir } from "@/lib/style-templates";
 import { FileSource, UI_ROOT } from "./source";
 
 interface StyleStylesheetsProps {
@@ -12,7 +12,7 @@ export function StyleStylesheets({ className }: StyleStylesheetsProps) {
   return (
     <FileSource
       className={className}
-      paths={[`${UI_ROOT}schemes/base.css`, `${UI_ROOT}schemes/${tpl.slug}/index.css`]}
+      paths={[`${UI_ROOT}schemes/base.css`, `${UI_ROOT}schemes/${schemeDir(tpl)}/index.css`]}
     />
   );
 }

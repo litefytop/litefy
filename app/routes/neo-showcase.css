@@ -13,7 +13,10 @@
 @source "../ui/skins";
 @source "./neo-showcase.tsx";
 @source "../components/appearance-panel.tsx";
-@source "../components/palette-section.tsx";
+@source "../components/style-swatch.tsx";
+@source "../components/style-switch-overlay.tsx";
+@source "../components/live-swatches.tsx";
+@source "../components/copy-style-css.tsx";
 
 /* Nav border hugs the visible items; overflow keeps the measurable full width. */
 .neo-nav-fit:not([data-overflow]) {

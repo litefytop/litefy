@@ -1,55 +1,120 @@
 "use client";
 
 import * as React from "react";
-import { useLocation, useNavigate } from "react-router";
-import { Check, Settings } from "@/components/icons";
+import { Link, useLocation, useNavigate, useNavigation } from "react-router";
+import { Palette, Sparkles, Sun, SwatchBook } from "@/components/icons";
+import { getSchemeDurationMs } from "@/ui/utils/scheme-duration";
 import { useMotionPreference, useTheme } from "@/ui/utils";
 import type { MotionMode, ThemeMode } from "@/ui/utils";
+import { StyleSwitchOverlay } from "./style-switch-overlay";
+import { StyleSwatch } from "./style-swatch";
 import { useSiteSkin } from "./site-skin";
-import { toSchemeHref } from "../lib/style-templates";
-import type { MenuConfig, MenuItemConfig } from "@/ui";
+import {
+  STYLE_TEMPLATES,
+  editorHref,
+  findStyleTemplateByPath,
+  toStylePath,
+} from "../lib/style-templates";
 
 const LABELS = {
   en: {
-    trigger: "Appearance and motion",
-    appearance: "Appearance",
+    trigger: "Style & appearance",
+    styles: "Styles",
     theme: "Theme",
     motion: "Motion",
-    builder: "Theme editor",
-    themes: { system: "System", light: "Light mode", dark: "Dark mode" } satisfies Record<ThemeMode, string>,
-    motions: { system: "System", reduce: "Off", full: "On" } satisfies Record<MotionMode, string>,
+    editor: "Edit custom style",
+    themes: { system: "System", light: "Light", dark: "Dark" } satisfies Record<ThemeMode, string>,
+    motions: { system: "System", full: "On", reduce: "Off" } satisfies Record<MotionMode, string>,
   },
   zh: {
-    trigger: "外观与动效",
-    appearance: "外观",
-    theme: "主题",
+    trigger: "风格与外观",
+    styles: "风格",
+    theme: "外观",
     motion: "动效",
-    builder: "主题编辑器",
-    themes: { system: "跟随系统", light: "浅色模式", dark: "深色模式" } satisfies Record<ThemeMode, string>,
-    motions: { system: "跟随系统", reduce: "关闭", full: "开启" } satisfies Record<MotionMode, string>,
+    editor: "编辑自定义风格",
+    themes: { system: "跟随系统", light: "浅色", dark: "深色" } satisfies Record<ThemeMode, string>,
+    motions: { system: "跟随系统", full: "开启", reduce: "关闭" } satisfies Record<MotionMode, string>,
   },
 } as const;
-
 type Lang = keyof typeof LABELS;
 
-function choiceItems<T extends string>(
-  value: T,
-  options: { value: T; label: string }[],
-  onPick: (value: T) => void,
-): MenuItemConfig[] {
-  return options.map((option) => {
-    const current = option.value === value;
-    return {
-      label: (
-        <span className="flex items-center gap-2">
-          {option.label}
-          {current && <Check className="size-4" aria-hidden />}
-        </span>
+const STYLESHEET_TIMEOUT = 2000;
+const HARD_TIMEOUT = 5000;
+
+function captureStylesheets() {
+  return new Map(
+    Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')).map((link) => [
+      link,
+      link.href,
+    ]),
+  );
+}
+
+function waitForStylesheets(before: Map<HTMLLinkElement, string>) {
+  const pending = Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')).filter(
+    (link) => before.get(link) !== link.href,
+  );
+  if (pending.length === 0) return Promise.resolve();
+  return Promise.race([
+    Promise.all(
+      pending.map(
+        (link) =>
+          new Promise<void>((resolve) => {
+            if (link.sheet) {
+              resolve();
+              return;
+            }
+            link.addEventListener("load", () => resolve(), { once: true });
+            link.addEventListener("error", () => resolve(), { once: true });
+          }),
       ),
-      className: current ? "font-strong" : undefined,
-      onClick: current ? undefined : () => onPick(option.value),
+    ),
+    new Promise<void>((resolve) => {
+      window.setTimeout(() => resolve(), STYLESHEET_TIMEOUT);
+    }),
+  ]);
+}
+
+/* Switch feedback moved in with the panel: a route swap re-links a new scheme
+   stylesheet, so the overlay holds until the sheet is parsed (and at least one
+   medium duration), then lifts. */
+function useStyleSwitchFeedback() {
+  const { pathname } = useLocation();
+  const navigation = useNavigation();
+  const [pendingPath, setPendingPath] = React.useState<string | null>(null);
+  const startedAt = React.useRef(0);
+  const stylesheets = React.useRef<Map<HTMLLinkElement, string>>(new Map());
+
+  const begin = React.useCallback((target: string) => {
+    stylesheets.current = captureStylesheets();
+    startedAt.current = performance.now();
+    setPendingPath(target);
+  }, []);
+
+  React.useEffect(() => {
+    if (!pendingPath) return;
+    const hard = window.setTimeout(() => setPendingPath(null), HARD_TIMEOUT);
+    return () => window.clearTimeout(hard);
+  }, [pendingPath]);
+
+  React.useEffect(() => {
+    if (!pendingPath || pathname !== pendingPath || navigation.state !== "idle") return;
+    let cancelled = false;
+    const minMs = getSchemeDurationMs(document.documentElement, "--duration-md");
+    const wait = Math.max(0, minMs - (performance.now() - startedAt.current));
+    const timer = window.setTimeout(() => {
+      void (async () => {
+        await waitForStylesheets(stylesheets.current);
+        if (!cancelled) setPendingPath(null);
+      })();
+    }, wait);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
     };
-  });
+  }, [pendingPath, pathname, navigation.state]);
+
+  return { visible: pendingPath !== null, begin };
 }
 
 export function AppearancePanel({
@@ -59,12 +124,25 @@ export function AppearancePanel({
   lang?: Lang;
   className?: string;
 }) {
-  const { DropdownMenu } = useSiteSkin();
+  const { ListBox, Popover, SegmentGroup, buttonVariants, cn } = useSiteSkin();
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const t = LABELS[lang] ?? LABELS.en;
   const { theme, setTheme } = useTheme();
   const motion = useMotionPreference();
+  const current = findStyleTemplateByPath(pathname);
+  const currentIndex = Math.max(
+    0,
+    STYLE_TEMPLATES.findIndex((template) => template.slug === current.slug),
+  );
+  const { visible, begin } = useStyleSwitchFeedback();
+  const [open, setOpen] = React.useState(false);
+  const [highlight, setHighlight] = React.useState<number | null>(null);
+
+  const handleOpenChange = (next: boolean) => {
+    setOpen(next);
+    setHighlight(next ? currentIndex : null);
+  };
 
   const themeOptions = React.useMemo(
     () => (["system", "light", "dark"] as const).map((value) => ({ value, label: t.themes[value] })),
@@ -75,32 +153,91 @@ export function AppearancePanel({
     [t],
   );
 
-  const items = React.useMemo<MenuConfig[]>(
-    () => [
-      { group: t.theme, items: choiceItems(theme, themeOptions, setTheme) },
-      { group: t.motion, items: choiceItems(motion.mode, motionOptions, motion.setMode) },
-      {
-        group: t.appearance,
-        items: [
-          {
-            label: t.builder,
-            onClick: () => navigate(toSchemeHref(pathname, `/${lang}/tools/appearance`)),
-          },
-        ],
-      },
-    ],
-    [t, theme, themeOptions, setTheme, motion.mode, motionOptions, motion.setMode, navigate, pathname, lang],
-  );
+  const switchStyle = (template: (typeof STYLE_TEMPLATES)[number]) => {
+    setOpen(false);
+    if (template.slug === current.slug) return;
+    const to = toStylePath(pathname, template);
+    begin(to);
+    const scrollY = window.scrollY;
+    navigate(to, { preventScrollReset: true, state: { scrollY } });
+  };
 
   return (
-    <DropdownMenu
-      alignX="end"
-      aria-label={t.trigger}
-      title={t.trigger}
-      data-pure-icon
-      className={`${className} size-control justify-center`}
-      trigger={<Settings className="size-4" aria-hidden />}
-      items={items}
-    />
+    <>
+      <Popover
+        alignX="end"
+        open={open}
+        onOpenChange={handleOpenChange}
+        aria-label={t.trigger}
+        title={t.trigger}
+        data-pure-icon
+        classNames={{
+          trigger: cn(className, "size-control justify-center"),
+          content: "w-96 max-h-[32rem] max-w-[calc(100vw_-_2rem)]",
+        }}
+        trigger={<SwatchBook className="size-4" aria-hidden />}
+      >
+        <div className="flex flex-col gap-4 p-4">
+          <div className="flex items-center gap-2">
+            <span className="flex shrink-0 items-center gap-1 text-label control-label text-foreground">
+              <Sun className="size-3.5 text-muted-foreground" aria-hidden />
+              {t.theme}
+            </span>
+            <SegmentGroup
+              aria-label={t.theme}
+              className="min-w-0"
+              value={theme}
+              options={themeOptions}
+              onValueChange={(next) => setTheme(next as ThemeMode)}
+            />
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span className="flex shrink-0 items-center gap-1 text-label control-label text-foreground">
+              <Sparkles className="size-3.5 text-muted-foreground" aria-hidden />
+              {t.motion}
+            </span>
+            <SegmentGroup
+              aria-label={t.motion}
+              className="min-w-0"
+              value={motion.mode}
+              options={motionOptions}
+              onValueChange={(next) => motion.setMode(next as MotionMode)}
+            />
+          </div>
+
+          <section className="flex flex-col gap-2">
+            <h2 className="m-0 text-label control-label text-foreground">{t.styles}</h2>
+            <ListBox
+              bare
+              size="xl"
+              items={STYLE_TEMPLATES}
+              getKey={(template) => template.slug}
+              highlightIndex={highlight}
+              onHighlightChange={setHighlight}
+              onSelect={(template) => switchStyle(template)}
+              className="max-h-56"
+              renderItem={(template) => {
+                const isCurrent = template.slug === current.slug;
+                return (
+                  <span className="flex w-full min-w-0 items-center gap-2">
+                    <span className={cn("min-w-0 flex-1 truncate", isCurrent && "font-strong")}>
+                      {template.name[lang]}
+                    </span>
+                    <StyleSwatch template={template} />
+                  </span>
+                );
+              }}
+            />
+          </section>
+
+          <Link to={editorHref(lang)} className={cn(buttonVariants.outline, "w-full")}>
+            <Palette className="size-4" aria-hidden />
+            {t.editor}
+          </Link>
+        </div>
+      </Popover>
+      <StyleSwitchOverlay lang={lang} visible={visible} />
+    </>
   );
 }

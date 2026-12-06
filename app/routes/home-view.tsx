@@ -4,6 +4,7 @@ import { CardLink } from "@/components/card-link";
 import { useEffect } from "react";
 import { Link, useNavigate, useParams, useLocation } from "react-router";
 import { ShowcaseCard } from "@/components/showcase-card";
+import { StyleSwitchCard } from "@/components/style-switch-card";
 import { siteDefaultLanguage } from "@/lib/i18n";
 import { jsonLdScript } from "@/lib/seo";
 import { appName, gitConfig, siteUrl } from "@/lib/shared";
@@ -88,6 +89,7 @@ function LandingHero({ locale, pathname }: { locale: Locale; pathname: string })
   const t = homeContent[locale].hero;
   const templatesHref = toSchemeHref(pathname, `/${locale}/docs/templates`);
   const componentsHref = toSchemeHref(pathname, `/${locale}/docs/overview`);
+  const template = findStyleTemplateByPath(pathname);
 
   return (
     <section className="px-4 md:px-6 lg:px-8 py-12 md:py-16 lg:py-20 border-b bg-background text-foreground">
@@ -110,7 +112,11 @@ function LandingHero({ locale, pathname }: { locale: Locale; pathname: string })
             </Link>
           </div>
         </header>
-        <ShowcaseCard lang={locale} template={findStyleTemplateByPath(pathname)} />
+        {template.editable ? (
+          <StyleSwitchCard lang={locale} />
+        ) : (
+          <ShowcaseCard lang={locale} template={template} />
+        )}
       </div>
     </section>
   );

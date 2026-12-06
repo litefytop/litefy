@@ -54,22 +54,22 @@
 
 1. 控件横向内边距含圆角补偿（光学修正）：`px = max(基础档, min(本形态圆角令牌, var(--height-control)/2))`。pill 9999px 钳到半高、零圆角方案取回基础档，基础档与角弧清空取 `max()` 保证内容不被角弧裁剪；机制令牌 `--padding-control-x` / `--padding-pill-x` 各案 `@theme` 答式（minimal 算式、其余逐案定值），`rounded-pill` 与 `px-pill-x` 成对取。
 
-## 运行期梯与 RampSync
+## 运行期换色（快照派生，档位属性停用）
 
-1. 运行期可切的是方案内令牌档，不是风格包：风格包编译期按路由加载一份入口 CSS，不做运行时切风格（用户定 2026-12-04 维持）。
-2. 颜色梯（用户定 2026-12-06 四案统一；选项集划分同日修订）：三梯选项集——品牌 14（13 命名档 + default）、次要背景 23（default + 8 近中性族 + 13 品牌命名档，即品牌 ∪ 背景选项集，muted 无限制）、背景 9（8 近中性族 + default，即原次要背景选项集）；四案全开，只有 default 值按方案身份不同。`[data-brand]` 重指向 `--primary` / `--primary-hover`，`--primary-foreground` 由 `:root` / `.dark` 单源作答（flat 的品牌块另答 `--accent` 同色相派生，保留其悬停签名）。`[data-muted]` 只重指向 `--muted` / `--muted-foreground`，不再带 `--background`（背景族已由 `data-background` 独立承担）：中性族块 `muted` 答族 Tailwind 200 档（暗 900 档）、`muted-foreground` 答族 800 档（暗 200 档）；彩色命名档同构取值（亮 200 / 800、暗 900 / 200），muted 由此可中性可彩色、不受限；minimal 各 muted 块另答该族 `--accent`（其交互签名），neon-gradient 的 muted 块同时重指向 `--fill-muted`（`linear-gradient(135deg, var(--muted), var(--background))`）。`[data-background]` 是近中性族梯（用户定 2026-12-06 从明度档改为色板）：8 族 + default，亮档 `background` 答所选族 Tailwind 100 档、暗档答 800 档，块序排在 `[data-muted]` 之后，`card` / `popover` 别名槽自动跟随，`muted` / `accent` 不动。背景中性律：`background` 选项集只含近中性表面族（OKLCH 彩度 C ≤0.05），不承担身份色；`brand` 可彩色或近黑白特例，纯黑白字面禁令仍生效。default 档并入各案 `:root` / `.dark` 基答、不单独出块：minimal 中性表面、neo 白画布 + 酸绿 muted、flat 冷白 + 天蓝 muted、neon 淡紫 / 深蓝画布 + 紫粉渐变。neon-gradient 的品牌与 muted 梯除实心令牌外同时重指向对应 `--fill-*`：品牌 `linear-gradient(30deg, var(--primary-hover), var(--primary), var(--primary-hover))`，muted `linear-gradient(135deg, var(--muted), var(--background))`；默认档保留青→粉撞色签名与紫粉 muted 渐变，语义四族与 `accent` 渐变不随梯变，不新增令牌通道。
-3. `RampSync`（`app/root.tsx`）：导航时先写当前车道全部颜色梯，清空只针对其它车道独占的 attr；四案共用全部三梯（`data-brand` / `data-muted` / `data-background`）时不清——否则循环内后到的车道会抹掉先写入的档位（历史事故：任何导航后主题色丢失）。
-4. 外观面板（`app/components/appearance-panel.tsx`）只留主题（跟随系统 / 浅色模式 / 深色模式）与动效（跟随系统 / 开启 / 关闭）两组分段控件、不承载色板不滚动，底部一行「主题编辑器」文字链是唯一配色入口；颜色梯只在主题编辑器页（`app/routes/appearance-view.tsx`）经 `PaletteSection` 呈现；写入 localStorage（`brand-storage` / `muted-storage` / `background-storage`）并即时 `applyAttr`；编辑器另产出 `litefy-preset:v1` 预设码。
+1. 风格包编译期按路由加载一份入口 CSS，不做运行时切风格（用户定 2026-12-04 维持）。
+2. 站点不再按档切色板：`data-brand` / `data-muted` / `data-background` 三组块仍留在各案 `index.css`（14 / 23 / 9 档，取值与选项集见 git 历史），但根元素不再写入这些属性，任何 UI 都不读它们；无属性即方案身份档。
+3. 运行期换色的全部能力 = 自定义槽的快照派生：编辑器改基色四组（品牌 / 次要背景 / 强调 / 画布）、基准圆角、阴影三参、字体两栈；`layerCss(snapshot)` 产出 `:root` + `.dark` 两段，由 `apply(snapshot)` 挂成 `<head>` 里唯一一枚 `<style id="custom-style-layer">`，进入预设车道时移除整枚元素。派生律、快照形状与首屏防闪见 `site/shell/custom-style.md`；面板与编辑器分工见 `site/shell/appearance-panel.md` 与 `site/pages/appearance.md`。
+4. 预设不可运行时改色：要别的面孔就整包换风格。预设这一组会随版本继续增加与升级（当前 neo / neon / flat 三案），新预设按同一 `StyleTemplate` 接入即可，不加运行期口子。三组色梯块只为兼容既有消费方而保留，新方案不再新增梯。
 5. 开发者自定义：CSS 变量可在任意作用域覆盖任一令牌；覆盖后仍须满足成对律。
 
 ## 风格包形态
 
 1. 共享样式基底 `app/ui/schemes/base.css` 一份：`@custom-variant` 全家、`@theme` 色彩映射骨架（`--color-*: initial` 后一一映射核心色板 + 别名槽 + 扩展族）、`@theme inline` 动画档、`@utility` 角色类全家、`@layer base` 通用契约、共享 keyframes 与 `@property`。
-2. 每案 `app/ui/schemes/<slug>/index.css` 只保留：① `:root` / `.dark` 令牌值、机制值与别名槽（含 `--litefy-scheme`）；② `[data-brand]` / `[data-muted]` / `[data-background]` 三梯运行期块（四案全开，选项集合同套、取值按方案身份）；③ 方案专属补丁——`@theme` 个案重答（排版 / 字重 / 圆角 / 阴影 / 动效档）、`::selection`、reduced-motion 零化、个案 keyframes。四案不得复制基底的 `@custom-variant`、`@utility` 或 `@theme inline`。
+2. 每案 `app/ui/schemes/<slug>/index.css` 只保留：① `:root` / `.dark` 令牌值、机制值与别名槽（含 `--litefy-scheme`）；② `[data-brand]` / `[data-muted]` / `[data-background]` 三组色梯块（历史兼容，站点 UI 不写这些属性；新案不再新增）；③ 方案专属补丁——`@theme` 个案重答（排版 / 字重 / 圆角 / 阴影 / 动效档）、`::selection`、reduced-motion 零化、个案 keyframes。四案不得复制基底的 `@custom-variant`、`@utility` 或 `@theme inline`。
 3. 入口接线：7 条样式入口（`app/global.css` 与 6 个 route CSS）先 `@import` 基底，再 `@import` 对应方案 `index.css`。分发（registry / CLI）里方案项含共享基底文件。
 4. `bg-*` 家族本体固定两行：`background-color: var(--color-<角色>)` + `background-image: var(--fill-<角色>, none)`；`bg-disabled` 的 image 通道固定 `none`；`bg-primary` / `bg-primary-hover` 额外读 `--bg-primary-*` 位移档。primary 三令牌的方案分工（用户定 2026-12-05）：`--primary` 强色变体走 solid 方案（控件激活面 + 品牌文字 / marker / 描边；阅读面激活 toc / tree / listbox 是品牌文字 + marker、不铺包裹底），`--primary-foreground` 为强色块配对前景；分工细则见 `ui/schemes/base.md` 职责 4。四案各答 primary 三件 + `--fill-*`，不重写本体。
 5. `@utility` 只声明结构、几何、动效与机制值，不写 `background-color` / `color` 配色；配色一律由皮肤 class 串显式给出。单组件角色不占全局 utility（`tree-item` / `field-label-float` / `card-plain` / `drawer-static-motion` / `group-seam` 已回写各自皮肤）；跨组件角色（`kbd` / `pure-icon` / `field-invalid` / `focus-ring` / `motion-frame` / `typo-*` / `bg-*` / `shadow-*` 系 / `control-label` / `control-text` / `case-label` / `font-label` / `lift` / `crush` / `press-frame` / `thumb-hit` / `line-cap` / `line-join`）保留。
-6. `index.css` 六块定序：① `:root` / `.dark` 令牌与机制值；② 运行期 ramp；③ `@custom-variant`（各案随基底共享，仅补丁差异时重答）；④ `@theme` 个案重答；⑤ 方案专属 `@utility` 覆盖（neo 硬阴影、neon 滚动条渐变等）；⑥ `@layer base` 补丁。几何令牌全端恒定，无媒体 ramp，`--height-control` / `--height-field` 2.75rem（44×44，AAA）；间距走 `--spacing` 数字乘道，不自造命名刻度。每案 `:root` 必须在令牌末尾闭合，`.dark` 与运行期梯均为顶层选择器——否则浏览器把它们当根块后代，`<html class="dark">` / `<html data-brand>` 匹配不到（2026-12-06 修复 neon 的此结构缺陷）。
+6. `index.css` 六块定序：① `:root` / `.dark` 令牌与机制值；② 色梯块（历史兼容）；③ `@custom-variant`（各案随基底共享，仅补丁差异时重答）；④ `@theme` 个案重答；⑤ 方案专属 `@utility` 覆盖（neo 硬阴影、neon 滚动条渐变等）；⑥ `@layer base` 补丁。几何令牌全端恒定，无媒体 ramp，`--height-control` / `--height-field` 2.75rem（44×44，AAA）；间距走 `--spacing` 数字乘道，不自造命名刻度。每案 `:root` 必须在令牌末尾闭合，`.dark` 与色梯块均为顶层选择器——否则浏览器把它们当根块后代，`<html class="dark">` 匹配不到（2026-12-06 修复 neon 的此结构缺陷）。
 
 ## 逐案签名
 
@@ -83,5 +83,5 @@
 
 1. `scripts/check-color-pairs.mjs`（入 `types:check`）：核四案 `:root` / `.dark` 色板字面性（别名槽豁免）与纯黑白字面禁令、配对完整性（每枚背景档必须有 `-foreground`）、成套 AA 4.5:1、交互车道可辨（`accent` 对 `background` / `muted`）、同族深化 ≥0.06、彩色案彩度 / 中性案明度步、禁用档中性；未过项登记 EXEMPT 带原因。
 2. `scripts/check-color-pairing.mjs`：核皮肤 class 串同状态无撞色、背景与文字成套（PARTNER 映射与本文件同源）、`@utility` 不藏配色。
-3. 验收路径：`tsc --noEmit` + 8 项门禁 + oxlint 全绿；dev 冒烟四车道主题编辑器 200；CDP 实测四案三梯（含 neon 的 fill 同步与根块顶层选择器）导航后保持、别名槽取值正确。
+3. 验收路径：`tsc --noEmit` + 门禁全绿；dev 冒烟四车道主题编辑器 200；外观面板四套风格切换后令牌保持、进出预设车道时覆盖层正确加减；自定义快照首屏不闪。
 4. 施工完成后按源码现状整文件重写本蓝图与 `ui/schemes/elevation.md`、`site/shell/contrast.md`，只写当前态不写历史；删除机制时全局搜索旧名确认蓝图与文档无残留。

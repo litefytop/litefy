@@ -1,0 +1,23 @@
+{
+  "name": "litefy-theme-tint",
+  "version": "0.1.0",
+  "description": "Runtime tinting for Litefy custom styles — snapshot engine, headless hook and anti-flash provider",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "keywords": [
+    "litefy",
+    "theme",
+    "oklch",
+    "react"
+  ],
+  "peerDependencies": {
+    "react": ">=19"
+  }
+}

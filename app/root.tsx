@@ -12,8 +12,8 @@ import type { Route } from "./+types/root";
 
 import { Suspense, useEffect } from "react";
 import { siteDefaultLanguage } from "@/lib/i18n";
-import { findStyleTemplateByPath, laneHomeHref, LANGUAGES, SCHEME_PREFIXES, STYLE_TEMPLATES } from "@/lib/style-templates";
-import { applyAttr, loadStored } from "@/lib/ramp-attrs";
+import { findStyleTemplateByPath, laneHomeHref, LANGUAGES, SCHEME_PREFIXES } from "@/lib/style-templates";
+import { apply, clear, CUSTOM_STYLE_BOOT_SCRIPT, CUSTOM_STYLE_KEY, readSnapshot } from "@/lib/style-derive";
 import { HydrateFallback } from "./components/hydrate-fallback";
 import { BrowserSupportGate } from "./components/browser-support-notice";
 import { ArrowLeft } from "./components/icons";
@@ -28,6 +28,7 @@ export function Layout(props?: { children?: React.ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
+        <script dangerouslySetInnerHTML={{ __html: CUSTOM_STYLE_BOOT_SCRIPT }} />
       </head>
       <body className="flex min-h-screen flex-col bg-muted">
         <BrowserSupportGate>
@@ -73,28 +74,28 @@ function ScrollKeeper() {
   return null;
 }
 
-function RampSync() {
+/* The custom slot is the only place the override layer lives: on a preset lane
+   the layer drops out and the scheme's own tokens answer again. */
+function CustomStyleSync() {
   const location = useLocation();
+
   useEffect(() => {
-    const current = findStyleTemplateByPath(location.pathname);
-    // 先写当前车道的档位；清空只针对其它车道独占的 attr——多车道共用同一
-    // attr（data-brand / data-muted）时不清，否则循环内后到的
-    // 车道会抹掉先写入的档位（历史上表现为任何导航后主题色丢失）。
-    // 圆角已回归方案签名（运行期梯移除），顺手清掉历史存储键。
-    localStorage.removeItem("radius-storage");
-    const ramps = current.palettes.map((p) => ({ attr: p.attr, storageKey: p.storageKey }));
-    const own = new Set(ramps.map((r) => r.attr));
-    for (const r of ramps) {
-      applyAttr(r.attr, loadStored(r.storageKey));
-    }
-    for (const tpl of STYLE_TEMPLATES) {
-      if (tpl.slug === current.slug) continue;
-      const others = tpl.palettes.map((p) => ({ attr: p.attr }));
-      for (const r of others) {
-        if (!own.has(r.attr)) applyAttr(r.attr, "");
+    const sync = () => {
+      const snapshot = readSnapshot();
+      if (!findStyleTemplateByPath(location.pathname).editable || !snapshot) {
+        clear();
+        return;
       }
-    }
+      apply(snapshot);
+    };
+    sync();
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === CUSTOM_STYLE_KEY) sync();
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, [location.pathname]);
+
   return null;
 }
 
@@ -102,7 +103,7 @@ export default function App() {
   return (
     <>
       <ScrollKeeper />
-      <RampSync />
+      <CustomStyleSync />
       <Outlet />
     </>
   );

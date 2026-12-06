@@ -1,0 +1,99 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  apply,
+  CUSTOM_STYLE_KEY,
+  clear,
+  exportCss,
+  FACTORY_SNAPSHOT,
+  readSnapshot,
+  writeSnapshot,
+  type CustomStyleSnapshot,
+} from "./engine";
+
+export type ThemeTintColor = keyof CustomStyleSnapshot["colors"];
+
+export interface ThemeTintApi {
+  /* `null` means "nothing customised yet" — the scheme's factory face answers. */
+  snapshot: CustomStyleSnapshot | null;
+  setColor: (group: ThemeTintColor, value: string) => void;
+  setRadius: (base: string) => void;
+  setShadow: (params: Partial<CustomStyleSnapshot["shadow"]>) => void;
+  setFonts: (sans: string, mono: string) => void;
+  reset: () => void;
+  exportCss: () => string;
+}
+
+/* Headless: owns the snapshot, persists it (debounced) and keeps the override
+   layer in step with it. The layer carries both shelves, so a light/dark flip
+   needs no work here. No UI, no markup. */
+export function useThemeTint(): ThemeTintApi {
+  const [snapshot, setSnapshot] = useState<CustomStyleSnapshot | null>(() => readSnapshot());
+  const snapshotRef = useRef<CustomStyleSnapshot | null>(snapshot);
+  const timer = useRef<number | undefined>(undefined);
+  const pending = useRef<CustomStyleSnapshot | null>(null);
+
+  const paint = useCallback((next: CustomStyleSnapshot | null) => {
+    if (next) apply(next);
+    else clear();
+  }, []);
+
+  useEffect(() => {
+    snapshotRef.current = snapshot;
+    paint(snapshot);
+  }, [snapshot, paint]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== CUSTOM_STYLE_KEY) return;
+      setSnapshot(readSnapshot());
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
+  /* Leaving the editor mid-keystroke still keeps the last value. */
+  useEffect(
+    () => () => {
+      window.clearTimeout(timer.current);
+      if (timer.current !== undefined) writeSnapshot(pending.current);
+    },
+    [],
+  );
+
+  const commit = useCallback((next: CustomStyleSnapshot | null) => {
+    snapshotRef.current = next;
+    pending.current = next;
+    setSnapshot(next);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
+      writeSnapshot(next);
+      timer.current = undefined;
+    }, 120);
+  }, []);
+
+  const edit = useCallback(
+    (patch: (base: CustomStyleSnapshot) => CustomStyleSnapshot) => {
+      commit(patch(snapshotRef.current ?? FACTORY_SNAPSHOT));
+    },
+    [commit],
+  );
+
+  return {
+    snapshot,
+    setColor: (group, value) => edit((base) => ({ ...base, colors: { ...base.colors, [group]: value } })),
+    setRadius: (radius) => edit((base) => ({ ...base, radius: { base: radius } })),
+    setShadow: (params) => edit((base) => ({ ...base, shadow: { ...base.shadow, ...params } })),
+    setFonts: (sans, mono) => edit((base) => ({ ...base, fonts: { sans, mono } })),
+    reset: () => {
+      window.clearTimeout(timer.current);
+      timer.current = undefined;
+      writeSnapshot(null);
+      snapshotRef.current = null;
+      setSnapshot(null);
+    },
+    exportCss: () => exportCss(snapshotRef.current ?? FACTORY_SNAPSHOT),
+  };
+}

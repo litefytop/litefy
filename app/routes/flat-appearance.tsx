@@ -1,19 +1,8 @@
-import type { LinksFunction } from "react-router";
-import flatSiteHref from "./flat-site.css?url";
-import { SiteSkinProvider } from "@/components/site-skin";
-import { siteSkin } from "@/components/site-skin-bundle";
-import { AppearanceView, appearanceMeta } from "./appearance-view";
+import { Navigate, useParams } from "react-router";
+import { siteDefaultLanguage } from "@/lib/i18n";
 
-export const links: LinksFunction = () => [
-  { rel: "stylesheet", href: flatSiteHref },
-];
-
-export const meta = appearanceMeta("/flat");
-
+/* The theme editor lives on the default route only — preset lanes redirect. */
 export default function FlatAppearanceRoute() {
-  return (
-    <SiteSkinProvider skin={siteSkin}>
-      <AppearanceView />
-    </SiteSkinProvider>
-  );
+  const { lang = siteDefaultLanguage } = useParams<{ lang?: string }>();
+  return <Navigate to={`/${lang === "zh" ? "zh" : "en"}/tools/appearance`} replace />;
 }

@@ -14,7 +14,7 @@ description: AI 需要了解项目结构、判断新文件落位、找某个职�
 1. `app/` — 文档站与组件库的全部源码
    1. `app/ui/components/` — 无头组件骨架：零样式，只发逻辑 `data-*` 与 aria
    2. `app/ui/skins/` — 皮肤正本：全部组件一份类串，方案只切 token
-   3. `app/ui/schemes/<slug>/` — 方案包：只有 `index.css` 与 `design.md`（设计语言正本，中英两份，英文攒批翻译）；四案同构的共享样式基底在 `app/ui/schemes/base.css`，方案文件只留令牌值、运行期梯与签名补丁
+   3. `app/ui/schemes/<slug>/` — 方案包：只有 `index.css` 与 `design.md`（设计语言正本，中英两份，英文攒批翻译）；四案同构的共享样式基底在 `app/ui/schemes/base.css`，方案文件只留令牌值、色梯块（历史兼容）与签名补丁
    4. `app/ui/utils/` — 无头 hooks 与工具
    5. `app/components/` — 文档站业务壳
    6. `app/demos/` — 组件示例，文档代码块唯一来源；`templates/` 子目录为场景模板 demo（一模板一目录一 `demo.tsx`），布局类整页模板同住此层（`category: "layout"`）
@@ -26,10 +26,11 @@ description: AI 需要了解项目结构、判断新文件落位、找某个职�
    12. `app/generated/` — 生成物，不手改
 2. `content/docs/` — 双语文档 mdx：根目录为指南页与总览，`component/` 与 `utils/` 为各自 API 文档，`templates/` 为模板章节（常见场景的成品组合）；`_meta.ts` 管导航，`sync.json` 记录双语同步白名单
 3. `packages/cli/` — npm 包 `litefy` 分发正本；用法见 `packages/cli/readme.md`
-4. `scripts/` — 仓库自有脚本，逐文件见下节
-5. `.agents/blueprints/` — 蓝图正本；域划分、三层目录与命名规则见 delivery 技能 blueprint 参考
-6. `.agents/skills/` — 技能正本（`.agents/skills/<name>/SKILL.md`），遵循 `.agents/skills` 开放标准目录约定
-7. `temp/` — 工作区，永不提交；AI 应开发者要求生成的讨论、交接等临时文档一律放这里
+4. `packages/theme-tint/` — npm 包 `litefy-theme-tint` 分发正本：自定义风格快照的运行时换色引擎与 hook（蓝图 `distribution/theme-tint.md`）；站点经 workspace 依赖引用同一份源码
+5. `scripts/` — 仓库自有脚本，逐文件见下节
+6. `.agents/blueprints/` — 蓝图正本；域划分、三层目录与命名规则见 delivery 技能 blueprint 参考
+7. `.agents/skills/` — 技能正本（`.agents/skills/<name>/SKILL.md`），遵循 `.agents/skills` 开放标准目录约定
+8. `temp/` — 工作区，永不提交；AI 应开发者要求生成的讨论、交接等临时文档一律放这里
 
 # scripts/ 逐文件
 

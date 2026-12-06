@@ -4,17 +4,7 @@ import { ArrowUpRight } from "@/components/icons";
 import { CardLink } from "./card-link";
 import { useSiteSkin } from "./site-skin";
 import type { StyleTemplate } from "../lib/style-templates";
-import minimalThumb from "../assets/showcase/minimal.webp";
-import neoThumb from "../assets/showcase/neo-brutalist.webp";
-import flatMinimalThumb from "../assets/showcase/flat-minimal.webp";
-import neonThumb from "../assets/showcase/neon-gradient.webp";
-
-const THUMBS: Record<string, string> = {
-  minimal: minimalThumb,
-  "neo-brutalist": neoThumb,
-  "flat-minimal": flatMinimalThumb,
-  "neon-gradient": neonThumb,
-};
+import { STYLE_THUMBS } from "../lib/style-thumbs";
 
 const content = {
   en: { open: "Open full showcase" },
@@ -39,7 +29,7 @@ export function ShowcaseCard({
       className="group flex flex-col gap-3"
     >
       <Image
-        src={THUMBS[tpl.slug]}
+        src={STYLE_THUMBS[tpl.slug]}
         alt={zh ? `${tpl.name.zh}方案预览` : `${tpl.name.en} style preview`}
         className="aspect-[2/1]"
       />

@@ -8,7 +8,7 @@ export const links: LinksFunction = () => [
   { rel: "stylesheet", href: globalHref },
 ];
 
-export const meta = appearanceMeta("");
+export const meta = appearanceMeta();
 
 export default function AppearanceRoute() {
   return (

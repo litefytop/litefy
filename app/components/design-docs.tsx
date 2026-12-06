@@ -3,7 +3,7 @@
 import { useLocation } from "react-router";
 import { FileText } from "@/components/icons";
 import { useSiteSkin } from "./site-skin";
-import { findStyleTemplateByPath, stripSchemePrefix } from "@/lib/style-templates";
+import { findStyleTemplateByPath, schemeDir, stripSchemePrefix } from "@/lib/style-templates";
 
 /* 当前车道只展示自己那份 design.md；车道与语言都取自路由前缀（blueprint: content/guide.md §4） */
 export function DesignDocs() {
@@ -11,7 +11,7 @@ export function DesignDocs() {
   const { pathname } = useLocation();
   const tpl = findStyleTemplateByPath(pathname);
   const zh = stripSchemePrefix(pathname).startsWith("/zh");
-  const href = `https://litefy.top/r/app/ui/schemes/${tpl.slug}/design.md`;
+  const href = `https://litefy.top/r/app/ui/schemes/${schemeDir(tpl)}/design.md`;
 
   return (
     <ul className={cn("not-typography flex flex-col gap-2 not-prose")}>

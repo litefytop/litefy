@@ -14,5 +14,5 @@ description: 新增 Litefy UI 风格（app/ui/schemes/ 下第三套及以后的 
 7. base 层全局 vs 挂载判定：会与皮肤产生目标歧义或属性竞争的，不设全局——显式挂载（先例：焦点环走 `focus-visible:focus-ring`，内层件不挂即无环；按压反馈由皮肤显式挂 `active:` utilities，未挂即无按压）；皮肤表达不了、或表达错了会变成功能缺陷的，留在方案层（先例：禁用 + `[inert]` 契约、裸 `border` 发丝色）
 8. 排版作用域用 `@scope (.typography) to (.not-typography)`、内部只写元素名选择器——@scope 不加权，层契约与岛语义见两份参照 `index.css`；不用 `:where` 链
 9. `design.md` 正文写法：编号分段短句；Do / Don't 只留方案语言边界，通用禁令外链 delivery 的 `references/skin-rules.md`、排版外链 `references/typography.md`、动效外链 `references/motion.md`、装饰外链 `references/decoration.md`、无障碍外链 ui-rules 技能；Components 只留专属令牌与未迁移短条，组件角色归蓝图 `ui/skins/<name>.md`；长文作用域机制描述随 `index.css` 同步
-10. 固定色方案不设 `[data-brand]` / `[data-surface]` ramp；可运行期换色的方案才设，且只重指向色板内令牌（先例：minimal 设、neo 不设）
+10. 新方案不设 `[data-brand]` / `[data-muted]` / `[data-background]` 色梯块：站点已改为整包换风格 + 自定义槽快照派生（`site/shell/custom-style.md`），档位属性不再被写入；四套既有方案的梯块只为兼容旧消费方保留
 11. 每套方案必须自答的三层参数，缺答即静默降级：字号阶梯逐档配行高与字距（不是全局一个 line-height）、时长三档配缓动与减动效清零、装饰层参数全部出自令牌——判定与下限见第 9 条三份外链，本文件不重复

@@ -1,8 +1,8 @@
 # Showcase · flat-minimal 车道（routes/flat-showcase.tsx · routes/flat-showcase.css）
 
-- 正本 `app/routes/flat-showcase.tsx` + 独立 Tailwind 入口 `flat-showcase.css`（`tailwindcss source(none)` + flat-minimal 方案，扫描 `ui/skins`、本页、appearance-panel、palette-section）；路由 `/flat/:lang/showcase/:slug`；共享律见同目录 `shared.md`
+- 正本 `app/routes/flat-showcase.tsx` + 独立 Tailwind 入口 `flat-showcase.css`（`tailwindcss source(none)` + flat-minimal 方案，扫描 `ui/skins`、本页、appearance-panel、style-swatch、style-switch-overlay、live-swatches、copy-style-css、bare-not-found、icons）；路由 `/flat/:lang/showcase/:slug`；共享律见同目录 `shared.md`
 - 观感全部读 flat-minimal 令牌——冷白画布、天蓝表面、1px 发丝边界、全直角、零阴影，日夜两档随外观切换整页重绘
-- 头部：muted 底 + 底部发丝线，锚点导航（色盘 / 交互 / 排版 / 规则），右侧控件组固定顺序 StyleMenu → AppearancePanel → 语言切换
+- 头部：muted 底 + 底部发丝线，锚点导航（色盘 / 交互 / 排版 / 规则），右侧控件组固定顺序 AppearancePanel → CopyStyleCss → 语言切换
 - hero：muted 色带——kicker 眉标、headline 档大标题、方案描述、primary + outline 两 CTA（buttonVariants：primary 查看组件 → `/flat/:lang/docs/overview`，outline 阅读文档 → `/flat/:lang/docs`），底部统计格（0px 圆角 / 1px 描边 / 0 阴影 / 22 枚令牌）发丝线分隔；静态展示无 hover 动效
 - 色盘：22 枚语义填充令牌 stylekit 式色卡网格（形态见 `shared.md`「色彩系统色卡」——色块内联读 `var(--token)` 随日夜档重绘，块内原值小签，卡下令牌名与角色）；前景/背景对比对（Aa）用令牌 utility 成对取色
 - 交互四法则（教学画布，按钮形态纪律豁免）：01 悬停只换底色（accent 悬停态，并写它的配对前景，无位移无阴影）；02 按压只压暗（crush：位移 0 + brightness 0.95）；03 焦点是 2px primary 实线 outline、offset 2px（destructive 转 destructive-foreground）；04 克制时长（120ms ease-frame 颜色过渡，对照禁止的弹跳/位移）；演示件只挂颜色过渡，不挂位移动画

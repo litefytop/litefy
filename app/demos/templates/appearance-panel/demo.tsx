@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { applyAttr, loadStored } from "@/lib/ramp-attrs";
-import { ColorSwatch, SegmentGroup } from "@/ui/skins";
-import { useMotionPreference, type MotionMode } from "@/ui/utils";
-import { useTheme, type ThemeMode } from "@/ui/utils";
+import { useState, type ReactNode } from "react";
+import { Button, ListBox, SegmentGroup } from "@/ui/skins";
+import { STYLE_TEMPLATES } from "@/lib/style-templates";
+import { useMotionPreference, useTheme } from "@/ui/utils";
+import type { MotionMode, ThemeMode } from "@/ui/utils";
 
 const THEME_OPTIONS: { value: ThemeMode; label: string }[] = [
   { value: "system", label: "System" },
@@ -14,109 +14,44 @@ const THEME_OPTIONS: { value: ThemeMode; label: string }[] = [
 
 const MOTION_OPTIONS: { value: MotionMode; label: string }[] = [
   { value: "system", label: "System" },
-  { value: "reduce", label: "Reduced" },
-  { value: "full", label: "Full" },
+  { value: "full", label: "On" },
+  { value: "reduce", label: "Off" },
 ];
 
-interface PaletteRowConfig {
-  storageKey: string;
-  attr: string;
-  label: string;
-  options: { name: string; label: string; swatch: string }[];
-}
-
-const PALETTE_ROWS: PaletteRowConfig[] = [
-  {
-    storageKey: "brand-storage",
-    attr: "data-brand",
-    label: "Brand color",
-    options: [
-      { name: "default", label: "Default", swatch: "oklch(84% 0 none)" },
-      { name: "amber", label: "Amber", swatch: "oklch(76.9% 0.188 70.08)" },
-      { name: "cyan", label: "Cyan", swatch: "oklch(71.5% 0.143 215.221)" },
-      { name: "emerald", label: "Emerald", swatch: "oklch(69.6% 0.17 162.48)" },
-      { name: "fuchsia", label: "Fuchsia", swatch: "oklch(66.7% 0.295 322.15)" },
-      { name: "indigo", label: "Indigo", swatch: "oklch(58.5% 0.233 277.117)" },
-      { name: "lime", label: "Lime", swatch: "oklch(76.8% 0.233 130.85)" },
-      { name: "orange", label: "Orange", swatch: "oklch(70.5% 0.213 47.604)" },
-      { name: "pink", label: "Pink", swatch: "oklch(65.6% 0.241 354.308)" },
-      { name: "purple", label: "Purple", swatch: "oklch(62.7% 0.265 303.9)" },
-      { name: "rose", label: "Rose", swatch: "oklch(64.5% 0.246 16.439)" },
-      { name: "sky", label: "Sky", swatch: "oklch(68.5% 0.169 237.323)" },
-      { name: "teal", label: "Teal", swatch: "oklch(70.4% 0.14 182.503)" },
-      { name: "violet", label: "Violet", swatch: "oklch(60.6% 0.25 292.717)" },
-    ],
-  },
-  {
-    storageKey: "muted-storage",
-    attr: "data-muted",
-    label: "Muted palette",
-    options: [
-      { name: "default", label: "Default", swatch: "oklch(92.2% 0 none)" },
-      { name: "gray", label: "Gray", swatch: "oklch(55.1% 0.027 264.364)" },
-      { name: "mauve", label: "Mauve", swatch: "oklch(55% 0.02 325.68)" },
-      { name: "mist", label: "Mist", swatch: "oklch(55% 0.015 219.6)" },
-      { name: "olive", label: "Olive", swatch: "oklch(55% 0.02 106.6)" },
-      { name: "slate", label: "Slate", swatch: "oklch(55.4% 0.046 257.417)" },
-      { name: "stone", label: "Stone", swatch: "oklch(55.3% 0.013 58.071)" },
-      { name: "taupe", label: "Taupe", swatch: "oklch(55% 0.015 39.5)" },
-      { name: "zinc", label: "Zinc", swatch: "oklch(55.2% 0.016 285.938)" },
-    ],
-  },
-];
-
-function useRamp(storageKey: string, attr: string): [string, (value: string) => void] {
-  const [value, setValue] = useState("");
-  const valueRef = useRef("");
-  useEffect(() => {
-    const stored = loadStored(storageKey);
-    if (valueRef.current !== stored) {
-      valueRef.current = stored;
-      setValue(stored);
-    }
-    applyAttr(attr, stored);
-  }, [storageKey, attr]);
-  const update = (next: string) => {
-    valueRef.current = next;
-    setValue(next);
-    localStorage.setItem(storageKey, JSON.stringify(next));
-    applyAttr(attr, next);
-  };
-  return [value, update];
-}
-
-function SwatchRow({ config }: { config: PaletteRowConfig }) {
-  const [active, setActive] = useRamp(config.storageKey, config.attr);
+function Swatch({ template }: { template: (typeof STYLE_TEMPLATES)[number] }) {
+  const { primary, accent, background, muted } = template.identity;
+  const cells: Array<[string, string]> = [
+    ["primary", primary],
+    ["accent", accent],
+    ["background", background],
+    ["muted", muted],
+  ];
   return (
-    <div className="flex flex-col gap-1">
-      <span className="text-xs font-medium text-inherit">{config.label}</span>
-      <ColorSwatch
-        aria-label={config.label}
-        options={config.options.map((option) => ({
-          value: option.name,
-          label: option.label,
-          color: option.swatch,
-          attrs: option.name === "default" ? { [config.attr]: "default" } : undefined,
-        }))}
-        value={active === "" ? "default" : active}
-        onValueChange={(value) => setActive(value === "default" ? "" : value)}
-      />
-    </div>
+    <span aria-hidden="true" className="flex shrink-0 items-center gap-1">
+      {cells.map(([slot, color]) => (
+        <span key={slot} className="size-4 border-hair border-border" style={{ backgroundColor: color }} />
+      ))}
+    </span>
   );
 }
 
-function Section({ label, children }: { label: string; children: ReactNode }) {
+function Row({ label, icon, children }: { label: string; icon?: ReactNode; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-2">
-      <h3 className="m-0 text-sm control-label">{label}</h3>
+    <div className="flex items-center gap-2">
+      <span className="flex shrink-0 items-center gap-1 text-label control-label text-foreground">
+        {icon}
+        {label}
+      </span>
       {children}
-    </section>
+    </div>
   );
 }
 
 export default function Demo() {
   const { theme, setTheme } = useTheme();
   const motion = useMotionPreference();
+  const [current, setCurrent] = useState(STYLE_TEMPLATES[0].slug);
+  const [highlight, setHighlight] = useState<number | null>(0);
 
   return (
     <div className="flex min-h-[36rem] w-full flex-col bg-background">
@@ -124,36 +59,56 @@ export default function Demo() {
         <p className="m-0 text-sm font-strong">Acme workspace</p>
         <span
           aria-hidden="true"
-          className="flex size-8 items-center justify-center rounded-full bg-background text-foreground border-frame border-border text-sm"
+          className="flex size-8 items-center justify-center rounded-pill border-frame border-border bg-background text-sm text-foreground"
         >
           AZ
         </span>
         <section className="absolute right-4 top-full z-10 mt-2 flex w-96 max-w-[calc(100vw_-_2rem)] flex-col gap-4 rounded-md border-frame border-border bg-background p-4 text-foreground shadow-elevated">
-          <Section label="Appearance">
+          <Row label="Theme">
             <SegmentGroup
-              aria-label="Appearance"
-              className="w-full"
+              aria-label="Theme"
+              className="min-w-0"
               value={theme}
               onValueChange={(value) => setTheme(value as ThemeMode)}
               options={THEME_OPTIONS}
             />
-          </Section>
-          <Section label="Motion">
+          </Row>
+
+          <Row label="Motion">
             <SegmentGroup
               aria-label="Motion"
-              className="w-full"
+              className="min-w-0"
               value={motion.mode}
               onValueChange={(value) => motion.setMode(value as MotionMode)}
               options={MOTION_OPTIONS}
             />
-          </Section>
-          <Section label="Palette">
-            <div className="flex flex-col gap-3">
-              {PALETTE_ROWS.map((config) => (
-                <SwatchRow key={config.storageKey} config={config} />
-              ))}
-            </div>
-          </Section>
+          </Row>
+
+          <section className="flex flex-col gap-2">
+            <h3 className="m-0 text-label control-label">Styles</h3>
+            <ListBox
+              bare
+              size="xl"
+              items={STYLE_TEMPLATES}
+              getKey={(template) => template.slug}
+              highlightIndex={highlight}
+              onHighlightChange={setHighlight}
+              onSelect={(template) => setCurrent(template.slug)}
+              className="max-h-56"
+              renderItem={(template) => (
+                <span className="flex w-full min-w-0 items-center gap-2">
+                  <span className={template.slug === current ? "min-w-0 flex-1 truncate font-strong" : "min-w-0 flex-1 truncate"}>
+                    {template.name.en}
+                  </span>
+                  <Swatch template={template} />
+                </span>
+              )}
+            />
+          </section>
+
+          <Button data-variant="outline" className="w-full">
+            Edit custom style
+          </Button>
         </section>
       </header>
 

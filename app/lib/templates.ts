@@ -131,16 +131,15 @@ export const TEMPLATE_COPY: Record<string, TemplateCopy> = {
     ],
   },
   "appearance-panel": {
-    title: { en: "Appearance & Motion Panel", zh: "外观与动效面板" },
+    title: { en: "Style & Appearance Panel", zh: "风格与外观面板" },
     desc: {
-      en: "A shell preference panel shown anchored to a topbar avatar button in its open state — appearance, motion and palette wired to useTheme, useMotionPreference and the color-swatch ramp. Not a settings page, and never tiled flat into content.",
-      zh: "壳层偏好面板——以打开态挂在顶栏头像钮下方展示：外观、动效与色板三节，挂 useTheme、useMotionPreference 与 ColorSwatch 色档切换；不是设置页，也不会平铺进内容区。",
+      en: "A shell preference panel shown anchored to a topbar avatar button in its open state — appearance and motion rows on top, then the style ListBox and the editor entry, wired to useTheme and useMotionPreference. Not a settings page, and never tiled flat into content.",
+      zh: "壳层偏好面板——以打开态挂在顶栏头像钮下方展示：外观与动效两行在上，下面是用 ListBox 的风格列表（名称 + 四格身份色板）与编辑入口；挂 useTheme 与 useMotionPreference，风格行走静态展示不导航；不是设置页，也不会平铺进内容区。",
     },
     category: "settings",
     thumb: "page",
     parts: [
       { en: "SegmentGroup", zh: "SegmentGroup", href: "/docs/component/segment-group" },
-      { en: "ColorSwatch", zh: "ColorSwatch", href: "/docs/component/color-swatch" },
       { en: "useTheme", zh: "useTheme", href: "/docs/utils/use-theme" },
       {
         en: "useMotionPreference",

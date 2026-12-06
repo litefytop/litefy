@@ -1,6 +1,7 @@
 # Showcase · neo-brutalist 车道（routes/neo-showcase.tsx · routes/neo-showcase.css）
 
-- 正本 `app/routes/neo-showcase.tsx` + 独立 Tailwind 入口 `neo-showcase.css`；路由 `/neo/:lang/showcase/:slug`；共享律见同目录 `shared.md`
+- 正本 `app/routes/neo-showcase.tsx` + 独立 Tailwind 入口 `neo-showcase.css`；路由 `/neo/:lang/showcase/:slug`；共享律见同目录 `shared.md`；入口扫描 `ui/skins`、本页、appearance-panel、style-swatch、style-switch-overlay、live-swatches、copy-style-css
+- 头部控件组：AppearancePanel → CopyStyleCss → 语言切换（面板与复制钮都走纯图标契约，复制钮文案 `md` 起显示）
 - 头部导航条：未溢出时根经 `neo-nav-fit` 按内容收缩，溢出时保留骨架 `w-full` 供测量，宽度不随可见条目数反复变化；间距经 `styles.root` 显式设为 0（覆盖骨架内联的 `0.25rem`）；2px 外框贴根容器；分隔线走子元素左缘（`[&>*:not(:first-child)]:border-s-2` 配 `border-border`），不用 `divide-x`——隐藏面板居末位但 `display:none` 不豁免 divide 的右缘线，尾随线会贴上 More 钮或末条目右缘形成双线/空单元格（用户定 2026-12-05 改左缘，两端边缘对称 2px）；More 触发钮经 `classNames.more` 覆盖为条目规格（`h-auto py-1 gap-x-1 px-2` + `text-xs!` / `font-sans!` / `font-black!` / `tracking-widest!` 带 `!` 压过皮肤 `control-text` 字声，hover 对齐条目 `hover:bg-foreground hover:text-background hover:no-underline`），chevron 覆盖 `size-3.5`（用户定 2026-12-05：More 缩齐条目，不抬条目就钮）
 - 正文按新野兽派设计语言复刻 minimal 车道同构信息（hero / 色盘 / 令牌 / 排版 / 交互 / 规则），首屏题走 headline 档（三行大字 + 描边字复刻保留，字号读方案 `--text-headline`，禁档外任意值与裸数字档名）
 - 动效四法演示对齐方案令牌：01 碾压（active 位移 = 静止阴影偏移，阴影清零）与 02 硬切（色不在过渡列表，无 opacity 淡入）照抄方案档；03 缓动的过渡列表写方案的 `box-shadow, translate`（禁 transition-all），150ms ease-out；04 命名避开方案 focus 语义（focus 是 2px 硬描边），悬停只增长阴影、不位移，演示走桌面档 8→12px（hover-12，primary 粉），避免边缘指针离开命中区后反复触发 hover；演示画布内元素不得自带嵌套 hover

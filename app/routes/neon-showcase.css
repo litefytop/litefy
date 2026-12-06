@@ -9,8 +9,10 @@
 @source "../ui/skins";
 @source "./neon-showcase.tsx";
 @source "../components/appearance-panel.tsx";
-@source "../components/palette-section.tsx";
-@source "../components/style-select.tsx";
+@source "../components/style-swatch.tsx";
+@source "../components/style-switch-overlay.tsx";
+@source "../components/live-swatches.tsx";
+@source "../components/copy-style-css.tsx";
 @source "../components/bare-not-found.tsx";
 @source "../components/icons.tsx";
 @source "../components/shader-background.tsx";

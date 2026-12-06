@@ -9,7 +9,6 @@ import { schemePrefixOf, stripSchemePrefix, toSchemeHref } from "../lib/style-te
 import { copyText } from "../lib/clipboard";
 import { Github } from "@/components/icons";
 import { AppearancePanel } from "./appearance-panel";
-import { StyleMenu, StyleSelect } from "./style-select";
 import { DocsSearchDialog, DocsSearchTrigger, useSearchHotkey } from "./docs-search";
 import { MotionPreferenceNotice } from "./motion-preference-notice";
 import { DocsPageNav } from "./docs-page-nav";
@@ -68,7 +67,6 @@ function SidebarFooter({ locale }: { locale: string }) {
   const { buttonVariants, cn } = useSiteSkin();
   return (
     <div className="flex flex-col gap-2 px-3 py-3 border-t">
-      <StyleSelect lang={locale === "zh" ? "zh" : "en"} className="w-full" />
       <div className="flex items-center justify-end gap-1">
         <AppearancePanel lang={locale === "zh" ? "zh" : "en"} />
         <LangSwitch locale={locale} />
@@ -282,7 +280,6 @@ function ShellHeader({
               className="min-w-0 max-sm:aspect-square max-sm:justify-center max-sm:px-0 sm:w-64"
             />
           )}
-          <StyleMenu lang={locale === "zh" ? "zh" : "en"} />
           <AppearancePanel lang={locale === "zh" ? "zh" : "en"} />
           <LangSwitch locale={locale} />
         </div>

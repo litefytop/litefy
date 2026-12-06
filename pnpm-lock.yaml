@@ -238,6 +238,9 @@ importers:
       isbot:
         specifier: ^5
         version: 5.2.2
+      litefy-theme-tint:
+        specifier: workspace:*
+        version: link:packages/theme-tint
       react:
         specifier: ^19.2.8
         version: 19.2.8
@@ -336,6 +339,12 @@ importers:
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
+
+  packages/theme-tint:
+    dependencies:
+      react:
+        specifier: '>=19'
+        version: 19.2.8
 
 packages:
 

@@ -37,6 +37,7 @@ export default defineConfig({
     alias: {
       "@": path.resolve(__dirname, "./app"),
       collections: path.resolve(__dirname, "./.source"),
+      "litefy-theme-tint": path.resolve(__dirname, "./packages/theme-tint/src/index.ts"),
     },
 
     noExternal: ["fumadocs-core", "fumadocs-ui", "fumadocs-openapi", "@fumadocs/base-ui"],

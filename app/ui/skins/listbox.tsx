@@ -66,13 +66,20 @@ export const listBoxClasses = {
   groupHeader: groupHeaderClasses,
 };
 
-export function ListBox<T>({ size = "lg", className, classNames, ...props }: ListBoxProps<T>) {
+export function ListBox<T>({
+  size = "lg",
+  className,
+  classNames,
+  bare = false,
+  ...props
+}: ListBoxProps<T> & { bare?: boolean }) {
   const { viewport: viewportOverride, ...slots } = classNames ?? {};
+  const viewportBase = bare ? listBoxViewportClasses : listBoxClasses.viewport;
   return (
     <ListBoxHeadless
       {...props}
       size={size}
-      className={cn(listBoxClasses.viewport, listBoxSizeClasses[size], viewportOverride, className)}
+      className={cn(viewportBase, listBoxSizeClasses[size], viewportOverride, className)}
       classNames={mergeStateSlots(
         { root: rootClasses, item: listBoxItemClasses, empty: emptyClasses, groups: groupsClasses, groupHeader: groupHeaderClasses },
         slots,
@@ -81,13 +88,20 @@ export function ListBox<T>({ size = "lg", className, classNames, ...props }: Lis
   );
 }
 
-export function OrderedListBox<T>({ size = "lg", className, classNames, ...props }: OrderedListBoxProps<T>) {
+export function OrderedListBox<T>({
+  size = "lg",
+  className,
+  classNames,
+  bare = false,
+  ...props
+}: OrderedListBoxProps<T> & { bare?: boolean }) {
   const { viewport: viewportOverride, ...slots } = classNames ?? {};
+  const viewportBase = bare ? listBoxViewportClasses : listBoxClasses.viewport;
   return (
     <OrderedListBoxHeadless
       {...props}
       size={size}
-      className={cn(listBoxClasses.viewport, listBoxSizeClasses[size], viewportOverride, className)}
+      className={cn(viewportBase, listBoxSizeClasses[size], viewportOverride, className)}
       classNames={mergeStateSlots(
         { root: rootClasses, item: listBoxItemClasses, empty: emptyClasses, groupHeader: groupHeaderClasses },
         slots,

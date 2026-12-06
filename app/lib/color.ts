@@ -287,3 +287,7 @@ export function toRgbString(c: RGBA): string {
   const n = (v: number) => Math.round(clamp01(v) * 255);
   return c.a < 1 ? `rgb(${n(c.r)} ${n(c.g)} ${n(c.b)} / ${Math.round(c.a * 100)}%)` : `rgb(${n(c.r)} ${n(c.g)} ${n(c.b)})`;
 }
+
+/* sRGB → OKLCH runs the engine's matrix backwards; the engine owns it so the
+   editor (normalising a typed hex) and the derived law never disagree. */
+export { srgbToOklch } from "litefy-theme-tint";

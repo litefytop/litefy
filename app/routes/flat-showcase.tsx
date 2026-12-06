@@ -4,10 +4,10 @@ import flatShowcaseHref from "./flat-showcase.css?url";
 import { AnimatedContent, Button, Card, NavBar } from "@/ui/skins";
 import { buttonVariants, chipBase, chipVariants, cn } from "@/ui/skins";
 import { AppearancePanel } from "../components/appearance-panel";
-import { StyleMenu } from "../components/style-select";
+import { CopyStyleCss } from "../components/copy-style-css";
 import { BareNotFound } from "../components/bare-not-found";
 import { CopySwatch } from "../components/copy-swatch";
-import { PaletteSection } from "../components/palette-section";
+import { LiveSwatches } from "../components/live-swatches";
 import { SiteSkinProvider } from "@/components/site-skin";
 import { siteSkin } from "@/components/site-skin-bundle";
 import { findStyleTemplate } from "../lib/style-templates";
@@ -156,13 +156,13 @@ const COPY: Record<
         ["0", "阴影层级"],
         ["22", "语义令牌"],
       ],
-      ramp: "实时色阶",
-      rampDesc: "品牌色可切换——描边、圆角与零阴影锁定不变。选一档，下方色卡全部重绘。",
+      ramp: "实时令牌",
+      rampDesc: "品牌与悬停是固定实色——描边、圆角与零阴影一并锁定。下方色卡读取当前令牌值，切换外观时整组重绘。",
     },
     palette: {
       eyebrow: "01 — 色盘",
       title: "颜色总览",
-      lead: "冷白画布、浅天蓝表面，品牌色可随时切换。22 枚语义令牌：画布、表面、禁用档亮暗各一套，品牌与悬停档走实时色阶，语义四族日夜同值——色块读取当前令牌值，切换外观或品牌，整页重绘。颜色永远携带含义，说不出它标的是哪种状态或动作，它就不该出现。",
+      lead: "冷白画布、浅天蓝表面，品牌与悬停是整包固定实色。22 枚语义令牌：画布、表面、禁用档亮暗各一套，语义四族日夜同值——色块读取当前令牌值，切换外观即整页重绘。颜色永远携带含义，说不出它标的是哪种状态或动作，它就不该出现。",
       pairs: "前景 / 背景对比对",
       pairLabels: [
         ["品牌文字 压 品牌色", "primary-foreground / primary"],
@@ -233,13 +233,13 @@ const COPY: Record<
       title: "七条识别点",
       lead: "每条识别点都是方案强制执行的令牌或属性，而不是风格手册里的口头约定——换方案，规则就换。",
       principles: [
-        { n: "01", title: "冷调蓝系", body: "sky 家族承担画布与表面：冷白画布、浅天蓝表面；默认深天蓝品牌，运行时可换色阶。底色冷静，不暖、不艳。" },
+        { n: "01", title: "冷调蓝系", body: "sky 家族承担画布与表面：冷白画布、浅天蓝表面；品牌是整包固定的深天蓝。底色冷静，不暖、不艳。" },
         { n: "02", title: "发丝边界", body: "1px 描边是唯一线宽：control / hair / frame 三档同值。边框色是前景色 14% 透明，随底色自适应亮暗。" },
         { n: "03", title: "全直角", body: "半径阶梯每一档答 0px，含 pill 与 disc。共享代码写来的 rounded-lg 在这里得到直角——切换方案改变的是观感，不是丢失。" },
         { n: "04", title: "零阴影", body: "所有阴影角色答 none，层级只靠边界线、表面阶梯与留白。唯一豁免是选中双环——它是环，不是阴影。" },
         { n: "05", title: "边界建层级", body: "画布 → 表面 → 浮层三级表面阶梯，浮层一律带框。禁止用阴影或透明度补深度。" },
         { n: "06", title: "颜色带语义", body: "状态四族成套取用：静置背景、悬停档、文字色一一对应。状态色只用于状态，不作装饰、不当层级。" },
-        { n: "07", title: "克制", body: "动效只换色与淡入淡出，无位移、无弹跳、无戏剧化登场。品牌色稀缺：一屏一个主操作；换色阶只动品牌与悬停档，骨架不动。" },
+        { n: "07", title: "克制", body: "动效只换色与淡入淡出，无位移、无弹跳、无戏剧化登场。品牌色稀缺：一屏一个主操作；品牌与悬停固定，只随整包风格更换。" },
       ],
       doTitle: "要做",
       dontTitle: "别做",
@@ -272,7 +272,7 @@ const COPY: Record<
         { title: "高密度信息", body: "44px 命中区与紧凑字阶并存，一屏放下更多行，每一行仍然点得准、读得清。" },
         { title: "状态一眼分明", body: "语义四族日夜同值，静置、悬停、文字三档成套——错误与成功绝不含糊。" },
         { title: "键盘全通路", body: "焦点环从不消失，Tab 顺序即视觉顺序，指针能做的键盘都能做。" },
-        { title: "日夜两档成立", body: "亮暗两套令牌各自手工调校，默认暗档品牌反转为亮天蓝配深字；换色阶后两档各自配对，来回切换无破相。" },
+        { title: "日夜两档成立", body: "亮暗两套令牌各自手工调校，暗档品牌反转为亮天蓝配深字；两套配对各自成立，来回切换无破相。" },
         { title: "打印恒白底", body: "打印车道接管 color-scheme，纸面恒白底黑字——报表与单据不费碳粉。" },
         { title: "无阴影层级", body: "边界线、表面阶梯与留白建立全部纵深，投影为零——界面干净，渲染也干净。" },
       ],
@@ -300,14 +300,14 @@ const COPY: Record<
         ["0", "Shadow levels"],
         ["22", "Semantic tokens"],
       ],
-      ramp: "Live ramps",
+      ramp: "Live tokens",
       rampDesc:
-        "The brand ramp is switchable — strokes, corners and zero shadows stay locked. Pick one, every swatch below repaints.",
+        "Brand and hover are fixed solids — strokes, corners and zero shadows are locked with them. The swatches below read the current token values and repaint together when the appearance flips.",
     },
     palette: {
       eyebrow: "01 — Palette",
       title: "Colour wall",
-      lead: "Cool-white canvas, pale-sky surfaces, and a brand you can switch at runtime. Twenty-two semantic tokens: the canvas, surface and disabled steps are authored per tier, brand and hover ride live ramps, the four status families answer the same values in both modes — every swatch reads the live token value, so switching appearance or brand repaints the whole page. Colour always carries meaning: if you cannot name the state or action it marks, it should not be there.",
+      lead: "Cool-white canvas, pale-sky surfaces, with brand and hover shipped as fixed solids. Twenty-two semantic tokens: the canvas, surface and disabled steps are authored per tier, the four status families answer the same values in both modes — every swatch reads the live token value, so flipping the appearance repaints the whole page. Colour always carries meaning: if you cannot name the state or action it marks, it should not be there.",
       pairs: "Foreground / background pairs",
       pairLabels: [
         ["Brand text on brand", "primary-foreground / primary"],
@@ -378,13 +378,13 @@ const COPY: Record<
       title: "Seven identity marks",
       lead: "Every mark is a token or attribute the scheme enforces — not a note in a style guide. Change the scheme, change the rule.",
       principles: [
-        { n: "01", title: "Cool sky family", body: "The sky family carries the canvas and surface: cool-white canvas, pale-sky surfaces, with a deep-sky brand by default that you can re-ramp at runtime. Calm, never warm, never loud." },
+        { n: "01", title: "Cool sky family", body: "The sky family carries the canvas and surface: cool-white canvas, pale-sky surfaces, with the brand shipped as a fixed deep sky. Calm, never warm, never loud." },
         { n: "02", title: "Hairline boundaries", body: "1px is the only stroke: control / hair / frame answer the same value. Border colour is foreground at 14%, adapting to whatever sits beneath." },
         { n: "03", title: "Square everywhere", body: "Every radius step answers 0px, pills and discs included. A shared rounded-lg arrives here as a square corner — switching schemes changes looks, never availability." },
         { n: "04", title: "Zero shadow", body: "Every shadow role answers none; hierarchy rides boundaries, surface steps and whitespace alone. The only exemption is the flat selection ring — a ring, not a shadow." },
         { n: "05", title: "Boundaries build depth", body: "Canvas → surface → raised overlay: three surface steps, every overlay framed. Depth is never patched in with shadow or opacity." },
         { n: "06", title: "Colour carries meaning", body: "The four status families are taken as sets: rest fill, hover step, text colour in pairs. Status colour is for status — never decoration, never hierarchy." },
-        { n: "07", title: "Restraint", body: "Motion is colour shifts and fades only — no displacement, no bounce, no dramatic entrances. Brand stays scarce: one primary action per screen. Re-ramping moves only brand and hover, never the skeleton." },
+        { n: "07", title: "Restraint", body: "Motion is colour shifts and fades only — no displacement, no bounce, no dramatic entrances. Brand stays scarce: one primary action per screen. Brand and hover are fixed and only change with the whole scheme." },
       ],
       doTitle: "DO",
       dontTitle: "DON'T",
@@ -417,7 +417,7 @@ const COPY: Record<
         { title: "Dense by design", body: "44px hit targets coexist with a compact type ladder: more rows per screen, every row still precise to click and clear to read." },
         { title: "Unambiguous states", body: "Four status families, one authored set for both modes — rest, hover and text in pairs. Error and success never blur together." },
         { title: "Keyboard complete", body: "The focus ring never vanishes, Tab order is visual order, and everything a pointer can do the keyboard can do." },
-        { title: "Two authored tiers", body: "Light and dark are hand-tuned token sets; the default dark brand inverts to bright sky with dark ink, and every ramp pairs itself in both tiers. Toggle back and forth — nothing breaks." },
+        { title: "Two authored tiers", body: "Light and dark are hand-tuned token sets; the dark brand inverts to bright sky with dark ink, and both pairings hold on their own. Toggle back and forth — nothing breaks." },
         { title: "Print stays white", body: "The print lane takes over color-scheme: paper output is always white with black ink — reports and forms save toner." },
         { title: "Depth without shadow", body: "Boundaries, surface steps and whitespace carry all the depth. Zero drop shadows — a clean interface and a clean render." },
       ],
@@ -499,8 +499,8 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
           )}
         />
         <div className="ms-auto flex shrink-0 items-center gap-1">
-          <StyleMenu lang={lang} />
           <AppearancePanel lang={lang} />
+          <CopyStyleCss slug="flat-minimal" lang={lang} />
           <Button
             type="button"
             data-variant="outline"
@@ -536,7 +536,7 @@ function Hero({ t, lang }: { t: T; lang: Lang }) {
             <h2 className="text-sm font-semibold">{t.hero.ramp}</h2>
             <p className="mt-1 text-xs text-foreground">{t.hero.rampDesc}</p>
             <div className="mt-3">
-              <PaletteSection palettes={tpl?.palettes ?? []} lang={lang} />
+              <LiveSwatches lang={lang} />
             </div>
           </div>
           <div className="flex flex-wrap gap-2">

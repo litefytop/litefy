@@ -2,12 +2,11 @@ import * as React from "react";
 import type { LinksFunction, MetaFunction } from "react-router";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { AppearancePanel } from "../components/appearance-panel";
+import { CopyStyleCss } from "../components/copy-style-css";
 import { CopySwatch } from "../components/copy-swatch";
-import { PaletteSection } from "../components/palette-section";
-import { StyleMenu } from "../components/style-select";
+import { LiveSwatches } from "../components/live-swatches";
 import { SiteSkinProvider, useSiteSkin } from "@/components/site-skin";
 import { siteSkin } from "@/components/site-skin-bundle";
-import { findStyleTemplate } from "../lib/style-templates";
 import neoShowcaseHref from "./neo-showcase.css?url";
 import {
   ArrowLeft,
@@ -38,7 +37,6 @@ const PINK_N = "#f6339a"; // pink-500
 const GREEN_N = "#7ccf00"; // lime-500
 const CYAN_N = "#00b8db"; // cyan-500
 const ORANGE_N = "#ff6900"; // orange-500
-const tpl = findStyleTemplate("neo-brutalist");
 const SECTION = "scroll-mt-16 border-b-4 border-border px-2 py-8 md:px-4 md:py-12";
 const HEADLINE = "typo-h1 uppercase";
 const EYEBROW = "mb-2 block typo-overline";
@@ -87,7 +85,7 @@ const COPY: Record<
     type: { eyebrow: string; title: string; lead: string; ladder: string; groupDisplay: string; groupReading: string; groupMechanism: string; prose: string; essayTitle: string; p1: string; p2: string; h3: string; p3a: string; p3b: string; listA: string; listB: string; listC: string; quote: string };
     rules: { eyebrow: string; title: string; lead: string; principles: { n: string; title: string; body: string }[]; do: string[]; dont: string[]; doTitle: string; dontTitle: string };
     closing: { eyebrow: string; title: string; lead: string; cards: { title: string; body: string }[] };
-    footer: { desc: string; docs: string; styles: string; install: string; rights: string };
+    footer: { desc: string; docs: string; styles: string; install: string; custom: string; rights: string };
   }
 > = {
   en: {
@@ -107,16 +105,16 @@ const COPY: Record<
         ["0px", "BORDER RADIUS"],
         ["4px", "BORDER WIDTH"],
         ["4px", "SHADOW OFFSET"],
-        ["2", "LIVE RAMPS"],
+        ["2", "LIVE TOKENS"],
       ],
-      ramp: "Live ramps",
+      ramp: "Live tokens",
       rampDesc:
-        "Brand and hover fills ride switchable ramps — strokes, shadows and the canvas stay locked. Pick one, every swatch below repaints.",
+        "Brand and hover fills are fixed solids — strokes, shadows and the canvas are locked with them. The swatches below read the current token values and repaint when the appearance flips.",
     },
     palette: {
       eyebrow: "// Color System",
       title: "PALETTE",
-      lead: "Black strokes and a paper canvas are the fixed skeleton. Brand and hover fills ride switchable ramps; four semantic families keep their paired text. No pastels, no gradients — pick a ramp above and every swatch repaints.",
+      lead: "Black strokes and a paper canvas are the fixed skeleton. Brand and hover fills are fixed solids too; four semantic families keep their paired text. No pastels, no gradients — the swatches below read the tokens as they are.",
       swatches: [
         { token: "--primary", role: "CTA / Selected" },
         { token: "--primary-hover", role: "CTA pressed" },
@@ -173,9 +171,9 @@ const COPY: Record<
         },
       ],
       crushNote: "shadow-8px → active translate is exactly 8px",
-      snapNote: "Background snaps from canvas to the hover ramp — no fade",
+      snapNote: "Background snaps from the canvas to the hover fill — no fade",
       cardTitle: "Project Card",
-      cardBody: "Hover — shadow takes the brand ramp + BG snaps",
+      cardBody: "Hover — shadow takes the brand fill + BG snaps",
       cardNote: "Shadow grows 8px → 12px and switches from canvas to var(--color-primary)",
       spring: "Soft spring (forbidden here)",
       brutal: "Brutal ease-out 150ms",
@@ -209,7 +207,7 @@ const COPY: Record<
         { n: "01", title: "BLACK STROKE", body: "Thick pure-black strokes are the structural grammar: they separate panels, controls and colour blocks, and the boundary itself is the graphic statement — the page reads as a set of placed objects." },
         { n: "02", title: "BOXY BUILD", body: "Corners stay square; components keep blunt, heavy silhouettes. Inputs, cards and buttons occupy a definite area instead of melting into the surface — mechanical and declarative, never soft." },
         { n: "03", title: "STAMPED SHADOW", body: "Shadows are hard-edged, flat and clearly offset, like a second solid shape stamped slightly out of register. Depth comes from consistent offset direction, never from darkening." },
-        { n: "04", title: "CLASHING ACCENTS", body: "The brand ramp hits a bright flat canvas to interrupt, signal and charge; the canvas, strokes and the yellow hover flood stay fixed. Black strokes keep the collisions legible; colour carries a duty and never fills blank space." },
+        { n: "04", title: "CLASHING ACCENTS", body: "The brand and hover solids hit a bright flat canvas to interrupt, signal and charge; the canvas, strokes and the yellow hover flood stay fixed. Black strokes keep the collisions legible; colour carries a duty and never fills blank space." },
         { n: "05", title: "FLAT SURFACE", body: "No gradients, no glass translucency, no soft shading. A surface is a flat colour field; hierarchy rides on stroke, position, scale and contrast — a panel is a panel." },
         { n: "06", title: "DELIBERATE ROUGHNESS", body: "Where product design goes quiet, it goes loud; where polish tries to hide, it shows its construction. Rough is not random: alignment, copy, contrast and hierarchy stay disciplined." },
       ],
@@ -254,6 +252,7 @@ const COPY: Record<
       docs: "Docs",
       styles: "Styles",
       install: "Installation",
+      custom: "Custom",
       rights: "Litefy UI — neo-brutalist showcase, replicated from the style's design language.",
     },
   },
@@ -274,15 +273,15 @@ const COPY: Record<
         ["0px", "圆角半径"],
         ["4px", "描边宽度"],
         ["4px", "阴影偏移"],
-        ["2", "实时色阶"],
+        ["2", "实时令牌"],
       ],
-      ramp: "实时色阶",
-      rampDesc: "品牌与悬停填充走可切换的色阶——描边、阴影与画布锁定不变。选一档，下方色卡全部重绘。",
+      ramp: "实时令牌",
+      rampDesc: "品牌与悬停填充是固定实色——描边、阴影与画布一并锁定。下方色卡读取当前令牌值，切换外观时整组重绘。",
     },
     palette: {
       eyebrow: "// 色彩系统",
       title: "色板",
-      lead: "黑描边与纸色画布是锁定的骨架。品牌与悬停填充走可切换的色阶；四族语义色保留各自的配对文字。不用粉彩、不用渐变——上方选一档，色卡全部重绘。",
+      lead: "黑描边与纸色画布是锁定的骨架。品牌与悬停填充同样是固定实色；四族语义色保留各自的配对文字。不用粉彩、不用渐变——下方色卡直接读当前令牌值。",
       swatches: [
         { token: "--primary", role: "CTA / 选中" },
         { token: "--primary-hover", role: "品牌按压" },
@@ -339,9 +338,9 @@ const COPY: Record<
         },
       ],
       crushNote: "阴影 8px → 按下位移正好 8px",
-      snapNote: "背景色从画布瞬间硬切到悬停色阶——没有淡入",
+      snapNote: "背景色从画布瞬间硬切到悬停实色——没有淡入",
       cardTitle: "项目卡片",
-      cardBody: "悬停——阴影取品牌色阶 + 背景色硬切",
+      cardBody: "悬停——阴影取品牌实色 + 背景色硬切",
       cardNote: "悬停时阴影 8px → 12px，颜色从画布换成 var(--color-primary)",
       spring: "柔和弹簧（此处禁止）",
       brutal: "野兽 ease-out 150ms",
@@ -375,7 +374,7 @@ const COPY: Record<
         { n: "01", title: "黑色描边", body: "粗壮的纯黑描边是结构语法：它分开面板、控件与色块，边界本身就是图形声明，页面读起来像一组被摆放好的物体。" },
         { n: "02", title: "方正构造", body: "转角保持方正，组件保留钝重的块状轮廓。输入区、卡片、按钮明确占据一块区域，不融进周围表面——机械感与宣告感，不是柔软。" },
         { n: "03", title: "盖章式投影", body: "投影硬边、平涂、明显错位，像第二个实心形状没对准就盖在主体下方。不靠渐暗描绘纵深，靠偏移方向的一致性建立图形关系。" },
-        { n: "04", title: "冲突强调色", body: "品牌与悬停色阶撞在明亮的平涂画布上，为的是打断、信号与情绪电压；画布与描边固定不动。黑色描边让碰撞保持可读；色彩承担职责，不填满空白。" },
+        { n: "04", title: "冲突强调色", body: "品牌与悬停实色撞在明亮的平涂画布上，为的是打断、信号与情绪电压；画布与描边固定不动。黑色描边让碰撞保持可读；色彩承担职责，不填满空白。" },
         { n: "05", title: "平面表面", body: "去除渐变、玻璃半透明与柔和明暗塑形。表面就是平整色域，层级靠描边、位置、尺度与对比建立——面板就是面板。" },
         { n: "06", title: "刻意粗粝", body: "别人趋于安静，它选高声量；精修试图隐身，它让构造痕迹可见。粗粝不等于随意：对齐、文案、对比与层级仍然有纪律。" },
       ],
@@ -420,6 +419,7 @@ const COPY: Record<
       docs: "文档",
       styles: "风格",
       install: "安装",
+      custom: "自定义",
       rights: "Litefy UI — neo-brutalist showcase，按该风格设计语言复刻。",
     },
   },
@@ -495,8 +495,8 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
           )}
         />
         <div className="ms-auto flex items-center gap-1">
-          <StyleMenu lang={lang} />
           <AppearancePanel lang={lang} />
+          <CopyStyleCss slug="neo-brutalist" lang={lang} />
           <Button
             type="button"
             data-variant="outline"
@@ -540,7 +540,7 @@ function Hero({ t, lang }: { t: T; lang: Lang }) {
         <div className="mb-6 border-4 border-foreground bg-background p-3 text-foreground">
           <h2 className="mb-1 text-sm font-black uppercase tracking-widest">{t.hero.ramp}</h2>
           <p className="mb-3 font-mono text-xs leading-relaxed">{t.hero.rampDesc}</p>
-          <PaletteSection palettes={tpl?.palettes ?? []} lang={lang} />
+          <LiveSwatches lang={lang} />
         </div>
         <div className="mb-6 flex flex-col gap-2 sm:flex-row">
           <Link to={`/neo/${lang}/docs/overview`} className={buttonVariants.primary}>
@@ -955,12 +955,12 @@ function SiteFooter({ t, lang }: { t: T; lang: Lang }) {
             >
               {t.footer.install}
             </Link>
-            <a
-              href={`/${lang}/showcase/minimal`}
+            <Link
+              to={`/${lang}`}
               className="text-xs font-black tracking-widest text-background/70 uppercase transition-colors duration-150 hover:text-foreground"
             >
-              Minimal
-            </a>
+              {t.footer.custom}
+            </Link>
           </nav>
         </div>
         <div className="flex flex-col items-start justify-between gap-2 md:flex-row md:items-center">

@@ -5,7 +5,7 @@ import { AnimatedContent, Button, Card, NavBar } from "@/ui/skins";
 import { buttonVariants, chipBase, chipVariants, cn } from "@/ui/skins";
 import { ShaderBackground } from "../components/shader-background";
 import { AppearancePanel } from "../components/appearance-panel";
-import { StyleMenu } from "../components/style-select";
+import { CopyStyleCss } from "../components/copy-style-css";
 import { BareNotFound } from "../components/bare-not-found";
 import { CopySwatch } from "../components/copy-swatch";
 import { SiteSkinProvider } from "@/components/site-skin";
@@ -521,8 +521,8 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
           )}
         />
         <div className="ms-auto flex shrink-0 items-center gap-1">
-          <StyleMenu lang={lang} />
           <AppearancePanel lang={lang} />
+          <CopyStyleCss slug="neon-gradient" lang={lang} />
           <Button
             type="button"
             data-variant="outline"

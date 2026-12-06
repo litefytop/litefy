@@ -5,11 +5,10 @@ description: The styles Litefy ships today, each with one self-contained stylesh
 
 import { DesignDocs } from "@/components/design-docs";
 import { StyleStylesheets } from "@/components/style-stylesheets";
-import { ShowcaseLink } from "@/components/showcase-link";
 
 Litefy components ship unstyled. A **style** is a self-contained package: you pick one at install time and it owns every color, radius, shadow, motion and typography rule in your app; a route loads exactly one style's stylesheet, and styles never mix within a page.
 
-All four schemes open the same three runtime tiers via `<html>` attributes — brand (14 stops), muted (23 stops: 8 near-neutral families + 13 brand colors, colored allowed) and the background palette (9 near-neutral families); only their default values differ. The background stays near-neutral and a coloured muted never tints the canvas; radius is fixed per scheme. The Theme Editor page (`/tools/appearance`) offers a live preview and preset codes; each scheme's look-and-feel tour and live ramps live in the showcase, this page only covers the stylesheets themselves.
+Styles are one slot and three lanes. **Custom** is the default slot: it ships as the soft minimal face of `schemes/minimal` and works as-is, or you can open the theme editor and change the brand colour, secondary surface, accent, canvas, radius, shadows and fonts, then keep the result as a local snapshot. The other three (Neo-brutalist / Neon Gradient / Flat Minimal) are preset lanes: switching one swaps the whole page and none of them takes local edits, while the preset set keeps growing and being upgraded across releases — a new face plugs in through the same `StyleTemplate` and shows up in the panel and the home gallery on its own. Layered palette tiers and the runtime tier attributes are gone; this page only covers the stylesheets themselves.
 
 The panel below lists the current lane's single stylesheet — open it to read its token ladder, palette ramps and `@theme` mapping.
 
@@ -30,6 +29,6 @@ Only dimensions solved back out of other constants take a namespace — that is 
 
 <DesignDocs />
 
-- **See it painted**: the current style's look-and-feel tour (palette / typography / interaction / design rules / live ramps) lives on <ShowcaseLink />; the demos on any component page render under the stylesheet loaded by the current route — switching styles means switching routes.
+- **See it painted**: the demos on any component page render under the stylesheet loaded by the current route — switching styles means switching routes. Each of the three presets has its own full showcase (palette / typography / interaction / design rules / live ramps), reachable from the home "Pick a preset style" card; the default slot has no showcase — its look is the home page and the component pages themselves, and the customisation entry is the [theme editor](/en/tools/appearance).
 
 Each style differs in sizing, spacing and width rules; those belong to each style's showcase rules band and its `design.md` — this page keeps no cross-style chapters.

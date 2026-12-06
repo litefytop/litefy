@@ -6,11 +6,11 @@ import { popoverWidthClasses } from "./popover";
 
 const rootClasses = "m-0 p-0 list-none text-foreground";
 
-const itemClasses =
-  "m-0 not-last:border-b-hair not-last:border-border";
+// 分隔线只画在组边界（组标签上方），组内条目之间不加线，保证「同组无线、跨组有线」的层级可读性
+const itemClasses = "m-0";
 
 const labelClasses =
-  "m-0 not-last:border-b-hair not-last:border-border " +
+  "m-0 not-first:border-t-hair not-first:border-border " +
   "px-3 py-snug text-sm leading-5 control-label text-foreground";
 
 const itemButtonBaseClasses =

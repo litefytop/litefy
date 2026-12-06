@@ -26,12 +26,12 @@ const families = [
   { name: "文档", suffix: "/docs/*" },
   { name: "展示页", suffix: "/showcase/:slug" },
   { name: "颜色工具", suffix: "/tools/color" },
-  { name: "独立配色页", suffix: "/tools/appearance" },
+  { name: "主题编辑器", suffix: "/tools/appearance" },
 ];
 
 for (const { prefix } of templates) {
   const lane = prefix.replace(/^\//u, "");
-  const laneLabel = lane || "minimal";
+  const laneLabel = lane || "custom";
   for (const { name, suffix } of families) {
     const pattern = `${lane ? `${lane}/` : ""}:lang${suffix}`;
     const module = routeModules.get(pattern);
