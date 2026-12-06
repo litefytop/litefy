@@ -8,13 +8,18 @@ import {
 
 export type ThemeMode = "light" | "dark";
 
+/* 阴影风格只有「系列」这一层可选：大中小由组件自己取 faint / subtle / base /
+   elevated / pressed，编辑器和导出都不再暴露数值。 */
+export const SHADOW_SERIES = ["soft", "halo", "glow", "inner", "layered", "elevation"] as const;
+export type ShadowSeries = (typeof SHADOW_SERIES)[number];
+
 export interface CustomStyleSnapshot {
   version: 1;
   colors: { primary: string; muted: string; accent: string; background: string };
   /* `--radius-md` as a px literal, e.g. "12px". */
   radius: { base: string };
-  /* Elevation template parameters: blur / offsetY in px, alpha in %. */
-  shadow: { blur: number; alpha: number; offsetY: number };
+  /* 阴影色只喂墨色层（soft / inner / layered / elevation）；halo、glow 仍读品牌色。 */
+  shadow: { series: ShadowSeries; color: string };
   fonts: { sans: string; mono: string };
 }
 
@@ -29,6 +34,8 @@ export const INK: Oklch = { l: 0.145, c: 0, h: 0 };
 export const PAPER: Oklch = { l: 0.985, c: 0, h: 0 };
 const INK_LITERAL = "oklch(14.5% 0 none)";
 const PAPER_LITERAL = "oklch(98.5% 0 none)";
+/* 阴影墨色的默认值 = 墨阶最深的一档，跟色墙里的「中性灰 950」是同一个值。 */
+export const DEFAULT_SHADOW_INK = INK_LITERAL;
 
 export const FACTORY_SNAPSHOT: CustomStyleSnapshot = {
   version: CUSTOM_STYLE_VERSION,
@@ -39,7 +46,7 @@ export const FACTORY_SNAPSHOT: CustomStyleSnapshot = {
     background: "oklch(97% 0 none)",
   },
   radius: { base: "12px" },
-  shadow: { blur: 6, alpha: 6, offsetY: 2 },
+  shadow: { series: "soft", color: INK_LITERAL },
   fonts: {
     sans: '"Gill Sans", "Gill Sans MT", Calibri, sans-serif',
     mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
@@ -59,8 +66,13 @@ export function isCustomStyleSnapshot(value: unknown): value is CustomStyleSnaps
     if (typeof colors[key] !== "string" || !parseOklch(colors[key] as string)) return false;
   }
   if (typeof radius.base !== "string") return false;
-  for (const key of ["blur", "alpha", "offsetY"] as const) {
-    if (typeof shadow[key] !== "number" || !Number.isFinite(shadow[key] as number)) return false;
+  if (!SHADOW_SERIES.includes(shadow.series as ShadowSeries)) return false;
+  /* `color` 是后加的槽：老快照没有它也要照样认，读出来再补默认墨色。 */
+  if (
+    shadow.color !== undefined &&
+    (typeof shadow.color !== "string" || !parseOklch(shadow.color))
+  ) {
+    return false;
   }
   return typeof fonts.sans === "string" && typeof fonts.mono === "string";
 }
@@ -69,7 +81,12 @@ export function readSnapshot(): CustomStyleSnapshot | null {
   if (typeof localStorage === "undefined") return null;
   try {
     const parsed: unknown = JSON.parse(localStorage.getItem(CUSTOM_STYLE_KEY) ?? "null");
-    return isCustomStyleSnapshot(parsed) ? parsed : null;
+    if (!isCustomStyleSnapshot(parsed)) return null;
+    const shadow = parsed.shadow as { series: ShadowSeries; color?: string };
+    return {
+      ...parsed,
+      shadow: { series: shadow.series, color: shadow.color ?? DEFAULT_SHADOW_INK },
+    };
   } catch {
     return null;
   }
@@ -143,39 +160,73 @@ function radiusPx(base: string): number {
   return Math.min(48, Math.max(0, Math.round(px)));
 }
 
-function elevation(params: CustomStyleSnapshot["shadow"]): string {
-  const offset = Math.max(0, params.offsetY);
-  const blur = Math.max(0, params.blur);
-  const alpha = Math.min(90, Math.max(0, params.alpha));
-  const round = (n: number) => Math.round(n * 10) / 10;
-  const ink = (value: number) => `oklch(0% 0 0 / ${round(value)}%)`;
-  const layers = [
-    `0 ${round(offset)}px ${round(blur)}px -1px ${ink(alpha)}`,
-    `0 ${round(offset * 1.5)}px ${round(blur * 1.6)}px -2px ${ink(alpha)}`,
-    `0 ${round(offset * 3)}px ${round(blur * 3)}px -4px color-mix(in oklab, var(--primary) 14%, transparent)`,
-  ];
-  return layers.join(", ");
+/* 阴影只留五个高度档（组件自己挑档），每档由系列给出整串值；
+   墨色用纯黑 / 品牌色混出，跟着主题走，不写死颜色。 */
+type ElevationScale = "faint" | "subtle" | "base" | "elevated" | "pressed";
+
+/* 墨色层读 `--shadow-ink`（快照里的阴影色），品牌层读 `--primary`：系列字符串
+   因此与颜色无关，换阴影色只需改一个令牌。 */
+const ink = (alpha: number) => `color-mix(in oklab, var(--shadow-ink) ${alpha}%, transparent)`;
+const brand = (alpha: number) => `color-mix(in oklab, var(--primary) ${alpha}%, transparent)`;
+
+const SHADOW_SETS: Record<ShadowSeries, Record<ElevationScale, string>> = {
+  soft: {
+    faint: `0 1px 2px 0 ${ink(5)}`,
+    subtle: `0 2px 6px -1px ${ink(6)}, 0 1px 2px 0 ${ink(4)}`,
+    base: `0 4px 12px -2px ${ink(8)}, 0 1px 3px 0 ${ink(6)}`,
+    elevated: `0 8px 30px -4px ${ink(10)}, 0 2px 6px -1px ${ink(6)}`,
+    pressed: `inset 0 2px 4px 0 ${ink(10)}`,
+  },
+  halo: {
+    faint: `0 4px 14px -6px ${brand(28)}`,
+    subtle: `0 6px 20px -8px ${brand(32)}`,
+    base: `0 8px 30px -8px ${brand(35)}`,
+    elevated: `0 12px 44px -10px ${brand(45)}`,
+    pressed: `inset 0 2px 8px 0 ${brand(30)}`,
+  },
+  glow: {
+    faint: `0 0 8px ${brand(20)}, 0 0 16px ${brand(10)}`,
+    subtle: `0 0 12px ${brand(26)}, 0 0 24px ${brand(14)}`,
+    base: `0 0 15px ${brand(36)}, 0 0 30px ${brand(18)}`,
+    elevated: `0 0 22px ${brand(46)}, 0 0 44px ${brand(24)}`,
+    pressed: `inset 0 0 12px 0 ${brand(32)}`,
+  },
+  inner: {
+    faint: `inset 0 1px 2px 0 ${ink(8)}`,
+    subtle: `inset 0 2px 5px 0 ${ink(10)}`,
+    base: `inset 0 4px 10px 0 ${ink(14)}`,
+    elevated: `inset 0 6px 16px 0 ${ink(18)}`,
+    pressed: `inset 0 4px 12px 0 ${ink(22)}`,
+  },
+  layered: {
+    faint: `0 1px 1px ${ink(8)}, 0 2px 2px ${ink(6)}`,
+    subtle: `0 1px 1px ${ink(8)}, 0 2px 2px ${ink(6)}, 0 4px 4px ${ink(4)}`,
+    base: `0 1px 1px ${ink(8)}, 0 2px 2px ${ink(6)}, 0 4px 4px ${ink(4)}, 0 8px 8px ${ink(3)}`,
+    elevated: `0 1px 1px ${ink(8)}, 0 2px 2px ${ink(6)}, 0 4px 4px ${ink(4)}, 0 8px 8px ${ink(3)}, 0 16px 16px ${ink(2)}`,
+    pressed: `inset 0 2px 4px 0 ${ink(12)}`,
+  },
+  elevation: {
+    faint: `0 1px 1px -1px ${ink(18)}, 0 1px 1px 0 ${ink(12)}, 0 1px 3px 0 ${ink(10)}`,
+    subtle: `0 1px 2px -1px ${ink(20)}, 0 2px 2px 0 ${ink(14)}, 0 1px 5px 0 ${ink(12)}`,
+    base: `0 3px 3px -2px ${ink(20)}, 0 3px 4px 0 ${ink(14)}, 0 1px 8px 0 ${ink(12)}`,
+    elevated: `0 3px 5px -1px ${ink(20)}, 0 6px 10px 0 ${ink(14)}, 0 1px 18px 0 ${ink(12)}`,
+    pressed: `inset 0 2px 6px 0 ${ink(18)}`,
+  },
+};
+
+/* 编辑器里的系列小样：每格预览该系列的 base 一档。 */
+export function shadowSeriesCss(series: ShadowSeries): string {
+  return SHADOW_SETS[series].base;
 }
 
-function elevationByScale(params: CustomStyleSnapshot["shadow"]) {
+function elevationByScale(series: ShadowSeries) {
+  const set = SHADOW_SETS[series];
   return {
-    "--elevation-faint": elevation({
-      blur: params.blur * 0.5,
-      alpha: params.alpha * 0.5,
-      offsetY: params.offsetY * 0.3,
-    }),
-    "--elevation-subtle": elevation({
-      blur: params.blur * 0.6,
-      alpha: params.alpha * 0.6,
-      offsetY: params.offsetY * 0.6,
-    }),
-    "--elevation-base": elevation(params),
-    "--elevation-elevated": elevation({
-      blur: params.blur * 1.5,
-      alpha: params.alpha * 1.5,
-      offsetY: params.offsetY * 1.5,
-    }),
-    "--elevation-pressed": "inset 0 2px 6px 0 var(--accent)",
+    "--elevation-faint": set.faint,
+    "--elevation-subtle": set.subtle,
+    "--elevation-base": set.base,
+    "--elevation-elevated": set.elevated,
+    "--elevation-pressed": set.pressed,
   } satisfies Record<string, string>;
 }
 
@@ -199,7 +250,8 @@ export function derive(snapshot: CustomStyleSnapshot, mode: ThemeMode): Record<s
     "--radius-md": `${md}px`,
     "--radius-lg": `${md + 4}px`,
     "--radius-xl": `${md + 12}px`,
-    ...elevationByScale(snapshot.shadow),
+    "--shadow-ink": snapshot.shadow.color || DEFAULT_SHADOW_INK,
+    ...elevationByScale(snapshot.shadow.series),
     "--font-sans": fonts.sans,
     "--font-mono": fonts.mono,
   };

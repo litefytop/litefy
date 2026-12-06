@@ -20,7 +20,7 @@ const CUSTOMISED: CustomStyleSnapshot = {
     background: "oklch(98.00% 0.0050 240.00)",
   },
   radius: { base: "8px" },
-  shadow: { blur: 10, alpha: 8, offsetY: 3 },
+  shadow: { series: "layered", color: "oklch(55% 0.18 260)" },
   fonts: { sans: "Inter, system-ui, sans-serif", mono: "ui-monospace, Menlo, monospace" },
 };
 

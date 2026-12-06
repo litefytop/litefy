@@ -27,11 +27,40 @@ if(n>1||n<0)n=c.l-st;return F({l:Math.max(0,Math.min(1,n)),c:c.c,h:c.h});}
 function RPX(b){var v=parseFloat(b);if(!isFinite(v))return 12;var px=/rem$/.test((b||"").trim())?v*16:v;
 return Math.min(48,Math.max(0,Math.round(px)));}
 function R(n){return Math.round(n*10)/10;}
-function EL(p){var o=Math.max(0,p.offsetY),b=Math.max(0,p.blur),a=Math.min(90,Math.max(0,p.alpha));
-function I(v){return "oklch(0% 0 0 / "+R(v)+"%)";}
-return ["0 "+R(o)+"px "+R(b)+"px -1px "+I(a),"0 "+R(o*1.5)+"px "+R(b*1.6)+"px -2px "+I(a),
-"0 "+R(o*3)+"px "+R(b*3)+"px -4px color-mix(in oklab, var(--primary) 14%, transparent)"].join(", ");}
-var md=RPX(s.radius.base),sh=s.shadow;
+function I(v){return "color-mix(in oklab, var(--shadow-ink) "+v+"%, transparent)";}
+function BR(v){return "color-mix(in oklab, var(--primary) "+v+"%, transparent)";}
+var SH={
+soft:{faint:"0 1px 2px 0 "+I(5),
+subtle:"0 2px 6px -1px "+I(6)+", 0 1px 2px 0 "+I(4),
+base:"0 4px 12px -2px "+I(8)+", 0 1px 3px 0 "+I(6),
+elevated:"0 8px 30px -4px "+I(10)+", 0 2px 6px -1px "+I(6),
+pressed:"inset 0 2px 4px 0 "+I(10)},
+halo:{faint:"0 4px 14px -6px "+BR(28),
+subtle:"0 6px 20px -8px "+BR(32),
+base:"0 8px 30px -8px "+BR(35),
+elevated:"0 12px 44px -10px "+BR(45),
+pressed:"inset 0 2px 8px 0 "+BR(30)},
+glow:{faint:"0 0 8px "+BR(20)+", 0 0 16px "+BR(10),
+subtle:"0 0 12px "+BR(26)+", 0 0 24px "+BR(14),
+base:"0 0 15px "+BR(36)+", 0 0 30px "+BR(18),
+elevated:"0 0 22px "+BR(46)+", 0 0 44px "+BR(24),
+pressed:"inset 0 0 12px 0 "+BR(32)},
+inner:{faint:"inset 0 1px 2px 0 "+I(8),
+subtle:"inset 0 2px 5px 0 "+I(10),
+base:"inset 0 4px 10px 0 "+I(14),
+elevated:"inset 0 6px 16px 0 "+I(18),
+pressed:"inset 0 4px 12px 0 "+I(22)},
+layered:{faint:"0 1px 1px "+I(8)+", 0 2px 2px "+I(6),
+subtle:"0 1px 1px "+I(8)+", 0 2px 2px "+I(6)+", 0 4px 4px "+I(4),
+base:"0 1px 1px "+I(8)+", 0 2px 2px "+I(6)+", 0 4px 4px "+I(4)+", 0 8px 8px "+I(3),
+elevated:"0 1px 1px "+I(8)+", 0 2px 2px "+I(6)+", 0 4px 4px "+I(4)+", 0 8px 8px "+I(3)+", 0 16px 16px "+I(2),
+pressed:"inset 0 2px 4px 0 "+I(12)},
+elevation:{faint:"0 1px 1px -1px "+I(18)+", 0 1px 1px 0 "+I(12)+", 0 1px 3px 0 "+I(10),
+subtle:"0 1px 2px -1px "+I(20)+", 0 2px 2px 0 "+I(14)+", 0 1px 5px 0 "+I(12),
+base:"0 3px 3px -2px "+I(20)+", 0 3px 4px 0 "+I(14)+", 0 1px 8px 0 "+I(12),
+elevated:"0 3px 5px -1px "+I(20)+", 0 6px 10px 0 "+I(14)+", 0 1px 18px 0 "+I(12),
+pressed:"inset 0 2px 6px 0 "+I(18)}};
+var md=RPX(s.radius.base),sh=s.shadow&&s.shadow.series;if(!sh||!SH[sh])return;s.shadow.color=s.shadow.color||"oklch(14.5% 0 none)";
 function V(mode){return {
 "--primary":s.colors.primary,"--muted":s.colors.muted,"--accent":s.colors.accent,"--background":s.colors.background,
 "--foreground":FG(s.colors.background),"--primary-foreground":FG(s.colors.primary),
@@ -39,11 +68,9 @@ function V(mode){return {
 "--primary-hover":HOV(s.colors.primary,mode),
 "--radius-xs":Math.max(0,md-8)+"px","--radius-sm":Math.max(0,md-4)+"px","--radius-md":md+"px",
 "--radius-lg":(md+4)+"px","--radius-xl":(md+12)+"px",
-"--elevation-faint":EL({blur:sh.blur*0.5,alpha:sh.alpha*0.5,offsetY:sh.offsetY*0.3}),
-"--elevation-subtle":EL({blur:sh.blur*0.6,alpha:sh.alpha*0.6,offsetY:sh.offsetY*0.6}),
-"--elevation-base":EL(sh),
-"--elevation-elevated":EL({blur:sh.blur*1.5,alpha:sh.alpha*1.5,offsetY:sh.offsetY*1.5}),
-"--elevation-pressed":"inset 0 2px 6px 0 var(--accent)",
+"--shadow-ink":s.shadow.color||"oklch(14.5% 0 none)",
+"--elevation-faint":SH[sh].faint,"--elevation-subtle":SH[sh].subtle,"--elevation-base":SH[sh].base,
+"--elevation-elevated":SH[sh].elevated,"--elevation-pressed":SH[sh].pressed,
 "--font-sans":s.fonts.sans,"--font-mono":s.fonts.mono};}
 function B(sel,mode){var vars=V(mode),out=sel+" {\\n";
 for(var k in vars)out+="  "+k+": "+vars[k]+";\\n";

@@ -50,7 +50,7 @@ export function StyleSwitchCard({ lang = "en" }: { lang?: "zh" | "en" }) {
   }, [held, motion.reduced, presets.length]);
 
   return (
-    <Card className="max-w-[22rem]" classNames={{ inner: "flex flex-col gap-3 p-4" }}>
+    <Card className="max-w-none" classNames={{ inner: "flex flex-col gap-3 p-6" }}>
       <h2 className="m-0 text-base font-medium">{t.title}</h2>
 
       <div
@@ -64,7 +64,7 @@ export function StyleSwitchCard({ lang = "en" }: { lang?: "zh" | "en" }) {
           onChange={setIndex}
           loop
           aria-roledescription="carousel"
-          style={{ height: "10rem" }}
+          style={{ aspectRatio: "2 / 1" }}
         >
           {presets.map((template) => (
             <Link

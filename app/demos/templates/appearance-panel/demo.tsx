@@ -7,13 +7,13 @@ import { useMotionPreference, useTheme } from "@/ui/utils";
 import type { MotionMode, ThemeMode } from "@/ui/utils";
 
 const THEME_OPTIONS: { value: ThemeMode; label: string }[] = [
-  { value: "system", label: "System" },
+  { value: "system", label: "Auto" },
   { value: "light", label: "Light" },
   { value: "dark", label: "Dark" },
 ];
 
 const MOTION_OPTIONS: { value: MotionMode; label: string }[] = [
-  { value: "system", label: "System" },
+  { value: "system", label: "Auto" },
   { value: "full", label: "On" },
   { value: "reduce", label: "Off" },
 ];
@@ -37,7 +37,7 @@ function Swatch({ template }: { template: (typeof STYLE_TEMPLATES)[number] }) {
 
 function Row({ label, icon, children }: { label: string; icon?: ReactNode; children: ReactNode }) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center justify-between gap-1">
       <span className="flex shrink-0 items-center gap-1 text-label control-label text-foreground">
         {icon}
         {label}
@@ -63,7 +63,7 @@ export default function Demo() {
         >
           AZ
         </span>
-        <section className="absolute right-4 top-full z-10 mt-2 flex w-96 max-w-[calc(100vw_-_2rem)] flex-col gap-4 rounded-md border-frame border-border bg-background p-4 text-foreground shadow-elevated">
+        <section className="absolute right-4 top-full z-10 mt-2 flex w-64 max-w-[calc(100vw_-_2rem)] flex-col gap-4 rounded-md border-frame border-border bg-background p-3 text-foreground shadow-elevated">
           <Row label="Theme">
             <SegmentGroup
               aria-label="Theme"

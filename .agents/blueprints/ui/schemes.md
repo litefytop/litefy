@@ -58,7 +58,7 @@
 
 1. 风格包编译期按路由加载一份入口 CSS，不做运行时切风格（用户定 2026-12-04 维持）。
 2. 站点不再按档切色板：`data-brand` / `data-muted` / `data-background` 三组块仍留在各案 `index.css`（14 / 23 / 9 档，取值与选项集见 git 历史），但根元素不再写入这些属性，任何 UI 都不读它们；无属性即方案身份档。
-3. 运行期换色的全部能力 = 自定义槽的快照派生：编辑器改基色四组（品牌 / 次要背景 / 强调 / 画布）、基准圆角、阴影三参、字体两栈；`layerCss(snapshot)` 产出 `:root` + `.dark` 两段，由 `apply(snapshot)` 挂成 `<head>` 里唯一一枚 `<style id="custom-style-layer">`，进入预设车道时移除整枚元素。派生律、快照形状与首屏防闪见 `site/shell/custom-style.md`；面板与编辑器分工见 `site/shell/appearance-panel.md` 与 `site/pages/appearance.md`。
+3. 运行期换色的全部能力 = 自定义槽的快照派生：编辑器改基色四组（品牌 / 次要背景 / 强调 / 画布）、基准圆角（整数档预设）、阴影系列（柔和 / 光晕 / 辉光 / 内阴影 / 分层 / 层级）、字体两栈；`layerCss(snapshot)` 产出 `:root` + `.dark` 两段，由 `apply(snapshot)` 挂成 `<head>` 里唯一一枚 `<style id="custom-style-layer">`，进入预设车道时移除整枚元素。派生律、快照形状与首屏防闪见 `site/shell/custom-style.md`；面板与编辑器分工见 `site/shell/appearance-panel.md` 与 `site/pages/appearance.md`。
 4. 预设不可运行时改色：要别的面孔就整包换风格。预设这一组会随版本继续增加与升级（当前 neo / neon / flat 三案），新预设按同一 `StyleTemplate` 接入即可，不加运行期口子。三组色梯块只为兼容既有消费方而保留，新方案不再新增梯。
 5. 开发者自定义：CSS 变量可在任意作用域覆盖任一令牌；覆盖后仍须满足成对律。
 

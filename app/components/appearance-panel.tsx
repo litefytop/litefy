@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Link, useLocation, useNavigate, useNavigation } from "react-router";
-import { Palette, Sparkles, Sun, SwatchBook } from "@/components/icons";
+import { Palette, SwatchBook } from "@/components/icons";
 import { getSchemeDurationMs } from "@/ui/utils/scheme-duration";
 import { useMotionPreference, useTheme } from "@/ui/utils";
 import type { MotionMode, ThemeMode } from "@/ui/utils";
@@ -23,17 +23,17 @@ const LABELS = {
     theme: "Theme",
     motion: "Motion",
     editor: "Edit custom style",
-    themes: { system: "System", light: "Light", dark: "Dark" } satisfies Record<ThemeMode, string>,
-    motions: { system: "System", full: "On", reduce: "Off" } satisfies Record<MotionMode, string>,
+    themes: { system: "Auto", light: "Light", dark: "Dark" } satisfies Record<ThemeMode, string>,
+    motions: { system: "Auto", full: "On", reduce: "Off" } satisfies Record<MotionMode, string>,
   },
   zh: {
     trigger: "风格与外观",
     styles: "风格",
-    theme: "外观",
+    theme: "主题",
     motion: "动效",
     editor: "编辑自定义风格",
-    themes: { system: "跟随系统", light: "浅色", dark: "深色" } satisfies Record<ThemeMode, string>,
-    motions: { system: "跟随系统", full: "开启", reduce: "关闭" } satisfies Record<MotionMode, string>,
+    themes: { system: "自动", light: "浅色", dark: "深色" } satisfies Record<ThemeMode, string>,
+    motions: { system: "自动", full: "开启", reduce: "关闭" } satisfies Record<MotionMode, string>,
   },
 } as const;
 type Lang = keyof typeof LABELS;
@@ -173,16 +173,13 @@ export function AppearancePanel({
         data-pure-icon
         classNames={{
           trigger: cn(className, "size-control justify-center"),
-          content: "w-96 max-h-[32rem] max-w-[calc(100vw_-_2rem)]",
+          content: "w-64 max-h-[32rem] max-w-[calc(100vw_-_2rem)]",
         }}
         trigger={<SwatchBook className="size-4" aria-hidden />}
       >
-        <div className="flex flex-col gap-4 p-4">
-          <div className="flex items-center gap-2">
-            <span className="flex shrink-0 items-center gap-1 text-label control-label text-foreground">
-              <Sun className="size-3.5 text-muted-foreground" aria-hidden />
-              {t.theme}
-            </span>
+        <div className="flex flex-col gap-4 p-3">
+          <div className="flex items-center justify-between gap-1">
+            <span className="shrink-0 text-label control-label text-foreground">{t.theme}</span>
             <SegmentGroup
               aria-label={t.theme}
               className="min-w-0"
@@ -192,11 +189,8 @@ export function AppearancePanel({
             />
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="flex shrink-0 items-center gap-1 text-label control-label text-foreground">
-              <Sparkles className="size-3.5 text-muted-foreground" aria-hidden />
-              {t.motion}
-            </span>
+          <div className="flex items-center justify-between gap-1">
+            <span className="shrink-0 text-label control-label text-foreground">{t.motion}</span>
             <SegmentGroup
               aria-label={t.motion}
               className="min-w-0"

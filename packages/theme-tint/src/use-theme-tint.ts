@@ -19,7 +19,8 @@ export interface ThemeTintApi {
   snapshot: CustomStyleSnapshot | null;
   setColor: (group: ThemeTintColor, value: string) => void;
   setRadius: (base: string) => void;
-  setShadow: (params: Partial<CustomStyleSnapshot["shadow"]>) => void;
+  setShadowSeries: (series: CustomStyleSnapshot["shadow"]["series"]) => void;
+  setShadowColor: (value: string) => void;
   setFonts: (sans: string, mono: string) => void;
   reset: () => void;
   exportCss: () => string;
@@ -85,7 +86,8 @@ export function useThemeTint(): ThemeTintApi {
     snapshot,
     setColor: (group, value) => edit((base) => ({ ...base, colors: { ...base.colors, [group]: value } })),
     setRadius: (radius) => edit((base) => ({ ...base, radius: { base: radius } })),
-    setShadow: (params) => edit((base) => ({ ...base, shadow: { ...base.shadow, ...params } })),
+    setShadowSeries: (series) => edit((base) => ({ ...base, shadow: { ...base.shadow, series } })),
+    setShadowColor: (color) => edit((base) => ({ ...base, shadow: { ...base.shadow, color } })),
     setFonts: (sans, mono) => edit((base) => ({ ...base, fonts: { sans, mono } })),
     reset: () => {
       window.clearTimeout(timer.current);
