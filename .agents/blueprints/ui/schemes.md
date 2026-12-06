@@ -57,31 +57,31 @@
 ## 运行期梯与 RampSync
 
 1. 运行期可切的是方案内令牌档，不是风格包：风格包编译期按路由加载一份入口 CSS，不做运行时切风格（用户定 2026-12-04 维持）。
-2. 颜色梯：`[data-brand]` 重指向 `--primary` / `--primary-hover`（`--primary-foreground` 由 `:root` / `.dark` 单源作答）；`[data-muted]` 仅 minimal 开、只重指向 `muted` / `muted-foreground`，不改 `background`。minimal 双梯全开；neo-brutalist 与 flat-minimal 开 brand（neo 画布与 muted 是身份、不设 muted 梯；flat 悬停 accent 随品牌色相派生）；neon-gradient 不设颜色梯（背景分档见逐案签名）。
-3. `RampSync`（`app/root.tsx`）：导航时先写当前车道全部颜色梯，清空只针对其它车道独占的 attr；多车道共用同一 attr（`data-brand` / `data-muted`）时不清——否则循环内后到的车道会抹掉先写入的档位（历史事故：任何导航后主题色丢失）。
-4. 外观面板（`app/components/appearance-panel.tsx` + `palette-section.tsx`）：颜色梯走 `ColorSwatch`；写入 localStorage（`brand-storage` / `muted-storage`）并即时 `applyAttr`。
+2. 颜色梯（用户定 2026-12-06 四案统一；选项集划分同日修订）：三梯选项集——品牌 14（13 命名档 + default）、次要背景 23（default + 8 近中性族 + 13 品牌命名档，即品牌 ∪ 背景选项集，muted 无限制）、背景 9（8 近中性族 + default，即原次要背景选项集）；四案全开，只有 default 值按方案身份不同。`[data-brand]` 重指向 `--primary` / `--primary-hover`，`--primary-foreground` 由 `:root` / `.dark` 单源作答（flat 的品牌块另答 `--accent` 同色相派生，保留其悬停签名）。`[data-muted]` 只重指向 `--muted` / `--muted-foreground`，不再带 `--background`（背景族已由 `data-background` 独立承担）：中性族块 `muted` 答族 Tailwind 200 档（暗 900 档）、`muted-foreground` 答族 800 档（暗 200 档）；彩色命名档同构取值（亮 200 / 800、暗 900 / 200），muted 由此可中性可彩色、不受限；minimal 各 muted 块另答该族 `--accent`（其交互签名），neon-gradient 的 muted 块同时重指向 `--fill-muted`（`linear-gradient(135deg, var(--muted), var(--background))`）。`[data-background]` 是近中性族梯（用户定 2026-12-06 从明度档改为色板）：8 族 + default，亮档 `background` 答所选族 Tailwind 100 档、暗档答 800 档，块序排在 `[data-muted]` 之后，`card` / `popover` 别名槽自动跟随，`muted` / `accent` 不动。背景中性律：`background` 选项集只含近中性表面族（OKLCH 彩度 C ≤0.05），不承担身份色；`brand` 可彩色或近黑白特例，纯黑白字面禁令仍生效。default 档并入各案 `:root` / `.dark` 基答、不单独出块：minimal 中性表面、neo 白画布 + 酸绿 muted、flat 冷白 + 天蓝 muted、neon 淡紫 / 深蓝画布 + 紫粉渐变。neon-gradient 的品牌与 muted 梯除实心令牌外同时重指向对应 `--fill-*`：品牌 `linear-gradient(30deg, var(--primary-hover), var(--primary), var(--primary-hover))`，muted `linear-gradient(135deg, var(--muted), var(--background))`；默认档保留青→粉撞色签名与紫粉 muted 渐变，语义四族与 `accent` 渐变不随梯变，不新增令牌通道。
+3. `RampSync`（`app/root.tsx`）：导航时先写当前车道全部颜色梯，清空只针对其它车道独占的 attr；四案共用全部三梯（`data-brand` / `data-muted` / `data-background`）时不清——否则循环内后到的车道会抹掉先写入的档位（历史事故：任何导航后主题色丢失）。
+4. 外观面板（`app/components/appearance-panel.tsx`）只留主题（跟随系统 / 浅色模式 / 深色模式）与动效（跟随系统 / 开启 / 关闭）两组分段控件、不承载色板不滚动，底部一行「主题编辑器」文字链是唯一配色入口；颜色梯只在主题编辑器页（`app/routes/appearance-view.tsx`）经 `PaletteSection` 呈现；写入 localStorage（`brand-storage` / `muted-storage` / `background-storage`）并即时 `applyAttr`；编辑器另产出 `litefy-preset:v1` 预设码。
 5. 开发者自定义：CSS 变量可在任意作用域覆盖任一令牌；覆盖后仍须满足成对律。
 
 ## 风格包形态
 
 1. 共享样式基底 `app/ui/schemes/base.css` 一份：`@custom-variant` 全家、`@theme` 色彩映射骨架（`--color-*: initial` 后一一映射核心色板 + 别名槽 + 扩展族）、`@theme inline` 动画档、`@utility` 角色类全家、`@layer base` 通用契约、共享 keyframes 与 `@property`。
-2. 每案 `app/ui/schemes/<slug>/index.css` 只保留：① `:root` / `.dark` 令牌值、机制值与别名槽（含 `--litefy-scheme`）；② `[data-brand]` / `[data-muted]` 运行期梯；③ 方案专属补丁——`@theme` 个案重答（排版 / 字重 / 圆角 / 阴影 / 动效档）、`::selection`、reduced-motion 零化、个案 keyframes。四案不得复制基底的 `@custom-variant`、`@utility` 或 `@theme inline`。
+2. 每案 `app/ui/schemes/<slug>/index.css` 只保留：① `:root` / `.dark` 令牌值、机制值与别名槽（含 `--litefy-scheme`）；② `[data-brand]` / `[data-muted]` / `[data-background]` 三梯运行期块（四案全开，选项集合同套、取值按方案身份）；③ 方案专属补丁——`@theme` 个案重答（排版 / 字重 / 圆角 / 阴影 / 动效档）、`::selection`、reduced-motion 零化、个案 keyframes。四案不得复制基底的 `@custom-variant`、`@utility` 或 `@theme inline`。
 3. 入口接线：7 条样式入口（`app/global.css` 与 6 个 route CSS）先 `@import` 基底，再 `@import` 对应方案 `index.css`。分发（registry / CLI）里方案项含共享基底文件。
 4. `bg-*` 家族本体固定两行：`background-color: var(--color-<角色>)` + `background-image: var(--fill-<角色>, none)`；`bg-disabled` 的 image 通道固定 `none`；`bg-primary` / `bg-primary-hover` 额外读 `--bg-primary-*` 位移档。primary 三令牌的方案分工（用户定 2026-12-05）：`--primary` 强色变体走 solid 方案（控件激活面 + 品牌文字 / marker / 描边；阅读面激活 toc / tree / listbox 是品牌文字 + marker、不铺包裹底），`--primary-foreground` 为强色块配对前景；分工细则见 `ui/schemes/base.md` 职责 4。四案各答 primary 三件 + `--fill-*`，不重写本体。
 5. `@utility` 只声明结构、几何、动效与机制值，不写 `background-color` / `color` 配色；配色一律由皮肤 class 串显式给出。单组件角色不占全局 utility（`tree-item` / `field-label-float` / `card-plain` / `drawer-static-motion` / `group-seam` 已回写各自皮肤）；跨组件角色（`kbd` / `pure-icon` / `field-invalid` / `focus-ring` / `motion-frame` / `typo-*` / `bg-*` / `shadow-*` 系 / `control-label` / `control-text` / `case-label` / `font-label` / `lift` / `crush` / `press-frame` / `thumb-hit` / `line-cap` / `line-join`）保留。
-6. `index.css` 六块定序：① `:root` / `.dark` 令牌与机制值；② 运行期 ramp；③ `@custom-variant`（各案随基底共享，仅补丁差异时重答）；④ `@theme` 个案重答；⑤ 方案专属 `@utility` 覆盖（neo 硬阴影、neon 滚动条渐变等）；⑥ `@layer base` 补丁。几何令牌全端恒定，无媒体 ramp，`--height-control` / `--height-field` 2.75rem（44×44，AAA）；间距走 `--spacing` 数字乘道，不自造命名刻度。
+6. `index.css` 六块定序：① `:root` / `.dark` 令牌与机制值；② 运行期 ramp；③ `@custom-variant`（各案随基底共享，仅补丁差异时重答）；④ `@theme` 个案重答；⑤ 方案专属 `@utility` 覆盖（neo 硬阴影、neon 滚动条渐变等）；⑥ `@layer base` 补丁。几何令牌全端恒定，无媒体 ramp，`--height-control` / `--height-field` 2.75rem（44×44，AAA）；间距走 `--spacing` 数字乘道，不自造命名刻度。每案 `:root` 必须在令牌末尾闭合，`.dark` 与运行期梯均为顶层选择器——否则浏览器把它们当根块后代，`<html class="dark">` / `<html data-brand>` 匹配不到（2026-12-06 修复 neon 的此结构缺陷）。
 
 ## 逐案签名
 
 1. neo-brutalist：硬偏移纯色阴影（静置 4px / hover 6px 档）、2px 实线边框、零圆角签名、yellow-300 交互档（日夜同值）、夜间画布反转（画布近黑 neutral-950、描边随反转；`primary` 粉 / `muted` 酸橙绿身份维持，不夜间对调）。`--stroke` 2px 恒定、`--shadow-brutal-*` 不设翻倍档。
 2. minimal：大圆角阶梯（sm 8 / md 12 / lg 16 / xl 24）、按钮族默认 pill、四级扩散柔影 + 品牌染色层（足迹 ≤24px）、暗档投影同形加倍律；`lift` 半步纵向位移、`crush` 先落回再内凹（`--press-inset-delay` 80ms）。
-3. flat-minimal：发丝边 + 零阴影 + 全直角签名，静态三档必须两两可辨（sky 家族同名阶）。
-4. neon-gradient：背景三档随站内日 / 夜分档（浅紫 ↔ 深蓝），品牌 / 语义 / 交互色单档霓虹值；渐变只走 `--fill-*` 填充车道（`--fill-primary` 循环流动、`--fill-accent`、语义族、`--fill-muted` 随画布分档），文字 / 边框 / 焦点环 / 阴影一律实心；日柔影、夜光晕，足迹 ≤24px；对比 border 日 amber-700、夜 yellow-400。
+3. flat-minimal：发丝边 + 零阴影 + 全直角签名，静态三档必须两两可辨（sky 家族同名阶）；品牌块自答 `--accent` 随色相派生，该签名不随 muted / background 梯变。
+4. neon-gradient：背景三档随站内日 / 夜分档（浅紫 ↔ 深蓝），品牌 / 语义 / 交互色单档霓虹值；渐变只走 `--fill-*` 填充车道（`--fill-primary` 循环流动、`--fill-accent`、语义族、`--fill-muted` 随画布分档），文字 / 边框 / 焦点环 / 阴影一律实心；日柔影、夜光晕，足迹 ≤24px；对比 border 日 amber-700、夜 yellow-400。品牌与 muted 梯切换时实心令牌与对应 `--fill-*` 同步重指向，默认档保留青→粉撞色签名；语义四族与 `accent` 渐变不随梯变（用户定 2026-12-06：只换纯色部分对应的渐变，避免另设令牌通道）。
 5. 所有方案：滚动条由方案全局层统一定义、组件层禁止设置 scrollbar 样式（Chromium / Safari 走 webkit 定档、Firefox 车道内才允许标准属性）；焦点环机制值 `--focus-*` 全局唯一；print 车道恒白底黑字；阴影可见足迹上限 24px；`--paper-surface` / `--paper-ink` 纸白墨黑恒亮机制值。
 
 ## 门禁与验收
 
 1. `scripts/check-color-pairs.mjs`（入 `types:check`）：核四案 `:root` / `.dark` 色板字面性（别名槽豁免）与纯黑白字面禁令、配对完整性（每枚背景档必须有 `-foreground`）、成套 AA 4.5:1、交互车道可辨（`accent` 对 `background` / `muted`）、同族深化 ≥0.06、彩色案彩度 / 中性案明度步、禁用档中性；未过项登记 EXEMPT 带原因。
 2. `scripts/check-color-pairing.mjs`：核皮肤 class 串同状态无撞色、背景与文字成套（PARTNER 映射与本文件同源）、`@utility` 不藏配色。
-3. 验收路径：`tsc --noEmit` + 8 项门禁 + oxlint 全绿；dev 冒烟四车道页面 200；CDP 实测 `[data-brand]`（及 minimal 的 `[data-muted]`）导航后保持、别名槽取值正确。
+3. 验收路径：`tsc --noEmit` + 8 项门禁 + oxlint 全绿；dev 冒烟四车道主题编辑器 200；CDP 实测四案三梯（含 neon 的 fill 同步与根块顶层选择器）导航后保持、别名槽取值正确。
 4. 施工完成后按源码现状整文件重写本蓝图与 `ui/schemes/elevation.md`、`site/shell/contrast.md`，只写当前态不写历史；删除机制时全局搜索旧名确认蓝图与文档无残留。

@@ -27,9 +27,9 @@ colors:
   warning-foreground: 'oklch(42.1% 0.095 57.708)'
   warning: 'oklch(90.5% 0.182 98.111)'
   warning-hover: 'oklch(94.5% 0.129 101.54)'
-  dark-background: 'oklch(20.5% 0 none)'
+  dark-background: 'oklch(26.9% 0 none)'
   dark-foreground: 'oklch(97% 0 0)'
-  dark-muted: 'oklch(14.5% 0 none)'
+  dark-muted: 'oklch(20.5% 0 none)'
   dark-muted-foreground: 'oklch(92.2% 0 none)'
   dark-disabled: 'oklch(26.9% 0 none)'
   dark-disabled-foreground: 'oklch(70.8% 0 none)'
@@ -151,7 +151,7 @@ components:
 1. 常驻底色只有两枚：`muted` 是基底与局部容器，`background` 是阅读画布。页面根容器固定 `muted`；topbar / sidebar / footer 不设背景色、继承根层；main / hero 显式 `background`。dialog / popover 面板统一 `background`，靠遮罩或阴影分层。
 2. `accent` / `accent-foreground` 只作 hover 交互态，不做静态区块背景；骨架屏、聊天气泡、代码片等静态块读 `muted`。`primary` / `primary-foreground` / `primary-hover` 三件按用户定 2026-12-05 三令牌方案作答：`primary` 强色变体走 solid 方案（控件激活面 `bg-primary` + `text-primary-foreground`：主按钮 / Segment / Toggle / Tabs primary 变体 / checked 态 / 日历选中日），并承担品牌文字（toc / tree / listbox 激活行、tabs line 变体、当前页 / 内链 / 勾选标）与行首 marker / 进度开关滑块填充 / 时间线圆点等图标级强指示——阅读面激活（toc / tree / listbox）是 marker + `text-primary`、不铺包裹底（`primary-light` 浅色变体与 fill 方案包裹机制已删除，用户定 2026-12-05）；`primary-hover` 同源深化档；`primary-foreground` 强色块配对前景。焦点描边、ring 与 shadow-checked 等笔画角色读 `primary` 强色档，亮暗档画布可读；`primary` 稀缺使用，不做大面积常驻区块背景。
 3. 轨道与进度槽镂空透出底层 `muted`，靠 `border` 对比线识别；不要求 `background` 与 `muted` 达 3:1。控件静置面与画布同色，靠 `border` 与 focus ring 分离。
-4. 四案 `muted` 运行期梯全开（`data-muted`）；`primary` 品牌梯（`data-brand`）13 色相全部按三令牌方案重答（用户定 2026-12-05）：每档自答 `--primary`（该色相 500 深档，solid 方案）与 `--primary-hover`（同源深化），昼夜异答（夜档 `primary` 取亮档），`default` 档并入 `:root` / `.dark` 基答（独立块撤销）；`-foreground` 由 `:root` / `.dark` 全局作答不随档变。禁用档固定中性灰，不随身份色移动；状态四族与 `-fg` 配对不变。`destructive` 词形保留，不引入 `card` / `popover`；`secondary` 不设（用户定 2026-12-04：非主按钮走 outline 变体）。
+4. `muted` 运行期梯（`data-muted`）23 档（default + 8 近中性族 + 13 品牌命名档，用户定 2026-12-06 muted 无限制）：只重指向 `muted` / `muted-foreground`，不再带 `background`（背景族由 `data-background` 独立承担）——中性族与彩色命名档同构取值：亮档 `muted` 族 200 / 前景族 800，暗档 `muted` 族 900 / 前景族 200；各 muted 块另答该族 `--accent`（亮 300 / 暗 700，交互签名随 muted 走）；default 档并入 `:root` / `.dark` 基答（中性 200，暗 900）。`data-background` 是近中性族梯（9 档：default + 8 族，用户定 2026-12-06 从明度档改色板）：亮档 `background` 答所选族 Tailwind 100 档、暗档答 800 档，块序排在 muted 梯之后，`card` / `popover` 自动跟随、`muted` 与 `accent` 不动；default 并入 `:root` / `.dark` 基答（中性 100 / 暗 800）；`primary` 品牌梯（`data-brand`）13 色相全部按三令牌方案重答（用户定 2026-12-05）：每档自答 `--primary`（该色相 500 深档，solid 方案）与 `--primary-hover`（同源深化），昼夜异答（夜档 `primary` 取亮档），`default` 档并入 `:root` / `.dark` 基答（独立块撤销）；`-foreground` 由 `:root` / `.dark` 全局作答不随档变。禁用档固定中性灰，不随身份色移动；状态四族与 `-fg` 配对不变。`destructive` 词形保留，不引入 `card` / `popover`；`secondary` 不设（用户定 2026-12-04：非主按钮走 outline 变体）。
 5. 色板数值的唯一权威是文件头 YAML；下表数值来自本方案 `index.css` 的 `:root` / `.dark`，两处已对齐。渐变只由 `--fill-*` 附加通道提供，基础令牌保持纯色。
 
 ## Typography

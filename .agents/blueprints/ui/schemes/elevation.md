@@ -9,7 +9,7 @@
 3. 局部容器（代码块、demo 预览井等）按需 `muted`；主内容、卡片、控件静置面用 `background`，浮层面板用 `popover`（四案默认与 `background` 同值）。
 4. 控件静置面与画布同色时靠 `border` 与 focus ring 分离（各案按自身描边规则），不靠额外底色档。
 5. 明度方向：亮 / 暗两档同向，`muted` 比 `background` 沉一阶；夜间不反相，浮层靠遮罩与阴影表达退后，不改底色方向。
-6. `muted` 是运行期可改的次要背景色，`[data-muted]` 梯仅 minimal 开（neo 画布与 muted 是身份不设梯，flat / neon 不设颜色梯）；各案身份由画布、品牌色与形态特征承担，不由 `muted` 承担。
+6. `muted` 是运行期可改的次要背景色，`[data-muted]` 梯四案全开（用户定 2026-12-06 同一套配色选项、各案只是默认值不同；同日修订：muted 选项无限制 = 品牌 13 命名档 ∪ 8 近中性族）；各案身份由默认档的画布、品牌色与形态特征承担，命名档只重指向 `muted` / `muted-foreground`——中性族答族 Tailwind 200 档（暗 900 档）+ 族 800 / 200 前景，彩色命名档同构取值，不再带 `background`（背景族由 `data-background` 独立承担）；`card` / `popover` 只随 `data-background` 跟随。`background` 恒为近中性表面族（C ≤0.05），彩色 muted 不带动画布；`brand` 可彩色或近黑白特例。`data-background` 是近中性族梯（8 族 + default，亮族 100 / 暗族 800）四案全开，独立于 muted 梯、块序在后，只覆盖 `background`。`default` 档并入各案 `:root` / `.dark` 基答，不单独出块。
 
 ## 两层底色
 
@@ -61,9 +61,9 @@
 ## 逐案取值
 
 1. 四案全部令牌的具体数值以各案 design.md 的 YAML 为唯一权威；`card` / `popover` / `input` / `ring` 是方案 `:root` 的别名槽，引用宿主令牌，不另设字面值。
-2. minimal 亮档 `muted` 200 档 92.2 / `background` 100 档 97.0 / `accent` 300 档 87（用户定 2026-12-05 从 400 档 70.8 提一档；对 muted 明度步 5.2 点，按新门槛 ≥5 过门禁；与 `disabled` 87 同值属预期，二者不同时出现）；暗档 `muted` 950 档 14.5 / `background` 900 档 20.5 / `accent` 700 档 37.1。
-3. flat-minimal、neo-brutalist、neon-gradient 的 `accent` / `accent-foreground` 取各自交互值，画布与品牌身份保持现案形态；neo-brutalist 的 `primary` 保留粉绿色身份。
-4. `[data-muted]` 梯仅 minimal 开：每档只重指向 `muted` / `muted-foreground`，不改 `background`；圆角是方案签名、不设运行期梯（`ui/schemes.md`「圆角」第 3 条），形态签名不随运行期梯变。
+2. minimal 亮档 `muted` 200 档 92.2 / `background` 100 档 97.0 / `accent` 300 档 87（用户定 2026-12-05 从 400 档 70.8 提一档；对 muted 明度步 5.2 点，按新门槛 ≥5 过门禁；与 `disabled` 87 同值属预期，二者不同时出现）；暗档 `muted` 900 档 20.5 / `background` 800 档 26.9 / `accent` 700 档 37.1。此段是 default 档的 `:root` / `.dark` 基答，不随运行期梯变。
+3. flat-minimal、neo-brutalist、neon-gradient 的 `accent` / `accent-foreground` 取各自交互值，画布与品牌身份保持现案形态；neo-brutalist 的 `primary` 保留粉绿色身份，flat 的品牌块另答 `--accent` 随色相派生。
+4. `[data-muted]` 梯四案全开：每档只重指向 `muted` / `muted-foreground`——中性族 `muted` 取族 Tailwind 200 档（暗 900 档）、前景取族 800 档（暗 200 档）；彩色命名档（品牌 13 色）同构取值，muted 由此可中性可彩色；不再重指向 `background`（背景族由 `data-background` 独立承担）。minimal 的 muted 块另答该族 `--accent`，其它三案的 `accent` 保持方案身份不动；`card` / `popover` 不随 muted 梯变。default 档并入各案 `:root` / `.dark` 基答，不单独出块。`data-background` 梯四案全开：8 个近中性族 + default，每族块只重指向 `background`——亮档答族 Tailwind 100 档、暗档答族 800 档；块序排在 `data-muted` 之后，`card` / `popover` 自动跟随，`muted` 与 `accent` 不动。neon 的品牌与 muted 档同时重指向对应 `--fill-*`（实心令牌与渐变同步，不另设令牌）。圆角是方案签名、不设运行期梯（`ui/schemes.md`「圆角」第 3 条），形态签名不随运行期梯变。
 5. 墨色与描边禁纯黑纯白（用户定 2026-12-04）：neo 日夜的 `foreground` / `border` / `muted-foreground` 与各配对前景答 `#0a0a0a` / `#fafafa` 近档（neutral-950 / neutral-50），夜画布同答 neutral-950；`--paper-*` 纸白墨黑同答近档。
 
 ## 验收

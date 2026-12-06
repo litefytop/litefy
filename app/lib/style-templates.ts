@@ -63,7 +63,58 @@ const MUTED_OPTIONS: PaletteOption[] = [
   { name: "stone", label: "Stone", swatch: "oklch(55.3% 0.013 58.071)" },
   { name: "taupe", label: "Taupe", swatch: "oklch(55% 0.015 39.5)" },
   { name: "zinc", label: "Zinc", swatch: "oklch(55.2% 0.016 285.938)" },
+  { name: "amber", label: "Amber", swatch: "oklch(76.9% 0.188 70.08)" },
+  { name: "cyan", label: "Cyan", swatch: "oklch(71.5% 0.143 215.221)" },
+  { name: "emerald", label: "Emerald", swatch: "oklch(69.6% 0.17 162.48)" },
+  { name: "fuchsia", label: "Fuchsia", swatch: "oklch(66.7% 0.295 322.15)" },
+  { name: "indigo", label: "Indigo", swatch: "oklch(58.5% 0.233 277.117)" },
+  { name: "lime", label: "Lime", swatch: "oklch(76.8% 0.233 130.85)" },
+  { name: "orange", label: "Orange", swatch: "oklch(70.5% 0.213 47.604)" },
+  { name: "pink", label: "Pink", swatch: "oklch(65.6% 0.241 354.308)" },
+  { name: "purple", label: "Purple", swatch: "oklch(62.7% 0.265 303.9)" },
+  { name: "rose", label: "Rose", swatch: "oklch(64.5% 0.246 16.439)" },
+  { name: "sky", label: "Sky", swatch: "oklch(68.5% 0.169 237.323)" },
+  { name: "teal", label: "Teal", swatch: "oklch(70.4% 0.14 182.503)" },
+  { name: "violet", label: "Violet", swatch: "oklch(60.6% 0.25 292.717)" },
 ];
+
+const BACKGROUND_OPTIONS: PaletteOption[] = [
+  { name: "default", label: "Default", swatch: "oklch(97% 0 none)" },
+  { name: "gray", label: "Gray", swatch: "oklch(55.1% 0.027 264.364)" },
+  { name: "mauve", label: "Mauve", swatch: "oklch(55% 0.02 325.68)" },
+  { name: "mist", label: "Mist", swatch: "oklch(55% 0.015 219.6)" },
+  { name: "olive", label: "Olive", swatch: "oklch(55% 0.02 106.6)" },
+  { name: "slate", label: "Slate", swatch: "oklch(55.4% 0.046 257.417)" },
+  { name: "stone", label: "Stone", swatch: "oklch(55.3% 0.013 58.071)" },
+  { name: "taupe", label: "Taupe", swatch: "oklch(55% 0.015 39.5)" },
+  { name: "zinc", label: "Zinc", swatch: "oklch(55.2% 0.016 285.938)" },
+];
+
+const BRAND_PALETTE: PaletteConfig = {
+  storageKey: "brand-storage",
+  attr: "data-brand",
+  label: { zh: "品牌色档", en: "Brand color" },
+  dotVar: "--primary",
+  options: BRAND_OPTIONS,
+};
+
+const MUTED_PALETTE: PaletteConfig = {
+  storageKey: "muted-storage",
+  attr: "data-muted",
+  label: { zh: "次要背景色", en: "Muted palette" },
+  dotVar: "--muted",
+  options: MUTED_OPTIONS,
+};
+
+const BACKGROUND_PALETTE: PaletteConfig = {
+  storageKey: "background-storage",
+  attr: "data-background",
+  label: { zh: "背景色板", en: "Background palette" },
+  dotVar: "--background",
+  options: BACKGROUND_OPTIONS,
+};
+
+const SHARED_PALETTES: PaletteConfig[] = [BRAND_PALETTE, MUTED_PALETTE, BACKGROUND_PALETTE];
 
 export const STYLE_TEMPLATES: StyleTemplate[] = [
   {
@@ -75,22 +126,7 @@ export const STYLE_TEMPLATES: StyleTemplate[] = [
     },
     tags: { zh: ["多色方案", "通用后台"], en: ["Multi-color", "Admin"] },
     pathPrefix: "",
-    palettes: [
-      {
-        storageKey: "brand-storage",
-        attr: "data-brand",
-        label: { zh: "品牌色档", en: "Brand color" },
-        dotVar: "--primary",
-        options: BRAND_OPTIONS,
-      },
-      {
-        storageKey: "muted-storage",
-        attr: "data-muted",
-        label: { zh: "次要背景色", en: "Muted palette" },
-        dotVar: "--muted",
-        options: MUTED_OPTIONS,
-      },
-    ],
+    palettes: SHARED_PALETTES,
   },
   {
     slug: "neo-brutalist",
@@ -101,15 +137,7 @@ export const STYLE_TEMPLATES: StyleTemplate[] = [
     },
     tags: { zh: ["多色方案", "创意站点"], en: ["Multi-color", "Creative"] },
     pathPrefix: "/neo",
-    palettes: [
-      {
-        storageKey: "brand-storage",
-        attr: "data-brand",
-        label: { zh: "品牌色档", en: "Brand color" },
-        dotVar: "--primary",
-        options: BRAND_OPTIONS,
-      },
-    ],
+    palettes: SHARED_PALETTES,
   },
   {
     slug: "neon-gradient",
@@ -120,7 +148,7 @@ export const STYLE_TEMPLATES: StyleTemplate[] = [
     },
     tags: { zh: ["背景分档", "霓虹渐变"], en: ["Tiered canvas", "Neon gradient"] },
     pathPrefix: "/neon",
-    palettes: [],
+    palettes: SHARED_PALETTES,
   },
   {
     slug: "flat-minimal",
@@ -131,15 +159,7 @@ export const STYLE_TEMPLATES: StyleTemplate[] = [
     },
     tags: { zh: ["多色方案", "企业后台"], en: ["Multi-color", "Enterprise"] },
     pathPrefix: "/flat",
-    palettes: [
-      {
-        storageKey: "brand-storage",
-        attr: "data-brand",
-        label: { zh: "品牌色档", en: "Brand color" },
-        dotVar: "--primary",
-        options: BRAND_OPTIONS,
-      },
-    ],
+    palettes: SHARED_PALETTES,
   },
 ];
 
@@ -166,7 +186,7 @@ export function stripSchemePrefix(pathname: string): string {
   return pathname.slice(prefix.length) || "/";
 }
 
-const LANE_HREF = /^\/(en|zh)(?:\/docs(?:\/|$)|\/tools\/color(?:\/|$)|$)/u;
+const LANE_HREF = /^\/(en|zh)(?:\/docs(?:\/|$)|\/tools\/(?:color|appearance)(?:\/|$)|$)/u;
 
 export function toSchemeHref(pathname: string, href: string): string {
   const prefix = schemePrefixOf(pathname);

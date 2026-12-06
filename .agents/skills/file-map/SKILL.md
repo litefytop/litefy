@@ -41,7 +41,7 @@ description: AI 需要了解项目结构、判断新文件落位、找某个职�
 6. `check-ui-css.mjs` — UI 库 class 冗余门禁，挂 types:check（重复 token、无效 relative、冗余 display、无意义 cn 拆分）
 7. `security-audit.mjs` — `cli:publish` 的前置安全检查
 8. `sync-sources.mjs` — 经 `cli:sync` 把 registry 指向的仓库源文件镜像进 `packages/cli/sources`，CLI 离线安装兜底
-9. `check-lane-routes.mjs` — 车道页面族完整性门禁，挂 types:check（以 STYLE_TEMPLATES 为单一事实源比对 routes.ts、预渲染与链接白名单）
+9. `check-lane-routes.mjs` — 车道页面族完整性门禁，挂 types:check（以 STYLE_TEMPLATES 为单一事实源比对 routes.ts、预渲染与链接白名单；页面族为首页 / docs / showcase / tools/color / tools/appearance）
 
 # 落位与维护
 

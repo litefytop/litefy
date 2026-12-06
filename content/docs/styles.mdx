@@ -9,7 +9,7 @@ import { ShowcaseLink } from "@/components/showcase-link";
 
 Litefy components ship unstyled. A **style** is a self-contained package: you pick one at install time and it owns every color, radius, shadow, motion and typography rule in your app; a route loads exactly one style's stylesheet, and styles never mix within a page.
 
-Color tiers inside a scheme (brand, muted, hover) switch at runtime via `<html>` attributes; each scheme's look-and-feel tour and live ramps live in the showcase — this page only covers the stylesheets themselves.
+All four schemes open the same three runtime tiers via `<html>` attributes — brand (14 stops), muted (23 stops: 8 near-neutral families + 13 brand colors, colored allowed) and the background palette (9 near-neutral families); only their default values differ. The background stays near-neutral and a coloured muted never tints the canvas; radius is fixed per scheme. The Theme Editor page (`/tools/appearance`) offers a live preview and preset codes; each scheme's look-and-feel tour and live ramps live in the showcase, this page only covers the stylesheets themselves.
 
 The panel below lists the current lane's single stylesheet — open it to read its token ladder, palette ramps and `@theme` mapping.
 
