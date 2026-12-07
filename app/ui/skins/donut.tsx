@@ -1,5 +1,5 @@
-﻿import { Donut as DonutHeadless } from "@/ui";
-import type { DonutProps } from "@/ui";
+﻿import { Donut as DonutHeadless } from "../components/donut";
+import type { DonutProps } from "../components/donut";
 import { cn, mergeSlots } from "../utils/cn";
 import { chartLegendClasses, chartLegendPartClasses } from "./chart-legend";
 
@@ -33,7 +33,7 @@ export function Donut({ className, classNames, ...props }: DonutProps) {
   return (
     <DonutHeadless
       {...props}
-      className={cn(rootClasses, rootOverride, className)}
+      className={/* @__PURE__ */ cn(rootClasses, rootOverride, className)}
       classNames={{
         ...mergeSlots(
           {

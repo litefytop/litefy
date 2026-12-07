@@ -1,14 +1,5 @@
-import {
-  CardSelect as CardSelectHeadless,
-  CardSelectGroup as CardSelectGroupHeadless,
-} from "@/ui";
-import type {
-  CardSelectClassNames,
-  CardSelectGroupProps,
-  CardSelectMultipleGroupProps,
-  CardSelectProps,
-  CardSelectSingleGroupProps,
-} from "@/ui";
+import { CardSelect as CardSelectHeadless, CardSelectGroup as CardSelectGroupHeadless } from "../components/card-select";
+import type { CardSelectClassNames, CardSelectGroupProps, CardSelectMultipleGroupProps, CardSelectProps, CardSelectSingleGroupProps } from "../components/card-select";
 import { cn, mergeSlots } from "../utils/cn";
 import { cardClasses } from "./card";
 import { radioDisabledPartClasses, radioPartClasses } from "./radio";
@@ -20,7 +11,7 @@ import {
 const rootLayoutClasses =
   "flex w-full min-w-0 max-w-[24rem] items-start gap-x-4 p-4 text-left select-none";
 
-const rootClasses = cn(
+const rootClasses = /* @__PURE__ */ cn(
   cardClasses,
   rootLayoutClasses,
   "cursor-pointer motion-frame",
@@ -29,7 +20,7 @@ const rootClasses = cn(
   "has-[:checked]:shadow-checked",
 );
 
-const rootDisabledClasses = cn(
+const rootDisabledClasses = /* @__PURE__ */ cn(
   cardClasses,
   rootLayoutClasses,
   "cursor-not-allowed bg-disabled text-disabled-foreground",
@@ -138,7 +129,7 @@ export function CardSelectGroup({
     ),
   }));
   const groupClassNames = mergeSlots(
-    { ...groupClasses, root: cn(groupClasses.root, className) },
+    { ...groupClasses, root: /* @__PURE__ */ cn(groupClasses.root, className) },
     classNames,
   );
   const groupCommon = {

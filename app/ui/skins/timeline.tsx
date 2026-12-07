@@ -1,5 +1,5 @@
-﻿import { Timeline as TimelineHeadless } from "@/ui";
-import type { TimelineProps } from "@/ui";
+﻿import { Timeline as TimelineHeadless } from "../components/timeline";
+import type { TimelineProps } from "../components/timeline";
 import { cn, mergeSlots } from "../utils/cn";
 
 
@@ -52,7 +52,7 @@ export function Timeline({ orientation = "vertical", className, classNames, ...p
   return (
     <TimelineHeadless
       {...props}
-      className={cn(orientation === "horizontal" ? rootHorizontalClasses : rootVerticalClasses, className)}
+      className={/* @__PURE__ */ cn(orientation === "horizontal" ? rootHorizontalClasses : rootVerticalClasses, className)}
       classNames={mergeSlots(timelineSlots(orientation), classNames)}
     />
   );

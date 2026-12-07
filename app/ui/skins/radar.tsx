@@ -1,5 +1,5 @@
-﻿import { Radar as RadarHeadless } from "@/ui";
-import type { RadarProps } from "@/ui";
+﻿import { Radar as RadarHeadless } from "../components/radar";
+import type { RadarProps } from "../components/radar";
 import { cn, mergeSlots } from "../utils/cn";
 import { chartLegendClasses, chartLegendPartClasses } from "./chart-legend";
 
@@ -33,7 +33,7 @@ export function Radar({ className, classNames, ...props }: RadarProps) {
   return (
     <RadarHeadless
       {...props}
-      className={cn(rootClasses, rootOverride, className)}
+      className={/* @__PURE__ */ cn(rootClasses, rootOverride, className)}
       classNames={{
         ...mergeSlots(
           {

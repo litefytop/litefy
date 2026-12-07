@@ -1,5 +1,5 @@
-import { SwipeActions as SwipeActionsHeadless } from "@/ui";
-import type { SwipeActionsProps } from "@/ui";
+import { SwipeActions as SwipeActionsHeadless } from "../components/swipe-actions";
+import type { SwipeActionsProps } from "../components/swipe-actions";
 import { cn, mergeSlots } from "../utils/cn";
 
 const rootClasses =
@@ -23,11 +23,11 @@ const actionContentClasses =
   "transition-transform duration-(--transition-duration-frame) ease-frame " +
   "group-active/action:scale-[0.97] motion-reduce:group-active/action:scale-100";
 
-const actionBaseClasses = cn(actionLayoutClasses, "cursor-pointer focus-visible:focus-ring");
-const actionPrimaryClasses = cn(actionBaseClasses, "bg-primary text-primary-foreground hover:bg-primary-hover");
-const actionInfoClasses = cn(actionBaseClasses, "bg-info text-info-foreground hover:bg-info-hover");
-const actionSuccessClasses = cn(actionBaseClasses, "bg-success text-success-foreground hover:bg-success-hover");
-const actionWarningClasses = cn(actionBaseClasses, "bg-warning text-warning-foreground hover:bg-warning-hover");
+const actionBaseClasses = /* @__PURE__ */ cn(actionLayoutClasses, "cursor-pointer focus-visible:focus-ring");
+const actionPrimaryClasses = /* @__PURE__ */ cn(actionBaseClasses, "bg-primary text-primary-foreground hover:bg-primary-hover");
+const actionInfoClasses = /* @__PURE__ */ cn(actionBaseClasses, "bg-info text-info-foreground hover:bg-info-hover");
+const actionSuccessClasses = /* @__PURE__ */ cn(actionBaseClasses, "bg-success text-success-foreground hover:bg-success-hover");
+const actionWarningClasses = /* @__PURE__ */ cn(actionBaseClasses, "bg-warning text-warning-foreground hover:bg-warning-hover");
 const actionClassesByTone = {
   primary: actionPrimaryClasses,
   info: actionInfoClasses,
@@ -35,7 +35,7 @@ const actionClassesByTone = {
   warning: actionWarningClasses,
 };
 
-const actionDisabledClasses = cn(
+const actionDisabledClasses = /* @__PURE__ */ cn(
   actionLayoutClasses,
   "cursor-not-allowed bg-disabled text-disabled-foreground",
 );
@@ -44,12 +44,12 @@ const commitLayoutClasses =
   "group/action grid h-full w-(--swipe-a) touch-manipulation place-items-center border-0 bg-transparent p-0 select-none " +
   "data-[direction=left]/swipe:left-0 data-[direction=right]/swipe:right-0";
 
-const commitClasses = cn(
+const commitClasses = /* @__PURE__ */ cn(
   commitLayoutClasses,
   "cursor-pointer text-inherit hover:bg-destructive-hover hover:text-destructive-foreground focus-visible:focus-ring",
 );
 
-const commitDisabledClasses = cn(
+const commitDisabledClasses = /* @__PURE__ */ cn(
   commitLayoutClasses,
   "cursor-not-allowed text-disabled-foreground",
 );
@@ -57,15 +57,15 @@ const commitDisabledClasses = cn(
 const blockLayoutClasses =
   "absolute top-0 h-full w-full " +
   "group-data-[direction=left]/swipe:left-[calc(100%-var(--swipe-a))] group-data-[direction=right]/swipe:right-[calc(100%-var(--swipe-a))]";
-const blockClasses = cn(blockLayoutClasses, "bg-destructive text-destructive-foreground");
-const blockDisabledClasses = cn(blockLayoutClasses, "bg-disabled text-disabled-foreground");
+const blockClasses = /* @__PURE__ */ cn(blockLayoutClasses, "bg-destructive text-destructive-foreground");
+const blockDisabledClasses = /* @__PURE__ */ cn(blockLayoutClasses, "bg-disabled text-disabled-foreground");
 
 const surfaceLayoutClasses =
   "relative z-10 flex h-full touch-pan-y items-center gap-x-3 px-4 " +
   "group-data-[dragging]/swipe:**:select-none " +
   "group-data-[dragging]/swipe:select-none";
-const surfaceClasses = cn(surfaceLayoutClasses, "bg-background text-foreground");
-const surfaceDisabledClasses = cn(surfaceLayoutClasses, "bg-disabled text-disabled-foreground");
+const surfaceClasses = /* @__PURE__ */ cn(surfaceLayoutClasses, "bg-background text-foreground");
+const surfaceDisabledClasses = /* @__PURE__ */ cn(surfaceLayoutClasses, "bg-disabled text-disabled-foreground");
 
 const hintClasses =
   "flex size-4 shrink-0 items-center text-muted-foreground [&_svg]:size-full " +
@@ -108,7 +108,7 @@ export function SwipeActions({ className, classNames, disabled, ...props }: Swip
   const { action, actionContent, root: rootOverride, ...slotOverrides } = classNames ?? {};
   const baseSlots = disabled ? swipeActionDisabledSlots : swipeActionSlots;
   const resolveAction = (tone: keyof typeof actionClassesByTone) =>
-    cn(
+    /* @__PURE__ */ cn(
       disabled ? actionDisabledClasses : actionClassesByTone[tone],
       typeof action === "function" ? action(tone) : action,
     );
@@ -118,9 +118,9 @@ export function SwipeActions({ className, classNames, disabled, ...props }: Swip
       {...props}
       disabled={disabled}
       classNames={{
-        ...mergeSlots(baseSlots, { ...slotOverrides, root: cn(rootClasses, rootOverride, className) }),
+        ...mergeSlots(baseSlots, { ...slotOverrides, root: /* @__PURE__ */ cn(rootClasses, rootOverride, className) }),
         action: resolveAction,
-        actionContent: cn(actionContentClasses, actionContent),
+        actionContent: /* @__PURE__ */ cn(actionContentClasses, actionContent),
       }}
     />
   );

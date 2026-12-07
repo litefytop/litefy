@@ -1,5 +1,5 @@
-﻿import { DropdownMenu as DropdownMenuHeadless } from "@/ui";
-import type { DropdownMenuProps } from "@/ui";
+﻿import { DropdownMenu as DropdownMenuHeadless } from "../components/dropdown-menu";
+import type { DropdownMenuProps } from "../components/dropdown-menu";
 import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
 import { popoverClasses, popoverTriggerDisabledClasses } from "./popover";
 import { menuClasses, menuItemButtonClasses } from "./menu";
@@ -19,7 +19,7 @@ export function DropdownMenu({
     <DropdownMenuHeadless
       {...props}
       disabled={disabled}
-      className={cn(triggerClassesByState(disabled), className)}
+      className={/* @__PURE__ */ cn(triggerClassesByState(disabled), className)}
       itemClassName={itemClassName}
       classNames={{
         ...mergeStateSlots(
@@ -32,8 +32,8 @@ export function DropdownMenu({
           },
           classNames,
         ),
-        content: cn(popoverClasses.content, "w-48 p-[var(--radius-md)]", classNames?.content),
-        menuRoot: cn(menuClasses.root, classNames?.menuRoot),
+        content: /* @__PURE__ */ cn(popoverClasses.content, "w-48 p-[var(--radius-md)]", classNames?.content),
+        menuRoot: /* @__PURE__ */ cn(menuClasses.root, classNames?.menuRoot),
       }}
     />
   );

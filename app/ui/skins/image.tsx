@@ -1,5 +1,5 @@
-import { Image as ImageHeadless } from "@/ui";
-import type { ImageProps } from "@/ui";
+import { Image as ImageHeadless } from "../components/image";
+import type { ImageProps } from "../components/image";
 import { cn, mergeSlots } from "../utils/cn";
 
 
@@ -29,7 +29,7 @@ export function Image({ className, classNames, loadingNode, ...props }: ImagePro
     <ImageHeadless
       {...props}
       loadingNode={loadingNode ?? <span className={skeletonDefaultClasses} />}
-      className={cn(rootClasses, className)}
+      className={/* @__PURE__ */ cn(rootClasses, className)}
       classNames={mergeSlots(
         {
           view: viewClasses,

@@ -1,5 +1,5 @@
-﻿import { Separator as SeparatorHeadless } from "@/ui";
-import type { SeparatorProps } from "@/ui";
+﻿import { Separator as SeparatorHeadless } from "../components/separator";
+import type { SeparatorProps } from "../components/separator";
 import { cn, mergeSlots } from "../utils/cn";
 
 const rootHorizontalClasses = "gap-x-2 text-foreground control-text w-full my-4";
@@ -16,7 +16,7 @@ export function Separator({ orientation = "horizontal", className, classNames, .
     <SeparatorHeadless
       {...props}
       orientation={orientation}
-      className={cn(isBareLine ? lineClasses : rootClasses, className)}
+      className={/* @__PURE__ */ cn(isBareLine ? lineClasses : rootClasses, className)}
       classNames={mergeSlots({ line: lineClasses }, classNames)}
     />
   );

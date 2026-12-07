@@ -1,7 +1,5 @@
-import {
-  NumberField as NumberFieldHeadless,
-  type NumberFieldProps,
-} from "@/ui";
+import { NumberField as NumberFieldHeadless } from "../components/number-field";
+import type { NumberFieldProps } from "../components/number-field";
 import { cn, mergeStateSlots } from "../utils/cn";
 import { fieldChromeClasses } from "./form";
 import { fieldAddonClasses, fieldGroupFaceClasses, fieldTrailingClasses } from "./input";
@@ -13,39 +11,39 @@ const valueFaceClasses = "text-sm leading-5 font-field outline-none peer";
 const valueStateClasses =
   "placeholder:text-inherit selection:bg-primary selection:text-primary-foreground aria-invalid:text-destructive-independent focus:text-inherit dark:focus:text-inherit";
 
-const stepperValueClasses = cn(
+const stepperValueClasses = /* @__PURE__ */ cn(
   "w-control border-0 text-center rounded-none tabular-nums",
   valueFaceClasses,
   valueStateClasses,
 );
-const stepperValueDisabledClasses = cn(
+const stepperValueDisabledClasses = /* @__PURE__ */ cn(
   "w-control border-0 text-center rounded-none tabular-nums",
   valueFaceClasses,
   "pointer-events-none placeholder:text-inherit",
 );
-const plainValueClasses = cn(
+const plainValueClasses = /* @__PURE__ */ cn(
   "min-w-0 flex-1 self-stretch border-0 px-3 text-left",
   valueFaceClasses,
   valueStateClasses,
 );
-const plainValueDisabledClasses = cn(
+const plainValueDisabledClasses = /* @__PURE__ */ cn(
   "min-w-0 flex-1 self-stretch border-0 px-3 text-left",
   valueFaceClasses,
   "pointer-events-none placeholder:text-inherit",
 );
 
-const stepperLayoutClasses = cn(
+const stepperLayoutClasses = /* @__PURE__ */ cn(
   "inline-flex w-control self-stretch shrink-0 items-center justify-center border-control",
   "first-of-type:rounded-s-(--radius-field-inner)",
   "last-of-type:rounded-e-(--radius-field-inner)",
 );
 
-const stepperClasses = cn(
+const stepperClasses = /* @__PURE__ */ cn(
   stepperLayoutClasses,
   "cursor-pointer bg-transparent text-inherit hover:bg-accent hover:text-accent-foreground active:crush focus:outline-none",
 );
 
-const stepperDisabledClasses = cn(
+const stepperDisabledClasses = /* @__PURE__ */ cn(
   stepperLayoutClasses,
   "pointer-events-none",
 );
@@ -53,8 +51,8 @@ const stepperDisabledClasses = cn(
 const stepperIconClasses = "size-4";
 
 const plainTextClasses = "text-sm leading-5 font-field";
-const plainLeadingClasses = cn(fieldAddonClasses, plainTextClasses);
-const plainTrailingClasses = cn(fieldTrailingClasses, plainTextClasses);
+const plainLeadingClasses = /* @__PURE__ */ cn(fieldAddonClasses, plainTextClasses);
+const plainTrailingClasses = /* @__PURE__ */ cn(fieldTrailingClasses, plainTextClasses);
 
 const hintShellClasses =
   "pointer-events-none absolute -top-7 right-0 z-10 hidden pointer-fine:min-sm:flex items-center gap-x-1 opacity-0 peer-focus-visible:opacity-100";
@@ -66,10 +64,10 @@ const shellDisabledFaceClasses =
 const shellStepperLayoutClasses = "inline-flex w-fit max-w-full [&>*]:m-0";
 const shellPlainLayoutClasses = "flex w-full min-w-0 max-w-[20rem] [&>*]:m-0";
 
-const shellStepperClasses = cn(shellChromeClasses, fieldGroupFaceClasses, "cursor-text", shellStepperLayoutClasses);
-const shellStepperDisabledClasses = cn(shellChromeClasses, shellDisabledFaceClasses, shellStepperLayoutClasses);
-const shellPlainClasses = cn(shellChromeClasses, fieldGroupFaceClasses, "cursor-text", shellPlainLayoutClasses);
-const shellPlainDisabledClasses = cn(shellChromeClasses, shellDisabledFaceClasses, shellPlainLayoutClasses);
+const shellStepperClasses = /* @__PURE__ */ cn(shellChromeClasses, fieldGroupFaceClasses, "cursor-text", shellStepperLayoutClasses);
+const shellStepperDisabledClasses = /* @__PURE__ */ cn(shellChromeClasses, shellDisabledFaceClasses, shellStepperLayoutClasses);
+const shellPlainClasses = /* @__PURE__ */ cn(shellChromeClasses, fieldGroupFaceClasses, "cursor-text", shellPlainLayoutClasses);
+const shellPlainDisabledClasses = /* @__PURE__ */ cn(shellChromeClasses, shellDisabledFaceClasses, shellPlainLayoutClasses);
 
 export function numberFieldSkinProps({
   disabled,
@@ -104,7 +102,7 @@ export function numberFieldSkinProps({
       leading: plainLeadingClasses,
       trailing: plainTrailingClasses,
       hint: hintShellClasses,
-      hintKey: "kbd bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground",
+      hintKey: "kbd bg-muted text-muted-foreground",
     },
     fieldClassNames: fieldChromeClasses,
   };
@@ -125,7 +123,7 @@ export function NumberField({
       disabled={disabled}
       labelLayout={labelLayout}
       fieldClassNames={skinProps.fieldClassNames}
-      className={cn(skinProps.className, className)}
+      className={/* @__PURE__ */ cn(skinProps.className, className)}
       classNames={mergeStateSlots(skinProps.classNames, classNames)}
     />
   );

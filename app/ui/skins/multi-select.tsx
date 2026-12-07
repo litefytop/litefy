@@ -1,5 +1,5 @@
-﻿import { MultiSelect as MultiSelectHeadless } from "@/ui";
-import type { MultiSelectProps } from "@/ui";
+import { MultiSelect as MultiSelectHeadless } from "../components/multi-select";
+import type { MultiSelectProps } from "../components/multi-select";
 import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
 import { fieldGroupBaseClasses, fieldGroupDisabledClasses, fieldGroupFaceClasses } from "./input";
 import { fieldChromeClasses } from "./form";
@@ -8,14 +8,14 @@ import { listBoxOptionHoverClasses } from "./listbox";
 
 const triggerLayoutClasses = "min-h-field flex-wrap gap-1 px-2";
 
-const triggerClasses = cn(
+const triggerClasses = /* @__PURE__ */ cn(
   fieldGroupBaseClasses,
   fieldGroupFaceClasses,
   triggerLayoutClasses,
   "cursor-pointer",
 );
 
-const triggerDisabledClasses = cn(
+const triggerDisabledClasses = /* @__PURE__ */ cn(
   fieldGroupDisabledClasses,
   triggerLayoutClasses,
 );
@@ -31,14 +31,14 @@ const groupClasses =
 const optionLayoutClasses =
   "flex select-none items-center gap-x-2 px-3 py-snug text-sm leading-5 font-field data-[grouped]:ps-4";
 
-const optionClasses = cn(
+const optionClasses = /* @__PURE__ */ cn(
   optionLayoutClasses,
   "cursor-pointer text-foreground",
   listBoxOptionHoverClasses,
   "data-[selected]:font-strong",
 );
 
-const optionDisabledClasses = cn(
+const optionDisabledClasses = /* @__PURE__ */ cn(
   optionLayoutClasses,
   "cursor-not-allowed bg-disabled text-disabled-foreground",
 );
@@ -60,7 +60,7 @@ export function MultiSelect({
       {...props}
       disabled={disabled}
       fieldClassNames={fieldChromeClasses}
-      className={cn(triggerClassesByState(disabled), className)}
+      className={/* @__PURE__ */ cn(triggerClassesByState(disabled), className)}
       classNames={mergeStateSlots(
         {
           content:

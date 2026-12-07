@@ -1,5 +1,5 @@
-import { Disclosure as DisclosureHeadless, DisclosureGroup as DisclosureGroupHeadless } from "@/ui";
-import type { DisclosureGroupProps, DisclosureProps } from "@/ui";
+import { Disclosure as DisclosureHeadless, DisclosureGroup as DisclosureGroupHeadless } from "../components/disclosure";
+import type { DisclosureGroupProps, DisclosureProps } from "../components/disclosure";
 import { buttonDisabledTextFaceClasses, buttonTextFaceClasses } from "./button";
 import {
   collapseBorderlessRootClasses,
@@ -26,18 +26,18 @@ const bodyBaseClasses = "text-sm leading-body font-medium";
 
 const iconClasses = (direction: CollapseDirection) =>
   direction === "up"
-    ? cn(iconMotionClasses, "rotate-180 group-open:rotate-0")
-    : cn(iconMotionClasses, "group-open:-rotate-180");
+    ? /* @__PURE__ */ cn(iconMotionClasses, "rotate-180 group-open:rotate-0")
+    : /* @__PURE__ */ cn(iconMotionClasses, "group-open:-rotate-180");
 
 const bodyClasses = (direction: CollapseDirection, borderless: boolean) => {
   if (borderless) {
     return direction === "up"
-      ? cn(bodyBaseClasses, "px-2 pt-2")
-      : cn(bodyBaseClasses, "px-2 pb-2");
+      ? /* @__PURE__ */ cn(bodyBaseClasses, "px-2 pt-2")
+      : /* @__PURE__ */ cn(bodyBaseClasses, "px-2 pb-2");
   }
   return direction === "up"
-    ? cn(bodyBaseClasses, "border-b-hair border-border p-4")
-    : cn(bodyBaseClasses, "border-t-hair border-border p-4");
+    ? /* @__PURE__ */ cn(bodyBaseClasses, "border-b-hair border-border p-4")
+    : /* @__PURE__ */ cn(bodyBaseClasses, "border-t-hair border-border p-4");
 };
 
 function disclosurePartClasses(direction: CollapseDirection, borderless: boolean, disabled?: boolean) {
@@ -45,10 +45,10 @@ function disclosurePartClasses(direction: CollapseDirection, borderless: boolean
     "flex min-h-control w-full list-none items-center justify-between gap-x-2 rounded-sm " +
     "text-left text-sm [&::-webkit-details-marker]:hidden";
   const trigger = borderless
-    ? cn(disabled ? buttonDisabledTextFaceClasses : buttonTextFaceClasses, borderlessLayout)
+    ? /* @__PURE__ */ cn(disabled ? buttonDisabledTextFaceClasses : buttonTextFaceClasses, borderlessLayout)
     : disabled
-      ? cn(summaryBaseClasses, "cursor-not-allowed text-disabled-foreground")
-      : cn(
+      ? /* @__PURE__ */ cn(summaryBaseClasses, "cursor-not-allowed text-disabled-foreground")
+      : /* @__PURE__ */ cn(
           summaryBaseClasses,
           "cursor-pointer group-not-open:hover:bg-accent group-not-open:hover:text-accent-foreground focus-visible:focus-ring",
         );
@@ -56,7 +56,7 @@ function disclosurePartClasses(direction: CollapseDirection, borderless: boolean
     trigger,
     icon: iconClasses(direction),
     panel: undefined,
-    body: disabled ? cn(bodyClasses(direction, borderless), "text-disabled-foreground") : bodyClasses(direction, borderless),
+    body: disabled ? /* @__PURE__ */ cn(bodyClasses(direction, borderless), "text-disabled-foreground") : bodyClasses(direction, borderless),
   };
 }
 
@@ -75,7 +75,7 @@ export function Disclosure({
       {...props}
       direction={direction$}
       disabled={disabled}
-      className={cn(
+      className={/* @__PURE__ */ cn(
         borderless ? collapseBorderlessRootClasses : disabled ? collapseRootDisabledClasses : collapseRootClasses,
         direction$ === "up" ? "flex-col-reverse" : undefined,
         className,
@@ -101,7 +101,7 @@ export function DisclosureGroup({
       {...props}
       direction={direction$}
       disabled={disabled}
-      className={cn(borderless ? collapseBorderlessRootClasses : collapseRootClasses, className)}
+      className={/* @__PURE__ */ cn(borderless ? collapseBorderlessRootClasses : collapseRootClasses, className)}
       items={items.map((item) => {
         const itemDisabled = Boolean(disabled || item.disabled);
         const itemDirection = item.direction ?? direction$;
@@ -109,10 +109,10 @@ export function DisclosureGroup({
         return {
           ...item,
           disabled: itemDisabled,
-          className: cn(
+          className: /* @__PURE__ */ cn(
             borderless
               ? undefined
-              : cn(collapseFrameClasses, collapseItemClasses, itemDisabled ? collapseDisabledItemClasses : undefined),
+              : /* @__PURE__ */ cn(collapseFrameClasses, collapseItemClasses, itemDisabled ? collapseDisabledItemClasses : undefined),
             itemDirection === "up" ? "flex-col-reverse" : undefined,
             common?.className,
             item.className,

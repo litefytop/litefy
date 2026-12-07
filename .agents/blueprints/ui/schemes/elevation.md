@@ -29,7 +29,7 @@
 
 ## 选色与配对律
 
-1. 四案各自独立选色，不从一个基色派生其他令牌：签名视觉（neo 荧光绿、neon 浅紫、minimal 中性灰）依赖独立取值，派生会抹掉风格差异。用户可覆盖任一令牌，覆盖后仍须满足本节配对律。
+1. 四案各自独立选色，不从一个基色派生其他令牌：签名视觉（neo 酸绿 / 玫红、neon 浅紫、minimal 中性灰）依赖独立取值，派生会抹掉风格差异。用户可覆盖任一令牌，覆盖后仍须满足本节配对律。
 2. 背景色与文字色强制成套：每个背景令牌都有唯一配对文字令牌。静置 `background→foreground`、`card→card-foreground`、`popover→popover-foreground`、`muted→muted-foreground`、`accent→accent-foreground`、`primary→primary-foreground`、`disabled→disabled-foreground`；语义四族 `destructive/info/success/warning→对应 -foreground`。`-hover` 背景档共用本族 `-foreground`，不另设前景。
 3. 同一状态上背景与文字不得同角色：`bg-primary` 不可配 `text-primary`；换背景档就在同一元素同一状态换上该档配对文字。
 4. 选色自由度限于 `primary` / `muted` / `accent` / `background` 四个通用角色（别名槽随宿主令牌）：它们可独立取值，但不能取语义四族（`destructive` / `info` / `success` / `warning`）的值，语义色只用于状态表达。
@@ -39,7 +39,7 @@
 
 ## 轨道车道
 
-1. 轨道族（Slider 槽、Progress / Meter / MeterGroup 未填充底、Toc 进度环轨、Steps 未走完连线、FloatingToc 游标底、Switch 轨）一律 `muted` 底色。
+1. 轨道族（Slider 槽、Progress / Meter / MeterGroup 未填充底、Toc 进度环轨、Steps 未走完连线、FloatingToc 游标底、Switch 轨、Tree 分支引导线）的底色按宿主面分派（用户定 2026-12-07）：宿主面非 `muted` 答 `muted`；宿主面为 `muted`（bar 面铺 muted）答 `muted-foreground`——muted 轨在 muted 面上不可辨，改读配对前景保对比；Tree 分支线宿主为 bar 面，故答 `muted-foreground`（同日用户定）。
 2. 轨道禁用态整条换 `disabled`。
 3. SwipeActions 内容层表面读 `background` 配 `foreground`；行体与动作轨读 `muted` 配 `muted-foreground`。
 4. Chart 轨道线是 SVG `stroke`，读 `border` 对比线，不引底色令牌。
@@ -62,7 +62,7 @@
 
 1. 四案全部令牌的具体数值以各案 design.md 的 YAML 为唯一权威；`card` / `popover` / `input` / `ring` 是方案 `:root` 的别名槽，引用宿主令牌，不另设字面值。
 2. minimal 亮档 `muted` 200 档 92.2 / `background` 100 档 97.0 / `accent` 300 档 87（用户定 2026-12-05 从 400 档 70.8 提一档；对 muted 明度步 5.2 点，按新门槛 ≥5 过门禁；与 `disabled` 87 同值属预期，二者不同时出现）；暗档 `muted` 900 档 20.5 / `background` 800 档 26.9 / `accent` 700 档 37.1。此段是 default 档的 `:root` / `.dark` 基答，不随运行期梯变。
-3. flat-minimal、neo-brutalist、neon-gradient 的 `accent` / `accent-foreground` 取各自交互值，画布与品牌身份保持现案形态；neo-brutalist 的 `primary` 保留粉绿色身份，flat 的品牌块另答 `--accent` 随色相派生。
+3. flat-minimal、neo-brutalist、neon-gradient 的 `accent` / `accent-foreground` 取各自交互值，画布与品牌身份保持现案形态；neo-brutalist 的 `primary` 走玫红 / 红强色块身份（日 rose-500 / 夜 red-500，墨字前景），flat 的品牌块另答 `--accent` 随色相派生。
 4. 色梯块（历史兼容，站点不写这些属性；运行期换色已改走快照派生）：`[data-muted]` 四案全开，每档只重指向 `muted` / `muted-foreground`——中性族 `muted` 取族 Tailwind 200 档（暗 900 档）、前景取族 800 档（暗 200 档）；彩色命名档（品牌 13 色）同构取值，muted 由此可中性可彩色；不再重指向 `background`（背景族由 `data-background` 独立承担）。minimal 的 muted 块另答该族 `--accent`，其它三案的 `accent` 保持方案身份不动；`card` / `popover` 不随 muted 梯变。default 档并入各案 `:root` / `.dark` 基答，不单独出块。`data-background` 梯四案全开：8 个近中性族 + default，每族块只重指向 `background`——亮档答族 Tailwind 100 档、暗档答族 800 档；块序排在 `data-muted` 之后，`card` / `popover` 自动跟随，`muted` 与 `accent` 不动。neon 的品牌与 muted 档同时重指向对应 `--fill-*`（实心令牌与渐变同步，不另设令牌）。圆角是方案签名、不设运行期梯（`ui/schemes.md`「圆角」第 3 条），形态签名不随运行期梯变。
 5. 墨色与描边禁纯黑纯白（用户定 2026-12-04）：neo 日夜的 `foreground` / `border` / `muted-foreground` 与各配对前景答 `#0a0a0a` / `#fafafa` 近档（neutral-950 / neutral-50），夜画布同答 neutral-950；`--paper-*` 纸白墨黑同答近档。
 

@@ -24,7 +24,7 @@ type FormContextType = {
     setFormValues: React.Dispatch<React.SetStateAction<Record<string, FormValue>>>;
     labelLayout?: "vertical" | "horizontal";
 };
-const FormContext = React.createContext<FormContextType>({
+const FormContext = /* @__PURE__ */ React.createContext<FormContextType>({
     isPending: false,
     register: () => { },
     unregister: () => { },

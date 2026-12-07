@@ -19,5 +19,5 @@ const formatClasses: Record<PaperFormat, string> = {
 };
 
 export function Paper({ format = "auto", className, ...props }: PaperProps) {
-  return <div {...props} data-format={format} className={cn(rootClasses, formatClasses[format], className)} />;
+  return <div {...props} data-format={format} className={/* @__PURE__ */ cn(rootClasses, formatClasses[format], className)} />;
 }

@@ -1,5 +1,5 @@
-import { Table as TableHeadless } from "@/ui";
-import type { TableProps } from "@/ui";
+import { Table as TableHeadless } from "../components/table";
+import type { TableProps } from "../components/table";
 import { cn, mergeSlots } from "../utils/cn";
 import { checkboxPartClasses } from "./checkbox";
 
@@ -25,7 +25,7 @@ const headCellSortClasses =
   "data-sortable:hover:bg-accent data-sortable:hover:text-accent-foreground " +
   "data-drag-over:bg-accent data-drag-over:text-accent-foreground";
 
-const headCellClasses = cn(
+const headCellClasses = /* @__PURE__ */ cn(
   "h-control border-0 px-3 text-left text-sm/5 control-label",
   "data-[align=right]:text-right data-[align=center]:text-center",
   headCellSortClasses,
@@ -53,7 +53,7 @@ const cellClasses =
 const cellCollapseBaseClasses =
   "block w-full truncate cursor-pointer border-0 bg-transparent p-0 font-inherit leading-[inherit] text-inherit " +
   "[text-align:inherit] focus-visible:focus-ring motion-frame";
-const cellCollapseClasses = cn(
+const cellCollapseClasses = /* @__PURE__ */ cn(
   cellCollapseBaseClasses,
   "data-[expanded]:cursor-default data-[expanded]:whitespace-normal data-[expanded]:break-words",
 );
@@ -89,7 +89,7 @@ export function Table<T extends object>({ className, classNames, ...props }: Tab
   return (
     <TableHeadless
       {...props}
-      className={cn(tableRootClasses, className)}
+      className={/* @__PURE__ */ cn(tableRootClasses, className)}
       classNames={{
         ...mergeSlots(tableClasses, classNames),
         checkbox: mergeSlots(checkboxPartClasses, classNames?.checkbox),

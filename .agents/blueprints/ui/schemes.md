@@ -73,7 +73,7 @@
 
 ## 逐案签名
 
-1. neo-brutalist：硬偏移纯色阴影（静置 4px / hover 6px 档）、2px 实线边框、零圆角签名、yellow-300 交互档（日夜同值）、夜间画布反转（画布近黑 neutral-950、描边随反转；`primary` 粉 / `muted` 酸橙绿身份维持，不夜间对调）。`--stroke` 2px 恒定、`--shadow-brutal-*` 不设翻倍档。
+1. neo-brutalist：硬偏移纯色阴影（静置 4px / hover 6px 档）、2px 实线边框、零圆角签名、双色 hover 车道（日亮黄 yellow-300 / 夜酸绿 lime-400）、夜间画布反转（画布 stone-900 暖近黑 ≈ `#1a1815`、描边随反转）；身份色逐档字面、不做夜间对调，且**大面积面夜间保持深色**（用户定 2026-12-07，夜间参考 neobrutalism.com 主题 rCmm：日 muted lime-300 ≈ `#ccff00`、primary rose-500 ≈ `#ff006e`；夜 muted stone-800 深暖面配纸白字、primary red-500 ≈ `#ff4c34`；强色块前景一律墨字，`primary-hover` 同族亮一档保墨字过 AA）。`--stroke` 2px 恒定、`--shadow-brutal-*` 不设翻倍档。方格底纹机制已整体撤销（同日用户定：纹理与承重面交叠观感碎），见 neo design.md 第 6 条。
 2. minimal：大圆角阶梯（sm 8 / md 12 / lg 16 / xl 24）、按钮族默认 pill、四级扩散柔影 + 品牌染色层（足迹 ≤24px）、暗档投影同形加倍律；`lift` 半步纵向位移、`crush` 先落回再内凹（`--press-inset-delay` 80ms）。
 3. flat-minimal：发丝边 + 零阴影 + 全直角签名，静态三档必须两两可辨（sky 家族同名阶）；品牌块自答 `--accent` 随色相派生，该签名不随 muted / background 梯变。
 4. neon-gradient：背景三档随站内日 / 夜分档（浅紫 ↔ 深蓝），品牌 / 语义 / 交互色单档霓虹值；渐变只走 `--fill-*` 填充车道（`--fill-primary` 循环流动、`--fill-accent`、语义族、`--fill-muted` 随画布分档），文字 / 边框 / 焦点环 / 阴影一律实心；日柔影、夜光晕，足迹 ≤24px；对比 border 日 amber-700、夜 yellow-400。品牌与 muted 梯切换时实心令牌与对应 `--fill-*` 同步重指向，默认档保留青→粉撞色签名；语义四族与 `accent` 渐变不随梯变（用户定 2026-12-06：只换纯色部分对应的渐变，避免另设令牌通道）。

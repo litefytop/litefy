@@ -1,5 +1,5 @@
-import { Chat as ChatHeadless } from "@/ui";
-import type { ChatProps } from "@/ui";
+import { Chat as ChatHeadless } from "../components/chat";
+import type { ChatProps } from "../components/chat";
 import { cn, mergeSlots } from "../utils/cn";
 import { buttonInlineClasses, buttonVariants } from "./button";
 
@@ -41,7 +41,7 @@ const contentPlainClasses = "text-foreground";
 
 const contentErrorClasses = "text-destructive-independent";
 
-const contentItemClasses = cn(
+const contentItemClasses = /* @__PURE__ */ cn(
   "min-w-0",
   "[&>img]:max-w-64 [&>img]:rounded-lg [&>img]:border-hair [&>img]:border-border",
   "[&>span]:inline-flex [&>span]:items-center [&>span]:gap-x-1 [&>span]:rounded-md [&>span]:border-hair [&>span]:border-border " +
@@ -57,7 +57,7 @@ const actionsClasses =
   "flex items-center gap-x-1 opacity-0 transition-opacity duration-sm " +
   "group-hover/message:opacity-100 focus-within:opacity-100";
 
-const actionClasses = cn(
+const actionClasses = /* @__PURE__ */ cn(
   buttonInlineClasses,
   "h-control cursor-pointer text-foreground p-0 focus-visible:focus-ring pure-icon w-control",
   "data-[active=true]:text-primary data-[active=true]:opacity-100",
@@ -66,7 +66,7 @@ const actionClasses = cn(
 const hintsClasses = "m-0 flex list-none flex-wrap gap-x-2 gap-y-1 p-0";
 
 const hintClasses =
-  cn(buttonVariants.outline, "text-sm");
+  /* @__PURE__ */ cn(buttonVariants.outline, "text-sm");
 
 const skinClassNames = {
   root: rootClasses,
@@ -95,7 +95,7 @@ export function Chat({ size = "xl", className, classNames, ...props }: ChatProps
     <ChatHeadless
       {...props}
       size={size}
-      className={cn(rootClasses, chatSizeClasses[size], rootOverride, className)}
+      className={/* @__PURE__ */ cn(rootClasses, chatSizeClasses[size], rootOverride, className)}
       classNames={mergeSlots(skinClassNames, slots)}
     />
   );

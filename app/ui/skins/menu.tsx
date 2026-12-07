@@ -1,5 +1,5 @@
-import { Menu as MenuHeadless } from "@/ui";
-import type { MenuProps } from "@/ui";
+import { Menu as MenuHeadless } from "../components/menu";
+import type { MenuProps } from "../components/menu";
 import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
 import { popoverWidthClasses } from "./popover";
 
@@ -18,7 +18,7 @@ const itemButtonBaseClasses =
 const itemButtonSubClasses =
   "data-has-sub:flex data-has-sub:items-center data-has-sub:justify-between";
 
-const itemButtonClasses = cn(
+const itemButtonClasses = /* @__PURE__ */ cn(
   itemButtonBaseClasses,
   "active:crush",
   itemButtonSubClasses,
@@ -26,7 +26,7 @@ const itemButtonClasses = cn(
     "hover:bg-accent hover:text-accent-foreground data-active:bg-accent data-active:text-accent-foreground",
 );
 
-const itemButtonDisabledClasses = cn(
+const itemButtonDisabledClasses = /* @__PURE__ */ cn(
   itemButtonBaseClasses,
   itemButtonSubClasses,
   "cursor-not-allowed text-disabled-foreground",
@@ -35,7 +35,7 @@ const itemButtonDisabledClasses = cn(
 export const menuItemButtonClasses = ({ disabled }: SlotState) =>
   disabled ? itemButtonDisabledClasses : itemButtonClasses;
 
-const subClasses = cn(
+const subClasses = /* @__PURE__ */ cn(
   popoverWidthClasses,
   "rounded-md border-frame border-border bg-popover text-popover-foreground shadow-elevated p-[var(--radius-md)]",
 );
@@ -63,7 +63,7 @@ export function Menu({
       {...props}
       classNames={mergeStateSlots(
         { item: itemClasses, label: labelClasses, sub: subClasses, chevron: chevronClasses, itemButton: menuItemButtonClasses },
-        { ...classNames, root: cn(rootClasses, classNames?.root, className) },
+        { ...classNames, root: /* @__PURE__ */ cn(rootClasses, classNames?.root, className) },
       )}
       itemClassName={itemClassName || undefined}
     />

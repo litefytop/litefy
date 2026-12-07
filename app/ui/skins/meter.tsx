@@ -1,5 +1,5 @@
-import { Meter as MeterHeadless } from "@/ui";
-import type { MeterProps } from "@/ui";
+import { Meter as MeterHeadless } from "../components/meter";
+import type { MeterProps } from "../components/meter";
 import { cn, mergeSlots } from "../utils/cn";
 
 const rootClasses = "group/meter flex w-full min-w-0 items-center gap-2";
@@ -17,7 +17,7 @@ export function Meter({ className, classNames, ...props }: MeterProps) {
   return (
     <MeterHeadless
       {...props}
-      className={cn(rootClasses, className)}
+      className={/* @__PURE__ */ cn(rootClasses, className)}
       classNames={mergeSlots({ track: trackClasses, fill: fillClasses, value: valueClasses }, classNames)}
     />
   );

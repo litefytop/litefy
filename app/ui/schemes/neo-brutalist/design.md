@@ -1,9 +1,9 @@
 ---
 version: alpha
 name: Litefy UI — Neo-Brutalist
-description: Design language of the Litefy UI neo-brutalist style template — black and white carry the day structure, at night the canvas and ink reverse to near-black neutral-950 on white-outlined blocks while the muted and brand hues swap places (lime brand, pink container) and the yellow hover lane stays fixed across both tiers; every corner is square, and every shadow is a solid, unblurred offset; every palette token answers a literal colour and every background ships a paired foreground that clears WCAG AA on both the resting and the hover tier. The YAML block is the sole numeric authority for tokens; the prose states rules and destinations.
+description: Design language of the Litefy UI neo-brutalist style template — black and white carry the day structure; at night the canvas and ink reverse to a warm near-black stone-900 on white-outlined blocks and large surfaces stay dark (stone-800 muted with paper-white text, per the neobrutalism.com dark reference), while bright colour rides only the brand block (red-500 inked in black) and the hover lane (acid lime-400); by day the identity is lime-300 muted, rose-500 primary and bright-yellow hover, every strong block inked in black; a blueprint grid texture fills the base surfaces; every corner is square, and every shadow is a solid, unblurred offset; every palette token answers a literal colour and every background ships a paired foreground that clears WCAG AA on both the resting and the hover tier. The YAML block is the sole numeric authority for tokens; the prose states rules and destinations.
 colors:
-  background: 'oklch(96% 0.014 85)'
+  background: 'oklch(98.5% 0 none)'
   foreground: '#0a0a0a'
   muted: 'oklch(89.7% 0.196 126.665)'
   muted-foreground: '#0a0a0a'
@@ -12,9 +12,9 @@ colors:
   accent: 'oklch(90.5% 0.182 98.111)'
   accent-foreground: '#0a0a0a'
   border: '#0a0a0a'
-  primary: 'oklch(52.5% 0.223 3.958)'
-  primary-foreground: '#fafafa'
-  primary-hover: 'oklch(40.8% 0.153 2.432)'
+  primary: 'oklch(64.5% 0.246 16.439)'
+  primary-foreground: '#0a0a0a'
+  primary-hover: 'oklch(71.2% 0.194 13.428)'
   destructive-foreground: 'oklch(39.6% 0.141 25.723)'
   destructive: 'oklch(80.8% 0.114 19.571)'
   destructive-hover: 'oklch(88.5% 0.062 18.334)'
@@ -27,18 +27,18 @@ colors:
   warning-foreground: 'oklch(42.1% 0.095 57.708)'
   warning: 'oklch(90.5% 0.182 98.111)'
   warning-hover: 'oklch(94.5% 0.129 101.54)'
-  dark-background: '#0a0a0a'
+  dark-background: 'oklch(21.6% 0.006 56.043)'
   dark-foreground: '#fafafa'
-  dark-muted: 'oklch(52.5% 0.223 3.958)'
+  dark-muted: 'oklch(26.8% 0.007 34.298)'
   dark-muted-foreground: '#fafafa'
   dark-disabled: 'oklch(26.9% 0 none)'
   dark-disabled-foreground: 'oklch(70.8% 0 none)'
-  dark-accent: 'oklch(90.5% 0.182 98.111)'
+  dark-accent: 'oklch(84.1% 0.238 128.85)'
   dark-accent-foreground: '#0a0a0a'
   dark-border: '#fafafa'
-  dark-primary: 'oklch(89.7% 0.196 126.665)'
+  dark-primary: 'oklch(63.7% 0.237 25.331)'
   dark-primary-foreground: '#0a0a0a'
-  dark-primary-hover: 'oklch(76.8% 0.233 130.85)'
+  dark-primary-hover: 'oklch(70.4% 0.191 22.216)'
 typography:
   sans:
     fontFamily: 'Inter, system-ui, sans-serif'
@@ -178,17 +178,18 @@ components:
 3. 外观通道：本方案把 Tailwind utility 类名当自己的词汇表，组件外观住共用皮肤层 `app/ui/skins/*.tsx` 的 utility 串里；`index.css` 只放 utility 串表达不了的东西——令牌阶梯、`@custom-variant`（把消费者声明的档位接进 utility）、`@layer base` 全局行为、无对应命名空间的 `@utility` 角色类、全案同构的 `bg-*` 填充家族（蓝图 rule 4，本方案 `--fill-*` 全答 `none`，渲染与核心生成的纯色一致）。包内没有第二份 CSS。`@theme` 里 `--color-*` 与 `--shadow-*` **整命名空间删除**，`bg-blue-500` / `shadow-lg` 根本不生成；`--radius-*` 不删除而是**每一档答成 0px**——共享代码写来的 `rounded-lg` 在本车道得到直角，而不是什么都得不到。
 4. 皮肤导出的 utility 串：走不到组件入口的宿主（渲染不出 `<button>` 的 `<Link>`、自己组合外框的字段壳）组合皮肤导出的串过本方案的 `cn` 合并（`buttonBase` / `buttonFrame` / `cardClasses` / `chipClasses` 等，正本 `app/ui/skins/index.ts` 与各皮肤文件）。这条道没有 `data-variant` 接线——要哪个角色就把对应的串传进 `cn`；两套方案经各自 `index.css` 回答同一份串。
 5. 三条契约：**令牌是唯一数值来源**（皮肤串禁 `shadow-[4px_4px_0_0_#000]` 字面量，档位名才跟两档阶梯走）；**皮肤层是唯一外观通道**（骨架零 class 只发逻辑态；档位 `data-variant` 由 `@custom-variant` 接进 utility——`quiet` / `plain` / `borderless` / `bordered`，档位值住皮肤）；**交互态归方案层**（五态业务不手写）。
-6. 整体观感：暖纸画布上的近墨粗描边、零模糊实体偏移阴影、全直角、高对比平涂色块；日间画布 `oklch(96% 0.014 85)`（实测值：墨字 17.62:1），卡面与浮层读 `popover`（shadcn 别名槽，与画布同值，靠描边与硬阴影分离，见 `ui/schemes/elevation.md`「两层底色」）；夜档画布与前景反转（neutral-950 `#0a0a0a` 画布、`#fafafa` 文字、描边与硬阴影——用户定 2026-12-04 避免纯黑纯白，此前 2026-12-03 由纯黑提亮），表面与品牌色相对调——夜 `muted` 取那枚粉配近白字、夜 `primary` 取那枚酸橙绿配墨字，悬停面日夜同为亮黄配墨字。识别点：**黑白承重、粗边框、硬阴影、全直角、指定填色、硬切不淡出**。签名清单（`ui/schemes.md`「逐案签名」第 1 条）五项：**硬偏移纯色阴影（静置 4px / hover 6px 档）、2px 实线边框、零圆角、yellow-300 悬停强调档（日夜同值）、夜间画布反转与粉绿对调**——签名之外的排版节奏类参数（间距基数、行高、默认字体、标签大小写）全案同构，不承载风格。
+6. 整体观感：中性白画布上的近墨粗描边、零模糊实体偏移阴影、全直角、高对比平涂色块；日间画布 `oklch(98.5% 0 none)` ≈ `#fafafa`（实测值：墨字 ≈19.0:1；用户定 2026-12-07：暖纸 96% 整页偏暗，改中性白提亮），卡面与浮层读 `popover`（shadcn 别名槽，与画布同值，靠描边与硬阴影分离，见 `ui/schemes/elevation.md`「两层底色」）；夜档画布与前景反转（stone-900 暖近黑 `oklch(21.6% 0.006 56.043)` ≈ 参考 `#1a1815`、`#fafafa` 文字、描边与硬阴影随反转——用户定 2026-12-04 避免纯黑纯白，此前 2026-12-03 由纯黑提亮；2026-12-07 按夜间参考 rCmm 从 neutral-950 换成暖石档，纯黑灰冷面冲击感弱）。身份色逐档字面、不做夜间对调（用户定 2026-12-07）：**大面积面夜间保持深色**——夜 `muted` 答 stone-800 深暖面 `oklch(26.8% 0.007 34.298)` 配纸白 `muted-foreground`（夜间参考 neobrutalism.com 主题 rCmm 的深面结构，亮面放大面积吃掉白字），亮色只上品牌块与 hover 车道；日 `muted` lime-300 ≈ `#ccff00`、`primary` rose-500 ≈ `#ff006e`、hover yellow-300 亮黄；夜 `primary` red-500 ≈ `#ff4c34`、hover lime-400 酸绿（rCmm 家族夜间预设同以亮 accent 配墨字，如 purple 预设 `accent #fed13b`）；强色块前景一律墨字，hover 档同族亮一档保墨字过 AA。识别点：**黑白承重、粗边框、硬阴影、全直角、指定填色、方格纹理、硬切不淡出**。签名清单（`ui/schemes.md`「逐案签名」第 1 条）：**硬偏移纯色阴影（静置 4px / hover 6px 档）、2px 实线边框、零圆角、双色 hover 车道（日亮黄 / 夜酸绿）、夜间画布反转与深面身份、方格底纹**——签名之外的排版节奏类参数（间距基数、行高、默认字体、标签大小写）全案同构，不承载风格。
 7. 设计意图：新野兽派源于建筑领域的野兽派运动——原始、未经修饰、功能先行，反对一切柔化：不圆角、不渐变、不发光、不淡出。层级由描边重量、字号与位移建立，禁止透明度或灰字；颜色不是装饰，说不出某块色标的是哪个动作或状态，它就不该出现。
 8. 冲突裁决：用户明确要求 > 本规范 > 模型自己的品味；违反硬性禁令时先说明并给合规替代，再按用户最终决定执行。代码审计只记录问题、不自动修复，等待指令处理。
 
 ## Colors
 
 1. 常驻底色只有两枚：`muted` 是基底与局部容器，`background` 是阅读画布。页面根容器固定 `muted`；topbar / sidebar / footer 不设背景色、继承根层；main / hero 显式 `background`。dialog / popover 面板统一 `background`，靠遮罩或阴影分层。
-2. `accent` / `accent-foreground` 只作 hover 交互态，不做静态区块背景；骨架屏、聊天气泡、代码片等静态块读 `muted`。`primary` / `primary-foreground` / `primary-hover` 三件按用户定 2026-12-05 三令牌方案作答：`primary` 强色变体走 solid 方案（控件激活面 `bg-primary` + `text-primary-foreground`：主按钮 / Segment / Toggle / Tabs primary 变体 / checked 态 / 日历选中日），并承担品牌文字（toc / tree / listbox 激活行、tabs line 变体、当前页 / 内链 / 勾选标）与行首 marker / 进度开关滑块填充 / 时间线圆点等图标级强指示——阅读面激活（toc / tree / listbox）是 marker + `text-primary`、不铺包裹底（`primary-light` 浅色变体与 fill 方案包裹机制已删除，用户定 2026-12-05）；`primary-hover` 同源深化档；`primary-foreground` 强色块配对前景。焦点描边、ring 与 shadow-checked 等笔画角色读 `primary` 强色档，亮暗档画布可读；`primary` 稀缺使用，不做大面积常驻区块背景。夜档 `primary` 保留酸橙绿强色块 + 墨字（solid 方案昼夜各答各值）不动。
+2. `accent` / `accent-foreground` 只作 hover 交互态，不做静态区块背景；骨架屏、聊天气泡、代码片等静态块读 `muted`。`primary` / `primary-foreground` / `primary-hover` 三件按用户定 2026-12-05 三令牌方案作答：`primary` 强色变体走 solid 方案（控件激活面 `bg-primary` + `text-primary-foreground`：主按钮 / Segment / Toggle / Tabs primary 变体 / checked 态 / 日历选中日），并承担品牌文字（toc / tree / listbox 激活行、tabs line 变体、当前页 / 内链 / 勾选标）与行首 marker / 进度开关滑块填充 / 时间线圆点等图标级强指示——阅读面激活（toc / tree / listbox）是 marker + `text-primary`、不铺包裹底（`primary-light` 浅色变体与 fill 方案包裹机制已删除，用户定 2026-12-05）；`primary-hover` 同族邻档（亮暗两档均取同族亮一档，墨字前景两侧都过 AA）；`primary-foreground` 强色块配对前景（昼夜统一墨字 `#0a0a0a`，用户定 2026-12-07：强色块换亮档实色后，墨字是唯一双侧过 4.5:1 的答案——日 5.39 / 7.36、夜 5.26 / 7.16）。焦点描边、ring 与 shadow-checked 等笔画角色读 `primary` 强色档，亮暗档画布可读；`primary` 稀缺使用，不做大面积常驻区块背景。夜档 `primary` 答 red-500 强色块 + 墨字（solid 方案昼夜各答各值）不动。
 3. 轨道与进度槽镂空透出底层 `muted`，靠 `border` 对比线识别；不要求 `background` 与 `muted` 达 3:1。控件静置面与画布同色，靠 `border` 与 focus ring 分离。
-4. 四案三梯运行期档集合同一套（用户定 2026-12-06；同日修订选项集）：`data-muted` 23 档（default + 8 近中性族 + 13 品牌命名档，muted 无限制）只重指向 `muted` / `muted-foreground`（中性族与彩色命名档同构：亮族 200 / 800、暗族 900 / 200），不带 `background`；`data-background` 9 档近中性族（default + 8 族）只重指向 `background`（亮族 100 / 暗族 800，`card` / `popover` 跟随）；`data-brand` 十三色相档随 2026-12-05 三令牌方案整梯自答 `--primary` / `--primary-hover` 两件（昼夜异答），`-foreground` 全局作答不随档变。本案 `accent` 黄色交互档是身份、不随 muted 档变；default 档并入 `:root` / `.dark` 基答（白画布 + 酸绿 muted），不单独出块。禁用档固定中性灰，不随身份色移动；状态四族与 `-fg` 配对不变。`destructive` 词形保留，不引入 `card` / `popover`；`secondary` 不设（用户定 2026-12-04：非主按钮走 outline 变体）。
+4. 四案三梯运行期档集合同一套（用户定 2026-12-06；同日修订选项集）：`data-muted` 23 档（default + 8 近中性族 + 13 品牌命名档，muted 无限制）只重指向 `muted` / `muted-foreground`（中性族与彩色命名档同构：亮族 200 / 800、暗族 900 / 200），不带 `background`；`data-background` 9 档近中性族（default + 8 族）只重指向 `background`（亮族 100 / 暗族 800，`card` / `popover` 跟随）；`data-brand` 十三色相档随 2026-12-05 三令牌方案整梯自答 `--primary` / `--primary-hover` 两件（昼夜异答），`-foreground` 全局作答不随档变。本案 `accent` 交互档是身份、分日（亮黄 yellow-300）/ 夜（酸绿 lime-400）两答，不随 muted 档变；default 档并入 `:root` / `.dark` 基答（日中性白画布 + 青柠 muted / 夜反转画布 + 深暖 stone muted），不单独出块。禁用档固定中性灰，不随身份色移动；状态四族与 `-fg` 配对不变。`destructive` 词形保留，不引入 `card` / `popover`；`secondary` 不设（用户定 2026-12-04：非主按钮走 outline 变体）。
 5. 色板数值的唯一权威是文件头 YAML；下表数值来自本方案 `index.css` 的 `:root` / `.dark`，两处已对齐。渐变只由 `--fill-*` 附加通道提供，基础令牌保持纯色。
+6. 背景纹理：无。方格底纹机制（专属 utility → base.css 共享答值槽形）已整体撤销，`pattern-grid` utility、`--pattern-grid` / `--pattern-grid-size` 槽位与全部挂载点一并删除（用户定 2026-12-07）——纹理作底层画布底纹时，hero / section / 卡片等承重面平涂自身底色盖在它上，同层级一块露一块盖，观感碎；大面积冲击感由强色块与硬阴影承担，不靠底纹。
 
 ## Typography
 
@@ -205,11 +206,11 @@ components:
    | `label`       | `text-label font-black tracking-label case-label`           | 16px / 900 / +0.1em      | 900  | 控件与字段标签                   |
    | `overline`    | `typo-overline`                                             | 12px / 900 / +0.1em 大写 | 900  | 首屏与分区眉标（mono）           |
    | `field`       | `text-field leading-field font-bold`                        | 16px / 1.4               | 700  | 输入框内的文字                   |
-   | 行内 code     | `text-sm`（mono，长文作用域自动填充 `muted`：日 lime / 夜下沉中性，文字读 `muted-foreground`） | 14px                     | 500  | 标题与正文里的行内代码           |
+   | 行内 code     | `text-sm`（mono，长文作用域自动填充 `muted`：日 lime-300 / 夜 stone-800 深面，文字读 `muted-foreground`） | 14px                     | 500  | 标题与正文里的行内代码           |
    | 表格里的 code | `text-table-code`                                           | 14px                     | 500  | 单元格密度最高的一档             |
 
 3. 规则：标题只靠字重与大字号表达，不引入额外 webfont；**禁止灰字弱化**——区块小标题写 `text-sm font-black uppercase tracking-[0.2em] text-foreground border-b-2 border-border pb-2 mb-6`，层级靠字号与描边；正文行高 ≥ 1.5；禁止两端对齐；**小屏可聚焦输入字号不得低于 16px**，这条下限由方案保证；错误与空状态文案写清「问题 + 下一步动作」。
-4. 长文作用域：规则同 minimal 同形（`typography` 类约定无组件、`@scope (.typography) to (.not-typography)`，特异度与优先级原理见 minimal 的 Typography 节；单挂家族 `typo-*` 见 schemes/typography.md 蓝图）。本方案同段不同相：**Inter 900 标题压在 sans 正文上，整条长文道统一 2px 前景色描线**，chip 与表头 `muted` 填充（日酸橙绿配黑字 / 夜粉配白字），全直角。岛挂 `not-typography` 隔离；业务禁止在容器里重抄作用域已经给的东西。
+4. 长文作用域：规则同 minimal 同形（`typography` 类约定无组件、`@scope (.typography) to (.not-typography)`，特异度与优先级原理见 minimal 的 Typography 节；单挂家族 `typo-*` 见 schemes/typography.md 蓝图）。本方案同段不同相：**Inter 900 标题压在 sans 正文上，整条长文道统一 2px 前景色描线**，chip 与表头 `muted` 填充（日青柠配黑字 / 夜深面配白字），全直角。岛挂 `not-typography` 隔离；业务禁止在容器里重抄作用域已经给的东西。
 
 ## Layout
 
@@ -264,7 +265,7 @@ components:
    | Disabled | 皮肤独立禁用类串：`bg-disabled`、`text-disabled-foreground`、`cursor-not-allowed`、`shadow-frame-disabled` | 使用禁用背景色与禁用文字色，阴影清零                         |
 
 2. 动效：时长三档 `--duration-sm` 0ms（颜色）/ `--duration-md` 150ms（位移与阴影）/ `--duration-lg` 200ms（进出场），缓动统一 `ease-out`。transition 列表**只允许位移与阴影**（`motion-frame` 只携带这三项）；禁止 `transition-all`；禁止 opacity 过渡或半透明染色代替背景色硬切。`prefers-reduced-motion` 与 `data-motion` 开关在 `index.css` 的 `@layer base` 收口，业务动效用 `motion-safe:` 前缀。
-3. 可点条目的交互态全库走两枚共享 token，组件不得另设：悬停吃 `accent` 背景档并写它的配对前景（`hover:bg-accent hover:text-accent-foreground`——成套律见 `ui/schemes/elevation.md`「选色与配对律」），选中 / 激活吃 `primary` 对（`bg-primary text-primary-foreground`），填充行悬停留在同族换 `primary-hover` 档、不落 `accent`（配对前景对静置与悬停日 5.65 / 9.28、夜 15.19 / 10.13，实测值）——菜单项、列表行、树行、下拉选项、命令行、标签页、分段项、日历格、表格行、TOC 项一视同仁；键盘高亮（`data-highlighted`）与指针悬停同观感；两档背景色硬切实心色，不做透明染色。
+3. 可点条目的交互态全库走两枚共享 token，组件不得另设：悬停吃 `accent` 背景档并写它的配对前景（`hover:bg-accent hover:text-accent-foreground`——成套律见 `ui/schemes/elevation.md`「选色与配对律」），选中 / 激活吃 `primary` 对（`bg-primary text-primary-foreground`），填充行悬停留在同族换 `primary-hover` 档、不落 `accent`（配对前景对静置与悬停日 5.39 / 7.36、夜 5.26 / 7.16，实测值）——菜单项、列表行、树行、下拉选项、命令行、标签页、分段项、日历格、表格行、TOC 项一视同仁；键盘高亮（`data-highlighted`）与指针悬停同观感；两档背景色硬切实心色，不做透明染色。
 4. 按钮档位按同排内容选，不按好看选：同排同优先级不许出现 `bg-primary`；次高 outline（`bg-background text-foreground` + 硬阴影）；destructive 只标危险动作（`bg-destructive text-destructive-foreground`）；同排有文字读数用文字角色（透明背景色、文字色恒 `foreground`，hover 加下划线、不换色不换底）；同排无文字也不分优先级默认 outline。基准串正本 `app/ui/skins/button.tsx`，写角色名不写字面量。
 5. 骨架脉冲：走核心模板 `animate-pulse`，本方案在 `@theme` 把 `--animate-pulse` 重答为硬两档切 opacity（0–49% 全亮、50–100% 0.85，linear——本语言没有渐变洗色）；**必须配 `motion-safe:` 前缀**。
 6. 共享皮肤层写的语义档：`shadow-faint` / `shadow-subtle` = `shadow-brutal-2`、`shadow-base` = `shadow-brutal-4`；`shadow-elevated` = `shadow-brutal-6`、`shadow-surface` = `shadow-brutal-4`（恒定，不随断点翻倍）；`shadow-hint` = `none`（轻提示例外：Tooltip / Toast 只有描边、不带阴影）；`border-hair` / `border-frame` / `border-control` 都读 `--stroke`（恒 2px）；字重三角色 `font-field` / `font-emphasis` / `font-strong` = 700 / 700 / 900，标签字体档 `font-label` = mono 族 + `font-strong`；`line-cap` / `line-join` 答 `butt` / `miter`（SVG 初始值——本方案的线切平）。
@@ -286,7 +287,7 @@ components:
 4. 禁灰边框（`border-gray-*` / `border-slate-*` / `border-neutral-*`）与灰正文——弱化的文字用前景色深档，不用中间灰。唯一例外（用户定 2026-11-20）：日历外月日期文字 50% 透明（`text-foreground/50`，全案皮肤约定，见 schemes.md 蓝图第 18 条），为用户接受取舍。
 5. 禁 tint 色档（`color-mix(… transparent)`、`bg-primary/10`）；禁颜色参与过渡——`transition-all` 与任何把 color / background / opacity 列入的 transition 列表；禁止用 opacity 过渡或半透明染色代替背景色硬切。
 6. 禁柔化缓动：`bounce`、`elastic`、spring 曲线。
-7. 禁把填充色当正文字色（正文级彩色只有语义四色）；禁止前景色与档位错配——黑色前景压日档深填充只有 3.56–4.26（不过 4.5），白色前景压夜档亮填充同理。
+7. 禁把填充色当正文字色（正文级彩色只有语义四色）；禁止前景色与档位错配——黑色前景压深填充、白色前景压亮填充都过不了 4.5，强色块一律取亮档实色配墨字（日 5.39 / 7.36、夜 5.26 / 7.16）。
 8. 禁按钮 active 位移小于静止阴影偏移（压不平就失去碾压感）；禁 hover 只用位移替代阴影增长（hover 必须更重）；禁柔和阴影或 focus 发光；禁 `focus:outline-none` 而不给替代描边。
 9. 禁组件串里出现 `md:text-*` / `lg:text-*`：字号 px 锁定。
 10. 禁单侧粗边框装饰（`border-l-*` / `border-r-*` 强调条）、卡片套卡片、彩色背景上放灰字；禁每个区块标题上方一枚 tiny uppercase 眉标；禁 Inter / Roboto / Geist 当正文字体。

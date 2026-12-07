@@ -17,6 +17,8 @@ Actions are declared in five semantic slots (`primary` / `info` / `success` / `w
 
 The rail orders slots by intent cost, light to deep = primary → info → success → warning → destructive.
 
+The content surface reads `background` with `foreground`; the row body and the action rail read `muted` with `muted-foreground`.
+
 The full-swipe commit is fixed to the destructive slot — the leap + `onCommit` belong to destructive only; with no destructive there is no full swipe.
 
 Secondary slots fire `onSelect` on press (a declared `dismiss` folds the row).

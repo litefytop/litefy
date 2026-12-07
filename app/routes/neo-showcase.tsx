@@ -4,12 +4,10 @@ import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { AppearancePanel } from "../components/appearance-panel";
 import { CopyStyleCss } from "../components/copy-style-css";
 import { CopySwatch } from "../components/copy-swatch";
-import { LiveSwatches } from "../components/live-swatches";
 import { SiteSkinProvider, useSiteSkin } from "@/components/site-skin";
 import { siteSkin } from "@/components/site-skin-bundle";
 import neoShowcaseHref from "./neo-showcase.css?url";
 import {
-  ArrowLeft,
   ArrowRight,
   Check,
   FileCode,
@@ -19,6 +17,7 @@ import {
   Languages,
   Letters,
   PanelLeft,
+  Palette,
   Settings,
   Star,
   SwatchBook,
@@ -58,8 +57,6 @@ const COPY: Record<
       cta1: string;
       cta2: string;
       stats: [string, string][];
-      ramp: string;
-      rampDesc: string;
     };
     palette: {
       eyebrow: string;
@@ -78,14 +75,13 @@ const COPY: Record<
       cardTitle: string;
       cardBody: string;
       cardNote: string;
-      spring: string;
       brutal: string;
       note: string;
     };
     type: { eyebrow: string; title: string; lead: string; ladder: string; groupDisplay: string; groupReading: string; groupMechanism: string; prose: string; essayTitle: string; p1: string; p2: string; h3: string; p3a: string; p3b: string; listA: string; listB: string; listC: string; quote: string };
     rules: { eyebrow: string; title: string; lead: string; principles: { n: string; title: string; body: string }[]; do: string[]; dont: string[]; doTitle: string; dontTitle: string };
     closing: { eyebrow: string; title: string; lead: string; cards: { title: string; body: string }[] };
-    footer: { desc: string; docs: string; styles: string; install: string; custom: string; rights: string };
+    footer: { desc: string; docs: string; colors: string; rights: string };
   }
 > = {
   en: {
@@ -100,16 +96,12 @@ const COPY: Record<
       title: ["RAW.", "BOLD.", "BRUTAL."],
       lead: "Neo-Brutalist design: thick black borders, hard-edge shadows, zero border-radius, maximum contrast. Function over form. Unapologetic.",
       cta1: "View Components",
-      cta2: "Read the Docs",
+      cta2: "View Templates",
       stats: [
         ["0px", "BORDER RADIUS"],
         ["4px", "BORDER WIDTH"],
         ["4px", "SHADOW OFFSET"],
-        ["2", "LIVE TOKENS"],
       ],
-      ramp: "Live tokens",
-      rampDesc:
-        "Brand and hover fills are fixed solids — strokes, shadows and the canvas are locked with them. The swatches below read the current token values and repaint when the appearance flips.",
     },
     palette: {
       eyebrow: "// Color System",
@@ -175,9 +167,8 @@ const COPY: Record<
       cardTitle: "Project Card",
       cardBody: "Hover — shadow takes the brand fill + BG snaps",
       cardNote: "Shadow grows 8px → 12px and switches from canvas to var(--color-primary)",
-      spring: "Soft spring (forbidden here)",
       brutal: "Brutal ease-out 150ms",
-      note: "Hover a track — the snap against the bounce",
+      note: "Hover a track — the brutal snap",
     },
     type: {
       eyebrow: "// Typography",
@@ -250,9 +241,7 @@ const COPY: Record<
     footer: {
       desc: "Raw, unapologetic design. Black borders, hard shadows, zero radius. Inspired by architectural brutalism.",
       docs: "Docs",
-      styles: "Styles",
-      install: "Installation",
-      custom: "Custom",
+      colors: "Color tools",
       rights: "Litefy UI — neo-brutalist showcase, replicated from the style's design language.",
     },
   },
@@ -268,15 +257,12 @@ const COPY: Record<
       title: ["原始的。", "大胆的。", "粗暴的。"],
       lead: "新粗野主义设计：厚实的黑色边框、硬边阴影、无圆角处理，极致对比。功能重于形式，毫不掩饰。",
       cta1: "查看组件",
-      cta2: "阅读文档",
+      cta2: "查看模板",
       stats: [
         ["0px", "圆角半径"],
         ["4px", "描边宽度"],
         ["4px", "阴影偏移"],
-        ["2", "实时令牌"],
       ],
-      ramp: "实时令牌",
-      rampDesc: "品牌与悬停填充是固定实色——描边、阴影与画布一并锁定。下方色卡读取当前令牌值，切换外观时整组重绘。",
     },
     palette: {
       eyebrow: "// 色彩系统",
@@ -333,7 +319,7 @@ const COPY: Record<
           color: ORANGE_N,
           dark: false,
           code: "shadow-[8px_8px_0_0_var(--color-background)] hover:shadow-[12px_12px_0_0_var(--color-primary)] hover:bg-accent hover:text-accent-foreground",
-          desc: "卡片悬停：阴影升一档（8 → 12）并换成粉色。背景色硬切。物理冲击。",
+          desc: "卡片悬停：阴影升一档（8 → 12）并换成玫红色。背景色硬切。物理冲击。",
           demo: "",
         },
       ],
@@ -342,9 +328,8 @@ const COPY: Record<
       cardTitle: "项目卡片",
       cardBody: "悬停——阴影取品牌实色 + 背景色硬切",
       cardNote: "悬停时阴影 8px → 12px，颜色从画布换成 var(--color-primary)",
-      spring: "柔和弹簧（此处禁止）",
       brutal: "野兽 ease-out 150ms",
-      note: "指针划过轨道——感受硬切与回弹的差别",
+      note: "指针划过轨道——硬切的 150ms",
     },
     type: {
       eyebrow: "// 排版",
@@ -417,9 +402,7 @@ const COPY: Record<
     footer: {
       desc: "原始、毫不掩饰的设计。黑描边、硬阴影、零圆角。灵感来自建筑粗野主义。",
       docs: "文档",
-      styles: "风格",
-      install: "安装",
-      custom: "自定义",
+      colors: "颜色工具",
       rights: "Litefy UI — neo-brutalist showcase，按该风格设计语言复刻。",
     },
   },
@@ -446,9 +429,6 @@ export default function NeoShowcasePage() {
 }
 type T = (typeof COPY)["en"];
 const NAV_ANCHORS = ["palette", "animation", "type", "rules"];
-const TOOL_CLASS =
-  "px-1.5 py-1 text-xs font-black uppercase tracking-widest whitespace-nowrap transition-colors duration-150 " +
-  "max-sm:px-1 max-sm:tracking-wide";
 function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
   const { Button } = useSiteSkin();
   const navigate = useNavigate();
@@ -458,7 +438,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
     navigate(`${location.pathname.replace(/^\/neo\/(en|zh)/u, `/neo/${otherLang}`)}${location.hash}${location.search}`);
   };
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b-4 border-border bg-background">
+    <header className="fixed inset-x-0 top-0 z-50 border-b-4 border-border bg-muted">
       <div className="mx-auto flex h-14 max-w-288 items-center gap-1 px-2 md:h-16 md:gap-2 md:px-4">
         <Link
           to={`/neo/${lang}`}
@@ -474,11 +454,10 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
           </span>
         </Link>
         <NavBar
-          className="neo-nav-fit gap-0 border-2 border-border [&>*:not(:first-child)]:border-s-2 [&>*:not(:first-child)]:border-border"
-          styles={{ root: { gap: 0 } }}
+          className="neo-nav-fit border-2 border-border [&>*:not(:first-child)]:border-s-2 [&>*:not(:first-child)]:border-border"
           classNames={{
             more:
-              "h-auto gap-x-1 px-2 py-1 text-xs! font-sans! font-black! tracking-widest! " +
+              "gap-x-1 px-2 text-xs! font-sans! font-black! tracking-widest! " +
               "hover:no-underline hover:bg-foreground hover:text-background",
             chevron: "size-3.5",
           }}
@@ -488,7 +467,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
           renderItem={(item) => (
             <a
               href={`#${item.id}`}
-              className="px-2 py-1 text-xs font-black uppercase tracking-widest transition-colors duration-150 hover:bg-foreground hover:text-background"
+              className="px-2 text-xs font-black uppercase tracking-widest transition-colors duration-150 hover:bg-foreground hover:text-background"
             >
               {item.label}
             </a>
@@ -537,25 +516,20 @@ function Hero({ t, lang }: { t: T; lang: Lang }) {
           </span>
         </h1>
         <p className={`mb-4 max-w-168 ${LEAD} text-muted-foreground`}>{t.hero.lead}</p>
-        <div className="mb-6 border-4 border-foreground bg-background p-3 text-foreground">
-          <h2 className="mb-1 text-sm font-black uppercase tracking-widest">{t.hero.ramp}</h2>
-          <p className="mb-3 font-mono text-xs leading-relaxed">{t.hero.rampDesc}</p>
-          <LiveSwatches lang={lang} />
-        </div>
         <div className="mb-6 flex flex-col gap-2 sm:flex-row">
           <Link to={`/neo/${lang}/docs/overview`} className={buttonVariants.primary}>
             {t.hero.cta1}
             <ArrowRight />
           </Link>
-          <Link to={`/neo/${lang}/docs`} className={buttonVariants.outline}>
+          <Link to={`/neo/${lang}/docs/templates`} className={buttonVariants.outline}>
             {t.hero.cta2}
           </Link>
         </div>
-        <div className="grid grid-cols-2 border-t-4 border-foreground md:grid-cols-4">
+        <div className="grid grid-cols-2 border-t-4 border-foreground md:grid-cols-3">
           {t.hero.stats.map(([value, label], i) => (
             <div
               key={label}
-              className={`border-foreground p-2.5 md:p-4 ${i < 3 ? "border-r-4" : ""} ${i === 2 ? "max-md:border-r-0" : ""} ${i < 2 ? "max-md:border-b-4" : ""}`}
+              className={`border-foreground p-2.5 md:p-4 ${i < 2 ? "border-r-4 max-md:border-b-4" : ""} ${i === 2 ? "max-md:col-span-2" : ""}`}
             >
               <div className="mb-0.5 text-3xl font-black text-muted-foreground md:text-4xl">
                 {value}
@@ -683,12 +657,6 @@ function LawsSection({ t }: { t: T }) {
                       <span className="mb-1 block font-mono text-xs text-background/70 uppercase">{l.brutal}</span>
                       <div className="group relative h-8 overflow-hidden border-2 border-background/20 bg-background/10">
                         <div className="absolute top-0 bottom-0 left-0 w-full -translate-x-full border-r-2 border-background bg-accent transition-transform duration-150 ease-out group-hover:translate-x-0" />
-                      </div>
-                    </div>
-                    <div>
-                      <span className="mb-1 block font-mono text-xs text-background/70 uppercase">{l.spring}</span>
-                      <div className="group relative h-8 overflow-hidden border-2 border-background/20 bg-background/10">
-                        <div className="absolute top-0 bottom-0 left-0 w-full -translate-x-full border-r-2 border-background/30 bg-background/30 transition-transform duration-500 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-0" />
                       </div>
                     </div>
                     <p className="mt-1.5 text-center font-mono text-xs text-background/60 uppercase">{l.note}</p>
@@ -906,7 +874,6 @@ function ClosingSection({ t }: { t: T }) {
   );
 }
 function SiteFooter({ t, lang }: { t: T; lang: Lang }) {
-  const { buttonVariants, cn } = useSiteSkin();
   return (
     <footer className="border-t-0 text-foreground">
       <div className="flex h-3">
@@ -914,9 +881,9 @@ function SiteFooter({ t, lang }: { t: T; lang: Lang }) {
         <div className="flex-1" style={{ backgroundColor: "var(--muted)" }} />
         <div className="flex-1" style={{ backgroundColor: "var(--accent)" }} />
       </div>
-      <div className="mx-auto max-w-288 px-2 pt-6 pb-5 md:px-4 md:pt-8 md:pb-7">
-        <div className="mb-6 flex flex-col items-start justify-between gap-5 border-b-4 border-background/20 pb-6 md:flex-row">
-          <div className="flex max-w-96 flex-col gap-2.5">
+      <div className="mx-auto max-w-288 px-2 pt-12 pb-10 md:px-4 md:pt-16 md:pb-14">
+        <div className="flex flex-col items-start justify-between gap-6 border-b-4 border-border pb-10 md:flex-row md:gap-12 md:pb-12">
+          <div className="flex max-w-96 flex-col gap-4">
             <div className="flex items-center gap-0 self-start border-2 border-background">
               <div className="bg-background px-1.5 py-1 text-base font-black tracking-widest text-foreground uppercase">
                 {t.brand[0]}
@@ -925,65 +892,38 @@ function SiteFooter({ t, lang }: { t: T; lang: Lang }) {
                 {t.brand[1]}
               </div>
             </div>
-            <p className="font-mono text-sm leading-relaxed text-background/60">{t.footer.desc}</p>
+            <p className="font-mono text-sm leading-relaxed text-muted-foreground">{t.footer.desc}</p>
             <div className="flex gap-1">
               {["--primary", "--muted", "--accent"].map((token) => (
                 <div
                   key={token}
-                  className="size-5 border-2 border-background"
+                  className="size-5 border-2 border-border"
                   style={{ backgroundColor: `var(${token})` }}
                 />
               ))}
             </div>
           </div>
-          <nav className="flex flex-col gap-1.5">
-            <Link
-              to={`/neo/${lang}/docs`}
-              className="text-xs font-black tracking-widest text-background/70 uppercase transition-colors duration-150 hover:text-foreground"
-            >
-              {t.footer.docs}
-            </Link>
-            <Link
-              to={`/neo/${lang}/docs/styles`}
-              className="text-xs font-black tracking-widest text-background/70 uppercase transition-colors duration-150 hover:text-foreground"
-            >
-              {t.footer.styles}
-            </Link>
-            <Link
-              to={`/neo/${lang}/docs/installation`}
-              className="text-xs font-black tracking-widest text-background/70 uppercase transition-colors duration-150 hover:text-foreground"
-            >
-              {t.footer.install}
-            </Link>
-            <Link
-              to={`/${lang}`}
-              className="text-xs font-black tracking-widest text-background/70 uppercase transition-colors duration-150 hover:text-foreground"
-            >
-              {t.footer.custom}
-            </Link>
-          </nav>
+          <NavBar
+            orientation="vertical"
+            className="w-auto"
+            items={[
+              { id: "home", to: `/neo/${lang}`, label: t.home, Icon: House },
+              { id: "docs", to: `/neo/${lang}/docs`, label: t.footer.docs, Icon: FileCode },
+              { id: "colors", to: `/neo/${lang}/tools/color`, label: t.footer.colors, Icon: Palette },
+            ]}
+            getKey={(item) => item.id}
+            renderItem={(item) => (
+              <Link
+                to={item.to}
+                className="gap-1 px-1 text-xs font-black tracking-widest text-muted-foreground uppercase transition-colors duration-150 hover:text-foreground"
+              >
+                <item.Icon className="size-4" aria-hidden />
+                {item.label}
+              </Link>
+            )}
+          />
         </div>
-        <div className="flex flex-col items-start justify-between gap-2 md:flex-row md:items-center">
-          <p className="font-mono text-xs text-background/60">{t.footer.rights}</p>
-          <div className="flex items-center gap-2">
-            <Link
-              to={`/neo/${lang}`}
-              aria-label={t.home}
-              title={t.home}
-              className="flex items-center gap-1 text-xs font-black tracking-widest text-background/70 uppercase transition-colors duration-150 hover:text-foreground"
-            >
-              <House className="size-4" aria-hidden />
-              {t.home}
-            </Link>
-            <Link
-              to={`/neo/${lang === "zh" ? "en" : "zh"}/showcase/neo-brutalist`}
-              className={cn(buttonVariants.outline, `${TOOL_CLASS} py-1.5`)}
-            >
-              <ArrowLeft />
-              {lang === "zh" ? "English" : "中文"}
-            </Link>
-          </div>
-        </div>
+        <p className="mt-8 text-center font-mono text-xs text-muted-foreground md:mt-10">{t.footer.rights}</p>
       </div>
     </footer>
   );

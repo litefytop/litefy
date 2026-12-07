@@ -1,5 +1,5 @@
-import { Tree as TreeHeadless } from "@/ui";
-import type { TreeProps } from "@/ui";
+import { Tree as TreeHeadless } from "../components/tree";
+import type { TreeProps } from "../components/tree";
 import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
 
 
@@ -16,7 +16,7 @@ const rowClasses =
   "before:absolute before:inset-y-1 before:w-0.5 before:rounded-sm before:bg-transparent " +
   "before:left-[calc(var(--litefy-indent)_-_var(--spacing)_*_2_-_1px)]";
 
-const rowInteractiveClasses = cn(
+const rowInteractiveClasses = /* @__PURE__ */ cn(
   rowClasses,
   "cursor-pointer text-foreground",
   "hover:bg-accent hover:text-accent-foreground",
@@ -27,7 +27,7 @@ const rowInteractiveClasses = cn(
   "data-[active=true]:hover:bg-transparent",
   "data-[active=true]:before:bg-primary",
 );
-const rowDisabledClasses = cn(
+const rowDisabledClasses = /* @__PURE__ */ cn(
   rowClasses,
   "cursor-not-allowed bg-disabled text-disabled-foreground",
 );
@@ -49,7 +49,7 @@ const treeSlots = {
   branch:
     "relative transition-[grid-template-rows] duration-md ease-frame" +
     " before:absolute before:content-[''] before:inset-y-1 before:w-px" +
-    " before:bg-muted" +
+    " before:bg-muted-foreground" +
     " before:left-(--litefy-indent) " +
     depthEval,
   icon:
@@ -63,7 +63,7 @@ export function Tree({ className, classNames, ...props }: TreeProps) {
   return (
     <TreeHeadless
       {...props}
-      className={cn(listClasses, className)}
+      className={/* @__PURE__ */ cn(listClasses, className)}
       classNames={mergeStateSlots(treeSlots, classNames)}
     />
   );

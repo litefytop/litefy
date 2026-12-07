@@ -392,7 +392,6 @@
   "number-field": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/number-field.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/number.tsx",
     "dependence": [
       "icons",
       "input",
@@ -802,9 +801,14 @@
   },
   "color-swatch": {
     "type": "skin",
-    "url": "https://litefy.top/r/app/ui/skins/color-swatch.tsx",
+    "url": "https://litefy.top/r/app/ui/skins/color-swatch.tsx"
+  },
+  "number": {
+    "type": "skin",
+    "url": "https://litefy.top/r/app/ui/skins/number.tsx",
     "dependence": [
-      "segment"
+      "form",
+      "input"
     ]
   },
   "paper": {

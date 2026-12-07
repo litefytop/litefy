@@ -1,5 +1,5 @@
-import { CollapseGroup as CollapseGroupHeadless } from "@/ui";
-import type { CollapseGroupProps } from "@/ui";
+import { CollapseGroup as CollapseGroupHeadless } from "../components/collapse-group";
+import type { CollapseGroupProps } from "../components/collapse-group";
 import { cn, mergeSlots } from "../utils/cn";
 import {
   collapseBorderlessRootClasses,
@@ -27,17 +27,17 @@ export function CollapseGroup({
       {...props}
       direction={direction$}
       disabled={disabled}
-      className={cn(borderless ? collapseBorderlessRootClasses : collapseRootClasses, className)}
+      className={/* @__PURE__ */ cn(borderless ? collapseBorderlessRootClasses : collapseRootClasses, className)}
       items={items.map((item) => {
         const itemDisabled = Boolean(disabled || item.disabled);
         const overrides = mergeSlots(common?.classNames ?? {}, item.classNames);
         return {
           ...item,
           disabled: itemDisabled,
-          className: cn(
+          className: /* @__PURE__ */ cn(
             borderless
               ? undefined
-              : cn(collapseFrameClasses, collapseItemClasses, itemDisabled ? collapseDisabledItemClasses : undefined),
+              : /* @__PURE__ */ cn(collapseFrameClasses, collapseItemClasses, itemDisabled ? collapseDisabledItemClasses : undefined),
             common?.className,
             item.className,
           ),

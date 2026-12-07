@@ -1,5 +1,5 @@
-﻿import { ChartLegend as ChartLegendHeadless } from "@/ui";
-import type { ChartLegendProps } from "@/ui";
+﻿import { ChartLegend as ChartLegendHeadless } from "../components/chart-legend";
+import type { ChartLegendProps } from "../components/chart-legend";
 import { cn, mergeSlots } from "../utils/cn";
 
 
@@ -24,7 +24,7 @@ export function ChartLegend({ className, classNames, ...props }: ChartLegendProp
   return (
     <ChartLegendHeadless
       {...props}
-      className={cn(chartLegendClasses, rootOverride, className)}
+      className={/* @__PURE__ */ cn(chartLegendClasses, rootOverride, className)}
       classNames={mergeSlots(chartLegendPartClasses, slots)}
     />
   );

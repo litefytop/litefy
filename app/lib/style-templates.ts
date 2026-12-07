@@ -52,14 +52,14 @@ export const STYLE_TEMPLATES: StyleTemplate[] = [
     slug: "neo-brutalist",
     name: { zh: "新野兽派", en: "Neo-brutalist" },
     desc: {
-      zh: "纯白画布、纯黑 2px 粗描边、硬边位移阴影、零圆角：粉作 CTA，酸性绿扛 Hero，亮黄作悬停洪泛。悬停硬切、按下压平。",
-      en: "White canvas, 2px black strokes, hard offset shadows, zero radius: hot pink drives the CTA, acid green carries the hero, bright yellow floods on hover. Hover snaps, press crushes.",
+      zh: "纯白画布、纯黑 2px 粗描边、硬边位移阴影、零圆角：玫红作 CTA，青柠扛 Hero，亮黄作悬停洪泛；夜档大面积面反转成深色，亮色只留红 CTA 与酸绿悬停。悬停硬切、按下压平。",
+      en: "White canvas, 2px black strokes, hard offset shadows, zero radius: rose drives the CTA, lime carries the hero, bright yellow floods on hover; at night large surfaces go dark and the bright colour rides only the red CTA and the acid-lime hover lane. Hover snaps, press crushes.",
     },
     tags: { zh: ["整包风格", "创意站点"], en: ["Fixed face", "Creative"] },
     pathPrefix: "/neo",
     editable: false,
     identity: {
-      primary: "oklch(52.5% 0.223 3.958)",
+      primary: "oklch(64.5% 0.246 16.439)",
       accent: "oklch(90.5% 0.182 98.111)",
       background: "oklch(96% 0.014 85)",
       muted: "oklch(89.7% 0.196 126.665)",

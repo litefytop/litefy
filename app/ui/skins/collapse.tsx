@@ -1,5 +1,5 @@
-import { Collapse as CollapseHeadless } from "@/ui";
-import type { CollapseProps } from "@/ui";
+import { Collapse as CollapseHeadless } from "../components/collapse";
+import type { CollapseProps } from "../components/collapse";
 import { cn, mergeSlots } from "../utils/cn";
 
 export type CollapseVariant = "bordered" | "borderless";
@@ -9,12 +9,12 @@ export type CollapseDirection = "up" | "down";
 export const collapseFrameClasses =
   "group flex w-full min-w-0 flex-col overflow-hidden rounded-md border-frame border-border";
 
-export const collapseRootClasses = cn(
+export const collapseRootClasses = /* @__PURE__ */ cn(
   collapseFrameClasses,
   "bg-background text-foreground shadow-surface",
 );
 
-export const collapseRootDisabledClasses = cn(
+export const collapseRootDisabledClasses = /* @__PURE__ */ cn(
   collapseFrameClasses,
   "bg-disabled text-disabled-foreground shadow-surface",
 );
@@ -44,22 +44,22 @@ const bodyBaseClasses = "p-4 text-sm leading-body font-medium";
 
 const iconClasses = (direction: CollapseDirection) =>
   direction === "up"
-    ? cn(iconMotionClasses, "rotate-180 data-[open=true]:rotate-0")
-    : cn(iconMotionClasses, "data-[open=true]:-rotate-180");
+    ? /* @__PURE__ */ cn(iconMotionClasses, "rotate-180 data-[open=true]:rotate-0")
+    : /* @__PURE__ */ cn(iconMotionClasses, "data-[open=true]:-rotate-180");
 
 const bodyClasses = (direction: CollapseDirection, borderless: boolean) =>
   borderless
     ? bodyBaseClasses
     : direction === "up"
-      ? cn(bodyBaseClasses, "border-b-hair border-border")
-      : cn(bodyBaseClasses, "border-t-hair border-border");
+      ? /* @__PURE__ */ cn(bodyBaseClasses, "border-b-hair border-border")
+      : /* @__PURE__ */ cn(bodyBaseClasses, "border-t-hair border-border");
 
 export function collapsePartClasses(
   direction: CollapseDirection = "down",
   borderless = false,
 ): { trigger: string; icon: string; panel?: string; body: string } {
   return {
-    trigger: cn(
+    trigger: /* @__PURE__ */ cn(
       triggerBaseClasses,
       "cursor-pointer aria-[expanded=false]:hover:bg-accent aria-[expanded=false]:hover:text-accent-foreground focus-visible:focus-ring",
     ),
@@ -74,10 +74,10 @@ export function collapseDisabledPartClasses(
   borderless = false,
 ): { trigger: string; icon: string; panel?: string; body: string } {
   return {
-    trigger: cn(triggerBaseClasses, "cursor-not-allowed text-disabled-foreground"),
+    trigger: /* @__PURE__ */ cn(triggerBaseClasses, "cursor-not-allowed text-disabled-foreground"),
     icon: iconClasses(direction),
     panel: panelMotionClasses,
-    body: cn(bodyClasses(direction, borderless), "text-disabled-foreground"),
+    body: /* @__PURE__ */ cn(bodyClasses(direction, borderless), "text-disabled-foreground"),
   };
 }
 
@@ -96,7 +96,7 @@ export function Collapse({
       {...props}
       direction={direction$}
       disabled={disabled}
-      className={cn(
+      className={/* @__PURE__ */ cn(
         borderless ? collapseBorderlessRootClasses : disabled ? collapseRootDisabledClasses : collapseRootClasses,
         className,
       )}

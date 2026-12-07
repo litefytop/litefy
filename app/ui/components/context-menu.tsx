@@ -22,7 +22,7 @@ interface ContextMenuState {
     open: boolean;
 }
 let current: ContextMenuState | null = null;
-const listeners = new Set<() => void>();
+const listeners = /* @__PURE__ */ new Set<() => void>();
 function subscribe(listener: () => void) {
     listeners.add(listener);
     return () => {

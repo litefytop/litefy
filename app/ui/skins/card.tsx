@@ -1,4 +1,4 @@
-﻿import * as React from "react";
+import * as React from "react";
 import { cn } from "../utils/cn";
 
 type ContentSize = "sm" | "md" | "lg" | "xl";
@@ -33,7 +33,7 @@ export const cardInnerClasses: Record<ContentSize, string> = {
   xl: "flex flex-col gap-6 p-8",
 };
 
-export const cardButtonClasses = cn(
+export const cardButtonClasses = /* @__PURE__ */ cn(
   "w-full cursor-pointer text-left [font:inherit] motion-frame",
   "hover:lift hover:shadow-block-hover focus-visible:focus-ring active:crush active:shadow-frame-active",
   "data-[variant=text]:bg-transparent data-[variant=text]:border-transparent data-[variant=text]:shadow-none",
@@ -49,12 +49,12 @@ const cardButtonPadClasses: Record<ContentSize, string> = {
 
 export function Card({ size = "md", className, classNames, children, ...props }: CardProps) {
   return (
-    <div {...props} className={cn(cardClasses, contentSizeClasses[size], className)}>
-      <div className={cn(cardInnerClasses[size], classNames?.inner)}>{children}</div>
+    <div {...props} className={/* @__PURE__ */ cn(cardClasses, contentSizeClasses[size], className)}>
+      <div className={/* @__PURE__ */ cn(cardInnerClasses[size], classNames?.inner)}>{children}</div>
     </div>
   );
 }
 
 export function CardButton({ type = "button", size = "md", className, ...props }: CardButtonProps) {
-  return <button {...props} type={type} className={cn(cardClasses, contentSizeClasses[size], cardButtonPadClasses[size], cardButtonClasses, className)} />;
+  return <button {...props} type={type} className={/* @__PURE__ */ cn(cardClasses, contentSizeClasses[size], cardButtonPadClasses[size], cardButtonClasses, className)} />;
 }

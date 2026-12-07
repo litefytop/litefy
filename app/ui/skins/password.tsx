@@ -1,5 +1,5 @@
-﻿import { Password as PasswordHeadless } from "@/ui";
-import type { PasswordProps } from "@/ui";
+import { Password as PasswordHeadless } from "../components/password";
+import type { PasswordProps } from "../components/password";
 import { cn, mergeSlots } from "../utils/cn";
 import { fieldChromeClasses } from "./form";
 import { fieldGroupClasses, fieldGroupDisabledClasses, fieldInputClasses, fieldInputDisabledClasses } from "./input";
@@ -13,14 +13,14 @@ const inputDisabledClasses = fieldInputDisabledClasses + " appearance-none peer"
 const toggleLayoutClasses =
   "inline-flex size-11 -my-px shrink-0 items-center justify-center rounded-sm px-3";
 
-const toggleClasses = cn(toggleLayoutClasses, "cursor-pointer hover:bg-accent hover:text-accent-foreground");
-const toggleDisabledClasses = cn(toggleLayoutClasses, "pointer-events-none");
+const toggleClasses = /* @__PURE__ */ cn(toggleLayoutClasses, "cursor-pointer hover:bg-accent hover:text-accent-foreground");
+const toggleDisabledClasses = /* @__PURE__ */ cn(toggleLayoutClasses, "pointer-events-none");
 
 const toggleIconClasses = "flex-none size-4";
 
 
-export const passwordShellClasses = cn(fieldGroupClasses, "relative");
-export const passwordShellDisabledClasses = cn(fieldGroupDisabledClasses, "relative");
+export const passwordShellClasses = /* @__PURE__ */ cn(fieldGroupClasses, "relative");
+export const passwordShellDisabledClasses = /* @__PURE__ */ cn(fieldGroupDisabledClasses, "relative");
 
 const passwordShellClassesByState = (disabled: boolean | undefined) =>
   disabled ? passwordShellDisabledClasses : passwordShellClasses;
@@ -33,7 +33,7 @@ export const passwordPartClasses = {
   toggle: toggleClasses,
   toggleIcon: toggleIconClasses,
   hint: hintShellClasses,
-  hintKey: "kbd bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground",
+  hintKey: "kbd bg-muted text-muted-foreground",
 };
 
 export function Password({ className, classNames, disabled, ...props }: PasswordProps) {
@@ -42,7 +42,7 @@ export function Password({ className, classNames, disabled, ...props }: Password
       {...props}
       disabled={disabled}
       fieldClassNames={fieldChromeClasses}
-      className={cn(passwordShellClassesByState(disabled), className)}
+      className={/* @__PURE__ */ cn(passwordShellClassesByState(disabled), className)}
       classNames={mergeSlots(
         {
           ...passwordPartClasses,

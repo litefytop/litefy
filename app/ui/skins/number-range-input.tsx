@@ -1,5 +1,5 @@
-import { NumberRangeInput as NumberRangeInputHeadless } from "@/ui";
-import type { NumberRangeInputProps } from "@/ui";
+import { NumberRangeInput as NumberRangeInputHeadless } from "../components/number-range-input";
+import type { NumberRangeInputProps } from "../components/number-range-input";
 import { cn } from "../utils/cn";
 
 const rootClasses =
@@ -18,14 +18,14 @@ const separatorBaseClasses = "shrink-0 text-sm leading-5";
 
 export const numberRangeInputClasses = {
   root: rootClasses,
-  input: cn(inputBaseClasses, "text-foreground"),
-  separator: cn(separatorBaseClasses, "text-foreground"),
+  input: /* @__PURE__ */ cn(inputBaseClasses, "text-foreground"),
+  separator: /* @__PURE__ */ cn(separatorBaseClasses, "text-foreground"),
 };
 
 const disabledClasses = {
   root: rootDisabledClasses,
-  input: cn(inputBaseClasses, "text-disabled-foreground pointer-events-none"),
-  separator: cn(separatorBaseClasses, "text-disabled-foreground"),
+  input: /* @__PURE__ */ cn(inputBaseClasses, "text-disabled-foreground pointer-events-none"),
+  separator: /* @__PURE__ */ cn(separatorBaseClasses, "text-disabled-foreground"),
 };
 
 export function numberRangeInputSkinProps({
@@ -44,10 +44,10 @@ export function NumberRangeInput({ className, classNames, disabled, ...props }: 
     <NumberRangeInputHeadless
       {...props}
       disabled={disabled}
-      className={cn(skin.className, className)}
+      className={/* @__PURE__ */ cn(skin.className, className)}
       classNames={{
-        input: cn(skin.classNames.input, classNames?.input),
-        separator: cn(skin.classNames.separator, classNames?.separator),
+        input: /* @__PURE__ */ cn(skin.classNames.input, classNames?.input),
+        separator: /* @__PURE__ */ cn(skin.classNames.separator, classNames?.separator),
       }}
     />
   );

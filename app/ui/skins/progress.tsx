@@ -1,5 +1,5 @@
-import { Progress as ProgressHeadless } from "@/ui";
-import type { ProgressProps } from "@/ui";
+import { Progress as ProgressHeadless } from "../components/progress";
+import type { ProgressProps } from "../components/progress";
 import { cn, mergeSlots } from "../utils/cn";
 
 
@@ -24,7 +24,7 @@ export function Progress({ className, classNames, ...props }: ProgressProps) {
   return (
     <ProgressHeadless
       {...props}
-      className={cn(rootClasses, className)}
+      className={/* @__PURE__ */ cn(rootClasses, className)}
       classNames={mergeSlots({ track: trackClasses, fill: fillClasses, value: valueClasses }, classNames)}
     />
   );

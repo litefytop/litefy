@@ -1,9 +1,5 @@
-﻿import {
-  Tooltip as TooltipHeadless,
-  TooltipTrigger as TooltipTriggerHeadless,
-  TooltipContent as TooltipContentHeadless,
-} from "@/ui";
-import type { TooltipProps, TooltipTriggerProps, TooltipContentProps } from "@/ui";
+﻿import { Tooltip as TooltipHeadless, TooltipTrigger as TooltipTriggerHeadless, TooltipContent as TooltipContentHeadless } from "../components/tooltip";
+import type { TooltipProps, TooltipTriggerProps, TooltipContentProps } from "../components/tooltip";
 import { cn } from "../utils/cn";
 
 
@@ -19,9 +15,9 @@ export function Tooltip(props: TooltipProps) {
 }
 
 export function TooltipTrigger({ className, ...props }: TooltipTriggerProps) {
-  return <TooltipTriggerHeadless {...props} className={cn(triggerClasses, className)} />;
+  return <TooltipTriggerHeadless {...props} className={/* @__PURE__ */ cn(triggerClasses, className)} />;
 }
 
 export function TooltipContent({ className, ...props }: TooltipContentProps) {
-  return <TooltipContentHeadless {...props} className={cn(contentClasses, className)} />;
+  return <TooltipContentHeadless {...props} className={/* @__PURE__ */ cn(contentClasses, className)} />;
 }

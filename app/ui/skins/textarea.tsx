@@ -1,4 +1,5 @@
-import { Textarea as TextareaHeadless, type TextareaProps } from "@/ui";
+import { Textarea as TextareaHeadless } from "../components/textarea";
+import type { TextareaProps } from "../components/textarea";
 import { cn, mergeSlots } from "../utils/cn";
 import { fieldChromeClasses, fieldFloatingLabelClasses } from "./form";
 
@@ -8,23 +9,23 @@ const fieldTextareaBaseClasses =
 const fieldTextareaCellLayoutClasses =
   "pt-4 pb-1 placeholder:text-transparent";
 
-export const fieldTextareaClasses = cn(
+export const fieldTextareaClasses = /* @__PURE__ */ cn(
   fieldTextareaBaseClasses,
   "field-invalid bg-background text-foreground shadow-frame placeholder:text-foreground focus:outline-none focus:focus-ring",
 );
 
-export const fieldTextareaCellClasses = cn(
+export const fieldTextareaCellClasses = /* @__PURE__ */ cn(
   fieldTextareaBaseClasses,
   fieldTextareaCellLayoutClasses,
   "field-invalid bg-background text-foreground shadow-frame focus:outline-none focus:focus-ring",
 );
 
-export const fieldTextareaDisabledClasses = cn(
+export const fieldTextareaDisabledClasses = /* @__PURE__ */ cn(
   fieldTextareaBaseClasses,
   "cursor-not-allowed bg-disabled text-disabled-foreground shadow-frame placeholder:text-disabled-foreground",
 );
 
-export const fieldTextareaCellDisabledClasses = cn(
+export const fieldTextareaCellDisabledClasses = /* @__PURE__ */ cn(
   fieldTextareaBaseClasses,
   fieldTextareaCellLayoutClasses,
   "cursor-not-allowed bg-disabled text-disabled-foreground shadow-frame",
@@ -37,7 +38,7 @@ export function Textarea({ className, disabled, labelLayout, fieldClassNames, ..
       {...props}
       labelLayout={labelLayout}
       disabled={disabled}
-      className={cn(
+      className={/* @__PURE__ */ cn(
         disabled
           ? isCell ? fieldTextareaCellDisabledClasses : fieldTextareaDisabledClasses
           : isCell ? fieldTextareaCellClasses : fieldTextareaClasses,
@@ -48,8 +49,8 @@ export function Textarea({ className, disabled, labelLayout, fieldClassNames, ..
           ? {
               ...fieldChromeClasses,
               label: disabled
-                ? cn(fieldChromeClasses.label, fieldFloatingLabelClasses, "text-disabled-foreground")
-                : cn(fieldChromeClasses.label, fieldFloatingLabelClasses),
+                ? /* @__PURE__ */ cn(fieldChromeClasses.label, fieldFloatingLabelClasses, "text-disabled-foreground")
+                : /* @__PURE__ */ cn(fieldChromeClasses.label, fieldFloatingLabelClasses),
             }
           : fieldChromeClasses,
         fieldClassNames,

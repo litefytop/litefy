@@ -1,5 +1,5 @@
-﻿import { Transfer as TransferHeadless } from "@/ui";
-import type { TransferProps } from "@/ui";
+﻿import { Transfer as TransferHeadless } from "../components/transfer";
+import type { TransferProps } from "../components/transfer";
 import type { ReactNode } from "react";
 import { cn, mergeSlots, mergeStateSlots, type SlotState } from "../utils/cn";
 import { buttonVariants } from "./button";
@@ -20,7 +20,7 @@ const headClasses = "flex min-w-0 items-baseline gap-x-1.5";
 const titleClasses = "min-w-0 truncate";
 
 const moveClasses = ({ disabled }: SlotState) =>
-  cn(disabled ? buttonVariants.disabledText : buttonVariants.text, "pure-icon");
+  /* @__PURE__ */ cn(disabled ? buttonVariants.disabledText : buttonVariants.text, "pure-icon");
 
 const partClasses = {
   panel: "flex min-w-0 flex-1 flex-col rounded-lg border-frame border-border shadow-surface",
@@ -46,7 +46,7 @@ export function Transfer({ size = "2xl", className, classNames, titles, ...props
     <TransferHeadless
       {...props}
       size={size}
-      className={cn(rootClasses, transferSizeClasses[size], className)}
+      className={/* @__PURE__ */ cn(rootClasses, transferSizeClasses[size], className)}
       titles={[wrapTitle(titles?.[0], "Source"), wrapTitle(titles?.[1], "Target")]}
       classNames={{
         ...mergeStateSlots(partClasses, field),

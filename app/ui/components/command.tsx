@@ -69,7 +69,7 @@ interface CommandContextValue {
     handleKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => void;
     selectRow: (row: CommandRow | undefined) => void;
 }
-const CommandContext = React.createContext<CommandContextValue | null>(null);
+const CommandContext = /* @__PURE__ */ React.createContext<CommandContextValue | null>(null);
 function useCommandContext() {
     const context = React.useContext(CommandContext);
     if (!context) {

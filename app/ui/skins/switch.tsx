@@ -1,5 +1,5 @@
-﻿import { Switch as SwitchHeadless } from "@/ui";
-import type { SwitchProps } from "@/ui";
+import { Switch as SwitchHeadless } from "../components/switch";
+import type { SwitchProps } from "../components/switch";
 import { cn, mergeSlots } from "../utils/cn";
 
 
@@ -26,8 +26,8 @@ const thumbDisabledClasses =
 const inputLayoutClasses =
   "absolute left-1/2 top-1/2 size-6 -translate-x-1/2 -translate-y-1/2 opacity-0";
 
-const inputClasses = cn(inputLayoutClasses, "cursor-pointer");
-const inputDisabledClasses = cn(inputLayoutClasses, "cursor-not-allowed");
+const inputClasses = /* @__PURE__ */ cn(inputLayoutClasses, "cursor-pointer");
+const inputDisabledClasses = /* @__PURE__ */ cn(inputLayoutClasses, "cursor-not-allowed");
 
 export function Switch({ classNames, disabled, ...props }: SwitchProps) {
   return (

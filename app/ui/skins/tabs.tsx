@@ -1,5 +1,5 @@
-import { Tabs as TabsHeadless } from "@/ui";
-import type { TabsOrientation, TabsProps } from "@/ui";
+import { Tabs as TabsHeadless } from "../components/tabs";
+import type { TabsOrientation, TabsProps } from "../components/tabs";
 import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
 
 const rootHorizontalClasses = "flex w-full min-w-0 flex-col";
@@ -10,18 +10,18 @@ const listLayoutVerticalClasses = "group flex min-w-0 flex-col items-stretch";
 
 const listSurfaceClasses = "rounded-lg bg-background text-foreground shadow-surface";
 
-const listLineHorizontalClasses = cn(
+const listLineHorizontalClasses = /* @__PURE__ */ cn(
   listLayoutHorizontalClasses,
   "gap-x-2 border-b-frame border-b-border",
   listSurfaceClasses,
 );
-const listLineVerticalClasses = cn(
+const listLineVerticalClasses = /* @__PURE__ */ cn(
   listLayoutVerticalClasses,
   "gap-x-2 border-b-frame border-b-border",
   listSurfaceClasses,
 );
-const listPrimaryHorizontalClasses = cn(listLayoutHorizontalClasses, "gap-x-1", listSurfaceClasses);
-const listPrimaryVerticalClasses = cn(listLayoutVerticalClasses, "gap-x-1", listSurfaceClasses);
+const listPrimaryHorizontalClasses = /* @__PURE__ */ cn(listLayoutHorizontalClasses, "gap-x-1", listSurfaceClasses);
+const listPrimaryVerticalClasses = /* @__PURE__ */ cn(listLayoutVerticalClasses, "gap-x-1", listSurfaceClasses);
 
 const scrollerClasses =
   "flex min-w-0 flex-1 items-center gap-x-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
@@ -29,11 +29,11 @@ const scrollerClasses =
 const scrollLayoutClasses =
   "hidden min-h-control min-w-control shrink-0 items-center justify-center rounded-md " +
   "group-data-[overflow=true]:flex [&>svg]:shrink-0";
-const scrollClasses = cn(
+const scrollClasses = /* @__PURE__ */ cn(
   scrollLayoutClasses,
   "cursor-pointer text-foreground",
 );
-const scrollDisabledClasses = cn(
+const scrollDisabledClasses = /* @__PURE__ */ cn(
   scrollLayoutClasses,
   "cursor-not-allowed text-disabled-foreground",
 );
@@ -46,14 +46,14 @@ const triggerStateClasses =
   "data-[state=inactive]:hover:text-primary-hover data-[state=inactive]:hover:border-current " +
   "data-[state=active]:text-primary data-[state=active]:border-current";
 
-const triggerClasses = cn(
+const triggerClasses = /* @__PURE__ */ cn(
   triggerLayoutClasses,
   "cursor-pointer",
   "text-sm control-label text-nowrap text-foreground",
   triggerStateClasses,
 );
 
-const triggerDisabledClasses = cn(
+const triggerDisabledClasses = /* @__PURE__ */ cn(
   triggerLayoutClasses,
   "cursor-not-allowed text-disabled-foreground",
 );
@@ -65,7 +65,7 @@ const triggerPrimaryLayoutClasses =
 const triggerPrimaryInactiveClasses =
   "data-[state=inactive]:text-foreground data-[state=inactive]:hover:bg-accent " +
   "data-[state=inactive]:hover:text-accent-foreground";
-const triggerPrimaryClasses = cn(
+const triggerPrimaryClasses = /* @__PURE__ */ cn(
   triggerPrimaryLayoutClasses,
   "cursor-pointer",
   "text-sm leading-5 control-label text-nowrap",
@@ -73,7 +73,7 @@ const triggerPrimaryClasses = cn(
   "data-[state=active]:bg-primary data-[state=active]:text-primary-foreground",
 );
 
-const triggerPrimaryDisabledClasses = cn(
+const triggerPrimaryDisabledClasses = /* @__PURE__ */ cn(
   triggerPrimaryLayoutClasses,
   "cursor-not-allowed bg-disabled text-disabled-foreground",
 );
@@ -109,7 +109,7 @@ export function Tabs({ variant = "line", orientation = "horizontal", className, 
       {...props}
       orientation={orientation}
       data-variant={variant}
-      classNames={mergeStateSlots(tabsSlots(variant, orientation), { ...classNames, root: cn(className, classNames?.root) })}
+      classNames={mergeStateSlots(tabsSlots(variant, orientation), { ...classNames, root: /* @__PURE__ */ cn(className, classNames?.root) })}
     />
   );
 }

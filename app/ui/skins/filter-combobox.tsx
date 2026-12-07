@@ -1,25 +1,22 @@
-import { FilterCombobox as FilterComboboxHeadless } from "@/ui";
+import { FilterCombobox as FilterComboboxHeadless } from "../components/filter-combobox";
 import {
   buttonTextFieldClasses,
   buttonTextIconFaceClasses,
 } from "./button";
 import { dialogPartClasses } from "./dialog";
 import { listBoxOptionHoverClasses } from "./listbox";
-import type {
-  FilterComboboxProps,
-  FilterOptionRenderArgs,
-} from "@/ui";
+import type { FilterComboboxProps, FilterOptionRenderArgs } from "../components/filter-combobox";
 import { cn, mergeSlots } from "../utils/cn";
 import { fieldGroupBaseClasses } from "./input";
 
 const filterIconButtonClasses = "size-7 shrink-0";
-const filterTextButtonClasses = cn(
+const filterTextButtonClasses = /* @__PURE__ */ cn(
   buttonTextFieldClasses,
   buttonTextIconFaceClasses,
   "pure-icon",
   filterIconButtonClasses,
 );
-const filterTextButtonDisabledClasses = cn(
+const filterTextButtonDisabledClasses = /* @__PURE__ */ cn(
   buttonTextFieldClasses,
   "pure-icon",
   filterIconButtonClasses,
@@ -33,13 +30,13 @@ const prefixClasses =
 // 清空钮 = input group 容器的后缀段：size-11 触控目标，负边距出血盖住 bar 内距，
 // 透明融入面板——不自绘背景与端帽圆角，文字色继承面板
 const clearLayoutClasses = "size-11 -my-1 -mr-2";
-const clearClasses = cn(
+const clearClasses = /* @__PURE__ */ cn(
   buttonTextFieldClasses,
   buttonTextIconFaceClasses,
   "pure-icon text-inherit",
   clearLayoutClasses,
 );
-const clearDisabledClasses = cn(
+const clearDisabledClasses = /* @__PURE__ */ cn(
   buttonTextFieldClasses,
   "pure-icon",
   clearLayoutClasses,
@@ -47,12 +44,12 @@ const clearDisabledClasses = cn(
 );
 
 const triggerLayoutClasses = "items-center gap-x-1 px-2 py-1 text-sm";
-const triggerClasses = cn(
+const triggerClasses = /* @__PURE__ */ cn(
   fieldGroupBaseClasses,
   triggerLayoutClasses,
   "cursor-pointer focus-visible:focus-ring border-border bg-background text-foreground shadow-frame",
 );
-const triggerDisabledClasses = cn(
+const triggerDisabledClasses = /* @__PURE__ */ cn(
   fieldGroupBaseClasses,
   triggerLayoutClasses,
   "cursor-not-allowed border-border bg-disabled text-disabled-foreground shadow-frame",
@@ -60,7 +57,7 @@ const triggerDisabledClasses = cn(
 
 // 面板 = Dialog content，宽度与外观完全沿用 Dialog 内容卡；高度固定（flex 列 + 固定高），
 // 提示 / 列表出现与否不再推挤高度；列表区 flex-1 占满剩余空间、超出滚动
-const panelClasses = cn(
+const panelClasses = /* @__PURE__ */ cn(
   dialogPartClasses.content,
   "flex h-[min(24rem,calc(100dvh_-_3rem))] flex-col space-y-1",
 );
@@ -68,7 +65,7 @@ const panelClasses = cn(
 // 输入区与列表区与 cmd 同款：容器不带背景色（透明，融进面板），高亮用 hover
 const barLayoutClasses =
   "flex min-h-field min-w-0 flex-wrap items-center gap-1 rounded-md px-2 py-1";
-const barDisabledClasses = cn(
+const barDisabledClasses = /* @__PURE__ */ cn(
   barLayoutClasses,
   "cursor-not-allowed bg-disabled text-disabled-foreground shadow-frame",
 );
@@ -78,22 +75,22 @@ const chipRemoveClasses = filterIconButtonClasses;
 
 const draftLayoutClasses =
   "inline-flex h-7 max-w-full min-w-0 shrink-0 truncate items-center gap-x-0.5 whitespace-nowrap rounded-md border-hair border-dashed px-1 text-sm";
-const draftClasses = cn(
+const draftClasses = /* @__PURE__ */ cn(
   draftLayoutClasses,
   "border-border bg-background text-foreground",
 );
-const draftDisabledClasses = cn(
+const draftDisabledClasses = /* @__PURE__ */ cn(
   draftLayoutClasses,
   "border-border bg-disabled text-disabled-foreground",
 );
 
 const inputLayoutClasses =
   "min-w-16 flex-[1_1_--spacing(32)] border-0 bg-transparent text-sm outline-none";
-const inputClasses = cn(
+const inputClasses = /* @__PURE__ */ cn(
   inputLayoutClasses,
   "placeholder:text-inherit",
 );
-const inputDisabledClasses = cn(
+const inputDisabledClasses = /* @__PURE__ */ cn(
   inputLayoutClasses,
   "pointer-events-none placeholder:text-inherit",
 );
@@ -101,7 +98,7 @@ const inputDisabledClasses = cn(
 // 底部提示行与 cmd footer 同款：左固定键帽、右动态提示，border-t 分隔；触屏与窄屏整行隐藏。
 // 动态提示可能多条（条件态三组、日期区间两组）——footer 允许换行、右侧组 min-w-0 可收缩换行，横向不溢出；
 // 面板固定高 + 列表 flex-1，footer 增高只会压缩列表区，不撑破面板
-const footerClasses = cn(
+const footerClasses = /* @__PURE__ */ cn(
   "flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border pt-1",
   "pointer-coarse:hidden max-sm:hidden",
 );
@@ -118,7 +115,7 @@ export const filterComboboxClasses = {
   draft: draftClasses,
   input: inputClasses,
   list: "min-h-0 flex-1 min-w-0 overflow-y-auto p-1",
-  option: cn(
+  option: /* @__PURE__ */ cn(
     "flex min-h-control cursor-pointer select-none items-center gap-x-2 px-2 py-1.5 text-sm text-foreground",
     listBoxOptionHoverClasses,
   ),
@@ -129,7 +126,7 @@ export const filterComboboxClasses = {
   clear: clearClasses,
   hint: hintClasses,
   hintKeys: "inline-flex shrink-0 items-center gap-x-1",
-  hintKey: "kbd bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground",
+  hintKey: "kbd bg-muted text-muted-foreground",
   footer: footerClasses,
   status: "min-h-5 px-2 text-sm text-foreground",
   error: "text-destructive-independent",
@@ -177,8 +174,8 @@ export function FilterCombobox({ className, classNames, renderOption, disabled, 
       renderOption={renderOption ?? skinRenderOption}
       classNames={mergeSlots(baseSlots, {
         ...slots,
-        root: cn(baseSlots.root, rootOverride, className),
-        panel: cn(panelClasses, panelOverride),
+        root: /* @__PURE__ */ cn(baseSlots.root, rootOverride, className),
+        panel: /* @__PURE__ */ cn(panelClasses, panelOverride),
       })}
     />
   );

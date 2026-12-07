@@ -145,7 +145,7 @@ function SidebarPanel({
       <div className="flex-1 overflow-y-auto">
         <nav
           aria-label={LABELS[locale as "zh"]?.docs ?? LABELS.en.docs}
-          className="flex flex-col border-l-frame border-l-muted"
+          className="flex flex-col"
           style={{ paddingBlockEnd: "calc(var(--spacing) * 6)" }}
           onClick={(e) => {
             if (onClose && (e.target as HTMLElement).closest("a")) onClose();
@@ -262,7 +262,7 @@ function ShellHeader({
 }) {
   const { pathname } = useLocation();
   return (
-    <header className="sticky top-0 z-40 border-b bg-background">
+    <header className="sticky top-0 z-40 border-b bg-muted">
       <div className="flex h-14 items-center gap-3 px-4 md:px-6 lg:px-8 mx-auto w-full max-w-320">
         <Link
           to={toSchemeHref(pathname, `/${locale}`)}
@@ -426,7 +426,7 @@ export function DocsShell({
         id="main-content"
         tabIndex={-1}
         data-scroll-root=""
-        className="flex min-w-0 items-start overflow-y-auto scroll-pt-6 bg-background text-foreground py-4 max-lg:pt-14 px-4 md:px-6 md:py-6 lg:px-8 xl:gap-6 [grid-area:main]"
+        className="docs-grid flex min-w-0 items-start overflow-y-auto scroll-pt-6 bg-background text-foreground py-4 max-lg:pt-14 px-4 md:px-6 md:py-6 lg:px-8 xl:gap-6 [grid-area:main]"
       >
         {children}
         {toc.length > 0 && (

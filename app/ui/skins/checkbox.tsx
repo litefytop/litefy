@@ -1,21 +1,18 @@
-﻿import {
-  Checkbox as CheckboxHeadless,
-  CheckboxGroup as CheckboxGroupHeadless,
-} from "@/ui";
-import type { CheckboxProps, CheckboxGroupProps } from "@/ui";
+import { Checkbox as CheckboxHeadless, CheckboxGroup as CheckboxGroupHeadless } from "../components/checkbox";
+import type { CheckboxProps, CheckboxGroupProps } from "../components/checkbox";
 import { cn, mergeSlots } from "../utils/cn";
 
 
 const inputLayoutClasses =
   "peer absolute left-1/2 top-1/2 size-6 -translate-x-1/2 -translate-y-1/2 opacity-0";
 
-const inputClasses = cn(inputLayoutClasses, "cursor-pointer");
-const inputDisabledClasses = cn(inputLayoutClasses, "cursor-not-allowed");
+const inputClasses = /* @__PURE__ */ cn(inputLayoutClasses, "cursor-pointer");
+const inputDisabledClasses = /* @__PURE__ */ cn(inputLayoutClasses, "cursor-not-allowed");
 
 const indicatorBaseClasses =
   "relative inline-flex size-4 shrink-0 items-center justify-center rounded-xs border-hair bg-background shadow-unchecked " +
   "text-foreground motion-frame";
-const indicatorClasses = cn(
+const indicatorClasses = /* @__PURE__ */ cn(
   indicatorBaseClasses,
   "data-selected:border-0 data-selected:bg-primary data-selected:text-primary-foreground data-selected:shadow-checked",
   "has-[:focus-visible]:focus-ring",
@@ -31,7 +28,7 @@ const labelBaseClasses =
   "font-field text-foreground";
 
 const labelClasses = labelBaseClasses;
-const labelDisabledClasses = cn(
+const labelDisabledClasses = /* @__PURE__ */ cn(
   "group/label flex min-h-control min-w-control cursor-not-allowed select-none items-center gap-x-4 " +
     "font-field text-disabled-foreground",
 );
@@ -81,7 +78,7 @@ export function Checkbox({ className, classNames, disabled, ...props }: Checkbox
       disabled={disabled}
       classNames={checkboxClasses(disabled, {
         ...classNames,
-        label: cn(disabled ? labelDisabledClasses : labelClasses, classNames?.label, className),
+        label: /* @__PURE__ */ cn(disabled ? labelDisabledClasses : labelClasses, classNames?.label, className),
       })}
     />
   );
@@ -101,7 +98,7 @@ export function CheckboxGroup({
       disabled={disabled}
 
       classNames={mergeSlots(
-        { ...groupClasses, root: cn(groupClasses.root, className) },
+        { ...groupClasses, root: /* @__PURE__ */ cn(groupClasses.root, className) },
         classNames,
       )}
 

@@ -24,7 +24,10 @@ const CUSTOMISED: CustomStyleSnapshot = {
   fonts: { sans: "Inter, system-ui, sans-serif", mono: "ui-monospace, Menlo, monospace" },
 };
 
-const SNAPSHOTS = [FACTORY_SNAPSHOT, CUSTOMISED];
+/* 无圆角档：胶囊与圆盘一律归零，lg / xl 不因 md = 0 而残留正偏移。 */
+const SHARP: CustomStyleSnapshot = { ...CUSTOMISED, radius: { base: "0px" } };
+
+const SNAPSHOTS = [FACTORY_SNAPSHOT, CUSTOMISED, SHARP];
 
 function layerText() {
   return document.getElementById(CUSTOM_STYLE_LAYER_ID)?.textContent ?? null;
@@ -71,5 +74,17 @@ describe("custom-style boot script", () => {
 
   it("does nothing without a snapshot", () => {
     expect(runBoot(null, "/zh")).toBeNull();
+  });
+
+  it("flattens the pill and the tall steps when radius is zero", () => {
+    const text = runBoot(SHARP, "/zh") ?? "";
+    expect(text).toContain("--radius-pill: 0px;");
+    expect(text).toContain("--radius-disc: 0px;");
+    expect(text).toContain("--radius-lg: 0px;");
+    expect(text).toContain("--radius-xl: 0px;");
+  });
+
+  it("keeps the capsule above zero", () => {
+    expect(runBoot(CUSTOMISED, "/zh")).toContain("--radius-pill: 9999px;");
   });
 });

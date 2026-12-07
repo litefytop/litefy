@@ -35,6 +35,15 @@ const JUSTIFIED = new Map([
     ]),
   ],
   [
+    "routes/appearance-view.tsx",
+    new Map([
+      [
+        "button",
+        "编辑器自绘的选择格与色槽行：格内要承载转角图形、色格、色点等子元素，库内无收子元素的格子选择件（SegmentGroup / ToggleGroup 只收文字标签）；选中语义由 aria-pressed 承担",
+      ],
+    ]),
+  ],
+  [
     "routes/flat-showcase.tsx",
     new Map([
       ["button", "法则演示砖：演示 utility 法则的原始行为（component-first 教学豁免）"],

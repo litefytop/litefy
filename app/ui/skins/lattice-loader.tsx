@@ -1,5 +1,5 @@
-import { LatticeLoader as LatticeLoaderHeadless } from "@/ui";
-import type { LatticeLoaderProps } from "@/ui";
+import { LatticeLoader as LatticeLoaderHeadless } from "../components/lattice-loader";
+import type { LatticeLoaderProps } from "../components/lattice-loader";
 import { cn, mergeSlots } from "../utils/cn";
 
 const rootClasses =
@@ -9,7 +9,7 @@ const latticeClasses = "relative inline-grid gap-1";
 
 export const latticeLoaderRootClasses = rootClasses;
 
-const cellClasses = cn(
+const cellClasses = /* @__PURE__ */ cn(
   "size-1.5 rounded-pill bg-muted transition-colors duration-sm",
   "group-data-[shape=square]/lattice:rounded-none",
   "motion-safe:group-data-[status=working]/lattice:animate-lattice",
@@ -24,7 +24,7 @@ const markStatusShowClasses =
   "data-[status=done]:opacity-100 data-[status=error]:opacity-100 " +
   "data-[status=working]:blur-xs";
 
-const markClasses = cn(
+const markClasses = /* @__PURE__ */ cn(
   markBaseClasses,
   "data-[status=error]:text-destructive-independent",
   markStatusShowClasses,
@@ -58,7 +58,7 @@ export function LatticeLoader({ className, classNames, label, doneLabel, errorLa
   return (
     <LatticeLoaderHeadless
       {...props}
-      className={cn(rootClasses, className)}
+      className={/* @__PURE__ */ cn(rootClasses, className)}
       label={wrapVerb(label, "Thinking")}
       doneLabel={wrapVerb(doneLabel, "Done in")}
       errorLabel={wrapVerb(errorLabel, "Failed after")}

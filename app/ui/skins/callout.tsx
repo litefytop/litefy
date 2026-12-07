@@ -1,6 +1,6 @@
 ﻿import * as React from "react";
-import { icons } from "@/ui";
-import type { IconName } from "@/ui";
+import { icons } from "../components/icons";
+import type { IconName } from "../components/icons";
 import { cn } from "../utils/cn";
 
 export interface CalloutProps extends Omit<React.ComponentProps<"div">, "className"> {
@@ -41,10 +41,10 @@ export function Callout({
   const Icon = icons[name];
   const tones = tone[key];
   return (
-    <div {...props} role={role} data-variant={variant} className={cn(boxClasses, tones.box, className)}>
-      <Icon aria-hidden className={cn(iconClasses, tones.mark)} />
+    <div {...props} role={role} data-variant={variant} className={/* @__PURE__ */ cn(boxClasses, tones.box, className)}>
+      <Icon aria-hidden className={/* @__PURE__ */ cn(iconClasses, tones.mark)} />
       <div className="min-w-0 flex-1">
-        <p className={cn(titleClasses, tones.mark)}>{label}</p>
+        <p className={/* @__PURE__ */ cn(titleClasses, tones.mark)}>{label}</p>
         <div>{children}</div>
       </div>
     </div>

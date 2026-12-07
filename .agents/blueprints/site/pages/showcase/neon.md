@@ -1,6 +1,6 @@
 # Showcase · neon-gradient 车道（routes/neon-showcase.tsx · routes/neon-showcase.css）
 
-- 正本 `app/routes/neon-showcase.tsx` + 独立 Tailwind 入口 `neon-showcase.css`（`tailwindcss source(none)` + neon 方案，扫描 `ui/skins`、本页、appearance-panel、style-swatch、style-switch-overlay、live-swatches、copy-style-css、bare-not-found、icons）；路由 `/neon/:lang/showcase/:slug`；共享律见同目录 `shared.md`
+- 正本 `app/routes/neon-showcase.tsx` + 独立 Tailwind 入口 `neon-showcase.css`（`tailwindcss source(none)` + neon 方案，扫描 `ui/skins`、本页、appearance-panel、style-swatch、style-switch-overlay、copy-style-css、bare-not-found、icons）；路由 `/neon/:lang/showcase/:slug`；共享律见同目录 `shared.md`
 - 观感全部读 neon 令牌——背景三档随外观切换（schemes.md「逐案签名」第 4 条），品牌与语义两档同值
 - 头部：sticky、bg-muted（渐变填充车道自动上色），锚点导航（色盘 / 交互 / 排版 / 规则），右侧控件组固定顺序 AppearancePanel → CopyStyleCss → 语言切换
 - hero：bg-muted 渐变色带——kicker 眉标、headline 档大标题（字重随方案令牌）、方案描述、primary + outline 两 CTA（primary 查看组件 → `/neon/:lang/docs/overview`，outline 阅读文档 → `/neon/:lang/docs`）；底部统计格（4px 描边 / 12px 圆角 / 500ms 色流 / 22 枚令牌）border-border 分隔；hero 不设标本卡、不使用 iframe；hero 装饰底层：hero 色带内铺 `ShaderBackground`（site/widgets/shader-background.md，`absolute inset-0` 包装、内容层相对定位在上），令牌取色读 neon 当前档实档、随外观切换重采样；同屏只此一处重量级装饰；外框静态无 hover

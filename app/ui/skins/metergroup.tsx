@@ -1,5 +1,5 @@
-import { MeterGroup as MeterGroupHeadless } from "@/ui";
-import type { MeterGroupProps } from "@/ui";
+import { MeterGroup as MeterGroupHeadless } from "../components/metergroup";
+import type { MeterGroupProps } from "../components/metergroup";
 import { cn, mergeSlots } from "../utils/cn";
 
 const rootClasses = "flex w-full min-w-0 flex-col gap-2";
@@ -36,7 +36,7 @@ export function MeterGroup({ className, classNames, ...props }: MeterGroupProps)
   return (
     <MeterGroupHeadless
       {...props}
-      className={cn(rootClasses, className)}
+      className={/* @__PURE__ */ cn(rootClasses, className)}
       classNames={mergeSlots({ ...metergroupPartClasses }, classNames)}
     />
   );

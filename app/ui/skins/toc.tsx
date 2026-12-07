@@ -1,5 +1,5 @@
-import { Toc as TocHeadless } from "@/ui";
-import type { TocProps } from "@/ui";
+import { Toc as TocHeadless } from "../components/toc";
+import type { TocProps } from "../components/toc";
 import { cn, mergeSlots } from "../utils/cn";
 
 /* The two shapes are both in the DOM; the loaded scheme decides which one shows
@@ -33,7 +33,7 @@ const thumbClasses =
 const statusFixedClasses =
   "hidden z-40 top-4 right-4 max-xl:fixed max-xl:flex items-center gap-x-2 " +
   "max-w-[min(16rem,100vw-6rem)]";
-const statusClasses = cn(
+const statusClasses = /* @__PURE__ */ cn(
   statusFixedClasses,
   "p-2 px-3 rounded-xl border-frame border-border",
   "bg-background text-foreground text-xs/4 font-field " +
@@ -45,7 +45,7 @@ const chevronClasses =
 
 /* The narrow-screen disclosure: same floating-panel recipe as every other panel in
    this scheme, and it is its own scroller — the list can be longer than the viewport. */
-const panelClasses = cn(
+const panelClasses = /* @__PURE__ */ cn(
   "xl:hidden min-w-32 max-w-[min(--spacing(64),calc(100vw_-_--spacing(8)))] max-h-[min(--spacing(96),60vh)] overflow-auto",
   "rounded-xl border-frame border-border p-1 bg-background text-foreground shadow-elevated",
 );

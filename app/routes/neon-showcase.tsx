@@ -118,7 +118,6 @@ const COPY: Record<
       glowBlock: string;
       glowNote: string;
       calmTrack: string;
-      bounceTrack: string;
       trackNote: string;
     };
     type: {
@@ -226,8 +225,7 @@ const COPY: Record<
       glowBlock: "表面块",
       glowNote: "悬停两件——同族阴影各自加深，颜色不借族",
       calmTrack: "neon · 500ms ease-out 色流",
-      bounceTrack: "linear 匀速（此处禁止）",
-      trackNote: "指针划过轨道——感受缓出与匀速的差别",
+      trackNote: "指针划过轨道——500ms ease-out 色流",
     },
     type: {
       eyebrow: "03 — 排版",
@@ -372,8 +370,7 @@ const COPY: Record<
       glowBlock: "Surface block",
       glowNote: "Hover both — each shadow deepens in its own family",
       calmTrack: "neon · 500ms ease-out flow",
-      bounceTrack: "linear constant speed (forbidden here)",
-      trackNote: "Hover a track — ease-out against constant speed",
+      trackNote: "Hover a track — 500ms ease-out flow",
     },
     type: {
       eyebrow: "03 — Type",
@@ -497,7 +494,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
     );
   };
   return (
-    <header className="sticky top-0 z-40 border-b-control border-border bg-background text-foreground">
+    <header className="sticky top-0 z-40 border-b-control border-border bg-muted text-muted-foreground">
       <div className="mx-auto flex h-14 w-full max-w-320 items-center gap-2 px-4 md:px-6 lg:px-8">
         <Link
           to={`/neon/${lang}`}
@@ -697,16 +694,13 @@ const DEMO_PRESS =
   "[transition-duration:300ms,300ms,300ms,500ms,0ms] ease-frame " +
   "hover:bg-primary-hover hover:shadow-frame-hover active:shadow-frame-active focus-visible:focus-ring";
 
-function FlowTrack({ linear, label }: { linear?: boolean; label: string }) {
+function FlowTrack({ label }: { label: string }) {
   return (
     <div>
       <span className="mb-1 block font-mono text-xs text-foreground">{label}</span>
       <div className="group relative h-8 overflow-hidden rounded-md border-control border-border bg-background">
         <div
-          className={cn(
-            "absolute inset-0 [background-position:0%_50%] transition-[background-position] duration-500 group-hover:[background-position:100%_50%]",
-            linear ? "[transition-timing-function:linear]" : "ease-out",
-          )}
+          className="absolute inset-0 [background-position:0%_50%] transition-[background-position] duration-500 ease-out group-hover:[background-position:100%_50%]"
           style={{ backgroundImage: "var(--fill-primary)", backgroundSize: "200% auto" }}
         />
       </div>
@@ -722,7 +716,7 @@ function LawsBlock({ t }: { t: T }) {
         <SectionHead eyebrow={l.eyebrow} title={l.title} lead={l.lead} onSurface />
         <div className="grid gap-4 md:grid-cols-2">
           {l.items.map((item, i) => (
-            <Card key={item.tag} className="h-full">
+            <Card key={item.tag} className="h-full max-w-none">
               <div className="flex items-center gap-2">
                 <span className={cn(chipBase, chipVariants.primary)}>
                   {String(i + 1).padStart(2, "0")}
@@ -740,7 +734,6 @@ function LawsBlock({ t }: { t: T }) {
                     <p className="text-xs text-foreground">{l.hoverNote}</p>
                     <div className="flex w-full flex-col gap-3">
                       <FlowTrack label={l.calmTrack} />
-                      <FlowTrack linear label={l.bounceTrack} />
                       <p className="text-center text-xs text-foreground">{l.trackNote}</p>
                     </div>
                   </>
@@ -840,7 +833,7 @@ function TypeBlock({ t }: { t: T }) {
       <AnimatedContent className={cn(CONTAINER, "flex flex-col gap-6")}>
         <SectionHead eyebrow={ty.eyebrow} title={ty.title} lead={ty.lead} />
         <div className="grid gap-4 lg:grid-cols-3">
-          <Card>
+          <Card className="h-full max-w-none">
             <h3 className="text-sm font-bold">{ty.ladder}</h3>
             <div className="flex flex-col gap-5">
               {groups.map(({ caption, rows }) => (
@@ -863,7 +856,7 @@ function TypeBlock({ t }: { t: T }) {
               ))}
             </div>
           </Card>
-          <Card className="lg:col-span-2">
+          <Card className="h-full max-w-none lg:col-span-2">
             <h3 className="text-sm font-bold">{ty.prose}</h3>
             <div className="typography max-w-[40em] [&_p]:mt-4 [&_h2]:mt-7 [&_h3]:mt-6 [&_ul]:mt-4 [&_blockquote]:mt-5 [&_li+li]:mt-2 [&>:first-child]:mt-0">
               <h2>{ty.essayTitle}</h2>
@@ -897,7 +890,7 @@ function RulesBlock({ t }: { t: T }) {
         <SectionHead eyebrow={r.eyebrow} title={r.title} lead={r.lead} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {r.principles.map((p) => (
-            <Card key={p.n} className="h-full">
+            <Card key={p.n} className="h-full max-w-none">
               <div className="flex items-center gap-2">
                 <span className={cn(chipBase, chipVariants.outline)}>
                   {p.n}
@@ -909,7 +902,7 @@ function RulesBlock({ t }: { t: T }) {
           ))}
         </div>
         <div className="grid gap-4 md:grid-cols-2">
-          <Card>
+          <Card className="h-full max-w-none">
             <div className="flex items-center gap-2 border-b-control border-border pb-3">
               <Check className="size-4" aria-hidden />
               <h3 className="text-sm font-bold tracking-label uppercase">{r.doTitle}</h3>
@@ -923,7 +916,7 @@ function RulesBlock({ t }: { t: T }) {
               ))}
             </ul>
           </Card>
-          <Card>
+          <Card className="h-full max-w-none">
             <div className="flex items-center gap-2 border-b-control border-border pb-3">
               <X className="size-4" aria-hidden />
               <h3 className="text-sm font-bold tracking-label uppercase">{r.dontTitle}</h3>

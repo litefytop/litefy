@@ -1,5 +1,5 @@
-﻿import { InputOtp as InputOtpHeadless } from "@/ui";
-import type { InputOtpProps } from "@/ui";
+import { InputOtp as InputOtpHeadless } from "../components/input-otp";
+import type { InputOtpProps } from "../components/input-otp";
 import { cn, mergeSlots } from "../utils/cn";
 
 export type { InputOtpProps } from "@/ui";
@@ -9,12 +9,12 @@ const groupClasses = "flex w-full min-w-0 max-w-[20rem] items-center justify-cen
 
 const slotBoxClasses =
   "h-control min-w-0 flex-1 max-w-[var(--width-control)] rounded-md border-hair border-border";
-const slotClasses = cn(
+const slotClasses = /* @__PURE__ */ cn(
   slotBoxClasses,
   "text-foreground text-center text-label leading-label font-strong outline-none shadow-frame motion-frame focus:focus-ring",
   "field-invalid aria-[invalid=true]:text-destructive-independent",
 );
-const slotDisabledClasses = cn(
+const slotDisabledClasses = /* @__PURE__ */ cn(
   slotBoxClasses,
   "cursor-not-allowed bg-disabled text-center text-label leading-label font-strong text-disabled-foreground shadow-frame",
 );
@@ -24,7 +24,7 @@ export function InputOtp({ className, classNames, disabled, ...props }: InputOtp
     <InputOtpHeadless
       {...props}
       disabled={disabled}
-      className={cn(groupClasses, className)}
+      className={/* @__PURE__ */ cn(groupClasses, className)}
       classNames={mergeSlots({ slot: disabled ? slotDisabledClasses : slotClasses }, classNames)}
     />
   );

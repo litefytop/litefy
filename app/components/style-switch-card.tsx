@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Palette } from "@/components/icons";
 import { Pager } from "@/ui/components";
-import { useMotionPreference } from "@/ui/utils";
+import { useMotionPreference } from "../ui/utils/use-motion-preference";
 import { STYLE_THUMBS } from "../lib/style-thumbs";
 import { editorHref, STYLE_TEMPLATES } from "../lib/style-templates";
 import { useSiteSkin } from "./site-skin";

@@ -1,4 +1,5 @@
-﻿import { Toaster as ToasterHeadless, type ToastItemProps } from "@/ui";
+import { Toaster as ToasterHeadless } from "../components/toast";
+import type { ToastItemProps } from "../components/toast";
 import { cn, mergeSlots } from "../utils/cn";
 
 
@@ -10,7 +11,7 @@ const viewportClasses =
 const toastTextTypeClasses =
   "data-[type=success]:text-success-foreground data-[type=error]:text-destructive-foreground data-[type=warning]:text-warning-foreground";
 
-const rootClasses = cn(
+const rootClasses = /* @__PURE__ */ cn(
   "group/toast pointer-events-auto relative isolate flex w-fit min-w-0 items-center overflow-hidden",
   "max-w-[min(20rem,calc(100vw_-_1rem))]",
   "rounded-xl border-frame border-border py-2 px-3 shadow-hint",
@@ -23,14 +24,14 @@ const surfaceClasses =
 
 const iconClasses = "shrink-0 self-center me-3 cursor-pointer text-info-foreground";
 
-const contentClasses = cn(
+const contentClasses = /* @__PURE__ */ cn(
   "flex min-w-0 cursor-pointer flex-col text-info-foreground group-has-[button]/toast:pr-5",
   toastTextTypeClasses,
 );
 const titleClasses = "max-w-full truncate font-medium";
 const descriptionClasses = "mt-1 hidden max-w-full truncate text-sm leading-5 group-data-[tapped]/toast:block";
 
-const closeClasses = cn(
+const closeClasses = /* @__PURE__ */ cn(
   "absolute top-1/2 end-2 -translate-y-1/2 cursor-pointer rounded-sm p-1 text-info-foreground opacity-0",
   "transition-opacity duration-sm group-hover/toast:opacity-100 group-data-[tapped]/toast:opacity-100 focus-visible:opacity-100",
   "after:absolute after:inset-[calc(50%-var(--height-control)/2)] after:content-['']",
@@ -50,9 +51,9 @@ function withSkin(options: ToastItemProps): ToastItemProps {
   return { ...options, classNames: mergeSlots(skinClassNames, options.classNames) };
 }
 
-export const Toaster = Object.assign(
+export const Toaster = /* @__PURE__ */ Object.assign(
   function Toaster({ className, ...props }: Parameters<typeof ToasterHeadless>[0]) {
-    return <ToasterHeadless {...props} className={cn(viewportClasses, className)} />;
+    return <ToasterHeadless {...props} className={/* @__PURE__ */ cn(viewportClasses, className)} />;
   },
   {
     success: (options: ToastItemProps) => ToasterHeadless.success(withSkin(options)),
@@ -64,6 +65,6 @@ export const Toaster = Object.assign(
         ...data,
         classNames: mergeSlots(skinClassNames, data.classNames),
       })) as typeof ToasterHeadless.promise,
-    dismiss: ToasterHeadless.dismiss,
+    dismiss: (...args: Parameters<typeof ToasterHeadless.dismiss>) => ToasterHeadless.dismiss(...args),
   },
 );

@@ -72,7 +72,7 @@ export interface ChatProps extends Omit<React.ComponentProps<"div">, "className"
     classNames?: ChatClassNames;
 }
 
-const LOADING_STATUSES = new Set(["queued", "in_progress", "incomplete"]);
+const LOADING_STATUSES = /* @__PURE__ */ new Set(["queued", "in_progress", "incomplete"]);
 
 function messageText(message: ChatMessage): string {
     if (typeof message.content === "string") return message.content;
@@ -157,7 +157,7 @@ function sameRowProps(prev: ChatRowProps, next: ChatRowProps): boolean {
     return ROW_CLASS_KEYS.every((key) => a[key] === b[key]);
 }
 
-const ChatRow = React.memo(function ChatRow({
+const ChatRow = /* @__PURE__ */ React.memo(function ChatRow({
     message,
     meta,
     mode,

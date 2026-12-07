@@ -1,6 +1,6 @@
 import { createCn } from "cn/config";
 
-const merge = createCn({
+const merge = /* @__PURE__ */ createCn({
   extend: {
     theme: {
       shadow: [
@@ -86,7 +86,7 @@ const merge = createCn({
   },
 });
 
-export function cn(...inputs: Parameters<typeof merge>) {
+export function /* @__PURE__ */ cn(...inputs: Parameters<typeof merge>) {
   let single: string | undefined;
   for (const input of inputs) {
     if (!input) continue;
@@ -127,7 +127,7 @@ export function mergeSlots<T extends object, O extends object = T>(
   const b = base as ClassMap;
   const o = override as ClassMap | undefined;
   for (const key of new Set([...Object.keys(b), ...Object.keys(o ?? {})])) {
-    const merged = cn(b[key], o?.[key]);
+    const merged = /* @__PURE__ */ cn(b[key], o?.[key]);
     if (merged) out[key] = merged;
   }
   return out as Record<keyof T | keyof O, string>;
@@ -161,12 +161,12 @@ export function mergeStateSlots<T extends object, O extends object = T>(
     const overrideClass = o?.[key];
     if (typeof baseClass === "function" || typeof overrideClass === "function") {
       out[key] = (state) =>
-        cn(
+        /* @__PURE__ */ cn(
           typeof baseClass === "function" ? baseClass(state) : baseClass,
           typeof overrideClass === "function" ? overrideClass(state) : overrideClass,
         );
     } else {
-      const merged = cn(baseClass, overrideClass);
+      const merged = /* @__PURE__ */ cn(baseClass, overrideClass);
       if (merged) out[key] = merged;
     }
   }

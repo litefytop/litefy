@@ -1,5 +1,5 @@
-import { Upload as UploadHeadless } from "@/ui";
-import type { UploadProps } from "@/ui";
+import { Upload as UploadHeadless } from "../components/upload";
+import type { UploadProps } from "../components/upload";
 import { cn, mergeSlots } from "../utils/cn";
 
 
@@ -10,14 +10,14 @@ const dropzoneBaseClasses =
 const dropzoneFaceClasses =
   "rounded-md border-frame border-border shadow-frame";
 
-const dropzoneClasses = cn(
+const dropzoneClasses = /* @__PURE__ */ cn(
   dropzoneBaseClasses,
   dropzoneFaceClasses,
   "cursor-pointer bg-background text-foreground focus-visible:focus-ring " +
   "[&:is(:hover,[data-dragging])]:bg-accent [&:is(:hover,[data-dragging])]:text-accent-foreground",
 );
 
-const dropzoneDisabledClasses = cn(
+const dropzoneDisabledClasses = /* @__PURE__ */ cn(
   dropzoneBaseClasses,
   dropzoneFaceClasses,
   "cursor-not-allowed bg-disabled text-disabled-foreground",
@@ -25,7 +25,7 @@ const dropzoneDisabledClasses = cn(
 
 const hiddenInputClasses =
   "absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]";
-const hiddenInputDisabledClasses = cn(hiddenInputClasses, "cursor-not-allowed");
+const hiddenInputDisabledClasses = /* @__PURE__ */ cn(hiddenInputClasses, "cursor-not-allowed");
 
 const labelClasses = "text-sm leading-5 control-label";
 
@@ -37,7 +37,7 @@ export function Upload({ className, classNames, disabled, ...props }: UploadProp
     <UploadHeadless
       {...props}
       disabled={disabled}
-      className={cn(rootClasses, className)}
+      className={/* @__PURE__ */ cn(rootClasses, className)}
       classNames={mergeSlots(
         {
           dropzone: disabled ? dropzoneDisabledClasses : dropzoneClasses,

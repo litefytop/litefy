@@ -9,7 +9,7 @@ interface ThemeState {
 const STORAGE_KEY = "theme-storage";
 const DEFAULT_THEME: ThemeMode = "light";
 let theme: ThemeMode = DEFAULT_THEME;
-const listeners = new Set<() => void>();
+const listeners = /* @__PURE__ */ new Set<() => void>();
 function loadFromStorage() {
     if (typeof window === "undefined")
         return;
@@ -45,7 +45,9 @@ function applyTheme() {
     root.classList.toggle("dark", mode === "dark");
     root.style.colorScheme = mode;
 }
-if (typeof window !== "undefined") {
+function initTheme() {
+    if (typeof window === "undefined")
+        return;
     loadFromStorage();
     applyTheme();
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
@@ -57,6 +59,8 @@ if (typeof window !== "undefined") {
     };
     mediaQuery.addEventListener("change", handleSystemChange);
 }
+
+/* @__PURE__ */ initTheme();
 function subscribe(onStoreChange: () => void) {
     listeners.add(onStoreChange);
     return () => listeners.delete(onStoreChange);

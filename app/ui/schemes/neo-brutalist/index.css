@@ -20,7 +20,7 @@
   --fill-warning: none;
   --fill-warning-hover: none;
   --swipe-action-w: 4rem;
-  --background: oklch(96% 0.014 85);
+  --background: oklch(98.5% 0 none); /* 日档中性白 ≈ #fafafa，暖纸 96% 偏暗（用户定 2026-12-07） */
   --foreground: #0a0a0a;
   --muted: oklch(89.7% 0.196 126.665);
   --muted-foreground: #0a0a0a;
@@ -41,9 +41,9 @@
      strong variant — the solid lane (bg-primary + text-primary-foreground)
      and the brand text / marker / stroke colour; the foreground pairs with
      the strong block. */
-  --primary: oklch(52.5% 0.223 3.958);
-  --primary-hover: oklch(40.8% 0.153 2.432);
-  --primary-foreground: #fafafa;
+  --primary: oklch(64.5% 0.246 16.439);
+  --primary-hover: oklch(71.2% 0.194 13.428);
+  --primary-foreground: #0a0a0a;
   --accent-foreground: #0a0a0a;
   --destructive-foreground: oklch(39.6% 0.141 25.723);
   --info-foreground: oklch(37.9% 0.146 265.522);
@@ -122,22 +122,27 @@
 .dark {
   color-scheme: dark;
 
-  /* Night board — canvas and ink reversed, muted and brand hues swapped, yellow hover lane fixed. */
-  --background: #0a0a0a;
+  /* Night board keeps the DAY identity palette — no hue inversion (user call
+     2026-12-07, replaces the rCmm dark-surface ruling): only background and
+     foreground trade lightness (warm near-black stone-900 canvas ≈ #1a1815,
+     paper-white text) and the border flips to paper so outlines survive on
+     the dark canvas. Muted stays lime-300, accent yellow-300, primary
+     rose-500 with ink foreground — the acid-green bar carries the pop against
+     the dark canvas, and primary blocks read at full daytime strength. */
+  --background: oklch(21.6% 0.006 56.043);
   --foreground: #fafafa;
-  --muted: oklch(52.5% 0.223 3.958);
-  --muted-foreground: #fafafa;
+  --muted: oklch(89.7% 0.196 126.665);
+  --muted-foreground: #0a0a0a;
   --disabled: oklch(26.9% 0 none); /* 禁用档固定中性灰 800 档 */
   --disabled-foreground: oklch(70.8% 0 none);
   --accent: oklch(90.5% 0.182 98.111);
   --border: #fafafa;
-  --primary: oklch(89.7% 0.196 126.665);
-  --primary-hover: oklch(76.8% 0.233 130.85);
+  --primary: oklch(64.5% 0.246 16.439);
+  --primary-hover: oklch(71.2% 0.194 13.428);
   --primary-foreground: #0a0a0a;
   --accent-foreground: #0a0a0a;
-  /* Night keeps the neon green strong block (the canvas flips, the brand
-     block does not fade to a tint) and answers the fill lane with a dark
-     green-tinted chip so bright text-primary stays readable. */
+  /* Night keeps a strong solid brand block on the dark canvas; the hover tier
+     lifts one family stop lighter so the ink foreground keeps clearing AA. */
   /* Night retargets the checked ring at the strong block (visible on the
      dark canvas), mirroring the day answer. */
   --shadow-checked: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);

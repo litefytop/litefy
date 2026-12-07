@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { ArrowLeft, Bell, ChevronRight } from "@/components/icons";
 import { HomeShell } from "@/components/docs-shell";
@@ -80,10 +80,17 @@ const LABELS = {
     signUp: "Sign up",
     activity: "Weekly activity",
     activityNote: "Five chart colours.",
-    team: "Team",
-    teamNote: "Avatars and identity.",
-    online: "8 online now",
     browse: "Browse components",
+    motion: {
+      tags: { hover: "Hover — colour swap", press: "Press — dim", focus: "Focus — visible ring" },
+      demos: { hover: "Hover me", press: "Press me", focus: "Focus me" },
+      notes: {
+        hover: "Background switches to the hover tier — timing and easing ride the motion-frame tokens.",
+        press: "Press dims the fill — the lane answers 0 translate; it continues from the current value and reverses mid-flight.",
+        focus: "Press Tab to see the 2px focus ring.",
+      },
+      timing: "Micro-feedback {sm} · Small {md} · Large {lg}",
+    },
   },
   zh: {
     title: "主题编辑器",
@@ -130,10 +137,17 @@ const LABELS = {
     signUp: "注册",
     activity: "每周活跃",
     activityNote: "五种图表配色。",
-    team: "团队",
-    teamNote: "头像与身份。",
-    online: "8 人当前在线",
     browse: "浏览组件",
+    motion: {
+      tags: { hover: "悬停换色", press: "按压压暗", focus: "聚焦环" },
+      demos: { hover: "悬停我", press: "按住我", focus: "聚焦我" },
+      notes: {
+        hover: "背景换 hover 档——时长与缓动随 motion-frame 令牌。",
+        press: "按压压暗——本车道位移档答 0，从当前值接续、可反向打断。",
+        focus: "按 Tab 查看 2px 焦点环。",
+      },
+      timing: "微反馈 {sm} · 小过渡 {md} · 大过渡 {lg}",
+    },
   },
 } as const;
 
@@ -141,12 +155,6 @@ const CHIPS = [
   { key: "primary", label: { zh: "进行中", en: "In progress" } },
   { key: "success", label: { zh: "已完成", en: "Completed" } },
   { key: "destructive", label: { zh: "已取消", en: "Cancelled" } },
-] as const;
-
-const AVATARS = [
-  { initials: "RD", face: "bg-primary text-primary-foreground" },
-  { initials: "AK", face: "bg-info text-info-foreground" },
-  { initials: "JM", face: "bg-success text-success-foreground" },
 ] as const;
 
 const SANS_OPTIONS = [
@@ -162,6 +170,43 @@ const MONO_OPTIONS = [
   { value: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace', label: "JetBrains Mono" },
   { value: 'ui-monospace, Consolas, "Courier New", monospace', label: "Consolas" },
 ];
+
+/* 动效演示砖：类串即教学内容，形同各车道 showcase 交互法则 demo（演示砖豁免静态展示律）。 */
+const MOTION_DEMOS = [
+  {
+    key: "hover",
+    code: "hover:bg-accent hover:text-accent-foreground motion-frame",
+    brick: "hover:bg-accent hover:text-accent-foreground",
+  },
+  { key: "press", code: "active:crush motion-frame", brick: "active:crush" },
+  { key: "focus", code: "focus-visible:focus-ring motion-frame", brick: "focus-visible:focus-ring" },
+] as const;
+
+/* 三档时长实读：微反馈 / 小过渡 / 大过渡 = --duration-sm/md/lg 的计算值。
+   减动效偏好下读回 0ms；随根元素 class 与覆盖层变化重读。 */
+function useSchemeDurations() {
+  const [durations, setDurations] = useState({ sm: "", md: "", lg: "" });
+  useEffect(() => {
+    const read = () => {
+      const cs = getComputedStyle(document.documentElement);
+      setDurations({
+        sm: cs.getPropertyValue("--duration-sm").trim(),
+        md: cs.getPropertyValue("--duration-md").trim(),
+        lg: cs.getPropertyValue("--duration-lg").trim(),
+      });
+    };
+    read();
+    const mode = new MutationObserver(read);
+    mode.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    const layer = new MutationObserver(read);
+    layer.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => {
+      mode.disconnect();
+      layer.disconnect();
+    };
+  }, []);
+  return durations;
+}
 
 export function appearanceMeta() {
   return ({ params }: { params: { lang?: string } }) => {
@@ -180,15 +225,17 @@ function PreviewCard({
   title,
   note,
   children,
+  className,
   Card,
 }: {
   title: string;
   note: string;
   children: React.ReactNode;
+  className?: string;
   Card: SiteSkin["Card"];
 }) {
   return (
-    <Card className="max-w-none" classNames={{ inner: "flex flex-col gap-4 p-4" }}>
+    <Card className={`max-w-none${className ? ` ${className}` : ""}`} classNames={{ inner: "flex flex-col gap-4 p-4" }}>
       <div className="flex flex-col gap-1">
         <h3 className="text-base font-semibold">{title}</h3>
         <span className="text-xs text-muted-foreground">{note}</span>
@@ -343,7 +390,6 @@ export function AppearanceView() {
   const lang = params.lang === "zh" ? "zh" : "en";
   const t = LABELS[lang];
   const {
-    Avatar,
     Badge,
     Button,
     Card,
@@ -370,6 +416,11 @@ export function AppearanceView() {
   ];
   const editingSlot = colorSlots.find((slot) => slot.key === editingColor) ?? null;
   const [copied, setCopied] = useState(false);
+  const durations = useSchemeDurations();
+  const timingLine = t.motion.timing
+    .replace("{sm}", durations.sm)
+    .replace("{md}", durations.md)
+    .replace("{lg}", durations.lg);
 
   const docsHref = `/${lang}/docs`;
   const goBack = () => {
@@ -409,7 +460,7 @@ export function AppearanceView() {
 
         <div className="grid items-start gap-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
           <Card
-            className="max-w-none lg:sticky lg:top-16 lg:max-h-[calc(100dvh_-_5rem)] lg:overflow-y-auto"
+            className="max-w-none"
             classNames={{ inner: "flex flex-col gap-6 p-3" }}
           >
             <section className="flex flex-col gap-3">
@@ -431,7 +482,11 @@ export function AppearanceView() {
               <h2 className="text-lg font-semibold">{t.shape}</h2>
               <div className="flex flex-col gap-2">
                 <h3 className="m-0 text-sm font-semibold text-foreground">{t.radius}</h3>
-                <div role="group" aria-label={t.radius} className="grid grid-cols-4 gap-2">
+                <div
+                  role="group"
+                  aria-label={t.radius}
+                  className="grid w-full max-w-[20rem] grid-cols-4 gap-1 rounded-md border-hair border-border p-1"
+                >
                   {RADIUS_PRESETS.map((preset) => {
                     const active = radius === preset.px;
                     return (
@@ -442,16 +497,21 @@ export function AppearanceView() {
                         aria-label={`${t.radius} ${preset[lang]}`}
                         onClick={() => tint.setRadius(`${preset.px}px`)}
                         className={cn(
-                          "flex flex-col items-center gap-1.5 rounded-sm border px-1 py-2 focus-visible:focus-ring",
-                          active ? "border-primary" : "border-border hover:bg-muted",
+                          "flex flex-col items-center gap-1 rounded-sm py-2 motion-frame focus-visible:focus-ring",
+                          active ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-muted hover:text-muted-foreground",
                         )}
                       >
                         <span
                           aria-hidden="true"
-                          className="size-10 border border-foreground bg-background"
-                          style={{ borderRadius: preset.px }}
+                          className="size-8 border-t-2 border-l-2 border-current"
+                          style={{ borderTopLeftRadius: preset.px }}
                         />
-                        <span className={cn("text-[11px]", active ? "text-primary" : "text-foreground")}>
+                        <span
+                          className={cn(
+                            "text-[11px]",
+                            active ? "text-primary-foreground" : "text-muted-foreground",
+                          )}
+                        >
                           {preset[lang]}
                         </span>
                       </button>
@@ -462,7 +522,11 @@ export function AppearanceView() {
 
               <div className="flex flex-col gap-2">
                 <h3 className="m-0 text-sm font-semibold text-foreground">{t.shadow}</h3>
-                <div role="group" aria-label={t.shadow} className="grid grid-cols-3 gap-2">
+                <div
+                  role="group"
+                  aria-label={t.shadow}
+                  className="grid w-full max-w-[20rem] grid-cols-3 gap-x-3 gap-y-6 py-1"
+                >
                   {SHADOW_SERIES.map((series) => {
                     const active = value.shadow.series === series;
                     return (
@@ -472,20 +536,14 @@ export function AppearanceView() {
                         aria-pressed={active}
                         onClick={() => tint.setShadowSeries(series)}
                         className={cn(
-                          "flex flex-col items-center gap-2 rounded-sm border px-1 py-2 focus-visible:focus-ring",
-                          active ? "border-primary" : "border-border hover:bg-muted",
+                          "flex h-9 items-center justify-center rounded-xs border-hair bg-background text-[11px] motion-frame focus-visible:focus-ring",
+                          active
+                            ? "border-primary font-medium text-primary"
+                            : "border-border text-muted-foreground hover:border-foreground hover:text-foreground",
                         )}
+                        style={{ boxShadow: shadowSeriesCss(series) }}
                       >
-                        <span
-                          aria-hidden="true"
-                          className="size-10 bg-muted"
-                          style={{ boxShadow: shadowSeriesCss(series) }}
-                        />
-                        <span
-                          className={cn("text-[11px]", active ? "text-primary" : "text-foreground")}
-                        >
-                          {t.series[series]}
-                        </span>
+                        {t.series[series]}
                       </button>
                     );
                   })}
@@ -581,37 +639,32 @@ export function AppearanceView() {
                 </div>
               </PreviewCard>
 
-              <PreviewCard title={t.team} note={t.teamNote} Card={Card}>
-                <div className="flex flex-wrap items-center gap-3">
-                  <div className="flex -space-x-2">
-                    {AVATARS.map((avatar) => (
-                      <Avatar
-                        key={avatar.initials}
-                        className="size-9"
-                        fallback={
-                          <span
-                            className={cn(
-                              "flex size-full items-center justify-center text-xs font-strong",
-                              avatar.face,
-                            )}
-                          >
-                            {avatar.initials}
-                          </span>
-                        }
-                      />
-                    ))}
-                    <Avatar
-                      className="size-9"
-                      fallback={
-                        <span className="flex size-full items-center justify-center bg-muted text-xs font-strong text-muted-foreground">
-                          +5
-                        </span>
-                      }
-                    />
+              {MOTION_DEMOS.map((demo) => (
+                <PreviewCard
+                  key={demo.key}
+                  title={t.motion.tags[demo.key]}
+                  note={t.motion.notes[demo.key]}
+                  Card={Card}
+                >
+                  <code className="font-mono text-xs text-muted-foreground">{demo.code}</code>
+                  <div className="flex justify-center rounded-sm bg-muted px-4 py-4">
+                    <button
+                      type="button"
+                      className={cn(
+                        "cursor-pointer rounded-xs border-hair border-border bg-background px-4 py-2 text-sm font-semibold text-foreground motion-frame focus-visible:focus-ring",
+                        demo.brick,
+                      )}
+                    >
+                      {t.motion.demos[demo.key]}
+                    </button>
                   </div>
-                  <span className="text-sm text-muted-foreground">{t.online}</span>
-                </div>
-              </PreviewCard>
+                  {demo.key === "focus" && (
+                    <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                      {timingLine}
+                    </span>
+                  )}
+                </PreviewCard>
+              ))}
             </div>
 
             <div className="border-t-hair px-4 py-3 text-center">

@@ -4,8 +4,10 @@ import * as React from "react";
 import { Link, useLocation, useNavigate, useNavigation } from "react-router";
 import { Palette, SwatchBook } from "@/components/icons";
 import { getSchemeDurationMs } from "@/ui/utils/scheme-duration";
-import { useMotionPreference, useTheme } from "@/ui/utils";
-import type { MotionMode, ThemeMode } from "@/ui/utils";
+import { useMotionPreference } from "../ui/utils/use-motion-preference";
+import { useTheme } from "../ui/utils/use-theme";
+import type { MotionMode } from "../ui/utils/use-motion-preference";
+import type { ThemeMode } from "../ui/utils/use-theme";
 import { StyleSwitchOverlay } from "./style-switch-overlay";
 import { StyleSwatch } from "./style-swatch";
 import { useSiteSkin } from "./site-skin";
@@ -36,6 +38,10 @@ const LABELS = {
     motions: { system: "自动", full: "开启", reduce: "关闭" } satisfies Record<MotionMode, string>,
   },
 } as const;
+
+/* The custom slot has no showcase of its own — on a showcase page its entry
+   is disabled instead of bouncing the visitor home. */
+const SHOWCASE_PATH = /\/(?:en|zh)\/showcase\//u;
 type Lang = keyof typeof LABELS;
 
 const STYLESHEET_TIMEOUT = 2000;
@@ -131,6 +137,7 @@ export function AppearancePanel({
   const { theme, setTheme } = useTheme();
   const motion = useMotionPreference();
   const current = findStyleTemplateByPath(pathname);
+  const customLocked = SHOWCASE_PATH.test(pathname);
   const currentIndex = Math.max(
     0,
     STYLE_TEMPLATES.findIndex((template) => template.slug === current.slug),
@@ -210,6 +217,7 @@ export function AppearancePanel({
               highlightIndex={highlight}
               onHighlightChange={setHighlight}
               onSelect={(template) => switchStyle(template)}
+              isItemDisabled={(template) => customLocked && template.editable}
               className="max-h-56"
               renderItem={(template) => {
                 const isCurrent = template.slug === current.slug;

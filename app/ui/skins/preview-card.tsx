@@ -1,5 +1,6 @@
-﻿import { PreviewCard as PreviewCardHeadless } from "@/ui";
-import type { ImageClassNames, PreviewCardProps } from "@/ui";
+import { PreviewCard as PreviewCardHeadless } from "../components/preview-card";
+import type { ImageClassNames } from "../components/image";
+import type { PreviewCardProps } from "../components/preview-card";
 import { cn, mergeSlots } from "../utils/cn";
 import { cardClasses } from "./card";
 import { imagePartClasses } from "./image";
@@ -11,7 +12,7 @@ const contentSizeClasses = {
   xl: "max-w-[32rem]",
 };
 
-const rootClasses = cn(
+const rootClasses = /* @__PURE__ */ cn(
   cardClasses,
   "p-0 data-[floating=true]:w-72 data-[floating=true]:max-w-[min(20rem,calc(100vw_-_1rem))]",
 );
@@ -20,7 +21,7 @@ const triggerClasses =
   "no-underline underline-offset-4 hover:underline";
 
 const imageClasses: ImageClassNames = {
-  root: cn(imagePartClasses.root, "h-40 border-hair shadow-surface"),
+  root: /* @__PURE__ */ cn(imagePartClasses.root, "h-40 border-hair shadow-surface"),
   view: "h-full w-full object-cover",
 };
 
@@ -35,7 +36,7 @@ export function PreviewCard({ size = "md", className, classNames, ...props }: Pr
   return (
     <PreviewCardHeadless
       {...props}
-      className={cn(rootClasses, contentSizeClasses[size], className, rootOverride)}
+      className={/* @__PURE__ */ cn(rootClasses, contentSizeClasses[size], className, rootOverride)}
       classNames={{
         ...mergeSlots(
           {

@@ -4,10 +4,19 @@ import { ButtonRoot } from "./button";
 import { ChevronDown } from "./icons";
 import { PopoverContent, usePopoverTrigger } from "./popover";
 import type { FloatingPlacement } from "../utils/floating-position";
-const GAP = "0.25rem";
+/* Button-group semantics: cells connect edge to edge (no gap); dividers and
+   the frame are consumer answers. Height lives in the skin (44px cells). */
+const GAP = "0rem";
 const ROOT_STYLE: React.CSSProperties = {
     display: "flex",
     alignItems: "center",
+    minWidth: 0,
+    gap: GAP,
+};
+const ROOT_VERTICAL_STYLE: React.CSSProperties = {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "stretch",
     minWidth: 0,
     gap: GAP,
 };
@@ -22,6 +31,9 @@ export interface NavBarProps<T> extends Omit<React.ComponentProps<"nav">, "child
     renderItem: (item: T, index: number) => React.ReactNode;
     getKey?: (item: T, index: number) => React.Key;
     more?: React.ReactNode;
+    /** Row (horizontal, default) or stack (vertical). Only the row collapses
+        overflowing items into the more panel; the stack renders every item. */
+    orientation?: "horizontal" | "vertical";
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
     closeOnSelect?: boolean;
@@ -44,7 +56,7 @@ export interface NavBarProps<T> extends Omit<React.ComponentProps<"nav">, "child
         panel?: React.CSSProperties;
     };
 }
-export function NavBar<T>({ items, renderItem, getKey, more = "more", open, onOpenChange, closeOnSelect = true, placement, className, style, classNames, styles, ref, ...props }: NavBarProps<T>) {
+export function NavBar<T>({ items, renderItem, getKey, more = "more", orientation = "horizontal", open, onOpenChange, closeOnSelect = true, placement, className, style, classNames, styles, ref, ...props }: NavBarProps<T>) {
     const [uncontrolledOpen, setUncontrolledOpen] = React.useState(false);
     const isControlled = open !== undefined;
     const handleOpenChange = React.useCallback((next: boolean) => {
@@ -73,7 +85,10 @@ export function NavBar<T>({ items, renderItem, getKey, more = "more", open, onOp
     };
     const [visibleCount, setVisibleCount] = React.useState(items.length);
     const shown = Math.min(visibleCount, items.length);
+    const verticalRef = React.useRef(orientation);
     const measure = React.useCallback(() => {
+        if (verticalRef.current === "vertical")
+            return;
         const root = rootRef.current;
         const trigger = moreRef.current;
         if (!root || !trigger)
@@ -83,6 +98,11 @@ export function NavBar<T>({ items, renderItem, getKey, more = "more", open, onOp
             return;
         row.forEach((node) => { node.style.display = ""; });
         trigger.style.display = "";
+        // Stretch the root inline for one read so the available width is the row's
+        // allotted space even when the root hugs its content (fit-content styles),
+        // then restore; hiding happens before paint (layout effect / ResizeObserver).
+        const previousWidth = root.style.width;
+        root.style.width = "100%";
         const computed = getComputedStyle(root);
         const gap = computed.columnGap === "normal" ? 0 : Number.parseFloat(computed.columnGap) || 0;
         const available = root.clientWidth - (Number.parseFloat(computed.paddingLeft) || 0) - (Number.parseFloat(computed.paddingRight) || 0);
@@ -99,11 +119,15 @@ export function NavBar<T>({ items, renderItem, getKey, more = "more", open, onOp
                 count = index + 1;
             }
         }
+        root.style.width = previousWidth;
         row.forEach((node, index) => { node.style.display = index < count ? "" : "none"; });
         trigger.style.display = count < row.length ? "" : "none";
         setVisibleCount((previous) => previous === count ? previous : count);
     }, []);
-    React.useLayoutEffect(() => { measure(); });
+    React.useLayoutEffect(() => {
+        verticalRef.current = orientation;
+        measure();
+    });
     React.useEffect(() => {
         const root = rootRef.current;
         if (!root)
@@ -120,7 +144,7 @@ export function NavBar<T>({ items, renderItem, getKey, more = "more", open, onOp
     const renderPanelItem = (item: T, index: number) => (<div key={String(getKey?.(item, index) ?? index)} onClick={handleSelect} className={classNames?.panelItem} style={{ ...PANEL_ITEM_STYLE, ...styles?.panelItem }}>
       {renderItem(item, index)}
     </div>);
-    return (<nav {...props} {...overflow} ref={setRootRef} className={[classNames?.root, className].filter(Boolean).join(" ")} style={{ ...ROOT_STYLE, ...styles?.root, ...style }}>
+    return (<nav {...props} {...overflow} data-orientation={orientation} ref={setRootRef} className={[classNames?.root, className].filter(Boolean).join(" ")} style={{ ...(orientation === "vertical" ? ROOT_VERTICAL_STYLE : ROOT_STYLE), ...styles?.root, ...style }}>
       {items.map((item, index) => renderRow(item, index))}
       <ButtonRoot ref={moreRef} {...triggerProps} type="button" aria-haspopup={undefined} aria-controls={panelId} data-open={panelOpen || undefined} className={classNames?.more} style={{ ...MORE_STYLE, ...styles?.more, display: shown < items.length ? undefined : "none" }}>{moreContent}</ButtonRoot>
       <PopoverContent {...contentProps} id={panelId} open={panelOpen} onOpenChange={handleOpenChange} anchorName={anchorName} placement={{ side: "bottom", align: "end", gap: 8, ...placement }} className={classNames?.panel} style={{ ...PANEL_STYLE, display: panelOpen ? "flex" : "none", ...styles?.panel }}>

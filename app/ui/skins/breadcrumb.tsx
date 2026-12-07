@@ -1,5 +1,5 @@
-﻿import { Breadcrumb as BreadcrumbHeadless } from "@/ui";
-import type { BreadcrumbProps } from "@/ui";
+﻿import { Breadcrumb as BreadcrumbHeadless } from "../components/breadcrumb";
+import type { BreadcrumbProps } from "../components/breadcrumb";
 import { cn, mergeSlots } from "../utils/cn";
 
 
@@ -33,7 +33,7 @@ export function Breadcrumb({ className, classNames, ...props }: BreadcrumbProps)
   return (
     <BreadcrumbHeadless
       {...props}
-      className={cn(rootClasses, className)}
+      className={/* @__PURE__ */ cn(rootClasses, className)}
       classNames={mergeSlots(partClasses, classNames)}
     />
   );

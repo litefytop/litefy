@@ -1,5 +1,5 @@
-﻿import { Chart as ChartHeadless } from "@/ui";
-import type { ChartProps } from "@/ui";
+﻿import { Chart as ChartHeadless } from "../components/chart";
+import type { ChartProps } from "../components/chart";
 import { cn, mergeSlots } from "../utils/cn";
 import { chartLegendClasses, chartLegendPartClasses } from "./chart-legend";
 
@@ -10,8 +10,7 @@ const toolbarClasses = "flex items-center justify-end gap-1 mb-1";
 
 const toolbarButtonClasses =
   "flex h-7 w-7 items-center justify-center rounded-md border border-border text-foreground " +
-  "cursor-pointer hover:bg-accent aria-pressed:bg-primary aria-pressed:text-primary-foreground " +
-  "aria-pressed:hover:bg-primary-hover";
+  "cursor-pointer not-aria-pressed:hover:bg-accent aria-pressed:bg-primary aria-pressed:text-primary-foreground";
 
 const bodyClasses = "relative mt-2 mb-2";
 
@@ -50,7 +49,7 @@ export function Chart({
     <ChartHeadless
       {...props}
       disableToolbar={disableToolbar}
-      className={cn(rootClasses, framed && framedClasses, className)}
+      className={/* @__PURE__ */ cn(rootClasses, framed && framedClasses, className)}
       classNames={{
         ...mergeSlots(
           {

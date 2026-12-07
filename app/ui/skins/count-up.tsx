@@ -1,5 +1,5 @@
-﻿import { CountUp as CountUpHeadless } from "@/ui";
-import type { CountUpProps } from "@/ui";
+﻿import { CountUp as CountUpHeadless } from "../components/count-up";
+import type { CountUpProps } from "../components/count-up";
 import { cn, mergeSlots } from "../utils/cn";
 
 const rootClasses = "relative tabular-nums";
@@ -14,7 +14,7 @@ export function CountUp({ className, classNames, ...props }: CountUpProps) {
   return (
     <CountUpHeadless
       {...props}
-      className={cn(rootClasses, className)}
+      className={/* @__PURE__ */ cn(rootClasses, className)}
       classNames={mergeSlots(skinClassNames, classNames)}
     />
   );

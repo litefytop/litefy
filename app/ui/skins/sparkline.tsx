@@ -1,5 +1,5 @@
-﻿import { Sparkline as SparklineHeadless } from "@/ui";
-import type { SparklineProps } from "@/ui";
+﻿import { Sparkline as SparklineHeadless } from "../components/sparkline";
+import type { SparklineProps } from "../components/sparkline";
 import { cn, mergeSlots } from "../utils/cn";
 
 
@@ -13,7 +13,7 @@ export function Sparkline({ className, classNames, ...props }: SparklineProps) {
   return (
     <SparklineHeadless
       {...props}
-      className={cn(rootClasses, className)}
+      className={/* @__PURE__ */ cn(rootClasses, className)}
       classNames={mergeSlots({ bar: barClasses, area: areaClasses, line: lineClasses }, classNames)}
     />
   );

@@ -1,5 +1,5 @@
-﻿import { ThoughtLine as ThoughtLineHeadless } from "@/ui";
-import type { ThoughtLineProps } from "@/ui";
+import { ThoughtLine as ThoughtLineHeadless } from "../components/thought-line";
+import type { ThoughtLineProps } from "../components/thought-line";
 import { cn, mergeSlots } from "../utils/cn";
 import { latticeLoaderClasses, latticeLoaderRootClasses } from "./lattice-loader";
 
@@ -19,7 +19,7 @@ const labelIdleClasses =
   "group-data-[working=false]/thought:pointer-events-none group-data-[working=false]/thought:opacity-0 " +
   "group-data-[working=false]/thought:blur-xs";
 
-const labelClasses = cn(
+const labelClasses = /* @__PURE__ */ cn(
   "col-start-1 row-start-1 block min-w-0 whitespace-nowrap transition-[opacity,filter] duration-sm",
   "motion-safe:group-data-[working=true]/thought:animate-pulse",
   labelIdleClasses,
@@ -32,7 +32,7 @@ const doneShowClasses =
   "group-data-[working=false]/thought:pointer-events-auto group-data-[working=false]/thought:opacity-100 " +
   "group-data-[working=true]/thought:blur-xs";
 
-const doneClasses = cn(doneBaseClasses, doneShowClasses);
+const doneClasses = /* @__PURE__ */ cn(doneBaseClasses, doneShowClasses);
 
 const timerClasses = "col-start-2 row-start-1 shrink-0 font-mono text-xs leading-4 text-foreground tabular-nums";
 
@@ -59,7 +59,7 @@ const skinClassNames = {
   glyph: glyphClasses,
   body: bodyClasses,
   label: labelClasses,
-  lattice: cn(latticeLoaderRootClasses, "shrink-0"),
+  lattice: /* @__PURE__ */ cn(latticeLoaderRootClasses, "shrink-0"),
   timer: timerClasses,
   chevron: chevronClasses,
   steps: stepsClasses,
@@ -72,7 +72,7 @@ export function ThoughtLine({ className, classNames, latticeClassNames, renderLa
   return (
     <ThoughtLineHeadless
       {...props}
-      className={cn(rootClasses, className)}
+      className={/* @__PURE__ */ cn(rootClasses, className)}
       renderLabel={
         renderLabel ??
         ((text, working) => (working ? text : <span className={doneClasses}>{text}</span>))

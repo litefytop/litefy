@@ -13,7 +13,7 @@ interface FloatingTocContextValue {
     panelId: string;
     mode: "click" | "hover";
 }
-const FloatingTocContext = React.createContext<FloatingTocContextValue | null>(null);
+const FloatingTocContext = /* @__PURE__ */ React.createContext<FloatingTocContextValue | null>(null);
 function useFloatingTocContext(): FloatingTocContextValue {
     const ctx = React.useContext(FloatingTocContext);
     if (!ctx)

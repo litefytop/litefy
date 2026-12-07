@@ -107,8 +107,8 @@ class ToastObserver {
     };
     getToasts = () => this.toasts;
 }
-const toastObserver = new ToastObserver();
-const dismissHandlers = new Map<string | number, () => void>();
+const toastObserver = /* @__PURE__ */ new ToastObserver();
+const dismissHandlers = /* @__PURE__ */ new Map<string | number, () => void>();
 const removeWithExit = (id: string | number) => {
     const handler = dismissHandlers.get(String(id));
     if (handler) {
@@ -214,7 +214,7 @@ export interface ToastContainerProps extends Omit<React.ComponentProps<"div">, "
     className?: string;
 }
 let hostOwnerId: symbol | null = null;
-const hostListeners = new Set<() => void>();
+const hostListeners = /* @__PURE__ */ new Set<() => void>();
 function claimHost(id: symbol) {
     if (hostOwnerId === null) {
         hostOwnerId = id;
@@ -309,11 +309,11 @@ function ToastContainer({ visibleToasts = 3, className, ...props }: ToastContain
     </section>);
 }
 type ToastMethod = (options: ToastItemProps) => string | number;
-const toastMethods = Object.fromEntries((["success", "error", "warning", "info"] as ToastType[]).map((type) => [
+const toastMethods = /* @__PURE__ */ Object.fromEntries((["success", "error", "warning", "info"] as ToastType[]).map((type) => [
     type,
     (options: ToastItemProps) => toastObserver.addToast({ ...options, type }),
 ])) as Record<ToastType, ToastMethod>;
-const Toaster = Object.assign(ToastContainer, toastMethods, {
+const Toaster = /* @__PURE__ */ Object.assign(ToastContainer, toastMethods, {
     dismiss: (id?: string | number) => {
         if (id !== undefined) {
             removeWithExit(id);

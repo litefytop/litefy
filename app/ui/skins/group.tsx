@@ -1,5 +1,5 @@
-﻿import { Group as GroupHeadless } from "@/ui";
-import type { GroupProps } from "@/ui";
+﻿import { Group as GroupHeadless } from "../components/group";
+import type { GroupProps } from "../components/group";
 import { cn } from "../utils/cn";
 
 
@@ -12,7 +12,7 @@ const rootClasses =
 
 export function Group({ className, children, ...props }: GroupProps) {
   return (
-    <GroupHeadless {...props} className={cn(rootClasses, className)}>
+    <GroupHeadless {...props} className={/* @__PURE__ */ cn(rootClasses, className)}>
       {children}
     </GroupHeadless>
   );

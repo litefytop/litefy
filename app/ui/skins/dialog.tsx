@@ -1,5 +1,5 @@
-﻿import type { DialogCommandOptions, DialogProps } from "@/ui";
-import { Dialog as DialogHeadless, dialog as dialogHeadless } from "@/ui";
+import type { DialogCommandOptions, DialogProps } from "../components/dialog";
+import { Dialog as DialogHeadless, dialog as dialogHeadless } from "../components/dialog";
 import { cn, mergeSlots } from "../utils/cn";
 import { buttonInlineClasses } from "./button";
 
@@ -10,7 +10,7 @@ const rootClasses =
 const stageClasses =
   "pointer-events-none grid min-h-[calc(100dvh+1px)] w-full grid-cols-[minmax(0,1fr)] place-items-center";
 
-const contentClasses = cn(
+const contentClasses = /* @__PURE__ */ cn(
   "pointer-events-auto relative w-full my-4 max-w-[min(28rem,calc(100%_-_--spacing(8)))]",
   "rounded-xl border-frame border-border bg-popover p-4 text-popover-foreground text-base leading-body shadow-elevated",
 );
@@ -20,7 +20,7 @@ const headerClasses = "mb-3 flex items-center justify-between gap-x-3";
 const titleClasses =
   "m-0 mr-auto min-w-0 truncate text-h3 leading-head font-strong tracking-normal case-label";
 
-const closeClasses = cn(
+const closeClasses = /* @__PURE__ */ cn(
   buttonInlineClasses,
   "h-control gap-x-2 text-nowrap cursor-pointer text-foreground px-2 hover:no-underline focus-visible:focus-ring",
   "data-[inline=true]:static data-[inline=true]:shrink-0",
@@ -28,10 +28,10 @@ const closeClasses = cn(
 
 const closeIconClasses = "size-4";
 
-const closeKeyClasses = "kbd bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground";
+const closeKeyClasses = "kbd bg-muted text-muted-foreground";
 
 
-const titleIconClasses = cn(
+const titleIconClasses = /* @__PURE__ */ cn(
   "inline-flex items-center gap-x-2 [&_svg]:size-4 [&_svg]:shrink-0",
   "data-[status^=s]:text-success-independent " +
   "data-[status^=e]:text-destructive-independent " +
@@ -56,7 +56,7 @@ export const dialogPartClasses = skinClassNames;
 
 export function Dialog({ className, classNames, ...props }: DialogProps) {
   const { root: rootOverride, ...slots } = classNames ?? {};
-  return <DialogHeadless {...props} className={cn(rootClasses, rootOverride, className)} classNames={mergeSlots(skinClassNames, slots)} />;
+  return <DialogHeadless {...props} className={/* @__PURE__ */ cn(rootClasses, rootOverride, className)} classNames={mergeSlots(skinClassNames, slots)} />;
 }
 
 type CommandOptions = Omit<DialogCommandOptions, "type">;

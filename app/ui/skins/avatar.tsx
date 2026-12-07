@@ -1,5 +1,5 @@
-import { Avatar as AvatarHeadless } from "@/ui";
-import type { AvatarProps } from "@/ui";
+import { Avatar as AvatarHeadless } from "../components/avatar";
+import type { AvatarProps } from "../components/avatar";
 import { cn, mergeSlots } from "../utils/cn";
 
 const rootClasses =
@@ -18,7 +18,7 @@ export function Avatar({ className, classNames, skeleton, fallback, ...props }: 
   return (
     <AvatarHeadless
       {...props}
-      className={cn(rootClasses, className)}
+      className={/* @__PURE__ */ cn(rootClasses, className)}
       classNames={mergeSlots({ image: imageClasses }, classNames)}
       skeleton={skeleton ?? <span className={skeletonDefaultClasses} />}
       fallback={

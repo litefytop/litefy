@@ -1,5 +1,5 @@
-import { AnimatedContent as AnimatedContentHeadless } from "@/ui";
-import type { AnimatedContentProps } from "@/ui";
+import { AnimatedContent as AnimatedContentHeadless } from "../components/animated-content";
+import type { AnimatedContentProps } from "../components/animated-content";
 import { cn } from "../utils/cn";
 
 const outBaseClasses =
@@ -27,7 +27,7 @@ export function AnimatedContent({ direction = "up", className, ...props }: Anima
     <AnimatedContentHeadless
       {...props}
       direction={direction}
-      className={cn(outBaseClasses, directionClasses[direction], className)}
+      className={/* @__PURE__ */ cn(outBaseClasses, directionClasses[direction], className)}
     />
   );
 }

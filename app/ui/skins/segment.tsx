@@ -1,5 +1,5 @@
-import { SegmentGroup as SegmentGroupHeadless } from "@/ui";
-import type { SegmentGroupProps } from "@/ui";
+import { SegmentGroup as SegmentGroupHeadless } from "../components/segment";
+import type { SegmentGroupProps } from "../components/segment";
 import { buttonLayoutClasses } from "./button";
 import { cn } from "../utils/cn";
 
@@ -10,14 +10,14 @@ export type SegmentGroupVariant = "borderless" | "bordered";
 const segmentLayoutClasses =
   "inline-flex min-h-control min-w-0 select-none items-center justify-center gap-x-2 " +
   "text-nowrap rounded-sm px-3";
-const segmentClasses = cn(
+const segmentClasses = /* @__PURE__ */ cn(
   segmentLayoutClasses,
   "cursor-pointer",
   "control-text text-foreground motion-frame",
   "aria-checked:bg-primary aria-checked:text-primary-foreground",
 );
 
-const segmentDisabledClasses = cn(
+const segmentDisabledClasses = /* @__PURE__ */ cn(
   segmentLayoutClasses,
   "cursor-not-allowed text-disabled-foreground",
 );
@@ -30,16 +30,14 @@ const borderedShellClasses =
 
 const borderedCheckedBoxClasses =
   "aria-checked:border-control aria-checked:bg-primary aria-checked:text-primary-foreground aria-checked:shadow-frame";
-const borderedCheckedHoverClasses = "aria-checked:hover:bg-primary-hover";
 
-const borderedItemClasses = cn(
+const borderedItemClasses = /* @__PURE__ */ cn(
   buttonLayoutClasses,
-  "h-control cursor-pointer px-2 motion-frame hover:underline focus-visible:focus-ring rounded-sm",
+  "h-control cursor-pointer px-2 motion-frame not-aria-checked:hover:underline focus-visible:focus-ring rounded-sm",
   borderedCheckedBoxClasses,
-  borderedCheckedHoverClasses,
 );
 
-const borderedItemDisabledClasses = cn(
+const borderedItemDisabledClasses = /* @__PURE__ */ cn(
   buttonLayoutClasses,
   "h-control cursor-not-allowed px-2 text-disabled-foreground motion-frame rounded-sm",
 );
@@ -56,7 +54,7 @@ function withDisabledOptions(
 ) {
   return options.map((option) => ({
     ...option,
-    className: cn(
+    className: /* @__PURE__ */ cn(
       disabled || option.disabled ? disabledClasses : normalClasses,
       itemClassName,
       option.className,
@@ -73,7 +71,7 @@ export function SegmentGroup({ variant = "bordered", className, itemClassName, .
     return (
       <SegmentGroupHeadless
         {...props}
-        className={cn(borderlessGroupClasses, className)}
+        className={/* @__PURE__ */ cn(borderlessGroupClasses, className)}
         options={withDisabledOptions(props.options, props.disabled, segmentVariants, segmentDisabledClasses, itemClassName)}
       />
     );
@@ -81,7 +79,7 @@ export function SegmentGroup({ variant = "bordered", className, itemClassName, .
   return (
     <SegmentGroupHeadless
       {...props}
-      className={cn(borderedShellClasses, className)}
+      className={/* @__PURE__ */ cn(borderedShellClasses, className)}
       options={withDisabledOptions(props.options, props.disabled, borderedItemClasses, borderedItemDisabledClasses, itemClassName)}
     />
   );

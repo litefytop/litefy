@@ -50,7 +50,7 @@ Works controlled or uncontrolled; the visible month and the panel open state are
 | `mode` | `"single" \| "range"` | Single date or range mode, defaults to `"single"` |
 | `value` | `Date \| null \| DateRange` | Controlled value — `Date \| null` in single mode, `{ start: Date \| null; end: Date \| null }` in range mode |
 | `defaultValue` | `Date \| null \| DateRange` | Initial value (uncontrolled) |
-| `onValueChange` | `(value: Date \| null \| DateRange) => void` | Called with a `Date` when a single date commits, a `DateRange` when a range completes, and the empty value when cleared |
+| `onValueChange` | `(value: Date \| null \| DateRange) => void` | Called with a `Date` when a single date commits, a `DateRange` when a range completes; when cleared, single mode calls back `null` and range mode calls back `{ start: null, end: null }` |
 | `placeholder` | `string` | Placeholder text, defaults to `"Select a date"` (single) / `"Select a date range"` (range) |
 | `separator` | `string` | Separator text between both ends in range mode, defaults to `–` |
 | `clearText` | `string` | Accessible name of the built-in close icon button in range mode, defaults to `Clear` |
@@ -74,9 +74,7 @@ Calendar's optional `range` / `weekdayLabels` / `monthLabels` / `onHoverDateChan
 
 The popover keeps `popover="manual"` and renders in the top layer, so it survives `overflow-hidden` table header cells.
 
-The panel is pinned to the seven-cell grid width (`7 × --width-control`; cells stay 44×44 across views); the popover hugs the panel's natural width and never compresses to a narrow trigger; only a very narrow viewport caps it with the viewport gutter and horizontal scrolling.
-
-The panel height is constant too: the days view always renders six week rows, and the month/year views stretch to the same height with taller rows — switching views never resizes the popover or triggers a reposition.
+The panel is pinned to the seven-cell grid width (`7 × --width-control`; cells stay 44×44 across views); the popover hugs the panel's natural width and never compresses to a narrow trigger; only a very narrow viewport caps it with the viewport gutter and horizontal scrolling. The panel height is constant too: the days view always renders six week rows, the month/year views stretch to the same height with taller rows, and switching views never resizes the popover or triggers a reposition.
 
 ## Keyboard Interactions
 

@@ -116,7 +116,7 @@ function distribute(count: number, columns: number, heights: number[], gap: numb
     }
     return cols;
 }
-const MasonryDepthContext = React.createContext(0);
+const MasonryDepthContext = /* @__PURE__ */ React.createContext(0);
 let warnedNested = false;
 const ROOT_STYLE: React.CSSProperties = {
     display: "flex",

@@ -1,5 +1,5 @@
-import { Steps as StepsHeadless } from "@/ui";
-import type { StepsClassNames, StepsOrientation, StepsProps } from "@/ui";
+import { Steps as StepsHeadless } from "../components/steps";
+import type { StepsClassNames, StepsOrientation, StepsProps } from "../components/steps";
 import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
 
 const rootHorizontalClasses = "m-0 list-none p-0 flex w-full min-w-0 items-start text-foreground";
@@ -12,14 +12,14 @@ export function stepsRootClasses(orientation: StepsOrientation = "horizontal") {
 const markerLayoutClasses =
   "relative z-1 grid size-6 shrink-0 place-items-center rounded-pill " +
   "border-frame text-xs/4 font-strong [&>svg]:size-3.5";
-const markerClasses = cn(
+const markerClasses = /* @__PURE__ */ cn(
   markerLayoutClasses,
   "bg-primary text-primary-foreground cursor-pointer",
   "hover:bg-primary-hover thumb-hit",
   "upcoming:bg-transparent upcoming:text-inherit upcoming:hover:bg-accent",
 );
 
-const markerDisabledClasses = cn(
+const markerDisabledClasses = /* @__PURE__ */ cn(
   markerLayoutClasses,
   "cursor-not-allowed bg-disabled text-disabled-foreground shadow-frame-disabled",
 );
@@ -37,8 +37,8 @@ const connectorVerticalClasses =
 
 const titleBaseClasses =
   "control-label data-[state=upcoming]:text-foreground data-[clickable=true]:cursor-pointer";
-const titleHorizontalClasses = cn(titleBaseClasses, "text-xs leading-none text-center");
-const titleVerticalClasses = cn(titleBaseClasses, "text-start text-sm leading-none");
+const titleHorizontalClasses = /* @__PURE__ */ cn(titleBaseClasses, "text-xs leading-none text-center");
+const titleVerticalClasses = /* @__PURE__ */ cn(titleBaseClasses, "text-start text-sm leading-none");
 const titleDisabledHorizontalClasses = "control-label cursor-not-allowed text-xs leading-none text-center text-disabled-foreground";
 const titleDisabledVerticalClasses = "control-label cursor-not-allowed text-start text-sm leading-none text-disabled-foreground";
 
@@ -50,8 +50,8 @@ const titleClassesByState = (
   : vertical ? titleVerticalClasses : titleHorizontalClasses;
 
 const descriptionBaseClasses = "font-field text-foreground";
-const descriptionHorizontalClasses = cn(descriptionBaseClasses, "text-xs leading-none text-center");
-const descriptionVerticalClasses = cn(descriptionBaseClasses, "text-xs leading-4");
+const descriptionHorizontalClasses = /* @__PURE__ */ cn(descriptionBaseClasses, "text-xs leading-none text-center");
+const descriptionVerticalClasses = /* @__PURE__ */ cn(descriptionBaseClasses, "text-xs leading-4");
 
 const itemHorizontalClasses = "m-0 relative flex flex-1 flex-col items-center gap-x-1.5";
 const itemVerticalClasses = "m-0 relative flex flex-1 gap-x-3";
@@ -86,7 +86,7 @@ export function Steps({
     <StepsHeadless
       {...props}
       orientation={orientation}
-      className={cn(stepsRootClasses(orientation), className)}
+      className={/* @__PURE__ */ cn(stepsRootClasses(orientation), className)}
       classNames={mergeStateSlots(stepsPartClasses(orientation), classNames)}
     />
   );

@@ -1,6 +1,6 @@
 ---
 title: Meter
-description: A read-only gauge styled after the native meter element — a continuous `border` contrast-line track with a single indicator bar, banding via low / high / optimum, and an end vertical line marking the value position
+description: A read-only gauge styled after the native meter element — a continuous `muted` track with a single indicator bar, banding via low / high / optimum, and an end vertical line marking the value position
 ---
 
 ## Installation
@@ -32,4 +32,4 @@ The remaining native `<div>` attributes (`aria-label`, `id`, inline `style`, …
 
 - Banding follows the HTML `<meter>` rules: an `optimum` below `low` favours the low band, above `high` favours the high band, and one inside the range favours the middle.
 - A reading in the band containing the optimum is success, an adjacent band is warning, and the farthest band is destructive; the fill takes the matching semantic resting background tier (the same value in light and dark).
-- A pale fill under 3:1 against the light tier of the `border` track is an accepted item — the trailing readout already provides a text alternative, and 1.4.11 does not apply to non-essential graphics.
+- A pale fill under 3:1 against the light tier of the `muted` track is an accepted item — the trailing readout already provides a text alternative, and 1.4.11 does not apply to non-essential graphics.

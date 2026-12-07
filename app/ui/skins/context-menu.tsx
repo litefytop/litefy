@@ -1,9 +1,5 @@
-﻿import {
-  ContextMenuHost as ContextMenuHostHeadless,
-  ContextMenu,
-  useContextMenuTrigger,
-  type ContextMenuClassNames,
-} from "@/ui";
+﻿import { ContextMenuHost as ContextMenuHostHeadless, ContextMenu, useContextMenuTrigger } from "../components/context-menu";
+import type { ContextMenuClassNames } from "../components/context-menu";
 import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
 import { menuClasses, menuItemButtonClasses } from "./menu";
 import { popoverClasses } from "./popover";
@@ -12,7 +8,7 @@ export { ContextMenu, useContextMenuTrigger };
 
 
 const SKIN = {
-  content: cn(popoverClasses.content, "w-48 p-[var(--radius-md)]"),
+  content: /* @__PURE__ */ cn(popoverClasses.content, "w-48 p-[var(--radius-md)]"),
   root: menuClasses.root,
   item: menuClasses.item,
   label: menuClasses.label,

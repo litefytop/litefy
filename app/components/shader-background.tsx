@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { useMotionPreference } from "@/ui";
-import { cn } from "@/ui/skins";
+import { useMotionPreference } from "../ui/utils/use-motion-preference";
+import { cn } from "@/ui/utils/cn";
 
 export interface ShaderBackgroundProps {
   speed?: number;

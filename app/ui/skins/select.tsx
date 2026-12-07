@@ -1,5 +1,5 @@
-﻿import { Select as SelectHeadless } from "@/ui";
-import type { SelectProps } from "@/ui";
+import { Select as SelectHeadless } from "../components/select";
+import type { SelectProps } from "../components/select";
 import { cn, mergeSlots } from "../utils/cn";
 import { fieldChromeClasses } from "./form";
 import { listBoxOptionHoverClasses } from "./listbox";
@@ -13,24 +13,24 @@ const triggerFaceClasses =
   "rounded-md border-frame border-border bg-background text-foreground px-control-x text-sm/5 font-field shadow-base";
 const triggerStateClasses = "motion-frame focus-visible:focus-ring";
 
-const triggerClasses = cn(
+const triggerClasses = /* @__PURE__ */ cn(
   triggerLayoutClasses,
   triggerFaceClasses,
   triggerStateClasses,
   "cursor-pointer",
 );
-const cellTriggerClasses = cn(
+const cellTriggerClasses = /* @__PURE__ */ cn(
   cellTriggerLayoutClasses,
   triggerFaceClasses,
   triggerStateClasses,
   "cursor-pointer",
 );
 
-const triggerDisabledClasses = cn(
+const triggerDisabledClasses = /* @__PURE__ */ cn(
   triggerLayoutClasses,
   "rounded-md border-frame border-border bg-disabled px-control-x text-sm leading-5 font-field text-disabled-foreground shadow-frame cursor-not-allowed",
 );
-const cellTriggerDisabledClasses = cn(
+const cellTriggerDisabledClasses = /* @__PURE__ */ cn(
   cellTriggerLayoutClasses,
   "rounded-md border-frame border-border bg-disabled px-control-x text-sm leading-5 font-field text-disabled-foreground shadow-frame cursor-not-allowed",
 );
@@ -54,7 +54,7 @@ const emptyClasses = "px-3 py-2 text-sm leading-5 text-foreground";
 const optionBaseClasses = "flex h-control items-center cursor-pointer select-none px-3 text-sm leading-5";
 const optionStateClasses = "data-[selected=true]:font-strong";
 
-const optionClasses = cn(optionBaseClasses, listBoxOptionHoverClasses, optionStateClasses);
+const optionClasses = /* @__PURE__ */ cn(optionBaseClasses, listBoxOptionHoverClasses, optionStateClasses);
 
 const defaultSlots = {
   trigger: triggerClasses,
@@ -90,7 +90,7 @@ export function Select({ className, classNames, label, disabled, labelLayout, ..
       fieldClassNames={fieldChromeClasses}
       disabled={disabled}
       labelLayout={isCell && labelLayout === undefined ? "cell" : labelLayout}
-      className={cn(trigger, className)}
+      className={/* @__PURE__ */ cn(trigger, className)}
       label={label !== null && label !== undefined ? <span className={isCell ? cellTriggerLabelClasses : undefined}>{label}</span> : undefined}
       classNames={mergeSlots(slots, classNames)}
     />

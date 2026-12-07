@@ -1,5 +1,5 @@
-﻿import { Command as CommandHeadless } from "@/ui";
-import type { CommandProps } from "@/ui";
+import { Command as CommandHeadless } from "../components/command";
+import type { CommandProps } from "../components/command";
 import { cn, mergeSlots, resolveSlotClassName, type SlotState } from "../utils/cn";
 import { buttonSquareFieldClasses, buttonVariants } from "./button";
 import { dialogPartClasses } from "./dialog";
@@ -15,40 +15,40 @@ const fieldSlots = {
   trailing: "inline-flex min-w-0 shrink items-center overflow-hidden",
 };
 
-const triggerClasses = cn(buttonSquareFieldClasses, "px-control-x");
-const triggerDisabledClasses = cn(buttonVariants.disabled, "rounded-md px-control-x");
+const triggerClasses = /* @__PURE__ */ cn(buttonSquareFieldClasses, "px-control-x");
+const triggerDisabledClasses = /* @__PURE__ */ cn(buttonVariants.disabled, "rounded-md px-control-x");
 const triggerClassesByState = (disabled: boolean) =>
   disabled ? triggerDisabledClasses : triggerClasses;
 
-const panelClasses = cn(
+const panelClasses = /* @__PURE__ */ cn(
   dialogPartClasses.content,
   "w-full min-w-0",
 );
 
-const footerClasses = cn(
+const footerClasses = /* @__PURE__ */ cn(
   "flex items-center gap-x-3 border-t border-border pt-1",
   "pointer-coarse:hidden max-sm:hidden",
 );
 
 const hintClasses = "flex items-center gap-x-2 text-xs text-foreground";
 
-const hintKeyClasses = "kbd bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground";
+const hintKeyClasses = "kbd bg-muted text-muted-foreground";
 
-const viewportClasses = cn(
+const viewportClasses = /* @__PURE__ */ cn(
   "w-full min-w-0 overflow-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>div]:block",
   "max-h-72 min-h-32 p-1",
 );
-const rowsClasses = cn(listBoxClasses.root, "flex flex-col");
+const rowsClasses = /* @__PURE__ */ cn(listBoxClasses.root, "flex flex-col");
 const itemLayoutClasses =
   "flex min-h-control select-none items-center gap-x-2 px-2 py-1.5 text-sm leading-5 font-field";
 
-const itemClasses = cn(
+const itemClasses = /* @__PURE__ */ cn(
   itemLayoutClasses,
   "cursor-pointer text-foreground",
   listBoxOptionHoverClasses,
 );
 
-const itemDisabledClasses = cn(
+const itemDisabledClasses = /* @__PURE__ */ cn(
   itemLayoutClasses,
   "cursor-not-allowed bg-disabled text-disabled-foreground",
 );
@@ -69,22 +69,22 @@ export function Command({ classNames, ...props }: CommandProps) {
       dialogClassNames={{ root: dialogPartClasses.root, stage: dialogPartClasses.stage }}
       classNames={{
         ...classNames,
-        trigger: cn(triggerClassesByState(props.disabled ?? false), classNames?.trigger),
-        content: cn(panelClasses, classNames?.content),
+        trigger: /* @__PURE__ */ cn(triggerClassesByState(props.disabled ?? false), classNames?.trigger),
+        content: /* @__PURE__ */ cn(panelClasses, classNames?.content),
         field: mergeSlots(fieldSlots, classNames?.field),
-        searchIcon: cn(searchIconClasses, classNames?.searchIcon),
-        root: cn(rootClasses, classNames?.root),
-        list: cn(viewportClasses, classNames?.list),
-        rows: cn(rowsClasses, classNames?.rows),
-        item: (state) => cn(itemClassesByState(state), resolveSlotClassName(classNames?.item, state)),
-        label: cn(labelClasses, classNames?.label),
-        itemIcon: cn(itemIconClasses, classNames?.itemIcon),
-        itemLabel: cn(itemLabelClasses, classNames?.itemLabel),
-        shortcut: cn("kbd bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground", "pointer-coarse:hidden max-sm:hidden", classNames?.shortcut),
-        empty: cn(emptyClasses, classNames?.empty),
-        footer: cn(footerClasses, classNames?.footer),
-        hint: cn(hintClasses, classNames?.hint),
-        hintKey: cn(hintKeyClasses, classNames?.hintKey),
+        searchIcon: /* @__PURE__ */ cn(searchIconClasses, classNames?.searchIcon),
+        root: /* @__PURE__ */ cn(rootClasses, classNames?.root),
+        list: /* @__PURE__ */ cn(viewportClasses, classNames?.list),
+        rows: /* @__PURE__ */ cn(rowsClasses, classNames?.rows),
+        item: (state) => /* @__PURE__ */ cn(itemClassesByState(state), resolveSlotClassName(classNames?.item, state)),
+        label: /* @__PURE__ */ cn(labelClasses, classNames?.label),
+        itemIcon: /* @__PURE__ */ cn(itemIconClasses, classNames?.itemIcon),
+        itemLabel: /* @__PURE__ */ cn(itemLabelClasses, classNames?.itemLabel),
+        shortcut: /* @__PURE__ */ cn("kbd bg-muted text-muted-foreground", "pointer-coarse:hidden max-sm:hidden", classNames?.shortcut),
+        empty: /* @__PURE__ */ cn(emptyClasses, classNames?.empty),
+        footer: /* @__PURE__ */ cn(footerClasses, classNames?.footer),
+        hint: /* @__PURE__ */ cn(hintClasses, classNames?.hint),
+        hintKey: /* @__PURE__ */ cn(hintKeyClasses, classNames?.hintKey),
       }}
     />
   );

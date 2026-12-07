@@ -1,4 +1,5 @@
-﻿import { Input as InputHeadless, type InputProps } from "@/ui";
+import { Input as InputHeadless } from "../components/input";
+import type { InputProps } from "../components/input";
 import { cn, mergeSlots } from "../utils/cn";
 import { fieldChromeClasses, fieldFloatingLabelClasses } from "./form";
 
@@ -11,13 +12,13 @@ export const fieldGroupBaseClasses =
 export const fieldGroupFaceClasses =
   "border-border bg-background text-foreground shadow-frame focus-within:focus-ring field-invalid";
 
-export const fieldGroupClasses = cn(
+export const fieldGroupClasses = /* @__PURE__ */ cn(
   fieldGroupBaseClasses,
   "cursor-text",
   fieldGroupFaceClasses,
 );
 
-export const fieldGroupDisabledClasses = cn(
+export const fieldGroupDisabledClasses = /* @__PURE__ */ cn(
   fieldGroupBaseClasses,
   "cursor-not-allowed select-none border-border bg-disabled text-disabled-foreground shadow-frame",
 );
@@ -30,22 +31,22 @@ const fieldInputLayoutClasses =
   "min-w-0 grow basis-0 self-stretch border-0 px-3 focus:outline-hidden " +
   "font-field placeholder:font-field selection:bg-primary selection:text-primary-foreground";
 
-export const fieldInputClasses = cn(
+export const fieldInputClasses = /* @__PURE__ */ cn(
   fieldInputLayoutClasses,
   "placeholder:text-inherit",
 );
 
-export const fieldInputCellClasses = cn(
+export const fieldInputCellClasses = /* @__PURE__ */ cn(
   fieldInputLayoutClasses,
   "pt-4 pb-1 placeholder:text-transparent",
 );
 
-export const fieldInputDisabledClasses = cn(
+export const fieldInputDisabledClasses = /* @__PURE__ */ cn(
   fieldInputLayoutClasses,
   "pointer-events-none placeholder:text-inherit",
 );
 
-const fieldInputCellDisabledClasses = cn(
+const fieldInputCellDisabledClasses = /* @__PURE__ */ cn(
   fieldInputLayoutClasses,
   "pointer-events-none pt-4 pb-1 placeholder:text-transparent",
 );
@@ -76,7 +77,7 @@ export const inputPartClasses = {
 export function Input({ className, classNames, disabled, labelLayout, leading, ...props }: InputProps) {
   const fieldClassNames = {
     ...fieldChromeClasses,
-    label: cn(
+    label: /* @__PURE__ */ cn(
       fieldChromeClasses.label,
       labelLayout === "cell" && !disabled && fieldFloatingLabelClasses,
       labelLayout === "cell" && leading && "start-14",
@@ -100,7 +101,7 @@ export function Input({ className, classNames, disabled, labelLayout, leading, .
         },
         {
           ...classNames,
-          group: cn(fieldGroupClassesByState(disabled), classNames?.group, className),
+          group: /* @__PURE__ */ cn(fieldGroupClassesByState(disabled), classNames?.group, className),
         },
       )}
     />

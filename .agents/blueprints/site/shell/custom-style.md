@@ -10,7 +10,8 @@
   | `--foreground` | 对 `background` 取对比度更高的深墨/白纸字面量（`lib/color.ts` 的 `contrastRatio`；深墨 `oklch(14.5% 0 none)`、白纸 `oklch(98.5% 0 none)`，目标 ≥ 4.5:1，两档都不达标取更高者） |
   | `--primary-foreground` / `--muted-foreground` / `--accent-foreground` | 同上，各对自己的基面计算 |
   | `--primary-hover` | 同 hue / chroma 只动 L：浅色 L+0.06（基色 L<0.30 时 +0.22），深色反向（−0.06，基色 L>0.70 时 −0.22），clamp 0–1 |
-  | `--radius-xs` / `-sm` / `-md` / `-lg` / `-xl` | `md = radius.base`；xs = md−8、sm = md−4、lg = md+4、xl = md+12（px，clamp ≥ 0）；`--radius-pill` / `--radius-disc` 不写（恒 9999px） |
+  | `--radius-xs` / `-sm` / `-md` / `-lg` / `-xl` | `md = radius.base`；xs = md−8、sm = md−4、lg = md+4、xl = md+12（px，clamp ≥ 0）；`md = 0`（编辑器「无圆角」）时五档一律 0，不留正偏移，否则 lg / xl 会漏出 4px / 12px 角 |
+  | `--radius-pill` / `--radius-disc` | 两态：`md = 0` → `0px`（按钮、徽标、开关、进度条、圆盘全部方角），否则 `9999px`（胶囊 / 全圆）。通道令牌 `--padding-pill-x = max(spacing*3, min(--radius-pill, height/2))` 自动跟随，方角钮左右内距退回基础 px，不用另补 |
   | `--shadow-ink` | 快照 `shadow.color` 原文（缺省补 `oklch(14.5% 0 none)`） |
   | `--elevation-faint` / `-subtle` / `-base` / `-elevated` / `-pressed` | 由 `shadow.series` 决定整串值（六套，见下表）；墨色层写 `color-mix(in oklab, var(--shadow-ink) {alpha}%, transparent)`、品牌层写 `color-mix(in oklab, var(--primary) {alpha}%, transparent)`，不写死颜色。档位由组件挑：编辑器只选系列与墨色，不做数值微调 |
   | `--font-sans` / `--font-mono` | 快照字体栈原文 |

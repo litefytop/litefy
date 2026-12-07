@@ -152,7 +152,9 @@ function hoverOf(primary: string, mode: ThemeMode): string {
   return formatOklch({ ...color, l: clamp01(next) });
 }
 
-/* Radius ladder distance of the minimal scheme: xs −8, sm −4, lg +4, xl +12. */
+/* Radius ladder distance of the minimal scheme: xs −8, sm −4, lg +4, xl +12.
+   At base 0 the whole ladder answers 0, and the pill / disc pair is binary:
+   zero radius flattens capsules and discs, any positive base keeps them round. */
 function radiusPx(base: string): number {
   const value = Number.parseFloat(base);
   if (!Number.isFinite(value)) return 12;
@@ -248,8 +250,12 @@ export function derive(snapshot: CustomStyleSnapshot, mode: ThemeMode): Record<s
     "--radius-xs": `${Math.max(0, md - 8)}px`,
     "--radius-sm": `${Math.max(0, md - 4)}px`,
     "--radius-md": `${md}px`,
-    "--radius-lg": `${md + 4}px`,
-    "--radius-xl": `${md + 12}px`,
+    "--radius-lg": `${md === 0 ? 0 : md + 4}px`,
+    "--radius-xl": `${md === 0 ? 0 : md + 12}px`,
+    /* 胶囊两态：无圆角一律归零（方角钮），其余档维持全圆。
+       通道钳制 `--padding-pill-x` 会随 `--radius-pill` 自动退成基础 px。 */
+    "--radius-pill": md === 0 ? "0px" : "9999px",
+    "--radius-disc": md === 0 ? "0px" : "9999px",
     "--shadow-ink": snapshot.shadow.color || DEFAULT_SHADOW_INK,
     ...elevationByScale(snapshot.shadow.series),
     "--font-sans": fonts.sans,

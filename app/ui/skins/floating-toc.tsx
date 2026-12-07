@@ -1,17 +1,5 @@
-import {
-  FloatingToc as FloatingTocHeadless,
-  FloatingTocTrigger as FloatingTocTriggerHeadless,
-  FloatingTocBar as FloatingTocBarHeadless,
-  FloatingTocContent as FloatingTocContentHeadless,
-  FloatingTocItem as FloatingTocItemHeadless,
-} from "@/ui";
-import type {
-  FloatingTocProps,
-  FloatingTocTriggerProps,
-  FloatingTocBarProps,
-  FloatingTocContentProps,
-  FloatingTocItemProps,
-} from "@/ui";
+import { FloatingToc as FloatingTocHeadless, FloatingTocTrigger as FloatingTocTriggerHeadless, FloatingTocBar as FloatingTocBarHeadless, FloatingTocContent as FloatingTocContentHeadless, FloatingTocItem as FloatingTocItemHeadless } from "../components/floating-toc";
+import type { FloatingTocProps, FloatingTocTriggerProps, FloatingTocBarProps, FloatingTocContentProps, FloatingTocItemProps } from "../components/floating-toc";
 import { cn } from "../utils/cn";
 
 const triggerBaseClasses =
@@ -42,7 +30,7 @@ export function FloatingTocTrigger({ className, ...props }: FloatingTocTriggerPr
   return (
     <FloatingTocTriggerHeadless
       {...props}
-      className={cn(triggerBaseClasses, triggerRightClasses, triggerLeftClasses, className)}
+      className={/* @__PURE__ */ cn(triggerBaseClasses, triggerRightClasses, triggerLeftClasses, className)}
     />
   );
 }
@@ -51,7 +39,7 @@ export function FloatingTocBar({ className, ...props }: FloatingTocBarProps) {
   return (
     <FloatingTocBarHeadless
       {...props}
-      className={cn(barBaseClasses, barOriginClasses, barDepthClasses, barActiveClasses, className)}
+      className={/* @__PURE__ */ cn(barBaseClasses, barOriginClasses, barDepthClasses, barActiveClasses, className)}
     />
   );
 }
@@ -65,7 +53,7 @@ export function FloatingTocContent({ className, ...props }: FloatingTocContentPr
   return (
     <FloatingTocContentHeadless
       {...props}
-      className={cn(tocPanelBaseClasses, tocPanelFaceClasses, className)}
+      className={/* @__PURE__ */ cn(tocPanelBaseClasses, tocPanelFaceClasses, className)}
     />
   );
 }
@@ -74,7 +62,7 @@ export function FloatingTocItem({ className, ...props }: FloatingTocItemProps) {
   return (
     <FloatingTocItemHeadless
       {...props}
-      className={cn(itemBaseClasses, itemHoverClasses, itemActiveClasses, itemIndentClasses, className)}
+      className={/* @__PURE__ */ cn(itemBaseClasses, itemHoverClasses, itemActiveClasses, itemIndentClasses, className)}
     />
   );
 }

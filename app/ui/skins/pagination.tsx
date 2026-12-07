@@ -1,5 +1,5 @@
-﻿import { Pagination as PaginationHeadless } from "@/ui";
-import type { PaginationProps } from "@/ui";
+import { Pagination as PaginationHeadless } from "../components/pagination";
+import type { PaginationProps } from "../components/pagination";
 import { cn, mergeStateSlots } from "../utils/cn";
 import { buttonInlineClasses } from "./button";
 
@@ -18,18 +18,18 @@ const summaryClasses =
   "max-w-full shrink-0 text-sm leading-5 font-field text-foreground";
 
 
-const navClasses = cn(
+const navClasses = /* @__PURE__ */ cn(
   buttonInlineClasses,
   "h-control cursor-pointer text-foreground focus-visible:focus-ring pure-icon w-control text-sm",
   "[&_svg]:flex-none",
 );
-const navDisabledClasses = cn(
+const navDisabledClasses = /* @__PURE__ */ cn(
   buttonInlineClasses,
   "h-control cursor-not-allowed text-disabled-foreground pure-icon w-control text-sm",
   "[&_svg]:flex-none",
 );
-const boundaryClasses = cn(navClasses, "@3xl:hidden");
-const boundaryDisabledClasses = cn(navDisabledClasses, "@3xl:hidden");
+const boundaryClasses = /* @__PURE__ */ cn(navClasses, "@3xl:hidden");
+const boundaryDisabledClasses = /* @__PURE__ */ cn(navDisabledClasses, "@3xl:hidden");
 
 
 const pageClasses =
@@ -48,7 +48,7 @@ export function Pagination({ className, classNames, summary, ...props }: Paginat
     <PaginationHeadless
       {...props}
       summary={summary}
-      className={cn(
+      className={/* @__PURE__ */ cn(
         "@container flex w-full min-w-0 flex-wrap items-center justify-between gap-y-2",
         hasSummary ? "gap-x-3" : "gap-x-2",
         className,

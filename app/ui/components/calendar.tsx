@@ -194,7 +194,7 @@ export interface CalendarGridCellProps extends Omit<React.ComponentProps<"button
     onHover?: (date: Date) => void;
     className?: SlotClassName;
 }
-export const CalendarGridCell = React.memo(function CalendarGridCell({ date, outsideMonth, selected, rangeRole, tabStop, disabled, onNavigate, onSelect, onHover, className, onKeyDown: onKeyDownProp, onClick: onClickProp, ...props }: CalendarGridCellProps) {
+export const CalendarGridCell = /* @__PURE__ */ React.memo(function CalendarGridCell({ date, outsideMonth, selected, rangeRole, tabStop, disabled, onNavigate, onSelect, onHover, className, onKeyDown: onKeyDownProp, onClick: onClickProp, ...props }: CalendarGridCellProps) {
     const active = !!(selected || rangeRole);
     const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
         onKeyDownProp?.(e);

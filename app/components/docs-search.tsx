@@ -7,8 +7,9 @@ import { Loader2, Search } from "@/components/icons";
 import * as React from "react";
 import { useLocation, useNavigate } from "react-router";
 import { toSchemeHref } from "@/lib/style-templates";
-import { cn } from "@/ui/skins";
-import { type CommandItemConfig, useSpin } from "@/ui";
+import { cn } from "@/ui/utils/cn";
+import type { CommandItemConfig } from "../ui/components/command";
+import { useSpin } from "../ui/utils/use-spin";
 import { useSiteSkin } from "./site-skin";
 
 function SearchSpinner() {
@@ -151,7 +152,7 @@ export function DocsSearchTrigger({
         {label}
       </span>
       <kbd
-        className={cn("kbd bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground pointer-coarse:hidden", compactOnMobile && "max-sm:hidden")}
+        className={cn("kbd bg-muted text-muted-foreground pointer-coarse:hidden", compactOnMobile && "max-sm:hidden")}
       >
         Ctrl K
       </kbd>

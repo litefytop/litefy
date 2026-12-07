@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { showFloatingPanel, useFloatingPosition, useMergedPanelRef } from "../utils/floating-position";
-const hideTimers = new WeakMap<Element, ReturnType<typeof setTimeout>>();
+const hideTimers = /* @__PURE__ */ new WeakMap<Element, ReturnType<typeof setTimeout>>();
 function showTooltip(id: string) {
     const el = document.getElementById(id);
     if (!el || el.matches(":popover-open"))
@@ -40,7 +40,7 @@ interface TooltipContextValue {
     anchorName?: string;
     delay?: number;
 }
-const TooltipContext = React.createContext<TooltipContextValue | null>(null);
+const TooltipContext = /* @__PURE__ */ React.createContext<TooltipContextValue | null>(null);
 export interface TooltipWiringOptions {
     popoverId?: string;
     anchorName?: string;
