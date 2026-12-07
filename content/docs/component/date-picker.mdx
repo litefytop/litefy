@@ -31,6 +31,16 @@ The selected range and the hover preview share the Calendar's active appearance;
 
 <ComponentPreview name="date-picker-range" />
 
+### Quick ranges
+
+`presets` turns the panel into a **compact two-column layout with the list beside the calendar** (Ant Design style): the left column lists quick ranges — clicking one commits its range and closes the panel; the calendar shows on the same screen, so custom picking is clicking the calendar itself and every change is one click. The date math behind each preset belongs to the consumer — the component only accepts `Date` / `DateRange` and carries no "today" or "this month" semantics. A row goes bold with a trailing check when the current value matches it end to end.
+
+The two-column layout uses a **compact density**: cells and list rows shrink locally to 33×33 (44px is a touch-target standard for mobile; 33 is plenty for pointer input); on narrow viewports the list wraps above the calendar instead of compressing the cells. Without `presets` the calendar keeps 44×44 and opens directly.
+
+<ComponentPreview name="date-picker-presets" />
+
+The preset rows sit before the calendar in the DOM, so the panel's first focus lands on the first preset button.
+
 ### Disabled
 
 `disabled` natively disables the trigger, the close button, and the calendar controls; opening, clearing, date selection, and keyboard navigation are blocked by JavaScript.
@@ -58,13 +68,14 @@ Works controlled or uncontrolled; the visible month and the panel open state are
 | `disabled` | `boolean` | Disables the trigger, the close button, and the panel |
 | `invalid` | `boolean` | External validation-failed state — emits `data-invalid` |
 | `firstDayOfWeek` | `0 \| 1` | First day of the week (`0` = Sunday, `1` = Monday), defaults to `0` |
+| `presets` | `{ label: string; value: Date \| DateRange }[]` | Quick ranges listed beside the calendar; `value` must match `mode` (single takes a `Date`, range takes a `DateRange`) — clicking commits and closes; switches the calendar to the compact 33px density |
 | `isDateDisabled` | `(date: Date) => boolean` | Predicate that disables dates in the calendar |
 | `weekdayLabels` / `monthLabels` | `string[]` | Replace weekday and month names wholesale for i18n, English abbreviations / months by default |
 | `trailing` | `React.ReactNode` | Extra node to the right of the trigger (e.g. a caller-owned clear button); not rendered by default |
 | `onKeyDown` | `React.KeyboardEventHandler<HTMLElement>` | Runs before the built-in key handling; `preventDefault()` cancels it |
 | `className` | `string` | Custom class for the field root, merged with `classNames.root` |
-| `classNames` | `{ root?: string; trigger?: string; icon?: string; text?: string; trailing?: string; trailingClose?: string; popover?: string; panel?: string; invalid?: string; calendar?: CalendarClassNames }` | `root` controls the field root, `trigger` the trigger button, `icon` the calendar icon box, `text` the display text (placeholder and selected value), `trailing` / `trailingClose` the trailing node and the built-in close button, `popover` the floating layer, `panel` the calendar panel, and `invalid` the range error message |
-| `styles` | `{ root?; trigger?; icon?; text?; trailing?; popover?; panel?; invalid? }` — each `React.CSSProperties` | Inline styles per slot; there are no `trailingClose` or `calendar` style slots |
+| `classNames` | `{ root?: string; trigger?: string; icon?: string; text?: string; trailing?: string; trailingClose?: string; presets?: string; presetList?: string; preset?: string; popover?: string; panel?: string; invalid?: string; calendar?: CalendarClassNames }` | `root` controls the field root, `trigger` the trigger button, `icon` the calendar icon box, `text` the display text (placeholder and selected value), `trailing` / `trailingClose` the trailing node and the built-in close button, `presets` / `presetList` / `preset` the two-column panel container, quick-range list and rows, `popover` the floating layer, `panel` the calendar panel, and `invalid` the range error message |
+| `styles` | `{ root?; trigger?; icon?; text?; trailing?; presets?; presetList?; preset?; popover?; panel?; invalid? }` — each `React.CSSProperties` | Inline styles per slot; there are no `trailingClose` or `calendar` style slots |
 
 ## Relationship with Calendar
 

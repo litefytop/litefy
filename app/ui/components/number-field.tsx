@@ -2,7 +2,7 @@
 import * as React from "react";
 import { Minus, Plus } from "./icons";
 import { InputLeading, InputTrailing } from "./input";
-import { Field, useFieldLabelLayout, type FieldClassNames, type FieldLabelLayout, type FieldValidateResult } from "./form";
+import { Field, type FieldClassNames, type FieldValidateResult } from "./form";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 export interface NumberStepperProps extends Omit<React.ComponentProps<"button">, "className" | "type"> {
     className?: string;
@@ -231,7 +231,7 @@ export type NumberFieldProps = Omit<React.ComponentProps<"input">, "className" |
     };
     disabled?: boolean;
     label?: React.ReactNode;
-    labelLayout?: FieldLabelLayout;
+    variant?: "inline";
     description?: React.ReactNode;
     validate?: (value: string) => FieldValidateResult | Promise<FieldValidateResult>;
     validateTrigger?: "submit" | "change" | "blur";
@@ -241,7 +241,7 @@ export type NumberFieldProps = Omit<React.ComponentProps<"input">, "className" |
     onValueChange?: ((value?: number) => void) | ((value?: string) => void);
 };
 export function NumberField(props: NumberFieldProps) {
-    const { positiveInteger = false, invalid, min = 0, max = 999, step = 1, thousands = false, prefix, suffix, className, style, classNames, styles, disabled, defaultValue = "", onValueChange, value: controlledValue, incrementLabel = "Increase", decrementLabel = "Decrease", "data-border": border, label, labelLayout, description, validate, validateTrigger, fieldClassNames, ...rest } = props;
+    const { positiveInteger = false, invalid, min = 0, max = 999, step = 1, thousands = false, prefix, suffix, className, style, classNames, styles, disabled, defaultValue = "", onValueChange, value: controlledValue, incrementLabel = "Increase", decrementLabel = "Decrease", "data-border": border, label, variant, description, validate, validateTrigger, fieldClassNames, ...rest } = props;
     const { inputProps, stepDelta, canDecrement, canIncrement } = useNumberCore({
         positiveInteger,
         min,
@@ -259,15 +259,15 @@ export function NumberField(props: NumberFieldProps) {
     const state = { disabled: disabled ?? false };
     const decrementDisabled = disabled || !canDecrement;
     const incrementDisabled = disabled || !canIncrement;
-    const resolvedLayout = useFieldLabelLayout(labelLayout);
-    const cell = resolvedLayout === "cell";
+    const cell = variant === "inline";
     const composeBox = (field?: { id: string; name: string; describedBy: string | undefined; invalid: boolean; label: React.ReactNode }) => {
         const describedBy = [field?.describedBy, rest["aria-describedby"], hintId].filter(Boolean).join(" ") || undefined;
-        return (<div data-invalid={invalid || field?.invalid || undefined} data-border={border} data-label-layout={field ? resolvedLayout : labelLayout} className={className} style={style}>
+        return (<div data-invalid={invalid || field?.invalid || undefined} data-border={border} className={className} style={style}>
+      {!cell && field?.label}
       {cell ? (<NumberStepper direction="down" aria-label={decrementLabel} disabled={decrementDisabled} onClick={() => !decrementDisabled && stepDelta(-step)} className={resolveSlotClassName(classNames?.stepper, { disabled: decrementDisabled })} classNames={{ icon: classNames?.stepperIcon }} style={styles?.stepper}/>) : prefix ? (<InputLeading className={classNames?.leading} style={styles?.leading}>
           {prefix}
         </InputLeading>) : null}
-      <NumberRoot {...inputProps} id={field?.id ?? rest.id} name={field?.name ?? rest.name} placeholder={rest.placeholder} aria-describedby={describedBy} aria-invalid={invalid || field?.invalid} data-invalid={invalid || field?.invalid || undefined} className={resolveSlotClassName(classNames?.root, state)} style={styles?.root}/>
+      <NumberRoot {...inputProps} id={field?.id ?? rest.id} name={field?.name ?? rest.name} placeholder={cell ? rest.placeholder : rest.placeholder ?? " "} aria-describedby={describedBy} aria-invalid={invalid || field?.invalid} data-invalid={invalid || field?.invalid || undefined} className={resolveSlotClassName(classNames?.root, state)} style={styles?.root}/>
       {cell ? (<NumberStepper direction="up" aria-label={incrementLabel} disabled={incrementDisabled} onClick={() => !incrementDisabled && stepDelta(step)} className={resolveSlotClassName(classNames?.stepper, { disabled: incrementDisabled })} classNames={{ icon: classNames?.stepperIcon }} style={styles?.stepper}/>) : suffix ? (<InputTrailing className={classNames?.trailing} style={styles?.trailing}>
           {suffix}
         </InputTrailing>) : null}
@@ -277,13 +277,12 @@ export function NumberField(props: NumberFieldProps) {
       </span>
     </div>);
     };
-    if (cell || (label === undefined && labelLayout === undefined && description === undefined && validate === undefined)) {
+    if (cell || (label === undefined && description === undefined && validate === undefined)) {
         return composeBox();
     }
     return (<Field
       name={rest.name ?? ""}
       label={label}
-      labelLayout={resolvedLayout}
       description={description}
       required={rest.required}
       validate={validate}

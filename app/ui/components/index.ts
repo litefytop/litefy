@@ -26,7 +26,7 @@ export * from "./group";
 export * from "./dropdown-menu";
 export * from "./floating-toc";
 export { Form, FormSubmit, FormContext } from "./form";
-export type { FormValues, FormRef, FieldApi, FieldValidateResult, FieldClassNames, FieldLabelLayout } from "./form";
+export type { FormValues, FormRef, FieldApi, FieldValidateResult, FieldClassNames } from "./form";
 export * from "./filter-combobox";
 export * from "./filter";
 export * from "./image";

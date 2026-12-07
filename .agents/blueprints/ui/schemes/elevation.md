@@ -34,7 +34,7 @@
 3. 同一状态上背景与文字不得同角色：`bg-primary` 不可配 `text-primary`；换背景档就在同一元素同一状态换上该档配对文字。
 4. 选色自由度限于 `primary` / `muted` / `accent` / `background` 四个通用角色（别名槽随宿主令牌）：它们可独立取值，但不能取语义四族（`destructive` / `info` / `success` / `warning`）的值，语义色只用于状态表达。
 5. `primary-hover` 是 `primary` 的同源深化档，配 `primary-foreground`，不算「重复选择同一颜色」；语义 `-hover` 同理共用本族 `-foreground`。
-6. 状态语义：悬浮用 `accent`，激活与选中用 `primary`，禁用用 `disabled`，状态提示用语义四族。底层画布用 `muted`，其余承载阅读的容器用 `background`，轨道读 `muted`。导航树与目录（Tree / TOC）与独立列表（ListBox）的激活 / 选中行按本条走品牌字落法：`text-primary`、不铺包裹底，激活指示交给 marker（Tree 的 `::before` 竖条、TOC 左缘滑标骑轨），未加新令牌（用户定 2026-12-05）；Tree 的子菜单激活行另在父枝线位点亮墨色竖条（贴线，顶层只有 marker 无包裹）。
+6. 状态语义：悬浮用 `accent`，激活与选中用 `primary`，禁用用 `disabled`，状态提示用语义四族。底层画布用 `muted`，其余承载阅读的容器用 `background`，轨道读 `muted`。导航树与目录（Tree / TOC）与独立列表（ListBox）的激活 / 选中行按本条走品牌字落法：`text-primary`、不铺包裹底，激活指示交给 marker（Tree 的 `::before` 竖条、TOC 左缘滑标骑轨），未加新令牌（用户定 2026-12-05）；Tree 的激活行 marker 点亮品牌竖条，树无竖向枝线（用户定 2026-12-07 撤销，顶层与子菜单同为 marker 无包裹）。
 7. 配色写在组件皮肤 class 串与业务层 class 串里，不藏进 `@utility`；utility 只负责结构、几何、动效与机制值。看类名即可读出背景与文字的配对。
 
 ## 轨道车道

@@ -36,7 +36,7 @@ export const fieldInputClasses = /* @__PURE__ */ cn(
   "placeholder:text-inherit",
 );
 
-export const fieldInputCellClasses = /* @__PURE__ */ cn(
+export const fieldInputFloatingClasses = /* @__PURE__ */ cn(
   fieldInputLayoutClasses,
   "pt-4 pb-1 placeholder:text-transparent",
 );
@@ -46,7 +46,7 @@ export const fieldInputDisabledClasses = /* @__PURE__ */ cn(
   "pointer-events-none placeholder:text-inherit",
 );
 
-const fieldInputCellDisabledClasses = /* @__PURE__ */ cn(
+export const fieldInputFloatingDisabledClasses = /* @__PURE__ */ cn(
   fieldInputLayoutClasses,
   "pointer-events-none pt-4 pb-1 placeholder:text-transparent",
 );
@@ -74,21 +74,21 @@ export const inputPartClasses = {
   trailing: fieldTrailingClasses,
 };
 
-export function Input({ className, classNames, disabled, labelLayout, leading, ...props }: InputProps) {
+export function Input({ className, classNames, disabled, label, leading, ...props }: InputProps) {
+  const floating = label !== undefined;
   const fieldClassNames = {
     ...fieldChromeClasses,
     label: /* @__PURE__ */ cn(
       fieldChromeClasses.label,
-      labelLayout === "cell" && !disabled && fieldFloatingLabelClasses,
-      labelLayout === "cell" && leading && "start-14",
-      labelLayout === "cell" && disabled && "text-disabled-foreground",
+      floating && !disabled && fieldFloatingLabelClasses,
+      floating && leading && "start-14",
+      floating && disabled && "text-disabled-foreground",
     ),
   };
   return (
     <InputHeadless
       {...props}
       disabled={disabled}
-      labelLayout={labelLayout}
       leading={leading}
       fieldClassNames={fieldClassNames}
       classNames={mergeSlots(
@@ -96,8 +96,8 @@ export function Input({ className, classNames, disabled, labelLayout, leading, .
           ...inputPartClasses,
           group: disabled ? fieldGroupDisabledClasses : fieldGroupClasses,
           root: disabled
-            ? labelLayout === "cell" ? fieldInputCellDisabledClasses : fieldInputDisabledClasses
-            : labelLayout === "cell" ? fieldInputCellClasses : fieldInputClasses,
+            ? floating ? fieldInputFloatingDisabledClasses : fieldInputDisabledClasses
+            : floating ? fieldInputFloatingClasses : fieldInputClasses,
         },
         {
           ...classNames,

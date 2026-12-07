@@ -1,7 +1,7 @@
 import { NumberField as NumberFieldHeadless } from "../components/number-field";
 import type { NumberFieldProps } from "../components/number-field";
 import { cn, mergeStateSlots } from "../utils/cn";
-import { fieldChromeClasses } from "./form";
+import { fieldChromeClasses, fieldFloatingLabelClasses } from "./form";
 import { fieldAddonClasses, fieldGroupFaceClasses, fieldTrailingClasses } from "./input";
 
 export type { NumberFieldProps } from "@/ui";
@@ -22,14 +22,14 @@ const stepperValueDisabledClasses = /* @__PURE__ */ cn(
   "pointer-events-none placeholder:text-inherit",
 );
 const plainValueClasses = /* @__PURE__ */ cn(
-  "min-w-0 flex-1 self-stretch border-0 px-3 text-left",
+  "min-w-0 flex-1 self-stretch border-0 px-3 text-left pt-4 pb-1 placeholder:text-transparent",
   valueFaceClasses,
   valueStateClasses,
 );
 const plainValueDisabledClasses = /* @__PURE__ */ cn(
-  "min-w-0 flex-1 self-stretch border-0 px-3 text-left",
+  "min-w-0 flex-1 self-stretch border-0 px-3 text-left pt-4 pb-1 placeholder:text-transparent",
   valueFaceClasses,
-  "pointer-events-none placeholder:text-inherit",
+  "pointer-events-none",
 );
 
 const stepperLayoutClasses = /* @__PURE__ */ cn(
@@ -104,7 +104,12 @@ export function numberFieldSkinProps({
       hint: hintShellClasses,
       hintKey: "kbd bg-muted text-muted-foreground",
     },
-    fieldClassNames: fieldChromeClasses,
+    fieldClassNames: cell
+      ? fieldChromeClasses
+      : {
+          ...fieldChromeClasses,
+          label: /* @__PURE__ */ cn(fieldChromeClasses.label, fieldFloatingLabelClasses),
+        },
   };
 }
 
@@ -112,16 +117,16 @@ export function NumberField({
   className,
   classNames,
   disabled,
-  labelLayout,
+  variant,
   ...props
 }: NumberFieldProps) {
-  const cell = labelLayout === "cell";
+  const cell = variant === "inline";
   const skinProps = numberFieldSkinProps({ disabled, cell });
   return (
     <NumberFieldHeadless
       {...props}
       disabled={disabled}
-      labelLayout={labelLayout}
+      variant={variant}
       fieldClassNames={skinProps.fieldClassNames}
       className={/* @__PURE__ */ cn(skinProps.className, className)}
       classNames={mergeStateSlots(skinProps.classNames, classNames)}

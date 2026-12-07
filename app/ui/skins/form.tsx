@@ -35,13 +35,9 @@ export const fieldFloatingLabelClasses =
   "[&:has(~_textarea:not(:placeholder-shown))]:translate-y-0 [&:has(~_textarea:not(:placeholder-shown))]:scale-75";
 
 export const fieldChromeClasses = {
-  root:
-    "w-full min-w-0 max-w-[20rem] [&>*+*]:mt-1 data-[label-layout=horizontal]:flex data-[label-layout=horizontal]:items-start " +
-    "data-[label-layout=horizontal]:gap-x-3 data-[label-layout=horizontal]:[&>*+*]:mt-0",
+  root: "w-full min-w-0 max-w-[20rem] [&>*+*]:mt-1",
   control: "min-w-0 flex-1 [&>*+*]:mt-1",
-  label:
-    "block ps-2 select-none text-sm control-label " +
-    "data-[label-layout=horizontal]:flex data-[label-layout=horizontal]:min-h-control data-[label-layout=horizontal]:items-center",
+  label: "block ps-2 select-none text-sm control-label",
   required: "text-destructive-independent",
   description: "block h-5 ps-2 text-sm leading-body font-field text-foreground",
   error:

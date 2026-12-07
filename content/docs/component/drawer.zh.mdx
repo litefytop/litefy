@@ -17,7 +17,7 @@ description: 支持多种位置选项的滑入面板组件
 
 ### 可调整尺寸抽屉
 
-传入 `useDrag` 提供的拖拽手势对象后，边缘出现拖拽把手条，可拖拽调整抽屉大小。
+传入 `drag` 后边缘出现拖拽把手条，可拖拽调整抽屉大小——把手与尺寸调整内置，无需额外接线。
 
 <ComponentPreview
   name="drawer-expandable"
@@ -42,7 +42,7 @@ description: 支持多种位置选项的滑入面板组件
 | `onBackdropClick` | `(e: React.MouseEvent<HTMLDialogElement>) => void`                                             | 点击遮罩默认关闭；此回调用于附加副作用                                                                                          |
 | `size`            | `'sm' \| 'md' \| 'lg'`                                                                         | 主轴最大尺寸档位：左右抽屉宽度、上下抽屉高度依次为 20、24、32rem，默认 `"md"`；窄视口收缩上限为 80% 视宽，由 `classNames.wrapper` / `styles.wrapper` 控制与覆盖 |
 | `onCancel`        | `(e: React.SyntheticEvent<HTMLDialogElement>) => void`                                         | dialog 被取消（Esc）时的额外回调；默认关闭行为始终先执行                                                                            |
-| `drag`            | `DrawerDragApi`                                                                                | 拖拽手势对象（由外部 `useDrag` 提供）；传入才渲染拖拽把手条，不传即普通抽屉                                                                  |
+| `drag`            | `boolean`                                                                                      | 内置拖拽调尺寸：传入渲染拖拽把手条，按 `placement` 推导调整宽度 / 高度，下限钳 80px、上限随视口收缩；不传即普通抽屉。定制拖拽语义（贴边关闭、吸附点等）请用原子组件 `DrawerDrag` + `useDrag` 自组 |
 | `className`       | `string`                                                                                       | 自定义类名，作用于原生 `<dialog>` 壳；不控制面板主轴尺寸                                                                                    |
 | `style`           | `React.CSSProperties`                                                                          | 内联样式，作用于原生 `<dialog>` 壳；不控制面板主轴尺寸                                                                                     |
 | `classNames`      | `{ stage?: string; wrapper?: string; drag?: string; content?: string }`                                        | `wrapper` 控制滑动面板主体与主轴尺寸，`drag` 控制把手，`content` 控制内部滚动内容                                   |
@@ -78,7 +78,7 @@ dialog 元素，渲染为无内置样式与行为的原生 `dialog`。
 
 #### DrawerDrag
 
-拖拽把手条（细条 + 握点指示），拖拽逻辑由外部 `useDrag` 提供；成品 Drawer 仅在传入 `drag` 手势时渲染它。
+拖拽把手条（细条 + 握点指示），供原子组装时配 `useDrag` 自定义拖拽语义；成品 Drawer 在 `drag` 传入时渲染内置把手。
 
 | Prop           | Type                          | Description                              |
 | -------------- | ----------------------------- | ---------------------------------------- |

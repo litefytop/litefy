@@ -17,6 +17,7 @@ import {
   IconChevronsLeft,
   IconChevronsRight,
   IconCircleCheck,
+  IconCircleX,
   IconCopy,
   IconDots,
   IconEye,
@@ -134,6 +135,7 @@ export const CircleAlert = IconAlertCircle;
 export const CircleCheck = IconCircleCheck;
 export const CircleHelp = IconHelp;
 export const CircleInfo = IconInfoCircle;
+export const CircleX = IconCircleX;
 export const Copy = IconCopy;
 export const Eye = IconEye;
 export const EyeOff = IconEyeOff;
@@ -169,6 +171,7 @@ export type IconName =
   | "circleCheck"
   | "circleHelp"
   | "circleInfo"
+  | "circleX"
   | "close"
   | "copy"
   | "eye"
@@ -204,6 +207,7 @@ export const icons = {
   circleCheck: CircleCheck,
   circleInfo: CircleInfo,
   circleHelp: CircleHelp,
+  circleX: CircleX,
   eye: Eye,
   eyeOff: EyeOff,
   gripVertical: GripVertical,
@@ -240,6 +244,7 @@ export const sourceNames: Record<keyof typeof icons, string> = {
   circleCheck: "CircleCheck",
   circleInfo: "InfoCircle",
   circleHelp: "Help",
+  circleX: "CircleX",
   eye: "Eye",
   eyeOff: "EyeOff",
   gripVertical: "GripVertical",

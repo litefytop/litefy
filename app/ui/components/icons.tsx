@@ -79,6 +79,7 @@ export const ChevronsLeft = /* @__PURE__ */ createIcon("ChevronsLeft", [["path",
 export const ChevronsRight = /* @__PURE__ */ createIcon("ChevronsRight", [["path",{"d":"m6 17 5-5-5-5","key":"xnjwq"}],["path",{"d":"m13 17 5-5-5-5","key":"17xmmf"}]]);
 export const CircleAlert = /* @__PURE__ */ createIcon("CircleAlert", [["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["line",{"x1":"12","x2":"12","y1":"8","y2":"12","key":"17uq2b"}],["line",{"x1":"12","x2":"12.01","y1":"16","y2":"16","key":"p32p05"}]]);
 export const CircleCheck = /* @__PURE__ */ createIcon("CircleCheck", [["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"m16 9-5.5 5.5L8 12","key":"xofnsj"}]]);
+export const CircleX = /* @__PURE__ */ createIcon("CircleX", [["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"m15 9-6 6","key":"1s0c2z"}],["path",{"d":"m9 9 6 6","key":"1u7g4k"}]]);
 export const CircleInfo = /* @__PURE__ */ createIcon("CircleInfo", [["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M12 16v-4","key":"1j6kan"}],["path",{"d":"M12 8h.01","key":"e9boi3"}]]);
 export const CircleHelp = /* @__PURE__ */ createIcon("CircleHelp", [["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3","key":"1u773s"}],["path",{"d":"M12 17h.01","key":"p32p05"}]]);
 export const Eye = /* @__PURE__ */ createIcon("Eye", [["path",{"d":"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0","key":"1nclc0"}],["circle",{"cx":"12","cy":"12","r":"3","key":"1v7zrd"}]]);
@@ -99,7 +100,7 @@ export const X = /* @__PURE__ */ createIcon("X", [["path",{"d":"M18 6 6 18","key
 export type IconName =
   | "arrowDown" | "arrowLeft" | "arrowRight" | "arrowUp" | "arrowUpDown"
   | "calendar" | "check" | "chevronDown" | "chevronLeft" | "chevronRight" | "chevronUp"
-  | "chevronsLeft" | "chevronsRight" | "circleAlert" | "circleCheck" | "circleHelp" | "circleInfo" | "eye" | "eyeOff"
+  | "chevronsLeft" | "chevronsRight" | "circleAlert" | "circleCheck" | "circleHelp" | "circleInfo" | "circleX" | "eye" | "eyeOff"
   | "gripVertical" | "loader" | "minus" | "moreHorizontal" | "moveHorizontal" | "plus"
   | "search" | "sparkle" | "triangleAlert" | "close"
   | "copy" | "rotateCcw" | "thumbsDown" | "thumbsUp";
@@ -121,6 +122,7 @@ export const icons = {
   circleCheck: CircleCheck,
   circleInfo: CircleInfo,
   circleHelp: CircleHelp,
+  circleX: CircleX,
   eye: Eye,
   eyeOff: EyeOff,
   gripVertical: GripVertical,
@@ -157,6 +159,7 @@ export const sourceNames: Record<IconName, string> = {
   circleCheck: "CircleCheck",
   circleInfo: "CircleInfo",
   circleHelp: "CircleHelp",
+  circleX: "CircleX",
   eye: "Eye",
   eyeOff: "EyeOff",
   gripVertical: "GripVertical",

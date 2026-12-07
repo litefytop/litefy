@@ -1,10 +1,10 @@
 # NumberField 骨架（app/ui/components/number-field.tsx）
 
-- 职责：唯一数值输入组件——与全库控件同律走 `labelLayout` 三车道：cell 即行内步进器（− 值 +），vertical / horizontal 为字段版数字输入框（`prefix` / `suffix` 插件槽）；字段能力内建。
+- 职责：唯一数值输入组件——`variant="inline"` 即行内步进器（− 值 +），缺省为字段版数字输入框（浮动标签 + `prefix` / `suffix` 插件槽）；字段能力内建。
 
 ## 行为 / 状态
 
-- 导出 `NumberField`、基础件 `NumberStepper`（button）/ `NumberRoot`（input）、千分位函数 `groupThousands`、内核 `useNumberCore`（仅本文件消费）
+- 导出 `NumberField`、基础件 `NumberStepper`（button）/ `NumberRoot`（input）、千分位函数 `groupThousands`、内核 `useNumberCore`（仅本文件消费）；类型 `NumberFieldProps`；`NumberStepperProps` / `NumberRootProps` 同文件
 - 内核值形态：内部存原始字符串；`value` 受控 / `defaultValue` 非受控（默认 ""）；`positiveInteger` 默认 false，`min` 缺省 0、`max` 缺省 999、`step` 缺省 1
 - 输入校验：剥掉千分位逗号后，正整数只放行 `^\d*$`，否则放行 `^-?[0-9]*\.?[0-9]*$`；不合法击键直接丢弃且不发事件
 - `onValueChange` 载荷：`positiveInteger` 输出 number，否则输出 string；空串统一为 undefined
@@ -17,17 +17,16 @@
 
 ## 结构 / 槽位
 
-- 形态由 `labelLayout` 单轴选定，互斥不推断：
-  - 裸用（`label` / `labelLayout` / `description` / `validate` 全未传）→ 纯数字输入框：字段车道壳、无标签，`prefix` / `suffix` 插件槽可用（同裸 Input 的模式）
-  - `labelLayout: "cell"` → 行内步进器：两侧恒渲染步进钮的三格壳，无标签、无插件槽（`prefix` / `suffix` 不消费），不进 Field 机制——list 行内 / cell 场景专用
-  - `label` 与 `labelLayout: "vertical" | "horizontal"` → 字段版数字输入框：Field 机制 + 字段车道壳 + 插件槽；`vertical` 标签在上（默认），`horizontal` 标签在左同一行
-  - `labelLayout: "cell"` 搭配 `label` / `description` / `validate` 时一律忽略——cell 形态无标签位
-- 插件槽：`prefix` / `suffix`（ReactNode）仅非 cell 形态消费——传内容渲染插件槽（`InputLeading` / `InputTrailing` 包裹，内容直渲，字符串整形归皮肤附件槽类），未传 / null / 空串 / false 一类空值 → 该侧不渲染任何件
-- 步进钮（cell 形态）按各自边界禁用：减钮 `disabled || !canDecrement`、加钮 `disabled || !canIncrement`，边界值分别停在 min/max，按钮点击另有 JS 守卫；`disabled` 同时表示两个钮都禁用；两个步进钮按各自边界禁用态选完整类串（禁用色与 `cursor-not-allowed`，移除正常 hover/active 类）
+- 形态由 `variant?: "inline"` 单轴选定，互斥不推断：
+  - 裸用（`label` / `description` / `validate` 全未传、无 `variant`）→ 纯数字输入框：字段车道壳、无标签，`prefix` / `suffix` 插件槽可用（同裸 Input 的模式）
+  - `variant="inline"` → 行内步进器：两侧恒渲染步进钮的三格壳，无标签、无插件槽（`prefix` / `suffix` 不消费）、不进 Field 机制——list 行内 / cell 场景专用；`variant` 搭配 `label` / `description` / `validate` 时一律忽略——inline 形态无标签位
+  - `label`（缺省 variant）→ 字段版数字输入框：Field 机制 + 字段车道壳 + 插件槽；标签唯一形态为字段壳内浮动标签——`info.label` 直渲进字段壳（input 之前），placeholder 缺省兜底 `" "`（`variant="inline"` 不兜底，占位符原样直通），上浮机制由皮肤 `fieldFloatingLabelClasses` 承担
+- 插件槽：`prefix` / `suffix`（ReactNode）仅缺省形态消费——传内容渲染插件槽（`InputLeading` / `InputTrailing` 包裹，内容直渲，字符串整形归皮肤附件槽类），未传 / null / 空串 / false 一类空值 → 该侧不渲染任何件
+- 步进钮（inline 形态）按各自边界禁用：减钮 `disabled || !canDecrement`、加钮 `disabled || !canIncrement`，边界值分别停在 min/max，按钮点击另有 JS 守卫；`disabled` 同时表示两个钮都禁用；两个步进钮按各自边界禁用态选完整类串（禁用色与 `cursor-not-allowed`，移除正常 hover/active 类）
 - 步进钮本体（`NumberStepper`）：`type=button`、`tabIndex=-1`、`aria-label` 缺省 `Increase` / `Decrease`（`incrementLabel` / `decrementLabel` 可覆盖），图标 `Plus` / `Minus` aria-hidden
-- 顺序：根 div（`className` / `style` / `data-invalid` / `data-border` / `data-label-layout`）→ cell 形态：左步进钮 → input（`NumberRoot`）→ 右步进钮；其余形态：左插件槽 → input → 右插件槽
+- 顺序：根 div（`className` / `style` / `data-invalid` / `data-border`）→ inline 形态：左步进钮 → input（`NumberRoot`）→ 右步进钮；缺省形态：浮动标签（Field 模式）→ 左插件槽 → input → 右插件槽
 - 提示壳恒渲染（不随形态取舍——键盘与滚轮步进全形态可用）：内层两枚原生 `<kbd>` 元素（`↑` `↓`，`hintKey` 槽接皮肤键帽类），壳 `id` 拼入 `aria-describedby`，显隐随输入 `peer-focus-visible`
-- 字段 props：`label` / `labelLayout`（vertical / horizontal）/ `description` / `validate` / `validateTrigger` / `fieldClassNames` 任一传入即组装内部 Field 机制（render-prop，input 上接线 `id` / `name` / `aria-describedby` / `aria-invalid` / `data-invalid`）；全未传保持裸输入 DOM
+- 字段 props：`label` / `description` / `validate` / `validateTrigger` / `fieldClassNames` 任一传入（且无 `variant`）即组装内部 Field 机制（render-prop，input 上接线 `id` / `name` / `aria-describedby` / `aria-invalid` / `data-invalid`）；全未传保持裸输入 DOM
 - `invalid` 输出组 `data-invalid` 与 input `aria-invalid`
 - 外壳零内联几何——宽度全由皮肤静态档承担，值区宽度不随 min / max / step / thousands 运行期计算，开发者改大 max 自行经 `classNames.root` 加宽值区
 - 槽位：`classNames: leading / trailing / root / stepper / stepperIcon / hint / hintKey`；`styles: leading / trailing / root / stepper / hint / hintKey`

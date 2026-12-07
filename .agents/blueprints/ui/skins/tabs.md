@@ -7,5 +7,5 @@
    - `primary`：无底线、`rounded-md` 块；未选中 `text-foreground`、hover 吃 `accent` 背景档（并写它的配对前景 `accent-foreground`）；激活铺 `primary` 对（primary 深色档实底 + 配对文字色，solid 方案，用户定 2026-12-05）。
    - 禁用观感：两变体触发件按 `disabled` 选择独立禁用类串，使用禁用色与 `cursor-not-allowed`，不挂 hover / active。
 4. 箭头：44 方（`min-h-control min-w-control`）+ `rounded-md`，落在画布上显式读 `foreground`；到边禁用选择独立禁用类串，使用禁用色与 `cursor-not-allowed`。
-5. 内容体：融入宿主的内容区、不自有表面（平面档，透明随宿主）——`w-full rounded-lg p-4 text-base leading-body`，圆角留给消费方经 `panelClassName` 铺面时现形，落在每个 tabpanel。
+5. 内容体：自有表面、落每个 tabpanel——`w-full rounded-lg bg-background p-4 text-base leading-body`，铺 `background` 阅读画布档，承载面自铺实底、不透明随宿主；消费方经 `panelClassName` 铺自己的面时经 `cn` 合并覆盖默认底。
 6. 专属令牌：无。

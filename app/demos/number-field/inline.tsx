@@ -23,7 +23,7 @@ export default function Demo() {
             <span className="font-mono text-xs">${item.price.toFixed(2)}</span>
           </div>
           <NumberField
-            labelLayout="cell"
+            variant="inline"
             positiveInteger
             min={1}
             max={9}

@@ -237,7 +237,7 @@ export function ExampleWall({ locale }: { locale: "en" | "zh" }) {
         </p>
       </header>
       {near && (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))]">
           {wallItems.slice(0, visibleCount).map((item) => (
             <WallCard key={item.path} item={item} locale={locale} />
           ))}

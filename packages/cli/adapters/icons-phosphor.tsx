@@ -33,6 +33,7 @@ import {
   Warning as IconWarning,
   WarningCircle as IconWarningCircle,
   X as IconX,
+  XCircle as IconXCircle,
 } from "@phosphor-icons/react";
 
 /*
@@ -135,6 +136,7 @@ export const CircleAlert = IconWarningCircle;
 export const CircleCheck = IconCheckCircle;
 export const CircleHelp = IconQuestion;
 export const CircleInfo = IconInfo;
+export const CircleX = IconXCircle;
 export const Copy = IconCopy;
 export const Eye = IconEye;
 export const EyeOff = IconEyeSlash;
@@ -170,6 +172,7 @@ export type IconName =
   | "circleCheck"
   | "circleHelp"
   | "circleInfo"
+  | "circleX"
   | "close"
   | "copy"
   | "eye"
@@ -205,6 +208,7 @@ export const icons = {
   circleCheck: CircleCheck,
   circleInfo: CircleInfo,
   circleHelp: CircleHelp,
+  circleX: CircleX,
   eye: Eye,
   eyeOff: EyeOff,
   gripVertical: GripVertical,
@@ -241,6 +245,7 @@ export const sourceNames: Record<keyof typeof icons, string> = {
   circleCheck: "CheckCircle",
   circleInfo: "Info",
   circleHelp: "Question",
+  circleX: "XCircle",
   eye: "Eye",
   eyeOff: "EyeSlash",
   gripVertical: "DotsSixVertical",

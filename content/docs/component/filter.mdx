@@ -41,7 +41,7 @@ Ready-to-use finished components.
 | `searchField` | `string` | Virtual field name produced by the unified text search, defaults to `q`; cross-column matching semantics are interpreted by the consumer |
 | `placement` | `"left" \| "right" \| "top" \| "bottom"` | Drawer slide-out direction, defaults to `left`; size is fixed at `md` |
 | `disabled` | `boolean` | Group-level disable: the trigger cannot open the drawer, all panel controls and the advanced filter are disabled in sync, defaults to `false` |
-| `texts` | `FilterTexts` | Text contract (`triggerText` / `closeText` / `searchPlaceholder` / `searchLabel` / `advancedFilterText` / `minLabel` / `maxLabel` / `clearText`), English by default; replace it wholesale to switch languages |
+| `texts` | `FilterTexts` | Text contract (`triggerText` / `closeText` / `searchPlaceholder` / `searchLabel` / `advancedFilterText` / `minLabel` / `maxLabel` / `clearText` / `todayText` / `yesterdayText` / `thisMonthText` / `lastMonthText` / `thisYearText`), English by default; replace it wholesale to switch languages |
 | `className` | `string` | Custom class name for the root container, merged with `classNames.root` |
 | `classNames` | `FilterClassNames` | Slot class names; `root` / `trigger` / `count` / `drawer` / `panel` / `footer` / `close` / `section` / `sectionTitle` / `titleIcon` / `option` / `advanced` are own nodes, while `search` / `numberRange` / `date` / `combobox` / `comboboxDialog` pass through to the embedded controls |
 | `styles` | `FilterStyles` | Inline styles for own-node slots |
@@ -64,7 +64,7 @@ Ready-to-use finished components.
 | `text` | Unified search box | `{ field: searchField, operator: "contains", value }` |
 | `enum` | Plain-text full-width option rows, click to accumulate, click again to cancel (multi-select; selected rows turn bold with a trailing check) | `{ field, operator: "is", value: string[] }` (matches if any hit); clearing all produces no rule |
 | `number` | Number range inputs (two 5-character-wide inputs joined by a `-`, with `Min` / `Max` placeholders) | Both values → `between`; a single value → `gte` / `lte` |
-| `date` | Date range (always a range; same start and end day means a single day; one side filled means "after" / "before") | Both values → `between`; one side → `after` / `before` |
+| `date` | Date range (always a range; same start and end day means a single day; one side filled means "after" / "before") with quick-range rows above the calendar — Today / Yesterday / This month / Last month / This year, each emitting its `between` directly | Both values → `between`; one side → `after` / `before`; presets → `between` |
 
 ### Data Attributes
 

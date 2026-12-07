@@ -117,16 +117,6 @@
   }
 }
 
-/* 文档页阅读画布方格纹理：1px 网格线读 border 令牌（随方案与日夜档换色），
-   2rem 栅格距。正本在共享底层 base.css——global.css 与三条车道 site 入口都
-   import 本文件，utility 随各入口同源生成（只定义在 global.css 时预设车道
-   的文档页不生成该规则）。挂载点唯一：docs-shell 的 main（bg-background）。 */
-@utility docs-grid {
-  background-image: linear-gradient(to right, var(--color-border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
-  background-size: 2rem 2rem;
-}
-
 /* --motion-frame-duration / --crush-transition-delay are scheme-owned answers
    for the neon per-property flow and minimal's settle-then-sink press. */
 @utility motion-frame {

@@ -2,7 +2,7 @@
 
 - 全站唯一的风格与偏好入口：Popover（皮肤 `Popover`，`useSiteSkin` 注入），触发钮是 `SwatchBook` 图标 + `data-pure-icon`，trigger 类 `size-control justify-center`（外层 `className` 并入），`aria-label` / `title` =「风格与外观」/ `Style & appearance`；受控 `open` / `onOpenChange`。面板宽 `w-64`（16rem = 256px，取最小手机屏 320px 的 80%，窄屏不顶满屏幕）、高封顶 `max-h-[32rem]`（`max-w-[calc(100vw_-_2rem)]`）——皮肤默认 `max-h-96` 装不下四节，本面板显式抬到 32rem，四节一次放完、面板整体不滚。内容 `flex flex-col gap-4 p-3`（面板收窄后内边距同步从 `p-4` 收到 12px，给行内控件让出宽度）。
 - 三处挂载点共用本组件，每处只一枚触发器：`docs-shell` 的 `ShellHeader`（顶栏右侧，语言切换之前）、`docs-shell` 的 `SidebarFooter`（图标钮，与语言切换、GitHub 并排）、三条预设 showcase 的页头（原风格按钮与齿轮钮的位置收成一枚）。旧的独立风格切换件已不存在。
-- 节顺序固定四节，不换位：主题 → 动效 → 风格 → 编辑自定义风格。偏好两项在上（打开即可改），风格切换与编辑器入口在下（用户定 2026-12-06）。**节与节之间只用 `gap-4` 分隔，不画分隔线**（用户定 2026-12-06：动效与风格之间不要下划线）。
+- 节顺序固定四节，不换位：主题 → 动效 → 风格 → 编辑自定义风格。偏好两行在上（打开即可改），风格切换与编辑器入口在下（用户定 2026-12-06；纹理行 2026-12-07 加入、同日整体撤销——文档画布底纹机制连同其偏好开关一并删除，面板不再有纹理行）。**节与节之间只用 `gap-4` 分隔，不画分隔线**（用户定 2026-12-06：动效与风格之间不要下划线）。
 - 主题行：单行两端对齐——label「主题」/ `Theme`（纯文字，无图标）贴行首，`SegmentGroup`（自动 / 浅色 / 深色，en `Auto` / `Light` / `Dark`）贴行末（行 `justify-between gap-1`，两侧各归一边、不居中）；段组保持皮肤默认的等分列（每列必须等宽，用户定 2026-12-06），三段文案同为两字、中文等分后不压字；右缘与面板内容右缘齐平，两行右缘因此对齐。读写 `useTheme()`。
 - 动效行：单行两端对齐——label「动效」/ `Motion`（纯文字，无图标）贴行首，`SegmentGroup`（自动 / 开启 / 关闭，en `Auto` / `On` / `Off`；开启对应 `full`、关闭对应 `reduce`）贴行末，行类与段组同上；读写 `useMotionPreference()`。
 - 风格节（节标题「风格」/ `Styles`，`text-label control-label`）用皮肤 `ListBox`：`bare`（无内框、无阴影、无圆角——视口只取滚动半 `listBoxViewportClasses`，用户定 2026-12-06）、`size="xl"`（视口 `w-full` 顶满面板内容宽）、`items` = `STYLE_TEMPLATES` 顺序、自定义第一行。行是**无圆角的整条**（实测 `border-radius: 0`），只靠皮肤的发丝 `border-b-hair` 分隔成轨（风格切换必须走 `ListBox`，禁自拼圆角按钮行）。`className="max-h-56"`：预设继续增加时只让风格列表内部滚动，面板其余部分不动。

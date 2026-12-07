@@ -11,6 +11,10 @@ export function startOfMonth(date: Date): Date {
 	return dateFromParts(date.getFullYear(), date.getMonth(), 1);
 }
 
+export function endOfMonth(date: Date): Date {
+	return dateFromParts(date.getFullYear(), date.getMonth() + 1, 0);
+}
+
 export function daysInMonth(year: number, month: number): number {
 	return dateFromParts(year, month + 1, 0).getDate();
 }

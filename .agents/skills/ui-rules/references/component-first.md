@@ -6,3 +6,4 @@
 4. 库里没有对应组件：停下，先判断该形态是否值得进库——值得就走 delivery 的 ui-source 参考立组件任务，完成前该功能不施工；业务层（`app/components`、`app/routes`、`app/demos`）禁止手写交互件，原生 `button` / `input` / `select` / `textarea` 一律不允许出现，选中态、hover 态、禁用态等状态类禁止手贴（状态由组件 `data-*` 持有）
 5. 门禁强制：`scripts/check-native-interactive.mjs` 扫业务层 JSX 原生交互件，命中即 `types:check` 失败；豁免只在脚本 `JUSTIFIED` 表内登记（文件 + 标签级，一行一条带原因），改表 = 有意识的决定；每次改动完成后必须跑门禁，报错当场清零，不许带违规交付
 6. 豁免：纯文字链接（无按钮观感）、门禁表内登记的教学演示画布（演示目标就是原始 utility 行为，如法则演示砖）
+7. 同族选型看档位：开/关与两档布尔偏好用 `Switch`（档名走 children 说明文字或纯图标 aria-label）；`SegmentGroup` 只收三档及以上的互斥档位，两档也拼段组是错选（用户定 2026-12-07）

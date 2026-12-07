@@ -120,7 +120,7 @@ const TOKEN_PAIRS = [
   "muted",
   "accent",
   "disabled",
-  "primary",
+  "primary",
   "destructive",
   "info",
   "success",
@@ -467,7 +467,7 @@ export function ColorToolsView() {
               <span className="text-xs font-medium text-foreground">{t.alpha} %</span>
               <div className="flex items-center gap-3">
                 <NumberField
-                  labelLayout="cell"
+                  variant="inline"
                   value={alphaPct}
                   onValueChange={(v?: number | string) => setAlphaPct(Number(v ?? 0))}
                   min={0}

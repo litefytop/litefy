@@ -1,13 +1,11 @@
 import * as React from "react";
-import { Field, useFieldLabelLayout, type FieldClassNames, type FieldLabelLayout, type FieldValidateResult } from "./form";
+import { Field, type FieldClassNames, type FieldValidateResult } from "./form";
 
 export type TextareaProps = Omit<React.ComponentProps<"textarea">, "className"> & {
   value?: string;
   className?: string;
   invalid?: boolean;
   label?: React.ReactNode;
-  /** `cell` 为浮动标签变体：标签悬浮在文本域内部左上角，聚焦或有值时缩小上浮。 */
-  labelLayout?: FieldLabelLayout;
   description?: React.ReactNode;
   validate?: (value: string) => FieldValidateResult | Promise<FieldValidateResult>;
   validateTrigger?: "submit" | "change" | "blur";
@@ -20,7 +18,6 @@ export function Textarea({
   invalid,
   ref,
   label,
-  labelLayout,
   description,
   validate,
   validateTrigger,
@@ -28,17 +25,15 @@ export function Textarea({
   ...props
 }: TextareaProps) {
   const autoId = React.useId();
-  const resolvedLayout = useFieldLabelLayout(labelLayout);
-  const isCell = resolvedLayout === "cell";
   const compose = (field?: { id: string; name: string; describedBy: string | undefined; invalid: boolean; label: React.ReactNode }) => (
     <>
-      {isCell && field?.label}
+      {field?.label}
       <textarea
         {...props}
         ref={ref}
         id={field?.id ?? props.id ?? autoId}
         name={field?.name ?? props.name}
-        placeholder={isCell ? props.placeholder ?? " " : props.placeholder}
+        placeholder={props.placeholder ?? " "}
         aria-describedby={field?.describedBy ?? props["aria-describedby"]}
         aria-invalid={invalid || field?.invalid || undefined}
         data-invalid={invalid || field?.invalid || undefined}
@@ -46,14 +41,13 @@ export function Textarea({
       />
     </>
   );
-  if (label === undefined && labelLayout === undefined && description === undefined && validate === undefined) {
+  if (label === undefined && description === undefined && validate === undefined) {
     return compose();
   }
   return (
     <Field
       name={props.name ?? ""}
       label={label}
-      labelLayout={resolvedLayout}
       description={description}
       required={props.required}
       validate={validate}

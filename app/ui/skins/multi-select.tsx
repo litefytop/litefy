@@ -49,12 +49,25 @@ const optionClassesByState = ({ disabled }: SlotState) =>
 const checkClasses = "size-4 shrink-0 text-primary";
 const checkDisabledClasses = "size-4 shrink-0 text-disabled-foreground";
 
+/* 浮动标签态：label 沉在值位当占位，展开 / 有值时上浮缩小；空档时值文案隐藏让位。 */
+const floatTriggerLabelClasses =
+  "absolute start-3 top-1 z-10 origin-left max-w-[calc(100%-3rem)] truncate text-sm leading-5 text-muted-foreground " +
+  "translate-y-2 transition-[translate,scale] duration-sm ease-frame " +
+  "data-[float=up]:translate-y-0 data-[float=up]:scale-75";
+const floatTriggerLabelDisabledClasses = /* @__PURE__ */ cn(
+  floatTriggerLabelClasses,
+  "text-disabled-foreground",
+);
+const floatTriggerValueClasses = "min-w-0 translate-y-1.5 truncate data-empty:opacity-0";
+
 export function MultiSelect({
   className,
   classNames,
   disabled,
+  label,
   ...props
 }: MultiSelectProps) {
+  const hasLabel = label !== undefined;
   return (
     <MultiSelectHeadless
       {...props}
@@ -69,6 +82,12 @@ export function MultiSelect({
           group: groupClasses,
           option: optionClassesByState,
           check: ({ disabled: isDisabled }) => isDisabled ? checkDisabledClasses : checkClasses,
+          ...(hasLabel
+            ? {
+                triggerLabel: disabled ? floatTriggerLabelDisabledClasses : floatTriggerLabelClasses,
+                triggerValue: floatTriggerValueClasses,
+              }
+            : {}),
         },
         classNames,
       )}

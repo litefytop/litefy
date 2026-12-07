@@ -58,7 +58,7 @@ const triggerDisabledClasses = /* @__PURE__ */ cn(
   "cursor-not-allowed text-disabled-foreground",
 );
 
-const contentClasses = "w-full rounded-lg p-4 text-base leading-body";
+const contentClasses = "w-full rounded-lg bg-background p-4 text-base leading-body";
 
 const triggerPrimaryLayoutClasses =
   "flex min-h-control items-center rounded-md px-4 py-2";

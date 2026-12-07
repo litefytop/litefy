@@ -23,7 +23,7 @@ export default function Demo() {
             A beautiful, fast, and modern React UI library for building accessible and
             customizable web applications with ease.
           </p>
-          <Button onClick={() => setOpen(false)}>
+          <Button className="mx-auto w-full" onClick={() => setOpen(false)}>
             Continue
           </Button>
         </div>

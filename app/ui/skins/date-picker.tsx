@@ -23,6 +23,17 @@ export const datePickerClasses = {
     "mr-2 cursor-pointer text-foreground p-0 focus-visible:focus-ring",
     "pointer-events-auto size-7 min-h-0 min-w-0",
   ),
+  presets: /* @__PURE__ */ cn(
+    "[--width-control:2.0625rem]",
+    "flex flex-row flex-wrap items-start gap-x-3",
+  ),
+  presetList: "flex w-28 min-w-28 shrink-0 flex-col items-stretch",
+  preset: /* @__PURE__ */ cn(
+    "flex min-h-(--width-control) w-full cursor-pointer items-center gap-x-2 rounded px-2 text-left text-sm text-foreground",
+    "hover:bg-accent hover:text-accent-foreground",
+    "disabled:cursor-not-allowed disabled:text-disabled-foreground",
+    "[&_svg]:size-4 data-[selected=true]:font-strong",
+  ),
   popover: /* @__PURE__ */ cn(pickerContentLayoutClasses, calendarPopoverWidthClasses, "p-3"),
   panel: /* @__PURE__ */ cn(calendarInPanelClasses, calendarPanelWidthClasses, "gap-y-1"),
   invalid: "text-xs text-destructive-independent",

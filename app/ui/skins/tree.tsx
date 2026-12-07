@@ -14,7 +14,7 @@ const rowClasses =
   "focus-visible:focus-ring pe-3 py-2 " +
   "ps-(--litefy-indent) " + depthEval + " " +
   "before:absolute before:inset-y-1 before:w-0.5 before:rounded-sm before:bg-transparent " +
-  "before:left-[calc(var(--litefy-indent)_-_var(--spacing)_*_2_-_1px)]";
+  "before:left-[calc(var(--litefy-indent)_-_var(--spacing)_*_2_+_1px)]";
 
 const rowInteractiveClasses = /* @__PURE__ */ cn(
   rowClasses,
@@ -47,11 +47,7 @@ const treeSlots = {
   node: "min-w-0",
   clip: "min-w-0",
   branch:
-    "relative transition-[grid-template-rows] duration-md ease-frame" +
-    " before:absolute before:content-[''] before:inset-y-1 before:w-px" +
-    " before:bg-muted-foreground" +
-    " before:left-(--litefy-indent) " +
-    depthEval,
+    "transition-[grid-template-rows] duration-md ease-frame",
   icon:
     "inline-flex size-4 shrink-0 items-center justify-center [&_svg]:size-full" +
     " data-[open]:transition-transform data-[open]:duration-md data-[open]:ease-frame" +

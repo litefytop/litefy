@@ -326,7 +326,7 @@ function ColorWall({
   return (
     <div role="group" aria-label={`${label} ${t.wall}`} className="max-h-[62vh] overflow-auto">
       <div className="sm:min-w-[21.25rem]">
-        <div className="hidden sm:grid sm:grid-cols-[4.5rem_repeat(11,minmax(0,1fr))] sm:items-center sm:gap-1">
+        <div className="sm:sticky sm:top-0 sm:z-10 sm:bg-background hidden sm:grid sm:grid-cols-[4.5rem_repeat(11,minmax(0,1fr))] sm:items-center sm:gap-1">
           <span aria-hidden="true" />
           {TAILWIND_SHADES.map((shade) => (
             <span key={shade} className="text-center text-xs tabular-nums text-muted-foreground">

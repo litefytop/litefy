@@ -31,6 +31,16 @@ description: 按钮触发器 + 单日历面板——点一次选一天，`mode="
 
 <ComponentPreview name="date-picker-range" />
 
+### 快捷区间
+
+`presets` 让面板变成**日历旁挂 list 的紧凑双列**（AntD 式）：左列是竖排快捷项，点快捷项即提交对应区间并关闭面板；右侧日历同屏显示，自定义选择直接点日历，改选永远一跳。快捷项的日期换算由消费方完成——组件只收 `Date` / `DateRange`，不内置「今天」「本月」这类语义。当前值与某项逐端相等时该行加粗并带尾部勾。
+
+双列时走**紧凑档**：格子与 list 行高局部缩到 33×33（44×44 是移动端触控标准，桌面指针输入 33 够用）；窄屏放不下双列时 list 自动折到日历上方占整行，格子不压缩。未传 `presets` 时日历保持 44×44 直接显示。
+
+<ComponentPreview name="date-picker-presets" />
+
+快捷项行 DOM 在日历之前，面板打开时首焦点落在第一颗快捷钮。
+
 ### 禁用
 
 `disabled` 同时原生禁用触发按钮、关闭按钮与日历控件，打开、清空、日期选择和键盘导航由 JavaScript 阻断。
@@ -58,13 +68,14 @@ description: 按钮触发器 + 单日历面板——点一次选一天，`mode="
 | `disabled`        | `boolean`                                            | 禁用触发按钮、关闭按钮与面板                                                                    |
 | `invalid`         | `boolean`                                            | 外部校验失败状态——发出 `data-invalid`                                                          |
 | `firstDayOfWeek`  | `0 \| 1`                                             | 每周第一天（`0` = 周日，`1` = 周一），默认 `0`                                                               |
+| `presets`         | `{ label: string; value: Date \| DateRange }[]`       | 日历旁挂 list 的快捷项；`value` 形态须与 `mode` 匹配（single 认 `Date`，range 认 `DateRange`），点击提交并关面板；传入后日历走 33px 紧凑档 |
 | `isDateDisabled`  | `(date: Date) => boolean`                            | 禁用日历中日期的判断函数                                                                                  |
 | `weekdayLabels` / `monthLabels` | `string[]`                              | 国际化时整体替换星期与月份名，默认英文缩写 / 英文月份                                                           |
 | `trailing`        | `React.ReactNode`                                    | 触发按钮右侧的附加节点（如调用方自带的清除钮），默认不渲染                                            |
 | `onKeyDown`       | `React.KeyboardEventHandler<HTMLElement>`           | 在内置按键处理之前执行；`preventDefault()` 可取消内置行为                                              |
 | `className`       | `string`                                             | 字段根节点自定义类名，与 `classNames.root` 合并                                                              |
-| `classNames`      | `{ root?: string; trigger?: string; icon?: string; text?: string; trailing?: string; trailingClose?: string; popover?: string; panel?: string; invalid?: string; calendar?: CalendarClassNames }` | `root` 控制字段根节点，`trigger` 控制触发按钮，`icon` 控制日历图标盒，`text` 控制显示文本（占位与已选值），`trailing` / `trailingClose` 控制行尾附加节点与内置关闭钮，`popover` 控制浮层，`panel` 控制日历面板，`invalid` 控制区间错误文案；浮层随面板自然宽，受视口宽度减 1rem 限制 |
-| `styles`          | `{ root?; trigger?; icon?; text?; trailing?; popover?; panel?; invalid? }` —— 值均为 `React.CSSProperties` | 各槽位内联样式；没有 `trailingClose` 或 `calendar` 样式槽位 |
+| `classNames`      | `{ root?: string; trigger?: string; icon?: string; text?: string; trailing?: string; trailingClose?: string; presets?: string; presetList?: string; preset?: string; popover?: string; panel?: string; invalid?: string; calendar?: CalendarClassNames }` | `root` 控制字段根节点，`trigger` 控制触发按钮，`icon` 控制日历图标盒，`text` 控制显示文本（占位与已选值），`trailing` / `trailingClose` 控制行尾附加节点与内置关闭钮，`presets` / `presetList` / `preset` 控制双列面板容器、快捷项列表与行，`popover` 控制浮层，`panel` 控制日历面板，`invalid` 控制区间错误文案；浮层随面板自然宽，受视口宽度减 1rem 限制 |
+| `styles`          | `{ root?; trigger?; icon?; text?; trailing?; presets?; presetList?; preset?; popover?; panel?; invalid? }` —— 值均为 `React.CSSProperties` | 各槽位内联样式；没有 `trailingClose` 或 `calendar` 样式槽位 |
 
 ## 与 Calendar 的关系
 

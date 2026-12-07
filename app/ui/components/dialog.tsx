@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { createRoot } from "react-dom/client";
-import { CircleCheck, CircleHelp, TriangleAlert, X } from "./icons";
+import { CircleCheck, CircleHelp, CircleX, TriangleAlert, X } from "./icons";
 import { trapTabKey } from "../utils/trap-tab-key";
 export type DialogRootProps = Omit<React.ComponentProps<"dialog">, "className"> & {
     className?: string;
@@ -115,7 +115,7 @@ export type DialogCommandOptions = {
 };
 const commandIcons: Record<DialogCommandType, React.ReactNode> = {
     success: <CircleCheck data-status="success"/>,
-    error: <X data-status="error"/>,
+    error: <CircleX data-status="error"/>,
     warning: <TriangleAlert data-status="warning"/>,
     info: <CircleHelp data-status="info"/>,
 };

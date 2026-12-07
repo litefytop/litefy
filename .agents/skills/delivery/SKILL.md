@@ -5,7 +5,7 @@ description: 任何代码或文档改动前调用——蓝图先行，按域分�
 
 # 交付链（改了上游就逐环检查下游，不许只改一环）
 
-1. 蓝图先行：开工前读 `references/blueprint.md`，按域判定找 `.agents/blueprints/` 对应蓝图；无蓝图先补域定义再建文件。源码改动先把目标态写进蓝图经用户同意，施工中蓝图只读。
+1. 蓝图先行：开工前读 `references/blueprint.md`，按域判定找 `.agents/blueprints/` 对应蓝图；无蓝图先补域定义再建文件。蓝图重写永远第一个执行：先把目标蓝图整文件重写（Write 覆盖）经用户同意，之后才动源码，施工中蓝图只读。
 2. 域分支施工：
    1. UI 库源码（components / skins / utils，不含 schemes）→ `references/ui-source.md`
    2. 组件/utils 文档与 demo（content/docs/component、utils，app/demos）→ `references/ui-docs.md`

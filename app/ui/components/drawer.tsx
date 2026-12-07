@@ -2,6 +2,7 @@
 import * as React from "react";
 import { trapTabKey } from "../utils/trap-tab-key";
 import { getTransitionDurationMs } from "../utils/scheme-duration";
+import { useDrag } from "../utils/use-drag";
 export type DrawerSize = "sm" | "md" | "lg";
 export type DrawerPlacement = "left" | "right" | "top" | "bottom";
 export type DrawerOrientation = "horizontal" | "vertical";
@@ -46,12 +47,8 @@ export function DrawerContent({ children, ...props }: DrawerContentProps) {
       {children}
     </div>);
 }
-export interface DrawerDragApi {
-    isDragging: boolean;
-    handlePointerDown: (e: React.PointerEvent<HTMLElement>) => void;
-}
 export interface DrawerProps extends Omit<DrawerWrapperProps, "classNames" | "styles"> {
-    drag?: DrawerDragApi;
+    drag?: boolean;
 
     classNames?: {
         stage?: string;
@@ -76,6 +73,28 @@ export function Drawer({ className, style, classNames, styles, size, placement =
     const wrapperRef = React.useRef<HTMLDivElement>(null);
     const openRef = React.useRef(open);
     const animRef = React.useRef<Animation | null>(null);
+    const horizontal = placement === "left" || placement === "right";
+    const [paneSize, setPaneSize] = React.useState<number | null>(null);
+    const dragBaseRef = React.useRef(0);
+    const resize = useDrag({
+        disabled: !open,
+        onDragStart: () => {
+            const el = wrapperRef.current;
+            if (!el)
+                return;
+            dragBaseRef.current = horizontal ? el.offsetWidth : el.offsetHeight;
+        },
+        onDragMove: (info) => {
+            const delta = placement === "left" ? info.dx
+                : placement === "right" ? -info.dx
+                    : placement === "top" ? info.dy
+                        : -info.dy;
+            setPaneSize(Math.max(80, dragBaseRef.current + delta));
+        },
+    });
+    const paneStyle = drag && paneSize !== null
+        ? { ...(horizontal ? { width: paneSize } : { height: paneSize }), ...styles?.wrapper }
+        : styles?.wrapper;
     const animatePane = React.useCallback((wrapper: HTMLDivElement, transforms: string[]) => {
         animRef.current?.cancel();
         const anim = wrapper.animate(transforms.map((transform) => ({ transform })), {
@@ -142,8 +161,8 @@ export function Drawer({ className, style, classNames, styles, size, placement =
             }
         }}>
       <DrawerStage ref={stageRef} placement={placement} className={classNames?.stage} style={styles?.stage}>
-        <DrawerWrapper {...props} ref={setRefs} size={size} placement={placement} data-static={!drag?.isDragging || undefined} className={classNames?.wrapper} style={styles?.wrapper}>
-          {drag && <DrawerDrag className={classNames?.drag} style={styles?.drag} onPointerDown={drag.handlePointerDown}/>}
+        <DrawerWrapper {...props} ref={setRefs} size={size} placement={placement} data-static={!resize.isDragging || undefined} className={classNames?.wrapper} style={paneStyle}>
+          {drag && <DrawerDrag className={classNames?.drag} style={styles?.drag} onPointerDown={resize.handlePointerDown}/>}
           <DrawerContent className={classNames?.content} style={styles?.content}>
             {children}
           </DrawerContent>

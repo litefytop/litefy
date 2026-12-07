@@ -2,7 +2,7 @@
 import * as React from "react";
 import { Check } from "./icons";
 import { Popover } from "./popover";
-import { Field, useFieldLabelLayout, type FieldClassNames, type FieldLabelLayout, type FieldValidateResult } from "./form";
+import { Field, type FieldClassNames, type FieldValidateResult } from "./form";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 export interface MultiSelectOption {
     label: string;
@@ -18,7 +18,6 @@ export interface MultiSelectProps extends Omit<React.ComponentProps<"button">, "
     trigger?: React.ReactNode;
     placeholder?: string;
     label?: React.ReactNode;
-    labelLayout?: FieldLabelLayout;
     description?: React.ReactNode;
     validate?: (value: string) => FieldValidateResult | Promise<FieldValidateResult>;
     validateTrigger?: "submit" | "change" | "blur";
@@ -31,6 +30,8 @@ export interface MultiSelectProps extends Omit<React.ComponentProps<"button">, "
         group?: string;
         option?: SlotClassName;
         check?: SlotClassName;
+        triggerLabel?: string;
+        triggerValue?: string;
     };
     checkNode?: React.ReactNode;
     styles?: {
@@ -40,8 +41,7 @@ export interface MultiSelectProps extends Omit<React.ComponentProps<"button">, "
     disabled?: boolean;
 }
 const NO_VALUES: string[] = [];
-export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange, trigger, placeholder = "Select options", label, labelLayout, description, validate, validateTrigger, fieldClassNames, name, className, classNames, checkNode, styles, disabled, ...props }: MultiSelectProps) {
-    const layout = useFieldLabelLayout(labelLayout);
+export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange, trigger, placeholder = "Select options", label, description, validate, validateTrigger, fieldClassNames, name, className, classNames, checkNode, styles, disabled, ...props }: MultiSelectProps) {
     const [uncontrolledValue, setValue] = React.useState<string[]>(defaultValue);
     const isControlled = value !== undefined;
     const innerValue = isControlled ? value : uncontrolledValue;
@@ -143,10 +143,10 @@ export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange
         listRef.current?.querySelectorAll("[role='option']")[highlight]?.scrollIntoView({ block: "nearest" });
     }, [highlight]);
     const valueText = innerValue.length > 0 ? `${placeholder} (${innerValue.length})` : placeholder;
-    const defaultTrigger = layout === "cell" && label !== undefined
+    const defaultTrigger = label !== undefined
         ? (<>
-            <span className="mr-auto truncate">{label}</span>
-            <span className="ml-auto truncate">{valueText}</span>
+            <span className={classNames?.triggerLabel} data-float={open || innerValue.length > 0 ? "up" : undefined}>{label}</span>
+            <span className={classNames?.triggerValue} data-empty={innerValue.length === 0 || undefined}>{valueText}</span>
           </>)
         : valueText;
     const composeBody = (field?: { id: string; describedBy: string | undefined; invalid: boolean }) => (<Popover {...props} id={field?.id ?? props.id} aria-describedby={field?.describedBy ?? props["aria-describedby"]} aria-invalid={field?.invalid || undefined} aria-haspopup="listbox" aria-controls={listId} placement={{ matchWidth: true }} open={open} onOpenChange={setOpenState} trigger={trigger ?? defaultTrigger} contentKeyDown={handleListKeyDown} disabled={disabled} classNames={{ trigger: className, content: classNames?.content }}>
@@ -165,13 +165,12 @@ export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange
           </React.Fragment>))}
       </ul>
     </Popover>);
-    if (description === undefined && validate === undefined && !(label !== undefined && layout !== "cell")) {
+    if (description === undefined && validate === undefined) {
         return composeBody();
     }
     return (<Field
       name={name ?? ""}
-      label={layout === "cell" ? undefined : label}
-      labelLayout={layout}
+      label={undefined}
       description={description}
       validate={validate}
       validateTrigger={validateTrigger}

@@ -1,16 +1,22 @@
 "use client";
 import * as React from "react";
-import { Calendar as CalendarIcon, X as CloseIcon } from "./icons";
+import { Calendar as CalendarIcon, Check, X as CloseIcon } from "./icons";
 import { type CalendarClassNames, type CalendarRange, type CalendarView, Calendar } from "./calendar";
 import { PickerContent, PickerRoot } from "./picker";
 import { usePanelFocus } from "../utils/use-panel-focus";
 import { useFloatingPanel } from "../utils/use-floating-panel";
-import { currentDate, startOfMonth, toISODate } from "../utils/date-math";
+import { currentDate, isSameDate, startOfMonth, toISODate } from "../utils/date-math";
 
 /** 区间模式（`mode="range"`）的值，两端都是 Date 对象；单端未选为 null。 */
 export interface DateRange {
     start: Date | null;
     end: Date | null;
+}
+
+/** 面板顶部快捷区间行的一项；`value` 形态须与 `mode` 匹配（single 认 `Date`，range 认 `DateRange`）。 */
+export interface DatePickerPreset {
+    label: string;
+    value: Date | DateRange;
 }
 
 export interface DatePickerClassNames {
@@ -20,6 +26,9 @@ export interface DatePickerClassNames {
     text?: string;
     trailing?: string;
     trailingClose?: string;
+    presets?: string;
+    presetList?: string;
+    preset?: string;
     popover?: string;
     panel?: string;
     invalid?: string;
@@ -32,6 +41,9 @@ export interface DatePickerStyles {
     icon?: React.CSSProperties;
     text?: React.CSSProperties;
     trailing?: React.CSSProperties;
+    presets?: React.CSSProperties;
+    presetList?: React.CSSProperties;
+    preset?: React.CSSProperties;
     popover?: React.CSSProperties;
     panel?: React.CSSProperties;
     invalid?: React.CSSProperties;
@@ -54,6 +66,8 @@ export interface DatePickerProps {
     monthLabels?: string[];
     isDateDisabled?: (date: Date) => boolean;
     firstDayOfWeek?: 0 | 1;
+    /** 日历旁挂 list 的快捷区间行；语义换算由消费方完成，本组件只提交值。 */
+    presets?: DatePickerPreset[];
     disabled?: boolean;
     invalid?: boolean;
     /** 字段行尾的附加节点（如调用方自带的清除钮）。 */
@@ -75,6 +89,21 @@ function rangeSignature(value: DateRange): string {
     return `${value.start ? toISODate(value.start) : ""}|${value.end ? toISODate(value.end) : ""}`;
 }
 
+/* 快捷项选中态：值与快捷项逐端 isSameDate 相等（形态与 mode 不匹配视为未选中）。 */
+function presetMatches(preset: DatePickerPreset, value: Date | null | DateRange): boolean {
+    if (preset.value instanceof Date) {
+        return value instanceof Date && value !== null && isSameDate(preset.value, value);
+    }
+    if (value === null || value instanceof Date) return false;
+    const { start, end } = preset.value;
+    return (
+        (!!start === !!value.start) &&
+        (!!end === !!value.end) &&
+        (!start || !value.start || isSameDate(start, value.start)) &&
+        (!end || !value.end || isSameDate(end, value.end))
+    );
+}
+
 export function DatePicker({
     mode = "single",
     value: controlledValue,
@@ -88,6 +117,7 @@ export function DatePicker({
     monthLabels,
     isDateDisabled,
     firstDayOfWeek = 0,
+    presets,
     disabled,
     invalid,
     trailing,
@@ -108,6 +138,7 @@ export function DatePicker({
         : EMPTY;
 
     const [open, setOpen] = React.useState(false);
+    const hasMenu = !!presets && presets.length > 0;
     const [picking, setPicking] = React.useState<"start" | "end">("start");
     const [selected, setSelected] = React.useState<Date | null>(singleValue);
     const [selectedRange, setSelectedRange] = React.useState<CalendarRange>(() => toCalendarRange(rangeValue));
@@ -176,6 +207,19 @@ export function DatePicker({
         setOpen(true);
     };
 
+    const applyPreset = (preset: DatePickerPreset) => {
+        if (disabled) return;
+        if (range) {
+            if (preset.value instanceof Date) return;
+            commitRange({ start: preset.value.start, end: preset.value.end });
+            setPicking("start");
+            setOpen(false);
+            return;
+        }
+        if (!(preset.value instanceof Date)) return;
+        commitSingle(preset.value);
+    };
+
     const handleSelect = (date: Date) => {
         if (disabled) return;
         if (!range) {
@@ -228,6 +272,26 @@ export function DatePicker({
         : { start: selectedRange.start, end: hoveredDate };
 
     const rangeInvalid = !!(selectedRange.start && selectedRange.end && selectedRange.end < selectedRange.start);
+
+    const renderPresetRows = () =>
+        presets?.map((preset) => {
+            const active = presetMatches(preset, range ? rangeValue : singleValue);
+            return (
+                <button
+                    key={preset.label}
+                    type="button"
+                    disabled={disabled}
+                    aria-pressed={active}
+                    data-selected={active || undefined}
+                    onClick={() => applyPreset(preset)}
+                    className={classNames?.preset}
+                    style={styles?.preset}
+                >
+                    {preset.label}
+                    {active ? <Check aria-hidden /> : null}
+                </button>
+            );
+        });
 
     let displayText: string | null;
     if (range) {
@@ -300,24 +364,50 @@ export function DatePicker({
                 style={styles?.popover}
                 className={classNames?.popover}
             >
-                <Calendar
-                    disabled={disabled}
-                    className={classNames?.panel}
-                    style={styles?.panel}
-                    value={range ? selectedRange.start : selected}
-                    range={range ? previewRange : undefined}
-                    weekdayLabels={weekdayLabels}
-                    monthLabels={monthLabels}
-                    visibleMonth={visibleMonth}
-                    view={view}
-                    onChange={handleSelect}
-                    onVisibleMonthChange={setVisibleMonth}
-                    onViewChange={setView}
-                    onHoverDateChange={range ? setHoveredDate : undefined}
-                    isDateDisabled={isDateDisabled}
-                    firstDayOfWeek={firstDayOfWeek}
-                    classNames={classNames?.calendar}
-                />
+                {hasMenu ? (
+                    <div className={classNames?.presets} style={styles?.presets}>
+                        <div className={classNames?.presetList} style={styles?.presetList}>
+                            {renderPresetRows()}
+                        </div>
+                        <Calendar
+                            disabled={disabled}
+                            className={classNames?.panel}
+                            style={styles?.panel}
+                            value={range ? selectedRange.start : selected}
+                            range={range ? previewRange : undefined}
+                            weekdayLabels={weekdayLabels}
+                            monthLabels={monthLabels}
+                            visibleMonth={visibleMonth}
+                            view={view}
+                            onChange={handleSelect}
+                            onVisibleMonthChange={setVisibleMonth}
+                            onViewChange={setView}
+                            onHoverDateChange={range ? setHoveredDate : undefined}
+                            isDateDisabled={isDateDisabled}
+                            firstDayOfWeek={firstDayOfWeek}
+                            classNames={classNames?.calendar}
+                        />
+                    </div>
+                ) : (
+                    <Calendar
+                        disabled={disabled}
+                        className={classNames?.panel}
+                        style={styles?.panel}
+                        value={range ? selectedRange.start : selected}
+                        range={range ? previewRange : undefined}
+                        weekdayLabels={weekdayLabels}
+                        monthLabels={monthLabels}
+                        visibleMonth={visibleMonth}
+                        view={view}
+                        onChange={handleSelect}
+                        onVisibleMonthChange={setVisibleMonth}
+                        onViewChange={setView}
+                        onHoverDateChange={range ? setHoveredDate : undefined}
+                        isDateDisabled={isDateDisabled}
+                        firstDayOfWeek={firstDayOfWeek}
+                        classNames={classNames?.calendar}
+                    />
+                )}
                 {range ? (
                     <div className={classNames?.invalid} style={styles?.invalid} role="alert">
                         {rangeInvalid ? invalidText : ""}

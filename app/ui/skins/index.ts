@@ -73,7 +73,7 @@ export { Dialog, dialog } from "./dialog";
 export { Donut } from "./donut";
 export type { DonutProps } from "@/ui";
 export { Drawer } from "./drawer";
-export type { DrawerProps, DrawerDragApi } from "@/ui";
+export type { DrawerProps } from "@/ui";
 export { DropdownMenu } from "./dropdown-menu";
 export type { DropdownMenuProps } from "@/ui";
 export { FloatingToc, FloatingTocTrigger, FloatingTocBar, FloatingTocContent, FloatingTocItem } from "./floating-toc";

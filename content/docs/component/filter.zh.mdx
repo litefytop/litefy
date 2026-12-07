@@ -41,7 +41,7 @@ Filter 是「触发钮 + 侧边抽屉」：点击触发钮从侧边滑出筛选�
 | `searchField` | `string` | 统一文本搜索产出的虚拟字段名，默认 `q`；跨列匹配语义由消费方解释 |
 | `placement` | `"left" \| "right" \| "top" \| "bottom"` | 抽屉滑出方向，默认 `left`；尺寸固定 `md` |
 | `disabled` | `boolean` | 组级禁用：触发钮不可开抽屉，面板内全部控件与高级筛选同步禁用，默认 `false` |
-| `texts` | `FilterTexts` | 文案契约（`triggerText` / `closeText` / `searchPlaceholder` / `searchLabel` / `advancedFilterText` / `minLabel` / `maxLabel` / `clearText`），默认英文，宿主整体替换换语言 |
+| `texts` | `FilterTexts` | 文案契约（`triggerText` / `closeText` / `searchPlaceholder` / `searchLabel` / `advancedFilterText` / `minLabel` / `maxLabel` / `clearText` / `todayText` / `yesterdayText` / `thisMonthText` / `lastMonthText` / `thisYearText`），默认英文，宿主整体替换换语言 |
 | `className` | `string` | 根容器自定义类名，与 `classNames.root` 合并 |
 | `classNames` | `FilterClassNames` | 槽位类名；`root` / `trigger` / `count` / `drawer` / `panel` / `footer` / `close` / `section` / `sectionTitle` / `titleIcon` / `option` / `advanced` 是自有节点，`search` / `numberRange` / `date` / `combobox` / `comboboxDialog` 透传给内嵌控件 |
 | `styles` | `FilterStyles` | 自有节点槽位内联样式 |
@@ -64,7 +64,7 @@ Filter 是「触发钮 + 侧边抽屉」：点击触发钮从侧边滑出筛选�
 | `text` | 统一搜索框 | `{ field: searchField, operator: "contains", value }` |
 | `enum` | 纯文本全宽选项行，点击累积、再点取消（多选，选中行加粗带尾部勾） | `{ field, operator: "is", value: string[] }`（任一命中），全取消不产出规则 |
 | `number` | 数字区间输入框（两个 5 字符宽输入框中间 `-` 连接，`Min` / `Max` 占位） | 两值齐发 `between`，单值 `gte` / `lte` |
-| `date` | 日期区间（恒为区间选择；起止同日即单日，只填一侧即「之后 / 之前」） | 两值齐发 `between`，单侧 `after` / `before` |
+| `date` | 日期区间（恒为区间选择；起止同日即单日，只填一侧即「之后 / 之前」），面板顶部带快捷区间行——今天 / 昨天 / 本月 / 上个月 / 今年，点击直接产出对应 `between` | 两值齐发 `between`，单侧 `after` / `before`；快捷项直接 `between` |
 
 ### data-* 属性
 

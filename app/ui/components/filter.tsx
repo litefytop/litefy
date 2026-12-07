@@ -3,7 +3,7 @@ import * as React from "react";
 import { Check, Search } from "./icons";
 import { Input } from "./input";
 import { NumberRangeInput } from "./number-range-input";
-import { DatePicker, type DateRange } from "./date-picker";
+import { DatePicker, type DatePickerPreset, type DateRange } from "./date-picker";
 import { Drawer, type DrawerPlacement } from "./drawer";
 import {
     FilterCombobox,
@@ -12,7 +12,7 @@ import {
 } from "./filter-combobox";
 import { type FilterComboboxField } from "../utils/combobox-query";
 import { type FilterOperator, type FilterRule, splitSegments } from "../utils/filter-query";
-import { parseISODate, toISODate } from "../utils/date-math";
+import { parseISODate, toISODate, currentDate, addDays, addMonths, dateFromParts, endOfMonth, startOfMonth } from "../utils/date-math";
 
 export type FilterFieldType = "text" | "enum" | "number" | "date";
 
@@ -35,6 +35,11 @@ export interface FilterTexts {
     minLabel?: string;
     maxLabel?: string;
     clearText?: string;
+    todayText?: string;
+    yesterdayText?: string;
+    thisMonthText?: string;
+    lastMonthText?: string;
+    thisYearText?: string;
 }
 
 export interface FilterControlClassNames<P> {
@@ -108,6 +113,11 @@ const DEFAULT_TEXTS: Required<FilterTexts> = {
     minLabel: "Min",
     maxLabel: "Max",
     clearText: "Clear",
+    todayText: "Today",
+    yesterdayText: "Yesterday",
+    thisMonthText: "This month",
+    lastMonthText: "Last month",
+    thisYearText: "This year",
 };
 
 const SEARCH_FIELD_DEFAULT = "q";
@@ -282,6 +292,23 @@ export function Filter({
                 {field.type === "date" ? (
                     (() => {
                         const [start, end] = rulePair(rule);
+                        /* 快捷区间的语义换算在 Filter 现算（date-math），规则值存绝对日期。 */
+                        const today = currentDate();
+                        const lastMonth = addMonths(today, -1);
+                        const year = today.getFullYear();
+                        const datePresets: DatePickerPreset[] = [
+                            { label: resolvedTexts.todayText, value: { start: today, end: today } },
+                            { label: resolvedTexts.yesterdayText, value: { start: addDays(today, -1), end: addDays(today, -1) } },
+                            { label: resolvedTexts.thisMonthText, value: { start: startOfMonth(today), end: endOfMonth(today) } },
+                            { label: resolvedTexts.lastMonthText, value: { start: startOfMonth(lastMonth), end: endOfMonth(lastMonth) } },
+                            {
+                                label: resolvedTexts.thisYearText,
+                                value: {
+                                    start: startOfMonth(dateFromParts(year, 0, 1)),
+                                    end: endOfMonth(dateFromParts(year, 11, 1)),
+                                },
+                            },
+                        ];
                         return (
                             <DatePicker
                                 mode="range"
@@ -289,6 +316,7 @@ export function Filter({
                                     start: start ? parseISODate(start) : null,
                                     end: end ? parseISODate(end) : null,
                                 }}
+                                presets={datePresets}
                                 onValueChange={(next) => {
                                     const picked = next as DateRange;
                                     setFieldRule(

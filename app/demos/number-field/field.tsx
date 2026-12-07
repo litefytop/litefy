@@ -16,7 +16,6 @@ export default function Demo() {
       />
       <NumberField
         label="Price"
-        labelLayout="horizontal"
         prefix="$"
         name="price"
         min={0}

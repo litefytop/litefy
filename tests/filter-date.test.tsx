@@ -6,6 +6,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { Filter, type FilterFieldConfig } from "../app/ui/components/filter";
 import { Filter as FilterSkin } from "@/ui/skins";
 import type { FilterRule } from "../app/ui/utils/filter-query";
+import { addDays, addMonths, currentDate, endOfMonth, startOfMonth, toISODate } from "../app/ui/utils/date-math";
 
 /* jsdom 没有 Popover / Web Animations / 对话框模态能力，这里打最小桩：
    只验证状态与事件链路，不验证几何定位。hoisted 先于模块导入执行
@@ -53,6 +54,12 @@ function buttonByText(root: ParentNode, text: string): HTMLElement | null {
     return buttons.find((item) => item.textContent?.includes(text)) ?? null;
 }
 
+/* DatePicker 触发按钮：Filter 触发钮同为 aria-haspopup="dialog"，取抽屉内的那颗；
+   应用快捷项后显示文本变成具体日期，占位文案不再可用。 */
+function pickerTrigger(root: ParentNode): HTMLElement | null {
+    return root.querySelector<HTMLElement>("dialog button[aria-haspopup='dialog']");
+}
+
 describe("filter date range interaction", () => {
     let container: HTMLElement;
     let root: Root;
@@ -78,6 +85,8 @@ describe("filter date range interaction", () => {
         expect(container.querySelector("dialog[open]")).not.toBeNull();
 
         click(buttonByText(container, "Select a date range")!);
+        /* 双列同显：日历直接可见（无菜单态）。 */
+        expect(container.querySelector('[role="grid"]')).not.toBeNull();
 
         const days = Array.from(
             container.querySelectorAll<HTMLElement>("button[data-date]:not([data-outside-month])"),
@@ -116,6 +125,105 @@ describe("filter date range interaction", () => {
         expect(lastCall).toEqual([
             { id: "filter-dueDate", field: "dueDate", operator: "between", value: [sameISO, sameISO] },
         ]);
+    });
+
+    /* 快捷区间：点击 preset 直接产出 between 规则并关面板（用户定 2026-12-07）。 */
+    it("date presets emit between rules with absolute dates", () => {
+        container = document.createElement("div");
+        document.body.append(container);
+        root = createRoot(container);
+        const onChange = vi.fn();
+        setup(onChange);
+
+        click(buttonByText(container, "Filters")!);
+        click(buttonByText(container, "Select a date range")!);
+
+        const today = currentDate();
+        click(buttonByText(container, "Today")!);
+        const todayISO = toISODate(today);
+        expect(onChange).toHaveBeenLastCalledWith([
+            { id: "filter-dueDate", field: "dueDate", operator: "between", value: [todayISO, todayISO] },
+        ]);
+
+        click(pickerTrigger(container)!);
+        click(buttonByText(container, "This month")!);
+        expect(onChange).toHaveBeenLastCalledWith([
+            {
+                id: "filter-dueDate",
+                field: "dueDate",
+                operator: "between",
+                value: [toISODate(startOfMonth(today)), toISODate(endOfMonth(today))],
+            },
+        ]);
+
+        click(pickerTrigger(container)!);
+        click(buttonByText(container, "Last month")!);
+        const lastMonth = addMonths(today, -1);
+        expect(onChange).toHaveBeenLastCalledWith([
+            {
+                id: "filter-dueDate",
+                field: "dueDate",
+                operator: "between",
+                value: [toISODate(startOfMonth(lastMonth)), toISODate(endOfMonth(lastMonth))],
+            },
+        ]);
+    });
+
+    /* 值与快捷项逐端相等时该行发 data-selected，换值后取消。 */
+    it("preset rows reflect selected state after applying", () => {
+        container = document.createElement("div");
+        document.body.append(container);
+        root = createRoot(container);
+        const onChange = vi.fn();
+        setup(onChange);
+
+        click(buttonByText(container, "Filters")!);
+        click(buttonByText(container, "Select a date range")!);
+        const todayRow = buttonByText(container, "Today")!;
+        expect(todayRow.dataset.selected).toBeUndefined();
+
+        click(todayRow);
+        click(pickerTrigger(container)!);
+        const selectedRow = buttonByText(container, "Today")!;
+        expect(selectedRow.dataset.selected).toBe("true");
+        expect(selectedRow.getAttribute("aria-pressed")).toBe("true");
+
+        /* 换成昨天后 Today 行取消选中。 */
+        click(buttonByText(container, "Yesterday")!);
+        click(pickerTrigger(container)!);
+        expect(buttonByText(container, "Today")!.dataset.selected).toBeUndefined();
+        const yesterdayISO = toISODate(addDays(currentDate(), -1));
+        expect(onChange).toHaveBeenLastCalledWith([
+            { id: "filter-dueDate", field: "dueDate", operator: "between", value: [yesterdayISO, yesterdayISO] },
+        ]);
+    });
+
+    /* 双列同显（用户定 2026-12-07 三次定稿）：list 与日历同屏、紧凑档 33px 覆写，无菜单态。
+       紧凑类来自皮肤注入，用皮肤 Filter 验证。 */
+    it("side-by-side presets render with compact density", () => {
+        container = document.createElement("div");
+        document.body.append(container);
+        root = createRoot(container);
+        const onChange = vi.fn();
+        act(() => {
+            root.render(
+                <FilterSkin fields={[{ name: "dueDate", label: "Due date", type: "date" }]} onChange={onChange} />,
+            );
+        });
+
+        click(buttonByText(container, "Filters")!);
+        click(pickerTrigger(container)!);
+
+        expect(buttonByText(container, "Today")).not.toBeNull();
+        expect(container.querySelector('[role="grid"]')).not.toBeNull();
+        expect(buttonByText(container, "Custom range")).toBeNull();
+
+        /* 紧凑档：双列容器局部覆写 --width-control 为 33px，日历在其中。 */
+        const panel = Array.from(container.querySelectorAll<HTMLElement>("div")).find((item) =>
+            item.getAttribute("class")?.includes("--width-control:2.0625rem"),
+        );
+        expect(panel).not.toBeUndefined();
+        expect(panel!.querySelector('[role="grid"]')).not.toBeNull();
     });
 
     /* 回归：Filter 内嵌的是 headless DatePicker，日历子皮肤必须由 filter

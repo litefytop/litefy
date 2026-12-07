@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Field, useFieldLabelLayout, type FieldClassNames, type FieldLabelLayout, type FieldValidateResult } from "./form";
+import { Field, type FieldClassNames, type FieldValidateResult } from "./form";
 
 export type InputProps = Omit<React.ComponentProps<"input">, "type" | "className"> & {
   type?: "text" | "email" | "url" | "tel" | "search";
@@ -9,7 +9,6 @@ export type InputProps = Omit<React.ComponentProps<"input">, "type" | "className
   trailing?: React.ReactNode;
   invalid?: boolean;
   label?: React.ReactNode;
-  labelLayout?: FieldLabelLayout;
   description?: React.ReactNode;
   validate?: (value: string) => FieldValidateResult | Promise<FieldValidateResult>;
   validateTrigger?: "submit" | "change" | "blur";
@@ -76,23 +75,20 @@ export function Input({
   ref,
   "data-border": border,
   label,
-  labelLayout,
   description,
   validate,
   validateTrigger,
   fieldClassNames,
   ...props
 }: InputProps) {
-  const resolvedLayout = useFieldLabelLayout(labelLayout);
   const composeGroup = (field?: { id: string; name: string; describedBy: string | undefined; invalid: boolean; label: React.ReactNode }) => (
     <div
       data-invalid={invalid || field?.invalid || props["data-invalid"]}
       data-border={border}
-      data-label-layout={field ? resolvedLayout : labelLayout}
       className={[classNames?.group, className].filter(Boolean).join(" ") || undefined}
       style={style}
     >
-      {resolvedLayout === "cell" && field?.label}
+      {field?.label}
       {leading && (
         <InputLeading className={classNames?.leading} style={styles?.leading}>
           {leading}
@@ -104,7 +100,7 @@ export function Input({
         id={field?.id ?? props.id}
         name={field?.name ?? props.name}
         autoComplete={props.autoComplete ?? (props.type === "email" ? "email" : props.type === "tel" ? "tel" : props.type === "url" ? "url" : props.type === "search" ? "search" : undefined)}
-        placeholder={resolvedLayout === "cell" ? props.placeholder ?? " " : props.placeholder}
+        placeholder={props.placeholder ?? " "}
         aria-describedby={field?.describedBy ?? props["aria-describedby"]}
         aria-invalid={invalid || field?.invalid}
         data-invalid={invalid || field?.invalid || undefined}
@@ -118,14 +114,13 @@ export function Input({
       )}
     </div>
   );
-  if (label === undefined && labelLayout === undefined && description === undefined && validate === undefined) {
+  if (label === undefined && description === undefined && validate === undefined) {
     return composeGroup();
   }
   return (
     <Field
       name={props.name ?? ""}
       label={label}
-      labelLayout={resolvedLayout}
       description={description}
       required={props.required}
       validate={validate}

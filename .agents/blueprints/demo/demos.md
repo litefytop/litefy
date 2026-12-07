@@ -7,7 +7,7 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 1. 目录即正本：`app/demos/<name>/`，文档页经 `ComponentPreview name="<name>-<file>"` 挂载，示例墙按目录名匹配追加变体名（消费端归 `site/widgets/` 蓝图）。
 2. 示例墙只消费各目录 `basic.tsx`（`site/widgets/example-wall.md`），注册表组件条目只有 url + skin（`distribution/cli.md`）——basic 之外的 demo 只进文档页，示例墙与注册表不受影响。
 3. demo 选项数按 `usage.md` 第 17 条按场景选型，不设项数硬规则（tablist 场景用 Segment / Toggle，不限项数）。
-4. 一个属性一个 demo（参考 shadcn）：同一属性的多个值可在同一 demo 内枚举（button/variants 的 4 个变体、meter/basic 的 3 档阈值、lattice-loader 三态均合规）；二元结构属性（direction、orientation、indicator、cell 一类「同一实例拨一个开关」）用一页 2 格——以属性命名 demo（`direction.tsx` / `orientation.tsx`），一个 demo 框内左右两格、左默认右目标、每格单实例；禁止在同一 demo 里枚举跨属性组合（type×leading、variant×orientation 一类），多属性各挂各的 demo；较大的容器（表单、模板级场景）必须拆分。
+4. 一个属性一个 demo（参考 shadcn）：同一属性的多个值可在同一 demo 内枚举（button/variants 的 4 个变体、meter/basic 的 3 档阈值、lattice-loader 三态均合规）；二元结构属性（direction、orientation、indicator 一类「同一实例拨一个开关」）用一页 2 格——以属性命名 demo（`direction.tsx` / `orientation.tsx`），一个 demo 框内左右两格、左默认右目标、每格单实例；禁止在同一 demo 里枚举跨属性组合（type×leading、variant×orientation 一类），多属性各挂各的 demo；较大的容器（表单、模板级场景）必须拆分。
 
 ## 标准模板
 
@@ -38,13 +38,12 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 ### orientation —— 方向 demo（同一组件有水平 / 垂直两种布局）
 
 - 单独配一个方向 demo：以属性命名（`orientation.tsx`），一页 2 格、左横向右纵向、每格单实例（slider、tabs 即此口径）。
-- 标签布局（vertical / horizontal / cell 一类多档布局）每个布局各配一个 demo、单实例、直接返回组件（input、textarea、select / multi-select、form 同此）。
 
 ## 文档挂载
 
 - zh.mdx 用法节末尾加 `### 禁用` 小节——一行概括 + `<ComponentPreview name="<name>-disabled" />`（doc-format「额外能力自成小节」）。
 - 有 group 的组件（checkbox、toggle）不设组条小节——basic 即组条；`common.lineThrough` 一类特有属性自成小节挂对应 demo。
-- 变体 / 方向 / 布局 demo 在文档页各自小节挂载。
+- 变体 / 方向 demo 在文档页各自小节挂载。
 - 翻译欠账由 `content/docs/sync.json` 白名单记账：结构改动当批同步英文则 slug 留在白名单；仅 zh 变更而英文未跟时把 slug 移出白名单，发布前一次性补齐并登记。
 
 ## 组件当前口径
@@ -54,18 +53,22 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - card-select：`basic` 单卡（checkbox 语义）、`group` 单选组（mode 默认 single）、`multiple` 多选组（`mode="multiple"`）、`disabled` 禁单卡；`indicator.tsx` 一页 2 格（左默认、右 `indicator={false}`），不进示例墙与注册表。
 - checkbox：`basic` 用 `CheckboxGroup`（模板：有 group 用 group）、`line-through` 经 `common.lineThrough` 统一开启删除线（不堆裸多实例）、`disabled` 禁单控件；组条条目级禁用不单独配 demo（API 表已载 `option.disabled`）。
 - chip-group：basic 的折叠触发钮（more 槽里的 Popover）用「text 按钮套 chip」组合——触发钮传 `data-variant="text"`，`trigger` 内容为 `<span className={chipClasses}>+{hidden.length}</span>`，`mode="hover"`（悬停即开、移出延迟 200ms 关、聚焦同样可开、悬停面板期间不关）：按钮帧管高度与交互，chip 保持自身尺寸，与文档「可点击的标签」写法一致。
+- date-picker 四件：`basic` 单日、`range` 区间、`presets` 快捷区间（今天 / 昨天 / 本月三个快捷项，date-math 现算，日历旁挂 list 同显 + 紧凑档 33px；用户定 2026-12-07 三次定稿）、`disabled` 禁用观感；均单实例直返组件（免居中容器豁免）。
+- dialog：`basic` 触发钮 + 正文段落 + Continue 确认钮，Continue 传 `mx-auto w-full` 水平居中，尺寸档不变（宽度上限由皮肤 20rem 自答），不压缩按钮尺寸；`command` 四类命令式枚举。
 - disclosure 六件：`basic` 默认形态、`borderless` 变体单实例、`direction` 一页 2 格（左 down 右 up）、`disabled`、`group` 原生 `name` 同名互斥组、`group-accordion` accordion 互斥模式。
+- drawer：`basic` 默认形态（不传 `drag`）、`expandable` 内置拖拽档（`drag` 布尔，bottom placement，拖拽调高度，骨架自管尺寸）；定制拖拽语义不进 demo，归原子件 `DrawerDrag` + `useDrag` 自组。
 - filter：basic 只放一个 Filter 实例（触发钮 + 侧边抽屉，不带表格——列表组合 Filter + Table + Pagination 归模板承载）：字段段 status enum / points number / dueDate date range / priority enum，title/owner 走统一文本搜索虚拟字段 `q`；规则变化由触发钮上的激活数徽标自答，不配表格与回显段落；面板无头、底部通栏 Close，宽 20rem；枚举段是纯文本全宽多选行（产出 `is` + string[]，任一命中，选中行加粗带尾部勾），数值段用 NumberRangeInput 紧凑区间输入（两个 5 字符输入框中间 `-`），日期段恒为 `mode="range"`；高级筛选是面板底部普通容器内嵌 FilterCombobox（触发钮 primary 档、文案取 `texts.advancedFilterText`）。
-- form：`labelLayout` 布局 demo `vertical.tsx` / `horizontal.tsx` 各一个 Form 实例（Input + Select + MultiSelect + FormSubmit），演示「容器一传全体跟随」——多控件同挂是多控件跟随机制的组成部分，不算多实例违规；控件显式 `labelLayout` 覆盖容器、`cell` 不进容器的优先级规则由文档文字承载，不做 override demo；FormSubmit 与操作行放 `footer` 槽。columns demo：`columns={2}` 让 body 网格出两列 20rem 列轨（随窄容器收缩），标题说明放 `header`、跨列全宽 FormSubmit 放 `footer`——按钮不进字段网格，避免被单列轨挤压。
+- form 三件：`basic` 单 Form 实例（浮动标签正本）、`fields` 多控件同挂（Input + Select + MultiSelect + FormSubmit，演示「字段串联」——多控件同挂是多控件跟随机制的组成部分，不算多实例违规）、`columns={2}` 让 body 网格出两列 20rem 列轨（随窄容器收缩），标题说明放 `header`、跨列全宽 FormSubmit 放 `footer`——按钮不进字段网格，避免被单列轨挤压；FormSubmit 与操作行放 `footer` 槽。
 - list：`basic` + `vertical` 两个 demo；竖排只放 2 条短标题条目（媒体通栏 + 独立卡面，不带 description），避免 16:9 舞台装不下；`List` 的真实用法以整页模板 `templates/article-list`（富槽位）承载——模板不进示例墙，不占组件 demo 名额。
 - masonry：basic 是图片墙——Masonry 挂 Image（skins）条目，高度内联 `aspectRatio` 按图片比例错落、不依赖图片加载；每张传 `previewSrc`（同 seed 低清小图）渐进加载、`fullSrc`（大图）点击放大；图源 picsum.photos，seed 固定。load-more 是懒加载图片墙——照片池 seed 固定 15 张，初始 6 张、哨兵触底每次追加 3 张，池子耗尽 `hasMore` 自动停观察；`root` 指向哨兵最近的滚动容器（预览舞台内滚动按容器相交触发，与浏览器视口无关）；条目内联 `aspectRatio` 预留尺寸（替身后端下发的图片元数据）；滚动加载属数据层编排，API 归 utils/use-load-more 文档。
+- number-field 四件：`basic` 默认字段形态（浮动标签）、`field` 双实例（Quantity 带 description 与 validate、Price 带 prefix 与 blur 校验）、`inline` 行内步进器——Card 内购物清单多实例步进（qty 受控 Map + 小计汇总，展示 list 行内批量场景，`variant="inline"` 不进示例墙）、`disabled` 带种子值展示禁用观感。
 - number-range-input 两件：`basic` 受控区间（useState 正本、`startPlaceholder="Min"` / `endPlaceholder="Max"`、`maxLength={5}`）、`disabled` 带种子值展示禁用观感；两者直接返回组件（免居中容器豁免）。
 - popover：basic 是自定义内容面板，不是菜单——设置卡式面板（面板标题 + 分节分段控件与开关的通用偏好内容），形态呼应外观与动效面板（`site/shell/appearance-panel.md`）但不读写全局主题/动效状态，只演示「内容完全自定义」；`alignX` start/center/end 三实例枚举保留（对齐是 Popover 本体属性，同属性枚举合规），内容面板给固定宽度档，避免塌成菜单宽。
 - progress：basic 根带 `w-full` 通栏承载——示例墙缩放内层列向 `items-center` 只居中不撑宽，无定宽根缩成 fit-content，根内 `w-full` 子件循环解析塌缩成内容宽（轨道空盒贡献 0）；按钮按阶段出：idle 只 `Start`；running 出 `Pause` / `Abort` / `Reset`；paused 首钮换 `Resume`、`Abort` / `Reset` 留守；complete / aborted 只余 `Reset`——终止后 Pause / Abort 无意义，回 idle 须经 Reset。
-- select / multi-select：`vertical` / `horizontal` 布局 demo 各一（显式 `labelLayout` 覆盖容器回退 cell），文档挂「垂直标签 / 水平标签」节；cell 形态不另设 demo——variants 已用 `label` prop 演示标签进触发器；basic footer 保留完整操作行：Fill sample（可选，演示 setValues）+ Reset + Submit。
+- select / multi-select：只 `basic` + `disabled` 两件；浮动标签（label 沉进触发钮当占位、展开或选中后上浮）由文档文字承载，不另设 demo；basic footer 保留完整操作行：Fill sample（可选，演示 setValues）+ Reset + Submit。
 - slider：`variant.tsx`（左默认右 cell）与 `orientation.tsx`（左横向右纵向）各一页 2 格，以属性命名；文档 zh 变体节挂 `slider-variant`、垂直方向节挂 `slider-orientation`，只进文档页。
 - steps：额外配 `vertical.tsx`——纵向步骤内联每步 `content`，页脚导航按钮由使用方组合，终结态同 basic（走完 Next 隐去、Back 留守）；向导场景归 Steps 自答，不设独立向导组件。
-- textarea 三件：`basic` 单实例带 label（多行域的标签正本）、`horizontal` 单实例演示 `labelLayout="horizontal"`、`disabled` 原生禁用；三者直接返回组件（免居中容器豁免）。
+- textarea 三件：`basic` 单实例带 label（多行域的标签正本）、`field` 单实例演示浮动标签字段形态、`disabled` 原生禁用；三者直接返回组件（免居中容器豁免）。
 - toggle：`basic` 用 `ToggleGroup`（模板：有 group 用 group，4 项 React / Vue / Svelte / Solid）、`disabled` 禁单控件。
 
 ## 多实例边界
@@ -74,7 +77,7 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 
 - 组条 / group 本体：CheckboxGroup、ToggleGroup、RadioGroup、SegmentGroup 等组形态组件。
 - 场景件与被演示机制同 demo：Dialog / Drawer / Toast / Steps / Progress / Form / Table selectable / Upload 的触发按钮、表单协作、命令式 API。
-- 组形 / 场景语义：`disclosure/native-group` 同名互斥组、`swipe-actions` 多行列表。
+- 组形 / 场景语义：`disclosure/native-group` 同名互斥组、`swipe-actions` 多行列表、`number-field/inline` 购物清单步进。
 
 ## 相连堆叠的同族条目
 
