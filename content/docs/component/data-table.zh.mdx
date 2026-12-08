@@ -1,0 +1,166 @@
+---
+title: Data Table
+description: 同一渲染引擎上的数据表格——排序、表头筛选、工具栏、行选择、列显隐、列拖动与远程模式。
+---
+
+## Installation
+
+<Installation name="data-table" />
+
+## 用法
+
+`DataTable` 保留[表格](/zh/docs/component/table)的全部展示能力——同一套 props、同一台引擎——并叠加数据操作：表头筛选、工具栏、行选择、列拖动与远程模式。
+
+### 排序与表头收口
+
+排序是 `DataTable` 的操作。可筛列（`filterable: true`，默认）头格只保留筛选钮——排序收进筛选面板的排序组（升序 / 降序 / 自定义顺序，点击即生效）；不可筛的 `sortable` 列保留表头点击排序，是唯一的表头排序通路。
+
+`sort` 传入即受控，否则非受控；加 `sort` + `onSortChange` 即进入远程模式，排序交给你的数据库（见「远程模式」）。
+
+### 表头筛选
+
+每个可筛表头自带筛选钮，面板自上而下：排序组、值搜索、值勾选列表（按列数据去重，首行三态全选；每行整行可点——点值文案与点复选框等效），加 `number` 与 `date` 列的条件区（大于 / 小于、日期区间）；勾选与条件即时生效，底部「清除」删掉该列全部规则、不动排序。
+
+`filterable: false` 关闭单列筛选；`filterType` 声明列类型（`text` / `enum` / `number` / `date`）并决定条件区形态。规则是 `FilterRule[]`，契约与 id 在 `utils/filter-query`；内置过滤默认开启，`remoteFilters` 把过滤交给消费方（远程模式）。
+
+<ComponentPreview name="data-table-filter" />
+
+### 自定义顺序
+
+在面板排序组选「自定义顺序」并输入逗号分隔的值序列（如 `High, Medium, Low`）——值按其在序列中的索引排序，序列外的值排最后、按原值比较，`sequence` 优先于列 `compare`。点击带序列列的表头先清序列回到方向、再回 `null`；列级 `compare` 仍是代码通路。
+
+### 工具栏
+
+`toolbar` 开启内置工具栏：「列筛选」按钮展开列显隐面板，`toolbarExtra` 槽放消费方自备内容——独立筛选如[筛选组合框](/zh/docs/component/filter-combobox)的触发钮放这里，把它的规则数组与 `filters` 接同一状态即可与表头面板互为镜像。
+
+### 行选择
+
+`selectable` 开启行选择：列首是与行高等宽的方形复选框列（44px），加页级三态全选；选择键来自 `rowKey`，选择跨页保留。
+
+点击行内任意位置同样切换（复选框、链接、按钮等交互元素上的点击除外）；复选框仍是键盘通路。
+
+表格永不渲染第二行——选中数与操作（如 `已选 3 项` + 清空按钮）放在表格下方的[分页](/zh/docs/component/pagination) `summary` 槽里回显。
+
+<ComponentPreview name="data-table-selectable" />
+
+### 列显隐与移动端折叠
+
+`visibleColumns` / `defaultVisibleColumns` / `onVisibleColumnsChange` 控制可见列——colgroup、宽度权重分母与下限总和都按可见列计算；工具栏「列筛选」按钮是内置入口。
+
+窄容器自动折叠（`autoCollapse`，默认开，仅非受控生效）：按容器宽与 64px 列下限推算放得下的前 N 列，只减列数不改列序；受控 `visibleColumns` 不自动折叠。
+
+### 远程模式
+
+传受控 `sort` + `onSortChange` 进入远程排序，排序交给数据库；`remoteFilters` 让过滤也走后端。配合 [useRemoteSort](/zh/docs/utils/use-remote-sort) 管理状态。
+
+<ComponentPreview name="data-table-remote" />
+
+### 列拖动
+
+`columnDrag` 让表头可拖拽重排列；选择列恒居首位、不可拖。
+
+指针：把一个表头拖到另一个上。键盘：聚焦手柄按钮，`Enter` 拾起、方向键移动、`Enter` 落下、`Escape` 取消。
+
+顺序经 `columnOrder` + `onColumnsChange` 受控，或 `defaultColumnOrder` 非受控；顺序中缺失的 key 按原相对顺序排在末尾。
+
+<ComponentPreview name="data-table-column-drag" />
+
+## API 参考
+
+### 高阶组件
+
+开箱即用的成品组件。
+
+#### DataTable
+
+继承 `Table` 全部 props，另加：
+
+| Prop | 类型 | 说明 |
+| --- | --- | --- |
+| `sort` | `SortState<T> \| null` | 受控排序状态；传入即进入远程模式 |
+| `onSortChange` | `(sort: SortState<T>) => void` | 表头点击与面板排序回调（两种模式都发） |
+| `initialSortDirection` | `"asc" \| "desc"` | 列首次点击的方向，默认 `"asc"` |
+| `filters` | `FilterRule[]` | 筛选规则（受控），契约来自 `utils/filter-query`；内置过滤执行它 |
+| `defaultFilters` | `FilterRule[]` | 初始规则（非受控），默认 `[]` |
+| `onFiltersChange` | `(rules: FilterRule[]) => void` | 规则变化回调（两种模式都发） |
+| `remoteFilters` | `boolean` | 关闭内置过滤、交给消费方（远程模式），默认 `false` |
+| `toolbar` | `boolean` | 内置工具栏：列筛选钮 + `toolbarExtra` 槽，默认 `false` |
+| `toolbarExtra` | `React.ReactNode` | 工具栏右侧额外内容（如筛选组合框触发钮） |
+| `selectable` | `boolean` | 行选择开关：44px 方形复选框列、页级三态全选，默认 `false` |
+| `selected` | `string[]` | 选中键集合（受控） |
+| `defaultSelected` | `string[]` | 初始选中键（非受控），默认 `[]` |
+| `onSelectionChange` | `(selected: string[]) => void` | 选中集合变化回调（两种模式都发） |
+| `selectAllLabel` | `string` | 全选复选框的无障碍标签，默认 `"Select all on this page"` |
+| `rowLabel` | `string` | 行复选框的无障碍标签，默认 `"Select this row"` |
+| `visibleColumns` | `string[]` | 可见列 key 集合（受控）；选择列恒在、不参与 |
+| `defaultVisibleColumns` | `string[]` | 初始可见列（非受控），默认全部列 |
+| `onVisibleColumnsChange` | `(keys: string[]) => void` | 可见列变化回调（两种模式都发） |
+| `autoCollapse` | `boolean` | 窄容器按 64px 下限自动折叠到放得下的前 N 列（仅非受控），默认 `true` |
+| `columnDrag` | `boolean` | 表头拖拽重排，配可键盘操作的手柄，默认 `false` |
+| `columnOrder` | `string[]` | 列 key 顺序（受控）；缺失的 key 按相对顺序排在末尾 |
+| `defaultColumnOrder` | `string[]` | 初始列顺序（非受控），默认 `[]` |
+| `onColumnsChange` | `(keys: string[]) => void` | 落下与每次键盘移动回调（两种模式都发） |
+| `dragHandleLabel` | `string` | 拖动手柄的无障碍标签，默认 `"Reorder column"` |
+| `texts` | `Partial&lt;TableTexts&gt;` | 面板与工具栏的文案对象，键见下表 |
+| `classNames` | 另加 `sortIcon` / `dragHandle` / `filterButton` / `filterPanel` / `sortGroup` / `sortOption` / `panelInput` / `valueSearch` / `valueList` / `valueRow` / `conditionRow` / `panelFooter` / `toolbar` / `columnsButton` / `columnsPanel` / `date` / `checkbox` | 数据操作槽（`filterButton` 指表头筛选钮；`filterPanel` 指筛选面板；`date` 是 DatePicker 控制槽） |
+
+#### TableTexts
+
+`DataTable` 的 `texts` 全部键与英文默认值：
+
+| 键 | 默认值 | 用途 |
+| --- | --- | --- |
+| `filterColumnLabel` | `"Filter column"` | 表头筛选钮无障碍标签的前缀 |
+| `clearColumnText` | `"Clear filter"` | 面板底部清除按钮 |
+| `columnsLabel` | `"Columns"` | 工具栏列筛选按钮 |
+| `sortAscendingText` | `"Sort ascending"` | 排序组升序选项 |
+| `sortDescendingText` | `"Sort descending"` | 排序组降序选项 |
+| `customOrderText` | `"Custom order"` | 排序组自定义顺序选项 |
+| `customOrderPlaceholder` | `"e.g. High, Medium, Low"` | 自定义序列输入占位 |
+| `searchValuesText` | `"Search values"` | 值搜索占位 |
+| `selectAllValuesText` | `"(Select All)"` | 值列表首行全选 |
+
+#### TableColumn&lt;T&gt; —— 数据操作字段
+
+在[表格列契约](/zh/docs/component/table)之上叠加四个仅由 `DataTable` 消费的字段：
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `sortable` | `boolean` | 表头点击排序；可筛列改为从面板排序，默认 `false` |
+| `compare` | `(a: T, b: T) => number` | 本地排序的自定义比较器；排序状态带 `sequence` 时被忽略，默认 `<` / `>` |
+| `filterable` | `boolean` | 表头筛选钮开关，默认 `true` |
+| `filterType` | `"text" \| "enum" \| "number" \| "date"` | 列类型，决定筛选面板条件区形态，默认 `"text"` |
+
+#### SortState&lt;T&gt;
+
+`{ key: keyof T & string; direction: "asc" | "desc"; sequence?: string[] } | null` —— `sequence` 是 Excel 式自定义顺序的值序列；存在时优先于列 `compare`，按序列索引排序、序列外的值按原值排最后。
+
+## 键盘交互
+
+| 按键 | 说明 |
+| --- | --- |
+| `Tab` | 到达表头筛选钮（默认开启）、行复选框（`selectable`）、拖动手柄（`columnDrag`）与你在 `render` / `header` 内渲染的可聚焦元素；筛选面板内的输入与勾选行自然参与 Tab |
+| `Enter` / `Space` | 拖动手柄上——拾起列；再按落下；面板序列输入上——提交自定义顺序 |
+| `ArrowLeft` / `ArrowRight` | 列被拾起时——与相邻列交换 |
+| `Escape` | 列被拾起时——取消并还原拾起前顺序；筛选面板内——关闭面板 |
+
+不可筛 `<th>` 的表头排序绑定 `onClick`（不可聚焦——鼠标通路）；可筛列从面板排序组排序，筛选钮是独立 `<button>`、其点击不触发表头排序。行选择以行复选框为键盘通路。
+
+## 数据属性
+
+在[表格属性](/zh/docs/component/table)之上，`DataTable` 另发：
+
+| 属性 | 说明 |
+| --- | --- |
+| `[data-sortable]` | 表头格——该表头可点击排序（不可筛的 `sortable` 列）时带有 |
+| `[data-sorted]` | 表头格与可筛列的筛选钮——其列是当前排序键时带有 |
+| `[data-filterable]` | 表头格——该列可筛（默认全部列）时带有 |
+| `[data-filtered]` | 表头格与其筛选钮——该列带筛选规则时带有 |
+| `[data-open]` | 筛选钮——面板打开期间带有 |
+| `[data-active]` | 排序图标——排序列的图标带有（仅不可筛列） |
+| `[data-drag-over]` | 表头格——被拖列悬停其上期间（`columnDrag`） |
+| `[data-grabbed]` | 拖动手柄——其列被键盘拾起期间 |
+| `[data-selectable]` | 数据行——`selectable` 时带有；行可点击切换 |
+| `[data-selection-cell]` | 数据格——标记选择列的格，行点击切换排除它 |
+| `[data-collapsed]` | 卡片容器——移动端自动折叠生效期间带有 |
+| `[data-toolbar]` | 工具栏行——`toolbar` 开启时带有 |

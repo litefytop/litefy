@@ -2,7 +2,13 @@ import { Password as PasswordHeadless } from "../components/password";
 import type { PasswordProps } from "../components/password";
 import { cn, mergeSlots } from "../utils/cn";
 import { fieldChromeClasses } from "./form";
-import { fieldGroupClasses, fieldGroupDisabledClasses, fieldInputClasses, fieldInputDisabledClasses } from "./input";
+import {
+  fieldFrameClasses,
+  fieldGroupClasses,
+  fieldGroupDisabledClasses,
+  fieldInputClasses,
+  fieldInputDisabledClasses,
+} from "./input";
 
 export type { PasswordProps } from "@/ui";
 
@@ -19,8 +25,8 @@ const toggleDisabledClasses = /* @__PURE__ */ cn(toggleLayoutClasses, "pointer-e
 const toggleIconClasses = "flex-none size-4";
 
 
-export const passwordShellClasses = /* @__PURE__ */ cn(fieldGroupClasses, "relative");
-export const passwordShellDisabledClasses = /* @__PURE__ */ cn(fieldGroupDisabledClasses, "relative");
+export const passwordShellClasses = /* @__PURE__ */ cn(fieldGroupClasses, fieldFrameClasses, "relative");
+export const passwordShellDisabledClasses = /* @__PURE__ */ cn(fieldGroupDisabledClasses, fieldFrameClasses, "relative");
 
 const passwordShellClassesByState = (disabled: boolean | undefined) =>
   disabled ? passwordShellDisabledClasses : passwordShellClasses;

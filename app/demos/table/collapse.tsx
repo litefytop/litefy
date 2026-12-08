@@ -40,9 +40,9 @@ export default function Demo() {
         data={tasks}
         rowKey={(row) => row.title}
         columns={[
-          { key: "title", header: "Task", sortable: true, span: 2 },
+          { key: "title", header: "Task", span: 2 },
           { key: "summary", header: "Summary", collapse: true, span: 4 },
-          { key: "points", header: "Points", sortable: true },
+          { key: "points", header: "Points" },
         ]}
       />
     </div>

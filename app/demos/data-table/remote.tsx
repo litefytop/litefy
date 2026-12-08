@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRemoteSort } from "@/ui";
-import { Table } from "@/ui/skins";
+import { DataTable } from "@/ui/skins";
 
 interface Product {
   name: string;
@@ -39,7 +39,7 @@ export default function Demo() {
   }, [remote.sort]);
 
   return (
-    <Table
+    <DataTable
       data={sorted}
       sort={remote.sort}
       onSortChange={remote.setSort}
@@ -48,12 +48,13 @@ export default function Demo() {
           key: "name",
           header: "Name",
           sortable: true,
+          filterable: false,
           span: 3,
           render: renderName,
         },
-        { key: "category", header: "Category", span: 2 },
-        { key: "price", header: "Price", sortable: true, render: (row) => `$${row.price}` },
-        { key: "stock", header: "Stock", sortable: true },
+        { key: "category", header: "Category", filterable: false, span: 2 },
+        { key: "price", header: "Price", sortable: true, filterable: false, render: (row) => `$${row.price}` },
+        { key: "stock", header: "Stock", sortable: true, filterable: false },
       ]}
     />
   );

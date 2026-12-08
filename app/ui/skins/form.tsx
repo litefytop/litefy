@@ -1,5 +1,9 @@
 ﻿import * as React from "react";
-import { Form as FormHeadless, FormSubmit as FormSubmitHeadless, FormContext } from "../components/form";
+import {
+  Form as FormHeadless,
+  FormSubmit as FormSubmitHeadless,
+  FormContext,
+} from "../components/form";
 import { cn } from "../utils/cn";
 import { buttonVariants } from "./button";
 
@@ -19,20 +23,51 @@ const formSubmitClassesByState = (disabled: boolean | undefined) =>
 export function FormSubmit({ className, children, ...props }: FormSubmitProps) {
   const { isPending } = React.useContext(FormContext);
   const disabled = isPending || props.disabled;
-  return <FormSubmitHeadless {...props} className={/* @__PURE__ */ cn(formSubmitClassesByState(disabled), children === null || children === undefined ? "pure-icon" : undefined, className)}>{children}</FormSubmitHeadless>;
+  return (
+    <FormSubmitHeadless
+      {...props}
+      className={
+        /* @__PURE__ */ cn(
+          formSubmitClassesByState(disabled),
+          children === null || children === undefined ? "pure-icon" : undefined,
+          className,
+        )
+      }
+    >
+      {children}
+    </FormSubmitHeadless>
+  );
 }
 
-export function Form({ className, classNames, ...props }: React.ComponentProps<typeof FormHeadless>) {
-  return <FormHeadless {...props} className={/* @__PURE__ */ cn(formClasses, className)} classNames={{ header: /* @__PURE__ */ cn(formHeaderClasses, classNames?.header), body: /* @__PURE__ */ cn(formBodyClasses, classNames?.body), footer: /* @__PURE__ */ cn(formFooterClasses, classNames?.footer) }} />;
+export function Form({
+  className,
+  classNames,
+  ...props
+}: React.ComponentProps<typeof FormHeadless>) {
+  return (
+    <FormHeadless
+      {...props}
+      className={/* @__PURE__ */ cn(formClasses, className)}
+      classNames={{
+        header: /* @__PURE__ */ cn(formHeaderClasses, classNames?.header),
+        body: /* @__PURE__ */ cn(formBodyClasses, classNames?.body),
+        footer: /* @__PURE__ */ cn(formFooterClasses, classNames?.footer),
+      }}
+    />
+  );
 }
 
 export const fieldFloatingLabelClasses =
   "absolute start-3 top-1 z-10 origin-left text-sm leading-5 " +
-  "translate-y-2 transition-[translate,scale] duration-sm ease-frame " +
+  "translate-y-2 transition-[translate,scale,background-color] duration-sm ease-frame " +
+  "bg-background " +
+  "px-1 -mx-1 " +
   "[&:has(~_input:focus)]:translate-y-0 [&:has(~_input:focus)]:scale-75 " +
   "[&:has(~_input:not(:placeholder-shown))]:translate-y-0 [&:has(~_input:not(:placeholder-shown))]:scale-75 " +
   "[&:has(~_textarea:focus)]:translate-y-0 [&:has(~_textarea:focus)]:scale-75 " +
   "[&:has(~_textarea:not(:placeholder-shown))]:translate-y-0 [&:has(~_textarea:not(:placeholder-shown))]:scale-75";
+
+export const fieldFloatingLabelPinnedClasses = "translate-y-0 scale-75";
 
 export const fieldChromeClasses = {
   root: "w-full min-w-0 max-w-[20rem] [&>*+*]:mt-1",

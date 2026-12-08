@@ -1,7 +1,7 @@
 import { DatePicker as DatePickerHeadless } from "../components/date-picker";
 import type { DatePickerClassNames, DatePickerProps } from "../components/date-picker";
 import { buttonInlineClasses } from "./button";
-import { fieldGroupBaseClasses, fieldGroupDisabledClasses, fieldGroupFaceClasses } from "./input";
+import { fieldFrameClasses, fieldGroupBaseClasses, fieldGroupDisabledClasses, fieldGroupFaceClasses } from "./input";
 import {
   calendarClasses,
   calendarInPanelClasses,
@@ -12,7 +12,7 @@ import { cn, mergeSlots, mergeStateSlots } from "../utils/cn";
 import { pickerContentLayoutClasses } from "./picker";
 
 export const datePickerClasses = {
-  root: /* @__PURE__ */ cn(fieldGroupBaseClasses, fieldGroupFaceClasses),
+  root: /* @__PURE__ */ cn(fieldGroupBaseClasses, fieldGroupFaceClasses, fieldFrameClasses),
   trigger:
     "min-h-field min-w-0 flex-1 flex cursor-pointer items-center gap-x-1 border-0 bg-transparent p-0 text-left font-field text-sm leading-5 text-foreground outline-none focus-visible:outline-hidden",
   icon: "inline-flex size-11 shrink-0 items-center justify-center text-foreground",
@@ -39,7 +39,7 @@ export const datePickerClasses = {
   invalid: "text-xs text-destructive-independent",
 };
 
-const rootDisabledClasses = /* @__PURE__ */ cn(fieldGroupDisabledClasses);
+const rootDisabledClasses = /* @__PURE__ */ cn(fieldGroupDisabledClasses, fieldFrameClasses);
 
 const triggerDisabledClasses =
   "min-h-field min-w-0 flex-1 flex cursor-not-allowed items-center gap-x-1 border-0 bg-transparent p-0 text-left font-field text-sm leading-5 text-disabled-foreground outline-none focus-visible:outline-hidden";
@@ -62,7 +62,7 @@ export function datePickerFieldSkin(disabled?: boolean): typeof datePickerClasse
     : datePickerClasses;
 }
 
-/* 完整皮肤 props（字段壳 + calendar 子皮肤）——供组合皮肤（如 Filter）把
+/* 完整皮肤 props（字段壳 + calendar 子皮肤）——供组合皮肤（如 DataTable 的筛选面板）把
    DatePicker 作为 headless 内嵌件时整体注入，避免日历层裸奔成零样式。 */
 export function datePickerSkinProps({
   disabled,

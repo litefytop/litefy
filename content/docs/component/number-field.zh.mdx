@@ -21,7 +21,7 @@ description: 数值输入框——裸用为纯输入框（可配货币符号等�
 
 ### 字段模式
 
-传入 `label` / `description` / `validate` 任一即组装完整字段，标签悬浮在输入框内左上角，聚焦或已有内容时上浮。
+传入 `label` / `description` / `validate` 任一即组装完整字段，标签悬浮在输入框内左上角，聚焦或已有内容时上浮；带 `prefix` 时标签常浮在上不落下，前缀沉到值区水平带，两者各占一条带。
 
 <ComponentPreview name="number-field-field" />
 
@@ -52,7 +52,7 @@ description: 数值输入框——裸用为纯输入框（可配货币符号等�
 | `thousands`       | `boolean`                                              | 未聚焦时整数部分按千分位分组显示；提交值始终不带分隔符，默认 `false`                             |
 | `prefix`          | `React.ReactNode`                                      | 左侧插件槽内容（如货币符号）——cell 形态不消费；传内容渲染插件槽，传 `null` / 空串该侧不渲染 |
 | `suffix`          | `React.ReactNode`                                      | 右侧插件槽内容——cell 形态不消费；传内容渲染插件槽，传 `null` / 空串该侧不渲染 |
-| `label`           | `React.ReactNode`                                      | 浮动标签，悬浮在输入框内左上角，聚焦或已有内容时上浮；传入即进入字段模式 |
+| `label`           | `React.ReactNode`                                      | 浮动标签，悬浮在输入框内左上角；带 `prefix` 时恒浮在上不沉底（前缀即激活态），聚焦或已有内容时上浮；传入即进入字段模式 |
 | `variant`         | `'inline'`                                             | 行内步进器形态：三格壳 + 加减钮，无标签位、无插件槽、不进字段机制，`inline` 下搭配的 `label` / `description` / `validate` 一律忽略 |
 | `fieldClassNames` | `FieldClassNames`                                      | 字段机制各槽位（标签、描述、校验提示）的类名 |
 | `description`     | `React.ReactNode`                                      | 字段描述文案，经 `aria-describedby` 挂到输入框                          |

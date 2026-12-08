@@ -51,16 +51,10 @@ export default function Demo() {
         data={tasks}
         rowKey={(row) => row.title}
         columns={[
-          { key: "title", header: "Task", sortable: true, span: 3 },
-          { key: "owner", header: "Owner", sortable: true, span: 2 },
-          {
-            key: "priority",
-            header: "Priority",
-            sortable: true,
-            span: 2,
-            render: renderPriority,
-          },
-          { key: "points", header: "Points", sortable: true },
+          { key: "title", header: "Task", span: 3 },
+          { key: "owner", header: "Owner", span: 2 },
+          { key: "priority", header: "Priority", span: 2, render: renderPriority },
+          { key: "points", header: "Points" },
           { key: "done", header: "Done", render: (row) => (row.done ? "✓" : "—") },
         ]}
       />

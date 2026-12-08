@@ -2,7 +2,7 @@ import { Combobox as ComboboxHeadless } from "../components/combobox";
 import type { ComboboxProps } from "../components/combobox";
 import { cn, mergeSlots } from "../utils/cn";
 import { pickerClasses } from "./picker";
-import { fieldGroupClasses, fieldGroupDisabledClasses } from "./input";
+import { fieldFrameClasses, fieldGroupClasses, fieldGroupDisabledClasses } from "./input";
 import { listBoxClasses, listBoxViewportClasses } from "./listbox";
 
 const rootLayoutClasses = "relative";
@@ -28,8 +28,8 @@ const trailingClasses =
 
 const viewportInPanel = /* @__PURE__ */ cn(listBoxViewportClasses, "max-h-64 border-0");
 
-const rootClasses = /* @__PURE__ */ cn(fieldGroupClasses, rootLayoutClasses);
-const rootDisabledClasses = /* @__PURE__ */ cn(fieldGroupDisabledClasses, rootLayoutClasses);
+const rootClasses = /* @__PURE__ */ cn(fieldGroupClasses, fieldFrameClasses, rootLayoutClasses);
+const rootDisabledClasses = /* @__PURE__ */ cn(fieldGroupDisabledClasses, fieldFrameClasses, rootLayoutClasses);
 const rootClassesByState = (disabled: boolean | undefined) =>
   disabled ? rootDisabledClasses : rootClasses;
 const inputClassesByState = (disabled: boolean | undefined) =>

@@ -169,6 +169,20 @@
       "use-motion-preference"
     ]
   },
+  "data-table": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/data-table.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/data-table.tsx",
+    "dependence": [
+      "icons",
+      "button",
+      "checkbox",
+      "date-picker",
+      "popover",
+      "filter-query",
+      "table"
+    ]
+  },
   "date-picker": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/date-picker.tsx",
@@ -220,7 +234,8 @@
     "skin": "https://litefy.top/r/app/ui/skins/drawer.tsx",
     "dependence": [
       "trap-tab-key",
-      "scheme-duration"
+      "scheme-duration",
+      "use-drag"
     ]
   },
   "dropdown-menu": {
@@ -245,24 +260,6 @@
       "combobox-query",
       "listbox",
       "input"
-    ]
-  },
-  "filter": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/filter.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/filter.tsx",
-    "dependence": [
-      "icons",
-      "input",
-      "number-range-input",
-      "date-picker",
-      "drawer",
-      "filter-combobox",
-      "combobox-query",
-      "filter-query",
-      "date-math",
-      "button",
-      "dialog"
     ]
   },
   "floating-toc": {
@@ -559,7 +556,8 @@
     "dependence": [
       "icons",
       "checkbox",
-      "use-virtual-scroll"
+      "use-virtual-scroll",
+      "date-picker"
     ]
   },
   "tabs": {

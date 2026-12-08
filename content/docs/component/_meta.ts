@@ -202,13 +202,6 @@ export default {
       zh: "下拉菜单",
     },
   },
-  filter: {
-    name: "Filter",
-    displayName: {
-      en: "Filter",
-      zh: "筛选器",
-    },
-  },
   "filter-combobox": {
     name: "Filter Combobox",
     displayName: {
@@ -466,6 +459,13 @@ export default {
     displayName: {
       en: "Table",
       zh: "表格",
+    },
+  },
+  "data-table": {
+    name: "DataTable",
+    displayName: {
+      en: "Data Table",
+      zh: "数据表格",
     },
   },
   tabs: {

@@ -7,7 +7,7 @@ import { dialogPartClasses } from "./dialog";
 import { listBoxOptionHoverClasses } from "./listbox";
 import type { FilterComboboxProps, FilterOptionRenderArgs } from "../components/filter-combobox";
 import { cn, mergeSlots } from "../utils/cn";
-import { fieldGroupBaseClasses } from "./input";
+import { fieldFrameClasses, fieldGroupBaseClasses } from "./input";
 
 const filterIconButtonClasses = "size-7 shrink-0";
 const filterTextButtonClasses = /* @__PURE__ */ cn(
@@ -46,13 +46,15 @@ const clearDisabledClasses = /* @__PURE__ */ cn(
 const triggerLayoutClasses = "items-center gap-x-1 px-2 py-1 text-sm";
 const triggerClasses = /* @__PURE__ */ cn(
   fieldGroupBaseClasses,
+  fieldFrameClasses,
   triggerLayoutClasses,
-  "cursor-pointer focus-visible:focus-ring border-border bg-background text-foreground shadow-frame",
+  "cursor-pointer focus-visible:focus-ring bg-background text-foreground shadow-frame",
 );
 const triggerDisabledClasses = /* @__PURE__ */ cn(
   fieldGroupBaseClasses,
+  fieldFrameClasses,
   triggerLayoutClasses,
-  "cursor-not-allowed border-border bg-disabled text-disabled-foreground shadow-frame",
+  "cursor-not-allowed bg-disabled text-disabled-foreground shadow-frame",
 );
 
 // 面板 = Dialog content，宽度与外观完全沿用 Dialog 内容卡；高度固定（flex 列 + 固定高），

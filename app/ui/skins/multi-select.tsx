@@ -1,7 +1,12 @@
 import { MultiSelect as MultiSelectHeadless } from "../components/multi-select";
 import type { MultiSelectProps } from "../components/multi-select";
 import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
-import { fieldGroupBaseClasses, fieldGroupDisabledClasses, fieldGroupFaceClasses } from "./input";
+import {
+  fieldFrameClasses,
+  fieldGroupBaseClasses,
+  fieldGroupDisabledClasses,
+  fieldGroupFaceClasses,
+} from "./input";
 import { fieldChromeClasses } from "./form";
 import { listBoxOptionHoverClasses } from "./listbox";
 
@@ -11,12 +16,14 @@ const triggerLayoutClasses = "min-h-field flex-wrap gap-1 px-2";
 const triggerClasses = /* @__PURE__ */ cn(
   fieldGroupBaseClasses,
   fieldGroupFaceClasses,
+  fieldFrameClasses,
   triggerLayoutClasses,
   "cursor-pointer",
 );
 
 const triggerDisabledClasses = /* @__PURE__ */ cn(
   fieldGroupDisabledClasses,
+  fieldFrameClasses,
   triggerLayoutClasses,
 );
 

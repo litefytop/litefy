@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Table } from "@/ui/skins";
+import { DataTable } from "@/ui/skins";
 
 interface Task {
   title: string;
@@ -26,16 +26,16 @@ export default function Demo() {
   const [order, setOrder] = React.useState<string[]>(["title", "owner", "points"]);
 
   return (
-    <Table
+    <DataTable
       columnDrag
       columnOrder={order}
       onColumnsChange={setOrder}
       data={tasks}
       rowKey={(row) => row.title}
       columns={[
-        { key: "title", header: "Task", sortable: true, span: 3 },
-        { key: "owner", header: "Owner", sortable: true },
-        { key: "points", header: "Points", sortable: true },
+        { key: "title", header: "Task", filterable: false, span: 3 },
+        { key: "owner", header: "Owner", filterable: false },
+        { key: "points", header: "Points", filterable: false },
       ]}
     />
   );

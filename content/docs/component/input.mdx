@@ -17,7 +17,7 @@ An input with leading/trailing slots.
 
 ### Field
 
-Passing any of `label` / `description` / `validate` assembles a field: the label floats inside the input's top-left corner, shrinks and rises when focused or already filled, and shifts right automatically when a leading slot is present.
+Passing any of `label` / `description` / `validate` assembles a field: the label floats inside the input's top-left corner, shrinks and rises when focused or already filled, and stays floated when a leading slot is present — the slot drops into the value's band instead of pushing the label aside.
 
 <ComponentPreview name="input-field" />
 

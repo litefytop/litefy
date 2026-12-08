@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Button, Pagination, Table } from "@/ui/skins";
+import { Button, Pagination, DataTable } from "@/ui/skins";
 
 interface Task {
   id: string;
@@ -45,18 +45,19 @@ export default function Demo() {
 
   return (
     <div className="flex w-full flex-col justify-center gap-y-2">
-      <Table
+      <DataTable
         selectable
         data={tasks.slice(0, PAGE_SIZE)}
         rowKey={(row) => row.id}
         selected={selected}
         onSelectionChange={setSelected}
         columns={[
-          { key: "title", header: "Task", span: 3 },
-          { key: "owner", header: "Owner" },
+          { key: "title", header: "Task", filterable: false, span: 3 },
+          { key: "owner", header: "Owner", filterable: false },
           {
             key: "priority",
             header: "Priority",
+            filterable: false,
             render: renderPriority,
           },
         ]}

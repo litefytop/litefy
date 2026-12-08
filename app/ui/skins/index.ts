@@ -123,15 +123,6 @@ export { NumberField, numberFieldSkinProps } from "./number";
 export type { NumberFieldProps } from "./number";
 export { NumberRangeInput, numberRangeInputSkinProps, numberRangeInputClasses } from "./number-range-input";
 export type { NumberRangeInputProps, NumberRangeValue } from "@/ui";
-export { Filter, filterClasses } from "./filter";
-export type {
-  FilterProps,
-  FilterClassNames,
-  FilterStyles,
-  FilterFieldConfig,
-  FilterTexts,
-  FilterFieldType,
-} from "@/ui";
 export { Pagination } from "./pagination";
 export type { PaginationProps } from "@/ui";
 export { Password } from "./password";
@@ -167,7 +158,8 @@ export type { StepsProps } from "@/ui";
 export { SwipeActions, SwipeActionsBase } from "./swipe-actions";
 export type { SwipeActionsProps, SwipeActionConfig, SwipeActionsClassNames } from "@/ui";
 export { Table } from "./table";
-export type { TableProps } from "@/ui";
+export { DataTable } from "./data-table";
+export type { TableProps, DataTableProps, TableColumn, TableClassNames, TableTexts, TableFilterType, SortState, SortDirection } from "@/ui";
 export { Tabs } from "./tabs";
 export type { TabsProps } from "@/ui";
 export { Textarea, fieldTextareaClasses, fieldTextareaDisabledClasses } from "./textarea";
