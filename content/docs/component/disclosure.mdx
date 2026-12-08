@@ -115,6 +115,10 @@ Extends all `Disclosure` props except `children`, `itemKey`, and `name`.
 | `disabled` | `boolean` | Prevents toggling for this item and preserves its current expanded state; also applies when the entire group is disabled |
 | `defaultOpen` | `boolean` | Initial open state of this item, takes precedence over the group-level `defaultActiveKeys` |
 | `direction` | `"down" \| "up"` | Expand direction of this item, overrides the group-level `direction` |
+| `onOpenChange` | `(open: boolean) => void` | Fired when this item opens or closes |
+| `onToggle` | `React.EventHandler<HTMLDetailsElement>` | Native `toggle` event handler; coexists with `onOpenChange` |
+| `classNames` | `DisclosureClassNames` | Per-item part class names; take precedence over the group's `common` |
+| `styles` | `DisclosureStyles` | Per-item part inline styles; take precedence over the group's `common` |
 
 ## Keyboard Interactions
 

@@ -79,6 +79,9 @@ description: 复选框组件，支持受控、非受控、分组和自定义指�
 | `value`       | `string`          | 唯一标识值                                                           |
 | `indicator`   | `React.ReactNode` | 子项自定义指示器                                                        |
 | `lineThrough` | `boolean`         | 同 `Checkbox` 的 `lineThrough`，`common.lineThrough` 兜底，默认 `false` |
+| `onCheckedChange` | `(checked: boolean) => void` | 选中态变化回调，优先于 `common` 的配置 |
+| `classNames` | `CheckboxClassNames` | 单个选项各部位类名，优先于 `common.classNames` |
+| `styles` | `{ indicator?: React.CSSProperties; label?: React.CSSProperties }` | 指示器与标签文本的内联样式，优先于 `common.styles` |
 
 #### CheckboxOptionGroup
 
@@ -127,7 +130,7 @@ label 包装器，将 input 与指示器和文本关联起来。
 
 ## 键盘交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `Space` | 原生切换当前聚焦的复选框 |
 | `Enter` | 同样可切换当前聚焦的复选框 |

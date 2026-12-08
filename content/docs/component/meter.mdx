@@ -27,6 +27,7 @@ A read-only gauge — the indicator bar's width on a continuous track carries th
 | `optimum`   | `number` | Where the optimal value sits: below `low` favours the low band, above `high` favours the high band, inside `[low, high]` favours the middle, defaults to `80` |
 | `hideValue` | `boolean` | Hides the trailing value readout; the readout is `aria-hidden` (it shows the raw value within the range), and the value is always expressed by `aria-valuenow`, defaults to `false` |
 | `className` | `string` | Custom class for the root; defaults to `w-full min-w-0`                                                                                                        |
+| `classNames` | `{ track?; fill?; value? }` | Class name slots for the track, fill and value text |
 
 The remaining native `<div>` attributes (`aria-label`, `id`, inline `style`, …) are passed through to the root element; the accessible name comes from `aria-label`.
 

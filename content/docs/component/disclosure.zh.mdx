@@ -115,17 +115,21 @@ description: 原生 details + summary 轻量披露件——开合由浏览器接
 | `disabled` | `boolean` | 禁止该项切换并保持当前展开状态；整组禁用时同样生效 |
 | `defaultOpen` | `boolean` | 该项初始展开，优先于组级 `defaultActiveKeys` |
 | `direction` | `"down" \| "up"` | 该项内容展开方向，覆盖组级 `direction` |
+| `onOpenChange` | `(open: boolean) => void` | 该项开合时触发 |
+| `onToggle` | `React.EventHandler<HTMLDetailsElement>` | 原生 `toggle` 事件回调，与 `onOpenChange` 并存 |
+| `classNames` | `DisclosureClassNames` | 该项各部位类名，优先于组级 `common` |
+| `styles` | `DisclosureStyles` | 该项各部位内联样式，优先于组级 `common` |
 
 ## 键盘交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `Enter` / `Space` | 由原生 `<summary>` 展开或收起当前披露件；禁用项取消激活，保持可聚焦并播报 `aria-disabled` |
 | `Tab` | 到达触发行（含禁用项）；收起的披露件内容由浏览器隐藏，其内可聚焦元素移出 Tab 序与可达性树，展开后恢复 |
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
 | `[open]` | 原生属性——展开时存在于根 `<details>` 元素，皮肤据此驱动图标旋转与悬停染色 |
 | `[data-open]` | 位于根元素上——镜像原生开合状态，随 toggle 事件更新 |

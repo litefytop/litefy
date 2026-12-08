@@ -15,25 +15,9 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
   name="select-basic"
 />
 
-### 垂直标签
+### 标签
 
-`labelLayout="vertical"` 标签在触发器上方——传 `label` 即可，标签由字段机制渲染。
-
-<ComponentPreview name="select-vertical" />
-
-### 水平标签
-
-`labelLayout="horizontal"` 标签在触发器左侧同一行；未显式传入布局时跟随 [Form](/zh/docs/component/form) 容器，Form 外单独使用缺省 `vertical`。选型参考：`horizontal` 适合宽度足够、高度受限；`vertical` 适合宽度不足、高度足够；`cell`（标签进触发器，见变体）比 vertical 更紧凑，字段多又不希望滚动时用。
-
-<ComponentPreview name="select-horizontal" />
-
-### 变体
-
-`data-variant="cell"` 切换设置行形态——触发器与 default 同宽，label 前置左端、选中值与箭头收拢右端，整块即点击目标。
-
-<ComponentPreview
-  name="select-variants"
-/>
+`label` 渲染在触发器左端，面板开合或已有选中值时上浮为小字；`description` / `validate` 走同一套字段机制，三者任一存在即组装字段。
 
 ### 禁用
 
@@ -55,7 +39,7 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
 
 在触发器上写 `tabIndex={-1}` 使它退出 Tab 序列，被程序聚焦后它自己的列表键处理照常生效。
 
-| Prop              | Type                                                                    | Description                                                                                                                                                                                              |
+| 属性              | 类型                                                                    | 描述                                                                                                                                                                                              |
 | ----------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `options`         | `(SelectOption \| SelectOptionGroup)[]`                                 | 要展示的选项或选项分组数组                                                                                                                                                                                            |
 | `value`           | `string`                                                                | 受控的选中值                                                                                                                                                                                                   |
@@ -64,13 +48,13 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
 | `open`            | `boolean`                                                               | 从外部受控面板开关——用于在别处触发的弹层，例如连体字段里的 `Ctrl` + `↓`                                                                                                                                                              |
 | `onOpenChange`    | `(open: boolean) => void`                                               | 面板每次开合都会触发，含选中项、`Escape` 与点击外部关闭                                                                                                                                                                         |
 | `placeholder`     | `string`                                                                | 未选中任何选项时显示的占位文本                                                                                                                                                                                          |
-| `label`           | `React.ReactNode`                                                       | 触发器始端前置标签（`cell` 布局的行首文本），随触发器内容进入可访问名；`labelLayout` 为 `vertical` / `horizontal` 时改由字段机制渲染为外置标签                                                                                                                                                              |
-| `labelLayout`     | `'cell' \| 'vertical' \| 'horizontal'`                                  | 标签布局：`vertical` 上方（缺省）、`horizontal` 左侧、`cell` 标签进触发器（更紧凑）；未显式传入时跟随 [Form](/zh/docs/component/form) 容器的 `labelLayout`                                                                                                                                                             |
+| `label`           | `React.ReactNode`                                                       | 浮动标签，渲染在触发器左端，面板开合或已有选中值时上浮；随触发器内容进入可访问名                                                                                                                                                              |
 | `description`     | `React.ReactNode`                                                       | 渲染于触发器下方的辅助文字，校验失败时被错误信息替代                                                                                                                                                                               |
 | `validate`        | `(value: string) => FieldValidateResult`                                | 校验函数；传入即进入字段模式，提交时门禁、已有错误时变更即重验                                                                                                                                                                          |
 | `validateTrigger` | `'submit' \| 'change' \| 'blur'`                                        | 校验时机，默认 `'submit'`                                                                                                                                                                                       |
+| `fieldClassNames` | `FieldClassNames` | 字段机制各槽位（标签、描述、校验提示）的类名 |
+| `chevronNode` | `React.ReactNode` | 替换触发器右端的箭头图标 |
 | `name`            | `string`                                                                | 渲染携带该 name 的隐藏 input，使值参与原生表单提交；值变化时在隐藏域上派发 `change` 供字段机制重验                                                                                                                                                              |
-| `data-variant`    | `'default' \| 'cell'`                                                   | 外观变体；`cell` 为设置行形态，默认 `'default'`                                                                                                                                                                        |
 | `disabled`        | `boolean`                                                               | 原生禁用触发器并强制关闭面板，默认 `false`                                                                                                                                                                    |
 | `className`       | `string`                                                                | 触发器自定义类名；默认 `w-full min-w-0 max-w-[20rem]`（最大 20rem）                                                                                                                                                                                             |
 | `style`           | `React.CSSProperties`                                                   | 内联样式，作用于触发器                                                                                                                                                                                              |
@@ -80,21 +64,21 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
 
 ### SelectOption
 
-| Prop    | Type     | Description            |
+| 属性    | 类型     | 描述            |
 | ------- | -------- | ---------------------- |
 | `label` | `string` | 选项的显示文本                |
 | `value` | `string` | 选项关联的值                 |
 
 ### SelectOptionGroup
 
-| Prop      | Type             | Description            |
+| 属性      | 类型             | 描述            |
 | --------- | ---------------- | ---------------------- |
 | `group`   | `string`         | 分组标签文本                 |
 | `options` | `SelectOption[]` | 分组内的选项数组               |
 
 ## 键盘交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `ArrowDown` / `ArrowUp` | 面板关闭时打开面板；面板打开时移动高亮（首尾环绕）。打开时高亮初始定位到已选项，未选中则为第一个选项 |
 | `Enter` / `Space` | 位于触发器上——切换面板开关；面板打开时——提交高亮项并关闭面板 |
@@ -104,7 +88,7 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
 | `[data-open]` | 位于触发器与人字形图标上——面板打开期间存在 |
 | `[data-placeholder-shown]` | 位于触发器上——未选中任何值时存在 |

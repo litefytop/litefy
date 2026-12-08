@@ -29,7 +29,7 @@ description: 可直接在文档流中使用的菜单组件，支持分组、二�
 
 #### Menu
 
-| Prop            | Type                                | Description                                                                  |
+| 属性            | 类型                                | 描述                                                                  |
 | --------------- | ----------------------------------- | ---------------------------------------------------------------------------- |
 | `items`         | `MenuConfig[]`                      | 菜单项配置，见下方 [items](#items) **必填**                                             |
 | `autoFocus`     | `boolean`                           | 每次变为 `true` 时聚焦第一个可用菜单项；传入包装弹出面板的 `open` 即可每次打开时聚焦                           |
@@ -68,7 +68,7 @@ type MenuConfig = MenuGroupConfig | MenuItemConfig;
 
 根列表（`ul`），带 `role="menu"`；它自身的 class 由 `className` 送达（复合组件供给 `classNames.root`）。
 
-| Prop        | Type                         | Description             |
+| 属性        | 类型                         | 描述             |
 | ----------- | ---------------------------- | ----------------------- |
 | `className` | `string`                     | 自定义类名                   |
 | `...props`  | `React.ComponentProps<"ul">` | 支持全部 ul 原生属性            |
@@ -81,7 +81,7 @@ type MenuConfig = MenuGroupConfig | MenuItemConfig;
 
 包装元素外观由 `classNames.item` 送达，内部按钮由公开属性 `itemClassName` 送达。
 
-| Prop        | Type                         | Description             |
+| 属性        | 类型                         | 描述             |
 | ----------- | ---------------------------- | ----------------------- |
 | `className` | `string`                     | 自定义类名                   |
 | `...props`  | `React.ComponentProps<"li">` | 支持全部 li 原生属性            |
@@ -90,7 +90,7 @@ type MenuConfig = MenuGroupConfig | MenuItemConfig;
 
 分组标签行（`li` + `role="group"`）；它的视觉层级来自 `classNames.label`，由所加载方案的皮肤供给。
 
-| Prop        | Type                         | Description             |
+| 属性        | 类型                         | 描述             |
 | ----------- | ---------------------------- | ----------------------- |
 | `className` | `string`                     | 自定义类名                   |
 | `...props`  | `React.ComponentProps<"li">` | 支持全部 li 原生属性            |
@@ -103,7 +103,7 @@ type MenuConfig = MenuGroupConfig | MenuItemConfig;
 
 详见 [浮动定位](/zh/docs/utils/use-floating-panel)。
 
-| Prop             | Type                           | Description                        |
+| 属性             | 类型                           | 描述                        |
 | ---------------- | ------------------------------ | ---------------------------------- |
 | `anchorName`     | `string`                       | 锚定的父菜单项名称（其 `data-anchor-name` 属性） |
 | `className`      | `string`                       | 自定义类名                              |
@@ -111,7 +111,7 @@ type MenuConfig = MenuGroupConfig | MenuItemConfig;
 
 ## 键盘交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `ArrowDown` / `ArrowUp` | 在可用菜单项之间移动焦点，到末尾后循环 |
 | `ArrowRight` | 在根层级打开当前项的子菜单，并聚焦其首个可用项 |
@@ -121,7 +121,7 @@ type MenuConfig = MenuGroupConfig | MenuItemConfig;
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
 | `[data-active]` | 位于菜单项按钮——它正处于悬停 / 方向键导航的活动项时存在 |
 | `[data-has-sub]` | 位于菜单项按钮——它会打开子菜单时存在 |

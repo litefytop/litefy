@@ -58,6 +58,7 @@ description: 支持受控、非受控和 options 驱动模式的单选分段控�
 | `value`     | `string`          | 唯一标识值                                       |
 | `disabled`  | `boolean`         | 禁用该选项，默认 `false`                            |
 | `className` | `string`          | 自定义类名，优先级高于 `itemClassName`                 |
+| `attrs` | `Record<string, string>` | 追加到该选项节点上的自定义属性（如 `data-*`） |
 
 ---
 
@@ -76,7 +77,7 @@ description: 支持受控、非受控和 options 驱动模式的单选分段控�
 
 ## 键盘交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `ArrowRight` / `ArrowDown` | 聚焦并选中下一个可用分段，到末尾循环 |
 | `ArrowLeft` / `ArrowUp` | 聚焦并选中上一个可用分段，到开头循环 |

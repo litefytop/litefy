@@ -28,7 +28,7 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - Calendar 通过 `isDateDisabled` 限制可选日期，限制之外的日期保留显示并禁用，不传整组件 `disabled`，日期格与正常态保持相同盒模型。
 - 禁用观感由组件各自的禁用变体与禁用状态自答，禁止用 `dim`、`inert` 或禁用用途的 `pointer-events: none` 包裹层兜底，禁用光标必须可见；包裹层只承担 basic 所需的宽度形态。
 - 原生控件传原生 `disabled`，组合控件传组级禁用；自定义可点击、可键盘激活或可导航条目由骨架或皮肤在 JavaScript 中阻断动作。
-- 清单（33）：collapse-group、button、calendar、cascader、card-select、checkbox、collapse、color-swatch、combobox、command、date-picker、disclosure、filter、filter-combobox、input、input-otp、menu、multi-select、number-field、number-range-input、password、radio、segment、select、slider、swipe-actions、switch、tabs、textarea、toggle、transfer、upload、tree；未实现禁用态的组件不配。
+- 清单（32）：collapse-group、button、calendar、cascader、card-select、checkbox、collapse、color-swatch、combobox、command、date-picker、disclosure、filter-combobox、input、input-otp、menu、multi-select、number-field、number-range-input、password、radio、segment、select、slider、swipe-actions、switch、tabs、textarea、toggle、transfer、upload、tree；未实现禁用态的组件不配。
 
 ### variants —— 变体 demo（按组件尺度分档）
 
@@ -57,7 +57,6 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - dialog：`basic` 触发钮 + 正文段落 + Continue 确认钮，Continue 传 `mx-auto w-full` 水平居中，尺寸档不变（宽度上限由皮肤 20rem 自答），不压缩按钮尺寸；`command` 四类命令式枚举。
 - disclosure 六件：`basic` 默认形态、`borderless` 变体单实例、`direction` 一页 2 格（左 down 右 up）、`disabled`、`group` 原生 `name` 同名互斥组、`group-accordion` accordion 互斥模式。
 - drawer：`basic` 默认形态（不传 `drag`）、`expandable` 内置拖拽档（`drag` 布尔，bottom placement，拖拽调高度，骨架自管尺寸）；定制拖拽语义不进 demo，归原子件 `DrawerDrag` + `useDrag` 自组。
-- filter：basic 只放一个 Filter 实例（触发钮 + 侧边抽屉，不带表格——列表组合 Filter + Table + Pagination 归模板承载）：字段段 status enum / points number / dueDate date range / priority enum，title/owner 走统一文本搜索虚拟字段 `q`；规则变化由触发钮上的激活数徽标自答，不配表格与回显段落；面板无头、底部通栏 Close，宽 20rem；枚举段是纯文本全宽多选行（产出 `is` + string[]，任一命中，选中行加粗带尾部勾），数值段用 NumberRangeInput 紧凑区间输入（两个 5 字符输入框中间 `-`），日期段恒为 `mode="range"`；高级筛选是面板底部普通容器内嵌 FilterCombobox（触发钮 primary 档、文案取 `texts.advancedFilterText`）。
 - form 三件：`basic` 单 Form 实例（浮动标签正本）、`fields` 多控件同挂（Input + Select + MultiSelect + FormSubmit，演示「字段串联」——多控件同挂是多控件跟随机制的组成部分，不算多实例违规）、`columns={2}` 让 body 网格出两列 20rem 列轨（随窄容器收缩），标题说明放 `header`、跨列全宽 FormSubmit 放 `footer`——按钮不进字段网格，避免被单列轨挤压；FormSubmit 与操作行放 `footer` 槽。
 - list：`basic` + `vertical` 两个 demo；竖排只放 2 条短标题条目（媒体通栏 + 独立卡面，不带 description），避免 16:9 舞台装不下；`List` 的真实用法以整页模板 `templates/article-list`（富槽位）承载——模板不进示例墙，不占组件 demo 名额。
 - masonry：basic 是图片墙——Masonry 挂 Image（skins）条目，高度内联 `aspectRatio` 按图片比例错落、不依赖图片加载；每张传 `previewSrc`（同 seed 低清小图）渐进加载、`fullSrc`（大图）点击放大；图源 picsum.photos，seed 固定。load-more 是懒加载图片墙——照片池 seed 固定 15 张，初始 6 张、哨兵触底每次追加 3 张，池子耗尽 `hasMore` 自动停观察；`root` 指向哨兵最近的滚动容器（预览舞台内滚动按容器相交触发，与浏览器视口无关）；条目内联 `aspectRatio` 预留尺寸（替身后端下发的图片元数据）；滚动加载属数据层编排，API 归 utils/use-load-more 文档。
@@ -68,6 +67,7 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - select / multi-select：只 `basic` + `disabled` 两件；浮动标签（label 沉进触发钮当占位、展开或选中后上浮）由文档文字承载，不另设 demo；basic footer 保留完整操作行：Fill sample（可选，演示 setValues）+ Reset + Submit。
 - slider：`variant.tsx`（左默认右 cell）与 `orientation.tsx`（左横向右纵向）各一页 2 格，以属性命名；文档 zh 变体节挂 `slider-variant`、垂直方向节挂 `slider-orientation`，只进文档页。
 - steps：额外配 `vertical.tsx`——纵向步骤内联每步 `content`，页脚导航按钮由使用方组合，终结态同 basic（走完 Next 隐去、Back 留守）；向导场景归 Steps 自答，不设独立向导组件。
+- table（用户定 2026-12-08 拆分：`Table` 普通表格纯展示 / `DataTable` 数据表格，demo 按组件归属分挂）：`Table`——`basic`（默认形态）、`zebra`、`collapse`（折叠列）、`virtual` 各一页；`DataTable`——`remote`（远程排序走 use-remote-sort）、`selectable`（行选择 + 表头三态全选）、`column-drag`、`filter` 各一页；`filter` 是表头筛选正本 demo：`toolbar` 开启内置工具栏（列筛选钮 + `toolbarExtra` 槽放消费方自置按钮），列含 enum（status）、number（points）、date（dueDate）、text（owner）四类 `filterType`——面板分别演示值勾选列表、数字大于 / 小于条件区、日期 range 条件区与纯勾选；排序收进面板（用户定 2026-12-08 表头收口：可筛列头格只留筛选钮）演示升 / 降 + Excel 式自定义顺序（priority 列序列输入「高,中,低」）；`filters` 受控 useState 正本，内置过滤直接筛 `data`。
 - textarea 三件：`basic` 单实例带 label（多行域的标签正本）、`field` 单实例演示浮动标签字段形态、`disabled` 原生禁用；三者直接返回组件（免居中容器豁免）。
 - toggle：`basic` 用 `ToggleGroup`（模板：有 group 用 group，4 项 React / Vue / Svelte / Solid）、`disabled` 禁单控件。
 
@@ -76,7 +76,7 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 示例出现多个实例，只在下列形态合法：
 
 - 组条 / group 本体：CheckboxGroup、ToggleGroup、RadioGroup、SegmentGroup 等组形态组件。
-- 场景件与被演示机制同 demo：Dialog / Drawer / Toast / Steps / Progress / Form / Table selectable / Upload 的触发按钮、表单协作、命令式 API。
+- 场景件与被演示机制同 demo：Dialog / Drawer / Toast / Steps / Progress / Form / DataTable selectable / Upload 的触发按钮、表单协作、命令式 API。
 - 组形 / 场景语义：`disclosure/native-group` 同名互斥组、`swipe-actions` 多行列表、`number-field/inline` 购物清单步进。
 
 ## 相连堆叠的同族条目

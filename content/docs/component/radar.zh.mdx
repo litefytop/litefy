@@ -19,20 +19,21 @@ description: 零依赖 SVG 雷达图，同心网格与类目轴，图例可点�
 
 ### Radar
 
-| 属性           | 类型                | 说明                                                            |
+| 属性           | 类型                | 描述                                                            |
 | :----------- | :---------------- | :------------------------------------------------------------ |
 | `axes`       | `string[]`        | 类目标签，每轴一条                                                     |
 | `series`     | `RadarSeries[]`   | 系列：`{ label, values, color? }`，`values` 与 `axes` 对齐           |
 | `max`        | `number`          | 数值刻度上限，超出部分被钳制，默认 可见值最大者                                      |
 | `levels`     | `number`          | 同心网格环数量，默认 `4`                                                |
 | `showLegend` | `boolean`         | 是否在图上方渲染可点击图例，默认 `true`                                       |
+| `ariaLabel` | `string` | 图表根元素的 `aria-label`；省略时 SVG 标记为 `role="presentation"` |
 | `className`  | `string`          | 追加到根元素的类名；默认 `w-full min-w-0`                                                     |
 | `classNames` | `RadarClassNames` | 槽位覆盖：`root` / `svg` / `grid` / `label` / `polygon` / `legend` |
 | `styles`     | `RadarStyles`     | 与 `classNames` 槽位对应的内联样式                                      |
 
 ## 键盘交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `Enter` / `Space` | 图例项上按下——切换该系列的可见性 |
 
@@ -40,7 +41,7 @@ description: 零依赖 SVG 雷达图，同心网格与类目轴，图例可点�
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
 | `[data-hovered]` | 位于系列多边形上——该系列被悬停时存在 |
 | `[data-dimmed]` | 位于系列多边形上——悬停在其他系列时存在 |

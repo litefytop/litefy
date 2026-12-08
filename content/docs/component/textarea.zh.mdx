@@ -13,17 +13,11 @@ description: 带标签、描述与校验支持的多行文本输入组件
 
 <ComponentPreview name="textarea-basic" />
 
-### 水平标签
+### 字段
 
-`horizontal` 把标签放在文本域左侧、顶部对齐，和表单容器的标签布局一致。
+标签悬浮在文本域内左上角，聚焦或已有内容时缩小上浮、占位文案隐藏；配合 `description` / `validate` 组成完整字段。
 
-<ComponentPreview name="textarea-horizontal" />
-
-### 浮动标签
-
-`labelLayout="cell"` 为浮动标签变体：标签悬浮在文本域内部左上角，聚焦或已有内容时缩小上浮，占位文案隐藏。
-
-<ComponentPreview name="textarea-cell" />
+<ComponentPreview name="textarea-field" />
 
 ### 禁用
 
@@ -37,8 +31,7 @@ description: 带标签、描述与校验支持的多行文本输入组件
 
 | 属性 | 类型 | 描述 |
 | --- | --- | --- |
-| `label` | `React.ReactNode` | 字段标签，渲染于文本域上方并通过 `htmlFor` 关联 |
-| `labelLayout` | `'cell' \| 'vertical' \| 'horizontal'` | 标签布局；`vertical` 标签在上（默认），`horizontal` 标签在左同一行，`cell` 浮动标签悬浮于文本域内部左上角，聚焦或有值时缩小上浮 |
+| `label` | `React.ReactNode` | 浮动标签，悬浮在文本域内左上角，聚焦或有值时缩小上浮 |
 | `description` | `React.ReactNode` | 渲染于文本域下方的辅助文字，校验失败时被错误信息替代 |
 | `invalid` | `boolean` | 文本域是否处于无效状态 |
 | `validate` | `(value: string) => FieldValidateResult` | 校验函数；字符串为错误文案、`false` 标红无文案、`null`/`true` 通过；传入即进入字段模式 |
@@ -54,6 +47,6 @@ description: 带标签、描述与校验支持的多行文本输入组件
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
 | `[data-invalid]` | 位于文本域上——字段无效时存在 |

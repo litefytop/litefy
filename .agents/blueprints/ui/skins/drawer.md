@@ -8,4 +8,4 @@
 6. 内容：`flex min-h-0 min-w-0 flex-1 flex-col overflow-auto text-base leading-body`，不设内边距；vertical 时 JS 选择追加 `items-center`。
 7. 焦点：面板是非交互容器，不挂任何焦点样式（禁 `group-focus-visible` 把焦点环洪泛到面板）；焦点可见性由 dialog 根内部的可聚焦件各自挂 `focus-visible:focus-ring` 自答。
 8. 专属令牌：无（`--litefy-pane-size` 已废，主轴语义尺寸走固定 rem 档）。
-9. 导出 `drawerSurfaceClasses(placement, size)`：壳 / stage / 面板 / 把手 / content 类串按 placement、size 解析成一套对象（`root` / `stage` / `wrapper` / `drag` / `content`），供 Filter 等组合皮肤复用面板档，不复制字面值。
+9. 导出 `drawerSurfaceClasses(placement, size)`：壳 / stage / 面板 / 把手 / content 类串按 placement、size 解析成一套对象（`root` / `stage` / `wrapper` / `drag` / `content`），供组合皮肤复用面板档，不复制字面值。

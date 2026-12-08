@@ -17,7 +17,7 @@ description: 模仿原生 meter 的只读量具——`muted` 连续轨道 + 单�
 
 ### Meter
 
-| 属性          | 类型       | 说明                                                                                                |
+| 属性          | 类型       | 描述                                                                                                |
 | :---------- | :------- | :------------------------------------------------------------------------------------------------ |
 | `value`     | `number` | 当前读数，钳入 `[min, max]`                                                                              |
 | `min`       | `number` | 量程下界，默认 `0`                                                                                       |
@@ -27,6 +27,7 @@ description: 模仿原生 meter 的只读量具——`muted` 连续轨道 + 单�
 | `optimum`   | `number` | 最优值位置：低于 `low` 时低区为优、高于 `high` 时高区为优、落在区间内时区间为优，默认 `80`                                           |
 | `hideValue` | `boolean` | 隐藏尾随读数；读数 `aria-hidden`（显示量程内的原始值），值恒由 `aria-valuenow` 表达，默认 `false`                                    |
 | `className` | `string` | 根元素自定义类；默认 `w-full min-w-0`                                                                                           |
+| `classNames` | `{ track?; fill?; value? }` | 轨道、填充条与读数文本的类名槽位 |
 
 其余原生 `<div>` 属性（`aria-label`、`id`、内联 `style` 等）透传到根元素；可访问名由 `aria-label` 提供。
 

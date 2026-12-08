@@ -32,6 +32,7 @@ Composed from Image + Tooltip; the CLI install resolves the dependencies automat
 | `size`        | `"sm" \| "md" \| "lg" \| "xl"`         | Inline card maximum widths are 20, 24, 28 and 32rem respectively, defaulting to `"md"`; the floating card maximum width is the smaller of 20rem and the viewport width minus 1rem |
 | `className`   | `string`                                     | Custom class name on the card root; `data-[floating=true]:max-w-*` can override the floating card's default maximum |
 | `classNames`  | `{ root? / image? / body? / title? / description? }` | `root` controls the card root and is merged with `className`; the others customize the sub-parts |
+| `styles` | `{ image?; body?; title?; description? }` | Inline styles for the image, body, title and description |
 
 ## Keyboard Interactions
 

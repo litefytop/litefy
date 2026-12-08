@@ -102,3 +102,61 @@ export function toFilterParams(rules: FilterRule[], sort: SortParam | null = nul
         rules: rules.map(({ field, operator, value }) => ({ field, operator, value })),
     };
 }
+
+function textAt(row: object, field: string): { text: string; empty: boolean } {
+    const raw = (row as Record<string, unknown>)[field];
+    const text = raw === null || raw === undefined ? "" : String(raw);
+    return { text, empty: raw === null || raw === undefined || text === "" };
+}
+
+export function matchRule(row: object, rule: FilterRule): boolean {
+    const { text, empty } = textAt(row, rule.field);
+    const value = rule.value;
+    switch (rule.operator) {
+        case "is":
+            return Array.isArray(value) && value.includes(text);
+        case "isNot":
+            return Array.isArray(value) && !value.includes(text);
+        case "contains":
+            return typeof value === "string" && text.includes(value);
+        case "notContains":
+            return typeof value === "string" && !text.includes(value);
+        case "gt":
+        case "gte":
+        case "lt":
+        case "lte": {
+            if (typeof value !== "string")
+                return false;
+            const bound = Number(value);
+            const current = Number(text);
+            if (Number.isNaN(bound) || text === "" || Number.isNaN(current))
+                return false;
+            if (rule.operator === "gt") return current > bound;
+            if (rule.operator === "gte") return current >= bound;
+            if (rule.operator === "lt") return current < bound;
+            return current <= bound;
+        }
+        case "between":
+        case "notBetween": {
+            if (!Array.isArray(value) || value.length !== 2)
+                return false;
+            const [start, end] = value;
+            const inside = text >= start && text <= end;
+            return rule.operator === "between" ? inside : !inside;
+        }
+        case "before":
+            return typeof value === "string" && !empty && text < value;
+        case "after":
+            return typeof value === "string" && !empty && text > value;
+        case "isEmpty":
+            return empty;
+        case "isNotEmpty":
+            return !empty;
+    }
+}
+
+export function applyFilters<T extends object>(rows: T[], rules: FilterRule[]): T[] {
+    if (rules.length === 0)
+        return rows;
+    return rows.filter((row) => rules.every((rule) => matchRule(row, rule)));
+}

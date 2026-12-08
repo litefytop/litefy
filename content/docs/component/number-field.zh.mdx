@@ -1,6 +1,6 @@
 ---
 title: Number Field 数字输入框
-description: 数值输入框——裸用为纯输入框（可配货币符号等插件槽），`labelLayout="cell"` 即行内步进器；键盘与聚焦后滚轮步进，内建字段能力。
+description: 数值输入框——裸用为纯输入框（可配货币符号等插件槽），`variant="inline"` 即行内步进器；键盘与聚焦后滚轮步进，内建字段能力。
 ---
 
 ## 安装
@@ -13,23 +13,21 @@ description: 数值输入框——裸用为纯输入框（可配货币符号等�
 
 <ComponentPreview name="number-field-basic" />
 
-### 步进器（cell）
+### 行内步进器
 
-`labelLayout="cell"` 将组件切换为行内步进器——两侧为可点击加减钮的三格壳，无标签、无插件槽、不进字段机制；用于卡片、列表行等紧凑行内场景（如下单数量）。
+`variant="inline"` 将组件切换为行内步进器——两侧为可点击加减钮的三格壳，无标签、无插件槽、不进字段机制；用于卡片、列表行等紧凑行内场景（如下单数量）。
 
-<ComponentPreview name="number-field-cell" />
+<ComponentPreview name="number-field-inline" />
 
 ### 字段模式
 
-传入 `label` / `description` / `validate` 任一即组装完整字段。
-
-`labelLayout` 支持上方（`vertical`，默认）与同行（`horizontal`）两种。
+传入 `label` / `description` / `validate` 任一即组装完整字段，标签悬浮在输入框内左上角，聚焦或已有内容时上浮。
 
 <ComponentPreview name="number-field-field" />
 
 ### 禁用
 
-`disabled` 原生禁用输入框与步进钮，cell 形态下到达 `min` / `max` 时对应按钮单独禁用。
+`disabled` 原生禁用输入框与步进钮，`inline` 形态下到达 `min` / `max` 时对应按钮单独禁用。
 
 <ComponentPreview name="number-field-disabled" />
 
@@ -54,8 +52,9 @@ description: 数值输入框——裸用为纯输入框（可配货币符号等�
 | `thousands`       | `boolean`                                              | 未聚焦时整数部分按千分位分组显示；提交值始终不带分隔符，默认 `false`                             |
 | `prefix`          | `React.ReactNode`                                      | 左侧插件槽内容（如货币符号）——cell 形态不消费；传内容渲染插件槽，传 `null` / 空串该侧不渲染 |
 | `suffix`          | `React.ReactNode`                                      | 右侧插件槽内容——cell 形态不消费；传内容渲染插件槽，传 `null` / 空串该侧不渲染 |
-| `label`           | `React.ReactNode`                                      | 字段标签，`htmlFor` 指向输入框；传入即进入字段模式                          |
-| `labelLayout`     | `'cell' \| 'vertical' \| 'horizontal'`                 | 标签布局；`vertical` 标签在上（默认），`horizontal` 标签在左同一行，`cell` 即行内步进器——无标签位，搭配的 `label` / `description` / `validate` 一律忽略 |
+| `label`           | `React.ReactNode`                                      | 浮动标签，悬浮在输入框内左上角，聚焦或已有内容时上浮；传入即进入字段模式 |
+| `variant`         | `'inline'`                                             | 行内步进器形态：三格壳 + 加减钮，无标签位、无插件槽、不进字段机制，`inline` 下搭配的 `label` / `description` / `validate` 一律忽略 |
+| `fieldClassNames` | `FieldClassNames`                                      | 字段机制各槽位（标签、描述、校验提示）的类名 |
 | `description`     | `React.ReactNode`                                      | 字段描述文案，经 `aria-describedby` 挂到输入框                          |
 | `validate`        | `(value: string) => FieldValidateResult \| Promise<FieldValidateResult>` | 字段校验函数，触发时机由 `validateTrigger` 决定                          |
 | `validateTrigger` | `'submit' \| 'change' \| 'blur'`                       | 校验触发时机，默认 `'submit'`                                               |
@@ -80,6 +79,7 @@ description: 数值输入框——裸用为纯输入框（可配货币符号等�
 | ----------- | ----------------- | ------------------------------------------- |
 | `direction` | `"up" \| "down"`  | 图标与无障碍标签（`Increase` / `Decrease`），默认 `"up"` |
 | `className` | `string`          | 自定义类名                                       |
+| `classNames` | `{ icon? }` | 加减图标的类名 |
 | `children`  | `React.ReactNode` | 自定义图标内容，替换默认图标                              |
 
 支持所有原生 `<button>` 属性（`type` 除外）。
@@ -96,7 +96,7 @@ description: 数值输入框——裸用为纯输入框（可配货币符号等�
 
 ## 交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `ArrowUp` / `ArrowDown` | 按 `step` 步进数值，受 `min` / `max` 钳制 |
 | `Wheel`（聚焦后） | 滚轮向上加、向下减，按 `step` 步进并阻断页面滚动，受 `min` / `max` 钳制 |
@@ -105,6 +105,6 @@ description: 数值输入框——裸用为纯输入框（可配货币符号等�
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
 | `[data-invalid]` | 位于根节点上——`invalid` 为 true 时存在 |

@@ -141,6 +141,8 @@ export const Copy = IconCopy;
 export const Eye = IconEye;
 export const EyeOff = IconEyeSlash;
 export const GripVertical = IconDotsSixVertical;
+/* phosphor has no list-filter — inline lucide definition per adapter fallback rule */
+export const ListFilter = /* @__PURE__ */ createIcon("ListFilter", [["path",{"d":"M3 6h18","key":"1emj90"}],["path",{"d":"M7 12h10","key":"1oqrwu"}],["path",{"d":"M10 18h4","key":"1r25mb"}]]);
 export const Loader2 = IconCircleNotch;
 export const Minus = IconMinus;
 export const MoreHorizontal = IconDotsThree;
@@ -178,6 +180,7 @@ export type IconName =
   | "eye"
   | "eyeOff"
   | "gripVertical"
+  | "listFilter"
   | "loader"
   | "minus"
   | "moreHorizontal"
@@ -212,6 +215,7 @@ export const icons = {
   eye: Eye,
   eyeOff: EyeOff,
   gripVertical: GripVertical,
+  listFilter: ListFilter,
   loader: Loader2,
   minus: Minus,
   moreHorizontal: MoreHorizontal,
@@ -249,6 +253,7 @@ export const sourceNames: Record<keyof typeof icons, string> = {
   eye: "Eye",
   eyeOff: "EyeSlash",
   gripVertical: "DotsSixVertical",
+  listFilter: "ListFilter",
   loader: "CircleNotch",
   minus: "Minus",
   moreHorizontal: "DotsThree",

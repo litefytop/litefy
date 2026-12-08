@@ -88,7 +88,7 @@ const points = seriesPoints(series[0], xs, i0, i1, toX, toY);
 
 ### 几何与环形图
 
-| 名称 | 签名 | 说明 |
+| 名称 | 签名 | 描述 |
 | ---- | ---- | ---- |
 | `polar` | `(cx: number, cy: number, r: number, deg: number): ChartPoint` | 把极坐标转换为笛卡尔坐标点。 |
 | `arcPath` | `(cx: number, cy: number, r0: number, r1: number, a0: number, a1: number): string` | 从角度 `a0` 到 `a1` 的环形扇区路径；`r0 = 0` 时退化为饼形扇区，扫描角达到 360° 及以上输出完整圆环，扫描角不为正时返回 `""`。 |
@@ -96,14 +96,14 @@ const points = seriesPoints(series[0], xs, i0, i1, toX, toY);
 
 ### 坐标映射
 
-| 名称 | 签名 | 说明 |
+| 名称 | 签名 | 描述 |
 | ---- | ---- | ---- |
 | `scaleLinear` | `(domain: [number, number], range: [number, number]): (value: number) => number` | 把值从定义域映射到值域；定义域两端相等时，一切值映射到值域中点。 |
 | `polygonPoints` | `(points: ChartPoint[]): string` | 把点集拼接为 `<polygon>` 使用的 SVG `points` 属性字符串。 |
 
 ### 雷达图
 
-| 名称 | 签名 | 说明 |
+| 名称 | 签名 | 描述 |
 | ---- | ---- | ---- |
 | `radarRings` | `(count: number, radius: number, levels: number): ChartPoint[][]` | `levels` 层同心正多边形，每层 `count` 个顶点，半径均匀放大至 `radius`。 |
 | `radarSpokes` | `(count: number, radius: number): ChartPoint[]` | `count` 个外层顶点——从原点各引一条线即为辐条。 |
@@ -111,28 +111,28 @@ const points = seriesPoints(series[0], xs, i0, i1, toX, toY);
 
 ### 折线与面积
 
-| 名称 | 签名 | 说明 |
+| 名称 | 签名 | 描述 |
 | ---- | ---- | ---- |
 | `linePath` | `(points: ChartPoint[], smooth?: boolean): string` | 折线的 SVG 路径；`smooth` 时使用单调三次插值（Fritsch–Carlson），曲线永远不会过冲数据点。 |
 | `areaPath` | `(points: ChartPoint[], baseline: number, smooth?: boolean): string` | `linePath` 向下闭合到 `baseline`，可直接填充。 |
 
 ### 刻度
 
-| 名称 | 签名 | 说明 |
+| 名称 | 签名 | 描述 |
 | ---- | ---- | ---- |
 | `niceTicks` | `(min: number, max: number, count?: number): number[]` | 把数值轴取整成人类可读的刻度：原始步长（跨度 ÷ `count`，默认 5）向上吸附到 2 / 5 / 10 × 10ⁿ，值四舍五入到 10 位小数因此不会出现 `-0`；定义域为空或非有限值时返回围绕 `min` 的三个兜底刻度。 |
 | `niceTimeTicks` | `(min: number, max: number, count?: number): TimeTicks` | 面向 epoch 秒时间戳的时间轴刻度：一天以内取 1/2/5/10/15/30 分钟步长，一个月以内取 1/2/7/14 天，一年以内取 1/2/3/6 个月，再往上按年；返回 `ticks` 与 `format` 函数（时钟 / 日 / 月 / 年）。 |
 
 ### 降采样
 
-| 名称 | 签名 | 说明 |
+| 名称 | 签名 | 描述 |
 | ---- | ---- | ---- |
 | `lttb` | `(points: ChartPoint[], targetCount: number): ChartPoint[]` | LTTB（最大三角形三桶）降采样：首尾两点始终保留，每个桶保留最能保住曲线视觉形状的那个点；`targetCount` 达到 `points.length` 或小于 3 时原样返回。 |
 | `decimate` | `(points: ChartPoint[], targetCount: number): ChartPoint[]` | 带阈值的 `lttb`：点数不超过 `LTTB_THRESHOLD`（2000）时原样返回，超过则降采样到 `Math.max(3, targetCount)`。 |
 
 ### 缩放窗口
 
-| 名称 | 签名 | 说明 |
+| 名称 | 签名 | 描述 |
 | ---- | ---- | ---- |
 | `nearestIndex` | `(xs: number[], target: number): number` | 升序数组中与 `target` 最接近的值的下标；空数组返回 `-1`。 |
 | `dataWindow` | `(xs: number[], xMin: number, xMax: number): { i0: number; i1: number }` | 覆盖 `[xMin, xMax]` 的下标窗口，起点向左多取一个点、终点取第一个不小于 `xMax` 的点，保证曲线在可见边缘连续。 |

@@ -31,7 +31,7 @@ radio 原生禁用，圆环使用 `bg-disabled`，标签使用 `text-disabled-fo
 
 #### Radio
 
-| Prop              | Type                             | Description                                                         |
+| 属性              | 类型                             | 描述                                                         |
 | ----------------- | -------------------------------- | ------------------------------------------------------------------- |
 | `children`        | `React.ReactNode`                | 单选框内容                                                               |
 | `checked`         | `boolean`                        | 受控选中状态，默认 `false`                                                   |
@@ -45,7 +45,7 @@ radio 原生禁用，圆环使用 `bg-disabled`，标签使用 `text-disabled-fo
 
 #### RadioOptionConfig
 
-| Field        | Type                                                               | Description                     |
+| 字段        | 类型                                                               | 描述                     |
 | ------------ | ------------------------------------------------------------------ | ------------------------------- |
 | `label`      | `string`                                                           | 选项显示文本                          |
 | `value`      | `string`                                                           | 唯一标识值                           |
@@ -53,6 +53,7 @@ radio 原生禁用，圆环使用 `bg-disabled`，标签使用 `text-disabled-fo
 | `indicator`  | `React.ReactNode`                                                  | 自定义指示器，优先级高于 `common.indicator` |
 | `classNames` | `{ input?; indicator?; label? }`                                   | 每个选项的零件类名，优先级高于 `common`        |
 | `styles`     | `{ indicator?: React.CSSProperties; label?: React.CSSProperties }` | 每个选项的零件样式，优先级高于 `common`        |
+| `onCheckedChange` | `(checked: boolean) => void` | 该项选中态变化回调，优先于组级配置 |
 
 ---
 
@@ -74,7 +75,7 @@ radio 原生禁用，圆环使用 `bg-disabled`，标签使用 `text-disabled-fo
 
 #### RadioGroup
 
-| Prop            | Type                                   | Description             |
+| 属性            | 类型                                   | 描述             |
 | --------------- | -------------------------------------- | ----------------------- |
 | `options`       | `RadioOptionConfig[]`                  | 选项数据数组                  |
 | `value`         | `string`                               | 受控选中值                   |
@@ -91,7 +92,7 @@ radio 原生禁用，圆环使用 `bg-disabled`，标签使用 `text-disabled-fo
 
 ## 键盘交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `Tab` | 到达同 `name` 单选组中选中的那一项，未选中时是第一项——原生单选组行为 |
 | `ArrowRight` / `ArrowDown` | 选中共享 `name` 的下一项——原生，需共享 `name` |

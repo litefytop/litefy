@@ -23,7 +23,7 @@ ChartLegend 是独立发布的图例组件，自定义图表可直接复用。
 
 ### ChartLegend
 
-| Prop        | Type                                        | Description                                                |
+| 属性        | 类型                                        | 描述                                                |
 | :---------- | :------------------------------------------ | :--------------------------------------------------------- |
 | `items`     | `{ label: string; color: string }[]`        | 每个系列一个条目，顺序与图表的系列一致                                        |
 | `hidden`    | `ReadonlySet<number>`                       | 当前隐藏的下标集合；命中的条目发出 `data-hidden`                            |
@@ -32,16 +32,17 @@ ChartLegend 是独立发布的图例组件，自定义图表可直接复用。
 | `onHover`   | `(index: number \| null) => void`           | 条目 mouse enter 时回调下标，mouse leave 时回调 `null`                |
 | `className` | `string`                                    | 合并到容器上                                                     |
 | `style`     | `React.CSSProperties`                       | 容器内联样式                                                     |
+| `classNames` | `{ root?; item?; swatch? }` | 容器、条目与色块的类名槽位 |
 
 ## 键盘交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `Enter` / `Space` | 切换该系列的可见性 |
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
 | `[data-hidden]` | 位于图例项上——对应系列隐藏时存在 |
 | `[data-shape]` | 位于色块上——取值 `"line"` 或 `"square"` |

@@ -36,14 +36,20 @@ description: 基于原生 JavaScript Date 的日历面板组件，支持受控�
 | `visibleMonth`         | `Date`                                          | 必填。当前显示的月份面板                                   |
 | `value`                | `Date \| null`                                  | 受控的选中日期                                        |
 | `defaultValue`         | `Date \| null`                                  | 非受控模式下的默认选中日期                                  |
+| `range`                | `{ start: Date \| null; end: Date \| null }`    | 日期区间，驱动起止格与区间内格子的高亮（`data-range` / `data-in-range`），与 `value` 并行互不排斥 |
 | `view`                 | `"days" \| "months" \| "years"`                 | 受控的当前面板                                        |
 | `defaultView`          | `"days" \| "months" \| "years"`                 | 非受控模式下的初始面板，默认 `"days"`                        |
 | `onChange`             | `(date: Date) => void`                          | 点击可见月份内的有效日期时触发                                |
 | `onVisibleMonthChange` | `(month: Date) => void`                         | 可见月份变化时触发（翻页、面板选择、键盘导航）                        |
 | `onViewChange`         | `(view: "days" \| "months" \| "years") => void` | 当前面板变化时触发                                      |
+| `onMonthSelect`        | `(month: Date) => void`                         | 月面板选中月份时触发，携带该月第一天                              |
+| `onYearSelect`         | `(year: Date) => void`                          | 年面板选中年份时触发，携带该年 1 月 1 日                          |
+| `onHoverDateChange`    | `(date: Date \| null) => void`                  | 悬停日期变化时触发，指针离开网格传 `null`，用于区间预览                    |
 | `isDateDisabled`       | `(date: Date) => boolean`                       | 返回 `true` 禁用该日期                                |
 | `disabled`             | `boolean`                                       | 禁用整个日历的交互，默认 `false`                     |
 | `firstDayOfWeek`       | `0 \| 1`                                        | `0` 周日开头，`1` 周一开头，默认 `0`                       |
+| `weekdayLabels`        | `string[]`                                      | 星期表头文案，需 7 项；长度不为 7 时回退默认英文缩写                   |
+| `monthLabels`          | `string[]`                                      | 月份文案，需 12 项；优先于全局 `Calendar.calendarMonthLabels`，标题与月面板共用 |
 | `className`            | `string`                                        | 根元素自定义类名；默认 `w-full min-w-0`，最大宽度为 `7 × --width-control + 6 × --spacing`，随主题变化 |
 | `style`                | `React.CSSProperties`                           | 根元素内联样式，可覆盖宽度                                                                                |
 | `classNames`           | `CalendarClassNames`                            | 日历头部、导航、网格、星期与日期格类名；不提供根节点槽位                                                      |
@@ -116,6 +122,7 @@ Calendar.calendarMonthLabels = ["一月", "二月", /* ... */];
 | `onSelect`        | `(month: Date) => void`                  | 携带所选月份的第一天触发                              |
 | `onNavigate`      | `(month: Date) => void`                  | 方向键越出当前年份时携带目标月份触发                        |
 | `className`       | `string`                                 | 自定义类名                                     |
+| `classNames`      | `Pick<CalendarClassNames, "grid" \| "week" \| "day">` | 网格、行与格子的类名槽位                              |
 | `...props`        | `React.ComponentProps<"div">`            | 原生 div 属性                                 |
 
 #### CalendarYearGrid
@@ -130,6 +137,7 @@ Calendar.calendarMonthLabels = ["一月", "二月", /* ... */];
 | `onSelect`       | `(year: Date) => void`                  | 携带所选年份的 1 月 1 日触发                               |
 | `onNavigate`     | `(year: Date) => void`                  | 方向键越出窗口时携带目标年份触发                                |
 | `className`      | `string`                                | 自定义类名                                           |
+| `classNames`     | `Pick<CalendarClassNames, "grid" \| "week" \| "day">` | 网格、行与格子的类名槽位                                  |
 | `...props`       | `React.ComponentProps<"div">`           | 原生 div 属性                                       |
 
 #### CalendarGrid
@@ -141,12 +149,16 @@ Calendar.calendarMonthLabels = ["一月", "二月", /* ... */];
 | `weeks`          | `Date[][]`                              | 二维周数组，每行 7 个日期                           |
 | `visibleMonth`   | `Date`                                  | 用于检测非当月格子                                |
 | `value`          | `Date \| null`                          | 选中日期，驱动高亮格子                              |
+| `range`          | `{ start: Date \| null; end: Date \| null }` | 日期区间，驱动起止格与区间内格子的高亮，与 `value` 并行                 |
 | `isDateDisabled` | `(date: Date) => boolean`               | 返回 `true` 禁用该日期                          |
 | `disabled`       | `boolean`                               | 禁用整周的日期格子，默认 `false`              |
 | `onSelect`       | `(date: Date) => void`                  | 格子点击时触发；组合组件会过滤非当月日期                     |
 | `onNavigate`     | `(date: Date) => void`                  | 方向键移动到网格中不存在的日期时触发                       |
+| `onHoverDateChange` | `(date: Date \| null) => void`       | 悬停日期变化时触发，指针离开网格传 `null`，用于区间预览              |
 | `firstDayOfWeek` | `0 \| 1`                                | 星期表头顺序，默认 `0`                            |
+| `weekdayLabels`  | `string[]`                              | 星期表头文案，需 7 项；长度不为 7 时回退默认英文缩写                  |
 | `className`      | `string`                                | 自定义类名                                    |
+| `classNames`     | `Pick<CalendarClassNames, "grid" \| "week" \| "weekday" \| "day">` | 网格、行、星期表头与格子的类名槽位            |
 | `...props`       | `React.ComponentProps<"div">`           | 原生 div 属性                                |
 
 #### CalendarGridRow
@@ -158,12 +170,15 @@ Calendar.calendarMonthLabels = ["一月", "二月", /* ... */];
 | `week`           | `Date[]`                                | 本周的 7 个日期                                                               |
 | `visibleMonth`   | `Date`                                  | 用于检测非当月格子                                                               |
 | `value`          | `Date \| null`                          | 选中日期                                                                    |
+| `range`          | `{ start: Date \| null; end: Date \| null }` | 日期区间，驱动本行起止格与区间内格子的高亮                                       |
 | `isDateDisabled` | `(date: Date) => boolean`               | 返回 `true` 禁用该日期                                                         |
 | `disabled`       | `boolean`                               | 禁用整行日期格子，默认 `false`                                                 |
 | `onSelect`       | `(date: Date) => void`                  | 格子点击时触发                                                                 |
 | `onNavigate`     | `(date: Date) => void`                  | 方向键移动到网格中不存在的日期时触发                                                      |
+| `onHoverDateChange` | `(date: Date \| null) => void`       | 悬停日期变化时触发，指针离开本行传 `null`，用于区间预览                                        |
 | `tabStopDate`    | `string`                                | 网格中唯一 Tab 停靠点的 ISO 日期字符串；省略则所有格子保持原生 Tab 行为                             |
 | `className`      | `string`                                | 自定义类名                                                                   |
+| `classNames`     | `Pick<CalendarClassNames, "week" \| "day">` | 行与格子的类名槽位                                                        |
 | `...props`       | `React.ComponentProps<"div">`           | 原生 div 属性                                                               |
 
 #### CalendarGridCell
@@ -185,7 +200,7 @@ Calendar.calendarMonthLabels = ["一月", "二月", /* ... */];
 
 ## 键盘交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `ArrowRight` / `ArrowLeft` | 日网格——移动 ±1 天；月网格——±1 月；年网格——±1 年 |
 | `ArrowDown` / `ArrowUp` | 日网格——移动 ±7 天；月 / 年网格——±3 格（一行） |
@@ -196,7 +211,7 @@ Calendar.calendarMonthLabels = ["一月", "二月", /* ... */];
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
 | `[data-outside-month]` | 位于日期格子上——该日期属于相邻月份时存在，使用 `bg-muted` 与 `text-muted-foreground`，无圆角，保留选择与焦点行为 |
 | `[data-disabled]` | 位于根元素上——整个日历禁用时存在 |

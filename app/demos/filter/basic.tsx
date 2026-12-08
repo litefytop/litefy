@@ -23,7 +23,6 @@ const FIELDS: FilterFieldConfig[] = [
     label: "Points",
     type: "number",
     icon: <ArrowUpDown aria-hidden />,
-    min: 0,
     max: 13,
   },
   {

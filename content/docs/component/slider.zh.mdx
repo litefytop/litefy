@@ -47,7 +47,7 @@ div 模拟的滑块，标签、轨道与值同行排布，值文本常显、可�
 
 由下方零件组合而成的模拟滑块，封装全部状态与交互逻辑。值被 `min` / `max` 结构性钳制，不存在需要校验的无效状态。
 
-| Prop           | Type                                                 | Description                                                                                               |
+| 属性           | 类型                                                 | 描述                                                                                               |
 | -------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | `value`        | `number`                                             | 当前值（受控）                                                                                                   |
 | `defaultValue` | `number`                                             | 初始值（非受控），默认 `0`                                                                                           |
@@ -60,6 +60,7 @@ div 模拟的滑块，标签、轨道与值同行排布，值文本常显、可�
 | `name`         | `string`                                             | 渲染 hidden input 用于表单提交                                                                                    |
 | `data-variant` | `'default' \| 'cell'`                                | 外观变体；`cell` 为整行（纵向整列）轨道、透明拇指配 `::after` 细竖条指示、标签与值裸排内嵌的单元格形态，默认 `'default'`                |
 | `label`        | `React.ReactNode`                                    | 可见标签，经 `aria-labelledby` 关联滑块；default 变体渲染于轨道始端一侧，cell 变体内嵌于轨道始端；纵向不渲染 `label`，命名改用 `aria-label` |
+| `labelPlacement` | `'outside' \| 'inside'` | 标签位置——皮肤按形态固定：`default` 形态为 `outside`、`cell` 形态为 `inside`，无需自行传入 |
 | `hideValue`    | `boolean`                                            | 开关属性，默认关闭（值文本显示）；开启时隐藏值文本，默认 `false`                                                                      |
 | `hideIndicator` | `boolean`                                           | 隐藏 cell 变体填充末端的细竖条指示，仅 `data-variant="cell"` 生效；隐藏后位置由值文本判断，语义值仍由 `aria-valuenow` 承担，默认 `false`                                        |
 | `id`           | `string`                                             | 滑块的 id，标签 `htmlFor` 的关联目标，默认 自动生成                                                                         |
@@ -107,13 +108,13 @@ div 模拟的滑块，标签、轨道与值同行排布，值文本常显、可�
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
 | `[data-disabled]` | 位于根元素上——滑块禁用时存在 |
 
 ## 键盘交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `ArrowRight` / `ArrowUp` | 按一步递增 |
 | `ArrowLeft` / `ArrowDown` | 按一步递减 |

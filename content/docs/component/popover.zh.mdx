@@ -41,6 +41,7 @@ description: 基于原生 Popover API 与内置 JS 定位引擎的按钮触发�
 | `alignX`       | `"start" \| "end" \| "center"`                                                    | 面板相对触发器的水平对齐，默认 `center`                                                   |
 | `placement`    | `{ side?; align?; gap?; matchWidth? }`                                            | 覆盖 `alignX` 推导出的吸附方位（内置 JS 定位）                                             |
 | `mode`         | `"click" \| "hover"`                                                              | 触发交互模式；`hover` 在指针移入 / trigger 聚焦时打开，指针移出后延迟关闭，默认 `click`                  |
+| `contentKeyDown` | `React.KeyboardEventHandler<HTMLDivElement>` | 面板内容区的按键回调，与内置 `Escape` 处理组合调用 |
 | `disabled`     | `boolean`                                                                         | 原生禁用触发钮，面板不可打开；触发器使用 `text-disabled-foreground` 与 `cursor-not-allowed`，非 text 变体另有 `bg-disabled`，默认 `false` |
 | `classNames`   | `{ trigger?: string; content?: string }`                                          | 按插槽自定义类名；`content` 控制面板，默认 `w-fit min-w-0`，最大宽度为 20rem 与视口宽度减 1rem 的较小值                              |
 | `styles`       | `{ trigger?: React.CSSProperties; content?: React.CSSProperties }`                | 按插槽内联样式；`content` 可覆盖面板宽度，定位本身由组件内部管理                                                       |
@@ -57,7 +58,7 @@ description: 基于原生 Popover API 与内置 JS 定位引擎的按钮触发�
 
 选项（`UsePopoverTriggerOptions`）：
 
-| Option            | Type                   | Description                                             |
+| 选项            | 类型                   | 描述                                             |
 | :---------------- | :--------------------- | :------------------------------------------------------ |
 | `open`            | `boolean`              | 当前面板状态                                                  |
 | `onOpenChange`    | `(v: boolean) => void` | hook 请求开合时调用的状态更新函数                                     |
@@ -67,7 +68,7 @@ description: 基于原生 Popover API 与内置 JS 定位引擎的按钮触发�
 
 返回值：
 
-| Member          | Type         | Description                                                                              |
+| 成员          | 类型         | 描述                                                                              |
 | :-------------- | :----------- | :--------------------------------------------------------------------------------------- |
 | `triggerProps`  | `object`     | 透传到触发元素的属性：`aria-haspopup`（默认 `menu`）、`aria-expanded`、`data-anchor-name` 属性，以及 click / hover / focus / 键盘事件处理器 |
 | `contentProps`  | `object`     | 透传到面板的属性：hover 模式下指针移入取消待执行的关闭定时器，移出时重新调度关闭        |
@@ -95,6 +96,7 @@ description: 基于原生 Popover API 与内置 JS 定位引擎的按钮触发�
 | `alignX`       | `"start" \| "end" \| "center"`         | 吸附预设：开口一律向下，`start`/`center`/`end` 分别左对齐、居中、右对齐于触发器下方，默认 `center`           |
 | `anchorName`   | `string`                               | 定位所锚定元素的名称（对应其 `data-anchor-name` 属性）                                       |
 | `anchorPoint`  | `{ x: number; y: number }`             | 按视口坐标锚定（如鼠标位置），优先于 `anchorName`                                             |
+| `autofocus` | `boolean` | 打开时聚焦面板并在关闭时交还焦点来源，默认 `true` |
 | `placement`    | `{ side?; align?; gap?; matchWidth? }` | 覆盖 `alignX` 推导出的吸附方位                                                        |
 | `className`    | `string`                               | 面板自定义类名；单独使用时宽度由调用方提供                     |
 | `style`        | `React.CSSProperties`                  | 面板自定义内联样式；定位本身由内置 JS 引擎管理（[浮动定位](/zh/docs/utils/use-floating-panel)）          |
@@ -103,7 +105,7 @@ description: 基于原生 Popover API 与内置 JS 定位引擎的按钮触发�
 
 ## 键盘交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `Escape` | 关闭面板；内容上的消费者 `onKeyDown` 可通过 `preventDefault()` 跳过内置行为 |
 | `ArrowDown` / `Space` | 从触发器打开面板（click 模式） |
@@ -111,7 +113,7 @@ description: 基于原生 Popover API 与内置 JS 定位引擎的按钮触发�
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
 | `[data-float-side]` | 位于内容面板——请求的方位，取值 `"top"`、`"bottom"`、`"left"` 或 `"right"`；引擎可能翻边但不回写该属性（[浮动定位](/zh/docs/utils/use-floating-panel)） |
 | `[data-float-align]` | 位于内容面板——请求的对齐，取值 `"start"`、`"center"` 或 `"end"` |

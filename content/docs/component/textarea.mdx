@@ -13,17 +13,11 @@ A multiline text input whose label is associated with the textarea via `htmlFor`
 
 <ComponentPreview name="textarea-basic" />
 
-### Horizontal Label
+### Field
 
-`horizontal` puts the label to the left of the textarea, top-aligned, matching the form container's label layout.
+The label floats inside the textarea's top-left corner and shrinks upward on focus or when there is content, hiding the placeholder; add `description` / `validate` for a full field.
 
-<ComponentPreview name="textarea-horizontal" />
-
-### Floating Label
-
-`labelLayout="cell"` is the floating-label variant: the label floats inside the textarea's top-left corner and shrinks upward on focus or when the textarea has content, hiding the placeholder.
-
-<ComponentPreview name="textarea-cell" />
+<ComponentPreview name="textarea-field" />
 
 ### Disabled
 
@@ -37,8 +31,7 @@ A multiline text input whose label is associated with the textarea via `htmlFor`
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `label` | `React.ReactNode` | Field label rendered above the textarea and associated via `htmlFor` |
-| `labelLayout` | `'cell' \| 'vertical' \| 'horizontal'` | Label layout; `vertical` puts the label above (default), `horizontal` puts the label on the left on the same line, `cell` floats the label inside the textarea's top-left corner, shrinking upward on focus or when there is content |
+| `label` | `React.ReactNode` | Floating label rendered inside the textarea's top-left corner, shrinking upward on focus or when there is content |
 | `description` | `React.ReactNode` | Helper text rendered below the textarea; replaced by the error message when validation fails |
 | `invalid` | `boolean` | Whether the textarea is in an invalid state |
 | `validate` | `(value: string) => FieldValidateResult` | Validation function; a string is the error message, `false` marks invalid with no message, `null`/`true` passes; passing it switches the textarea into field mode |

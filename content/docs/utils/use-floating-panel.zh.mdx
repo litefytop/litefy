@@ -34,7 +34,7 @@ function Popover({ open, onOpenChange }) {
 
 #### 选项
 
-| 属性           | 类型                                    | 说明                                       |
+| 属性           | 类型                                    | 描述                                       |
 | :------------- | :-------------------------------------- | :------------------------------------------- |
 | `open`         | `boolean`                               | 面板是否应当显示                                     |
 | `panelRef`     | `React.RefObject<HTMLElement \| null>`  | 面板元素的 ref（即 `popover="manual"` 元素）           |
@@ -51,14 +51,14 @@ function Popover({ open, onOpenChange }) {
 
 组件页只列各自发射的值，机制以本节为准。
 
-| Attribute | Default | Behaviour |
-| :-------- | :------ | :-------- |
-| `data-float-anchor` | - | 锚点元素的 `data-anchor-name`；缺失，或没有元素带这个名字 → 面板永远不定位 |
-| `data-float-x` + `data-float-y` | - | 两者都在 → 点锚定：视口上这一个零尺寸矩形，优先于 `data-float-anchor` |
-| `data-float-gap` | `4` | 锚点边缘到面板边缘的像素数 |
-| `data-float-side` | `bottom` | `top` / `bottom` / `left` / `right`；其它值回落到 `bottom` |
-| `data-float-align` | `center` | 交叉轴上的 `start` / `center` / `end`；其它值回落到 `center` |
-| `data-float-match-width` | - | `"true"` → 把锚点宽度写进面板的行内 `width` |
+| 属性 | 描述 |
+| :-------- | :-------- |
+| `data-float-anchor` | 锚点元素的 `data-anchor-name`；缺失，或没有元素带这个名字 → 面板永远不定位 |
+| `data-float-x` + `data-float-y` | 两者都在 → 点锚定：视口上这一个零尺寸矩形，优先于 `data-float-anchor` |
+| `data-float-gap` | 锚点边缘到面板边缘的像素数，默认 `4` |
+| `data-float-side` | `top` / `bottom` / `left` / `right`，默认 `bottom`；其它值回落到 `bottom` |
+| `data-float-align` | 交叉轴上的 `start` / `center` / `end`，默认 `center`；其它值回落到 `center` |
+| `data-float-match-width` | `"true"` → 把锚点宽度写进面板的行内 `width` |
 
 定位按下面的顺序跑，只写面板自己的行内样式：
 

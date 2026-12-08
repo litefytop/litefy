@@ -26,6 +26,7 @@ A multi-series radar chart with a clickable legend.
 | `max`        | `number`          | Value scale ceiling; values beyond it are clamped, defaults to the largest visible value       |
 | `levels`     | `number`          | Number of concentric grid rings, defaults to `4`                                               |
 | `showLegend` | `boolean`         | Whether to render the clickable legend above the chart, defaults to `true`                     |
+| `ariaLabel` | `string` | `aria-label` of the chart root; when omitted the SVG is marked `role="presentation"` |
 | `className`  | `string`          | Class name appended to the root element; defaults to `w-full min-w-0`                          |
 | `classNames` | `RadarClassNames` | Slot overrides: `root` / `svg` / `grid` / `label` / `polygon` / `legend`                       |
 | `styles`     | `RadarStyles`     | Inline styles matching the `classNames` slots                                                  |

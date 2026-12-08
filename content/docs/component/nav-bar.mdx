@@ -34,6 +34,7 @@ A folded entry stays in the row, only hidden, so `renderItem` runs twice for it 
 | `classNames` | `{ root?; item?; panelItem?; more?; chevron?; panel? }` — each `string` | `item` lands on row items only and `panelItem` on panel items only (menu-row look: separators between entries and a hover band); `panel` controls the [Popover](/en/docs/component/popover) panel and defaults to `w-48 min-w-0` (12rem), with a maximum width of the smaller of 20rem and the viewport width minus 1rem; `chevron` is the built-in arrow container |
 | `styles` | `{ root?; item?; panelItem?; more?; panel? }` — each `React.CSSProperties` | Inline styles per part; `styles.panel` can override the panel width |
 | `...props` | `React.ComponentProps<"nav">` | Remaining native `nav` attributes pass through to the root element (no `children`); `ref` points at the root element so you can focus it. To let the bar take the remaining width of its row, give it `flex-1` |
+| `orientation` | `"horizontal" \| "vertical"` | Layout direction: `horizontal` lays entries in a row and moves overflow into a dropdown; `vertical` stacks them and mirrors the value on the root's `data-orientation`; defaults to `"horizontal"` |
 
 ## Keyboard Interactions
 

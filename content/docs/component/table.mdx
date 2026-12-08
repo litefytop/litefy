@@ -1,6 +1,6 @@
 ---
 title: Table
-description: A generic data table with clickable sortable headers for local data, or remote mode that delegates sorting to your database.
+description: A generic data table with clickable sortable headers and a per-column filter panel (local filtering), or remote mode that delegates sorting and filtering to your database.
 ---
 
 ## Installation
@@ -9,13 +9,13 @@ description: A generic data table with clickable sortable headers for local data
 
 ## Usage
 
-A data-driven table: pass `data` and `columns`; `sortable: true` enables sorting and `selectable` row selection; in narrow containers widths compress by weight with a 64px floor; overflow scrolls.
+A data-driven table: pass `data` and `columns`; `sortable: true` enables sorting and headers ship filter buttons by default; narrow containers compress by weight with a 64px floor and scroll.
 
 <ComponentPreview name="table-basic" />
 
 ### Table caption
 
-`caption` is for display-only tables — only a table with no interaction at all (no sorting, no selection) that must be read standalone outside of context gets one, serving as the table's caption and accessible name; data tables with interaction rely on the page heading and column names and do not pass it.
+`caption` is for display-only tables — only a table with no interaction at all (no sorting, no filtering, no selection) that must be read standalone outside of context gets one, serving as the table's caption and accessible name; data tables with interaction rely on the page heading and column names and do not pass it.
 
 ### Remote sorting
 
@@ -34,6 +34,28 @@ Clicking anywhere in a row also toggles it (clicks on checkboxes, links, buttons
 The table never renders a second row — echo the count and actions (e.g. `3 selected` + a clear button) in the [Pagination](/en/docs/component/pagination) `summary` slot placed under the table.
 
 <ComponentPreview name="table-selectable" />
+
+### Header filtering
+
+Every header ships a filter button opening a panel that stacks top-down: sorting (ascending / descending / custom order), a value search, a value checklist (deduplicated from the column's data, with a tri-state select-all first row), plus a condition area for `number` and `date` columns (greater than / less than, date range); checks and conditions apply immediately, and the "Clear" button at the bottom removes every rule of the column without touching the sort.
+
+`filterable: false` disables the filter for one column; `filterType` declares the column type (`text` / `enum` / `number` / `date`) and shapes the condition area. Rules are `FilterRule[]`, sharing the contract and ids with the [Filter](/en/docs/component/filter) advanced filter; built-in filtering is on by default, and `remoteFilters` hands filtering to the consumer (remote mode).
+
+<ComponentPreview name="table-filter" />
+
+### Sort panel
+
+Pick ascending / descending in the panel's sort section to write `sort`; pick "Custom order" and type a comma-separated value sequence (e.g. `high, medium, low`) — values sort by their index in the sequence, values outside it sort last by their raw comparison, and `sequence` takes precedence over the column `compare`. Clicking the header continues the cycle from a sequence-carrying state: first the sequence clears back to a direction, then to `null`; the column-level `compare` remains the code path.
+
+### Toolbar and advanced filtering
+
+`toolbar` enables the built-in toolbar: the "Columns" button opens the column-visibility panel, and the `toolbarExtra` slot hosts the advanced filter — wire the [Filter](/en/docs/component/filter) rule array to the same state as the Table's `filters` and the chip area mirrors the header panel.
+
+### Column visibility and mobile collapsing
+
+`visibleColumns` / `defaultVisibleColumns` / `onVisibleColumnsChange` control the visible columns — the colgroup, the width-weight denominator and the floor total are all computed from the visible columns; the toolbar "Columns" button is the built-in entry.
+
+Narrow containers auto-collapse (`autoCollapse`, on by default, effective only uncontrolled): the first N columns that fully fit are derived from the container width and the 64px column floor, reducing column count without touching the order; a controlled `visibleColumns` never auto-collapses.
 
 ### Zebra striping
 
@@ -69,18 +91,6 @@ The first render never shifts layout; expanding changes the row height, which co
 
 <ComponentPreview name="table-collapse" />
 
-### Filtering belongs to the business layer
-
-The skeleton ships no filtering: filter controls depend heavily on the column type (text, enum, number and date each need a different value control), which does not fit one generic API.
-
-When you need filtering, build your own row via the `headExtra` slot at the tail of the header, composed from the following primitives:
-
-- [Input](/en/docs/component/input)
-- [Select](/en/docs/component/select)
-- [Date Picker](/en/docs/component/date-picker)
-
-Once the business side has filtered the data, pass the result back as `data`.
-
 ## API Reference
 
 ### High-level Components
@@ -94,15 +104,27 @@ Ready-to-use finished components.
 | `data` | `T[]` | Row data **Required** |
 | `columns` | `TableColumn<T>[]` | Column config **Required** |
 | `sort` | `SortState<T> \| null` | Controlled sort state; passing it enters remote mode |
-| `onSortChange` | `(sort: SortState<T>) => void` | Header click callback (fired in both modes) |
+| `onSortChange` | `(sort: SortState<T>) => void` | Header click and panel sort callback (fired in both modes) |
 | `initialSortDirection` | `"asc" \| "desc"` | Direction used on the first click of a column, defaults to `"asc"` |
 | `empty` | `React.ReactNode` | Rendered when the data is empty, defaults to `"No data"` |
 | `caption` | `React.ReactNode` | Table caption, rendered as a standalone block above the card — no background, centered, label formatting; serves as the table's accessible name via `aria-labelledby`; overridable via `classNames.caption` |
+| `headExtra` | `React.ReactNode` | Extra content at the end of the header row (column settings, toolbar); rendered inside the header row |
 | `selectable` | `boolean` | Row selection switch: 44px square checkbox column, tri-state page select-all, defaults to `false` |
 | `rowKey` | `(row: T) => string` | Row identity key: feeds both the row React key and the selection key; defaults to index |
 | `selected` | `string[]` | Selected key set (controlled) |
 | `defaultSelected` | `string[]` | Initial selected keys (uncontrolled), defaults to `[]` |
 | `onSelectionChange` | `(selected: string[]) => void` | Called when the selection set changes (both modes) |
+| `filters` | `FilterRule[]` | Filter rules (controlled), sharing the contract and ids with the Filter advanced filter; built-in filtering applies them |
+| `defaultFilters` | `FilterRule[]` | Initial rules (uncontrolled), defaults to `[]` |
+| `onFiltersChange` | `(rules: FilterRule[]) => void` | Called when the rules change (both modes) |
+| `remoteFilters` | `boolean` | Disables built-in filtering and hands it to the consumer (remote mode), defaults to `false` |
+| `visibleColumns` | `string[]` | Visible column key set (controlled); the selection column always stays and never participates |
+| `defaultVisibleColumns` | `string[]` | Initial visible columns (uncontrolled), defaults to all columns |
+| `onVisibleColumnsChange` | `(keys: string[]) => void` | Called when the visible columns change (both modes) |
+| `autoCollapse` | `boolean` | Auto-collapse narrow containers to the first N fully-fitting columns per the 64px floor (uncontrolled only), defaults to `true` |
+| `toolbar` | `boolean` | Built-in toolbar: the columns button + the `toolbarExtra` slot, defaults to `false` |
+| `toolbarExtra` | `React.ReactNode` | Extra toolbar content on the right (e.g. the advanced Filter trigger) |
+| `texts` | `Partial&lt;TableTexts&gt;` | Copy object for the panel and toolbar, keys listed below |
 | `zebra` | `boolean` | Shade odd rows by data order, defaults to `false` |
 | `virtual` | `boolean` | Render only the visible window of rows, defaults to `false` |
 | `rowHeight` | `number` | Row stride used by virtual scrolling; must match the rendered row height, defaults to `45` (44px control-height row + 1px divider) |
@@ -115,8 +137,24 @@ Ready-to-use finished components.
 | `selectAllLabel` | `string` | Accessible label of the select-all checkbox, defaults to `"Select all on this page"` |
 | `rowLabel` | `string` | Accessible label of the row checkbox, defaults to `"Select this row"` |
 | `className` | `string` | Custom class name, applied to the outer frame; defaults to `w-full min-w-0` |
-| `classNames` | `table` / `col` / `caption` / `frame` / `head` / `headRow` / `headCell` / `headLabel` / `sortIcon` / `dragHandle` / `body` / `row` / `cell` / `cellCollapse` / `empty` / `checkbox` | Custom classes per part (`caption` targets the standalone block above the card; `frame` targets the card container — border, background, and the horizontal scroll carrier; `head` / `body` target the header strip and the body scroller respectively; `dragHandle` targets the column drag handle; `checkbox` is the checkbox part slot; `cellCollapse` targets the collapsed cell) |
+| `classNames` | `table` / `col` / `caption` / `frame` / `head` / `headRow` / `headCell` / `headLabel` / `sortIcon` / `dragHandle` / `filterButton` / `filterPanel` / `sortGroup` / `sortOption` / `panelInput` / `valueSearch` / `valueList` / `valueRow` / `conditionRow` / `panelFooter` / `toolbar` / `columnsButton` / `columnsPanel` / `date` / `body` / `row` / `cell` / `cellCollapse` / `empty` / `checkbox` | Custom classes per part (`filterButton` targets the header filter button; `filterPanel` targets the filter panel; `date` is a DatePicker control slot shaped like Filter's date slot; see each section for the rest) |
 | `styles` | `{ wrapper?, table? }` | Inline styles for the outer wrapper and both tables |
+
+#### TableTexts
+
+Full keys of `texts` with their English defaults:
+
+| Key | Default | Used for |
+| --- | --- | --- |
+| `filterColumnLabel` | `"Filter column"` | Prefix of the header filter button's accessible label |
+| `clearColumnText` | `"Clear filter"` | Panel footer clear button |
+| `columnsLabel` | `"Columns"` | Toolbar columns button |
+| `sortAscendingText` | `"Sort ascending"` | Sort group ascending option |
+| `sortDescendingText` | `"Sort descending"` | Sort group descending option |
+| `customOrderText` | `"Custom order"` | Sort group custom-order option |
+| `customOrderPlaceholder` | `"e.g. High, Medium, Low"` | Custom sequence input placeholder |
+| `searchValuesText` | `"Search values"` | Value search placeholder |
+| `selectAllValuesText` | `"(Select All)"` | Select-all first row of the value list |
 
 #### TableColumn&lt;T&gt;
 
@@ -126,15 +164,17 @@ Ready-to-use finished components.
 | `header` | `React.ReactNode` | Header label; a string header also becomes the cell's `data-label`, defaults to `key` |
 | `render` | `(row: T) => React.ReactNode` | Custom cell renderer, defaults to raw value |
 | `sortable` | `boolean` | Make the header click-to-sort, defaults to `false` |
-| `compare` | `(a: T, b: T) => number` | Custom comparator used by local sorting, defaults to `<` / `>` |
+| `compare` | `(a: T, b: T) => number` | Custom comparator used by local sorting; ignored while the sort state carries a `sequence`, defaults to `<` / `>` |
 | `align` | `"left" \| "right" \| "center"` | Cell alignment; the design spec keeps columns start-aligned (center is fine for control columns), defaults to `"left"` |
-| `span` | `number` | Width weight: the column's share of the container width = its own `span` ÷ the sum of data columns' `span` (the selection column is excluded — it is fixed at 44px); columns keep this exact proportion regardless of content or paging, defaults to `1` |
+| `span` | `number` | Width weight: the column's share of the container width = its own `span` ÷ the sum of visible data columns' `span` (the selection column is excluded — it is fixed at 44px); columns keep this exact proportion regardless of content or paging, defaults to `1` |
 | `collapse` | `boolean` | Collapse cell content to a single ellipsized line with a native `title` tooltip (shown only while truncated); clicking fully expands it with no collapse-back; expanding changes row height — do not combine with `virtual`, defaults to `false` |
+| `filterable` | `boolean` | Header filter button switch, defaults to `true` |
+| `filterType` | `"text" \| "enum" \| "number" \| "date"` | Column type shaping the filter panel's condition area, defaults to `"text"` |
 | `className` | `string` | Custom classes applied to the column's header cell and body cells (your own layout, e.g. truncating long text) |
 
 #### SortState&lt;T&gt;
 
-`{ key: keyof T & string; direction: "asc" | "desc" } | null`
+`{ key: keyof T & string; direction: "asc" | "desc"; sequence?: string[] } | null` — `sequence` is the Excel-style custom-order value sequence; when present it takes precedence over the column `compare`, sorting by sequence index with out-of-sequence values last by raw comparison.
 
 ---
 
@@ -149,7 +189,7 @@ Ready-to-use finished components.
 
 All parts accept native element props plus `className`. Head and body are two separate tables sharing one `<colgroup>`, so column widths never depend on the row count and paging never shifts the layout; the default body height and every other visual are defined by the loaded scheme.
 
-Scroll contract: the card container is the only horizontal scroll container (it never scrolls y), the body scrolls y only and owns the scrollbar; head and body containers get a `min-width` of the summed column floors, so when the floors exceed the container head and body grow to the same width and the card container scrolls horizontally as the fallback.
+Scroll contract: the card container is the only horizontal scroll container (it never scrolls y), the body scrolls y only and owns the scrollbar; head and body containers get a `min-width` of the summed visible column floors, so when the floors exceed the container head and body grow to the same width and the card container scrolls horizontally as the fallback.
 
 Scrollbar styling is defined globally by the scheme and is always visible — components never set scrollbar styles.
 
@@ -161,12 +201,12 @@ Every column gets `width: max(64px, calc(span * 100% / total span))`; with `sele
 
 | Key | Description |
 | --- | --- |
-| `Tab` | Reaches the row checkboxes (`selectable`), the drag handles (`columnDrag`), and focusable elements you render inside `render` or `header` |
-| `Enter` / `Space` | On a drag handle — pick up the column; press again to drop |
+| `Tab` | Reaches the header filter buttons (on by default), the row checkboxes (`selectable`), the drag handles (`columnDrag`), and focusable elements you render inside `render` or `header`; inputs and check rows inside the filter panel tab naturally |
+| `Enter` / `Space` | On a drag handle — pick up the column; press again to drop; on the panel sequence input — commit the custom order |
 | `ArrowLeft` / `ArrowRight` | While a column is picked up — swap it with the adjacent column |
-| `Escape` | While a column is picked up — cancel and restore the pre-grab order |
+| `Escape` | While a column is picked up — cancel and restore the pre-grab order; inside the filter panel — close it |
 
-Sorting is bound to `onClick` on a `<th>`, which is not focusable — for keyboard sorting put your own `<button>` in `header`. Row selection keeps the row checkbox as its keyboard path.
+Sorting is still bound to `onClick` on a `<th>`, which is not focusable — the panel's sort section is the sorting path beyond the mouse; the filter button is a standalone `<button>` whose clicks never trigger the header sort. Row selection keeps the row checkbox as its keyboard path.
 
 ## Data Attributes
 
@@ -174,6 +214,9 @@ Sorting is bound to `onClick` on a `<th>`, which is not focusable — for keyboa
 | --- | --- |
 | `[data-sortable]` | On a header cell — present when the column is `sortable` |
 | `[data-sorted]` | On a header cell — present when its column is the current sort key |
+| `[data-filterable]` | On a header cell — present when the column is filterable (all columns by default) |
+| `[data-filtered]` | On a header cell and its filter button — present when the column carries filter rules |
+| `[data-open]` | On the filter button — present while its panel is open |
 | `[data-active]` | On the sort icon — present on the sorted column's icon |
 | `[data-align]` | On header and body cells — `"left"`, `"center"` or `"right"`, matching the column's `align` |
 | `[data-drag-over]` | On a header cell — present while a dragged column hovers over it (`columnDrag`) |
@@ -182,3 +225,5 @@ Sorting is bound to `onClick` on a `<th>`, which is not focusable — for keyboa
 | `[data-selectable]` | On body rows — present when `selectable`; rows are click-to-toggle |
 | `[data-zebra="odd"]` | On body rows — present on odd data rows when `zebra` |
 | `[data-selection-cell]` | On body cells — marks the selection column's cell, excluded from row-click toggling |
+| `[data-collapsed]` | On the card container — present while mobile auto-collapse is active |
+| `[data-toolbar]` | On the toolbar row — present when `toolbar` is on |

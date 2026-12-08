@@ -40,6 +40,7 @@ description: 由树形数据驱动的多级级联选择器，由面包屑样式�
 | `tree`        | `CascaderNode[]`                                                                            | 驱动级联选择的树形数据                                                                                    |
 | `disabled`    | `boolean`                                                                                   | 组级禁用：所有触发器原生禁用、根容器标记 `aria-disabled`，面板不可展开，默认 `false`                                        |
 | `placeholder` | `string`                                                                                    | 未选择任何项时触发器显示的占位文本，默认 `"Select your location"`                                                  |
+| `chevronNode` | `React.ReactNode` | 替换内置箭头图标（触发器与各级选项共用），省略时用方案默认箭头 |
 | `width`       | `string \| number`                                                                          | 可选的显式最大宽度（CSS 值，数字按 px）；省略时字段根节点默认最大宽度 20rem，面板与字段等宽                                  |
 | `className`   | `string`                                                                                    | 根容器自定义类名，与 `classNames.root` 合并；默认 `w-full min-w-0 max-w-[20rem]`                                               |
 | `style`       | `React.CSSProperties`                                                                       | 根容器内联样式，与 `styles.root` 合并                                                                                          |
@@ -72,7 +73,7 @@ description: 由树形数据驱动的多级级联选择器，由面包屑样式�
 
 ## 键盘交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `ArrowDown` / `ArrowUp` | 在打开的面板中移动选项高亮 |
 | `Enter` / `Space` | 选中高亮项；位于面包屑触发器上时为原生按钮激活 |
@@ -80,7 +81,7 @@ description: 由树形数据驱动的多级级联选择器，由面包屑样式�
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
 | `[aria-expanded]` | 位于触发器按钮上——该层面板打开期间为 `true` |
 | `[aria-current="step"]` | 位于显示已选叶子节点的触发器按钮上 |

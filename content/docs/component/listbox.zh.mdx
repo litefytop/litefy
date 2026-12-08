@@ -21,7 +21,7 @@ description: 支持键盘导航、高亮、选中与滚动到底回调的选择�
 
 支持滚动与键盘导航的选择列表；默认最大宽度 28rem。
 
-| Prop                | Type                                                                | Description                                             |
+| 属性                | 类型                                                                | 描述                                             |
 | ------------------- | ------------------------------------------------------------------- | ------------------------------------------------------- |
 | `items`             | `T[]`                                                               | 要渲染的数据数组                                                |
 | `renderItem`        | `(item: T, index: number) => ReactNode`                             | 行内容渲染函数                                                 |
@@ -40,6 +40,7 @@ description: 支持键盘导航、高亮、选中与滚动到底回调的选择�
 | `style`             | `React.CSSProperties`                                                                   | 外层滚动视口内联样式                                                |
 | `classNames`        | `{ root?: string; viewport?: string; empty?: string; groups?: string; item?: SlotClassName; groupHeader?: string }` | `root` 控制内层 `ul` 或分组 `div`；`viewport` 控制外层滚动视口；`item` 接收 `({ disabled }) => string` |
 | `styles`            | `{ root?: React.CSSProperties; empty?: React.CSSProperties; groups?: React.CSSProperties; item?: React.CSSProperties; groupHeader?: React.CSSProperties }` | `root` 控制内层列表，`empty` 控制空态，`groups` 控制分组容器；`item` 与 `groupHeader` 控制行与组标题 |
+| `bare` | `boolean` | 去掉面板外壳（边框、背景、内边距），只渲染滚动区，用于嵌进已有浮层，默认 `false` |
 
 禁用行使用 `bg-disabled`、`text-disabled-foreground` 与 `cursor-not-allowed`，不叠加透明度或灰度滤镜。
 
@@ -51,7 +52,7 @@ description: 支持键盘导航、高亮、选中与滚动到底回调的选择�
 - 接受除分组 API（`getGroup` / `renderGroupHeader`）外的所有 `ListBox` 属性
 - 序号经 `::marker` 渲染，行须保持 `display: list-item`，改变行 display（如改 flex）会使序号消失；行内容布局应放在 `renderItem` 内部
 
-| Prop                | Type                                                                | Description                             |
+| 属性                | 类型                                                                | 描述                             |
 | ------------------- | ------------------------------------------------------------------- | --------------------------------------- |
 | `items`             | `T[]`                                                               | 要渲染的数据数组                                |
 | `renderItem`        | `(item: T, index: number) => ReactNode`                             | 行内容渲染函数                                 |
@@ -68,10 +69,11 @@ description: 支持键盘导航、高亮、选中与滚动到底回调的选择�
 | `style`             | `React.CSSProperties`                                                                   | 外层滚动视口内联样式                                                |
 | `classNames`        | `{ root?: string; viewport?: string; empty?: string; item?: SlotClassName; groupHeader?: string }` | `root` 控制内层 `ol`；`viewport` 控制外层滚动视口；`item` 接收 `({ disabled }) => string`；`OrderedListBox` 不使用 `groupHeader` |
 | `styles`            | `{ root?: React.CSSProperties; empty?: React.CSSProperties; item?: React.CSSProperties; groupHeader?: React.CSSProperties }` | `root` 控制内层 `ol`，`empty` 控制空态；`OrderedListBox` 不使用 `groups` 与 `groupHeader` |
+| `bare` | `boolean` | 同 `ListBox` 的 `bare`：去掉面板外壳只留滚动区，默认 `false` |
 
 ## 键盘交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `ArrowDown` | 高亮移动到下一项——无高亮时移到第一项；高亮项会自动滚动到可视区域 |
 | `ArrowUp` | 高亮移动到上一项——无高亮时移到最后一项；高亮项会自动滚动到可视区域 |
@@ -79,7 +81,7 @@ description: 支持键盘导航、高亮、选中与滚动到底回调的选择�
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
 | `[data-highlighted]` | 位于每个条目上——键盘高亮落在该项上时存在 |
 | `[data-disabled]` | 位于禁用条目上——该行同时带 `aria-disabled="true"` |

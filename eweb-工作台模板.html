@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eWeb管理系统 · 工作台模板</title>
+<style>
+  :root {
+    --blue: #4b7bf5;
+    --blue-dark: #3d6be0;
+    --blue-light: #eef3ff;
+    --green: #22b573;
+    --orange: #f5a623;
+    --gray-icon: #9aa3b0;
+    --text-main: #303133;
+    --text-sub: #8a919f;
+    --line: #e8ebf0;
+    --bg: #f5f6f8;
+    --chip-green-bg: #e8f7ef;
+    --chip-green-tx: #1a9e61;
+    --chip-blue-bg: #eaf1ff;
+    --chip-blue-tx: #3d6be0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text-main);
+    font-size: 14px;
+  }
+  span, p, td, th, li, a { white-space: nowrap; }
+  table td span, table th span { white-space: normal; }
+
+  /* ===== 顶栏 ===== */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    height: 52px; background: var(--blue);
+    display: flex; align-items: center; padding: 0 20px; gap: 16px;
+  }
+  .logo {
+    color: #fff; font-size: 20px; font-weight: 700; letter-spacing: .5px;
+    display: flex; align-items: baseline; gap: 6px; width: 190px;
+  }
+  .logo .sub { font-weight: 400; font-size: 18px; opacity: .95; }
+  .search-wrap { flex: 1; max-width: 420px; }
+  .search {
+    width: 100%; height: 32px; border: none; border-radius: 4px;
+    background: rgba(255,255,255,.18); color: #fff; padding: 0 12px 0 34px;
+    outline: none; font-size: 13px;
+  }
+  .search::placeholder { color: rgba(255,255,255,.85); }
+  .search-wrap { position: relative; }
+  .search-wrap::before {
+    content: ""; position: absolute; left: 12px; top: 9px; width: 13px; height: 13px;
+    border: 1.5px solid rgba(255,255,255,.9); border-radius: 50%;
+  }
+  .search-wrap::after {
+    content: ""; position: absolute; left: 23px; top: 20px; width: 6px; height: 1.5px;
+    background: rgba(255,255,255,.9); transform: rotate(45deg);
+  }
+  .top-right { margin-left: auto; display: flex; align-items: center; gap: 26px; color: #fff; }
+  .top-item { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; }
+  .lang-arrow { font-size: 10px; opacity: .9; }
+  .btn-logout {
+    background: #fff; color: var(--blue); border: none; border-radius: 4px;
+    padding: 6px 18px; font-size: 13px; cursor: pointer;
+  }
+
+  /* ===== 布局 ===== */
+  .layout { display: flex; min-height: calc(100vh - 52px); }
+  .sidebar {
+    width: 56px; background: #fff; border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; align-items: center; padding-top: 14px; gap: 10px;
+  }
+  .side-icon {
+    width: 38px; height: 38px; border-radius: 8px; display: flex;
+    align-items: center; justify-content: center; cursor: pointer; color: #7a8291;
+  }
+  .side-icon svg { width: 20px; height: 20px; }
+  .side-icon.active { background: var(--blue-light); color: var(--blue); }
+  .main { flex: 1; padding: 0 24px 30px; min-width: 0; }
+
+  /* ===== 面包屑 ===== */
+  .breadcrumb {
+    height: 46px; display: flex; align-items: center; gap: 8px; font-size: 15px;
+  }
+  .back { cursor: pointer; color: var(--text-sub); font-size: 14px; }
+
+  /* ===== 设备信息卡 ===== */
+  .device-card {
+    background: #fff; border-radius: 8px; padding: 16px 20px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+  .device-img {
+    width: 130px; height: 56px; border-radius: 4px; flex-shrink: 0;
+    background: linear-gradient(180deg,#e9edf2,#dfe4ea);
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .device-img .label {
+    font-size: 16px; font-weight: 700; color: #5a6472; letter-spacing: 1px;
+  }
+  .device-img .leds {
+    position: absolute; right: 8px; top: 8px; display: flex; gap: 2px;
+  }
+  .device-img .leds i { width: 4px; height: 4px; border-radius: 1px; background: var(--green); display: block; }
+  .device-info { display: flex; flex-direction: column; gap: 6px; }
+  .device-name { font-size: 15px; display: flex; align-items: center; gap: 6px; }
+  .edit-icon { color: var(--blue); cursor: pointer; font-size: 12px; }
+  .device-meta { display: flex; flex-wrap: wrap; gap: 4px 26px; color: var(--text-sub); font-size: 13px; }
+  .device-meta b { color: var(--text-main); font-weight: 500; }
+  .ip-link { color: var(--blue); display: inline-flex; align-items: center; gap: 4px; }
+  .more-link {
+    color: var(--blue); cursor: pointer; font-size: 13px; align-self: center; margin-left: auto;
+    display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; flex-shrink: 0;
+  }
+  .btn-restart {
+    margin-left: 24px; background: #fff; border: 1px solid var(--line);
+    border-radius: 4px; padding: 7px 16px; cursor: pointer; color: var(--text-main);
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13px; white-space: nowrap; flex-shrink: 0;
+  }
+  .btn-restart:hover { border-color: var(--blue); color: var(--blue); }
+
+  /* ===== 监控/配置 切换 ===== */
+  .tabs { display: flex; justify-content: center; margin: 18px 0 16px; }
+  .tab-group {
+    background: #fff; border-radius: 6px; padding: 3px; display: flex; gap: 2px;
+    border: 1px solid var(--line);
+  }
+  .tab-item {
+    padding: 6px 22px; border-radius: 4px; cursor: pointer; font-size: 14px; color: var(--text-sub);
+  }
+  .tab-item.active { background: var(--blue); color: #fff; }
+
+  /* ===== 上联口速率卡 ===== */
+  .rate-card {
+    background: #fff; border-radius: 8px; padding: 14px 20px; width: 420px; max-width: 100%;
+  }
+  .rate-head { display: flex; align-items: center; justify-content: space-between; }
+  .rate-title { font-size: 14px; }
+  .refresh { color: var(--blue); cursor: pointer; font-size: 13px; border: none; background: none; }
+  .rate-nums { display: flex; gap: 24px; margin: 12px 0 10px; font-size: 13px; }
+  .rate-nums .arrow { margin-right: 4px; font-size: 12px; }
+  .down { color: var(--green); }
+  .up { color: var(--orange); }
+  .progress { height: 5px; border-radius: 3px; background: #edf0f4; position: relative; }
+  .progress .bar {
+    position: absolute; left: 0; top: 0; height: 100%; border-radius: 3px;
+    background: var(--blue); width: 42%;
+  }
+  .rate-foot { margin-top: 10px; font-size: 13px; color: var(--text-main); display: flex; gap: 18px; }
+
+  /* ===== 端口信息 ===== */
+  .section-title { font-size: 15px; margin: 24px 0 12px; display: flex; align-items: center; gap: 10px; }
+  .tip-link { font-size: 13px; color: var(--blue); display: flex; align-items: center; gap: 4px; cursor: pointer; font-weight: 400; }
+  .port-panel {
+    background: #fff; border-radius: 8px; padding: 22px 24px 24px; margin-bottom: 20px;
+    display: flex; justify-content: center;
+  }
+  .port-rows { display: flex; flex-direction: column; gap: 12px; }
+  .port-row { display: flex; align-items: flex-start; }
+  .port-grp { display: grid; grid-template-columns: repeat(12, 40px); }
+  .port-grp.fiber { grid-template-columns: repeat(4, 40px); margin-left: 26px; }
+  .port-cell { display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; position: relative; }
+  .port-num { font-size: 12px; color: var(--text-sub); line-height: 1.2; }
+  /* ===== 端口图标（内联 SVG symbol 复用，状态类改色） ===== */
+  .port-ico { position: relative; display: inline-block; line-height: 0; }
+  .port-icon { width: 28px; height: 24px; fill: currentColor; display: block; margin: 0 auto; }
+  .st-up { color: var(--green); }
+  .st-warn { color: var(--orange); }
+  .st-down { color: #595959; }
+  .arrow-badge {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 9px; height: 11px; display: block; fill: #fff;
+  }
+
+  /* ===== 端口表格 ===== */
+  .port-table-card { background: #fff; border-radius: 8px; padding: 6px 20px 16px; }
+  .table-toolbar { display: flex; align-items: center; gap: 18px; padding: 10px 0; }
+  .filter-btn {
+    display: flex; align-items: center; gap: 6px; border: none; background: none;
+    font-size: 14px; cursor: pointer; color: var(--text-main); padding: 4px 0;
+  }
+  .caret { font-size: 10px; color: var(--text-sub); }
+  .rate-filter { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    background: #f0f2f5; font-weight: 500; text-align: left; padding: 10px 14px;
+    font-size: 13px; color: var(--text-main); border-radius: 2px;
+  }
+  thead th:first-child { border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
+  thead th:last-child { border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
+  tbody td { padding: 12px 14px; font-size: 13px; border-bottom: 1px solid #f2f4f7; }
+  tbody tr:hover { background: #f8fafd; }
+  .port-name { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 56px; position: relative; }
+  .speed-cell { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+  .chip {
+    display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 12px; margin-right: 6px;
+  }
+  .chip.green { background: var(--chip-green-bg); color: var(--chip-green-tx); }
+  .chip.blue { background: var(--chip-blue-bg); color: var(--chip-blue-tx); }
+  .disc { color: var(--text-sub); }
+
+  /* ===== 分页 ===== */
+  .pager { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding-top: 14px; font-size: 13px; }
+  .page-btn {
+    min-width: 28px; height: 28px; border: 1px solid var(--line); background: #fff;
+    border-radius: 4px; cursor: pointer; color: var(--text-main); font-size: 13px;
+  }
+  .page-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .page-btn:disabled { color: #c0c6cf; cursor: not-allowed; }
+  .page-size { border: 1px solid var(--line); border-radius: 4px; height: 28px; padding: 0 8px; font-size: 13px; }
+  .goto-input { width: 44px; height: 28px; border: 1px solid var(--line); border-radius: 4px; padding: 0 8px; font-size: 13px; }
+
+  /* ===== 配置占位 ===== */
+  .config-panel { background: #fff; border-radius: 8px; padding: 24px; max-width: 620px; }
+  .form-row { display: flex; align-items: center; margin-bottom: 16px; }
+  .form-label { width: 110px; color: var(--text-sub); }
+  .form-input, .form-select {
+    height: 32px; border: 1px solid var(--line); border-radius: 4px; padding: 0 10px;
+    font-size: 13px; width: 240px; outline: none;
+  }
+  .form-input:focus, .form-select:focus { border-color: var(--blue); }
+  .switch { position: relative; width: 40px; height: 20px; background: #cfd6df; border-radius: 10px; cursor: pointer; }
+  .switch::after {
+    content: ""; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px;
+    border-radius: 50%; background: #fff; transition: left .2s;
+  }
+  .switch.on { background: var(--blue); }
+  .switch.on::after { left: 22px; }
+</style>
+</head>
+<body>
+
+<!-- ===== 端口图标（内联 symbol，全站复用） ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="icon-copper" viewBox="0 0 1244 1024">
+<path d="M0 1024V280.121295h170.948101v-155.961705h165.811919V0h572.203564v124.15959h164.803445v155.961705h170.948101v743.878705H0z"></path>
+</symbol>
+<symbol id="icon-fiber" viewBox="128 170.67 768 640">
+<path d="M128.11 170.67H896v640H679.49v-98.45H344.67v98.45H128v-640z"></path>
+</symbol>
+</defs></svg>
+
+<!-- ===== 顶栏 ===== -->
+<header class="topbar">
+  <div class="logo"><span>Ruijie</span><span class="sub">| Reyee</span></div>
+  <div class="search-wrap"><input class="search" placeholder="功能导航"></div>
+  <div class="top-right">
+    <div class="top-item"><span>🔔</span><span>告警中心</span></div>
+    <div class="top-item"><span>🌐</span><span>简体中文</span><span class="lang-arrow">▼</span></div>
+    <button class="btn-logout">退出</button>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- ===== 左侧导航 ===== -->
+  <aside class="sidebar">
+    <div class="side-icon" title="拓扑">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6M5 22v-4a2 2 0 012-2h10a2 2 0 012 2v4M3 8h6l3-4 3 4h6"/><rect x="9" y="8" width="6" height="4" rx="1"/></svg>
+    </div>
+    <div class="side-icon active" title="工作台">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>
+    </div>
+    <div class="side-icon" title="监控">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+    </div>
+    <div class="side-icon" title="网络">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h.01"/></svg>
+    </div>
+    <div class="side-icon" title="终端">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+    </div>
+    <div class="side-icon" title="系统">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 00-2-1.2L14 3h-4l-.5 2.6a7 7 0 00-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0019 12z"/></svg>
+    </div>
+  </aside>
+
+  <!-- ===== 主区域 ===== -->
+  <main class="main">
+    <div class="breadcrumb"><span class="back">←</span><span>工作台</span></div>
+
+    <!-- 设备信息卡 -->
+    <section class="device-card">
+      <span class="dot"></span>
+      <div class="device-img"><span class="leds"><i></i><i></i><i></i></span><span class="label">SW</span></div>
+      <div class="device-info">
+        <div class="device-name"><span>1楼</span><span>SW</span><span class="edit-icon">✎</span></div>
+        <div class="device-meta">
+          <span><span>SN：</span><span>AB1TK9XX000000</span></span>
+          <span><span>型号：</span><span>XXX3200-24GT4XS</span></span>
+          <span><span>管理IP地址：</span><span class="ip-link"><span>192.168.1.1</span><span class="edit-icon">✎</span></span></span>
+        </div>
+      </div>
+      <div class="more-link"><span>更多</span><span>›</span></div>
+      <button class="btn-restart"><span>⟳</span><span>重启</span></button>
+    </section>
+
+    <!-- 监控/配置 -->
+    <div class="tabs">
+      <div class="tab-group">
+        <div class="tab-item active" data-tab="monitor">监控</div>
+        <div class="tab-item" data-tab="config">配置</div>
+      </div>
+    </div>
+
+    <!-- ===== 监控视图 ===== -->
+    <div id="view-monitor">
+      <section class="rate-card">
+        <div class="rate-head">
+          <span class="rate-title">上联口速率</span>
+          <button class="refresh" id="btn-refresh">⟳ 刷新</button>
+        </div>
+        <div class="rate-nums">
+          <span><span class="arrow down">↓</span><span id="rate-down">3849</span><span> kbps</span></span>
+          <span><span class="arrow up">↑</span><span id="rate-up">3971</span><span> kbps</span></span>
+        </div>
+        <div class="progress"><span class="bar" id="rate-bar"></span></div>
+        <div class="rate-foot"><span>剩余11口</span><span>总共28口</span></div>
+      </section>
+
+      <div class="section-title"><span>端口信息</span><span class="tip-link"><span>ⓘ</span><span>查看图示说明</span></span></div>
+
+      <!-- 端口面板（假数据渲染） -->
+      <section class="port-panel">
+        <div class="port-rows">
+          <div class="port-row"><div class="port-grp" id="grp-odd"></div></div>
+          <div class="port-row">
+            <div class="port-grp" id="grp-even"></div>
+            <div class="port-grp fiber" id="grp-fiber"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 端口表格 -->
+      <section class="port-table-card">
+        <div class="table-toolbar">
+          <button class="filter-btn"><span>所有端口</span><span class="caret">▼</span></button>
+          <span>·</span>
+          <div class="rate-filter"><span>速率</span><button class="refresh">⟳</button></div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th><span></span></th>
+              <th><span>速率</span></th>
+              <th><span>协商速率</span></th>
+              <th><span>类型</span></th>
+              <th><span>属性</span></th>
+              <th><span>VLAN</span></th>
+            </tr>
+          </thead>
+          <tbody id="port-tbody"></tbody>
+        </table>
+        <div class="pager">
+          <span>共 28 条</span>
+          <button class="page-btn" id="pg-prev">‹</button>
+          <span id="pg-nums" style="display:flex;gap:8px;"></span>
+          <button class="page-btn" id="pg-next">›</button>
+          <select class="page-size"><option>10条/页</option><option>20条/页</option><option>28条/页</option></select>
+          <span>前往</span><input class="goto-input" id="pg-goto" value="1"><span>页</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== 配置视图（占位示例） ===== -->
+    <div id="view-config" style="display:none;">
+      <section class="config-panel">
+        <div class="form-row"><span class="form-label">设备名称</span><input class="form-input" value="1楼 SW"></div>
+        <div class="form-row"><span class="form-label">管理VLAN</span><input class="form-input" value="1"></div>
+        <div class="form-row"><span class="form-label">DHCP服务</span><div class="switch on" id="sw-dhcp"></div></div>
+        <div class="form-row"><span class="form-label">端口镜像</span><div class="switch" id="sw-mirror"></div></div>
+        <div class="form-row"><span class="form-label">日志服务器</span>
+          <select class="form-select"><option>未启用</option><option>192.168.1.100</option></select>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+// ===== 假数据 =====
+var ports = [
+  { n:1,  st:'up',   dn:3849, upR:3971, spd:'1000M', type:'TRUNK',  attr:'电口', vlans:['VLAN 1','VLAN 1-7'] },
+  { n:2,  st:'up',   dn:423,  upR:80,   spd:'1000M', type:'TRUNK',  attr:'电口', vlans:['VLAN 1','VLAN 1-7'] },
+  { n:3,  st:'up',   dn:13,   upR:0,    spd:'1000M', type:'TRUNK',  attr:'电口', vlans:['VLAN 1','VLAN 1-7'] },
+  { n:4,  st:'down', dn:0,    upR:0,    spd:'未连接', type:'ACCESS', attr:'电口', vlans:['VLAN 2'] },
+  { n:5,  st:'up',   dn:1,    upR:0,    spd:'1000M', type:'ACCESS', attr:'电口', vlans:['VLAN 2'] },
+  { n:6,  st:'warn', dn:0,    upR:14,   spd:'1000M', type:'ACCESS', attr:'电口', vlans:['VLAN 3'] },
+  { n:7,  st:'down', dn:0,    upR:0,    spd:'未连接', type:'ACCESS', attr:'电口', vlans:['VLAN 2'] },
+  { n:8,  st:'up',   dn:36,   upR:21,   spd:'1000M', type:'ACCESS', attr:'电口', vlans:['VLAN 2'] },
+  { n:9,  st:'up',   dn:12,   upR:2,    spd:'100M',  type:'ACCESS', attr:'电口', vlans:['VLAN 3'] },
+  { n:10, st:'down', dn:0,    upR:0,    spd:'未连接', type:'ACCESS', attr:'电口', vlans:['VLAN 2'] },
+  { n:11, st:'warn', dn:2,    upR:0,    spd:'1000M', type:'ACCESS', attr:'电口', vlans:['VLAN 4'] },
+  { n:12, st:'up',   dn:188,  upR:95,   spd:'1000M', type:'ACCESS', attr:'电口', vlans:['VLAN 2'] },
+  { n:13, st:'up',   dn:75,   upR:40,   spd:'1000M', type:'ACCESS', attr:'电口', vlans:['VLAN 3'] },
+  { n:14, st:'down', dn:0,    upR:0,    spd:'未连接', type:'ACCESS', attr:'电口', vlans:['VLAN 2'] },
+  { n:15, st:'up',   dn:9,    upR:1,    spd:'1000M', type:'ACCESS', attr:'电口', vlans:['VLAN 5'] },
+  { n:16, st:'down', dn:0,    upR:0,    spd:'未连接', type:'ACCESS', attr:'电口', vlans:['VLAN 2'] },
+  { n:17, st:'up',   dn:520,  upR:310,  spd:'1000M', type:'ACCESS', attr:'电口', vlans:['VLAN 2'] },
+  { n:18, st:'warn', dn:0,    upR:6,    spd:'100M',  type:'ACCESS', attr:'电口', vlans:['VLAN 3'] },
+  { n:19, st:'up',   dn:44,   upR:18,   spd:'1000M', type:'ACCESS', attr:'电口', vlans:['VLAN 2'] },
+  { n:20, st:'down', dn:0,    upR:0,    spd:'未连接', type:'ACCESS', attr:'电口', vlans:['VLAN 4'] },
+  { n:21, st:'up',   dn:7,    upR:3,    spd:'1000M', type:'ACCESS', attr:'电口', vlans:['VLAN 2'] },
+  { n:22, st:'down', dn:0,    upR:0,    spd:'未连接', type:'ACCESS', attr:'电口', vlans:['VLAN 2'] },
+  { n:23, st:'up',   dn:230,  upR:120,  spd:'1000M', type:'ACCESS', attr:'电口', vlans:['VLAN 6'] },
+  { n:24, st:'down', dn:0,    upR:0,    spd:'未连接', type:'ACCESS', attr:'电口', vlans:['VLAN 2'] },
+  { n:25, st:'up',   dn:1024, upR:860,  spd:'1000M', type:'TRUNK',  attr:'光口', vlans:['VLAN 1','VLAN 1-7'] },
+  { n:26, st:'down', dn:0,    upR:0,    spd:'未连接', type:'TRUNK',  attr:'光口', vlans:['VLAN 1'] },
+  { n:27, st:'down', dn:0,    upR:0,    spd:'未连接', type:'TRUNK',  attr:'光口', vlans:['VLAN 1'] },
+  { n:28, st:'warn', dn:0,    upR:0,    spd:'1000M', type:'TRUNK',  attr:'光口', vlans:['VLAN 1'] }
+];
+var PAGE_SIZE = 10, curPage = 1;
+
+// ===== 端口面板（奇数口上排、偶数口下排、光口接在 24 号右侧） =====
+function portCell(p, numFirst) {
+  var ico = '<span class="port-ico">' +
+    '<svg class="port-icon st-' + p.st + '"><use href="#icon-' + (p.n <= 24 ? 'copper' : 'fiber') + '"/></svg>' +
+    (p.n === 1 ? '<svg class="arrow-badge" viewBox="0 0 12 14"><path d="M6 0l6 7H8.6v7H3.4V7H0z"/></svg>' : '') +
+    '</span>';
+  var num = '<span class="port-num">' + p.n + '</span>';
+  return '<div class="port-cell">' + (numFirst ? num + ico : ico + num) + '</div>';
+}
+function renderGrid() {
+  var odd = '', even = '', fiber = '', i, p;
+  for (i = 0; i < ports.length; i++) {
+    p = ports[i];
+    if (p.n > 24) { fiber += portCell(p, false); }
+    else if (p.n % 2 === 1) { odd += portCell(p, true); }
+    else { even += portCell(p, false); }
+  }
+  document.getElementById('grp-odd').innerHTML = odd;
+  document.getElementById('grp-even').innerHTML = even;
+  document.getElementById('grp-fiber').innerHTML = fiber;
+}
+
+// ===== 端口表格（分页） =====
+function chip(v) {
+  var c = /^VLAN \d+$/.test(v) ? 'green' : 'blue';
+  return '<span class="chip ' + c + '">' + v + '</span>';
+}
+function renderTable() {
+  var start = (curPage - 1) * PAGE_SIZE;
+  var rows = ports.slice(start, start + PAGE_SIZE), html = '', i, p;
+  for (i = 0; i < rows.length; i++) {
+    p = rows[i];
+    html += '<tr>';
+    html += '<td><div class="port-name"><svg class="port-icon st-' + p.st + '"><use href="#icon-' + (p.n <= 24 ? 'copper' : 'fiber') + '"/></svg><span>Gi' + p.n + '</span></div></td>';
+    html += '<td><div class="speed-cell">' +
+      '<span><span class="arrow down" style="color:var(--green)">↓ </span><span>' + p.dn + 'kbps</span></span>' +
+      '<span><span class="arrow up" style="color:var(--orange)">↑ </span><span>' + p.upR + 'kbps</span></span>' +
+      '</div></td>';
+    html += '<td><span class="' + (p.spd === '未连接' ? 'disc' : '') + '">' + p.spd + '</span></td>';
+    html += '<td><span>' + p.type + '</span></td>';
+    html += '<td><span>' + p.attr + '</span></td>';
+    html += '<td><span>' + p.vlans.map(chip).join('') + '</span></td>';
+    html += '</tr>';
+  }
+  document.getElementById('port-tbody').innerHTML = html;
+  renderPager();
+}
+function renderPager() {
+  var total = Math.ceil(ports.length / PAGE_SIZE), html = '', i;
+  for (i = 1; i <= total; i++) {
+    html += '<button class="page-btn ' + (i === curPage ? 'active' : '') + '" data-pg="' + i + '">' + i + '</button>';
+  }
+  document.getElementById('pg-nums').innerHTML = html;
+  document.getElementById('pg-prev').disabled = curPage === 1;
+  document.getElementById('pg-next').disabled = curPage === total;
+  document.getElementById('pg-goto').value = curPage;
+}
+document.getElementById('pg-nums').addEventListener('click', function (e) {
+  if (e.target.dataset.pg) { curPage = +e.target.dataset.pg; renderTable(); }
+});
+document.getElementById('pg-prev').onclick = function () { if (curPage > 1) { curPage--; renderTable(); } };
+document.getElementById('pg-next').onclick = function () {
+  if (curPage < Math.ceil(ports.length / PAGE_SIZE)) { curPage++; renderTable(); }
+};
+document.getElementById('pg-goto').addEventListener('change', function () {
+  var v = Math.min(Math.max(+this.value || 1, 1), Math.ceil(ports.length / PAGE_SIZE));
+  curPage = v; renderTable();
+});
+
+// ===== 上联速率刷新（假数据随机） =====
+function randRate(min, max) { return Math.floor(min + Math.random() * (max - min)); }
+function refreshRates() {
+  var dn = randRate(500, 5000), up = randRate(500, 5000);
+  document.getElementById('rate-down').textContent = dn;
+  document.getElementById('rate-up').textContent = up;
+  document.getElementById('rate-bar').style.width = Math.min(Math.round(dn / 8000 * 100), 100) + '%';
+}
+document.getElementById('btn-refresh').onclick = refreshRates;
+
+// ===== 监控/配置切换 =====
+var tabItems = document.querySelectorAll('.tab-item');
+for (var t = 0; t < tabItems.length; t++) {
+  tabItems[t].onclick = function () {
+    tabItems.forEach(function (el) { el.classList.remove('active'); });
+    this.classList.add('active');
+    document.getElementById('view-monitor').style.display = this.dataset.tab === 'monitor' ? '' : 'none';
+    document.getElementById('view-config').style.display = this.dataset.tab === 'config' ? '' : 'none';
+  };
+}
+
+// ===== 配置开关 =====
+document.getElementById('sw-dhcp').onclick = function () { this.classList.toggle('on'); };
+document.getElementById('sw-mirror').onclick = function () { this.classList.toggle('on'); };
+
+renderGrid();
+renderTable();
+</script>
+</body>
+</html>

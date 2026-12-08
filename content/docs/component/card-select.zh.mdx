@@ -57,6 +57,7 @@ description: 卡片选择组件，标题与描述的选项卡片，单选与多�
 | `onCheckedChange` | `(checked: boolean) => void`                                            | 选中状态变化时的回调                          |
 | `indeterminate`   | `boolean`                                                               | 半选状态，指示器以减号图标表达，默认 `false`  |
 | `disabled`        | `boolean`                                                               | 禁用卡片，默认 `false`                        |
+| `indicator` | `boolean` | 显示卡片右侧的选择指示器，默认 `true`；`false` 隐藏 |
 | `className`       | `string`                                                                | 自定义类名，作用于卡片根                      |
 | `style`           | `React.CSSProperties`                                                   | 内联样式，作用于卡片根                        |
 | `classNames`      | `{ input?; indicator?; label?; icon?; content?; title?; description? }` | 隐藏 input、指示器、卡片根、对勾图标、内容容器、标题与描述的自定义类名 |
@@ -95,7 +96,7 @@ description: 卡片选择组件，标题与描述的选项卡片，单选与多�
 
 ## 键盘交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `Tab` | single 模式下到达同 `name` 卡片组中选中的那一项，未选中时是第一项——原生单选组行为 |
 | `ArrowRight` / `ArrowDown` | single 模式下选中共享 `name` 的下一张卡片——原生，需共享 `name`；multiple 模式下将焦点移到下一张可用卡片，到末尾循环 |

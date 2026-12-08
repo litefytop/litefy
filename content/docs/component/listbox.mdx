@@ -40,6 +40,7 @@ A keyboard-driven selection list with scrolling; the maximum width defaults to 2
 | `style`             | `React.CSSProperties`                                               | Inline styles for the outer scroll viewport                                                                         |
 | `classNames`        | `{ root?: string; viewport?: string; empty?: string; groups?: string; item?: SlotClassName; groupHeader?: string }` | `root` controls the inner `ul` or grouped `div`; `viewport` controls the outer scroll viewport; `item` accepts `({ disabled }) => string` |
 | `styles`            | `{ root?: React.CSSProperties; empty?: React.CSSProperties; groups?: React.CSSProperties; item?: React.CSSProperties; groupHeader?: React.CSSProperties }` | `root` controls the inner list, `empty` the empty state and `groups` the group container; `item` and `groupHeader` control rows and group headers |
+| `bare` | `boolean` | Drops the panel shell (border, background, padding) and renders only the scroll area, for embedding inside an existing surface; defaults to `false` |
 
 Disabled rows use `bg-disabled`, `text-disabled-foreground` and `cursor-not-allowed`, with no opacity or grayscale filter.
 
@@ -68,6 +69,7 @@ Row separation is decided by the scheme (the component never forces it); pair it
 | `style`             | `React.CSSProperties`                                               | Inline styles for the outer scroll viewport                                        |
 | `classNames`        | `{ root?: string; viewport?: string; empty?: string; item?: SlotClassName; groupHeader?: string }` | `root` controls the inner `ol`; `viewport` controls the outer scroll viewport; `item` accepts `({ disabled }) => string`; `OrderedListBox` does not use `groupHeader` |
 | `styles`            | `{ root?: React.CSSProperties; empty?: React.CSSProperties; item?: React.CSSProperties; groupHeader?: React.CSSProperties }` | `root` controls the inner `ol` and `empty` the empty state; `OrderedListBox` does not use `groups` or `groupHeader` |
+| `bare` | `boolean` | Same as `ListBox`'s `bare`: drops the panel shell and keeps only the scroll area, defaults to `false` |
 
 ## Keyboard Interactions
 

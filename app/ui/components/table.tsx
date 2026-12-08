@@ -1,13 +1,20 @@
 "use client";
 import * as React from "react";
-import { ArrowDown, ArrowUp, ArrowUpDown, GripVertical, Minus } from "./icons";
+import { ArrowDown, ArrowUp, ArrowUpDown, Check, GripVertical, ListFilter, Minus } from "./icons";
+import { ButtonRoot } from "./button";
 import { Checkbox, type CheckboxClassNames } from "./checkbox";
+import { DatePicker, type DateRange } from "./date-picker";
+import { Popover } from "./popover";
 import { useVirtualScroll } from "../utils/use-virtual-scroll";
+import { applyFilters, type FilterOperator, type FilterRule } from "../utils/filter-query";
+
 export type SortDirection = "asc" | "desc";
 export type SortState<T> = {
     key: keyof T & string;
     direction: SortDirection;
+    sequence?: string[];
 } | null;
+export type TableFilterType = "text" | "enum" | "number" | "date";
 export interface TableColumn<T> {
     key: keyof T & string;
     header?: React.ReactNode;
@@ -18,6 +25,23 @@ export interface TableColumn<T> {
     className?: string;
     span?: number;
     collapse?: boolean;
+    filterable?: boolean;
+    filterType?: TableFilterType;
+}
+export interface TableTexts {
+    filterColumnLabel: string;
+    clearColumnText: string;
+    columnsLabel: string;
+    sortAscendingText: string;
+    sortDescendingText: string;
+    customOrderText: string;
+    customOrderPlaceholder: string;
+    searchValuesText: string;
+    selectAllValuesText: string;
+}
+export interface TableControlClassNames<P> {
+    className?: string;
+    classNames?: P extends { classNames?: infer C } ? NonNullable<C> : never;
 }
 export interface TableClassNames {
     table?: string;
@@ -36,6 +60,20 @@ export interface TableClassNames {
     empty?: string;
     checkbox?: CheckboxClassNames;
     cellCollapse?: string;
+    filterButton?: string;
+    filterPanel?: string;
+    sortGroup?: string;
+    sortOption?: string;
+    panelInput?: string;
+    valueSearch?: string;
+    valueList?: string;
+    valueRow?: string;
+    conditionRow?: string;
+    panelFooter?: string;
+    toolbar?: string;
+    columnsButton?: string;
+    columnsPanel?: string;
+    date?: TableControlClassNames<React.ComponentProps<typeof DatePicker>>;
 }
 export interface TableProps<T> extends Omit<React.ComponentProps<"div">, "className" | "ref"> {
     data: T[];
@@ -62,6 +100,17 @@ export interface TableProps<T> extends Omit<React.ComponentProps<"div">, "classN
     loading?: boolean;
     selectAllLabel?: string;
     rowLabel?: string;
+    filters?: FilterRule[];
+    defaultFilters?: FilterRule[];
+    onFiltersChange?: (rules: FilterRule[]) => void;
+    remoteFilters?: boolean;
+    visibleColumns?: string[];
+    defaultVisibleColumns?: string[];
+    onVisibleColumnsChange?: (keys: string[]) => void;
+    autoCollapse?: boolean;
+    toolbar?: boolean;
+    toolbarExtra?: React.ReactNode;
+    texts?: Partial<TableTexts>;
     className?: string;
     classNames?: TableClassNames;
     styles?: {
@@ -96,10 +145,40 @@ export function TableBase(props: TableBaseProps) {
 const SELECTION_KEY = "__selection";
 const EMPTY_SELECTION: string[] = [];
 const EMPTY_ORDER: string[] = [];
+const EMPTY_RULES: FilterRule[] = [];
 const INTERACTIVE_ROW_SELECTOR = "button, a, input, select, textarea, label, [role='button'], [data-no-row-select]";
 const DEFAULT_ROW_HEIGHT = 45;
 const MIN_COLUMN_WIDTH = 64;
 const SELECTION_COLUMN_WIDTH = 44;
+const MAX_VALUE_OPTIONS = 500;
+const DEFAULT_TABLE_TEXTS: TableTexts = {
+    filterColumnLabel: "Filter column",
+    clearColumnText: "Clear filter",
+    columnsLabel: "Columns",
+    sortAscendingText: "Sort ascending",
+    sortDescendingText: "Sort descending",
+    customOrderText: "Custom order",
+    customOrderPlaceholder: "e.g. High, Medium, Low",
+    searchValuesText: "Search values",
+    selectAllValuesText: "(Select All)",
+};
+const ruleId = (field: string, operator: FilterOperator) => `filter-${field}-${operator}`;
+const upsertRule = (rules: FilterRule[], field: string, operator: FilterOperator, value: string | string[] | null): FilterRule[] => {
+    const id = ruleId(field, operator);
+    return [...rules.filter((rule) => rule.id !== id), { id, field, operator, value }];
+};
+const dropRules = (rules: FilterRule[], field: string, operators: FilterOperator[]): FilterRule[] => rules.filter((rule) => !(rule.field === field && operators.includes(rule.operator)));
+const valueTextOf = (value: string | string[] | null): string => (typeof value === "string" ? value : "");
+const splitSequence = (text: string): string[] => text.split(",").map((part) => part.trim()).filter(Boolean);
+const isoToDate = (iso: string): Date | null => {
+    if (!/^\d{4}-\d{2}-\d{2}$/u.test(iso))
+        return null;
+    return new Date(`${iso}T00:00:00`);
+};
+const dateToIso = (date: Date): string => {
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+};
 function CollapseCell({ content, title, className }: { content: React.ReactNode; title?: string; className?: string }) {
     const [expanded, setExpanded] = React.useState(false);
     const [truncated, setTruncated] = React.useState(false);
@@ -118,16 +197,188 @@ function CollapseCell({ content, title, className }: { content: React.ReactNode;
     }, [expanded]);
     return (<button type="button" ref={ref} className={className} data-expanded={expanded || undefined} title={truncated ? title : undefined} onClick={() => setExpanded(true)}>{content}</button>);
 }
-export function Table<T extends object>({ data, columns, sort: controlledSort, onSortChange, initialSortDirection = "asc", empty, caption, headExtra, selectable = false, rowKey, selected, defaultSelected = EMPTY_SELECTION, onSelectionChange, zebra = false, virtual = false, rowHeight = DEFAULT_ROW_HEIGHT, columnDrag = false, columnOrder, defaultColumnOrder = EMPTY_ORDER, onColumnsChange, dragHandleLabel = "Reorder column", loading, selectAllLabel = "Select all on this page", rowLabel = "Select this row", className, classNames, styles, ...props }: TableProps<T>) {
-    const isControlled = controlledSort !== undefined;
+function ValueRow({ text, checked, onToggle, rowClass, checkboxClassNames }: {
+    text: string;
+    checked: boolean | "indeterminate";
+    onToggle: () => void;
+    rowClass?: string;
+    checkboxClassNames?: CheckboxClassNames;
+}) {
+    return (<div className={rowClass} data-checked={checked === true || undefined}>
+      <Checkbox classNames={checkboxClassNames} checked={checked === true} indicator={checked === "indeterminate" ? <Minus /> : undefined} onCheckedChange={onToggle} aria-label={text}/>
+      <span className="min-w-0 flex-1 truncate">{text}</span>
+      {checked === true && <Check aria-hidden className="shrink-0"/>}
+    </div>);
+}
+function ColumnFilterMenu<T extends object>({ column, rows, filters, onFiltersChange, sort, onSortChange, texts, classNames }: {
+    column: TableColumn<T>;
+    rows: T[];
+    filters: FilterRule[];
+    onFiltersChange: (rules: FilterRule[]) => void;
+    sort: SortState<T>;
+    onSortChange?: (sort: SortState<T>) => void;
+    texts: TableTexts;
+    classNames?: TableClassNames;
+}) {
+    const field = column.key;
+    const filterType = column.filterType ?? "text";
+    const [open, setOpen] = React.useState(false);
+    const [search, setSearch] = React.useState("");
+    const own = filters.filter((rule) => rule.field === field);
+    const isRule = own.find((rule) => rule.operator === "is") ?? null;
+    const selected = new Set(Array.isArray(isRule?.value) ? isRule.value : []);
+    const gtRule = own.find((rule) => rule.operator === "gt");
+    const ltRule = own.find((rule) => rule.operator === "lt");
+    const betweenRule = own.find((rule) => rule.operator === "between");
+    const columnSort = sort && sort.key === field ? sort : null;
+    const sortMode = columnSort ? (columnSort.sequence ? "custom" : columnSort.direction) : "";
+    const candidates = React.useMemo(() => {
+        const seen = new Set<string>();
+        const list: string[] = [];
+        for (const row of rows) {
+            const raw = (row as Record<string, unknown>)[field];
+            if (raw === null || raw === undefined)
+                continue;
+            const text = String(raw);
+            if (text === "" || seen.has(text))
+                continue;
+            seen.add(text);
+            list.push(text);
+            if (list.length >= MAX_VALUE_OPTIONS)
+                break;
+        }
+        return list;
+    }, [rows, field]);
+    const keyword = search.trim().toLowerCase();
+    const shownValues = keyword ? candidates.filter((text) => text.toLowerCase().includes(keyword)) : candidates;
+    const allChecked = candidates.length > 0 && candidates.every((text) => selected.has(text));
+    const someChecked = selected.size > 0 && !allChecked;
+    /* 外部规则变化（Filter chip 删除等）时草稿随渲染重置——渲染期调整状态，不走 effect */
+    const gtValue = valueTextOf(gtRule?.value ?? null);
+    const ltValue = valueTextOf(ltRule?.value ?? null);
+    const sequenceValue = columnSort?.sequence ? columnSort.sequence.join(", ") : "";
+    const [drafts, setDrafts] = React.useState({ gt: gtValue, lt: ltValue, seq: sequenceValue });
+    const [synced, setSynced] = React.useState({ gt: gtValue, lt: ltValue, seq: sequenceValue });
+    if (synced.gt !== gtValue || synced.lt !== ltValue || synced.seq !== sequenceValue) {
+        setSynced({ gt: gtValue, lt: ltValue, seq: sequenceValue });
+        setDrafts({ gt: gtValue, lt: ltValue, seq: sequenceValue });
+    }
+    const toggleValue = (text: string) => {
+        const next = new Set(selected);
+        if (next.has(text))
+            next.delete(text);
+        else
+            next.add(text);
+        onFiltersChange(next.size > 0 ? upsertRule(filters, field, "is", [...next]) : dropRules(filters, field, ["is"]));
+    };
+    const toggleAll = () => {
+        if (allChecked) {
+            onFiltersChange(dropRules(filters, field, ["is"]));
+        }
+        else {
+            const merged = new Set(selected);
+            for (const text of candidates)
+                merged.add(text);
+            onFiltersChange(upsertRule(filters, field, "is", [...merged]));
+        }
+    };
+    const commitNumber = (operator: "gt" | "lt", draft: string) => {
+        const trimmed = draft.trim();
+        if (trimmed !== "" && !Number.isNaN(Number(trimmed)))
+            onFiltersChange(upsertRule(filters, field, operator, trimmed));
+        else
+            onFiltersChange(dropRules(filters, field, [operator]));
+    };
+    const betweenValue = betweenRule && Array.isArray(betweenRule.value) && betweenRule.value.length === 2 ? betweenRule.value : null;
+    const dateValue: DateRange = betweenValue ? { start: isoToDate(betweenValue[0]), end: isoToDate(betweenValue[1]) } : { start: null, end: null };
+    const commitDate = (next: Date | null | DateRange) => {
+        const range = next instanceof Date ? { start: next, end: null } : next;
+        if (range && range.start && range.end)
+            onFiltersChange(upsertRule(filters, field, "between", [dateToIso(range.start), dateToIso(range.end)]));
+        else
+            onFiltersChange(dropRules(filters, field, ["between", "after", "before"]));
+    };
+    const commitSequence = () => {
+        const parts = splitSequence(drafts.seq);
+        onSortChange?.({ key: field, direction: "asc", sequence: parts });
+    };
+    const handleSortMode = (value: string) => {
+        if (value === "asc" || value === "desc") {
+            onSortChange?.({ key: field, direction: value });
+        }
+        else if (value === "custom") {
+            /* 空序列 = 进入自定义编辑态：比较暂按原值，提交后生效 */
+            onSortChange?.({ key: field, direction: "asc", sequence: splitSequence(drafts.seq) });
+        }
+    };
+    const hasRules = own.length > 0;
+    return (<span className="inline-flex shrink-0" data-column-filter="">
+      <Popover open={open} onOpenChange={setOpen} alignX="start" aria-label={`${texts.filterColumnLabel}: ${String(column.header ?? field)}`} data-filtered={hasRules || undefined} data-open={open || undefined} classNames={{ trigger: classNames?.filterButton, content: classNames?.filterPanel }} trigger={<ListFilter aria-hidden />}>
+        <section className={classNames?.sortGroup}>
+          <div role="radiogroup" aria-label={texts.customOrderText}>
+            {([["asc", texts.sortAscendingText], ["desc", texts.sortDescendingText], ["custom", texts.customOrderText]] as const).map(([value, label]) => (<button key={value} type="button" role="radio" aria-checked={sortMode === value} data-checked={sortMode === value || undefined} className={classNames?.sortOption} onClick={() => handleSortMode(value)}>
+              <span className="min-w-0 flex-1 truncate">{label}</span>
+              {sortMode === value && <Check aria-hidden className="shrink-0"/>}
+            </button>))}
+          </div>
+          {sortMode === "custom" && (<input type="text" value={drafts.seq} onChange={(event) => setDrafts({ ...drafts, seq: event.target.value })} onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    commitSequence();
+                }
+            }} onBlur={commitSequence} placeholder={texts.customOrderPlaceholder} aria-label={texts.customOrderText} className={classNames?.panelInput}/>)}
+        </section>
+        <section className={classNames?.valueSearch}>
+          <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder={texts.searchValuesText} aria-label={texts.searchValuesText} className={classNames?.panelInput}/>
+        </section>
+        <div className={classNames?.valueList} role="group" aria-label={texts.searchValuesText}>
+          <ValueRow text={texts.selectAllValuesText} checked={allChecked ? true : someChecked ? "indeterminate" : false} onToggle={toggleAll} rowClass={classNames?.valueRow} checkboxClassNames={classNames?.checkbox}/>
+          {shownValues.map((text) => (<ValueRow key={text} text={text} checked={selected.has(text)} onToggle={() => toggleValue(text)} rowClass={classNames?.valueRow} checkboxClassNames={classNames?.checkbox}/>))}
+        </div>
+        {(filterType === "number" || filterType === "date") && (<section className={classNames?.conditionRow}>
+          {filterType === "number" ? (<>
+            <input type="number" value={drafts.gt} onChange={(event) => setDrafts({ ...drafts, gt: event.target.value })} onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    commitNumber("gt", drafts.gt);
+                }
+            }} onBlur={() => commitNumber("gt", drafts.gt)} placeholder="> min" aria-label={`${texts.filterColumnLabel} >`} className={classNames?.panelInput}/>
+            <input type="number" value={drafts.lt} onChange={(event) => setDrafts({ ...drafts, lt: event.target.value })} onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    commitNumber("lt", drafts.lt);
+                }
+            }} onBlur={() => commitNumber("lt", drafts.lt)} placeholder="< max" aria-label={`${texts.filterColumnLabel} <`} className={classNames?.panelInput}/>
+          </>) : (<DatePicker mode="range" value={dateValue} onValueChange={commitDate} clearText={texts.clearColumnText} className={classNames?.date?.className} classNames={classNames?.date?.classNames}/>)}
+        </section>)}
+        <div className={classNames?.panelFooter}>
+          <ButtonRoot type="button" data-variant="text" onClick={() => onFiltersChange(filters.filter((rule) => rule.field !== field))}>
+            {texts.clearColumnText}
+          </ButtonRoot>
+        </div>
+      </Popover>
+    </span>);
+}
+export function Table<T extends object>({ data, columns, sort: controlledSort, onSortChange, initialSortDirection = "asc", empty, caption, headExtra, selectable = false, rowKey, selected, defaultSelected = EMPTY_SELECTION, onSelectionChange, zebra = false, virtual = false, rowHeight = DEFAULT_ROW_HEIGHT, columnDrag = false, columnOrder, defaultColumnOrder = EMPTY_ORDER, onColumnsChange, dragHandleLabel = "Reorder column", loading, selectAllLabel = "Select all on this page", rowLabel = "Select this row", filters: controlledFilters, defaultFilters = EMPTY_RULES, onFiltersChange, remoteFilters = false, visibleColumns, defaultVisibleColumns, onVisibleColumnsChange, autoCollapse = true, toolbar = false, toolbarExtra, texts, className, classNames, styles, ...props }: TableProps<T>) {
+    const resolvedTexts = { ...DEFAULT_TABLE_TEXTS, ...texts };
+    const isSortControlled = controlledSort !== undefined;
     const [internalSort, setInternalSort] = React.useState<SortState<T>>(null);
-    const sort = isControlled ? (controlledSort ?? null) : internalSort;
-    const handleHeaderClick = (column: TableColumn<T>) => {
-        if (!column.sortable)
+    const sort = isSortControlled ? (controlledSort ?? null) : internalSort;
+    const notifySort = (next: SortState<T>) => {
+        if (!isSortControlled)
+            setInternalSort(next);
+        onSortChange?.(next);
+    };
+    const handleHeaderClick = (event: React.MouseEvent<HTMLTableCellElement>, column: TableColumn<T>) => {
+        if ((event.target as HTMLElement).closest("[data-column-filter]"))
             return;
-        let next: SortState<T>;
+        if (!column.sortable)
+            return;        let next: SortState<T>;
         if (sort?.key !== column.key) {
             next = { key: column.key, direction: initialSortDirection };
+        }
+        else if (sort.sequence) {
+            next = { key: column.key, direction: sort.direction };
         }
         else if (sort.direction === "asc") {
             next = { key: column.key, direction: "desc" };
@@ -135,9 +386,49 @@ export function Table<T extends object>({ data, columns, sort: controlledSort, o
         else {
             next = null;
         }
-        if (!isControlled)
+        if (!isSortControlled)
             setInternalSort(next);
         onSortChange?.(next);
+    };
+    const isFiltersControlled = controlledFilters !== undefined;
+    const [internalFilters, setInternalFilters] = React.useState<FilterRule[]>(defaultFilters);
+    const filters$ = isFiltersControlled ? controlledFilters : internalFilters;
+    const notifyFilters = (next: FilterRule[]) => {
+        if (!isFiltersControlled)
+            setInternalFilters(next);
+        onFiltersChange?.(next);
+    };
+    const isVisibilityControlled = visibleColumns !== undefined;
+    const [internalVisible, setInternalVisible] = React.useState<string[] | null>(defaultVisibleColumns ?? null);
+    const visible$ = isVisibilityControlled ? visibleColumns : internalVisible;
+    const autoMode = autoCollapse && !isVisibilityControlled && defaultVisibleColumns === undefined && internalVisible === null;
+    const frameRef = React.useRef<HTMLDivElement>(null);
+    const [frameWidth, setFrameWidth] = React.useState(0);
+    React.useEffect(() => {
+        if (!autoMode)
+            return;
+        const node = frameRef.current;
+        if (!node)
+            return;
+        const measure = () => setFrameWidth(node.clientWidth);
+        measure();
+        const observer = new ResizeObserver(() => measure());
+        observer.observe(node);
+        return () => observer.disconnect();
+    }, [autoMode]);
+    const maxVisible = frameWidth > 0
+        ? Math.max(1, Math.floor((frameWidth - (selectable ? SELECTION_COLUMN_WIDTH : 0) - 2) / MIN_COLUMN_WIDTH))
+        : columns.length;
+    const visibleKeys = autoMode
+        ? orderedKeysOf(columns).slice(0, maxVisible)
+        : visible$ ?? orderedKeysOf(columns);
+    function orderedKeysOf(list: TableColumn<T>[]): string[] {
+        return list.map((column) => column.key);
+    }
+    const notifyVisible = (next: string[]) => {
+        if (!isVisibilityControlled)
+            setInternalVisible(next);
+        onVisibleColumnsChange?.(next);
     };
     const isSelectionControlled = selected !== undefined;
     const [internalSelected, setInternalSelected] = React.useState<string[]>(defaultSelected);
@@ -241,17 +532,34 @@ export function Table<T extends object>({ data, columns, sort: controlledSort, o
             return;
         toggleRow(key);
     };
+    const toggleColumnVisibility = (key: string) => {
+        const nextSet = new Set(visibleKeys);
+        if (nextSet.has(key)) {
+            nextSet.delete(key);
+            if (nextSet.size === 0)
+                return;
+        }
+        else {
+            nextSet.add(key);
+        }
+        notifyVisible(orderedColumns.filter((column) => nextSet.has(column.key)).map((column) => column.key));
+    };
     const selectionColumn: TableColumn<T> = {
         key: SELECTION_KEY as keyof T & string,
         header: (<Checkbox classNames={classNames?.checkbox} aria-label={selectAllLabel} checked={allSelected || someSelected} indicator={someSelected ? <Minus /> : undefined} onCheckedChange={toggleAll}/>),
     };
-    const allColumns = selectable ? [selectionColumn, ...orderedColumns] : orderedColumns;
+    const visibleSet = new Set<string>(visibleKeys);
+    const allColumns = (selectable ? [selectionColumn, ...orderedColumns] : orderedColumns).filter((column) => (selectable && column.key === SELECTION_KEY) || visibleSet.has(column.key));
+    const dataColumns = selectable ? allColumns.slice(1) : allColumns;
+    const collapsed = autoMode && visibleKeys.length < orderedColumns.length;
+    const filteredRows = React.useMemo(() => (remoteFilters ? data : applyFilters(data, filters$)), [data, filters$, remoteFilters]);
     const rows = React.useMemo(() => {
         if (!sort)
-            return data;
+            return filteredRows;
         const column = columns.find((c) => c.key === sort.key);
         if (!column)
-            return data;
+            return filteredRows;
+        const sequence = sort.sequence && sort.sequence.length > 0 ? sort.sequence : null;
         const compare = column.compare ??
             ((a: T, b: T) => {
                 const av = a[sort.key];
@@ -260,17 +568,29 @@ export function Table<T extends object>({ data, columns, sort: controlledSort, o
                     return 0;
                 return av > bv ? 1 : -1;
             });
-        return [...data].toSorted((a, b) => (sort.direction === "asc" ? compare(a, b) : compare(b, a)));
-    }, [data, columns, sort]);
+        return [...filteredRows].toSorted((a, b) => {
+            if (sequence) {
+                const rank = (row: T) => {
+                    const text = String((row as Record<string, unknown>)[sort.key] ?? "");
+                    const index = sequence.indexOf(text);
+                    return index === -1 ? sequence.length : index;
+                };
+                const diff = rank(a) - rank(b);
+                if (diff !== 0)
+                    return diff;
+            }
+            return sort.direction === "asc" ? compare(a, b) : compare(b, a);
+        });
+    }, [filteredRows, columns, sort]);
     const rowHeight$ = rowHeight;
     const virtualizer = useVirtualScroll({ itemCount: virtual ? rows.length : 0, itemHeight: rowHeight$, visibleCount: 10, overscan: 8 });
     const startIndex = virtual ? (virtualizer.visibleItems.at(0)?.index ?? 0) : 0;
     const endIndex = virtual ? ((virtualizer.visibleItems.at(-1)?.index ?? -1) + 1) : rows.length;
     const visibleRows = rows.slice(startIndex, endIndex);
-    const totalSpan = orderedColumns.reduce((sum, column) => sum + (column.span ?? 1), 0);
+    const totalSpan = dataColumns.reduce((sum, column) => sum + (column.span ?? 1), 0);
     const scrollMinWidth = selectable
-        ? `calc(${SELECTION_COLUMN_WIDTH}px + ${MIN_COLUMN_WIDTH}px * ${orderedColumns.length})`
-        : `calc(${MIN_COLUMN_WIDTH}px * ${orderedColumns.length})`;
+        ? `calc(${SELECTION_COLUMN_WIDTH}px + ${MIN_COLUMN_WIDTH}px * ${dataColumns.length})`
+        : `calc(${MIN_COLUMN_WIDTH}px * ${dataColumns.length})`;
     const captionId = React.useId();
     const hasCaption = caption !== null && caption !== undefined;
     const colGroup = (<colgroup>
@@ -286,7 +606,15 @@ export function Table<T extends object>({ data, columns, sort: controlledSort, o
     </colgroup>);
     return (<TableRoot {...props} className={className} style={{ ...styles?.wrapper }}>
       {hasCaption && <div id={captionId} className={classNames?.caption}>{caption}</div>}
-      <div className={classNames?.frame}>
+      {toolbar && (<div className={classNames?.toolbar} data-toolbar="">
+        <Popover alignX="start" aria-label={resolvedTexts.columnsLabel} classNames={{ trigger: classNames?.columnsButton, content: classNames?.columnsPanel }} trigger={resolvedTexts.columnsLabel}>
+          <div role="group" aria-label={resolvedTexts.columnsLabel}>
+            {orderedColumns.map((column) => (<ValueRow key={column.key} text={String(column.header ?? column.key)} checked={visibleSet.has(column.key)} onToggle={() => toggleColumnVisibility(column.key)} rowClass={classNames?.valueRow} checkboxClassNames={classNames?.checkbox}/>))}
+          </div>
+        </Popover>
+        {toolbarExtra}
+      </div>)}
+      <div ref={frameRef} className={classNames?.frame} data-collapsed={collapsed || undefined}>
         <TableHead className={classNames?.head} style={{ minWidth: scrollMinWidth }}>
           <TableBase className={classNames?.table} style={styles?.table} aria-labelledby={hasCaption ? captionId : undefined}>
             {colGroup}
@@ -303,6 +631,7 @@ export function Table<T extends object>({ data, columns, sort: controlledSort, o
               const draggable = columnDrag && !isSelection && orderedColumns.length > 1;
               const dragOver = dragOverKey === column.key;
               const grabbed = grabbedKey === column.key;
+              const filterable = !isSelection && column.filterable !== false;
               const thProps = draggable
                   ? {
                       draggable: true,
@@ -329,7 +658,7 @@ export function Table<T extends object>({ data, columns, sort: controlledSort, o
                       onDragEnd: clearDrag,
                   }
                   : undefined;
-              return (<th key={column.key} scope="col" aria-sort={sorted ? (sort!.direction === "asc" ? "ascending" : "descending") : undefined} data-align={isSelection ? "center" : column.align ?? "left"} data-sortable={column.sortable || undefined} data-sorted={sorted || undefined} data-drag-over={dragOver || undefined} className={[column.className, classNames?.headCell].filter(Boolean).join(" ")} onClick={column.sortable ? () => handleHeaderClick(column) : undefined} {...thProps}>
+              return (<th key={column.key} scope="col" aria-sort={sorted ? (sort!.direction === "asc" ? "ascending" : "descending") : undefined} data-align={isSelection ? "center" : column.align ?? "left"} data-sortable={column.sortable || undefined} data-sorted={sorted || undefined} data-filterable={filterable || undefined} data-filtered={filterable && filters$.some((rule) => rule.field === column.key) || undefined} data-drag-over={dragOver || undefined} className={[column.className, classNames?.headCell].filter(Boolean).join(" ")} onClick={column.sortable ? (event) => handleHeaderClick(event, column) : undefined} {...thProps}>
                       <span className={classNames?.headLabel} data-align={column.align ?? "left"}>
                         {column.header ?? column.key}
                         {column.sortable && (<SortIcon aria-hidden className={classNames?.sortIcon} data-active={sorted || undefined}/>)}
@@ -337,6 +666,7 @@ export function Table<T extends object>({ data, columns, sort: controlledSort, o
                             <GripVertical aria-hidden/>
                           </button>)}
                       </span>
+                      {filterable && (<ColumnFilterMenu column={column} rows={data} filters={filters$} onFiltersChange={notifyFilters} sort={sort} onSortChange={notifySort} texts={resolvedTexts} classNames={classNames}/>)}
                     </th>);
           })}
               </tr>

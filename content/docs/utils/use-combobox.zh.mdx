@@ -38,7 +38,7 @@ function Picker({ open }: { open: boolean }) {
 
 #### 选项
 
-| 属性             | 类型                               | 说明                                     |
+| 属性             | 类型                               | 描述                                     |
 | :--------------- | :--------------------------------- | :---------------------------------------- |
 | `open`           | `boolean`                          | Picker 面板是否打开                            |
 | `items`          | `T[]`                              | （已过滤的）条目列表，高亮在其中移动                  |
@@ -47,7 +47,7 @@ function Picker({ open }: { open: boolean }) {
 
 #### 返回值
 
-| 成员                | 类型                                                  | 说明                                                |
+| 成员                | 类型                                                  | 描述                                                |
 | :------------------ | :------------------------------------------------------ | :----------------------------------------------------- |
 | `highlightIndex`    | `number \| null`                                        | 当前高亮索引（首次 `ArrowDown` 前为 `null`）              |
 | `setHighlightIndex` | `React.Dispatch<SetStateAction<number \| null>>`        | 直传 List 的 `highlightIndex` / `onHighlightChange`   |

@@ -36,14 +36,20 @@ Ready-to-use composite component.
 | `visibleMonth` | `Date` | Required. The month panel currently displayed |
 | `value` | `Date \| null` | Controlled selected date |
 | `defaultValue` | `Date \| null` | Default selected date (uncontrolled) |
+| `range` | `{ start: Date \| null; end: Date \| null }` | Date range that drives the highlight of the start / end cells and the cells between them (`data-range` / `data-in-range`); independent of `value` |
 | `view` | `"days" \| "months" \| "years"` | Controlled active panel |
 | `defaultView` | `"days" \| "months" \| "years"` | Initial panel (uncontrolled), defaults to `"days"` |
 | `onChange` | `(date: Date) => void` | Fired when clicking a valid date inside the visible month |
 | `onVisibleMonthChange` | `(month: Date) => void` | Fired when the visible month changes (previous / next, panel pick, keyboard navigation) |
 | `onViewChange` | `(view: "days" \| "months" \| "years") => void` | Fired when the active panel changes |
+| `onMonthSelect` | `(month: Date) => void` | Fired when a month is picked in the month panel, with the first day of that month |
+| `onYearSelect` | `(year: Date) => void` | Fired when a year is picked in the year panel, with January 1st of that year |
+| `onHoverDateChange` | `(date: Date \| null) => void` | Fired when the hovered date changes; `null` when the pointer leaves the grid, used for range preview |
 | `isDateDisabled` | `(date: Date) => boolean` | Return `true` to disable the date |
 | `disabled` | `boolean` | Disables interaction for the entire calendar, defaults to `false` |
 | `firstDayOfWeek` | `0 \| 1` | `0` starts the week on Sunday, `1` starts it on Monday, defaults to `0` |
+| `weekdayLabels` | `string[]` | Weekday header labels, 7 entries required; any other length falls back to the default English abbreviations |
+| `monthLabels` | `string[]` | Month labels, 12 entries required; takes precedence over the global `Calendar.calendarMonthLabels` and is shared by the title and the month panel |
 | `className` | `string` | Custom class names on the root element; defaults to `w-full min-w-0`, with a maximum width of `7 × --width-control + 6 × --spacing` that follows the theme |
 | `style` | `React.CSSProperties` | Inline styles on the root element; can override the width |
 | `classNames` | `CalendarClassNames` | Class names for the calendar header, navigation, grids, weekdays, and date cells; no root slot is provided |
@@ -116,6 +122,7 @@ A 3 × 4 month panel listing the 12 months of the visible year.
 | `onSelect` | `(month: Date) => void` | Fired with the first day of the picked month |
 | `onNavigate` | `(month: Date) => void` | Fired when arrowing out of the shown year, with the target month |
 | `className` | `string` | Custom class names |
+| `classNames` | `Pick<CalendarClassNames, "grid" \| "week" \| "day">` | Class name slots for the grid, rows and cells |
 | `...props` | `React.ComponentProps<"div">` | Native div props |
 
 #### CalendarYearGrid
@@ -130,6 +137,7 @@ A 3 × 4 year panel showing a 12-year window centered on the visible year.
 | `onSelect` | `(year: Date) => void` | Fired with January 1st of the picked year |
 | `onNavigate` | `(year: Date) => void` | Fired when arrowing out of the window, with the target year |
 | `className` | `string` | Custom class names |
+| `classNames` | `Pick<CalendarClassNames, "grid" \| "week" \| "day">` | Class name slots for the grid, rows and cells |
 | `...props` | `React.ComponentProps<"div">` | Native div props |
 
 #### CalendarGrid
@@ -141,12 +149,16 @@ Weekday header row plus the weeks body — pass a two-dimensional `weeks` array 
 | `weeks` | `Date[][]` | Two-dimensional weeks array, 7 dates per row |
 | `visibleMonth` | `Date` | Used to detect out-of-month cells |
 | `value` | `Date \| null` | Selected date, drives the highlighted cell |
+| `range` | `{ start: Date \| null; end: Date \| null }` | Date range that drives the start / end and in-range highlights, independent of `value` |
 | `isDateDisabled` | `(date: Date) => boolean` | Return `true` to disable the date |
 | `disabled` | `boolean` | Disables date cells for the entire week, defaults to `false` |
 | `onSelect` | `(date: Date) => void` | Fired on cell click; the composite filters out-of-month dates |
 | `onNavigate` | `(date: Date) => void` | Fired when arrowing to a date not present in the grid |
+| `onHoverDateChange` | `(date: Date \| null) => void` | Fired when the hovered date changes; `null` when the pointer leaves the grid, used for range preview |
 | `firstDayOfWeek` | `0 \| 1` | Weekday header order, defaults to `0` |
+| `weekdayLabels` | `string[]` | Weekday header labels, 7 entries required; any other length falls back to the default English abbreviations |
 | `className` | `string` | Custom class names |
+| `classNames` | `Pick<CalendarClassNames, "grid" \| "week" \| "weekday" \| "day">` | Class name slots for the grid, rows, weekday header and cells |
 | `...props` | `React.ComponentProps<"div">` | Native div props |
 
 #### CalendarGridRow
@@ -158,12 +170,15 @@ A single week row part, usually rendered by `CalendarGrid`.
 | `week` | `Date[]` | The 7 dates of this week |
 | `visibleMonth` | `Date` | Used to detect out-of-month cells |
 | `value` | `Date \| null` | Selected date |
+| `range` | `{ start: Date \| null; end: Date \| null }` | Date range that drives this row's start / end and in-range highlights |
 | `isDateDisabled` | `(date: Date) => boolean` | Return `true` to disable the date |
 | `disabled` | `boolean` | Disables date cells for the entire row, defaults to `false` |
 | `onSelect` | `(date: Date) => void` | Fired on cell click |
 | `onNavigate` | `(date: Date) => void` | Fired when arrowing to a date not present in the grid |
+| `onHoverDateChange` | `(date: Date \| null) => void` | Fired when the hovered date changes; `null` when the pointer leaves this row, used for range preview |
 | `tabStopDate` | `string` | ISO date string of the single tab stop in the grid; omit to keep all cells natively tabbable |
 | `className` | `string` | Custom class names |
+| `classNames` | `Pick<CalendarClassNames, "week" \| "day">` | Class name slots for the row and its cells |
 | `...props` | `React.ComponentProps<"div">` | Native div props |
 
 #### CalendarGridCell

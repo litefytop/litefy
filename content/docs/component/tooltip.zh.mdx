@@ -27,7 +27,7 @@ description: 基于原生 Popover API 与内置 JS 定位引擎构建的提示�
 
 自身不渲染任何元素，也不克隆 children。
 
-| Prop       | Type              | Description                            |
+| 属性       | 类型              | 描述                            |
 | ---------- | ----------------- | -------------------------------------- |
 | `children` | `React.ReactNode` | 一对 `TooltipTrigger` 与 `TooltipContent` |
 | `delay`    | `number`          | 隐藏提示框前的延迟时间（毫秒），默认 `100`               |
@@ -42,7 +42,7 @@ description: 基于原生 Popover API 与内置 JS 定位引擎构建的提示�
 
 任何元素都可以改用零件自行拼装 —— `TooltipTrigger` 只是现成的按钮。
 
-| Prop         | Type                             | Description                                                                           |
+| 属性         | 类型                             | 描述                                                                           |
 | ------------ | -------------------------------- | ------------------------------------------------------------------------------------- |
 | `popoverId`  | `string`                         | 要显隐的内容元素 id；缺省回退到 `Tooltip` context                                                   |
 | `anchorName` | `string`                         | 设置在触发元素上的锚点名称（渲染为 `data-anchor-name` 属性），与内容的 `anchorName` 匹配；缺省回退到 `Tooltip` context |
@@ -57,7 +57,7 @@ description: 基于原生 Popover API 与内置 JS 定位引擎构建的提示�
 
 由内置 JS 定位引擎定位——机制见[浮动定位](/zh/docs/utils/use-floating-panel)。
 
-| Prop         | Type                          | Description                                                            |
+| 属性         | 类型                          | 描述                                                            |
 | ------------ | ----------------------------- | ---------------------------------------------------------------------- |
 | `id`         | `string`                      | 供触发元素 `popoverId` 引用的元素 id；缺省回退到 `Tooltip` context                     |
 | `anchorName` | `string`                      | 触发元素的锚点名称（其 `data-anchor-name` 属性），供内置 JS 定位匹配；缺省回退到 `Tooltip` context |
@@ -69,16 +69,16 @@ description: 基于原生 Popover API 与内置 JS 定位引擎构建的提示�
 
 ## 键盘交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `Tab` | 聚焦触发器时显示提示框 |
-| Focus out | 焦点离开触发器时隐藏 |
+| 焦点移出 | 焦点离开触发器时隐藏 |
 
 没有 `Escape` 处理——焦点离开触发器或指针移开时提示框隐藏。
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
 | `[data-anchor-name]` | 位于触发按钮上——解析后的 `anchorName`；未设置时不存在 |
 | `[data-float-anchor]` | 位于内容上——同一个锚点名称，定位引擎据此查找触发元素 |

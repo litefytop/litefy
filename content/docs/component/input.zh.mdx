@@ -15,23 +15,11 @@ description: 支持前后置插槽和验证状态的输入框组件
   name="input-basic"
 />
 
-### 标签布局
+### 字段
 
-`labelLayout` 决定标签位置：`vertical`（默认）标签在上、输入框在下；传入 `labelLayout` 即进入字段模式，校验与描述文案同样可用。
+传入 `label` / `description` / `validate` 任一即组装字段：标签悬浮在输入框内左上角，聚焦或已有内容时缩小上浮，带前置插槽时自动右移让位。
 
-<ComponentPreview name="input-vertical" />
-
-### 水平标签
-
-`horizontal` 标签在左、与输入框同一行并垂直居中，适合表格筛选等紧凑场景。
-
-<ComponentPreview name="input-horizontal" />
-
-### 浮动标签
-
-`cell` 内联浮动标签——标签悬浮在输入框内部，聚焦或已填内容时缩小上浮至顶部，带前置插槽时标签自动右移让位。
-
-<ComponentPreview name="input-cell" />
+<ComponentPreview name="input-field" />
 
 ### 禁用
 
@@ -53,17 +41,17 @@ description: 支持前后置插槽和验证状态的输入框组件
 
 带有插槽和验证支持的输入框组件。
 
-| Prop              | Type                                                                                            | Description                                            |
+| 属性              | 类型                                                                                            | 描述                                            |
 | ----------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
 | `type`            | `'text' \| 'email' \| 'url' \| 'tel' \| 'search'`                                               | 输入类型；白名单刻意不含 password——密码输入用 Password（带显隐开关），一次性验证码用 InputOtp |
 | `leading`         | `ReactNode`                                                                                     | 前置插槽内容（如图标）                                            |
 | `trailing`        | `ReactNode`                                                                                     | 后置插槽内容（如按钮、图标）                                         |
 | `invalid`         | `boolean`                                                                                       | 输入框是否处于无效状态                                            |
-| `label`           | `React.ReactNode`                                                                               | 字段标签，渲染于输入框上方，`htmlFor` 指向输入框                          |
-| `labelLayout`     | `'cell' \| 'vertical' \| 'horizontal'`                                                          | 标签布局；`vertical` 标签在上（默认），`horizontal` 标签在左同一行，`cell` 内联浮动标签；默认 `'vertical'` |
+| `label`           | `React.ReactNode`                                                                               | 浮动标签，渲染在输入框内左上角，聚焦或已有内容时上浮；同时作为输入框的可访问名称 |
 | `description`     | `React.ReactNode`                                                                               | 渲染于输入框下方的辅助文字，校验失败时被错误信息替代                             |
 | `validate`        | `(value: string) => FieldValidateResult`                                                        | 校验函数；字符串为错误文案、`false` 标红无文案、`null`/`true` 通过；传入即进入字段模式 |
 | `validateTrigger` | `'submit' \| 'change' \| 'blur'`                                                                | 校验时机；提交时全字段统一门禁，已有错误时变更即重验，默认 `'submit'`               |
+| `fieldClassNames` | `FieldClassNames` | 字段机制各槽位（标签、描述、校验提示）的类名 |
 | `className`       | `string`                                                                                        | 字段外壳自定义类名；默认 `w-full min-w-0 max-w-[20rem]`（最大 20rem）        |
 | `style`           | `React.CSSProperties`                                                                           | 字段外壳内联样式                                                           |
 | `classNames`      | `{ group?: string; leading?: string; trailing?: string; root?: string }`                        | 组合外壳（`group`）、前后置插槽与内部输入框（`root`）的自定义类名                |
@@ -109,7 +97,7 @@ description: 支持前后置插槽和验证状态的输入框组件
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
 | `[data-invalid]` | 位于外壳上——字段无效时存在 |
 

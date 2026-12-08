@@ -9,4 +9,4 @@
 7. 浮动标签（字段形态，`label !== undefined` 且非 inline）：`fieldClassNames.label` 叠 `fieldFloatingLabelClasses`（skins/form.md 共享串）；inline 形态 `fieldClassNames` 用裸 `fieldChromeClasses`——标签位不存在。
 8. 共用零件：聚焦提示卡——壳 `absolute -top-7 right-0 z-10`，整条默认隐藏、仅细指针且非窄屏（`pointer-fine:min-sm`）恢复 `flex`，随输入 `peer-focus-visible` opacity 显形（kbd.md 提示性键帽车道）；壳内两枚 `<kbd>` 键帽（`↑` `↓`）经 `hintKey` 槽接共享 `kbd` 类；禁用输入不可聚焦，提示壳不再分禁用变体。
 9. 专属令牌：无。
-- 组合导出 `numberFieldSkinProps({ disabled, cell })`：`cell` 参数语义为 inline 步进器（与骨架 `variant === "inline"` 对应）——给 Filter 一类内嵌 NumberField 的组合皮肤整包注入壳串、槽位串与 Field 框（`NumberField` 皮肤本体也经它取串）。
+- 组合导出 `numberFieldSkinProps({ disabled, cell })`：`cell` 参数语义为 inline 步进器（与骨架 `variant === "inline"` 对应）——给内嵌 NumberField 的组合皮肤整包注入壳串、槽位串与 Field 框（`NumberField` 皮肤本体也经它取串）。

@@ -47,7 +47,7 @@ options 驱动的容器组件，管理活动值并以参数形式向 `TabsList`�
 
 所有宽度同一形态：标签放不下时横向拖动，左右箭头提示可拖——适配只改大小，不改布局。
 
-| Prop             | Type                                                            | Description                                         |
+| 属性             | 类型                                                            | 描述                                         |
 | ---------------- | --------------------------------------------------------------- | --------------------------------------------------- |
 | `options`        | `TabsOptionConfig[]`                                            | 标签定义                                                |
 | `variant`        | `'line' \| 'primary'`                                           | 触发器样式，默认 `'line'`：未选中项 hover 文字与下横线转 `primary-hover`、选中项 `primary` 文字加横线；`primary` 选中项铺 `primary` 对，未选中项 hover 吃 `hover` 底色档 |
@@ -65,7 +65,7 @@ options 驱动的容器组件，管理活动值并以参数形式向 `TabsList`�
 
 #### TabsOptionConfig
 
-| Property | Type | Description |
+| 属性 | 类型 | 描述 |
 |----------|------|-------------|
 | `value` | `string` | 标签的唯一标识符 |
 | `label` | `React.ReactNode` | 标签触发器的内容 |
@@ -86,7 +86,7 @@ options 驱动的容器组件，管理活动值并以参数形式向 `TabsList`�
 
 垂直方向的容器自身就是 tablist，沿自己的轴滚动。
 
-| Prop          | Type                          | Description                                       |
+| 属性          | 类型                          | 描述                                       |
 | ------------- | ----------------------------- | ------------------------------------------------- |
 | `orientation` | `'horizontal' \| 'vertical'`  | 布局方向，默认 `'horizontal'`                            |
 | `activeValue` | `string`                      | 当前活动值；变化时将活动触发器滚动到可视区域                            |
@@ -94,12 +94,13 @@ options 驱动的容器组件，管理活动值并以参数形式向 `TabsList`�
 | `nextLabel`   | `string`                      | 本组件自带的右滚动按钮的可访问名称，默认 `'Scroll tabs right'`        |
 | `className`   | `string`                      | 自定义 CSS 类                                         |
 | `...props`    | `React.ComponentProps<"div">` | 支持所有原生 div 属性（除 `className` 外）；`ref` 落在真正滚动的那个元素上 |
+| `classNames` | `{ scroller?; scroll? }` | 标签滚动容器与两侧滚动按钮的类名槽位 |
 
 #### TabsTrigger
 
 单个标签按钮。激活状态与回调完全通过参数传入。
 
-| Prop            | Type                             | Description                                       |
+| 属性            | 类型                             | 描述                                       |
 | --------------- | -------------------------------- | ------------------------------------------------- |
 | `value`         | `string`                         | 标签的唯一标识符                                          |
 | `active`        | `boolean`                        | 是否激活，驱动 `data-state` 和 `aria-selected`，默认 `false` |
@@ -113,7 +114,7 @@ options 驱动的容器组件，管理活动值并以参数形式向 `TabsList`�
 
 `active` 为 true 时渲染的面板，否则返回 `null`。配合 `React.lazy()` 包裹内容，可在标签被激活前延迟加载。
 
-| Prop            | Type                          | Description                           |
+| 属性            | 类型                          | 描述                           |
 | --------------- | ----------------------------- | ------------------------------------- |
 | `value`         | `string`                      | 唯一标识符，用于派生面板 id 和 `aria-labelledby`   |
 | `active`        | `boolean`                     | 面板是否可见，默认 `false`                     |
@@ -124,7 +125,7 @@ options 驱动的容器组件，管理活动值并以参数形式向 `TabsList`�
 
 ## 键盘交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `ArrowRight` | 聚焦下一个可用标签页，越过末尾后回绕（水平方向） |
 | `ArrowLeft` | 聚焦上一个可用标签页，越过开头后回绕（水平方向） |
@@ -137,7 +138,7 @@ options 驱动的容器组件，管理活动值并以参数形式向 `TabsList`�
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
 | `[data-state]` | 位于每个触发器与面板上——取值 `"active"` 或 `"inactive"` |
 | `[data-overflow]` | 位于列表上——标签超出所得盒子时（垂直方向为超出高度）取值 `"true"`，驱动左右滚动按钮的显隐 |

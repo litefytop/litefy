@@ -37,30 +37,31 @@ Chart 依赖 `chart-legend`、`useChartPalette` hook、`chart-kit`/`chart-paint`
 
 ### ChartProps
 
-| 属性              | 类型                                     | 说明                                                          |
-| --------------- | -------------------------------------- | ----------------------------------------------------------- |
-| data            | ChartData（`[number[], ...number[][]]`） | 对齐的图表数据，第一个数组为 x 值                                          |
-| series          | ChartSeriesConfig[]                    | 数据系列配置，顺序与 data 的 y 数组一一对应                                  |
-| height          | number                                 | 图表高度（像素），宽度始终随容器自适应，默认 240                                  |
-| time            | boolean                                | x 轴是否为时间刻度；为 false 时按普通数值处理，默认 true                         |
-| label           | string                                 | 图表的无障碍名称，落到 canvas 的 `role="img"` + `aria-label`；缺省取各系列 `label` 以 `, ` 连接，全空回退 `"Chart"` |
-| disableToolbar  | boolean                                | 隐藏画布上方的工具栏（放大 / 缩小 / 平移 / 还原四个图标按钮），默认 false 显示 |
-| framed          | boolean                                | 根元素套卡面（accent 背景色 + 边框 + 阴影 + 内边距），在页面画布上托起图表；嵌入已有卡片容器时关闭避免双层卡面，默认 false                             |
-| legendPlacement | "top" \| "bottom"                      | 图例位置：画布下方（默认）或上方，默认 "bottom"                                |
-| className       | string                                 | 追加到根元素的类名；默认 `w-full min-w-0`                                                   |
-| onReady         | () => void                             | 首次渲染完成后回调一次                                                 |
+| 属性 | 类型 | 描述 |
+| --- | --- | --- |
+| `data` | `ChartData`（`[number[], ...number[][]]`） | 对齐的图表数据，第一个数组为 x 值 |
+| `series` | `ChartSeriesConfig[]` | 数据系列配置，顺序与 `data` 的 y 数组一一对应 |
+| `height` | `number` | 图表高度（像素），宽度始终随容器自适应，默认 240 |
+| `time` | `boolean` | x 轴是否为时间刻度；为 false 时按普通数值处理，默认 true |
+| `label` | `string` | 图表的无障碍名称，落到 canvas 的 `role="img"` + `aria-label`；缺省取各系列 `label` 以 `, ` 连接，全空回退 `"Chart"` |
+| `disableToolbar` | `boolean` | 隐藏画布上方的工具栏（放大 / 缩小 / 平移 / 还原四个图标按钮），默认 false 显示 |
+| `framed` | `boolean` | 根元素套卡面（accent 背景色 + 边框 + 阴影 + 内边距），在页面画布上托起图表；嵌入已有卡片容器时关闭避免双层卡面，默认 false |
+| `legendPlacement` | `"top" \| "bottom"` | 图例位置：画布下方（默认）或上方，默认 `"bottom"` |
+| `className` | `string` | 追加到根元素的类名；默认 `w-full min-w-0` |
+| `classNames` | `ChartClassNames` | 内部槽位的类名：`legend`、`toolbar`、`toolbarButton`、`body`、`canvasWrap`、`canvas`、`tooltip`、`tooltipHeader`、`tooltipRow`、`tooltipSwatch`、`tooltipValue` |
+| `onReady` | `() => void` | 首次渲染完成后回调一次 |
 
 ### ChartSeriesConfig
 
-| 属性     | 类型                          | 说明                                     |
-| ------ | --------------------------- | -------------------------------------- |
-| label  | string                      | 系列名称，显示在图例与悬浮提示中                       |
-| type   | `"line" \| "area" \| "bar"` | 系列的绘制方式，默认 `"line"`                    |
-| stroke | string                      | 线条颜色，任意合法 CSS 颜色，默认 色板自动取色             |
-| width  | number                      | 线宽（像素），仅折线/面积生效，默认 1.5                 |
-| fill   | string \| boolean           | 面积填充；true 时取线条色并加 18% 透明度，传字符串则为自定义填充色 |
-| value  | (v: number) => string       | 悬浮提示中的数值格式化函数                          |
-| show   | boolean                     | 初始是否显示该系列，默认 true                      |
+| 属性 | 类型 | 描述 |
+| --- | --- | --- |
+| `label` | `string` | 系列名称，显示在图例与悬浮提示中 |
+| `type` | `"line" \| "area" \| "bar"` | 系列的绘制方式，默认 `"line"` |
+| `stroke` | `string` | 线条颜色，任意合法 CSS 颜色，默认按色板自动取色 |
+| `width` | `number` | 线宽（像素），仅折线与面积生效，默认 1.5 |
+| `fill` | `string \| boolean` | 面积填充；true 时取线条色并加 18% 透明度，传字符串则为自定义填充色 |
+| `value` | `(v: number) => string` | 悬浮提示中的数值格式化函数 |
+| `show` | `boolean` | 初始是否显示该系列，默认 true |
 
 ## 指针交互
 
@@ -74,7 +75,7 @@ zoom 模式下拖拽框选缩放、双击（触屏双击 tap）还原——均�
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
 | `[data-hidden]` | 位于每个图例项按钮上——该系列被切换为隐藏时存在 |
 | `[data-shape]` | 位于每个图例色块上——取值 `"line"` 或 `"square"`，镜像 `ChartLegend` 的 `swatch` 属性 |

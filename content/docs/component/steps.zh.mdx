@@ -81,6 +81,8 @@ description: 受控步骤条，区分已完成、当前与未到达状态，已�
 | `description` | `React.ReactNode`                                                                     | 可选的次级文本                                    |
 | `children`    | `React.ReactNode`                                                                     | 步骤体内容，渲染在 body 槽位                          |
 | `clickable`   | `boolean`                                                                             | 标记按钮是否可用                                   |
+| `orientation` | `StepsOrientation` | 该项的方向，覆盖组级 `orientation` |
+| `connector` | `boolean` | 是否渲染与本项相连的连接线，默认 `true` |
 | `onSelect`    | `(index: number) => void`                                                             | 点击标记时触发                                    |
 | `className`   | `string`                                                                              | 自定义类名，应用于步骤项                               |
 | `classNames`  | `{ item?; marker?: SlotClassName; rail?; connector?; texts?; title?: SlotClassName; description?; body? }` | `marker` / `title` 接收 `({ disabled }) => string`；其余槽为固定类名 |
@@ -89,14 +91,14 @@ description: 受控步骤条，区分已完成、当前与未到达状态，已�
 
 ## 键盘交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `Tab` | 依次到达可点击步骤的标记按钮与标题按钮；禁用的标记与纯文本标题不进入 Tab 序——原生行为 |
 | `Enter` / `Space` | 激活聚焦的标记或标题按钮，触发 `onSelect`——原生按钮激活，骨架自身不处理按键 |
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
 | `[data-state]` | 位于标记、步骤项、连接线与标题上——取值 `"completed"`、`"current"` 或 `"upcoming"` |
 | `[data-clickable]` | 位于标记与标题上——`clickable` 时存在 |

@@ -35,14 +35,14 @@ function Picker({ open }: { open: boolean }) {
 
 #### 选项
 
-| 属性       | 类型                                   | 说明                                     |
+| 属性       | 类型                                   | 描述                                     |
 | :--------- | :------------------------------------- | :---------------------------------------- |
 | `open`     | `boolean`                              | Picker 面板是否打开                       |
 | `panelRef` | `React.RefObject<HTMLElement \| null>` | 面板元素的 ref（即 Picker 的 `panelRef`）    |
 
 #### 返回值
 
-| 成员            | 类型                                                 | 说明                                                |
+| 成员            | 类型                                                 | 描述                                                |
 | :-------------- | :---------------------------------------------------- | :------------------------------------------------------ |
 | `handleKeyDown` | `(e: React.KeyboardEvent<HTMLInputElement>) => void`  | 接到 Picker 的 `onKeyDown` 上；`ArrowDown` → 第一个元素，`ArrowUp` → 最后一个；面板内无可聚焦元素时回落到面板本身 |
 

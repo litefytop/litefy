@@ -25,7 +25,7 @@ description: 支持加载状态、加载占位与错误处理的图片组件
 
 预加载管理的图片组件；外观经由 `classNames` 送达，由所加载方案的皮肤填写（同一批字符串也导出为 `imagePartClasses`）。
 
-| Prop          | Type                                            | Description                                                              |
+| 属性          | 类型                                            | 描述                                                              |
 | ------------- | ----------------------------------------------- | ------------------------------------------------------------------------ |
 | `src`         | `string`                                        | 图片源 URL                                                                  |
 | `alt`         | `string`                                        | 图片的替代文本                                                                  |
@@ -46,7 +46,7 @@ description: 支持加载状态、加载占位与错误处理的图片组件
 
 外层容器；如何裁切与定位完全取决于它的 `className`——复合组件从 `classNames.root` 供给它，方案皮肤把同一批字符串导出为 `imagePartClasses`。
 
-| Prop        | Type                          | Description            |
+| 属性        | 类型                          | 描述            |
 | ----------- | ----------------------------- | ---------------------- |
 | `className` | `string`                      | 自定义类名                  |
 | `...props`  | `React.ComponentProps<"div">` | 支持全部 div 原生属性          |
@@ -57,7 +57,7 @@ description: 支持加载状态、加载占位与错误处理的图片组件
 
 尺寸与填充方式由 `className` 决定（复合组件供给 `classNames.view`）。
 
-| Prop        | Type                          | Description            |
+| 属性        | 类型                          | 描述            |
 | ----------- | ----------------------------- | ---------------------- |
 | `className` | `string`                      | 自定义类名                  |
 | `...props`  | `React.ComponentProps<"img">` | 支持全部 img 原生属性          |
@@ -68,7 +68,7 @@ description: 支持加载状态、加载占位与错误处理的图片组件
 
 尺寸与填充方式由 `className` 决定（复合组件供给 `classNames.preview`）。
 
-| Prop        | Type                          | Description            |
+| 属性        | 类型                          | 描述            |
 | ----------- | ----------------------------- | ---------------------- |
 | `className` | `string`                      | 自定义类名                  |
 | `src`       | `string`                      | 低清预览图 URL              |

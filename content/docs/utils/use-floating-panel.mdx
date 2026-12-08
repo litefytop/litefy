@@ -51,14 +51,14 @@ The anchor is the element whose `data-anchor-name` equals the panel's `data-floa
 
 Component pages list only the values they each emit; this section is the source of truth for the mechanism.
 
-| Attribute | Default | Behaviour |
-| :-------- | :------ | :-------- |
-| `data-float-anchor` | - | The anchor element's `data-anchor-name`; absent, or no element carries that name → the panel is never positioned |
-| `data-float-x` + `data-float-y` | - | Both present → point anchor: a zero-size rect at that viewport point, taking precedence over `data-float-anchor` |
-| `data-float-gap` | `4` | Pixels between the anchor edge and the panel edge |
-| `data-float-side` | `bottom` | `top` / `bottom` / `left` / `right`; any other value falls back to `bottom` |
-| `data-float-align` | `center` | `start` / `center` / `end` on the cross axis; any other value falls back to `center` |
-| `data-float-match-width` | - | `"true"` → the anchor's width is written to the panel's inline `width` |
+| Attribute | Description |
+| :-------- | :-------- |
+| `data-float-anchor` | The anchor element's `data-anchor-name`; absent, or no element carries that name → the panel is never positioned |
+| `data-float-x` + `data-float-y` | Both present → point anchor: a zero-size rect at that viewport point, taking precedence over `data-float-anchor` |
+| `data-float-gap` | Pixels between the anchor edge and the panel edge, defaults to `4` |
+| `data-float-side` | `top` / `bottom` / `left` / `right`, defaults to `bottom`; any other value falls back to `bottom` |
+| `data-float-align` | `start` / `center` / `end` on the cross axis, defaults to `center`; any other value falls back to `center` |
+| `data-float-match-width` | `"true"` → the anchor's width is written to the panel's inline `width` |
 
 Placement runs in the order below and writes only the panel's own inline style:
 

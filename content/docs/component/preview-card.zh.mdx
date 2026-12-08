@@ -32,17 +32,18 @@ description: 由 Card、Image 和 Tooltip 组合而成的预览组件 —— 可
 | `size`       | `"sm" \| "md" \| "lg" \| "xl"`         | 行内卡片最大宽度依次为 20、24、28、32rem，默认 `"md"`；浮动卡片最大宽度为 20rem 与视口宽度减 1rem 的较小值 |
 | `className`   | `string`                                     | 卡片根节点自定义类名；`data-[floating=true]:max-w-*` 可覆盖浮动卡片默认上限          |
 | `classNames`  | `{ root? / image? / body? / title? / description? }` | `root` 控制卡片根节点，与 `className` 合并；其余为子区域自定义类名         |
+| `styles` | `{ image?; body?; title?; description? }` | 图片、内容体、标题与描述的内联样式 |
 
 ## 键盘交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `Tab` | 焦点移入触发链接时显示卡片 |
-| Focus out | 焦点离开触发链接时隐藏卡片 |
+| 焦点移出 | 焦点离开触发链接时隐藏卡片 |
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
 | `[data-floating]` | 位于卡片——仅在传入 `trigger`（浮动模式）时存在 |
 

@@ -70,6 +70,9 @@ Extends all `Collapse` props except `children`, `open`, `onOpenChange`, and `ite
 | `icon`     | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | Expand/collapse icon; accepts a function receiving the open state, defaults to `ChevronDown` |
 | `disabled` | `boolean`                                                 | Prevents toggling for this item and preserves its current expanded state; also applies when the entire group is disabled |
 | `direction` | `"down" \| "up"`                                          | Expand direction of this item, overrides the group-level `direction`                        |
+| `defaultOpen` | `boolean` | Initial expanded state (uncontrolled); the controlled `open` is owned by the group |
+| `classNames` | `{ trigger?; icon?; panel?; body? }` | Class name slots for the trigger, icon, panel and body |
+| `styles` | `{ trigger?; icon?; panel?; body? }` | Inline styles for the same four slots |
 
 ## Keyboard Interactions
 

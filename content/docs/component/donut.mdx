@@ -42,6 +42,7 @@ Formats the readout as dollar amounts via `valueFormatter`; the default is plain
 | `gap` | `number` | Angular gap between slices (degrees), defaults to `2` |
 | `valueFormatter` | `(value: number) => string` | Number formatting for the readout, defaults to `toLocaleString` |
 | `showLegend` | `boolean` | Whether to render the clickable legend above the chart, defaults to `true` |
+| `ariaLabel` | `string` | `aria-label` of the chart root; when omitted the SVG is marked `role="presentation"` |
 | `className` | `string` | Class names appended to the root element; defaults to `w-full min-w-0` |
 | `classNames` | `DonutClassNames` | Slot overrides: `root` / `svg` / `segment` / `legend` |
 | `styles` | `DonutStyles` | Inline styles matching the `classNames` slots |

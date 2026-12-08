@@ -15,25 +15,9 @@ description: A select built on the native popover API and a listbox panel — su
   name="select-basic"
 />
 
-### Vertical label
+### Label
 
-`labelLayout="vertical"` places the label above the trigger — just pass `label`, rendered by the field mechanism.
-
-<ComponentPreview name="select-vertical" />
-
-### Horizontal label
-
-`labelLayout="horizontal"` places the label on the same row, left of the trigger; without an explicit layout it follows the [Form](/en/docs/component/form) container, and standalone usage defaults to `vertical`. Choosing: `horizontal` fits width-plenty, height-tight layouts; `vertical` fits width-tight, height-plenty ones; `cell` (label inside the trigger, see Variants) is more compact than vertical — use it for many fields when scrolling is unwanted.
-
-<ComponentPreview name="select-horizontal" />
-
-### Variants
-
-`data-variant="cell"` switches to the settings-row form — the trigger is the same width as `default`, with the label at the left start and the selected value and chevron grouped at the right; the whole row is the click target.
-
-<ComponentPreview
-  name="select-variants"
-/>
+`label` renders at the start of the trigger and floats up as small text while the panel is open or a selection exists; `description` / `validate` share the same field mechanism, and any of the three assembles a field.
 
 ### Disabled
 
@@ -64,13 +48,13 @@ Writing `tabIndex={-1}` on the trigger takes it out of tab order while its own l
 | `open`             | `boolean`                                                               | Controls the panel from outside — for a popup you trigger somewhere else, such as a joined field's `Ctrl` + `↓`                                                                                                                                                                                                                                                          |
 | `onOpenChange`     | `(open: boolean) => void`                                               | Fired on every open and close, including pick, `Escape` and outside clicks                                                                                                                                                                                                                                                                                               |
 | `placeholder`      | `string`                                                                | Placeholder text shown when no option is selected                                                                                                                                                                                                                                                                                                                        |
-| `label`            | `React.ReactNode`                                                       | Label placed at the start of the trigger (the leading row text in the `cell` layout); it becomes part of the trigger content's accessible name; with `labelLayout` set to `vertical` / `horizontal` it is rendered as an external label by the field mechanism                                                                                                            |
-| `labelLayout`      | `'cell' \| 'vertical' \| 'horizontal'`                                  | Label layout: `vertical` above (default), `horizontal` to the left, `cell` inside the trigger (more compact); when omitted it follows the [Form](/en/docs/component/form) container's `labelLayout`                                                                                                                                                                  |
+| `label`            | `React.ReactNode`                                                       | Floating label rendered at the start of the trigger, rising while the panel is open or a selection exists; part of the trigger content's accessible name                                                                                                                                                  |
 | `description`      | `React.ReactNode`                                                       | Helper text rendered below the trigger; replaced by the error message when validation fails                                                                                                                                                                                                                                                                              |
 | `validate`         | `(value: string) => FieldValidateResult`                                | Validation function; providing it enables field mode, gates submission and revalidates on change when an error already exists                                                                                                                                                                                                                                            |
 | `validateTrigger`  | `'submit' \| 'change' \| 'blur'`                                        | Validation timing, defaults to `'submit'`                                                                                                                                                                                                                                                                                                                                |
+| `fieldClassNames` | `FieldClassNames` | Class name slots of the field mechanism (label, description, validation hint) |
+| `chevronNode` | `React.ReactNode` | Replaces the chevron icon at the end of the trigger |
 | `name`             | `string`                                                                | Renders a hidden input with this name so the value participates in native form submission; dispatches `change` on the hidden field when the value changes so the field mechanism can revalidate                                                                                                                                                             |
-| `data-variant`     | `'default' \| 'cell'`                                                   | Visual variant; `cell` is the settings-row form, defaulting to `'default'`                                                                                                                                                                                                                                                                                               |
 | `disabled`         | `boolean`                                                               | Natively disables the trigger and forcibly closes the panel, defaults to `false`                                                                                                                                                                                                                                                                                         |
 | `className`        | `string`                                                                | Custom class name for the trigger; defaults to `w-full min-w-0 max-w-[20rem]` (maximum width 20rem)                                                                                                                                                                                                                                                                      |
 | `style`            | `React.CSSProperties`                                                   | Inline styles applied to the trigger                                                                                                                                                                                                                                                                                                                                     |

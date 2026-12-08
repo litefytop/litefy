@@ -15,17 +15,11 @@ Compose a form from `Form` + `FormSubmit`; field controls plug in directly with 
   name="form-basic"
 />
 
-### Vertical labels
+### Field
 
-`labelLayout="vertical"` places the label above the control — it is also the container default, so every control without an explicit layout follows the container. Set it once and Input / Select / MultiSelect and any other control that assembles the field mechanism follow uniformly.
+A field control with `label` / `description` / `validate` assembles its own field, with the label floating inside the control's top-left corner; `Form` only owns the grid layout and the submit gate, never the label position.
 
-<ComponentPreview name="form-vertical" />
-
-### Horizontal labels
-
-`labelLayout="horizontal"` places the label to the left of the control on the same row; set it once and every control follows. A control's explicit `labelLayout` wins over the container, and `cell` inline forms (floating label, label inside the trigger) are declared by the control itself, never from the container.
-
-<ComponentPreview name="form-horizontal" />
+<ComponentPreview name="form-fields" />
 
 ### Multiple columns
 
@@ -35,7 +29,7 @@ Compose a form from `Form` + `FormSubmit`; field controls plug in directly with 
 
 ### Width
 
-Field controls and buttons carry a built-in 20rem maximum width (the field lane), and the field row inside a Form is capped at the same value: in the vertical layout the field row, the controls and the button align at equal width; in the horizontal layout the label and the control share one 20rem row. The `<form>` element itself is `w-full` with no cap (the structural lane) — width is decided by the field grid's column tracks, which match the field lane (20rem) and center within the form.
+Field controls and buttons carry a built-in 20rem maximum width (the field lane), and the field row inside a Form is capped at the same value, so the field row, the controls and the button align at equal width. The `<form>` element itself is `w-full` with no cap (the structural lane) — width is decided by the field grid's column tracks, which match the field lane (20rem) and center within the form.
 
 ## API Reference
 
@@ -52,8 +46,7 @@ The root form component built on top of the native `<form>` element.
 | `header`    | `React.ReactNode`                          | Header slot rendered above the field grid (title / description content)                               |
 | `footer`    | `React.ReactNode`                          | Footer slot rendered below the field grid (submit button and other actions) — buttons stay out of the grid so columns never squeeze them |
 | `columns`   | `number`                                   | Number of field-grid columns, defaults to `1`; each column matches the field lane (20rem) and shrinks in narrower containers |
-| `classNames` | `{ header?; body?; footer? }`              | Custom class names for the three structural slots, merged with the skin defaults (tailwind-merge resolves conflicts) |                                                       |
-| `labelLayout` | `"vertical" \| "horizontal"`                 | Container-level label layout distributed via context to controls that assemble the field mechanism; a control's explicit `labelLayout` wins over the container value, which defaults to `vertical` when not set. `cell` never comes from the container — it is a control-declared inline form (e.g. floating label, label inside the trigger) |
+| `classNames` | `{ header?; body?; footer? }`              | Custom class names for the three structural slots, merged with the skin defaults (tailwind-merge resolves conflicts) |
 | `className`  | `string`                                         | Custom class for the root form; defaults to `w-full min-w-0`                                                                   |
 | `style`      | `React.CSSProperties`                             | Inline styles for the root form                                                                                             |
 | `onSubmit`  | `(values: FormValues) => Promise<boolean>` | Async submit handler. Receives the preprocessed values, multi-value fields as arrays. Return `true` for success and to trigger `autoReset`; returning `false` or throwing keeps the current input values |

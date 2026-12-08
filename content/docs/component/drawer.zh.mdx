@@ -58,7 +58,7 @@ description: 支持多种位置选项的滑入面板组件
 
 dialog 元素，渲染为无内置样式与行为的原生 `dialog`。
 
-| Prop        | Type                             | Description                                  |
+| 属性        | 类型                             | 描述                                  |
 | ----------- | -------------------------------- | -------------------------------------------- |
 | `className` | `string`                         | 自定义类名，作用于原生 dialog 元素                        |
 | `...props`  | `React.ComponentProps<"dialog">` | 支持全部 dialog 原生属性（除 `className`）              |
@@ -69,7 +69,7 @@ dialog 元素，渲染为无内置样式与行为的原生 `dialog`。
 
 定位、尺寸档位与 min/max 钳制及滑动过渡均来自所加载方案皮肤的 `classNames.wrapper` 工具类串。
 
-| Prop           | Type                                     | Description                             |
+| 属性           | 类型                                     | 描述                             |
 | -------------- | ---------------------------------------- | --------------------------------------- |
 | `placement`    | `'left' \| 'right' \| 'top' \| 'bottom'` | 抽屉的位置，渲染为 `data-placement`              |
 | `size`         | `'sm' \| 'md' \| 'lg'`                   | 尺寸档位，渲染为 `data-size`，默认 `"md"`          |
@@ -80,7 +80,7 @@ dialog 元素，渲染为无内置样式与行为的原生 `dialog`。
 
 拖拽把手条（细条 + 握点指示），供原子组装时配 `useDrag` 自定义拖拽语义；成品 Drawer 在 `drag` 传入时渲染内置把手。
 
-| Prop           | Type                          | Description                              |
+| 属性           | 类型                          | 描述                              |
 | -------------- | ----------------------------- | ---------------------------------------- |
 | `className`    | `string`                      | 自定义类名                                    |
 | `...props`     | `React.ComponentProps<"div">` | 支持全部 div 原生属性（除 `className`）             |
@@ -89,7 +89,7 @@ dialog 元素，渲染为无内置样式与行为的原生 `dialog`。
 
 内容面板容器，纯内置滚动列（`overflow-auto`），不设内边距，间距由内容自行管理。
 
-| Prop           | Type                          | Description                             |
+| 属性           | 类型                          | 描述                             |
 | -------------- | ----------------------------- | --------------------------------------- |
 | `className`    | `string`                      | 自定义类名                                   |
 | `children`     | `React.ReactNode`             | 面板内容                                    |
@@ -97,14 +97,14 @@ dialog 元素，渲染为无内置样式与行为的原生 `dialog`。
 
 ## 键盘交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `Tab` / `Shift + Tab` | 在抽屉内移动焦点；打开期间焦点被圈定在抽屉内部 |
 | `Escape` | 关闭抽屉 |
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
 | `[data-placement]` | 位于抽屉面板——取值 `"left"`、`"right"`、`"top"` 或 `"bottom"`，与 `placement` 属性一致 |
 | `[data-size]` | 位于抽屉面板——取值 `"sm"`、`"md"` 或 `"lg"`，与 `size` 属性一致 |

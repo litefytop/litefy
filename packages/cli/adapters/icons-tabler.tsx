@@ -23,6 +23,7 @@ import {
   IconEye,
   IconEyeOff,
   IconGripVertical,
+  IconListDetails,
   IconHelp,
   IconInfoCircle,
   IconLoader2,
@@ -140,6 +141,7 @@ export const Copy = IconCopy;
 export const Eye = IconEye;
 export const EyeOff = IconEyeOff;
 export const GripVertical = IconGripVertical;
+export const ListFilter = IconListDetails;
 export const Loader2 = IconLoader2;
 export const Minus = IconMinus;
 export const MoreHorizontal = IconDots;
@@ -177,6 +179,7 @@ export type IconName =
   | "eye"
   | "eyeOff"
   | "gripVertical"
+  | "listFilter"
   | "loader"
   | "minus"
   | "moreHorizontal"
@@ -211,6 +214,7 @@ export const icons = {
   eye: Eye,
   eyeOff: EyeOff,
   gripVertical: GripVertical,
+  listFilter: ListFilter,
   loader: Loader2,
   minus: Minus,
   moreHorizontal: MoreHorizontal,
@@ -248,6 +252,7 @@ export const sourceNames: Record<keyof typeof icons, string> = {
   eye: "Eye",
   eyeOff: "EyeOff",
   gripVertical: "GripVertical",
+  listFilter: "ListDetails",
   loader: "Loader2",
   minus: "Minus",
   moreHorizontal: "Dots",

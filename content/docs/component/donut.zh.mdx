@@ -35,20 +35,21 @@ description: 零依赖 SVG 饼图/环形图，带中心读数，图例可点击�
 
 ### Donut
 
-| 属性               | 类型                          | 说明                                         |
+| 属性               | 类型                          | 描述                                         |
 | :--------------- | :-------------------------- | :----------------------------------------- |
 | `data`           | `DonutDatum[]`              | 扇形数据：`{ label, value, color? }`            |
 | `variant`        | `"pie" \| "donut"`          | `pie` 关闭中孔并将读数移到图表下方，默认 `"donut"`          |
 | `gap`            | `number`                    | 扇形之间的角度间隔（度），默认 `2`                        |
 | `valueFormatter` | `(value: number) => string` | 读数的数值格式化，默认 `toLocaleString`               |
 | `showLegend`     | `boolean`                   | 是否在图上方渲染可点击图例，默认 `true`                    |
+| `ariaLabel` | `string` | 图表根元素的 `aria-label`；省略时 SVG 标记为 `role="presentation"` |
 | `className`      | `string`                    | 追加到根元素的类名；默认 `w-full min-w-0`                                  |
 | `classNames`     | `DonutClassNames`           | 槽位覆盖：`root` / `svg` / `segment` / `legend` |
 | `styles`         | `DonutStyles`               | 与 `classNames` 槽位对应的内联样式                   |
 
 ## 键盘交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `Enter` / `Space` | 图例项上按下——切换对应扇区的可见性 |
 
@@ -56,6 +57,6 @@ description: 零依赖 SVG 饼图/环形图，带中心读数，图例可点击�
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
 | `[data-dimmed]` | 位于扇形路径上——悬停在其他扇区时存在 |

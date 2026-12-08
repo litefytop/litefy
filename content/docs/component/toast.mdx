@@ -56,6 +56,7 @@ Options accepted by every imperative method.
 | `duration` | `number` | Auto-dismiss delay in ms; `Infinity` disables auto-dismiss, defaults to `5000` |
 | `closable` | `boolean` | Renders a close button in the toast's top-right corner, defaults to `false` |
 | `onClose` | `(event: CloseEvent) => void` | Fired with `type: "auto" \| "manual"` when the close starts and with `type: "complete"` after removal completes |
+| `isExpanded` | `boolean` | Expanded state for long copy; pauses the auto-close timer while expanded, defaults to `false` |
 | `classNames` | `{ root?, surface?, icon?, content?, title?, description?, close? }` | `root` controls the individual toast card and defaults to `w-fit min-w-0`, with a maximum width of the smaller of 20rem and the viewport width minus 1rem; `surface` is the background layer |
 | `styles` | `{ surface?, icon?, content?, title?, description?, close? }` | Inline styles for each part of the toast card; there is no `root` slot, so use `classNames.root` for card width |
 

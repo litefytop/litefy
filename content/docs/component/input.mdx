@@ -15,23 +15,11 @@ An input with leading/trailing slots.
   name="input-basic"
 />
 
-### Label Layout
+### Field
 
-`labelLayout` decides where the label sits: `vertical` (default) puts the label above and the input below; passing `labelLayout` switches the input into field mode, where validation and description text also apply.
+Passing any of `label` / `description` / `validate` assembles a field: the label floats inside the input's top-left corner, shrinks and rises when focused or already filled, and shifts right automatically when a leading slot is present.
 
-<ComponentPreview name="input-vertical" />
-
-### Horizontal Label
-
-`horizontal` puts the label on the left, vertically centered on the same line as the input, fitting compact scenes like table filters.
-
-<ComponentPreview name="input-horizontal" />
-
-### Floating Label
-
-`cell` is an inline floating label — the label floats inside the input and shrinks and rises to the top when focused or already filled, and shifts right automatically to make room when a leading slot is present.
-
-<ComponentPreview name="input-cell" />
+<ComponentPreview name="input-field" />
 
 ### Disabled
 
@@ -59,11 +47,11 @@ The input component with slots and validation support.
 | `leading`         | `ReactNode`                                                                                     | Leading slot content (e.g., icons)                                                                                                                            |
 | `trailing`        | `ReactNode`                                                                                     | Trailing slot content (e.g., buttons, icons)                                                                                                                  |
 | `invalid`         | `boolean`                                                                                       | Whether the input is in an invalid state                                                                                                                      |
-| `label`           | `React.ReactNode`                                                                               | Field label rendered above the input; its `htmlFor` points at the input                                                                                       |
-| `labelLayout`     | `'cell' \| 'vertical' \| 'horizontal'`                                                          | Label layout; `vertical` puts the label above (default), `horizontal` puts the label on the left on the same line, `cell` is an inline floating label, defaults to `'vertical'` |
+| `label`           | `React.ReactNode`                                                                               | Floating label rendered inside the input's top-left corner, rising when focused or filled; it also serves as the input's accessible name                     |
 | `description`     | `React.ReactNode`                                                                               | Helper text rendered below the input; replaced by the error message when validation fails                                                                     |
 | `validate`        | `(value: string) => FieldValidateResult`                                                        | Validation function; a string is the error message, `false` marks invalid with no message, `null`/`true` passes; passing it switches the input into field mode |
 | `validateTrigger` | `'submit' \| 'change' \| 'blur'`                                                                | When validation runs; on submit all fields gate together, and a field with an existing error revalidates on change, defaults to `'submit'`                    |
+| `fieldClassNames` | `FieldClassNames` | Class name slots of the field mechanism (label, description, validation hint) |
 | `className`       | `string`                                                                                        | Custom class for the field shell; defaults to `w-full min-w-0 max-w-[20rem]` (20rem maximum)                                                                  |
 | `style`           | `React.CSSProperties`                                                                           | Inline style for the field shell                                                                                                                              |
 | `classNames`      | `{ group?: string; leading?: string; trailing?: string; root?: string }`                        | Custom class names for the group shell (`group`), the leading/trailing slots and the inner input (`root`)                                                     |

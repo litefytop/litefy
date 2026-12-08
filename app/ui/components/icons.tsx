@@ -84,6 +84,7 @@ export const CircleInfo = /* @__PURE__ */ createIcon("CircleInfo", [["circle",{"
 export const CircleHelp = /* @__PURE__ */ createIcon("CircleHelp", [["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3","key":"1u773s"}],["path",{"d":"M12 17h.01","key":"p32p05"}]]);
 export const Eye = /* @__PURE__ */ createIcon("Eye", [["path",{"d":"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0","key":"1nclc0"}],["circle",{"cx":"12","cy":"12","r":"3","key":"1v7zrd"}]]);
 export const EyeOff = /* @__PURE__ */ createIcon("EyeOff", [["path",{"d":"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49","key":"ct8e1f"}],["path",{"d":"M14.084 14.158a3 3 0 0 1-4.242-4.242","key":"151rxh"}],["path",{"d":"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143","key":"13bj9a"}],["path",{"d":"m2 2 20 20","key":"1ooewy"}]]);
+export const ListFilter = /* @__PURE__ */ createIcon("ListFilter", [["path",{"d":"M3 6h18","key":"1emj90"}],["path",{"d":"M7 12h10","key":"1oqrwu"}],["path",{"d":"M10 18h4","key":"1r25mb"}]]);
 export const Loader2 = /* @__PURE__ */ createIcon("Loader2", [["path",{"d":"M21 12a9 9 0 1 1-6.219-8.56","key":"13zald"}]]);
 export const Minus = /* @__PURE__ */ createIcon("Minus", [["path",{"d":"M5 12h14","key":"1ays0h"}]]);
 export const RotateCcw = /* @__PURE__ */ createIcon("RotateCcw", [["path",{"d":"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8","key":"1tq86m"}],["path",{"d":"M3 3v5h5","key":"1rr3ia"}]]);
@@ -101,7 +102,7 @@ export type IconName =
   | "arrowDown" | "arrowLeft" | "arrowRight" | "arrowUp" | "arrowUpDown"
   | "calendar" | "check" | "chevronDown" | "chevronLeft" | "chevronRight" | "chevronUp"
   | "chevronsLeft" | "chevronsRight" | "circleAlert" | "circleCheck" | "circleHelp" | "circleInfo" | "circleX" | "eye" | "eyeOff"
-  | "gripVertical" | "loader" | "minus" | "moreHorizontal" | "moveHorizontal" | "plus"
+  | "gripVertical" | "listFilter" | "loader" | "minus" | "moreHorizontal" | "moveHorizontal" | "plus"
   | "search" | "sparkle" | "triangleAlert" | "close"
   | "copy" | "rotateCcw" | "thumbsDown" | "thumbsUp";
 export const icons = {
@@ -126,6 +127,7 @@ export const icons = {
   eye: Eye,
   eyeOff: EyeOff,
   gripVertical: GripVertical,
+  listFilter: ListFilter,
   loader: Loader2,
   minus: Minus,
   moreHorizontal: MoreHorizontal,
@@ -163,6 +165,7 @@ export const sourceNames: Record<IconName, string> = {
   eye: "Eye",
   eyeOff: "EyeOff",
   gripVertical: "GripVertical",
+  listFilter: "ListFilter",
   loader: "Loader2",
   minus: "Minus",
   moreHorizontal: "MoreHorizontal",

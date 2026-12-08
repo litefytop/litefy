@@ -23,9 +23,9 @@ description: 自动滚动播放的横幅组件，无缝循环、悬停暂停、�
 
 数据驱动的跑马灯横幅。内容不足以铺满视口时，把差值均分为每个条目的尾随间距撑满视口宽，任意内容长度都无缝循环；`styles.item` 的 `marginRight` 可接管该间距。
 
-| Prop           | Type                                                                | Description                                                                              |
+| 属性           | 类型                                                                | 描述                                                                              |
 | :------------- | :------------------------------------------------------------------ | :--------------------------------------------------------------------------------------- |
-| `items`        | `BannerItem[]`                                                      | 滚动的内容；每项渲染在一个 `BannerItem` 内                                                             |
+| `items`        | `BannerEntry[]`                                                     | 滚动的内容；每项的 `content` 渲染进一个 `BannerItem`                                                        |
 | `speed`        | `number`                                                            | 循环一周（轨道位移 `-50%`）所需的秒数，默认 `30`                                                           |
 | `direction`    | `"left" \| "right"`                                                 | 滚动方向，默认 `left`                                                                           |
 | `pauseOnHover` | `boolean`                                                           | 指针悬停在横幅上时暂停动画，默认 `true`                                                                  |
@@ -39,14 +39,14 @@ description: 自动滚动播放的横幅组件，无缝循环、悬停暂停、�
 | `styles`       | `{ viewport?; track?; item?; close? }` —— 值均为 `React.CSSProperties` | 视口、轨道、条目与关闭钮的内联样式                                                                        |
 | `...props`     | `React.ComponentProps<"div">`                                       | 原生 div 属性透传到根元素（不含 `children`）；你自己的 `onMouseEnter` / `onMouseLeave` 会与悬停暂停组合             |
 
-#### BannerItem
+#### BannerEntry
 
-单个滚动条目。
+滚动条目的数据集，由 `items` 接收。
 
-| Field     | Type                 | Description   |
-| :-------- | :------------------- | :------------ |
-| `key`     | `string \| number`   | 可选 React key |
-| `content` | `React.ReactNode`    | 渲染的内容     |
+| 字段 | 类型 | 描述 |
+| --- | --- | --- |
+| `key` | `string \| number` | 可选 React key |
+| `content` | `React.ReactNode` | 渲染进 `BannerItem` 的内容 |
 
 ---
 
@@ -56,7 +56,7 @@ description: 自动滚动播放的横幅组件，无缝循环、悬停暂停、�
 
 裁剪容器。
 
-| Prop       | Type                          | Description       |
+| 属性       | 类型                          | 描述       |
 | :--------- | :---------------------------- | :---------------- |
 | `className`| `string`              | 自定义类名         |
 | `...props` | `React.ComponentProps<"div">` | 支持所有原生 div 属性 |
@@ -65,7 +65,7 @@ description: 自动滚动播放的横幅组件，无缝循环、悬停暂停、�
 
 动画轨道：无缝循环要求内容重复为完全相同的两半（对应 `-50%` 位移），重复半标记 `aria-hidden`、辅助技术只读一遍；轨道排成不换行一行、宽度由内容决定，布局由所加载的方案提供。
 
-| Prop        | Type                          | Description                                              |
+| 属性        | 类型                          | 描述                                              |
 | :---------- | :---------------------------- | :------------------------------------------------------- |
 | `duration`  | `number`                      | 循环一周所需的秒数，默认 `30`                                        |
 | `direction` | `"left" \| "right"`           | 滚动方向，默认 `left`                                           |
@@ -77,7 +77,7 @@ description: 自动滚动播放的横幅组件，无缝循环、悬停暂停、�
 
 单个条目单元；条目在轨道内不换行、不被压缩，其余外观由所加载的方案定义。
 
-| Prop       | Type                          | Description       |
+| 属性       | 类型                          | 描述       |
 | :--------- | :---------------------------- | :---------------- |
 | `className`| `string`              | 自定义类名         |
 | `...props` | `React.ComponentProps<"div">` | 支持所有原生 div 属性 |
@@ -86,7 +86,7 @@ description: 自动滚动播放的横幅组件，无缝循环、悬停暂停、�
 
 内置关闭钮；`Banner` 在 `closable` 为 true 时自动渲染，内容为骨架内置的 X 图标，未绑定 `onClose` 时点击无操作。
 
-| Prop       | Type                            | Description           |
+| 属性       | 类型                            | 描述           |
 | :--------- | :------------------------------ | :-------------------- |
 | `className`| `string`                        | 自定义类名             |
 | `...props` | `React.ComponentProps<"button">`| 支持所有原生 button 属性 |

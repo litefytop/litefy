@@ -1,6 +1,6 @@
 ---
 title: Number Field
-description: A numeric input — bare usage renders a plain input (with addon slots for currency symbols), `labelLayout="cell"` turns it into an inline stepper; keyboard and focused-wheel stepping with built-in field support.
+description: A numeric input — bare usage renders a plain input (with addon slots for currency symbols), `variant="inline"` turns it into an inline stepper; keyboard and focused-wheel stepping with built-in field support.
 ---
 
 ## Installation
@@ -13,23 +13,21 @@ Bare usage is a plain numeric input with keyboard and focused-wheel stepping; `p
 
 <ComponentPreview name="number-field-basic" />
 
-### Stepper (cell)
+### Inline stepper
 
-`labelLayout="cell"` switches the component into an inline stepper — a three-cell shell with clickable Minus / Plus buttons on both sides, no label, no addon slots, and no field mechanism; intended for compact inline contexts such as cards and list rows (e.g., order quantities).
+`variant="inline"` switches the component into an inline stepper — a three-cell shell with clickable Minus / Plus buttons on both sides, no label, no addon slots, and no field mechanism; intended for compact inline contexts such as cards and list rows (e.g., order quantities).
 
-<ComponentPreview name="number-field-cell" />
+<ComponentPreview name="number-field-inline" />
 
 ### Field mode
 
-Passing any of `label` / `description` / `validate` assembles a full field.
-
-`labelLayout` supports above (`vertical`, the default) and on the same row (`horizontal`).
+Passing any of `label` / `description` / `validate` assembles a full field, with the label floating inside the input's top-left corner and rising on focus or when filled.
 
 <ComponentPreview name="number-field-field" />
 
 ### Disabled
 
-`disabled` natively disables the input and the stepper buttons; in the cell form the corresponding button is disabled independently when `min` / `max` is reached.
+`disabled` natively disables the input and the stepper buttons; in the `inline` form the corresponding button is disabled independently when `min` / `max` is reached.
 
 <ComponentPreview name="number-field-disabled" />
 
@@ -54,8 +52,9 @@ Ready-to-use finished components.
 | `thousands`       | `boolean`                                              | Groups the integer part with thousand separators while unfocused; the committed value never contains separators, defaults to `false`                             |
 | `prefix`          | `React.ReactNode`                                      | Leading addon slot content (such as a currency symbol) — not consumed in the cell form; content renders the addon slot, `null` / empty string renders nothing there |
 | `suffix`          | `React.ReactNode`                                      | Trailing addon slot content — not consumed in the cell form; content renders the addon slot, `null` / empty string renders nothing there |
-| `label`           | `React.ReactNode`                                      | Field label with `htmlFor` pointing at the input; passing it enters field mode                                                                                   |
-| `labelLayout`     | `'cell' \| 'vertical' \| 'horizontal'`                 | Label layout; `vertical` above (default), `horizontal` on the same row, `cell` the inline stepper — no label position, any `label` / `description` / `validate` passed alongside is ignored |
+| `label`           | `React.ReactNode`                                      | Floating label rendered inside the input's top-left corner, rising on focus or when filled; passing it enters field mode                                        |
+| `variant`         | `'inline'`                                             | Inline stepper form: a three-cell shell with stepper buttons, no label slot, no addon slots, no field mechanism; in `inline` any `label` / `description` / `validate` passed alongside is ignored |
+| `fieldClassNames` | `FieldClassNames`                                      | Class name slots of the field mechanism (label, description, validation hint) |
 | `description`     | `React.ReactNode`                                      | Field description attached to the input via `aria-describedby`                                                                                                    |
 | `validate`        | `(value: string) => FieldValidateResult \| Promise<FieldValidateResult>` | Field validation function, triggered by `validateTrigger`                                                                                                         |
 | `validateTrigger` | `'submit' \| 'change' \| 'blur'`                       | When validation runs, defaults to `'submit'`                                                                                                                     |
@@ -80,6 +79,7 @@ A clickable stepper button — `direction="up"` renders a Plus icon and `directi
 | ----------- | ----------------- | ----------------------------------------------------------------------- |
 | `direction` | `"up" \| "down"`  | Icon and accessible label (`Increase` / `Decrease`), defaults to `"up"` |
 | `className` | `string`          | Custom class name                                                       |
+| `classNames` | `{ icon? }` | Class name for the icon |
 | `children`  | `React.ReactNode` | Custom icon content, replacing the default icon                         |
 
 Supports all native `<button>` props (except `type`).

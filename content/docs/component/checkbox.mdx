@@ -79,6 +79,9 @@ Inherits all `Checkbox` props except `children`.
 | `value` | `string` | Unique identifying value |
 | `indicator` | `React.ReactNode` | Per-item custom indicator |
 | `lineThrough` | `boolean` | Same as `Checkbox`'s `lineThrough`, falling back to `common.lineThrough`, defaults to `false` |
+| `onCheckedChange` | `(checked: boolean) => void` | Called when the checked state changes; takes precedence over `common` |
+| `classNames` | `CheckboxClassNames` | Per-option part class names; take precedence over `common.classNames` |
+| `styles` | `{ indicator?: React.CSSProperties; label?: React.CSSProperties }` | Inline styles for the indicator and label text; take precedence over `common.styles` |
 
 #### CheckboxOptionGroup
 

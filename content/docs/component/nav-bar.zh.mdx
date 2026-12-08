@@ -19,7 +19,7 @@ description: 一行链接，放不下的条目搬进下拉；按拿到的宽度�
 
 折叠出去的条目仍留在行里、只是被隐掉，所以 `renderItem` 对它会跑两次，不要在里面发出必须唯一的 id 或标签。
 
-| Prop            | Type                                                           | 说明                                                                              |
+| 属性            | 类型                                                           | 描述                                                                              |
 | --------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | `items`         | `T[]`                                                          | 要排在行里的条目                                                                        |
 | `renderItem`    | `(item: T, index: number) => React.ReactNode`                  | 渲染单个条目——行内与面板都用它                                                                |
@@ -34,10 +34,11 @@ description: 一行链接，放不下的条目搬进下拉；按拿到的宽度�
 | `classNames`    | `{ root?; item?; panelItem?; more?; chevron?; panel? }` —— 值均为 `string`              | `item` 只挂行内条目，`panelItem` 只挂面板条目（菜单行形态：条目间分隔线、悬停色带）；`panel` 控制 [Popover](/zh/docs/component/popover) 面板，默认 `w-48 min-w-0`（12rem），最大宽度为 20rem 与视口宽度减 1rem 的较小值；`chevron` 是内置箭头容器 |
 | `styles`        | `{ root?; item?; panelItem?; more?; panel? }` —— 值均为 `React.CSSProperties` | 各部件的内联样式；`styles.panel` 可覆盖面板宽度                                                                        |
 | `...props`      | `React.ComponentProps<"nav">`                                  | 其余原生 `nav` 属性透传到根元素（不含 `children`）；`ref` 指向根元素，可用于聚焦。想让它吃掉所在行的剩余宽度，给它写 `flex-1` |
+| `orientation` | `"horizontal" \| "vertical"` | 排布方向：`horizontal` 横排、放不下的搬进下拉，`vertical` 纵向排列并同步根节点 `data-orientation`，默认 `"horizontal"` |
 
 ## 键盘交互
 
-| Key | Description |
+| 按键 | 描述 |
 | --- | --- |
 | `Tab` | 依次走过行内链接与下拉按钮；面板打开时焦点自动进入第一个条目，继续 `Tab` 就在面板里走 |
 | `Enter` / `Space` | 位于下拉按钮上——切换面板开合 |
@@ -48,7 +49,7 @@ description: 一行链接，放不下的条目搬进下拉；按拿到的宽度�
 
 ## 数据属性
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --- | --- |
 | `[data-open]` | 位于下拉按钮——面板打开期间存在 |
 | `[data-overflow]` | 位于 `nav` 根元素——至少有一个条目折进面板时存在 |

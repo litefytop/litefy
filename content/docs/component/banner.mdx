@@ -25,7 +25,7 @@ A data-driven marquee banner. When the content is not enough to fill the viewpor
 
 | Prop           | Type                                                                      | Description                                                                                                                          |
 | :------------- | :------------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------- |
-| `items`        | `BannerItem[]`                                                            | The content to scroll; each entry renders inside a `BannerItem`                                                                      |
+| `items`        | `BannerEntry[]`                                                           | The content to scroll; each entry's `content` renders inside a `BannerItem`                                                         |
 | `speed`        | `number`                                                                  | Seconds per full loop (a `-50%` track shift), defaults to `30`                                                                       |
 | `direction`    | `"left" \| "right"`                                                       | Scroll direction, defaults to `left`                                                                                                 |
 | `pauseOnHover` | `boolean`                                                                 | Pauses the animation while the pointer is over the banner, defaults to `true`                                                        |
@@ -39,14 +39,14 @@ A data-driven marquee banner. When the content is not enough to fill the viewpor
 | `styles`       | `{ viewport?; track?; item?; close? }` — values all `React.CSSProperties` | Inline styles for the viewport, track, items and close button                                                                        |
 | `...props`     | `React.ComponentProps<"div">`                                             | Native div props spread onto the root element (no `children`); your own `onMouseEnter` / `onMouseLeave` compose with the hover pause |
 
-#### BannerItem
+#### BannerEntry
 
-A single scrolling entry.
+The data set of scrolling entries, received by `items`.
 
-| Field     | Type                 | Description   |
-| :-------- | :------------------- | :------------ |
-| `key`     | `string \| number`   | Optional React key |
-| `content` | `React.ReactNode`    | The rendered content |
+| Field | Type | Description |
+| --- | --- | --- |
+| `key` | `string \| number` | Optional React key |
+| `content` | `React.ReactNode` | Content rendered into a `BannerItem` |
 
 ---
 

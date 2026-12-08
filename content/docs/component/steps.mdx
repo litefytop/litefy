@@ -81,6 +81,8 @@ A single step: connector line, marker button, title and optional description; th
 | `description` | `React.ReactNode` | Optional secondary text |
 | `children` | `React.ReactNode` | Step body content, rendered in the body slot |
 | `clickable` | `boolean` | Whether the marker button is enabled |
+| `orientation` | `StepsOrientation` | Orientation of this item, overriding the group's `orientation` |
+| `connector` | `boolean` | Whether the connector line attached to this item is rendered, defaults to `true` |
 | `onSelect` | `(index: number) => void` | Fired on marker click |
 | `className` | `string` | Custom class names, applied to the step item |
 | `classNames` | `{ item?; marker?: SlotClassName; rail?; connector?; texts?; title?: SlotClassName; description?; body? }` | `marker` / `title` accept `({ disabled }) => string`; the other slots take fixed class names |
