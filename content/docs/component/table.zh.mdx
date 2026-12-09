@@ -66,7 +66,7 @@ description: 共享同一渲染引擎的纯展示表格——列渲染、caption
 | `virtual` | `boolean` | 只渲染行的可见窗口，默认 `false` |
 | `rowHeight` | `number` | 虚拟滚动的行距；必须与实际行高一致，默认 `45`（44px 控件高行 + 1px 分隔线） |
 | `className` | `string` | 自定义类名，加在外层包裹上；默认 `w-full min-w-0` |
-| `classNames` | `table` / `col` / `caption` / `frame` / `head` / `headRow` / `headCell` / `headLabel` / `body` / `row` / `cell` / `cellCollapse` / `empty` | 各部件自定义类 |
+| `classNames` | `table` / `col` / `caption` / `frame` / `head` / `headContent` / `headRow` / `headCell` / `headLabel` / `body` / `row` / `cell` / `cellCollapse` / `empty` | 各部件自定义类 |
 | `styles` | `{ wrapper?, table? }` | 外层包裹与两张表的行内样式 |
 
 #### TableColumn&lt;T&gt;
@@ -77,7 +77,10 @@ description: 共享同一渲染引擎的纯展示表格——列渲染、caption
 | `header` | `React.ReactNode` | 表头标签；字符串表头同时成为单元格的 `data-label`，默认取 `key` |
 | `render` | `(row: T) => React.ReactNode` | 自定义单元格渲染器，默认取原始值 |
 | `align` | `"left" \| "right" \| "center"` | 单元格对齐；设计规范列保持起始对齐（控件列可居中），默认 `"left"` |
-| `span` | `number` | 宽度权重：列占容器宽的份额 = 自身 `span` ÷ 可见数据列 `span` 之和（选择列不参与——固定 44px）；列不论内容与分页都保持该比例，但不低于表头自然宽（表头不折行），默认 `1` |
+| `span` | `number` | 剩余宽分配权重：容器宽度有余量时按各列 `span` 比例分给列（选择列固定 44px，不参与），默认 `1` |
+| `width` | `number` | 起始宽（px）；低于表头自然宽时抬到自然宽，高于 `maxWidth` 时压到上限 |
+| `minWidth` | `number` | 列宽下限（px），与表头自然宽、64px 兜底取大者 |
+| `maxWidth` | `number` | 列宽上限（px），到顶后不再接收剩余宽度 |
 | `collapse` | `boolean` | 把单元格内容折成单行省略，附原生 `title` 提示（仅在截断时出现）；点击完整展开、不回折；展开改变行高——勿与 `virtual` 同用，默认 `false` |
 | `className` | `string` | 自定义类名，加到该列的表头格与数据格上（自备布局，如长文本截断） |
 
@@ -94,15 +97,15 @@ description: 共享同一渲染引擎的纯展示表格——列渲染、caption
 | `TableBody` | `<div>` | - | 表体滚动容器 |
 | `TableBase` | `<table>` | - | 表头条与表体各自渲染的 table 元素（内置 `table-layout: fixed`） |
 
-所有零件接受原生元素属性与 `className`。头与体是共享一份 `<colgroup>` 的两张独立表，列宽不随行数变化、分页不位移；默认表体高度与其余视觉由所载方案定义。
+所有零件接受原生元素属性与 `className`。头与体共享同一份 px `<colgroup>` 与同一个表宽，列宽不随行数变化、翻页不位移；默认表体高度与其余视觉由所载方案定义。
 
-滚动契约：卡片容器是唯一横向滚动容器（y 轴不滚），表体只滚 y 轴并持有滚动条；头与体容器取可见列下限之和作 `min-width`，下限超出容器时头与体等宽增长、由卡片容器横向滚动兜底。
+滚动契约：卡片容器是唯一横向滚动容器（y 轴不滚），表体只滚 y 轴并持有滚动条；列宽按表体内容宽解析（滚动条占宽只从表体内容区扣除，表头表体读到同一真值），头与体容器取列宽总和作 `min-width`，超出容器时由卡片容器横向滚动兜底。
 
 滚动条样式由方案全局定义且常显可辨——组件不设滚动条样式。
 
 手工拼装时保持 `<colgroup>` 与 `Table` 输出一致。
 
-表头永不折行：每列的下限是其表头的自然宽（标签加图标与格内距），由组件测量并供头体两表共享，两表因此永远一致；下限超出容器时由卡片容器横向滚动兜底。每列取 `width: max(表头下限, calc(span * 100% / 总 span))`；`selectable` 时选择列固定 `44px`，数据列分摊剩余宽度。
+表头宽度是列宽的下限：每列下限取「表头自然宽（文案 + 图标 + 筛选钮 + 格内距）」与 64px、`minWidth` 中的最大者，自然宽只测表头文案、与数据无关，所以翻页恒定；列宽从 `width` 起步，容器余量按 `span` 分给各列并受 `maxWidth` 夹紧，总和超出容器时横向滚动。表头单行不折行：文案超出时截断为省略号，不影响相邻列。
 
 ## 数据属性
 

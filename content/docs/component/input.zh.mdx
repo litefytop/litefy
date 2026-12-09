@@ -17,7 +17,7 @@ description: 支持前后置插槽和验证状态的输入框组件
 
 ### 字段
 
-传入 `label` / `description` / `validate` 任一即组装字段：标签悬浮在输入框内左上角，聚焦或已有内容时缩小上浮，带前置插槽时标签常浮在上不落下、插件沉到值区同带。
+传入 `label` / `description` / `validate` 任一即组装字段：标签浮起嵌进输入框上边线豁口并缩小，带前置插槽时标签常浮不落、插件沉到值区同带。
 
 <ComponentPreview name="input-field" />
 
@@ -47,14 +47,14 @@ description: 支持前后置插槽和验证状态的输入框组件
 | `leading`         | `ReactNode`                                                                                     | 前置插槽内容（如图标）                                            |
 | `trailing`        | `ReactNode`                                                                                     | 后置插槽内容（如按钮、图标）                                         |
 | `invalid`         | `boolean`                                                                                       | 输入框是否处于无效状态                                            |
-| `label`           | `React.ReactNode`                                                                               | 浮动标签，渲染在输入框内左上角，聚焦或已有内容时上浮；同时作为输入框的可访问名称 |
+| `label`           | `React.ReactNode`                                                                               | 浮动标签，浮起时嵌进上边线豁口（聚焦、有值或带前置插槽）；同时作为输入框的可访问名称 |
 | `description`     | `React.ReactNode`                                                                               | 渲染于输入框下方的辅助文字，校验失败时被错误信息替代                             |
 | `validate`        | `(value: string) => FieldValidateResult`                                                        | 校验函数；字符串为错误文案、`false` 标红无文案、`null`/`true` 通过；传入即进入字段模式 |
 | `validateTrigger` | `'submit' \| 'change' \| 'blur'`                                                                | 校验时机；提交时全字段统一门禁，已有错误时变更即重验，默认 `'submit'`               |
 | `fieldClassNames` | `FieldClassNames` | 字段机制各槽位（标签、描述、校验提示）的类名 |
 | `className`       | `string`                                                                                        | 字段外壳自定义类名；默认 `w-full min-w-0 max-w-[20rem]`（最大 20rem）        |
 | `style`           | `React.CSSProperties`                                                                           | 字段外壳内联样式                                                           |
-| `classNames`      | `{ group?: string; leading?: string; trailing?: string; root?: string }`                        | 组合外壳（`group`）、前后置插槽与内部输入框（`root`）的自定义类名                |
+| `classNames`      | `{ field?: string; leading?: string; trailing?: string; root?: string }`                        | 字段框（`field`）、前后置插槽与内部输入框（`root`）的自定义类名                |
 | `styles`          | `{ leading?: React.CSSProperties; trailing?: React.CSSProperties; root?: React.CSSProperties }` | 前后置插槽与内部输入框（`root`）的内联样式                               |
 | `...props`        | `React.ComponentProps<"input">`                                                                 | 支持全部 input 原生属性（除 `type`、`className`）                  |
 

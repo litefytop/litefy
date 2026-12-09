@@ -2,5 +2,5 @@
 import { Input } from "@/ui/skins";
 
 export default function Demo() {
-  return <Input type="email" placeholder="Enter email" leading={<Mail className="size-4" />} />;
+  return <Input type="email" label="Email" leading={<Mail className="size-4" />} />;
 }

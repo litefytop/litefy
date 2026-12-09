@@ -1,6 +1,6 @@
 ---
 title: use-remote-sort 远程排序
-description: 面向数据库表格的排序状态管理——升/降/清除循环、生成查询字符串并防抖触发重取。
+description: 面向数据库表格的排序状态管理——升/降/清除循环、携带自定义顺序序列、生成查询字符串并防抖触发重取。
 ---
 
 ## 安装
@@ -9,7 +9,7 @@ description: 面向数据库表格的排序状态管理——升/降/清除循�
 
 ## 用法
 
-为数据库表格管理排序状态，与远程模式的 [Table](/zh/docs/component/table) 配对。
+为数据库表格管理排序状态，与远程模式的 [Table](/zh/docs/component/table) 配对；与 [DataTable](/zh/docs/component/data-table) 配对时，自定义顺序会以 `sequence` 附加在同一份排序状态上。
 
 接入 `toggleSort`（或 Table 自带的 `onSortChange`），并在 `onSortChange` 里用 `queryString` 重新拉取。
 
@@ -43,7 +43,7 @@ function Demo({ rows }) {
 | 属性           | 类型                                      | 描述                                       |
 | -------------- | --------------------------------------- | --------------------------------------- |
 | `sortableKeys` | `readonly K[]`                          | 允许数据库排序的列 key **必填**                    |
-| `onSortChange` | `(sort: { key: K; direction }) => void` | 重取回调，按 `debounceMs` 防抖                  |
+| `onSortChange` | `(sort: { key: K; direction; sequence? }) => void` | 重取回调，按 `debounceMs` 防抖                  |
 | `debounceMs`   | `number`                                | `onSortChange` 的防抖毫秒数，默认 `0`            |
 | `cycle`        | `"asc-desc" \| "asc-only"`              | 点击循环：升 → 降 → 清除，或升 → 清除，默认 `"asc-desc"` |
 | `initialSort`  | `RemoteSortState<K>`                    | 初始排序状态，默认 `null`                        |
@@ -52,9 +52,9 @@ function Demo({ rows }) {
 
 | 字段          | 类型                                  | 描述                                       |
 | ------------- | ------------------------------------- | ------------------------------------------- |
-| `sort`        | `RemoteSortState<K>`                  | 当前排序状态（未排序为 `null`）                |
+| `sort`        | `RemoteSortState<K>`                  | 当前排序状态（未排序为 `null`）；自定义顺序时携带 `sequence` |
 | `toggleSort`  | `(key: K) => void`                    | 表头点击处理器；`sortableKeys` 之外的 key 被忽略 |
 | `setSort`     | `(sort: RemoteSortState<K>) => void`  | 直接设置状态                                  |
 | `clearSort`   | `() => void`                          | 清除排序                                      |
-| `queryParams` | `{ sortKey?, sortOrder? }`            | 可直接展开的查询参数                            |
-| `queryString` | `string`                              | `"sortKey=...&sortOrder=..."`（未排序为空）     |
+| `queryParams` | `{ sortKey?, sortOrder?, sortSequence? }` | 可直接展开的查询参数                            |
+| `queryString` | `string`                              | `"sortKey=...&sortOrder=..."`，自定义顺序期间追加 `"&sortSequence=..."`（未排序为空） |

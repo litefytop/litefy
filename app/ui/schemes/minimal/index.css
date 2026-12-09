@@ -648,6 +648,7 @@
   --shadow-hint: var(--elevation-elevated);
   --radius-*: initial;
   --radius-xs: 0.25rem;
+  --radius-check: min(var(--radius-xs), var(--spacing));
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;

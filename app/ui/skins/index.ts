@@ -78,6 +78,8 @@ export { DropdownMenu } from "./dropdown-menu";
 export type { DropdownMenuProps } from "@/ui";
 export { FloatingToc, FloatingTocTrigger, FloatingTocBar, FloatingTocContent, FloatingTocItem } from "./floating-toc";
 export type { FloatingTocProps, FloatingTocTriggerProps, FloatingTocBarProps, FloatingTocContentProps, FloatingTocItemProps } from "@/ui";
+export { Field } from "./field";
+export type { FieldProps } from "@/ui";
 export { Group } from "./group";
 export type { GroupProps } from "@/ui";
 export { Form, FormSubmit } from "./form";
@@ -96,7 +98,7 @@ export type {
   ComboboxSuggestion, ValueValidation,
 } from "@/ui";
 export { createComboboxState, suggestFields, suggestOperators, parseRangeValue, validateValue, appendRule, replaceRule, removeRule, clearRules, createRule, describeRule, resolveComboboxTexts, defaultComboboxTexts, defaultSeparators, isValueOperator, isRangeOperator } from "../utils/combobox-query";
-export { fieldChromeClasses } from "./form";
+export { fieldChromeClasses, fieldFloatingLabelClasses } from "./field";
 export { Image } from "./image";
 export type { ImageProps } from "@/ui";
 export { Input } from "./input";
@@ -171,7 +173,7 @@ export type { ThoughtLineProps } from "@/ui";
 export { Toaster } from "./toast";
 export { Toc } from "./toc";
 export type { TocProps } from "@/ui";
-export { Toggle, ToggleGroup } from "./toggle";
+export { Toggle, ToggleGroup, type ToggleGroupVariant } from "./toggle";
 export type { ToggleProps, ToggleGroupProps } from "@/ui";
 export { Tooltip, TooltipTrigger, TooltipContent } from "./tooltip";
 export type { TooltipProps } from "@/ui";

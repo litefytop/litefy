@@ -615,10 +615,7 @@ export function AppearanceView() {
               </PreviewCard>
 
               <PreviewCard title={t.account} note={t.accountNote} Card={Card}>
-                <label className="flex flex-col gap-1">
-                  <span className="text-xs font-medium text-foreground">{t.email}</span>
-                  <Input type="email" placeholder="you@company.com" aria-label={t.email} />
-                </label>
+                <Input type="email" label={t.email} aria-label={t.email} />
                 <Checkbox defaultChecked>{t.terms}</Checkbox>
                 <Switch defaultChecked>{t.newsletter}</Switch>
                 <Button className="w-full">{t.signUp}</Button>

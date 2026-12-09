@@ -1,7 +1,7 @@
 import { DatePicker as DatePickerHeadless } from "../components/date-picker";
 import type { DatePickerClassNames, DatePickerProps } from "../components/date-picker";
 import { buttonInlineClasses } from "./button";
-import { fieldFrameClasses, fieldGroupBaseClasses, fieldGroupDisabledClasses, fieldGroupFaceClasses } from "./input";
+import { fieldFrameClasses, fieldBaseClasses, fieldDisabledClasses } from "./field";
 import {
   calendarClasses,
   calendarInPanelClasses,
@@ -12,10 +12,10 @@ import { cn, mergeSlots, mergeStateSlots } from "../utils/cn";
 import { pickerContentLayoutClasses } from "./picker";
 
 export const datePickerClasses = {
-  root: /* @__PURE__ */ cn(fieldGroupBaseClasses, fieldGroupFaceClasses, fieldFrameClasses),
+  root: /* @__PURE__ */ cn(fieldBaseClasses, fieldFrameClasses, "text-foreground focus-within:focus-ring field-invalid"),
   trigger:
     "min-h-field min-w-0 flex-1 flex cursor-pointer items-center gap-x-1 border-0 bg-transparent p-0 text-left font-field text-sm leading-5 text-foreground outline-none focus-visible:outline-hidden",
-  icon: "inline-flex size-11 shrink-0 items-center justify-center text-foreground",
+  icon: "inline-flex min-h-[var(--height-field)] min-w-[var(--height-field)] shrink-0 items-center justify-center text-foreground",
   text: "min-w-0 flex-1 truncate pr-1 select-none",
   trailing: "flex h-full items-center justify-center",
   trailingClose: /* @__PURE__ */ cn(
@@ -39,7 +39,7 @@ export const datePickerClasses = {
   invalid: "text-xs text-destructive-independent",
 };
 
-const rootDisabledClasses = /* @__PURE__ */ cn(fieldGroupDisabledClasses, fieldFrameClasses);
+const rootDisabledClasses = /* @__PURE__ */ cn(fieldDisabledClasses, fieldFrameClasses);
 
 const triggerDisabledClasses =
   "min-h-field min-w-0 flex-1 flex cursor-not-allowed items-center gap-x-1 border-0 bg-transparent p-0 text-left font-field text-sm leading-5 text-disabled-foreground outline-none focus-visible:outline-hidden";
@@ -56,7 +56,7 @@ export function datePickerFieldSkin(disabled?: boolean): typeof datePickerClasse
         ...datePickerClasses,
         root: rootDisabledClasses,
         trigger: triggerDisabledClasses,
-        icon: "inline-flex size-11 shrink-0 items-center justify-center text-disabled-foreground",
+        icon: "inline-flex min-h-[var(--height-field)] min-w-[var(--height-field)] shrink-0 items-center justify-center text-disabled-foreground",
         trailingClose: trailingCloseDisabledClasses,
       }
     : datePickerClasses;

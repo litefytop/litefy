@@ -10,7 +10,7 @@ const inputClasses = /* @__PURE__ */ cn(inputLayoutClasses, "cursor-pointer");
 const inputDisabledClasses = /* @__PURE__ */ cn(inputLayoutClasses, "cursor-not-allowed");
 
 const indicatorBaseClasses =
-  "relative inline-flex size-4 shrink-0 items-center justify-center rounded-xs border-hair bg-background shadow-unchecked " +
+  "relative inline-flex size-4 shrink-0 items-center justify-center rounded-(--radius-check) border-hair bg-background shadow-unchecked " +
   "text-foreground motion-frame";
 const indicatorClasses = /* @__PURE__ */ cn(
   indicatorBaseClasses,
@@ -48,7 +48,7 @@ export const checkboxPartClasses = {
 export const checkboxDisabledPartClasses = {
   input: inputDisabledClasses,
   indicator:
-    "relative inline-flex size-4 shrink-0 items-center justify-center rounded-xs border-hair border-border bg-disabled text-disabled-foreground shadow-unchecked motion-frame",
+    "relative inline-flex size-4 shrink-0 items-center justify-center rounded-(--radius-check) border-hair border-border bg-disabled text-disabled-foreground shadow-unchecked motion-frame",
   icon: iconClasses,
   text: textClasses,
   label: labelDisabledClasses,

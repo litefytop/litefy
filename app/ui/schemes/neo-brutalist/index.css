@@ -646,6 +646,7 @@
   --radius-*: initial;
   --radius: 0px;
   --radius-xs: 0px;
+  --radius-check: min(var(--radius-xs), var(--spacing));
   --radius-sm: 0px;
   --radius-md: 0px;
   --radius-lg: 0px;

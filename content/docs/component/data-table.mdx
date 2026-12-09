@@ -13,21 +13,25 @@ description: Data table on the same rendering engine — sorting, header filteri
 
 ### Sorting and the header cut
 
-Sorting is a `DataTable` operation. A filterable column (`filterable: true`, the default) keeps only its filter button in the header — sorting moves into the filter panel's sort section (ascending / descending / custom order, applied on click); a non-filterable `sortable` column keeps header-click sorting, the only header sorting path.
+Sorting is a `DataTable` operation. A filterable column (`filterable: true`, the default) keeps only its filter button in the header — sorting moves into the filter panel's sort tab (ascending / descending / custom order, applied on click); a non-filterable `sortable` column keeps header-click sorting, the only header sorting path.
 
 `sort` is controlled when passed and uncontrolled otherwise; adding `sort` + `onSortChange` enters remote mode and hands sorting to your database (see "Remote mode").
 
 ### Header filtering
 
-Every filterable header ships a filter button opening a panel that stacks top-down: a sort group, a value search, a value checklist (deduplicated from the column's data, with a tri-state select-all first row; every row is fully clickable — the value text toggles just like the checkbox), plus a condition area for `number` and `date` columns (greater than / less than, date range); checks and conditions apply immediately, and the "Clear" button at the bottom removes every rule of the column without touching the sort.
+Every filterable header ships a filter button opening a two-tab panel — **Sort** and **Filter**, sort first; each column remembers its last-open tab.
 
-`filterable: false` disables the filter for one column; `filterType` declares the column type (`text` / `enum` / `number` / `date`) and shapes the condition area. Rules are `FilterRule[]`, whose contract and ids live in `utils/filter-query`; built-in filtering is on by default, and `remoteFilters` hands filtering to the consumer (remote mode).
+The Filter tab stacks a value checklist (with a tri-state select-all first row; every row is fully clickable — the value text toggles just like the checkbox), a value search for `text` / `number` / `date` columns, and a condition area for `number` and `date` (greater than / less than, date range); checks and conditions apply immediately, and the "Clear" button at the bottom removes every rule of the column without touching the sort. `enum` columns render **no input at all** — their value list is the declared full set from the column's `options`, not collected from the data, so filtered-out values stay checkable.
+
+`filterable: false` disables the filter for one column; `filterType` declares the column type (`text` / `enum` / `number` / `date`) and shapes the panel. Rules are `FilterRule[]`, whose contract and ids live in `utils/filter-query`; built-in filtering is on by default, and `remoteFilters` hands filtering to the consumer (remote mode).
 
 <ComponentPreview name="data-table-filter" />
 
 ### Custom order
 
-Pick "Custom order" in the panel's sort section and type a comma-separated value sequence (e.g. `High, Medium, Low`) — values sort by their index in the sequence, values outside it sort last by their raw comparison, and `sequence` takes precedence over the column `compare`. Clicking the header of a sequence-carrying column first clears the sequence back to a direction, then to `null`; the column-level `compare` remains the code path.
+Pick "Custom order" in the Sort tab and drag the value rows into the order you want — keyboard: focus the handle, `Enter` to pick up, arrow keys to move, `Enter` to drop, `Escape` to cancel. Entering the mode takes effect immediately with the value list's own order as the starting sequence; values outside the sequence sort last by their raw comparison, and `sequence` takes precedence over the column `compare`. Clicking the header of a sequence-carrying column first clears the sequence back to a direction, then to `null`; the column-level `compare` remains the code path.
+
+Custom order is a server capability in remote mode: locally it is on for every column (`column.customSort` defaults to `true`); with `remoteSort` on it renders only for columns where the consumer declares `customSort: true`. The component reports `{ field, direction, sequence }` through `onSortChange`, and the backend turns the sequence into an order — a dynamic `ORDER BY CASE` on whitelisted columns (values missing from the sequence rank last, the same rule as the local sort), a dictionary `sort_rank` join, or, if neither is feasible, keep `customSort` off for that column and ship direction-only sorting.
 
 ### Toolbar
 
@@ -51,7 +55,7 @@ Narrow containers auto-collapse (`autoCollapse`, on by default, effective only u
 
 ### Remote mode
 
-Pass controlled `sort` + `onSortChange` to enter remote sorting, delegating sorting to your database; with `remoteFilters`, filtering goes to the backend too. Pair with [useRemoteSort](/en/docs/utils/use-remote-sort) to manage the state.
+Pass controlled `sort` + `onSortChange` to enter remote sorting, delegating sorting to your database; `remoteSort` additionally skips the built-in local sort — the component only reports the state and your data carries the order, the same split as `remoteFilters` for filtering. Custom order in remote mode follows the column-level `customSort` declaration (see "Custom order"). Pair with [useRemoteSort](/en/docs/utils/use-remote-sort) to manage the state.
 
 <ComponentPreview name="data-table-remote" />
 
@@ -84,6 +88,7 @@ Extends every `Table` prop, plus:
 | `defaultFilters` | `FilterRule[]` | Initial rules (uncontrolled), defaults to `[]` |
 | `onFiltersChange` | `(rules: FilterRule[]) => void` | Called when the rules change (both modes) |
 | `remoteFilters` | `boolean` | Disables built-in filtering and hands it to the consumer (remote mode), defaults to `false` |
+| `remoteSort` | `boolean` | Disables built-in local sorting — the component only reports the sort state and the consumer's data carries the order (remote mode), defaults to `false` |
 | `toolbar` | `boolean` | Built-in toolbar: the columns button + the `toolbarExtra` slot, defaults to `false` |
 | `toolbarExtra` | `React.ReactNode` | Extra toolbar content on the right (e.g. a Filter Combobox trigger) |
 | `selectable` | `boolean` | Row selection switch: 44px square checkbox column, tri-state page select-all, defaults to `false` |
@@ -102,7 +107,7 @@ Extends every `Table` prop, plus:
 | `onColumnsChange` | `(keys: string[]) => void` | Called on drop and on each keyboard move (both modes) |
 | `dragHandleLabel` | `string` | Accessible label of the drag handle, defaults to `"Reorder column"` |
 | `texts` | `Partial&lt;TableTexts&gt;` | Copy object for the panel and toolbar, keys listed below |
-| `classNames` | plus `sortIcon` / `dragHandle` / `filterButton` / `filterPanel` / `sortGroup` / `sortOption` / `panelInput` / `valueSearch` / `valueList` / `valueRow` / `conditionRow` / `panelFooter` / `toolbar` / `columnsButton` / `columnsPanel` / `date` / `checkbox` | Data-operation slots (`filterButton` targets the header filter button; `filterPanel` targets the filter panel; `date` is a DatePicker control slot) |
+| `classNames` | plus `sortIcon` / `dragHandle` / `filterButton` / `filterPanel` / `panelTabs` / `panelTab` / `panelBody` / `sortGroup` / `sortOption` / `sequenceList` / `sequenceRow` / `panelInput` / `valueSearch` / `valueList` / `valueRow` / `conditionRow` / `panelFooter` / `toolbar` / `columnsButton` / `columnsPanel` / `date` / `checkbox` | Data-operation slots (`filterButton` targets the header filter button; `filterPanel` targets the filter panel; `panelTabs` / `panelTab` the two-tab switch; `sequenceList` / `sequenceRow` the custom-order list; `date` is a DatePicker control slot) |
 
 #### TableTexts
 
@@ -113,23 +118,27 @@ Full keys of `DataTable`'s `texts` with their English defaults:
 | `filterColumnLabel` | `"Filter column"` | Prefix of the header filter button's accessible label |
 | `clearColumnText` | `"Clear filter"` | Panel footer clear button |
 | `columnsLabel` | `"Columns"` | Toolbar columns button |
-| `sortAscendingText` | `"Sort ascending"` | Sort group ascending option |
-| `sortDescendingText` | `"Sort descending"` | Sort group descending option |
-| `customOrderText` | `"Custom order"` | Sort group custom-order option |
-| `customOrderPlaceholder` | `"e.g. High, Medium, Low"` | Custom sequence input placeholder |
+| `sortTabText` | `"Sort"` | Panel sort tab |
+| `filterTabText` | `"Filter"` | Panel filter tab |
+| `sortAscendingText` | `"Sort ascending"` | Sort tab ascending option |
+| `sortDescendingText` | `"Sort descending"` | Sort tab descending option |
+| `customOrderText` | `"Custom order"` | Sort tab custom-order option and its value list label |
+| `sequenceHandleText` | `"Reorder value"` | Accessible label of a custom-order row handle |
 | `searchValuesText` | `"Search values"` | Value search placeholder |
 | `selectAllValuesText` | `"(Select All)"` | Select-all first row of the value list |
 
 #### TableColumn&lt;T&gt; — data-operation fields
 
-Extends the [Table column contract](/en/docs/component/table) with four fields consumed by `DataTable` only:
+Extends the [Table column contract](/en/docs/component/table) with six fields consumed by `DataTable` only:
 
 | Field | Type | Description |
 | --- | --- | --- |
 | `sortable` | `boolean` | Header click-to-sort; filterable columns sort from the panel instead, defaults to `false` |
 | `compare` | `(a: T, b: T) => number` | Custom comparator used by local sorting; ignored while the sort state carries a `sequence`, defaults to `<` / `>` |
 | `filterable` | `boolean` | Header filter button switch, defaults to `true` |
-| `filterType` | `"text" \| "enum" \| "number" \| "date"` | Column type shaping the filter panel's condition area, defaults to `"text"` |
+| `filterType` | `"text" \| "enum" \| "number" \| "date"` | Column type shaping the filter panel's filter tab, defaults to `"text"` |
+| `options` | `string[]` | Full value set of an `enum` column — the filter tab's value list and the custom-order rows use it before collecting from the data |
+| `customSort` | `boolean` | Custom-order availability: defaults to `true` locally, and with `remoteSort` on only `true` columns render the option (a server capability declaration) |
 
 #### SortState&lt;T&gt;
 
@@ -140,9 +149,10 @@ Extends the [Table column contract](/en/docs/component/table) with four fields c
 | Key | Description |
 | --- | --- |
 | `Tab` | Reaches the header filter buttons (on by default), the row checkboxes (`selectable`), the drag handles (`columnDrag`), and focusable elements you render inside `render` or `header`; inputs and check rows inside the filter panel tab naturally |
-| `Enter` / `Space` | On a drag handle — pick up the column; press again to drop; on the panel sequence input — commit the custom order |
+| `Enter` / `Space` | On a drag handle — pick up the column; press again to drop; on a custom-order row handle — pick up the value, move with the arrows, `Enter` to drop |
 | `ArrowLeft` / `ArrowRight` | While a column is picked up — swap it with the adjacent column |
-| `Escape` | While a column is picked up — cancel and restore the pre-grab order; inside the filter panel — close it |
+| `ArrowUp` / `ArrowDown` | While a custom-order value is picked up — swap it with the adjacent value (each step re-sorts) |
+| `Escape` | While a column is picked up — cancel and restore the pre-grab order; while a custom-order value is picked up — cancel and restore; inside the filter panel — close it |
 
 Header sorting on non-filterable `<th>` cells is bound to `onClick` (which is not focusable — a mouse path); filterable columns sort from the panel's sort section, and the filter button is a standalone `<button>` whose clicks never trigger the header sort. Row selection keeps the row checkbox as its keyboard path.
 
@@ -158,8 +168,8 @@ Header sorting on non-filterable `<th>` cells is bound to `onClick` (which is no
 | `[data-filtered]` | On a header cell and its filter button — present when the column carries filter rules |
 | `[data-open]` | On the filter button — present while its panel is open |
 | `[data-active]` | On the sort icon — present on the sorted column's icon (non-filterable columns only) |
-| `[data-drag-over]` | On a header cell — present while a dragged column hovers over it (`columnDrag`) |
-| `[data-grabbed]` | On the drag handle — present while its column is picked up via keyboard |
+| `[data-drag-over]` | On a header cell — present while a dragged column hovers over it (`columnDrag`); on a custom-order row — present while a dragged value hovers over it |
+| `[data-grabbed]` | On the drag handle — present while its column is picked up via keyboard; on a custom-order row — present while its value is picked up |
 | `[data-selectable]` | On body rows — present when `selectable`; rows are click-to-toggle |
 | `[data-selection-cell]` | On body cells — marks the selection column's cell, excluded from row-click toggling |
 | `[data-collapsed]` | On the card container — present while mobile auto-collapse is active |

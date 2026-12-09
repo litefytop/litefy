@@ -17,6 +17,7 @@
 2. 形态常量：`--radius-pill` 与 `--radius-disc` 是形状档（minimal / neon 9999px，flat / neo 0），不参与圆角档语义。
 3. 圆角是方案签名、运行期不可调（用户定 2026-12-04 回归「签名圆角锁死」）：不设 `data-radius` 切换入口，无对应运行期存储键；圆角只在各案 `@theme` 阶梯里定值。
 4. `--radius-field-inner` 各案答 `max(0px, calc(var(--radius-md) - var(--border-width-frame)))`，随方案圆角自动归零。
+5. `--radius-check` 各案答 `min(var(--radius-xs), var(--spacing))`（上限 4px）：16px 方框类小控件（Checkbox 指示器）读它——运行期放大圆角时 `--radius-xs` 会顶到半高，方框被画成圆形、与 Radio 混读（用户定 2026-12-10）；圆形车道仍只归 `--radius-pill` / `--radius-disc`。
 
 ## 皮肤行为契约
 

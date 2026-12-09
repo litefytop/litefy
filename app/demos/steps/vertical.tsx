@@ -7,13 +7,13 @@ const steps = [
   {
     title: "Account",
     description: "Create your login",
-    content: <Input name="email" label="Email" placeholder="you@example.com" />,
+    content: <Input name="email" label="Email" />,
   },
   {
     title: "Profile",
     description: "Tell us about yourself",
     content: (
-      <Input name="displayName" label="Display name" placeholder="Your name" />
+      <Input name="displayName" label="Display name" />
     ),
   },
   {

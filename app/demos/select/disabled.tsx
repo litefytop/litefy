@@ -7,5 +7,5 @@ const options = [
 ];
 
 export default function Demo() {
-  return <Select options={options} placeholder="Unavailable" disabled />;
+  return <Select options={options} label="Technology" disabled />;
 }

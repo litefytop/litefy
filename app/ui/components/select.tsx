@@ -3,7 +3,8 @@ import * as React from "react";
 import { ChevronDown } from "./icons";
 import { useFloatingPanel } from "../utils/use-floating-panel";
 import { useFloatingPosition } from "../utils/floating-position";
-import { Field, type FieldClassNames, type FieldValidateResult } from "./form";
+import { FormField, type FieldClassNames, type FieldValidateResult } from "./form";
+import { Field } from "./field";
 export type SelectOption = {
     label: string;
     value: string;
@@ -19,7 +20,8 @@ export interface SelectClassNames {
     value?: string;
     chevron?: string;
     empty?: string;
-    triggerLabel?: string;
+    field?: string;
+    suffix?: string;
 }export interface SelectProps extends Omit<React.ComponentProps<"button">, "onChange" | "value" | "defaultValue" | "children" | "type" | "className" | "style"> {
     options: (SelectOption | SelectOptionGroup)[];
     value?: string;
@@ -27,7 +29,6 @@ export interface SelectClassNames {
     onValueChange?: (value: string) => void;
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
-    placeholder?: string;
     label?: React.ReactNode;
     description?: React.ReactNode;
     validate?: (value: string) => FieldValidateResult | Promise<FieldValidateResult>;
@@ -42,7 +43,7 @@ export interface SelectClassNames {
         panel?: React.CSSProperties;
     };
 }
-export function Select({ options, value: controlledValue, defaultValue = "", onValueChange, placeholder, label, description, validate, validateTrigger, fieldClassNames, disabled, name, className, style, "aria-haspopup": ariaHasPopup, classNames, chevronNode, styles, open: controlledOpen, onOpenChange, ref, ...props }: SelectProps) {
+export function Select({ options, value: controlledValue, defaultValue = "", onValueChange, label, description, validate, validateTrigger, fieldClassNames, disabled, name, className, style, "aria-haspopup": ariaHasPopup, classNames, chevronNode, styles, open: controlledOpen, onOpenChange, ref, ...props }: SelectProps) {
     const isControlled = controlledValue !== undefined;
     const isOpenControlled = controlledOpen !== undefined;
     const uid = React.useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "");
@@ -174,14 +175,24 @@ export function Select({ options, value: controlledValue, defaultValue = "", onV
     const renderOption = (option: SelectOption, index: number) => (<div key={option.value} id={`${anchorName}-${index}`} role="option" aria-selected={option.value === value} data-highlighted={highlightIndex === index || undefined} data-selected={option.value === value || undefined} data-disabled={disabled || undefined} aria-disabled={disabled || undefined} onClick={disabled ? undefined : () => commit(option)} className={classNames?.option}>
       {option.label}
     </div>);
-    const composeBody = (field?: { id: string; describedBy: string | undefined; invalid: boolean }) => (<>
+    const composeBody = (field?: { id: string; describedBy: string | undefined; invalid: boolean; label?: React.ReactNode; labeled?: boolean }) => (<>
       {name && <input type="hidden" ref={hiddenRef} name={name} value={value}/>}
-      <button {...props} ref={setTriggerRef} type="button" role="combobox" disabled={disabled} id={field?.id ?? props.id} aria-describedby={field?.describedBy ?? props["aria-describedby"]} aria-invalid={field?.invalid || undefined} aria-haspopup={ariaHasPopup ?? "listbox"} aria-expanded={open} aria-controls={`${anchorName}-panel`} aria-activedescendant={open && highlightIndex !== null ? `${anchorName}-${highlightIndex}` : undefined} data-open={open || undefined} data-placeholder-shown={!selectedLabel || undefined} data-anchor-name={anchorName} onClick={() => !disabled && setOpenState(!open)} onKeyDown={handleTriggerKeyDown} className={className} style={style}>
-        {label !== null && label !== undefined && <span className={classNames?.triggerLabel} data-float={open || selectedLabel ? "up" : undefined}>{label}</span>}
-        <span className={classNames?.value} data-empty={!selectedLabel || undefined}>{selectedLabel ?? placeholder ?? ""}</span>
-        {chevronNode ?? <ChevronDown aria-hidden className={classNames?.chevron} data-open={open || undefined}/>}
+      <Field
+        data-invalid={field?.invalid || undefined}
+        disabled={disabled}
+        invalid={field?.invalid}
+        focused={open}
+        filled={Boolean(selectedLabel)}
+        label={field?.labeled ? field.label : label !== null && label !== undefined ? label : undefined}
+        classNames={{ label: field?.labeled ? undefined : fieldClassNames?.label, suffix: classNames?.suffix }}
+        className={classNames?.field}
+        suffix={chevronNode ?? <ChevronDown aria-hidden className={classNames?.chevron} data-open={open || undefined}/>}
+      >
+      <button {...props} ref={setTriggerRef} type="button" role="combobox" disabled={disabled} id={field?.id ?? props.id} aria-describedby={field?.describedBy ?? props["aria-describedby"]} aria-invalid={field?.invalid || undefined} aria-label={typeof label === "string" ? label : props["aria-label"]} aria-haspopup={ariaHasPopup ?? "listbox"} aria-expanded={open} aria-controls={`${anchorName}-panel`} aria-activedescendant={open && highlightIndex !== null ? `${anchorName}-${highlightIndex}` : undefined} data-open={open || undefined} data-anchor-name={anchorName} onClick={() => !disabled && setOpenState(!open)} onKeyDown={handleTriggerKeyDown} className={className} style={style}>
+        <span className={classNames?.value} data-empty={!selectedLabel || undefined}>{selectedLabel ?? ""}</span>
       </button>
-      <div ref={panelRef} id={`${anchorName}-panel`} popover="manual" tabIndex={-1} role="listbox" aria-label={placeholder ?? (typeof label === "string" ? label : undefined)} data-float-anchor={anchorName} data-float-side="bottom" data-float-align="center" data-float-gap={4} data-float-match-width="true" className={classNames?.panel} style={styles?.panel}>
+      </Field>
+      <div ref={panelRef} id={`${anchorName}-panel`} popover="manual" tabIndex={-1} role="listbox" aria-label={typeof label === "string" ? label : undefined} data-float-anchor={anchorName} data-float-side="bottom" data-float-align="center" data-float-gap={4} data-float-match-width="true" className={classNames?.panel} style={styles?.panel}>
         {flat.length === 0 ? (<div className={classNames?.empty}>
             No options available
           </div>) : (options.map((item) => "options" in item ? (<div key={item.group} role="presentation">
@@ -195,14 +206,14 @@ export function Select({ options, value: controlledValue, defaultValue = "", onV
     if (description === undefined && validate === undefined) {
         return composeBody();
     }
-    return (<Field
+    return (<FormField
       name={name ?? ""}
-      label={undefined}
+      label={label}
       description={description}
       validate={validate}
       validateTrigger={validateTrigger}
       fieldClassNames={fieldClassNames}
     >
-      {(f) => composeBody({ id: f.id, describedBy: f.describedBy, invalid: f.invalid })}
-    </Field>);
+      {(f) => composeBody({ id: f.id, describedBy: f.describedBy, invalid: f.invalid, label: f.label, labeled: f.labeled })}
+    </FormField>);
 }

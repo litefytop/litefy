@@ -27,13 +27,11 @@ export default function Demo() {
               name="email"
               type="email"
               label="Email"
-              placeholder="you@company.com"
               validate={(value) => (value.length === 0 ? "Email is required" : null)}
             />
             <Password
               name="password"
               label="Password"
-              placeholder="Enter your password"
               validate={(value) => (value.length === 0 ? "Password is required" : null)}
             />
           </Form>

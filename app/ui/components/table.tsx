@@ -20,18 +20,25 @@ export interface TableColumn<T> {
     align?: "left" | "right" | "center";
     className?: string;
     span?: number;
+    width?: number;
+    minWidth?: number;
+    maxWidth?: number;
     collapse?: boolean;
     filterable?: boolean;
     filterType?: TableFilterType;
+    options?: string[];
+    customSort?: boolean;
 }
 export interface TableTexts {
     filterColumnLabel: string;
     clearColumnText: string;
     columnsLabel: string;
+    sortTabText: string;
+    filterTabText: string;
     sortAscendingText: string;
     sortDescendingText: string;
     customOrderText: string;
-    customOrderPlaceholder: string;
+    sequenceHandleText: string;
     searchValuesText: string;
     selectAllValuesText: string;
 }
@@ -45,6 +52,7 @@ export interface TableClassNames {
     frame?: string;
     col?: string;
     head?: string;
+    headContent?: string;
     headRow?: string;
     headCell?: string;
     headLabel?: string;
@@ -58,8 +66,13 @@ export interface TableClassNames {
     cellCollapse?: string;
     filterButton?: string;
     filterPanel?: string;
+    panelTabs?: string;
+    panelTab?: string;
+    panelBody?: string;
     sortGroup?: string;
     sortOption?: string;
+    sequenceList?: string;
+    sequenceRow?: string;
     panelInput?: string;
     valueSearch?: string;
     valueList?: string;
@@ -166,7 +179,6 @@ export interface TableHeadCell {
 interface TableGridProps<T> {
     rows: T[];
     columns: TableColumn<T>[];
-    dataColumns: TableColumn<T>[];
     caption?: React.ReactNode;
     empty?: React.ReactNode;
     loading?: boolean;
@@ -189,20 +201,29 @@ interface TableGridProps<T> {
     rootProps: Omit<React.ComponentProps<"div">, "className" | "ref">;
     renderHeadCell: (column: TableColumn<T>, index: number) => TableHeadCell;
 }
-export function TableGrid<T extends object>({ rows, columns, dataColumns, caption, empty, loading, zebra, virtual, rowHeight, headExtra, selectable, selectedSet, keyOf, rowLabel, onRowClick, onToggleRow, toolbar, collapsed, frameRef, classNames, className, styles, rootProps, renderHeadCell }: TableGridProps<T>) {
+export function TableGrid<T extends object>({ rows, columns, caption, empty, loading, zebra, virtual, rowHeight, headExtra, selectable, selectedSet, keyOf, rowLabel, onRowClick, onToggleRow, toolbar, collapsed, frameRef, classNames, className, styles, rootProps, renderHeadCell }: TableGridProps<T>) {
     const virtualizer = useVirtualScroll({ itemCount: virtual ? rows.length : 0, itemHeight: rowHeight, visibleCount: 10, overscan: 8 });
     const startIndex = virtual ? (virtualizer.visibleItems.at(0)?.index ?? 0) : 0;
     const endIndex = virtual ? ((virtualizer.visibleItems.at(-1)?.index ?? -1) + 1) : rows.length;
     const visibleRows = rows.slice(startIndex, endIndex);
-    const totalSpan = dataColumns.reduce((sum, column) => sum + (column.span ?? 1), 0);
-    /* 表头不折行（头体两张表共规）：逐格测自然宽——headLabel 全宽（nowrap，含排序图标与手柄）
-       + 格内距 + 筛选钮，取整作该列宽度下限（按列 key 记录，列序无关）；首次测量在
-       useLayoutEffect（首绘前生效），ResizeObserver 随字体加载与内容变化重测 */
     const headRowRef = React.useRef<HTMLTableRowElement>(null);
+    const bodyNodeRef = React.useRef<HTMLDivElement>(null);
     const [floors, setFloors] = React.useState<Record<string, number>>({});
+    const [avail, setAvail] = React.useState(0);
+    const columnSignature = columns.map((column) => column.key).join("|");
+    React.useLayoutEffect(() => {
+        const node = bodyNodeRef.current;
+        if (!node)
+            return;
+        const measure = () => setAvail(node.clientWidth);
+        measure();
+        const observer = new ResizeObserver(() => measure());
+        observer.observe(node);
+        return () => observer.disconnect();
+    }, []);
     React.useLayoutEffect(() => {
         const row = headRowRef.current;
-        if (!row)
+        if (!row || !columnSignature)
             return;
         const measure = () => {
             const next: Record<string, number> = {};
@@ -210,17 +231,23 @@ export function TableGrid<T extends object>({ rows, columns, dataColumns, captio
                 const key = th.dataset.col ?? "";
                 if (!key)
                     continue;
-                const style = getComputedStyle(th);
-                const padX = Number.parseFloat(style.paddingLeft) + Number.parseFloat(style.paddingRight);
-                const label = th.querySelector<HTMLElement>(":scope > [data-head-label]");
-                const chrome = th.querySelector<HTMLElement>(":scope > [data-column-filter]");
-                const labelWidth = label ? label.getBoundingClientRect().width : th.clientWidth - padX;
-                const chromeWidth = chrome ? chrome.getBoundingClientRect().width : 0;
-                next[key] = Math.ceil(labelWidth + padX + chromeWidth);
+                const cell = getComputedStyle(th);
+                const padInline = (Number.parseFloat(cell.paddingLeft) || 0) + (Number.parseFloat(cell.paddingRight) || 0);
+                const content = th.querySelector<HTMLElement>(":scope > [data-head-content]");
+                const label = content?.querySelector<HTMLElement>(":scope > [data-head-label]") ?? null;
+                const gap = content ? Number.parseFloat(getComputedStyle(content).columnGap) || 0 : 0;
+                const children = content ? Array.from(content.children) : [];
+                let inline = label ? label.scrollWidth : Math.max(0, th.clientWidth - padInline);
+                for (const child of children) {
+                    if (child !== label)
+                        inline += (child as HTMLElement).offsetWidth;
+                }
+                inline += gap * Math.max(0, children.length - 1);
+                next[key] = Math.ceil(inline + padInline);
             }
             setFloors((prev) => {
-                for (const k of new Set([...Object.keys(prev), ...Object.keys(next)])) {
-                    if ((prev[k] ?? 0) !== (next[k] ?? 0))
+                for (const key of new Set([...Object.keys(prev), ...Object.keys(next)])) {
+                    if ((prev[key] ?? 0) !== (next[key] ?? 0))
                         return next;
                 }
                 return prev;
@@ -229,36 +256,87 @@ export function TableGrid<T extends object>({ rows, columns, dataColumns, captio
         measure();
         const observer = new ResizeObserver(() => measure());
         observer.observe(row);
-        return () => observer.disconnect();
-    }, []);
-    const floorOf = (key: string) => Math.max(MIN_COLUMN_WIDTH, floors[key] ?? 0);
-    const scrollMinWidth = `${columns.reduce((sum, column) => sum + (selectable && column.key === SELECTION_KEY ? SELECTION_COLUMN_WIDTH : floorOf(column.key)), 0)}px`;
+        let alive = true;
+        const fonts = document.fonts;
+        if (fonts && typeof fonts.ready?.then === "function")
+            fonts.ready.then(() => {
+                if (alive)
+                    measure();
+                return undefined;
+            });
+        return () => {
+            alive = false;
+            observer.disconnect();
+        };
+    }, [columnSignature]);
+    const widths = React.useMemo(() => {
+        const start: number[] = [];
+        const limits: number[] = [];
+        const weights: number[] = [];
+        for (const column of columns) {
+            if (selectable && column.key === SELECTION_KEY) {
+                start.push(SELECTION_COLUMN_WIDTH);
+                limits.push(SELECTION_COLUMN_WIDTH);
+                weights.push(0);
+                continue;
+            }
+            const floor = Math.max(MIN_COLUMN_WIDTH, floors[column.key] ?? 0);
+            const min = Math.max(floor, column.minWidth ?? 0);
+            const max = Math.max(min, column.maxWidth ?? Number.POSITIVE_INFINITY);
+            start.push(Math.min(max, Math.max(min, column.width ?? min)));
+            limits.push(max);
+            weights.push(Math.max(0, column.span ?? 1));
+        }
+        const list = start.slice();
+        const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
+        let used = list.reduce((sum, value) => sum + value, 0);
+        if (avail > used && totalWeight > 0) {
+            const free = avail - used;
+            for (let index = 0; index < list.length; index += 1) {
+                if (weights[index] <= 0)
+                    continue;
+                const grant = Math.min(limits[index] - list[index], Math.floor((free * weights[index]) / totalWeight));
+                if (grant > 0) {
+                    list[index] += grant;
+                    used += grant;
+                }
+            }
+            let leftover = avail - used;
+            while (leftover > 0) {
+                let moved = false;
+                for (let index = 0; index < list.length && leftover > 0; index += 1) {
+                    if (weights[index] <= 0 || list[index] >= limits[index])
+                        continue;
+                    list[index] += 1;
+                    used += 1;
+                    leftover -= 1;
+                    moved = true;
+                }
+                if (!moved)
+                    break;
+            }
+        }
+        return { list, total: used };
+    }, [columns, floors, avail, selectable]);
+    const totalWidth = `${widths.total}px`;
     const captionId = React.useId();
     const hasCaption = caption !== null && caption !== undefined;
     const colGroup = (<colgroup>
-      {columns.map((column) => {
-        const isSelection = selectable && column.key === SELECTION_KEY;
-        const width = isSelection
-            ? `${SELECTION_COLUMN_WIDTH}px`
-            : selectable
-                ? `max(${floorOf(column.key)}px, calc((100% - ${SELECTION_COLUMN_WIDTH}px) * ${column.span ?? 1} / ${totalSpan}))`
-                : `max(${floorOf(column.key)}px, calc(${column.span ?? 1} * 100% / ${totalSpan}))`;
-        return (<col key={column.key} className={classNames?.col} style={{ width }}/>);
-    })}
+      {columns.map((column, index) => (<col key={column.key} className={classNames?.col} style={{ width: `${widths.list[index]}px` }}/>))}
     </colgroup>);
     return (<TableRoot {...rootProps} className={className} style={{ ...styles?.wrapper }}>
       {hasCaption && <div id={captionId} className={classNames?.caption}>{caption}</div>}
       {toolbar}
       <div ref={frameRef} className={classNames?.frame} data-collapsed={collapsed || undefined}>
-        <TableHead className={classNames?.head} style={{ minWidth: scrollMinWidth }}>
-          <TableBase className={classNames?.table} style={styles?.table} aria-labelledby={hasCaption ? captionId : undefined}>
+        <TableHead className={classNames?.head} style={{ minWidth: totalWidth }}>
+          <TableBase className={classNames?.table} style={{ ...styles?.table, width: totalWidth }} aria-labelledby={hasCaption ? captionId : undefined}>
             {colGroup}
             <thead>
               <tr ref={headRowRef} className={classNames?.headRow}>
                 {columns.map((column, ci) => {
             const head = renderHeadCell(column, ci);
             return (<th key={column.key} scope="col" data-col={column.key} data-align={column.align ?? "left"} className={[column.className, classNames?.headCell].filter(Boolean).join(" ")} {...head.props}>
-                    {head.content}
+                    <span data-head-content="" className={classNames?.headContent} data-align={column.align ?? "left"}>{head.content}</span>
                   </th>);
         })}
               </tr>
@@ -266,8 +344,8 @@ export function TableGrid<T extends object>({ rows, columns, dataColumns, captio
             </thead>
           </TableBase>
         </TableHead>
-        <TableBody className={classNames?.body} style={{ minWidth: scrollMinWidth }} {...(virtual ? { ref: virtualizer.containerProps.ref, onScroll: virtualizer.containerProps.onScroll } : {})}>
-          <TableBase className={classNames?.table} style={styles?.table} aria-labelledby={hasCaption ? captionId : undefined}>
+        <TableBody className={classNames?.body} style={{ minWidth: totalWidth }} ref={bodyNodeRef} {...(virtual ? { onScroll: virtualizer.containerProps.onScroll } : {})}>
+          <TableBase className={classNames?.table} style={{ ...styles?.table, width: totalWidth }} aria-labelledby={hasCaption ? captionId : undefined}>
               {colGroup}
               <tbody>
                 {rows.length === 0 ? (<tr>
@@ -302,5 +380,5 @@ export function TableGrid<T extends object>({ rows, columns, dataColumns, captio
 }
 export function Table<T extends object>({ data, columns, caption, empty, headExtra, rowKey, loading, zebra = false, virtual = false, rowHeight = DEFAULT_ROW_HEIGHT, className, classNames, styles, ...props }: TableProps<T>) {
     const keyOf = (row: T, index: number) => rowKey ? rowKey(row) : String(index);
-    return (<TableGrid rootProps={props} rows={data} columns={columns} dataColumns={columns} caption={caption} empty={empty} loading={loading} zebra={zebra} virtual={virtual} rowHeight={rowHeight} headExtra={headExtra} selectable={false} selectedSet={EMPTY_KEY_SET} keyOf={keyOf} rowLabel="Select this row" collapsed={false} classNames={classNames} className={className} styles={styles} renderHeadCell={(column) => ({ content: (<span data-head-label="" className={classNames?.headLabel} data-align={column.align ?? "left"}>{column.header ?? column.key}</span>) })}/>);
+    return (<TableGrid rootProps={props} rows={data} columns={columns} caption={caption} empty={empty} loading={loading} zebra={zebra} virtual={virtual} rowHeight={rowHeight} headExtra={headExtra} selectable={false} selectedSet={EMPTY_KEY_SET} keyOf={keyOf} rowLabel="Select this row" collapsed={false} classNames={classNames} className={className} styles={styles} renderHeadCell={(column) => ({ content: (<span data-head-label="" className={classNames?.headLabel}>{column.header ?? column.key}</span>) })}/>);
 }

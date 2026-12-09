@@ -19,10 +19,10 @@ export default function Demo() {
       onSubmit={() => Promise.resolve(true)}
       footer={<FormSubmit className="w-full">Submit</FormSubmit>}
     >
-      <Input name="firstName" label="First name" placeholder="First column" />
-      <Input name="lastName" label="Last name" placeholder="Second column" />
-      <Select name="plan" label="Plan" options={plans} placeholder="Choose a plan" />
-      <Input name="email" label="Email" type="email" placeholder="name@example.com" />
+      <Input name="firstName" label="First name" />
+      <Input name="lastName" label="Last name" />
+      <Select name="plan" label="Plan" options={plans} />
+      <Input name="email" label="Email" type="email" />
     </Form>
   );
 }

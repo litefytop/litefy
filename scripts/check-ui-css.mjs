@@ -25,6 +25,8 @@ const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..", "app", "ui
 const RELATIVE_JUSTIFIED = new Map([
   // skins/number.tsx 壳 relative 锚定骨架渲染的聚焦提示卡——absolute 在共享 fieldHintClasses（skins/input.tsx），闭包静态扫不到
   ["skins/number.tsx", ["relative"]],
+  // components/form.tsx 字段壳 relative 锚定 error 覆盖层——absolute 在 fieldChromeClasses.error（用户定 2026-12-09 已迁 skins/field.tsx），闭包静态扫不到
+  ["components/form.tsx", ["relative"]],
 ]);
 // 规则 3 确有语义的豁免（相对 app/ui 的 posix 路径 → 工具类 token 数组）
 const DISPLAY_JUSTIFIED = new Map([]);

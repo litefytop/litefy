@@ -1,6 +1,6 @@
 ---
 title: Group
-description: Joins sibling controls tightly together — zero gaps, the middle items lose their corners, and the first and last keep one rounded side each.
+description: Joins sibling elements tightly together — zero gaps, the middle items lose their corners, and the first and last keep one rounded side each; not limited to controls.
 ---
 
 ## Installation
@@ -19,11 +19,11 @@ A horizontal compact container: Group tames corner radii, overlaps a single bord
 
 ### Group
 
-A horizontal control-group container. Children pass through untouched — Group renders no parts for them.
+A horizontal joining container, not limited to controls. Children pass through untouched — Group renders no parts for them.
 
 | Prop        | Type                          | Description                                          |
 | ----------- | ----------------------------- | ---------------------------------------------------- |
-| `children`  | `React.ReactNode`             | The sibling controls that join the connection        |
+| `children`  | `React.ReactNode`             | The sibling elements that join the connection        |
 | `className` | `string`                      | Custom class name for the container                  |
 | `role`      | `string`                      | The container role, overridable, defaults to `group` |
 | `...props`  | `React.ComponentProps<"div">` | Supports all native div props                        |

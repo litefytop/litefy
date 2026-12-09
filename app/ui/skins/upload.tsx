@@ -3,7 +3,7 @@ import type { UploadProps } from "../components/upload";
 import { cn, mergeSlots } from "../utils/cn";
 
 
-const rootClasses = "relative w-full min-w-0 max-w-[20rem]";
+const rootClasses = "relative flex w-full min-w-0 max-w-[20rem] flex-col gap-2";
 
 const dropzoneBaseClasses =
   "flex flex-col items-center justify-center py-8 px-6 text-center text-sm leading-5";
@@ -31,6 +31,7 @@ const labelClasses = "text-sm leading-5 control-label";
 
 const hintClasses = "text-xs leading-body font-field text-foreground";
 const hintDisabledClasses = "text-xs leading-body font-field text-disabled-foreground";
+const rejectClasses = "text-xs leading-body font-field text-destructive-independent";
 
 export function Upload({ className, classNames, disabled, ...props }: UploadProps) {
   return (
@@ -44,6 +45,7 @@ export function Upload({ className, classNames, disabled, ...props }: UploadProp
           hiddenInput: disabled ? hiddenInputDisabledClasses : hiddenInputClasses,
           label: labelClasses,
           hint: disabled ? hintDisabledClasses : hintClasses,
+          reject: rejectClasses,
         },
         classNames,
       )}

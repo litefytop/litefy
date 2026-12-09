@@ -1,0 +1,61 @@
+---
+title: Field 字段框
+description: 所有字段控件背后的 fieldset 式字段框——描边外壳，浮动标签嵌进上边线，前后缀插槽环抱值区。
+---
+
+## 安装
+
+<Installation name="field" />
+
+## 用法
+
+Field 是各字段控件背后的字段框：fieldset 式描边外壳，浮动标签嵌进上边线，前 / 后缀插槽环抱值区。
+
+<ComponentPreview
+  name="field-basic"
+/>
+
+没有前缀时标签沉在值线上充当空态文案，聚焦或已有内容时浮进边线豁口。Input、Textarea、Password、NumberField、Select、MultiSelect 装配的都是这同一个外壳——框是共享的，只有值区不同。
+
+### 前缀
+
+前缀在场时标签立即浮进边线豁口（`data-float="up"`）：Input 把自己的 `leading` / `trailing` 插槽接到 Field 的 `prefix` / `suffix` 槽，插槽与文字同住值区文字带、不把标签挤开。
+
+<ComponentPreview
+  name="field-prefix"
+/>
+
+## API 参考
+
+### Field
+
+fieldset 式字段框。悬浮判定为 `Boolean(label) && (prefix || focused || filled)`——框内聚焦自动捕获，`focused` / `filled` 覆盖受控场景。
+
+| 属性        | 类型                            | 描述                                       |
+| ----------- | ------------------------------- | ------------------------------------------ |
+| `label`     | `React.ReactNode`               | 浮动标签；有前缀、聚焦或已有内容时浮进边线豁口 |
+| `prefix`    | `React.ReactNode`               | 值区前缀插槽，在场时标签立即悬浮           |
+| `suffix`    | `React.ReactNode`               | 值区后缀插槽                               |
+| `filled`    | `boolean`                       | 值区已有内容，与聚焦、前缀共同驱动悬浮     |
+| `focused`   | `boolean`                       | 受控聚焦态，与框内聚焦捕获合并             |
+| `invalid`   | `boolean`                       | 标记字段无效，框上发射 `data-invalid`      |
+| `disabled`  | `boolean`                       | 字段框禁用观感                             |
+| `children`  | `React.ReactNode`               | 值区，原样直渲                             |
+| `classNames` | `{ label?; prefix?; suffix? }`  | 三槽自定义类名                             |
+| `styles`    | `{ label?; prefix?; suffix? }`  | 三槽内联样式                               |
+| `className` | `string`                        | 字段框自定义类名                           |
+| `role`      | `string`                        | 容器角色，可覆盖，默认 `group`             |
+| `...props`  | `React.ComponentProps<"div">`   | 支持全部 div 原生属性                      |
+
+## 键盘交互
+
+不接管任何按键——值区保持自己的键盘行为与焦点环。
+
+## 数据属性
+
+| 属性                       | 描述                                             |
+| ------------------------- | ------------------------------------------------ |
+| `data-float="up" / "down"` | 标签悬浮状态：有标签且有前缀 / 聚焦 / 已有内容为 `up`，否则 `down` |
+| `data-labeled`             | 有标签节点时存在                                 |
+| `data-invalid`             | 设置 `invalid` 时存在                            |
+| `data-disabled`            | 设置 `disabled` 时存在                           |

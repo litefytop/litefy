@@ -15,6 +15,16 @@ description: 拖拽上传区域组件，支持本地校验、拖拽上传，并�
   name="upload-basic"
 />
 
+### 单选
+
+`multiple` 缺省为 `false`，容量是总量 1：再次传入合法文件时直接替换旧文件，旧文件中止 controller 并由 `onFileRemove` 给出旧 uid，替换本身不提示；一次选中或拖入多个文件只保留第一个，其余整批丢弃并提示一次 `Only one file allowed, extra files were discarded`（不列文件名）。只有数量超限（多选超过 `maxCount`）或校验失败才出现提示。
+
+### 多选
+
+`multiple` 打开多选：一次选中或拖入的文件全部收下，`maxCount` 限制累计条目数，超出才提示；每条文件各自上传进度与移除，互不影响。
+
+<ComponentPreview name="upload-multiple" />
+
 ### 禁用
 
 `disabled` 原生禁用隐藏 file input；投放区标记 `aria-disabled` 并移出 Tab 序，点击、键盘、拖拽与文件选择由 JavaScript 阻断。
@@ -34,20 +44,20 @@ description: 拖拽上传区域组件，支持本地校验、拖拽上传，并�
 | 属性              | 类型                                | 描述                                                                      |
 | ----------------- | ----------------------------------- | -------------------------------------------------------------------------------- |
 | `accept`          | `string`                            | 接受的文件类型（MIME 类型、`image/*` 或 `.pdf` 等扩展名）                                         |
-| `multiple`        | `boolean`                           | 允许选择多个文件，默认 `false`                                                              |
-| `maxCount`        | `number`                            | 同时接受的最大条目数量                                                                      |
+| `multiple`        | `boolean`                           | 允许选择多个文件，默认 `false`；为 `false` 时总量上限为 1，新文件替换旧文件                              |
+| `maxCount`        | `number`                            | 累计持有的最大条目数量，剩余名额按已持有数计算                                                         |
 | `maxSize`         | `number`                            | 单个文件最大字节数                                                                        |
 | `disabled`        | `boolean`                           | 禁用点击、键盘与拖拽交互，默认 `false`                                                          |
 | `children`        | `React.ReactNode`                   | 自定义 dropzone 内容；默认为提示文本                                                          |
 | `onFilesAccepted` | `(items: UploadItem[]) => void`     | 校验通过时触发，每项包含 `{ uid, file, signal }`                                             |
-| `onFilesRejected` | `(rejects: UploadReject[]) => void` | 校验失败时触发，携带拒绝原因（`accept` / `maxSize` / `maxCount`）                                |
-| `onFileRemove`    | `(uid: string) => void`             | `actionsRef.current.remove(uid)` 中止对应 controller 后触发                             |
+| `onFilesRejected` | `(rejects: UploadReject[]) => void` | 校验失败、单选多文件的整批丢弃与数量超限时触发，携带拒绝原因（`accept` / `maxSize` / `maxCount`） |
+| `onFileRemove`    | `(uid: string) => void`             | `actionsRef.current.remove(uid)` 中止对应 controller 后触发；单选替换旧文件时也以旧 uid 触发 |
 | `onDragEnter`     | `(e: React.DragEvent) => void`      | 文件拖入 dropzone 时触发                                                                |
 | `onDragLeave`     | `(e: React.DragEvent) => void`      | 文件拖出 dropzone 时触发                                                                |
 | `actionsRef`      | `React.Ref<UploadActions>`          | 命令式句柄，暴露 `remove(uid)` 与 `clear()`；`remove` 会先中止对应 controller 再触发 `onFileRemove` |
 | `className`       | `string`                            | 根节点自定义类；默认 `w-full min-w-0 max-w-[20rem]`（最大 20rem）          |
 | `style`           | `React.CSSProperties`               | 根节点自定义内联样式                                                                       |
-| `classNames`      | `{ dropzone?; hiddenInput?; label?; hint? }` | `dropzone` 控制拖拽区域，其余为隐藏 input、标签与提示文字；没有 `root` 槽位 |
+| `classNames`      | `{ dropzone?; hiddenInput?; label?; hint?; reject? }` | `dropzone` 控制拖拽区域，其余为隐藏 input、标签、提示文字与拒绝提示行；没有 `root` 槽位 |
 | `styles`          | `{ dropzone?; hiddenInput? }`       | 拖拽区域与隐藏 input 内联样式；没有 `root` 槽位                                 |
 
 ---

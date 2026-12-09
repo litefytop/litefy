@@ -1,5 +1,6 @@
 import * as React from "react";
-import { Field, type FieldClassNames, type FieldValidateResult } from "./form";
+import { FormField, type FieldClassNames, type FieldValidateResult } from "./form";
+import { Field } from "./field";
 
 export type InputProps = Omit<React.ComponentProps<"input">, "type" | "className"> & {
   type?: "text" | "email" | "url" | "tel" | "search";
@@ -15,9 +16,7 @@ export type InputProps = Omit<React.ComponentProps<"input">, "type" | "className
   fieldClassNames?: FieldClassNames;
   [key: `data-${string}`]: string | number | null | undefined | true;
   classNames?: {
-    group?: string;
-    notch?: string;
-    notchLegend?: string;
+    field?: string;
     leading?: string;
     trailing?: string;
     root?: string;
@@ -51,6 +50,7 @@ export type InputTrailingProps = Omit<React.ComponentProps<"span">, "className">
 export function InputTrailing(props: InputTrailingProps) {
   return <span data-field-trailing="" {...props} />;
 }
+
 export function Input({
   classNames,
   styles,
@@ -66,9 +66,18 @@ export function Input({
   validate,
   validateTrigger,
   fieldClassNames,
+  onInput,
   ...props
 }: InputProps) {
-  const composeGroup = (field?: {
+  const [uncontrolledFilled, setUncontrolledFilled] = React.useState(
+    () => String(props.defaultValue ?? "").length > 0,
+  );
+  const filled = props.value !== undefined ? String(props.value).length > 0 : uncontrolledFilled;
+  const handleInput: React.InputEventHandler<HTMLInputElement> = (event) => {
+    setUncontrolledFilled(event.currentTarget.value.length > 0);
+    onInput?.(event);
+  };
+  const composeField = (field?: {
     id: string;
     name: string;
     describedBy: string | undefined;
@@ -76,28 +85,37 @@ export function Input({
     label: React.ReactNode;
     labeled?: boolean;
   }) => (
-    <div
-      data-invalid={invalid || field?.invalid || props["data-invalid"]}
+    <Field
       data-border={border}
-      className={[classNames?.group, className].filter(Boolean).join(" ") || undefined}
+      data-invalid={invalid || field?.invalid || props["data-invalid"] || undefined}
+      disabled={props.disabled}
+      invalid={invalid || field?.invalid}
+      filled={filled}
+      label={field?.labeled ? field.label : undefined}
+      prefix={
+        leading ? (
+          <InputLeading className={classNames?.leading} style={styles?.leading}>
+            {leading}
+          </InputLeading>
+        ) : undefined
+      }
+      suffix={
+        trailing ? (
+          <InputTrailing className={classNames?.trailing} style={styles?.trailing}>
+            {trailing}
+          </InputTrailing>
+        ) : undefined
+      }
+      className={[classNames?.field, className].filter(Boolean).join(" ") || undefined}
       style={style}
     >
-      <fieldset aria-hidden className={classNames?.notch}>
-        <legend className={classNames?.notchLegend}>
-          <span>{field?.labeled ? label : null}</span>
-        </legend>
-      </fieldset>
-      {field?.label}
-      {leading && (
-        <InputLeading className={classNames?.leading} style={styles?.leading}>
-          {leading}
-        </InputLeading>
-      )}
       <InputRoot
         {...props}
         ref={ref}
+        onInput={handleInput}
         id={field?.id ?? props.id}
         name={field?.name ?? props.name}
+        placeholder={field?.labeled ? undefined : props.placeholder}
         autoComplete={
           props.autoComplete ??
           (props.type === "email"
@@ -110,25 +128,19 @@ export function Input({
                   ? "search"
                   : undefined)
         }
-        placeholder={props.placeholder ?? " "}
         aria-describedby={field?.describedBy ?? props["aria-describedby"]}
         aria-invalid={invalid || field?.invalid}
         data-invalid={invalid || field?.invalid || undefined}
         className={classNames?.root}
         style={styles?.root}
       />
-      {trailing && (
-        <InputTrailing className={classNames?.trailing} style={styles?.trailing}>
-          {trailing}
-        </InputTrailing>
-      )}
-    </div>
+    </Field>
   );
   if (label === undefined && description === undefined && validate === undefined) {
-    return composeGroup();
+    return composeField();
   }
   return (
-    <Field
+    <FormField
       name={props.name ?? ""}
       label={label}
       description={description}
@@ -138,7 +150,7 @@ export function Input({
       fieldClassNames={fieldClassNames}
     >
       {(f) =>
-        composeGroup({
+        composeField({
           id: f.id,
           name: f.name,
           describedBy: f.describedBy,
@@ -147,6 +159,6 @@ export function Input({
           labeled: f.labeled,
         })
       }
-    </Field>
+    </FormField>
   );
 }

@@ -61,7 +61,6 @@ export default function Demo() {
           if (value.length < 3) return "Must be at least 3 characters";
           return null;
         }}
-        placeholder="Enter your name"
       />
 
       <Password
@@ -73,7 +72,6 @@ export default function Demo() {
           if (value.length < 6) return "Must be at least 6 characters";
           return null;
         }}
-        placeholder="Enter your password"
       />
 
     </Form>

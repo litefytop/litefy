@@ -36,13 +36,30 @@ const filterPanelClasses = /* @__PURE__ */ cn(
   "w-72 space-y-2 p-[var(--radius-md)]",
 );
 
-const sortGroupClasses = "flex flex-col gap-y-0.5 border-b-hair border-border pb-2";
+const sortGroupClasses = "flex flex-col gap-y-2";
 
 const sortOptionClasses =
   "relative flex w-full cursor-pointer items-center rounded-sm border-0 bg-transparent py-1.5 pe-2 ps-7 text-left text-sm text-foreground " +
   "before:absolute before:start-2.5 before:top-1/2 before:size-3.5 before:-translate-y-1/2 before:rounded-full before:border-hair before:border-current before:opacity-40 " +
   "motion-frame hover:bg-accent hover:text-accent-foreground focus-visible:focus-ring " +
   "data-[checked]:font-strong data-[checked]:before:opacity-100 data-[checked]:before:bg-current";
+
+const panelTabsClasses = "grid grid-cols-2 gap-0.5 rounded-md bg-muted p-0.5";
+
+const panelTabClasses =
+  "h-8 cursor-pointer rounded-sm border-0 bg-transparent px-2 text-sm text-muted-foreground " +
+  "motion-frame hover:text-foreground focus-visible:focus-ring " +
+  "data-[checked]:bg-background data-[checked]:font-strong data-[checked]:text-foreground data-[checked]:shadow-frame";
+
+const panelBodyClasses = "space-y-2";
+
+const sequenceListClasses = "flex max-h-48 flex-col gap-y-0.5 overflow-y-auto";
+
+const sequenceRowClasses =
+  "flex min-h-0 cursor-grab items-center gap-x-2 rounded-sm px-2 py-1.5 text-sm text-foreground " +
+  "motion-frame hover:bg-accent hover:text-accent-foreground " +
+  "data-[drag-over]:bg-accent data-[drag-over]:text-accent-foreground " +
+  "data-[grabbed]:bg-accent data-[grabbed]:font-strong data-[grabbed]:text-accent-foreground";
 
 const panelInputClasses =
   "h-9 w-full min-w-0 rounded-md border-hair border-border bg-background px-3 text-sm text-foreground shadow-frame " +
@@ -81,8 +98,13 @@ const dataTableClasses: TableClassNames = {
   dragHandle: dragHandleClasses,
   filterButton: filterButtonClasses,
   filterPanel: filterPanelClasses,
+  panelTabs: panelTabsClasses,
+  panelTab: panelTabClasses,
+  panelBody: panelBodyClasses,
   sortGroup: sortGroupClasses,
   sortOption: sortOptionClasses,
+  sequenceList: sequenceListClasses,
+  sequenceRow: sequenceRowClasses,
   panelInput: panelInputClasses,
   valueSearch: valueSearchClasses,
   valueList: valueListClasses,

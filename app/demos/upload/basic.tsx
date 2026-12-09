@@ -2,62 +2,14 @@
 
 import * as React from "react";
 import { X } from "@/components/icons";
-import { useUploadMonitor, type UploadActions, type UploadReject } from "@/ui";
+import { useUploadMonitor, type UploadActions } from "@/ui";
 import { Button, Progress, Upload } from "@/ui/skins";
-
-class MockXMLHttpRequest {
-  status = 0;
-  withCredentials = false;
-  upload = { onprogress: null as ((event: ProgressEvent) => void) | null };
-  onload: (() => void) | null = null;
-  onerror: (() => void) | null = null;
-  onabort: (() => void) | null = null;
-  private timer: ReturnType<typeof setInterval> | null = null;
-  private loaded = 0;
-  private total = 4 * 1024 * 1024;
-
-  open() {}
-  setRequestHeader() {}
-  send() {
-    this.timer = setInterval(() => {
-      this.loaded = Math.min(this.loaded + this.total / 25, this.total);
-      this.upload.onprogress?.({
-        lengthComputable: true,
-        loaded: this.loaded,
-        total: this.total,
-      } as ProgressEvent);
-      if (this.loaded >= this.total) this.finish();
-    }, 120);
-  }
-  abort() {
-    if (this.timer) {
-      clearInterval(this.timer);
-      this.timer = null;
-    }
-    this.onabort?.();
-  }
-  private finish() {
-    if (this.timer) {
-      clearInterval(this.timer);
-      this.timer = null;
-    }
-    this.status = 200;
-    this.onload?.();
-  }
-}
+import { useMockUploadXhr } from "./mock-upload-xhr";
 
 export default function UploadBasicDemo() {
   const actionsRef = React.useRef<UploadActions | null>(null);
-  const [rejects, setRejects] = React.useState<UploadReject[]>([]);
   const upload = useUploadMonitor({ action: "mock://upload" });
-
-  React.useEffect(() => {
-    const Original = window.XMLHttpRequest;
-    window.XMLHttpRequest = MockXMLHttpRequest as unknown as typeof XMLHttpRequest;
-    return () => {
-      window.XMLHttpRequest = Original;
-    };
-  }, []);
+  useMockUploadXhr();
 
   const openPreview = (item: (typeof upload.fileList)[number]) => {
     const url = URL.createObjectURL(item.file);
@@ -68,23 +20,12 @@ export default function UploadBasicDemo() {
   return (
     <div className="flex flex-col gap-3 mx-auto">
       <Upload
-        multiple
         accept="image/*,.pdf"
-        maxCount={5}
         maxSize={2 * 1024 * 1024}
         actionsRef={actionsRef}
         onFilesAccepted={upload.acceptFiles}
-        onFilesRejected={setRejects}
         onFileRemove={upload.removeItem}
       />
-
-      {rejects.length > 0 && (
-        <ul>
-          {rejects.map((reject) => (
-            <li key={reject.message}>{reject.message}</li>
-          ))}
-        </ul>
-      )}
 
       {upload.fileList.length === 0 ? (
         <div>No files</div>

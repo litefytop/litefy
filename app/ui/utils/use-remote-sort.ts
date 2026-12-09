@@ -4,12 +4,14 @@ export type RemoteSortDirection = "asc" | "desc";
 export type RemoteSortState<K extends string = string> = {
     key: K;
     direction: RemoteSortDirection;
+    sequence?: string[];
 } | null;
 export interface UseRemoteSortOptions<K extends string = string> {
     sortableKeys: readonly K[];
     onSortChange?: (sort: {
         key: K;
         direction: RemoteSortDirection;
+        sequence?: string[];
     }) => void;
     debounceMs?: number;
     cycle?: "asc-desc" | "asc-only";
@@ -23,6 +25,7 @@ export interface UseRemoteSortReturn<K extends string = string> {
     queryParams: {
         sortKey?: K;
         sortOrder?: RemoteSortDirection;
+        sortSequence?: string;
     };
     queryString: string;
 }
@@ -35,9 +38,7 @@ export function useRemoteSort<K extends string = string>(options: UseRemoteSortO
         latestRef.current = sort;
     });
     React.useEffect(() => {
-        const key = sort?.key;
-        const direction = sort?.direction;
-        if (!onSortChange || key === undefined || direction === undefined)
+        if (!onSortChange || sort === null)
             return;
         if (timerRef.current !== null)
             window.clearTimeout(timerRef.current);
@@ -46,6 +47,7 @@ export function useRemoteSort<K extends string = string>(options: UseRemoteSortO
                 onSortChange(latestRef.current as {
                     key: K;
                     direction: RemoteSortDirection;
+                    sequence?: string[];
                 });
             }
         }, debounceMs);
@@ -53,7 +55,7 @@ export function useRemoteSort<K extends string = string>(options: UseRemoteSortO
             if (timerRef.current !== null)
                 window.clearTimeout(timerRef.current);
         };
-    }, [onSortChange, sort?.key, sort?.direction, debounceMs]);
+    }, [onSortChange, sort, debounceMs]);
     const setSort = React.useCallback((next: RemoteSortState<K>) => {
         setSortState(next);
     }, []);
@@ -71,9 +73,15 @@ export function useRemoteSort<K extends string = string>(options: UseRemoteSortO
             return null;
         });
     }, [sortableKeys, cycle]);
-    const queryParams = sort ? { sortKey: sort.key, sortOrder: sort.direction } : {};
+    const queryParams = sort
+        ? (sort.sequence
+            ? { sortKey: sort.key, sortOrder: sort.direction, sortSequence: sort.sequence.join(",") }
+            : { sortKey: sort.key, sortOrder: sort.direction })
+        : {};
     const queryString = sort
-        ? `sortKey=${encodeURIComponent(sort.key)}&sortOrder=${sort.direction}`
+        ? sort.sequence
+            ? `sortKey=${encodeURIComponent(sort.key)}&sortOrder=${sort.direction}&sortSequence=${encodeURIComponent(sort.sequence.join(","))}`
+            : `sortKey=${encodeURIComponent(sort.key)}&sortOrder=${sort.direction}`
         : "";
     return { sort, toggleSort, setSort, clearSort, queryParams, queryString };
 }

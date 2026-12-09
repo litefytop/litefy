@@ -1,6 +1,6 @@
 ---
-title: Disclosure 披露件
-description: 原生 details + summary 轻量披露件——开合由浏览器接管、不支持受控，支持手风琴分组、无边框变体与向上展开
+title: Disclosure 披露
+description: 原生 details + summary 轻量披露，与折叠面板（Collapse）二选一——开合由浏览器接管、不支持受控，支持手风琴分组、无边框变体与向上展开
 ---
 
 ## 安装
@@ -9,13 +9,13 @@ description: 原生 details + summary 轻量披露件——开合由浏览器接
 
 ## 用法
 
-原生 `<details>` + `<summary>` 披露件，开合、互斥与键盘激活由浏览器接管，状态在 DOM 中、不支持受控。
+原生 `<details>` + `<summary>` 披露，开合、互斥与键盘激活由浏览器接管，状态在 DOM 中、不支持受控。
 
 <ComponentPreview
   name="disclosure-basic"
 />
 
-> Disclosure 与 Collapse 保持平行：Disclosure 由原生元素实现、零 JS 状态，开合为瞬时切换（无动画）；需要受控开合（`open` / `onOpenChange` 驱动状态）或高度动画时选 Collapse，其面板与状态管理体积稍大。两者按场景选择其一即可。
+> Disclosure 与 Collapse（折叠面板）二选一：Disclosure 由原生元素实现、零 JS 状态，开合为瞬时切换（无动画）；需要受控开合（`open` / `onOpenChange` 驱动状态）或高度动画时选 Collapse，其面板与状态管理体积稍大。
 
 ### 变体
 
@@ -41,9 +41,9 @@ description: 原生 details + summary 轻量披露件——开合由浏览器接
   name="disclosure-disabled"
 />
 
-### 折叠面板组
+### 披露组
 
-`DisclosureGroup` 以 `items` 数据驱动渲染一组披露件，各项默认独立展开。
+`DisclosureGroup` 以 `items` 数据驱动渲染一组披露，各项默认独立展开。
 
 <ComponentPreview
   name="disclosure-group"
@@ -65,7 +65,7 @@ description: 原生 details + summary 轻量披露件——开合由浏览器接
 
 #### Disclosure
 
-原生 `<details>` 披露件。开合状态由 DOM 接管，不支持受控 `open`；`onOpenChange` 仅通知，无法反向驱动状态。
+原生 `<details>` 披露。开合状态由 DOM 接管，不支持受控 `open`；`onOpenChange` 仅通知，无法反向驱动状态。
 
 | 属性 | 类型 | 描述 |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ description: 原生 details + summary 轻量披露件——开合由浏览器接
 | `defaultOpen` | `boolean` | 初始展开状态，映射原生 `open` 属性，默认 `false` |
 | `onOpenChange` | `(open: boolean) => void` | 开合通知回调，仅监听、不控制状态 |
 | `onToggle` | `React.ReactEventHandler<HTMLDetailsElement>` | 监听原生 toggle 事件 |
-| `name` | `string` | 原生互斥分组名，同名披露件组成手风琴组（Chrome 126+ / Safari 17.2+ / Firefox 130+） |
+| `name` | `string` | 原生互斥分组名，同名披露组成手风琴组（Chrome 126+ / Safari 17.2+ / Firefox 130+） |
 | `disabled` | `boolean` | 取消触发器激活并保持当前展开状态，内容区仍可交互，默认 `false` |
 | `itemKey` | `string` | 触发器与面板 id 的后缀，用于无障碍关联 |
 | `className` | `string` | 自定义类名，作用于根 `<details>` 元素 |
@@ -88,11 +88,11 @@ description: 原生 details + summary 轻量披露件——开合由浏览器接
 
 #### DisclosureGroup
 
-披露件组，容器为普通 `<div>`，各项默认独立展开。
+披露组，容器为普通 `<div>`，各项默认独立展开。
 
 | 属性 | 类型 | 描述 |
 | --- | --- | --- |
-| `items` | `DisclosureItemConfig[]` | 披露件配置项数组 **必填** |
+| `items` | `DisclosureItemConfig[]` | 披露配置项数组 **必填** |
 | `accordion` | `boolean` | 开启手风琴互斥模式（原生 `name` 分组），同一时间最多展开一项，默认 `false` |
 | `variant` | `"bordered" \| "borderless"` | 外观变体：`bordered` 外根带卡片框、条目间下分隔；`borderless` 去除框体装饰，默认 `"bordered"` |
 | `direction` | `"down" \| "up"` | 组级内容展开方向：`down` 在触发器下方展开；`up` 在上方展开，默认 `"down"`，item 级可覆盖 |
@@ -124,8 +124,8 @@ description: 原生 details + summary 轻量披露件——开合由浏览器接
 
 | 按键 | 描述 |
 | --- | --- |
-| `Enter` / `Space` | 由原生 `<summary>` 展开或收起当前披露件；禁用项取消激活，保持可聚焦并播报 `aria-disabled` |
-| `Tab` | 到达触发行（含禁用项）；收起的披露件内容由浏览器隐藏，其内可聚焦元素移出 Tab 序与可达性树，展开后恢复 |
+| `Enter` / `Space` | 由原生 `<summary>` 展开或收起当前披露；禁用项取消激活，保持可聚焦并播报 `aria-disabled` |
+| `Tab` | 到达触发行（含禁用项）；收起的披露内容由浏览器隐藏，其内可聚焦元素移出 Tab 序与可达性树，展开后恢复 |
 
 ## 数据属性
 

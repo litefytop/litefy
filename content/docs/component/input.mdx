@@ -17,7 +17,7 @@ An input with leading/trailing slots.
 
 ### Field
 
-Passing any of `label` / `description` / `validate` assembles a field: the label floats inside the input's top-left corner, shrinks and rises when focused or already filled, and stays floated when a leading slot is present — the slot drops into the value's band instead of pushing the label aside.
+Passing any of `label` / `description` / `validate` assembles a field: the label floats into the notch in the input's top border and shrinks as it lands; a leading slot keeps it floated — the slot drops into the value's band instead of pushing the label aside.
 
 <ComponentPreview name="input-field" />
 
@@ -47,14 +47,14 @@ The input component with slots and validation support.
 | `leading`         | `ReactNode`                                                                                     | Leading slot content (e.g., icons)                                                                                                                            |
 | `trailing`        | `ReactNode`                                                                                     | Trailing slot content (e.g., buttons, icons)                                                                                                                  |
 | `invalid`         | `boolean`                                                                                       | Whether the input is in an invalid state                                                                                                                      |
-| `label`           | `React.ReactNode`                                                                               | Floating label rendered inside the input's top-left corner, rising when focused or filled; it also serves as the input's accessible name                     |
+| `label`           | `React.ReactNode`                                                                               | Floating label, notched into the top border when floated (on focus, content or a leading slot); it also serves as the input's accessible name                     |
 | `description`     | `React.ReactNode`                                                                               | Helper text rendered below the input; replaced by the error message when validation fails                                                                     |
 | `validate`        | `(value: string) => FieldValidateResult`                                                        | Validation function; a string is the error message, `false` marks invalid with no message, `null`/`true` passes; passing it switches the input into field mode |
 | `validateTrigger` | `'submit' \| 'change' \| 'blur'`                                                                | When validation runs; on submit all fields gate together, and a field with an existing error revalidates on change, defaults to `'submit'`                    |
 | `fieldClassNames` | `FieldClassNames` | Class name slots of the field mechanism (label, description, validation hint) |
 | `className`       | `string`                                                                                        | Custom class for the field shell; defaults to `w-full min-w-0 max-w-[20rem]` (20rem maximum)                                                                  |
 | `style`           | `React.CSSProperties`                                                                           | Inline style for the field shell                                                                                                                              |
-| `classNames`      | `{ group?: string; leading?: string; trailing?: string; root?: string }`                        | Custom class names for the group shell (`group`), the leading/trailing slots and the inner input (`root`)                                                     |
+| `classNames`      | `{ field?: string; leading?: string; trailing?: string; root?: string }`                        | Custom class names for the field frame (`field`), the leading/trailing slots and the inner input (`root`)                                                     |
 | `styles`          | `{ leading?: React.CSSProperties; trailing?: React.CSSProperties; root?: React.CSSProperties }` | Inline styles for the leading/trailing slots and the inner input (`root`)                                                                                     |
 | `...props`        | `React.ComponentProps<"input">`                                                                 | Supports all native input props (except `type`, `className`)                                                                                                  |
 

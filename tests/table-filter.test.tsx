@@ -94,6 +94,14 @@ function radioByText(root: ParentNode, text: string): HTMLElement | null {
     return radios.find((item) => item.textContent?.includes(text)) ?? null;
 }
 
+function showFilterTab(container: HTMLElement): void {
+    for (const th of Array.from(container.querySelectorAll<HTMLElement>("th"))) {
+        const tab = Array.from(th.querySelectorAll<HTMLElement>('[role="tab"]')).find((item) => item.textContent === "Filter");
+        if (tab)
+            click(tab);
+    }
+}
+
 function mountTarget(): HTMLElement {
     const el = document.createElement("div");
     document.body.append(el);
@@ -144,6 +152,7 @@ describe("Table header filtering", () => {
     it("checks a value and filters rows via the built-in pipeline", () => {
         const onFiltersChange = vi.fn();
         const container = mount(<DataTableSkin data={tasks} columns={columns} rowKey={(row) => row.title} onFiltersChange={onFiltersChange} />);
+        showFilterTab(container);
         const check = checkboxByLabel(container, "high");
         expect(check).not.toBeNull();
         click(check!);
@@ -163,6 +172,7 @@ describe("Table header filtering", () => {
     it("toggles a value by clicking its text, not just the checkbox indicator", () => {
         const onFiltersChange = vi.fn();
         const container = mount(<DataTableSkin data={tasks} columns={columns} rowKey={(row) => row.title} onFiltersChange={onFiltersChange} />);
+        showFilterTab(container);
         const row = Array.from(container.querySelectorAll("label")).find((item) => item.textContent?.trim() === "high");
         expect(row).not.toBeNull();
         const text = row!.querySelector("span.truncate");
@@ -175,6 +185,7 @@ describe("Table header filtering", () => {
     it("commits a number condition rule on Enter and clears via the panel button", () => {
         const onFiltersChange = vi.fn();
         const container = mount(<DataTableSkin data={tasks} columns={columns} rowKey={(row) => row.title} onFiltersChange={onFiltersChange} />);
+        showFilterTab(container);
         const gt = Array.from(container.querySelectorAll<HTMLInputElement>('input[type="number"]')).find((item) => item.getAttribute("aria-label")?.includes(">"));
         expect(gt).not.toBeNull();
         setInput(gt!, "4");
@@ -198,10 +209,6 @@ describe("Table header filtering", () => {
         const custom = radioByText(priorityTh!, "Custom order");
         expect(custom).not.toBeNull();
         click(custom!);
-        const seq = priorityTh!.querySelector<HTMLInputElement>('input[type="text"][aria-label="Custom order"]');
-        expect(seq).not.toBeNull();
-        setInput(seq!, "high, medium, low");
-        pressEnter(seq!);
         const next = onSortChange.mock.lastCall?.[0] as SortState<Task>;
         expect(next).toMatchObject({ key: "priority", direction: "asc", sequence: ["high", "medium", "low"] });
         /* 回写受控状态后按序列索引排序：high → medium → low → 序列外 */

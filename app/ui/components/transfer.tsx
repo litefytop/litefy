@@ -22,12 +22,14 @@ export interface TransferProps extends Omit<React.ComponentProps<"div">, "classN
     moveRightLabel?: string;
     moveLeftLabel?: string;
     showMoveLabels?: boolean;
+    selectAllLabel?: string;
     renderItem?: (item: TransferItemConfig) => React.ReactNode;
     className?: string;
     classNames?: {
         panel?: string;
         header?: string;
         head?: string;
+        selectAll?: CheckboxClassNames | ((state: SlotState) => CheckboxClassNames);
         count?: string;
         body?: string;
         empty?: string;
@@ -41,7 +43,7 @@ export interface TransferProps extends Omit<React.ComponentProps<"div">, "classN
         item?: React.CSSProperties;
     };
 }
-export function Transfer({ size = "2xl", dataSource, value: controlledValue, defaultValue, onChange, titles, moveRightLabel = "Move right", moveLeftLabel = "Move left", showMoveLabels = false, renderItem, className, classNames, styles, ...props }: TransferProps) {
+export function Transfer({ size = "2xl", dataSource, value: controlledValue, defaultValue, onChange, titles, moveRightLabel = "Move right", moveLeftLabel = "Move left", showMoveLabels = false, selectAllLabel = "Select all", renderItem, className, classNames, styles, ...props }: TransferProps) {
     const [uncontrolledValue, setValue] = React.useState<string[]>(defaultValue ?? []);
     const isControlled = controlledValue !== undefined;
     const value = isControlled ? controlledValue : uncontrolledValue;
@@ -85,9 +87,14 @@ export function Transfer({ size = "2xl", dataSource, value: controlledValue, def
         {renderItemContent(item)}
       </Checkbox>));
     };
-    const renderPanel = (items: TransferItemConfig[], checked: ReadonlySet<string>, setChecked: (next: ReadonlySet<string>) => void, title: React.ReactNode, moveButton: React.ReactNode) => (<div className={classNames?.panel} style={styles?.panel}>
+    const renderPanel = (items: TransferItemConfig[], checked: ReadonlySet<string>, setChecked: (next: ReadonlySet<string>) => void, title: React.ReactNode, moveButton: React.ReactNode) => {
+        const selectable = items.filter((item) => !item.disabled);
+        const allChecked = selectable.length > 0 && selectable.every((item) => checked.has(item.value));
+        const someChecked = checked.size > 0 && !allChecked;
+        return (<div className={classNames?.panel} style={styles?.panel}>
       <div className={classNames?.header} style={styles?.header}>
         <span className={classNames?.head}>
+          <Checkbox classNames={typeof classNames?.selectAll === "function" ? classNames.selectAll({ disabled: selectable.length === 0 }) : classNames?.selectAll} checked={allChecked} indeterminate={someChecked} disabled={selectable.length === 0} aria-label={selectAllLabel} onCheckedChange={(next) => setChecked(next ? new Set(selectable.map((item) => item.value)) : new Set())}/>
           {title}
           <span className={classNames?.count}>
             {checked.size}/{items.length}
@@ -99,6 +106,7 @@ export function Transfer({ size = "2xl", dataSource, value: controlledValue, def
         {renderItems(items, checked, setChecked)}
       </div>
     </div>);
+    };
     const moveRightDisabled = sourceChecked.size === 0;
     const moveLeftDisabled = targetChecked.size === 0;
     const moveRightButton = <Button type="button" data-variant="text" aria-label={moveRightLabel} disabled={moveRightDisabled} onClick={moveRight} className={resolveSlotClassName(classNames?.move, { disabled: moveRightDisabled })} icon={<ArrowRight aria-hidden/>}>{showMoveLabels ? moveRightLabel : null}</Button>;

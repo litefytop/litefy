@@ -1,13 +1,11 @@
 "use client";
 import * as React from "react";
 import { Eye, EyeOff } from "./icons";
-import { Field, type FieldClassNames, type FieldValidateResult } from "./form";
-export interface PasswordGroupProps extends Omit<React.ComponentProps<"div">, "className"> {
-    className?: string;
-    invalid?: boolean;
-}
-export function PasswordGroup({ className, invalid, ...props }: PasswordGroupProps) {
-    return <div {...props} data-invalid={invalid || undefined} className={className}/>;
+import { FormField, type FieldClassNames, type FieldValidateResult } from "./form";
+import { Field, type FieldProps } from "./field";
+export type PasswordFieldProps = FieldProps;
+export function PasswordField(props: PasswordFieldProps) {
+    return <Field {...props}/>;
 }
 export interface PasswordRootProps extends Omit<React.ComponentProps<"input">, "type" | "className"> {
     className?: string;
@@ -86,22 +84,29 @@ export const Password = ({ className, style, visible: controlledVisible, default
         }
     };
     const hintId = React.useId();
-    const composeGroup = (field?: { id: string; name: string; describedBy: string | undefined; invalid: boolean }) => {
+    const composeGroup = (field?: { id: string; name: string; describedBy: string | undefined; invalid: boolean; label?: React.ReactNode; labeled?: boolean }) => {
         const describedBy = [field?.describedBy, hintId, props["aria-describedby"]].filter(Boolean).join(" ") || undefined;
-        return (<PasswordGroup invalid={invalid || field?.invalid} className={className} style={style}>
-          <PasswordRoot {...props} disabled={disabled} visible={visible} id={field?.id ?? props.id} name={field?.name ?? props.name} autoComplete={props.autoComplete ?? "current-password"} aria-invalid={invalid || field?.invalid || undefined} aria-describedby={describedBy} onKeyDown={handleKeyDown} onKeyUp={handleKeyUp} className={classNames?.root} style={styles?.root}/>
-          <PasswordToggle visible={visible} disabled={disabled} onClick={handleToggle} className={classNames?.toggle} style={styles?.toggle} classNames={{ icon: classNames?.toggleIcon }}/>
+        const filled = String(props.value ?? props.defaultValue ?? "").length > 0;
+        return (<PasswordField
+          invalid={invalid || field?.invalid}
+          disabled={disabled}
+          filled={filled}
+          label={field?.labeled ? field.label : undefined}
+          suffix={<PasswordToggle visible={visible} disabled={disabled} onClick={handleToggle} className={classNames?.toggle} style={styles?.toggle} classNames={{ icon: classNames?.toggleIcon }}/>}
+          className={className} style={style}
+        >
+          <PasswordRoot {...props} disabled={disabled} visible={visible} id={field?.id ?? props.id} name={field?.name ?? props.name} placeholder={field?.labeled ? undefined : props.placeholder} autoComplete={props.autoComplete ?? "current-password"} aria-invalid={invalid || field?.invalid || undefined} aria-describedby={describedBy} onKeyDown={handleKeyDown} onKeyUp={handleKeyUp} className={classNames?.root} style={styles?.root}/>
           <span id={hintId} className={classNames?.hint} style={styles?.hint}>
             <kbd className={classNames?.hintKey} style={styles?.hintKey}>
               Ctrl
             </kbd>
           </span>
-        </PasswordGroup>);
+        </PasswordField>);
     };
     if (label === undefined && description === undefined && validate === undefined) {
         return composeGroup();
     }
-    return (<Field
+    return (<FormField
       name={props.name ?? ""}
       label={label}
       description={description}
@@ -110,6 +115,6 @@ export const Password = ({ className, style, visible: controlledVisible, default
       validateTrigger={validateTrigger}
       fieldClassNames={fieldClassNames}
     >
-      {(f) => composeGroup({ id: f.id, name: f.name, describedBy: f.describedBy, invalid: f.invalid })}
-    </Field>);
+      {(f) => composeGroup({ id: f.id, name: f.name, describedBy: f.describedBy, invalid: f.invalid, label: f.label, labeled: f.labeled })}
+    </FormField>);
 };

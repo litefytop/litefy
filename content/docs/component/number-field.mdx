@@ -21,7 +21,7 @@ Bare usage is a plain numeric input with keyboard and focused-wheel stepping; `p
 
 ### Field mode
 
-Passing any of `label` / `description` / `validate` assembles a full field, with the label floating inside the input's top-left corner and rising on focus or when filled; with `prefix` it stays floated above the value band while the prefix drops into that band, each taking its own row.
+Passing any of `label` / `description` / `validate` assembles a full field, with the label notched into the input's top border on focus or when filled; with `prefix` it stays floated in the notch while the prefix drops into the value band, each taking its own row.
 
 <ComponentPreview name="number-field-field" />
 
@@ -52,7 +52,7 @@ Ready-to-use finished components.
 | `thousands`       | `boolean`                                              | Groups the integer part with thousand separators while unfocused; the committed value never contains separators, defaults to `false`                             |
 | `prefix`          | `React.ReactNode`                                      | Leading addon slot content (such as a currency symbol) — not consumed in the cell form; content renders the addon slot, `null` / empty string renders nothing there |
 | `suffix`          | `React.ReactNode`                                      | Trailing addon slot content — not consumed in the cell form; content renders the addon slot, `null` / empty string renders nothing there |
-| `label`           | `React.ReactNode`                                      | Floating label rendered inside the input's top-left corner; with `prefix` it stays floated and never drops (the prefix pins it immediately), rising on focus or when filled; passing it enters field mode |
+| `label`           | `React.ReactNode`                                      | Floating label, notched into the top border when floated; with `prefix` it stays floated and never drops (the prefix pins it immediately), floating on focus or when filled; passing it enters field mode |
 | `variant`         | `'inline'`                                             | Inline stepper form: a three-cell shell with stepper buttons, no label slot, no addon slots, no field mechanism; in `inline` any `label` / `description` / `validate` passed alongside is ignored |
 | `fieldClassNames` | `FieldClassNames`                                      | Class name slots of the field mechanism (label, description, validation hint) |
 | `description`     | `React.ReactNode`                                      | Field description attached to the input via `aria-describedby`                                                                                                    |

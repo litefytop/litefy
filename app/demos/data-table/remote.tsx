@@ -25,14 +25,24 @@ function renderName(row: Product) {
 
 export default function Demo() {
   const remote = useRemoteSort<keyof Product>({
-    sortableKeys: ["name", "price", "stock"],
+    sortableKeys: ["name", "category", "price", "stock"],
   });
 
+  /* Stand-in for the database: applies the sort state the component reports,
+     including the custom-order sequence (server-side CASE-style ranking). */
   const sorted = React.useMemo(() => {
     const active = remote.sort;
     if (!active) return allProducts;
-    const { key, direction } = active;
+    const { key, direction, sequence } = active;
     return [...allProducts].toSorted((a, b) => {
+      if (sequence) {
+        const rank = (row: Product) => {
+          const index = sequence.indexOf(String(row[key]));
+          return index === -1 ? sequence.length : index;
+        };
+        const diff = rank(a) - rank(b);
+        if (diff !== 0) return diff;
+      }
       const cmp = a[key] > b[key] ? 1 : a[key] < b[key] ? -1 : 0;
       return direction === "asc" ? cmp : -cmp;
     });
@@ -40,6 +50,7 @@ export default function Demo() {
 
   return (
     <DataTable
+      remoteSort
       data={sorted}
       sort={remote.sort}
       onSortChange={remote.setSort}
@@ -52,7 +63,14 @@ export default function Demo() {
           span: 3,
           render: renderName,
         },
-        { key: "category", header: "Category", filterable: false, span: 2 },
+        {
+          key: "category",
+          header: "Category",
+          filterType: "enum",
+          options: ["Peripherals", "Displays", "Accessories"],
+          customSort: true,
+          span: 2,
+        },
         { key: "price", header: "Price", sortable: true, filterable: false, render: (row) => `$${row.price}` },
         { key: "stock", header: "Stock", sortable: true, filterable: false },
       ]}

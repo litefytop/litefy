@@ -178,7 +178,7 @@ export default {
     name: "Disclosure",
     displayName: {
       en: "Disclosure",
-      zh: "披露件",
+      zh: "披露",
     },
   },
   donut: {
@@ -200,6 +200,13 @@ export default {
     displayName: {
       en: "Dropdown Menu",
       zh: "下拉菜单",
+    },
+  },
+  field: {
+    name: "Field",
+    displayName: {
+      en: "Field",
+      zh: "字段框",
     },
   },
   "filter-combobox": {
@@ -227,7 +234,7 @@ export default {
     name: "Group",
     displayName: {
       en: "Group",
-      zh: "控件组",
+      zh: "组",
     },
   },
   image: {

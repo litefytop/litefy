@@ -15,7 +15,7 @@ A native `<details>` + `<summary>` disclosure — expanding, exclusivity and key
   name="disclosure-basic"
 />
 
-> Disclosure and Collapse stay parallel: Disclosure is implemented over native elements with zero JS state and toggles instantly (no animation); pick Collapse when you need controlled open state (`open` / `onOpenChange` driving the state) or a height animation — its panel and state handling are slightly heavier. Choose one of the two per scenario.
+> Disclosure and Collapse are an either-or pair: Disclosure is implemented over native elements with zero JS state and toggles instantly (no animation); pick Collapse when you need controlled open state (`open` / `onOpenChange` driving the state) or a height animation — its panel and state handling are slightly heavier.
 
 ### Variants
 
@@ -41,7 +41,7 @@ A native `<details>` + `<summary>` disclosure — expanding, exclusivity and key
   name="disclosure-disabled"
 />
 
-### Collapse group
+### Disclosure group
 
 `DisclosureGroup` renders a group of disclosures data-driven through `items`; every item expands independently by default.
 

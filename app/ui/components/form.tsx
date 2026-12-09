@@ -55,7 +55,7 @@ export type FieldRenderInfo = {
   id: string;
   labelId: string;
   label: React.ReactNode;
-  /** True only when a visible label node exists — hosts gate their floating layout (pt/pb shift, notch legend) on this. */
+  /** True only when a visible label node exists — hosts gate their floating layout (Group label slot, float padding) on this. */
   labeled: boolean;
   name: string;
   hintId: string;
@@ -63,7 +63,7 @@ export type FieldRenderInfo = {
   invalid: boolean;
   describedBy: string | undefined;
 };
-export interface FieldProps {
+export interface FormFieldProps {
   name: string;
   label?: React.ReactNode;
   description?: React.ReactNode;
@@ -91,7 +91,7 @@ const normalize = (
   }
   return { ok: false, message: result.message, markInvalid: result.invalid !== false };
 };
-export function Field({
+export function FormField({
   name,
   label,
   description,
@@ -102,7 +102,7 @@ export function Field({
   fieldClassNames,
   fieldStyles,
   children,
-}: FieldProps) {
+}: FormFieldProps) {
   const { register, registerField, unregisterField } = React.useContext(FormContext);
   const autoId = React.useId();
   const id = idProp ?? autoId;

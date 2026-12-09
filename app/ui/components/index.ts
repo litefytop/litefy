@@ -22,6 +22,7 @@ export * from "./context-menu";
 export * from "./dialog";
 export * from "./donut";
 export * from "./drawer";
+export * from "./field";
 export * from "./group";
 export * from "./dropdown-menu";
 export * from "./floating-toc";

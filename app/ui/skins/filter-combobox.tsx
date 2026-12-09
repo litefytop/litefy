@@ -7,7 +7,7 @@ import { dialogPartClasses } from "./dialog";
 import { listBoxOptionHoverClasses } from "./listbox";
 import type { FilterComboboxProps, FilterOptionRenderArgs } from "../components/filter-combobox";
 import { cn, mergeSlots } from "../utils/cn";
-import { fieldFrameClasses, fieldGroupBaseClasses } from "./input";
+import { fieldFrameClasses, fieldBaseClasses } from "./field";
 
 const filterIconButtonClasses = "size-7 shrink-0";
 const filterTextButtonClasses = /* @__PURE__ */ cn(
@@ -25,11 +25,11 @@ const filterTextButtonDisabledClasses = /* @__PURE__ */ cn(
 // 前缀 / 后缀 addon 一律 11 基（44px 触控目标，schemes 第 12 条）：负边距出血盖住 bar 内距，
 // 让 44px 盒恰好填满 min-h-field 的字段框高度而不撑高
 const prefixClasses =
-  "flex size-11 shrink-0 items-center justify-center -my-1 -ml-2";
+  "flex min-h-[var(--height-field)] min-w-[var(--height-field)] shrink-0 items-center justify-center -my-1 -ml-2";
 
 // 清空钮 = input group 容器的后缀段：size-11 触控目标，负边距出血盖住 bar 内距，
 // 透明融入面板——不自绘背景与端帽圆角，文字色继承面板
-const clearLayoutClasses = "size-11 -my-1 -mr-2";
+const clearLayoutClasses = "min-h-[var(--height-field)] min-w-[var(--height-field)] -my-1 -mr-2";
 const clearClasses = /* @__PURE__ */ cn(
   buttonTextFieldClasses,
   buttonTextIconFaceClasses,
@@ -45,13 +45,13 @@ const clearDisabledClasses = /* @__PURE__ */ cn(
 
 const triggerLayoutClasses = "items-center gap-x-1 px-2 py-1 text-sm";
 const triggerClasses = /* @__PURE__ */ cn(
-  fieldGroupBaseClasses,
+  fieldBaseClasses,
   fieldFrameClasses,
   triggerLayoutClasses,
   "cursor-pointer focus-visible:focus-ring bg-background text-foreground shadow-frame",
 );
 const triggerDisabledClasses = /* @__PURE__ */ cn(
-  fieldGroupBaseClasses,
+  fieldBaseClasses,
   fieldFrameClasses,
   triggerLayoutClasses,
   "cursor-not-allowed bg-disabled text-disabled-foreground shadow-frame",

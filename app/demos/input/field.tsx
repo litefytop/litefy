@@ -1,5 +1,5 @@
 import { Input } from "@/ui/skins";
 
 export default function Demo() {
-  return <Input label="Email" placeholder="you@example.com" />;
+  return <Input label="Email" />;
 }

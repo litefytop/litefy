@@ -9,7 +9,7 @@ description: 双面板穿梭框，通过复选框勾选在来源与目标列表�
 
 ## 用法
 
-双面板穿梭：`dataSource` 为全部条目，`value` 为目标面板条目。
+双面板穿梭：`dataSource` 为全部条目，`value` 为目标面板条目；各面板头行首部是全选复选框。
 
 <ComponentPreview
   name="transfer-basic"
@@ -20,6 +20,8 @@ description: 双面板穿梭框，通过复选框勾选在来源与目标列表�
 每个条目的 `disabled` 独立禁用复选框，使用 `bg-disabled`、`text-disabled-foreground` 与 `cursor-not-allowed`。
 
 两个移动按钮按本侧有无勾选项分别禁用。
+
+面板内已无可选条目时，该面板的全选复选框同样原生禁用；全选只覆盖未禁用条目。
 
 <ComponentPreview name="transfer-disabled" />
 
@@ -46,10 +48,11 @@ description: 双面板穿梭框，通过复选框勾选在来源与目标列表�
 | `moveRightLabel` | `string`                                                                      | 本组件自带的右移按钮的可访问名称，默认 `'Move right'`            |
 | `moveLeftLabel`  | `string`                                                                      | 本组件自带的左移按钮的可访问名称，默认 `'Move left'`             |
 | `showMoveLabels` | `boolean`                                                                     | 移动按钮渲染可见文字（图标 + 文字），默认 `false`——label 仅作可访问名称、按钮为纯图标 |
+| `selectAllLabel` | `string`                                                                      | 面板全选复选框的可访问名称，默认 `'Select all'`                  |
 | `size`           | `"sm" \| "md" \| "lg" \| "xl" \| "2xl"`                                                                    | 最大宽度依次为 20、24、28、32、40rem，默认 `"2xl"`                               |
 | `style`          | `React.CSSProperties`                                                                          | 根元素内联样式                                                        |
 | `className`      | `string`                                                                      | 自定义类名，应用于根元素                                  |
-| `classNames`     | `{ panel?: string; header?: string; head?: string; count?: string; body?: string; empty?: string; item?: CheckboxClassNames \| ((state: SlotState) => CheckboxClassNames); move?: SlotClassName }` | `head` 包住头行起端的标题与计数；`item` 按条目的 `{ disabled }` 返回 Checkbox 槽位；`move` 按按钮的 `{ disabled }` 返回类串；其余槽为固定类名 |
+| `classNames`     | `{ panel?: string; header?: string; head?: string; selectAll?: CheckboxClassNames \| ((state: SlotState) => CheckboxClassNames); count?: string; body?: string; empty?: string; item?: CheckboxClassNames \| ((state: SlotState) => CheckboxClassNames); move?: SlotClassName }` | `head` 包住全选框、标题与计数；`selectAll` / `item` 按 `{ disabled }` 返回 Checkbox 槽位；`move` 按按钮的 `{ disabled }` 返回类串；其余槽为固定类名 |
 | `styles`        | `{ panel?: React.CSSProperties; header?: React.CSSProperties; body?: React.CSSProperties; item?: React.CSSProperties }` | 各面板、头行、列表体与条目的内联样式；没有 `root` 槽位 |
 
 ### TransferItemConfig
@@ -66,7 +69,7 @@ description: 双面板穿梭框，通过复选框勾选在来源与目标列表�
 
 | 按键 | 描述 |
 | --- | --- |
-| `Tab` | 依次到达每个条目的复选框，然后是两个移动按钮；某一侧没有勾选时该侧按钮为 `disabled`，不进入 Tab 序 |
+| `Tab` | 依次到达每个面板的全选复选框、该面板的条目复选框，然后是两个移动按钮；某一侧没有勾选时该侧按钮为 `disabled`，不进入 Tab 序 |
 | `Space` | 切换聚焦的复选框——原生 `<input type="checkbox">` 行为 |
 | `Enter` | 切换聚焦的复选框——`CheckboxRoot` 调用 `preventDefault()` 并点击该 input |
 

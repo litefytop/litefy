@@ -56,8 +56,8 @@ export default function Demo() {
       columns={[
         { key: "title", header: "Task", sortable: true, span: 3 },
         { key: "owner", header: "Owner", filterType: "text", span: 2 },
-        { key: "status", header: "Status", filterType: "enum", sortable: true, span: 2 },
-        { key: "priority", header: "Priority", filterType: "enum", sortable: true, span: 2, render: renderPriority },
+        { key: "status", header: "Status", filterType: "enum", options: ["Todo", "Doing", "Done"], sortable: true, span: 2 },
+        { key: "priority", header: "Priority", filterType: "enum", options: ["High", "Medium", "Low"], sortable: true, span: 2, render: renderPriority },
         { key: "points", header: "Points", filterType: "number", sortable: true },
         { key: "dueDate", header: "Due date", filterType: "date", sortable: true },
       ]}

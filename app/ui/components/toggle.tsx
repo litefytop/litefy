@@ -30,6 +30,7 @@ export interface ToggleOptionConfig {
     value: string;
     disabled?: boolean;
     className?: string;
+    attrs?: Record<string, string>;
 }
 export interface ToggleGroupProps extends Omit<React.ComponentProps<"div">, "className" | "children" | "onChange"> {
     options: ToggleOptionConfig[];
@@ -55,7 +56,7 @@ export function ToggleGroup({ options, value: controlledValue, defaultValue = EM
         onChange?.(next);
     };
     return (<div {...props} className={className}>
-      {options.map((option) => (<Toggle key={option.value} value={option.value} disabled={disabled || option.disabled} checked={selectedSet.has(option.value)} onCheckedChange={() => handleToggle(option.value)} className={option.className ?? itemClassName}>
+      {options.map((option) => (<Toggle key={option.value} {...option.attrs} value={option.value} disabled={disabled || option.disabled} checked={selectedSet.has(option.value)} onCheckedChange={() => handleToggle(option.value)} className={option.className ?? itemClassName}>
           {option.label}
         </Toggle>))}
     </div>);

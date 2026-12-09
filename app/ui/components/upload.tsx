@@ -38,6 +38,7 @@ export interface UploadClassNames {
     hiddenInput?: string;
     label?: string;
     hint?: string;
+    reject?: string;
 }
 export interface UploadStyles {
     dropzone?: React.CSSProperties;
@@ -67,6 +68,7 @@ export function Upload({ accept, multiple = false, maxCount, maxSize, disabled =
     const controllersRef = React.useRef(new Map<string, AbortController>());
     const dragDepthRef = React.useRef(0);
     const [dragging, setDragging] = React.useState(false);
+    const [rejectList, setRejectList] = React.useState<UploadReject[]>([]);
     const callbacksRef = React.useRef({
         accept,
         multiple,
@@ -107,12 +109,17 @@ export function Upload({ accept, multiple = false, maxCount, maxSize, disabled =
     };
     const validate = (files: File[]) => {
         const options = callbacksRef.current;
-        const remaining = options.maxCount === undefined
-            ? Number.POSITIVE_INFINITY
-            : Math.max(0, options.maxCount - controllersRef.current.size);
+        const single = options.multiple !== true;
+        const held = controllersRef.current.size;
+        const capacity = single
+            ? 1
+            : options.maxCount === undefined
+                ? Number.POSITIVE_INFINITY
+                : Math.max(0, options.maxCount - held);
         const items: UploadItem[] = [];
         const rejects: UploadReject[] = [];
-        const candidates = options.multiple ? files : files.slice(0, 1);
+        const candidates = single ? files.slice(0, 1) : files;
+        const overflow = single ? files.slice(1) : [];
         for (const file of candidates) {
             if (!matchesAccept(file, options.accept)) {
                 rejects.push({ file, reason: "accept", message: `File type not allowed: ${file.name}` });
@@ -122,19 +129,34 @@ export function Upload({ accept, multiple = false, maxCount, maxSize, disabled =
                 rejects.push({ file, reason: "maxSize", message: `File exceeds max size: ${file.name}` });
                 continue;
             }
-            if (items.length >= remaining) {
+            if (items.length >= capacity) {
                 rejects.push({
                     file,
                     reason: "maxCount",
-                    message: `Exceeds max count of ${options.maxCount}: ${file.name}`,
+                    message: `Exceeds max count of ${options.maxCount}`,
                 });
                 continue;
+            }
+            if (single) {
+                for (const [heldUid, heldController] of controllersRef.current) {
+                    heldController.abort();
+                    callbacksRef.current.onFileRemove?.(heldUid);
+                }
+                controllersRef.current.clear();
             }
             const uid = `upload-${++uidSeed}`;
             const controller = new AbortController();
             controllersRef.current.set(uid, controller);
             items.push({ uid, file, signal: controller.signal });
         }
+        if (overflow.length > 0) {
+            rejects.push({
+                file: overflow[0],
+                reason: "maxCount",
+                message: "Only one file allowed, extra files were discarded",
+            });
+        }
+        setRejectList(rejects);
         if (items.length > 0)
             options.onFilesAccepted?.(items);
         if (rejects.length > 0)
@@ -143,12 +165,14 @@ export function Upload({ accept, multiple = false, maxCount, maxSize, disabled =
     const remove = (uid: string) => {
         controllersRef.current.get(uid)?.abort();
         controllersRef.current.delete(uid);
+        setRejectList([]);
         callbacksRef.current.onFileRemove?.(uid);
     };
     const clear = () => {
         for (const controller of controllersRef.current.values())
             controller.abort();
         controllersRef.current.clear();
+        setRejectList([]);
     };
     React.useEffect(() => {
         const controllers = controllersRef.current;
@@ -215,5 +239,6 @@ export function Upload({ accept, multiple = false, maxCount, maxSize, disabled =
             </span>
           </>)}
       </UploadDropzone>
+      {rejectList.length > 0 && (<span role="alert" className={classNames?.reject}>{rejectList.map((reject) => reject.message).join(" · ")}</span>)}
     </UploadRoot>);
 }

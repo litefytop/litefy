@@ -135,7 +135,7 @@
       "icons",
       "use-combobox",
       "use-remote-pagination",
-      "input"
+      "field"
     ]
   },
   "command": {
@@ -195,7 +195,7 @@
       "use-floating-panel",
       "date-math",
       "button",
-      "input"
+      "field"
     ]
   },
   "dialog": {
@@ -248,6 +248,14 @@
       "popover"
     ]
   },
+  "field": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/field.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/field.tsx",
+    "dependence": [
+      "group"
+    ]
+  },
   "filter-combobox": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/filter-combobox.tsx",
@@ -259,7 +267,7 @@
       "filter-query",
       "combobox-query",
       "listbox",
-      "input"
+      "field"
     ]
   },
   "floating-toc": {
@@ -310,7 +318,8 @@
     "url": "https://litefy.top/r/app/ui/components/input.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/input.tsx",
     "dependence": [
-      "form"
+      "form",
+      "field"
     ]
   },
   "lattice-loader": {
@@ -370,8 +379,8 @@
       "icons",
       "popover",
       "form",
+      "field",
       "cn",
-      "input",
       "listbox"
     ]
   },
@@ -391,8 +400,8 @@
     "url": "https://litefy.top/r/app/ui/components/number-field.tsx",
     "dependence": [
       "icons",
-      "input",
       "form",
+      "field",
       "cn"
     ]
   },
@@ -425,7 +434,7 @@
     "dependence": [
       "icons",
       "form",
-      "input"
+      "field"
     ]
   },
   "picker": {
@@ -497,6 +506,7 @@
       "use-floating-panel",
       "floating-position",
       "form",
+      "field",
       "listbox"
     ]
   },
@@ -574,7 +584,8 @@
     "url": "https://litefy.top/r/app/ui/components/textarea.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/textarea.tsx",
     "dependence": [
-      "form"
+      "form",
+      "field"
     ]
   },
   "thought-line": {
@@ -805,8 +816,7 @@
     "type": "skin",
     "url": "https://litefy.top/r/app/ui/skins/number.tsx",
     "dependence": [
-      "form",
-      "input"
+      "field"
     ]
   },
   "paper": {

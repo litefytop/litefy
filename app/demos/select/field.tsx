@@ -12,7 +12,6 @@ export default function Demo() {
       label="Framework"
       defaultValue="react"
       options={options}
-      placeholder="Select a framework"
     />
   );
 }

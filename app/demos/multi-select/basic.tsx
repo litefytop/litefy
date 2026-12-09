@@ -15,7 +15,7 @@ export default function MultiSelectBasicDemo() {
   return (
     <MultiSelect
       options={options}
-      placeholder="Categories"
+      label="Categories"
     />
   );
 }

@@ -7,5 +7,5 @@ const options = [
 ];
 
 export default function Demo() {
-  return <MultiSelect options={options} placeholder="Unavailable" disabled />;
+  return <MultiSelect options={options} label="Categories" disabled />;
 }

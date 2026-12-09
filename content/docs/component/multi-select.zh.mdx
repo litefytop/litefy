@@ -41,9 +41,8 @@ Popover + listbox 多选控件，选项由 `options` 驱动，支持分组。
 | `value`        | `string[]`                                     | 受控选中值                                        |
 | `defaultValue` | `string[]`                                     | 默认选中值（非受控），默认 `[]`                           |
 | `onChange`     | `(values: string[]) => void`                   | 每次切换后的全量选中值                                  |
-| `trigger`      | `React.ReactNode`                              | 自定义触发内容，缺省为占位文本钮                             |
-| `placeholder`  | `string`                                       | 占位文本，同时作面板的 `aria-label`，默认 `Select options` |
-| `label`        | `React.ReactNode`                              | 浮动标签，渲染在触发器左端，面板开合或已有选中值时上浮；随触发钮内容进入可访问名，自定义 `trigger` 时不进触发钮 |
+| `trigger`      | `React.ReactNode`                              | 自定义触发内容，缺省为已选计数文案                        |
+| `label`        | `React.ReactNode`                              | 浮动标签，渲染在触发器左端，面板开合或已有选中值时上浮；字符串 `label` 兼作触发钮与候选面板的可访问名，自定义 `trigger` 时不进触发钮 |
 | `description`  | `React.ReactNode`                              | 渲染于触发钮下方的辅助文字，校验失败时被错误信息替代 |
 | `validate`     | `(value: string) => FieldValidateResult`       | 校验函数；传入即进入字段模式，提交时门禁、已有错误时变更即重验 |
 | `validateTrigger` | `'submit' \| 'change' \| 'blur'`            | 校验时机，默认 `'submit'` |

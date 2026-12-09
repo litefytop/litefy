@@ -15,8 +15,8 @@ const tags = [
 export default function Demo() {
   return (
     <Form onSubmit={() => Promise.resolve(true)} footer={<FormSubmit>Submit</FormSubmit>}>
-      <Input name="name" label="Name" placeholder="Name" />
-      <Select name="plan" label="Plan" options={plans} placeholder="Choose a plan" />
+      <Input name="name" label="Name" />
+      <Select name="plan" label="Plan" options={plans} />
       <MultiSelect name="tags" label="Tags" options={tags} />
     </Form>
   );

@@ -29,7 +29,7 @@ export default function SelectBasicDemo() {
       value={selectedValue}
       onValueChange={setSelectedValue}
       options={options}
-      placeholder="Select a technology..."
+      label="Technology"
     />
   );
 }

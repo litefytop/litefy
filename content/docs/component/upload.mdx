@@ -15,6 +15,16 @@ A drag-and-drop upload area with a solid border: it only selects and validates l
   name="upload-basic"
 />
 
+### Single File
+
+`multiple` defaults to `false` and the capacity is one item in total: picking another valid file replaces the held one, aborting its controller and firing `onFileRemove` with the old uid, with no message for a plain replacement; when several files are picked or dropped at once only the first is kept and the rest are discarded with one `Only one file allowed, extra files were discarded` message that names no files. Messages appear only for count overflow (`maxCount` in multiple mode) or failed validation.
+
+### Multiple Files
+
+`multiple` enables multi-select: every selected or dropped file is accepted, `maxCount` caps the total number of held items and only overflow is reported; each file uploads and is removed independently.
+
+<ComponentPreview name="upload-multiple" />
+
 ### Disabled
 
 `disabled` natively disables the hidden file input; the dropzone is marked `aria-disabled` and removed from the tab order, with clicks, keyboard input, dragging and file selection blocked by JavaScript.
@@ -34,20 +44,20 @@ A drag-and-drop upload area composed of the parts below, encapsulating validatio
 | Prop              | Type                                | Description                                                                                                                  |
 | ----------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `accept`          | `string`                            | Accepted file types (MIME types, `image/*` or extensions like `.pdf`)                                                        |
-| `multiple`        | `boolean`                           | Allow selecting multiple files, defaults to `false`                                                                          |
-| `maxCount`        | `number`                            | Maximum number of items accepted at once                                                                                     |
+| `multiple`        | `boolean`                           | Allow selecting multiple files, defaults to `false`; when `false` the total cap is one item and a new file replaces the held one |
+| `maxCount`        | `number`                            | Maximum number of items held overall; the remaining slots are computed from the items already held |
 | `maxSize`         | `number`                            | Maximum size of a single file in bytes                                                                                       |
 | `disabled`        | `boolean`                           | Disables click, keyboard and drag interactions, defaults to `false`                                                          |
 | `children`        | `React.ReactNode`                   | Custom dropzone content; defaults to hint text                                                                               |
 | `onFilesAccepted` | `(items: UploadItem[]) => void`     | Fired when validation passes; each item carries `{ uid, file, signal }`                                                      |
-| `onFilesRejected` | `(rejects: UploadReject[]) => void` | Fired when validation fails, with the rejection reasons (`accept` / `maxSize` / `maxCount`)                                  |
-| `onFileRemove`    | `(uid: string) => void`             | Fired after `actionsRef.current.remove(uid)` aborts the matching controller                                                  |
+| `onFilesRejected` | `(rejects: UploadReject[]) => void` | Fired on failed validation, on single-mode whole-batch discard and on count overflow, with the rejection reasons (`accept` / `maxSize` / `maxCount`) |
+| `onFileRemove`    | `(uid: string) => void`             | Fired after `actionsRef.current.remove(uid)` aborts the matching controller; also fired with the old uid when single mode replaces a file |
 | `onDragEnter`     | `(e: React.DragEvent) => void`      | Fired when files are dragged into the dropzone                                                                               |
 | `onDragLeave`     | `(e: React.DragEvent) => void`      | Fired when files are dragged out of the dropzone                                                                             |
 | `actionsRef`      | `React.Ref<UploadActions>`          | Imperative handle exposing `remove(uid)` and `clear()`; `remove` aborts the matching controller before firing `onFileRemove` |
 | `className`       | `string`                            | Custom class for the root; defaults to `w-full min-w-0 max-w-[20rem]` (maximum 20rem)          |
 | `style`           | `React.CSSProperties`               | Custom inline style for the root                                                                                             |
-| `classNames`      | `{ dropzone?; hiddenInput?; label?; hint? }` | `dropzone` controls the drag area; the others target the hidden input, label and hint text; there is no `root` slot |
+| `classNames`      | `{ dropzone?; hiddenInput?; label?; hint?; reject? }` | `dropzone` controls the drag area; the others target the hidden input, label, hint text and rejection line; there is no `root` slot |
 | `styles`          | `{ dropzone?; hiddenInput? }`       | Inline styles for the drag area and hidden input; there is no `root` slot                                                                  |
 
 ---

@@ -22,7 +22,11 @@ const headCellClasses =
   "h-control border-0 px-3 text-left text-sm/5 control-label " +
   "data-[align=right]:text-right data-[align=center]:text-center";
 
-const headLabelClasses = "inline-flex min-w-0 items-center gap-x-1 whitespace-nowrap data-[align=right]:flex-row-reverse";
+const headContentClasses =
+  "flex min-w-0 items-center gap-x-1 " +
+  "data-[align=right]:flex-row-reverse data-[align=right]:justify-start data-[align=center]:justify-center";
+
+const headLabelClasses = "min-w-0 truncate";
 
 const rowClasses =
   "group/table border-b-hair border-border last:border-b-0 text-foreground hover:bg-accent hover:text-accent-foreground " +
@@ -56,6 +60,7 @@ export const tableClasses: TableClassNames = {
   caption: captionClasses,
   frame: frameClasses,
   head: headClasses,
+  headContent: headContentClasses,
   body: bodyClasses,
   headRow: headRowClasses,
   headCell: headCellClasses,

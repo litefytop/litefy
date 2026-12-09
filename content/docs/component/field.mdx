@@ -1,0 +1,61 @@
+---
+title: Field
+description: The fieldset-style frame behind every field control — a bordered shell with the floating label notched into the top border and prefix/suffix slots around the value area.
+---
+
+## Installation
+
+<Installation name="field" />
+
+## Usage
+
+Field is the fieldset-style shell behind the library's field controls: a bordered frame whose floating label notches into the top border, with prefix/suffix slots around the value area.
+
+<ComponentPreview
+  name="field-basic"
+/>
+
+Without a prefix the label sits on the value line as the only empty-state text and floats into the notch on focus or content. Input, Textarea, Password, NumberField, Select and MultiSelect all assemble this same shell — the frame is shared, only the value area differs.
+
+### Prefix
+
+A `prefix` pins the label into the border notch immediately (`data-float="up"`): Input wires its `leading` / `trailing` slots into Field's `prefix` / `suffix`, and the slots share the value band with the text instead of pushing the label away.
+
+<ComponentPreview
+  name="field-prefix"
+/>
+
+## API Reference
+
+### Field
+
+A fieldset-style frame. The float state is `Boolean(label) && (prefix || focused || filled)` — focus inside the frame is captured automatically, `focused` / `filled` cover controlled use.
+
+| Prop        | Type                            | Description                                                                     |
+| ----------- | ------------------------------- | ------------------------------------------------------------------------------- |
+| `label`     | `React.ReactNode`               | Floating label; floats into the border notch when a prefix, focus or content is present |
+| `prefix`    | `React.ReactNode`               | Slot before the value area; its presence floats the label immediately           |
+| `suffix`    | `React.ReactNode`               | Slot after the value area                                                       |
+| `filled`    | `boolean`                       | The value area already has content; drives the float with focus and prefix      |
+| `focused`   | `boolean`                       | Controlled focus state, merged with focus capture on the frame                  |
+| `invalid`   | `boolean`                       | Marks the field invalid and emits `data-invalid` on the frame                   |
+| `disabled`  | `boolean`                       | Disabled look of the frame                                                      |
+| `children`  | `React.ReactNode`               | The value area, rendered as-is                                                  |
+| `classNames` | `{ label?; prefix?; suffix? }`  | Custom class names for the three slots                                          |
+| `styles`    | `{ label?; prefix?; suffix? }`  | Inline styles for the three slots                                               |
+| `className` | `string`                        | Custom class name for the frame                                                 |
+| `role`      | `string`                        | Container role, overridable, defaults to `group`                                |
+| `...props`  | `React.ComponentProps<"div">`   | Supports all native div props                                                   |
+
+## Keyboard Interactions
+
+No key handling of its own — the value area keeps its own keyboard behavior and focus ring.
+
+## Data Attributes
+
+| Attribute                 | Description                                                                                   |
+| ------------------------- | --------------------------------------------------------------------------------------------- |
+| `data-float="up" / "down"` | Label float state: `up` when a label exists and a prefix, focus or content is present; else `down` |
+| `data-labeled`             | Present when a label node exists                                                               |
+| `data-invalid`             | Present when `invalid` is set                                                                  |
+| `data-disabled`            | Present when `disabled` is set                                                                 |
