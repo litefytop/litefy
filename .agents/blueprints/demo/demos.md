@@ -11,7 +11,7 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 
 ## 标准模板
 
-每个组件按下列档位选配：basic 必有；disabled 看禁用态实现；variants / orientation 看组件能力。触发按钮、表单协作、命令式 API 等场景件与被演示机制归同一 demo。
+每个组件按下列档位选配：basic 必有；field 看组件是否接受 `label`；disabled 看禁用态实现；variants / orientation 看组件能力。触发按钮、表单协作、命令式 API 等场景件与被演示机制归同一 demo。
 
 ### basic —— 基础 demo（必有）
 
@@ -20,6 +20,13 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - radio、segment 没有 group 概念：它们单个无法使用，组件本体就是多个排列，basic 即本体排列（RadioGroup / SegmentGroup 本身）；「有 group 用 group」不适用于它们。
 - 宽度消费组件自带的语义宽度：字段不超过 320px，Card / Form / ListBox / Chat / Transfer 使用各自默认档位，Banner / Callout / Accordion / Collapse / Disclosure native 变体与结构组件保持全宽；不重复给组件补默认最大宽度，也不添加桌面 75% 限制。只有展示内容宽度、固定形态或多实例排布时才在业务层显式给尺寸；优先直接渲染组件，必要时使用 `mx-auto min-w-0`，浮层触发组与固定形态控件按内容尺寸展示。
   - 例外：watermark basic 的 `Watermark` 根不挂 `w-full`，改 `max-w-[28rem]` 贴合卡片宽度——`w-full` 让 canvas 取预览井整幅尺寸，水印越过内容卡片印到空白区；卡片保持默认宽度档。
+
+### field —— 标签 demo（接受 label 的表单控件必有）
+
+- 接受 `label` 的表单控件各配一个 `field.tsx`：单实例、带 `label`，演示标签与控件同体；Input / Textarea / Password / NumberField 走 Field 组装，标签悬浮在控件内左上角；Select / MultiSelect 的标签沉在触发钮内当占位，展开或已有选中值时上浮。
+- 选择控件里只有 Select / MultiSelect 有 `label`（字段机制）；Combobox / Cascader / DatePicker 没有字段标签，不配 field demo。
+- 标签的存在形态由控件自身呈现，不配「Selected: …」一类回显段落；控件已有选中值时让标签处于上浮态，未选中时沉底即可，不另加两种状态对比。
+- 字段机制里的 `description` / `validate` 归 API 表与「禁用」「字段」小节文字承载，只有需要与标签同屏说明时才在 demo 内传，不另设第二个字段 demo。
 
 ### disabled —— 禁用 demo（实现了禁用态的交互组件必有）
 
@@ -42,6 +49,7 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 ## 文档挂载
 
 - zh.mdx 用法节末尾加 `### 禁用` 小节——一行概括 + `<ComponentPreview name="<name>-disabled" />`（doc-format「额外能力自成小节」）。
+- 带 `label` 的表单控件在 basic 之后挂 `### 标签` / `### 字段` 小节——一行概括 + `<ComponentPreview name="<name>-field" />`（doc-format「额外能力自成小节」）。
 - 有 group 的组件（checkbox、toggle）不设组条小节——basic 即组条；`common.lineThrough` 一类特有属性自成小节挂对应 demo。
 - 变体 / 方向 demo 在文档页各自小节挂载。
 - 翻译欠账由 `content/docs/sync.json` 白名单记账：结构改动当批同步英文则 slug 留在白名单；仅 zh 变更而英文未跟时把 slug 移出白名单，发布前一次性补齐并登记。
@@ -58,13 +66,15 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - disclosure 六件：`basic` 默认形态、`borderless` 变体单实例、`direction` 一页 2 格（左 down 右 up）、`disabled`、`group` 原生 `name` 同名互斥组、`group-accordion` accordion 互斥模式。
 - drawer：`basic` 默认形态（不传 `drag`）、`expandable` 内置拖拽档（`drag` 布尔，bottom placement，拖拽调高度，骨架自管尺寸）；定制拖拽语义不进 demo，归原子件 `DrawerDrag` + `useDrag` 自组。
 - form 三件：`basic` 单 Form 实例（浮动标签正本）、`fields` 多控件同挂（Input + Select + MultiSelect + FormSubmit，演示「字段串联」——多控件同挂是多控件跟随机制的组成部分，不算多实例违规）、`columns={2}` 让 body 网格出两列 20rem 列轨（随窄容器收缩），标题说明放 `header`、跨列全宽 FormSubmit 放 `footer`——按钮不进字段网格，避免被单列轨挤压；FormSubmit 与操作行放 `footer` 槽。
+- input 三件：`basic` 前后置插槽、`field` 单实例带 label（浮动标签正本）、`disabled` 带种子值展示禁用观感；三者直接返回组件（免居中容器豁免）。
 - list：`basic` + `vertical` 两个 demo；竖排只放 2 条短标题条目（媒体通栏 + 独立卡面，不带 description），避免 16:9 舞台装不下；`List` 的真实用法以整页模板 `templates/article-list`（富槽位）承载——模板不进示例墙，不占组件 demo 名额。
 - masonry：basic 是图片墙——Masonry 挂 Image（skins）条目，高度内联 `aspectRatio` 按图片比例错落、不依赖图片加载；每张传 `previewSrc`（同 seed 低清小图）渐进加载、`fullSrc`（大图）点击放大；图源 picsum.photos，seed 固定。load-more 是懒加载图片墙——照片池 seed 固定 15 张，初始 6 张、哨兵触底每次追加 3 张，池子耗尽 `hasMore` 自动停观察；`root` 指向哨兵最近的滚动容器（预览舞台内滚动按容器相交触发，与浏览器视口无关）；条目内联 `aspectRatio` 预留尺寸（替身后端下发的图片元数据）；滚动加载属数据层编排，API 归 utils/use-load-more 文档。
 - number-field 四件：`basic` 默认字段形态（浮动标签）、`field` 双实例（Quantity 带 description 与 validate、Price 带 prefix 与 blur 校验）、`inline` 行内步进器——Card 内购物清单多实例步进（qty 受控 Map + 小计汇总，展示 list 行内批量场景，`variant="inline"` 不进示例墙）、`disabled` 带种子值展示禁用观感。
 - number-range-input 两件：`basic` 受控区间（useState 正本、`startPlaceholder="Min"` / `endPlaceholder="Max"`、`maxLength={5}`）、`disabled` 带种子值展示禁用观感；两者直接返回组件（免居中容器豁免）。
+- password 三件：`basic` 无标签的密码输入框、`field` 单实例带 label（浮动标签字段形态，带种子值让标签上浮）、`disabled` 原生禁用观感；三者直接返回组件（免居中容器豁免）。
 - popover：basic 是自定义内容面板，不是菜单——设置卡式面板（面板标题 + 分节分段控件与开关的通用偏好内容），形态呼应外观与动效面板（`site/shell/appearance-panel.md`）但不读写全局主题/动效状态，只演示「内容完全自定义」；`alignX` start/center/end 三实例枚举保留（对齐是 Popover 本体属性，同属性枚举合规），内容面板给固定宽度档，避免塌成菜单宽。
 - progress：basic 根带 `w-full` 通栏承载——示例墙缩放内层列向 `items-center` 只居中不撑宽，无定宽根缩成 fit-content，根内 `w-full` 子件循环解析塌缩成内容宽（轨道空盒贡献 0）；按钮按阶段出：idle 只 `Start`；running 出 `Pause` / `Abort` / `Reset`；paused 首钮换 `Resume`、`Abort` / `Reset` 留守；complete / aborted 只余 `Reset`——终止后 Pause / Abort 无意义，回 idle 须经 Reset。
-- select / multi-select：只 `basic` + `disabled` 两件；浮动标签（label 沉进触发钮当占位、展开或选中后上浮）由文档文字承载，不另设 demo；basic footer 保留完整操作行：Fill sample（可选，演示 setValues）+ Reset + Submit。
+- select / multi-select 三件：`basic`（未选中态，默认形态）、`field`（单实例带 label，已选值让标签上浮）、`disabled`；field 只演示标签与触发器同体，不配回显段落。
 - slider：`variant.tsx`（左默认右 cell）与 `orientation.tsx`（左横向右纵向）各一页 2 格，以属性命名；文档 zh 变体节挂 `slider-variant`、垂直方向节挂 `slider-orientation`，只进文档页。
 - steps：额外配 `vertical.tsx`——纵向步骤内联每步 `content`，页脚导航按钮由使用方组合，终结态同 basic（走完 Next 隐去、Back 留守）；向导场景归 Steps 自答，不设独立向导组件。
 - table（用户定 2026-12-08 拆分：`Table` 普通表格纯展示 / `DataTable` 数据表格，demo 按组件归属分挂）：`Table`——`basic`（默认形态）、`zebra`、`collapse`（折叠列）、`virtual` 各一页；`DataTable`——`remote`（远程排序走 use-remote-sort）、`selectable`（行选择 + 表头三态全选）、`column-drag`、`filter` 各一页；`filter` 是表头筛选正本 demo：`toolbar` 开启内置工具栏（列筛选钮 + `toolbarExtra` 槽放消费方自置按钮），列含 enum（status）、number（points）、date（dueDate）、text（owner）四类 `filterType`——面板分别演示值勾选列表、数字大于 / 小于条件区、日期 range 条件区与纯勾选；排序收进面板（用户定 2026-12-08 表头收口：可筛列头格只留筛选钮）演示升 / 降 + Excel 式自定义顺序（priority 列序列输入「高,中,低」）；`filters` 受控 useState 正本，内置过滤直接筛 `data`。
