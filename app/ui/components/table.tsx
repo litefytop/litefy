@@ -126,7 +126,7 @@ export interface TableBaseProps extends Omit<React.ComponentProps<"table">, "cla
 export function TableBase(props: TableBaseProps) {
     return <table {...props} style={{ tableLayout: "fixed", ...props.style }}/>;
 }
-/* `DatePicker` 只作 `date` 控制槽的类型引用（仅 DataTable 消费），运行时零依赖 */
+/* `DatePicker` 只作 `date` 控制槽的类型引用（仅重建的数据表格消费），运行时零依赖 */
 import type { DatePicker } from "./date-picker";
 export const SELECTION_KEY = "__selection";
 const EMPTY_KEY_SET: Set<string> = /* @__PURE__ */ new Set();

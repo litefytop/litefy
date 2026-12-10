@@ -169,20 +169,6 @@
       "use-motion-preference"
     ]
   },
-  "data-table": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/data-table.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/data-table.tsx",
-    "dependence": [
-      "icons",
-      "button",
-      "checkbox",
-      "date-picker",
-      "popover",
-      "filter-query",
-      "table"
-    ]
-  },
   "date-picker": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/date-picker.tsx",

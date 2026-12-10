@@ -9,7 +9,7 @@ description: Sort-state manager for database-backed tables — cycles asc / desc
 
 ## Usage
 
-Manages the sort state for a database-backed table; pair it with [Table](/en/docs/component/table) in remote mode, or with [DataTable](/en/docs/component/data-table) whose custom order arrives as an extra `sequence` on the same state.
+Manages the sort state for a database-backed table; pair it with [Table](/en/docs/component/table) in remote mode. A custom order arrives as an extra `sequence` on the same state, which the rebuilt data table will read straight off it.
 
 Wire up `toggleSort` (or the Table's own `onSortChange`), and refetch inside `onSortChange` using `queryString`.
 

@@ -80,7 +80,8 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - select / multi-select 三件：`basic`（未选中态，默认形态）、`field`（单实例带 label，已选值让标签上浮）、`disabled`；field 只演示标签与触发器同体，不配回显段落。
 - slider：`variant.tsx`（左默认右 cell）与 `orientation.tsx`（左横向右纵向）各一页 2 格，以属性命名；文档 zh 变体节挂 `slider-variant`、垂直方向节挂 `slider-orientation`，只进文档页。
 - steps：额外配 `vertical.tsx`——纵向步骤内联每步 `content`，页脚导航按钮由使用方组合，终结态同 basic（走完 Next 隐去、Back 留守）；向导场景归 Steps 自答，不设独立向导组件。
-- table（用户定 2026-12-08 拆分：`Table` 普通表格纯展示 / `DataTable` 数据表格，demo 按组件归属分挂）：`Table`——`basic`（默认形态）、`zebra`、`collapse`（折叠列）、`virtual` 各一页；`DataTable`——`remote`（远程排序走 use-remote-sort）、`selectable`（行选择 + 表头三态全选）、`column-drag`、`filter` 各一页；`filter` 是表头筛选正本 demo：`toolbar` 开启内置工具栏（列筛选钮 + `toolbarExtra` 槽放消费方自置按钮），六列都声明 `filterType`（用户定 2026-12-10 类型必声明）——text（title / owner）、enum（status / priority，带 `options` 声明全集）、number（points）、date（dueDate），面板分别演示值勾选列表（text / number / date 列的值列表按字母序，enum 列按 `options` 声明序）、值搜索、数字大于 / 小于条件区、日期 range 条件区与纯勾选；排序收进面板（用户定 2026-12-08 表头收口：可筛列头格只留筛选钮）演示升 / 降，自定义顺序只出在枚举列（priority 列以 `options` 声明序为初始序列，用户定 2026-12-10）；`filters` 受控 useState 正本，内置过滤直接筛 `data`。
+- table（用户定 2026-12-08 拆分：`Table` 普通表格纯展示 / `DataTable` 数据表格，demo 按组件归属分挂）：`Table`——`basic`（默认形态）、`zebra`、`collapse`（折叠列）、`virtual` 各一页。数据表格 demo（remote / selectable / column-drag / filter）随模块删除（用户定 2026-12-10）；表头筛选与列显隐的交互正本改由 `filter-lab` 实验页承载，数据表格重建后再回组件 demo。
+- filter-lab（用户定 2026-12-10，选型用，定稿后删页）：`apply`（确认式列面板，Ant Design / Element Plus 口径）、`operator`（条件式列菜单，AG Grid / MUI X DataGrid 口径）、`bar`（表级条件条 + chip 回显，Notion / Airtable 口径）、`combobox`（工具栏 token 式组合筛选器，FilterCombobox 自答）各一页；四者的表格壳在 `lab-table.tsx`（非 demo 文件，借 `TableGrid` + `tableClasses`，独立于组件库的数据表格）——表头按「文案 / 排序图标 / 列操作」三段排布，排序由壳自己实现（表头点击升降清），筛选入口由方案自己注入，数据归 `lab-data.ts`、条件模型归 `lab-kinds.ts`；文档页 `component/filter-lab` 挂载。
 - textarea 三件：`basic` 单实例带 label（多行域的标签正本）、`field` 单实例演示浮动标签字段形态、`disabled` 原生禁用；三者直接返回组件（免居中容器豁免）。
 - toggle：条目一律图标钮（Bold / Italic / Underline，`attrs` 传 `aria-label`，用户定 2026-12-09：文字留给 Radio / Checkbox 与 Segment）。`basic` 用 `ToggleGroup`（模板：有 group 用 group，受控三态）、`variants` 只演示 `borderless`（缺省 `capsule` 由 basic 承载）、`disabled` 整组禁用并带种子值。
 - upload 两件（用户定 2026-12-09 增补多选）：`basic` 默认单选——只传 `accept` / `maxSize`，一份文件、再传直接替换，列表逐条进度与移除；`multiple` 多选——`multiple` + `maxCount={5}`，一次多文件累积、超出才提示，文档「多选」小节挂 `upload-multiple`，不进示例墙；两个 demo 共用的进度假体归 `app/demos/upload/mock-upload-xhr.ts`（非 demo 文件，统一实现 hook 需要的 `addEventListener` 接口）。
@@ -90,7 +91,7 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 示例出现多个实例，只在下列形态合法：
 
 - 组条 / group 本体：CheckboxGroup、ToggleGroup、RadioGroup、SegmentGroup 等组形态组件。
-- 场景件与被演示机制同 demo：Dialog / Drawer / Toast / Steps / Progress / Form / DataTable selectable / Upload 的触发按钮、表单协作、命令式 API。
+- 场景件与被演示机制同 demo：Dialog / Drawer / Toast / Steps / Progress / Form / Upload 的触发按钮、表单协作、命令式 API。
 - 组形 / 场景语义：`disclosure/native-group` 同名互斥组、`swipe-actions` 多行列表、`number-field/inline` 购物清单步进。
 
 ## 相连堆叠的同族条目

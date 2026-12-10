@@ -216,6 +216,13 @@ export default {
       zh: "组合筛选器",
     },
   },
+  "filter-lab": {
+    name: "Filter Lab",
+    displayName: {
+      en: "Filter Lab",
+      zh: "筛选方案实验",
+    },
+  },
   "floating-toc": {
     name: "Floating Toc",
     displayName: {
@@ -466,13 +473,6 @@ export default {
     displayName: {
       en: "Table",
       zh: "表格",
-    },
-  },
-  "data-table": {
-    name: "DataTable",
-    displayName: {
-      en: "Data Table",
-      zh: "数据表格",
     },
   },
   tabs: {

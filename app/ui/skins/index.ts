@@ -160,8 +160,8 @@ export type { StepsProps } from "@/ui";
 export { SwipeActions, SwipeActionsBase } from "./swipe-actions";
 export type { SwipeActionsProps, SwipeActionConfig, SwipeActionsClassNames } from "@/ui";
 export { Table } from "./table";
-export { DataTable } from "./data-table";
-export type { TableProps, DataTableProps, TableColumn, TableClassNames, TableTexts, TableFilterType, SortState, SortDirection } from "@/ui";
+
+export type { TableProps, TableColumn, TableClassNames, TableTexts, TableFilterType, SortState, SortDirection } from "@/ui";
 export { Tabs } from "./tabs";
 export type { TabsProps } from "@/ui";
 export { Textarea, fieldTextareaClasses, fieldTextareaDisabledClasses } from "./textarea";

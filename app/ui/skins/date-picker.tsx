@@ -62,7 +62,7 @@ export function datePickerFieldSkin(disabled?: boolean): typeof datePickerClasse
     : datePickerClasses;
 }
 
-/* 完整皮肤 props（字段壳 + calendar 子皮肤）——供组合皮肤（如 DataTable 的筛选面板）把
+/* 完整皮肤 props（字段壳 + calendar 子皮肤）——供组合皮肤（如重建的数据表格筛选面板）把
    DatePicker 作为 headless 内嵌件时整体注入，避免日历层裸奔成零样式。 */
 export function datePickerSkinProps({
   disabled,

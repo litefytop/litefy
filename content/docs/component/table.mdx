@@ -13,11 +13,11 @@ description: Display-only table on a shared rendering engine — column renderin
 
 <ComponentPreview name="table-basic" />
 
-It carries no data operations — no sort icons, no header clicks, no filter buttons, no toolbar or selection column. Those live in [Data Table](/en/docs/component/data-table), the only consumer of the `sortable` / `compare` / `filterable` / `filterType` column fields.
+It carries no data operations — no sort icons, no header clicks, no filter buttons, no toolbar or selection column. The data-operation fields `sortable` / `compare` / `filterable` / `filterType` currently have no consuming component: the data table was deleted under the refactor agreement and is to be rebuilt once the filter scheme is settled.
 
 ### Table caption
 
-`caption` is for display-only tables — a `Table` with no interaction at all that must be read standalone outside of context gets one, serving as the table's caption and accessible name; an interactive `DataTable` relies on the page heading and column names and does not pass it.
+`caption` is for display-only tables — a `Table` with no interaction at all that must be read standalone outside of context gets one, serving as the table's caption and accessible name; an interactive data table is built on top of it later and relies on the page heading and column names instead.
 
 ### Zebra striping
 
@@ -81,7 +81,7 @@ The display-only table.
 | `collapse` | `boolean` | Collapse cell content to a single ellipsized line with a native `title` tooltip (shown only while truncated); clicking fully expands it with no collapse-back; expanding changes row height — do not combine with `virtual`, defaults to `false` |
 | `className` | `string` | Custom classes applied to the column's header cell and body cells (your own layout, e.g. truncating long text) |
 
-`Data Table` adds the data-operation fields `sortable` / `compare` / `filterable` / `filterType` — see its [column contract](/en/docs/component/data-table).
+When the data table is rebuilt it will add the data-operation fields `sortable` / `compare` / `filterable` / `filterType` — see the current candidates in [Filter Lab](/en/docs/component/filter-lab).
 
 ---
 

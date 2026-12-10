@@ -13,7 +13,7 @@ description: 共享同一渲染引擎的纯展示表格——列渲染、caption
 
 <ComponentPreview name="table-basic" />
 
-不带任何数据操作——没有排序图标、没有表头点击、没有筛选钮、没有工具栏与选择列。数据操作在[数据表格](/zh/docs/component/data-table)，`sortable` / `compare` / `filterable` / `filterType` 四个列字段仅由它消费。
+不带任何数据操作——没有排序图标、没有表头点击、没有筛选钮、没有工具栏与选择列。数据操作字段 `sortable` / `compare` / `filterable` / `filterType` 当前无消费组件：数据表格已按重构约定删除，待筛选方案定稿后重建。
 
 ### 表格 caption
 
@@ -84,7 +84,7 @@ description: 共享同一渲染引擎的纯展示表格——列渲染、caption
 | `collapse` | `boolean` | 把单元格内容折成单行省略，附原生 `title` 提示（仅在截断时出现）；点击完整展开、不回折；展开改变行高——勿与 `virtual` 同用，默认 `false` |
 | `className` | `string` | 自定义类名，加到该列的表头格与数据格上（自备布局，如长文本截断） |
 
-「数据表格」在其上叠加数据操作字段 `sortable` / `compare` / `filterable` / `filterType`——见它的[列契约](/zh/docs/component/data-table)。
+「数据表格」重建时会在其上叠加数据操作字段 `sortable` / `compare` / `filterable` / `filterType`——当前候选方案见[筛选方案实验](/zh/docs/component/filter-lab)。
 
 ---
 

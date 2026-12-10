@@ -47,7 +47,7 @@
 
 ## 表格筛选入口（约定，用户定 2026-12-01）
 
-- 表格筛选入口是 DataTable 表头筛选面板（`components/table.md`）；FilterCombobox 作为独立组件产出 `FilterRule[]`，消费方经 DataTable 的 `toolbarExtra` 槽或表格上方自行组合触发入口，`value` / `onChange` 直传 DataTable 的 `filters` 即同源生效
+- 数据表格已按重构约定删除（用户定 2026-12-10），筛选入口待定：本组件作为独立组件产出 `FilterRule[]`，消费方把它放在表格上方或工具栏（筛选方案实验的 D 方案即此形态），`value` / `onChange` 直传规则状态，经 `applyFilters` 或后端生效
 - 独立使用仍合法（trigger 自行悬于表格上方）
 - 重置走面板内 clear（RotateCcw 清空全部规则）；高频字段靠 `fields` 的 `aliases` 缩短输入路径
 - 控件形态配合：cell 变体仅限 list/settings 行；普通表单垂直 label——筛选区不再有独立控件形态

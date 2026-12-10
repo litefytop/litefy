@@ -53,7 +53,7 @@ const captionClasses =
 
 export const tableRootClasses = rootClasses;
 
-/* 共享观感正本：仅 Table 展示槽；数据操作槽（sortIcon/dragHandle/filterButton/…）在 skins/data-table.tsx 叠加 */
+/* 共享观感正本：仅 Table 展示槽；数据操作槽（sortIcon/dragHandle/filterButton/…）在重建的数据表格皮肤里叠加 */
 export const tableClasses: TableClassNames = {
   table: baseClasses,
   col: "",
