@@ -135,9 +135,19 @@ export interface PaginationProps {
     totalPages: number;
     onPageChange?: (page: number) => void;
     siblingCount?: number;
+    /* 状态栏（AG Grid 同款，用户定 2026-12-10）：独立一行渲染在 controls 上方，
+       总行数 / 已选数等表级统计由消费方拼装；summary 保留给内联范围类摘要 */
+    statusBar?: React.ReactNode;
+    /* 页大小选择器（AG Grid 同款，用户定 2026-12-10）：pageSizeOptions 非空才渲染，
+       换档只回调 onPageSizeChange，页码与数据重置由消费方裁决 */
+    pageSize?: number;
+    pageSizeOptions?: number[];
+    onPageSizeChange?: (size: number) => void;
     summary?: React.ReactNode;
     className?: string;
     classNames?: {
+        statusBar?: string;
+        pageSize?: string;
         controls?: string;
         nav?: SlotClassName;
         boundary?: SlotClassName;
@@ -149,6 +159,8 @@ export interface PaginationProps {
         pageTotal?: string;
     };
     styles?: {
+        statusBar?: React.CSSProperties;
+        pageSize?: React.CSSProperties;
         controls?: React.CSSProperties;
         nav?: React.CSSProperties;
         boundary?: React.CSSProperties;
@@ -160,15 +172,29 @@ export interface PaginationProps {
         pageTotal?: React.CSSProperties;
     };
 }
-export function Pagination({ page, totalPages, onPageChange, siblingCount = 1, summary, className, classNames, styles, }: PaginationProps) {
+export function Pagination({ page, totalPages, onPageChange, siblingCount = 1, statusBar, pageSize, pageSizeOptions, onPageSizeChange, summary, className, classNames, styles, }: PaginationProps) {
     const atStart = page <= 1;
     const atEnd = page >= totalPages;
     const hasSummary = summary !== null && summary !== undefined;
+    const hasStatusBar = statusBar !== null && statusBar !== undefined;
+    const hasPageSize = (pageSizeOptions?.length ?? 0) > 0;
     return (<PaginationRoot className={className}>
+      {hasStatusBar && (<div role="status" className={classNames?.statusBar} style={styles?.statusBar}>
+          {statusBar}
+        </div>)}
       {hasSummary && (<PaginationSummary className={classNames?.summary} style={styles?.summary}>
           {summary}
         </PaginationSummary>)}
       <div className={classNames?.controls} style={styles?.controls}>
+        {hasPageSize && (<select
+          aria-label="Page size"
+          value={pageSize}
+          className={classNames?.pageSize}
+          style={styles?.pageSize}
+          onChange={(event) => onPageSizeChange?.(Number(event.target.value))}
+        >
+          {pageSizeOptions!.map((size) => (<option key={size} value={size}>{size}</option>))}
+        </select>)}
         <PaginationFirst disabled={atStart} onClick={() => onPageChange?.(1)} className={classNames?.boundary} style={styles?.boundary}/>
         <PaginationPrev disabled={atStart} onClick={() => onPageChange?.(page - 1)} className={classNames?.nav} style={styles?.nav}/>
         <PaginationPages page={page} totalPages={totalPages} siblingCount={siblingCount} onPageChange={onPageChange} className={classNames?.pages} style={styles?.pages} classNames={{ page: classNames?.page, ellipsis: classNames?.ellipsis }} styles={{ page: styles?.page, ellipsis: styles?.ellipsis }}/>

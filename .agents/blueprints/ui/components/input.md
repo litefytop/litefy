@@ -13,6 +13,6 @@
 - 空态文案只用 `label`（用户定 2026-12-09：字段与 placeholder 冲突，统一不要 placeholder）：字段模式（`label` 有内容）下渲染期不写 `placeholder`，空态文本唯一来源是沉底标签——未浮起时标签落在值线上，浮起后值区无第二份提示；裸用（无 label，如 Command 搜索框）仍原样透传原生 `placeholder`
 - 浮动标签唯一形态（用户定 2026-12-09）：`info.label` 作为 `Field.label` 渲染成浮层（在 input 之前的 DOM 位），`data-float` 由 Field 统一判定——有 `leading` 前缀 / 聚焦 / 有内容任一成立即 `up`（浮进上边线豁口），只有无前缀、未聚焦、无内容时落回值线；皮肤不再用 `:placeholder-shown` / `:focus` 兄弟选择器另算，也不再用空格占位兜底
 - 无内部状态：装饰与样式相关 props 之外的全部 props（含 `data-*`）与 `ref` 透传给 input
-- 槽位：`classNames: group / leading / trailing / root`；`styles: leading / trailing / root`；classNames 全为 string
+- 槽位：`classNames: field / leading / trailing / root`（`field` 是 Field 根即字段框外壳，`root` 是内部原生 input）；`styles: leading / trailing / root`；classNames 全为 string
 - 禁用遵循 `ui/schemes.md`「皮肤行为契约」第 1 条：disabled 透传原生 input；皮肤完整替换 field / fieldInput 正常类串后用 `mergeSlots` 合并覆盖，保留布局与边框并显式禁用色与 `cursor-not-allowed`
 - 禁用不获得焦点：点击字段壳不向 input 转发焦点，原生 disabled 输入框不能通过点击、标签、键盘或程序调用获得焦点

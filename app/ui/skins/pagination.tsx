@@ -17,6 +17,15 @@ const pageTotalClasses =
 const summaryClasses =
   "max-w-full shrink-0 text-sm leading-5 font-field text-foreground";
 
+/* 状态栏（AG Grid 同款）：w-full 独占一行、把 controls 挤到下一行，条目间距按状态项分列 */
+const statusBarClasses =
+  "flex w-full flex-wrap items-center gap-x-4 gap-y-1 text-sm leading-5 text-foreground";
+
+/* 页大小选择器（用户定 2026-12-10）：原生 <select> 穿 data-table 面板输入同款
+   （panelInput 正本在 skins/data-table.tsx），w-auto 交宽度给内容与原生箭头 */
+const pageSizeClasses =
+  "h-7 w-auto shrink-0 rounded-none border-hair border-border bg-background px-2 text-sm text-foreground shadow-frame motion-frame focus-visible:focus-ring";
+
 
 const navClasses = /* @__PURE__ */ cn(
   buttonInlineClasses,
@@ -33,7 +42,7 @@ const boundaryDisabledClasses = /* @__PURE__ */ cn(navDisabledClasses, "@3xl:hid
 
 
 const pageClasses =
-  "inline-flex h-control items-center justify-center rounded-pill control-text motion-frame " +
+  "inline-flex h-control items-center justify-center rounded-sm control-text motion-frame " +
   "cursor-pointer text-foreground px-0 hover:underline underline-offset-4 focus-visible:focus-ring " +
   "w-control text-sm tabular-nums " +
   "[aria-current]:text-primary [aria-current]:font-strong [aria-current]:underline";
@@ -43,18 +52,22 @@ const ellipsisClasses =
   "inline-flex size-control min-w-control items-center justify-center text-foreground [&>svg]:size-4";
 
 export function Pagination({ className, classNames, summary, ...props }: PaginationProps) {
-  const hasSummary = summary !== null && summary !== undefined;
   return (
     <PaginationHeadless
       {...props}
       summary={summary}
       className={/* @__PURE__ */ cn(
-        "@container flex w-full min-w-0 flex-wrap items-center justify-between gap-y-2",
-        hasSummary ? "gap-x-3" : "gap-x-2",
+        /* 紧凑档（用户定 2026-12-10）：左聚拢不占满表宽 + 28px 紧凑档四令牌齐压——
+           派生令牌（--width-control 等）在 :root 求值后继承，单压 --height-control 只降高度，
+           按钮会成 44×28 长方形；四令牌齐压才得 28px 正方 */
+        "@container flex w-full min-w-0 flex-wrap items-center gap-x-2 gap-y-2 " +
+          "[--height-control:1.75rem] [--width-control:1.75rem] [--size-control:1.75rem] [--min-width-control:1.75rem]",
         className,
       )}
       classNames={mergeStateSlots(
         {
+          statusBar: statusBarClasses,
+          pageSize: pageSizeClasses,
           controls: controlsClasses,
           nav: ({ disabled }) => disabled ? navDisabledClasses : navClasses,
           boundary: ({ disabled }) => disabled ? boundaryDisabledClasses : boundaryClasses,

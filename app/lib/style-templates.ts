@@ -34,8 +34,8 @@ export const STYLE_TEMPLATES: StyleTemplate[] = [
     slug: CUSTOM_STYLE_SLUG,
     name: { zh: "自定义", en: "Custom" },
     desc: {
-      zh: "默认风格：出厂就是柔和极简的完整面孔，配色、圆角、阴影与字体都能在主题编辑器里自由定制并存为快照。其余三套预设不可改，换风格就是整包换脸。",
-      en: "The default style: factory-tuned soft minimal, with colours, radius, shadows and fonts yours to change in the theme editor and keep as a snapshot. The other three presets stay untouched — switching styles swaps the whole face.",
+      zh: "默认风格：出厂就是柔和极简的完整面孔，日/夜两档的配色、圆角、阴影与字体都能在主题编辑器里自由定制并存为快照。其余三套预设不可改，换风格就是整包换脸。",
+      en: "The default style: factory-tuned soft minimal, with day/night colours, radius, shadows and fonts yours to change in the theme editor and keep as a snapshot. The other three presets stay untouched — switching styles swaps the whole face.",
     },
     tags: { zh: ["默认风格", "可定制"], en: ["Default", "Customizable"] },
     pathPrefix: "",

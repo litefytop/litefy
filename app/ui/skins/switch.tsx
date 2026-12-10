@@ -9,7 +9,7 @@ const labelDisabledClasses =
   "inline-flex items-center min-h-control cursor-not-allowed gap-x-2 text-base leading-6 font-label text-disabled-foreground";
 
 const trackClasses =
-  "relative inline-flex shrink-0 items-center w-10 h-5 rounded-pill bg-muted cursor-pointer shadow-frame motion-frame " +
+  "relative inline-flex shrink-0 items-center w-10 h-5 rounded-pill bg-track cursor-pointer shadow-frame motion-frame " +
   "data-[checked=true]:bg-primary has-[:focus-visible]:focus-ring";
 
 const trackDisabledClasses =

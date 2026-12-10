@@ -211,7 +211,7 @@ export function AppearancePanel({
             <h2 className="m-0 text-label control-label text-foreground">{t.styles}</h2>
             <ListBox
               bare
-              size="xl"
+              width="xl"
               items={STYLE_TEMPLATES}
               getKey={(template) => template.slug}
               highlightIndex={highlight}

@@ -4,10 +4,8 @@ import * as React from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import TableBasicDemo from "../app/demos/table/basic";
-import ApplyDemo from "../app/demos/filter-lab/apply";
-import OperatorDemo from "../app/demos/filter-lab/operator";
-import BarDemo from "../app/demos/filter-lab/bar";
-import ComboboxDemo from "../app/demos/filter-lab/combobox";
+import DataTableFilterDemo from "../app/demos/data-table/filter";
+import DataTableFilterBarDemo from "../app/demos/data-table/filter-bar";
 
 /* jsdom 桩：Popover / 动效 / matchMedia / ResizeObserver / dialog。 */
 vi.hoisted(() => {
@@ -64,19 +62,30 @@ describe("table demos render", () => {
         expect(container.querySelector("[data-sortable]")).toBeNull();
     });
 
-    it("filter-lab schemes mount with their own entry points", () => {
-        const apply = mount(<ApplyDemo />);
-        expect(apply.textContent).toContain("Design review");
-        expect(apply.querySelectorAll("th [data-head-action] [aria-label^='Filter']").length).toBe(6);
-        expect(apply.querySelectorAll("th[data-sortable]").length).toBe(6);
-        const operator = mount(<OperatorDemo />);
-        expect(operator.textContent).toContain("Design review");
-        expect(operator.querySelectorAll("th [data-head-action] [aria-label^='Filter']").length).toBe(6);
-        const bar = mount(<BarDemo />);
+    it("data-table demos mount with their own entry points", () => {
+        const filter = mount(<DataTableFilterDemo />);
+        expect(filter.textContent).toContain("Design review");
+        expect(filter.querySelectorAll("th [data-head-action] [aria-label^='Filter']").length).toBe(6);
+        // data-sortable 只标非枚举列；两枚枚举列走排序面板，不计入
+        expect(filter.querySelectorAll("th[data-sortable]").length).toBe(4);
+        const bar = mount(<DataTableFilterBarDemo />);
         expect(bar.textContent).toContain("Design review");
-        expect(Array.from(bar.querySelectorAll("button")).some((item) => item.textContent?.includes("Filter"))).toBe(true);
-        const combobox = mount(<ComboboxDemo />);
-        expect(combobox.textContent).toContain("Design review");
-        expect(combobox.textContent).toContain("Filter");
+        expect(bar.querySelector("[aria-label='Filter tasks']")).toBeTruthy();
+        // 自组装条不使用列头筛选入口
+        expect(bar.querySelectorAll("th [data-head-action] [aria-label^='Filter']").length).toBe(0);
+    });
+
+    it("advanced filter uses a compact trigger aligned with the column picker", () => {
+        for (const Demo of [DataTableFilterDemo, DataTableFilterBarDemo]) {
+            const container = mount(<Demo />);
+            const columns = container.querySelector("[aria-label='View']") as HTMLButtonElement;
+            const advanced = Array.from(container.querySelectorAll("button")).find(
+                (item) => item.dataset.slot === "trigger",
+            ) as HTMLButtonElement;
+            expect(columns).toBeTruthy();
+            expect(advanced).toBeTruthy();
+            expect(columns.className).toContain("h-7");
+            expect(advanced.className).toContain("h-7");
+        }
     });
 });

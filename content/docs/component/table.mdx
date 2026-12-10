@@ -13,7 +13,7 @@ description: Display-only table on a shared rendering engine — column renderin
 
 <ComponentPreview name="table-basic" />
 
-It carries no data operations — no sort icons, no header clicks, no filter buttons, no toolbar or selection column. The data-operation fields `sortable` / `compare` / `filterable` / `filterType` currently have no consuming component: the data table was deleted under the refactor agreement and is to be rebuilt once the filter scheme is settled.
+It carries no data operations — no sort icons, no header clicks, no filter buttons, no toolbar or selection column. Reach for [DataTable](/en/docs/component/data-table) when you need sorting, header filtering or column visibility.
 
 ### Table caption
 
@@ -81,7 +81,7 @@ The display-only table.
 | `collapse` | `boolean` | Collapse cell content to a single ellipsized line with a native `title` tooltip (shown only while truncated); clicking fully expands it with no collapse-back; expanding changes row height — do not combine with `virtual`, defaults to `false` |
 | `className` | `string` | Custom classes applied to the column's header cell and body cells (your own layout, e.g. truncating long text) |
 
-When the data table is rebuilt it will add the data-operation fields `sortable` / `compare` / `filterable` / `filterType` — see the current candidates in [Filter Lab](/en/docs/component/filter-lab).
+The data-operation fields `sortable` / `compare` / `filterable` / `filterType` / `options` are consumed by [DataTable](/en/docs/component/data-table).
 
 ---
 

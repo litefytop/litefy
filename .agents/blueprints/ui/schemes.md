@@ -6,18 +6,19 @@
 
 1. 核心色板（每案 `:root` / `.dark` 各一套，逐枚字面定色，禁衍生——不写 `color-mix()`、不带 alpha 斜杠、不指向另一枚色板令牌）：`background` / `foreground`、`card` / `card-foreground`、`popover` / `popover-foreground`、`primary` / `primary-foreground`、`muted` / `muted-foreground`、`accent` / `accent-foreground`、`destructive` / `destructive-foreground`、`border`、`input`、`ring`、`radius` 族。色板与别名槽之外不设颜色槽位（已删槽 `panel` / `quiet` / `paper` / `primary-light` 等缺省不设，确有必要先修订本节纳回，未恢复前存量消费随重构清除）；字面值禁纯黑纯白（`#000000` / `#ffffff` / `oklch(0% …)` / `oklch(100% …)`，用户定 2026-12-04）——墨色答 neutral-950 `#0a0a0a`、纸白答 `#fafafa` 一类近档，阴影机制值的带 alpha 黑白例外（投影只做透明度层，不作为表面色）。
 2. shadcn 对齐别名槽（不受禁衍生约束，答 var() 引用）：`card` / `card-foreground` → `background` / `foreground`；`popover` / `popover-foreground` → `background` / `foreground`；`input` → `border`；`ring` → 各案焦点色（minimal 为 primary 50% 透明混合，neo 为 `foreground`，flat 为 `primary`，neon 随画布分档）。只声明在 `:root`，暗档经宿主令牌自动跟随。
-3. 模型外扩展 token（shadcn 兼容扩展，成套律同核）：`disabled` / `disabled-foreground`、语义四族 `destructive` / `info` / `success` / `warning` 各三件（静置背景、`-foreground` 块上文字、`-hover` 悬停背景档）、`primary-hover`（primary 的同源深化档）、独立状态文字机制别名 `--text-<status>-independent`（映射进 `@theme` 为 `--color-<status>-independent`）。
+3. 模型外扩展 token（shadcn 兼容扩展，成套律同核）：`disabled` / `disabled-foreground`、语义四族 `destructive` / `info` / `success` / `warning` 各三件（静置背景、`-foreground` 块上文字、`-hover` 悬停背景档）、`primary-hover`（primary 的同源深化档）、独立状态文字机制别名 `--text-<status>-independent`（映射进 `@theme` 为 `--color-<status>-independent`）。轨道色 `--track` 与轨道内阴影 `--track-inset` 是跨案共享机制值（用户定 2026-12-10 方案 B），定义在 `base.css` 一处、映射进 `@theme` 为 `--color-track` 使 `bg-track` / `stroke-track` / `border-track` 可用；由 `color-mix` 从 `--background` 派生，不逐案字面定色、不进 design.md 的 YAML 逐案表、不进快照与编辑器，随画布与日/夜档自动跟随（见 `ui/schemes/elevation.md`「轨道车道」与 `ui/schemes/base.md`）。
 4. 语义四族 `.dark` 不声明、`:root` 单源作答（日夜同值）；`<status>` 300 档做静置、`-hover` 200 档、`-foreground` 900 档深字（neon 为霓虹值）。独立状态文字不落在语义块上时挂 `text-<status>-independent`，由各方案按实际背景映射。
 5. 后缀约定：背景色不带后缀，前景 `-foreground`，悬停背景档 `-hover`；不采用 shadcn 的 `/90` 透明度悬停写法（自定义 `bg-*` utility 不支持修饰符）。
-6. 语义分派：`muted` 基底 / 局部容器，`background` 阅读画布，`card` 卡面，`popover` 浮层面板，`accent` 交互态（hover + 弱强调面），`primary` 强色变体（选中标记 / 主按钮 / CTA / 品牌文字 / marker，solid 方案背景即它；阅读面激活 toc / tree / listbox 是品牌文字 + marker、不铺包裹底），`border` 边框，`input` 输入描边，`ring` 焦点环。两层底色法则、根容器 / main 分派与轨道镂空见 `ui/schemes/elevation.md`。
+6. 语义分派：`muted` 基底 / 局部容器，`background` 阅读画布，`card` 卡面，`popover` 浮层面板，`accent` 交互态（hover + 弱强调面），`primary` 强色变体（选中标记 / 主按钮 / CTA / 品牌文字 / marker，solid 方案背景即它；阅读面激活 toc / tree / listbox 是品牌文字 + marker、不铺包裹底），`border` 边框，`input` 输入描边，`ring` 焦点环，`track` 轨道凹槽（从画布派生的暗端，不跟随 `muted`）。两层底色法则、根容器 / main 分派与轨道分派见 `ui/schemes/elevation.md`。
 
 ## 圆角
 
-1. 圆角族 `--radius-xs` / `sm` / `md` / `lg` / `xl`（flat / neo / neon 另有 `2xl` / `3xl` / `4xl`）逐案字面定值，全部圆角消费读这些令牌，禁止组件写字面量圆角（行内代码 `typo-code` 读 `--radius-xs`，浮层内边距补偿读 `--radius-md`）。四案 `@theme` 皆先 `--radius-*: initial` 再答各自阶梯；minimal 不设 `2xl`–`4xl`，该车道 class 在 minimal 不生成。
+1. 圆角族 `--radius-xs` / `sm` / `md` / `lg` / `xl`（flat / neo / neon 另有 `2xl` / `3xl` / `4xl`）逐案字面定值，全部圆角消费读这些令牌，禁止组件写字面量圆角（行内代码 `typo-code` 读 `--radius-xs`，浮层内边距补偿读 `--radius-md` 取半）。四案 `@theme` 皆先 `--radius-*: initial` 再答各自阶梯；minimal 不设 `2xl`–`4xl`，该车道 class 在 minimal 不生成。
 2. 形态常量：`--radius-pill` 与 `--radius-disc` 是形状档（minimal / neon 9999px，flat / neo 0），不参与圆角档语义。
 3. 圆角是方案签名、运行期不可调（用户定 2026-12-04 回归「签名圆角锁死」）：不设 `data-radius` 切换入口，无对应运行期存储键；圆角只在各案 `@theme` 阶梯里定值。
 4. `--radius-field-inner` 各案答 `max(0px, calc(var(--radius-md) - var(--border-width-frame)))`，随方案圆角自动归零。
 5. `--radius-check` 各案答 `min(var(--radius-xs), var(--spacing))`（上限 4px）：16px 方框类小控件（Checkbox 指示器）读它——运行期放大圆角时 `--radius-xs` 会顶到半高，方框被画成圆形、与 Radio 混读（用户定 2026-12-10）；圆形车道仍只归 `--radius-pill` / `--radius-disc`。
+6. 紧凑降档与控件族禁胶囊（用户定 2026-12-10）：控件族（按钮、分页、分段簇、chips）圆角读圆角阶梯、不固定胶囊——胶囊答满 9999px 时 sm / md / lg 各档控件全成胶囊、阶梯失去区分度。紧凑档较宽松同族降一档：按钮 regular `rounded-md` / compact `rounded-sm`，文字钮族（Toggle 按下钮、pagination 页码钮）`rounded-sm`，容器壳随成员档（ToggleGroup capsule 条、Group 簇壳 `rounded-md`），小尺寸 chips `rounded-sm`。`rounded-pill` 只归形状语义车道（radio、switch 轨道与拇指、进度 / 滑块轨道、头像、装饰圆点）；形状语义控件跟随方案圆角、不参考 shadcn 的字面量解耦——radio / checkbox 在直角方案下直角，辨识靠选中态与形态语义（用户定 2026-12-10）。
 
 ## 皮肤行为契约
 
@@ -47,13 +48,13 @@
 
 ## 浮层与面板
 
-1. 浮层面板是小卡片档：圆角取 `rounded-md`，内边距自带圆角补偿 `p-[var(--radius-md)]`（面板圆角档，角弧整体收进内边距内；无圆角方案自然归零、行贴边）。补偿值不设跨文件共享变量，各组件面板串内联自带——每个组件的面板只并一个变量，禁两变量合并；Popover 容器本体维持零内边距契约（外壳不取），command 面板是对话框卡、保留 Dialog 原生 `rounded-xl` 与 `p-4`，日历 `p-3` 自有律不变。
+1. 浮层面板是小卡片档：圆角取 `rounded-md`，内边距自带圆角补偿 `p-[calc(var(--radius-md)/2)]`（补偿取圆角档一半，角弧整体收进内边距内；无圆角方案自然归零、行贴边）。补偿值不设跨文件共享变量，各组件面板串内联自带——每个组件的面板只并一个变量，禁两变量合并；Popover 容器本体维持零内边距契约（外壳不取），command 面板是对话框卡、保留 Dialog 原生 `rounded-xl` 与 `p-4`，日历 `p-3` 自有律不变。
 2. 浮层内嵌列表律：圆角只归浮层面板，内嵌列表视口不设自身圆角、不继承面板圆角、不带背景色（透明融进面板），行 hover 由面板内边距兜住不被角部裁剪。
 3. 浮层宽度车道（下拉两车道 / Dialog 28rem / Drawer 24rem / 上限 `min(20rem, calc(100vw_-_1rem))`）正本在 delivery `references/skin-rules.md` 第 16 条。
 
 ## 内边距补偿
 
-1. 控件横向内边距含圆角补偿（光学修正）：`px = max(基础档, min(本形态圆角令牌, var(--height-control)/2))`。pill 9999px 钳到半高、零圆角方案取回基础档，基础档与角弧清空取 `max()` 保证内容不被角弧裁剪；机制令牌 `--padding-control-x` / `--padding-pill-x` 各案 `@theme` 答式（minimal 算式、其余逐案定值），`rounded-pill` 与 `px-pill-x` 成对取。
+1. 控件横向内边距含圆角补偿（光学修正）：`px = max(基础档, min(本形态圆角令牌, var(--height-control)/2))`。零圆角方案取回基础档，基础档与角弧清空取 `max()` 保证内容不被角弧裁剪；机制令牌 `--padding-control-x` 各案 `@theme` 答式（minimal 算式、其余逐案定值），`rounded-md` 控件族（字段触发件、按钮）与 `px-control-x` 成对取；segment 条目圆角是 `rounded-sm` 但同挂 `px-control-x`（补偿档取半径更大的令牌只会更保守，`max()` 兜底不裁角，用户定 2026-12-10：segment 保持一定的 px，不另设 rounded-sm 档令牌）。胶囊内距补偿已随按钮族回归阶梯退役（`--padding-pill-x` 删除，用户定 2026-12-10）——形状语义车道（radio / 开关轨 / 轨道族）无内容盒，不需横向补偿。
 
 ## 运行期换色（快照派生，档位属性停用）
 
@@ -74,7 +75,7 @@
 
 ## 逐案签名
 
-1. neo-brutalist：硬偏移纯色阴影（静置 4px / hover 6px 档）、2px 实线边框、零圆角签名、双色 hover 车道（日亮黄 yellow-300 / 夜酸绿 lime-400）、夜间画布反转（画布 stone-900 暖近黑 ≈ `#1a1815`、描边随反转）；身份色逐档字面、不做夜间对调，且**大面积面夜间保持深色**（用户定 2026-12-07，夜间参考 neobrutalism.com 主题 rCmm：日 muted lime-300 ≈ `#ccff00`、primary rose-500 ≈ `#ff006e`；夜 muted stone-800 深暖面配纸白字、primary red-500 ≈ `#ff4c34`；强色块前景一律墨字，`primary-hover` 同族亮一档保墨字过 AA）。`--stroke` 2px 恒定、`--shadow-brutal-*` 不设翻倍档。方格底纹机制已整体撤销（同日用户定：纹理与承重面交叠观感碎），见 neo design.md 第 6 条。
+1. neo-brutalist：硬偏移纯色阴影（静置 4px / hover 6px 档）、2px 实线边框、零圆角签名、双色 hover 车道（日亮黄 yellow-300 / 夜酸绿 lime-400）、夜间画布反转（画布 stone-900 暖近黑 ≈ `#1a1815`、描边随反转）；身份色逐档字面、不做夜间对调，且**大面积面夜间保持深色**（用户定 2026-12-07，夜间参考 neobrutalism.com 主题 rCmm：日 muted lime-300 ≈ `#ccff00`、primary rose-500 ≈ `#ff006e`；夜 muted stone-800 深暖面配纸白字、primary red-500 ≈ `#ff4c34`；强色块前景一律墨字，`primary-hover` 同族亮一档保墨字过 AA）。`--stroke` 2px 恒定、`--shadow-brutal-*` 不设翻倍档；夜档硬阴影墨色钉死 `#0a0a0a`（`--shadow-color` 夜档不再随 foreground 翻白，用户定 2026-12-10 方案 2：影子恒墨色靠明度差显影，分界由翻白的纸白 border 承担）。方格底纹机制已整体撤销（同日用户定：纹理与承重面交叠观感碎），见 neo design.md 第 6 条。
 2. minimal：大圆角阶梯（sm 8 / md 12 / lg 16 / xl 24）、按钮族默认 pill、四级扩散柔影 + 品牌染色层（足迹 ≤24px）、暗档投影同形加倍律；`lift` 半步纵向位移、`crush` 先落回再内凹（`--press-inset-delay` 80ms）。
 3. flat-minimal：发丝边 + 零阴影 + 全直角签名，静态三档必须两两可辨（sky 家族同名阶）；品牌块自答 `--accent` 随色相派生，该签名不随 muted / background 梯变。
 4. neon-gradient：背景三档随站内日 / 夜分档（浅紫 ↔ 深蓝），品牌 / 语义 / 交互色单档霓虹值；渐变只走 `--fill-*` 填充车道（`--fill-primary` 循环流动、`--fill-accent`、语义族、`--fill-muted` 随画布分档），文字 / 边框 / 焦点环 / 阴影一律实心；日柔影、夜光晕，足迹 ≤24px；对比 border 日 amber-700、夜 yellow-400。品牌与 muted 梯切换时实心令牌与对应 `--fill-*` 同步重指向，默认档保留青→粉撞色签名；语义四族与 `accent` 渐变不随梯变（用户定 2026-12-06：只换纯色部分对应的渐变，避免另设令牌通道）。

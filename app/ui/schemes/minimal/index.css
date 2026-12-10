@@ -692,7 +692,6 @@
   --border-width-hair: 1px;
   --border-width-frame: 1px;
   --padding-control-x: max(var(--spacing)*3, min(var(--radius-md), var(--height-control)/2));
-  --padding-pill-x: max(var(--spacing)*3, min(var(--radius-pill), var(--height-control)/2));
   --text-label: 0.875rem;
   --leading-label: 1.25rem;
   --tracking-label: 0em;

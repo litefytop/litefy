@@ -1,7 +1,8 @@
 # Toaster 皮肤（app/ui/skins/toast.tsx）
 
 1. 视口：顶部居中固定（`top-4`、`max-w-112` 定档、`px-4` 边沟），`z-100`，平铺纵列 `gap-1` + `items-center`——无收起堆叠、无悬停展开（触屏没有 hover，hover-only 展开违 a11y 车道 17）；`pointer-events-none` 视口 + 卡 `pointer-events-auto`，不挡页面点击；视口背景透明（`bg-transparent`）；原生 popover 的 UA 样式显式中和——`overflow-visible` + `m-0` + `bg-transparent` + `border-0`（UA 默认 `Canvas` 底与 `solid` 边会白块显形）。
-2. 卡（单行 chip）：`w-fit` 宽随内容 + `max-w-full` 移动端收窄 + `px-3 py-2` + `items-center`（图标随行居中）+ `rounded-xl` + `border-frame` + `shadow-hint`（轻提示层——minimal 答 elevated 档、neo 答 `none`）+ `pointer-events-auto`；`cursor-pointer`——点击切换展开态（`data-tapped`，骨架发）：
+2. 卡（单行 chip）：`w-fit` 宽随内容 + `max-w-full` 移动端收窄 + `px-3 py-2` + `items-center`（图标随行居中）+ `rounded-md` + `border-frame` + `shadow-hint`（轻提示层——minimal 答 elevated 档、neo 答 `none`）+ `pointer-events-auto`；`cursor-pointer`——点击切换展开态（`data-tapped`，骨架发）：
+   - 圆角取 `md`：卡是矮卡（`py-2` + 单行标题，总高约 2.5rem），`xl` 档半径达到或超过半高，浏览器钳制后两端呈半圆必成胶囊形；提示类小控件不用容器级 `xl` 档，`md` 档半径低于半高，形状随方案阶梯可辨。
    - 语义色（与 callout 同法）：卡底常铺语义背景色档配 `*-foreground` 文字色——缺省 info 对（`bg-info`/`text-info-foreground`，无 type 的 promise pending 同随缺省），`data-type=success` / `error→destructive` / `warning` 切对应配对（`bg-success`/`text-success-foreground` 一族）；图标与描述继承卡的文字色。
    - 背景层：卡 `isolate` 保留裁切，独立语义背景层（`absolute inset-0 -z-10 pointer-events-none isolate`）承载语义背景色；不再叠加不透明 `background` 伪元素，避免画布色盖住状态渐变后让 `<status>-foreground` 文字失去对比。
    - 悬停不换色：卡面配色恒定——语义浅底与配对文字色常驻（与 callout 一致，语义消息面不因交互换色）；可点击示能由 `cursor-pointer` 与关闭钮的悬停显现承担。

@@ -9,7 +9,7 @@ export type SegmentGroupVariant = "borderless" | "bordered";
 
 const segmentLayoutClasses =
   "inline-flex min-h-control min-w-0 select-none items-center justify-center gap-x-2 " +
-  "text-nowrap rounded-sm px-3";
+  "text-nowrap rounded-sm px-control-x";
 const segmentClasses = /* @__PURE__ */ cn(
   segmentLayoutClasses,
   "cursor-pointer",
@@ -33,13 +33,13 @@ const borderedCheckedBoxClasses =
 
 const borderedItemClasses = /* @__PURE__ */ cn(
   buttonLayoutClasses,
-  "h-control cursor-pointer px-2 motion-frame not-aria-checked:hover:underline focus-visible:focus-ring rounded-sm",
+  "h-control cursor-pointer px-control-x motion-frame not-aria-checked:hover:underline focus-visible:focus-ring rounded-sm",
   borderedCheckedBoxClasses,
 );
 
 const borderedItemDisabledClasses = /* @__PURE__ */ cn(
   buttonLayoutClasses,
-  "h-control cursor-not-allowed px-2 text-disabled-foreground motion-frame rounded-sm",
+  "h-control cursor-not-allowed px-control-x text-disabled-foreground motion-frame rounded-sm",
 );
 
 const borderlessGroupClasses =

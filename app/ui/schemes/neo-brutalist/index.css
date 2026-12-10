@@ -137,6 +137,12 @@
   --disabled-foreground: oklch(70.8% 0 none);
   --accent: oklch(90.5% 0.182 98.111);
   --border: #fafafa;
+  /* Night pins the hard-shadow ink (user call 2026-12-10, 方案 2: shadows stay
+     ink on both shelves, read via lightness difference — never invert). Day
+     reads --foreground (#0a0a0a); night keeps that same ink literally instead
+     of following the flipped paper foreground, and the white border above
+     carries the boundary duty. */
+  --shadow-color: #0a0a0a;
   --primary: oklch(64.5% 0.246 16.439);
   --primary-hover: oklch(71.2% 0.194 13.428);
   --primary-foreground: #0a0a0a;
@@ -673,7 +679,6 @@
   --border-width-hair: var(--stroke);
   --border-width-frame: var(--stroke);
   --padding-control-x: 1.5rem;
-  --padding-pill-x: max(var(--spacing)*3, min(var(--radius-pill), var(--height-control)/2));
   --text-label: 1rem;
   --leading-label: 1.1;
   --tracking-label: 0.1em;

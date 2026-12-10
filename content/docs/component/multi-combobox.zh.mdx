@@ -1,0 +1,61 @@
+---
+title: MultiCombobox 多选组合框
+description: 输入检索候选、选中落到列表的多值组合框——输入常驻、候选居中、已选沉底，为姓名这类长值设计，不做内联 chip。
+---
+
+## 安装
+
+<Installation name="multi-combobox" />
+
+## 用法
+
+输入关键字筛候选，点选或回车把值收进底部「已选」列表；行尾删单值，表头 Clear 清全部。
+
+<ComponentPreview name="multi-combobox-basic" />
+
+### 候选来源
+
+`options` 静态候选做本地包含匹配；候选在服务端时传 `fetcher({ keyword, page, size })` 走远程检索（防抖 300ms、滚动到底翻页），值仍以字符串落库。
+
+### 自由值
+
+输入没命中候选时回车，输入原文直接成为已选值——姓名全称这类“用户知道、字典没有”的值也能筛。
+
+### 键盘
+
+↑ / ↓ 移高亮，Enter 选高亮项，输入为空时 Backspace 删末尾已选。
+
+## API 参考
+
+### MultiCombobox
+
+| 属性 | 类型 | 描述 |
+| --- | --- | --- |
+| `value` / `defaultValue` | `string[]` | 已选值；受控 / 非受控，默认 `[]` |
+| `onValueChange` | `(values: string[]) => void` | 选中、删除、清空都回调 |
+| `options` | `string[]` | 本地候选；与 `fetcher` 二选一 |
+| `fetcher` | `(params) => Promise<{ list, total }>` | 远程候选，`params` 为 `{ keyword, page, size }` |
+| `pageSize` | `number` | 单页候选条数，默认 `20` |
+| `debounceMs` | `number` | 远程检索防抖，默认 `300` |
+| `placeholder` | `string` | 输入占位，默认同 `texts.searchText` |
+| `empty` | `React.ReactNode` | 候选空态 |
+| `disabled` | `boolean` | 禁用，默认 `false` |
+| `texts` | `Partial<MultiComboboxTexts>` | 文案覆盖 |
+| `classNames` / `styles` | 槽位 | 已选列表与候选列表可单独覆盖样式 |
+
+#### MultiComboboxTexts
+
+| 键 | 默认值 | 描述 |
+| --- | --- | --- |
+| `selectedLabel` | `Selected` | 已选区标题（后接计数） |
+| `clearText` | `Clear` | 清空已选 |
+| `removeLabel` | `Remove` | 删除单值钮名称前缀 |
+| `searchText` | `Search values` | 输入框占位与名称 |
+| `emptyText` / `loadingText` | `No matches` / `Loading...` | 候选空态 / 加载态 |
+
+## 数据属性
+
+| 属性 | 描述 |
+| --- | --- |
+| `[data-highlighted]` | 候选行——键盘或指针高亮中 |
+| `aria-selected` | 候选行——恒为 `false`，已选值不在候选里重复出现 |

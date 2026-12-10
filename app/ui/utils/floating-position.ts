@@ -58,6 +58,7 @@ export function positionFloatingPanel(panel: HTMLElement): void {
     const side = point ? "bottom" : readSide(panel.dataset.floatSide, "bottom");
     const align = point ? "start" : readAlign(panel.dataset.floatAlign, "center");
     const matchWidth = !point && panel.dataset.floatMatchWidth === "true";
+    const matchMinWidth = !point && panel.dataset.floatMatchMinWidth === "true";
     const box = panel.getBoundingClientRect();
     let width = box.width;
     let height = box.height;
@@ -66,6 +67,16 @@ export function positionFloatingPanel(panel: HTMLElement): void {
         const resized = panel.getBoundingClientRect();
         width = resized.width;
         height = resized.height;
+    }
+    else if (matchMinWidth) {
+        /* 只加宽不减窄：锚宽于内容取锚宽，否则恢复内容自适应宽 */
+        const target = rect.width > box.width ? `${rect.width}px` : "";
+        if (panel.style.width !== target) {
+            panel.style.width = target;
+            const resized = panel.getBoundingClientRect();
+            width = resized.width;
+            height = resized.height;
+        }
     }
     const vw = panel.ownerDocument.documentElement.clientWidth;
     const vh = panel.ownerDocument.documentElement.clientHeight;

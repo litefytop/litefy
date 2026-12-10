@@ -1,5 +1,6 @@
 import { FilterCombobox as FilterComboboxHeadless } from "../components/filter-combobox";
 import {
+  buttonCompactVariants,
   buttonTextFieldClasses,
   buttonTextIconFaceClasses,
 } from "./button";
@@ -7,7 +8,6 @@ import { dialogPartClasses } from "./dialog";
 import { listBoxOptionHoverClasses } from "./listbox";
 import type { FilterComboboxProps, FilterOptionRenderArgs } from "../components/filter-combobox";
 import { cn, mergeSlots } from "../utils/cn";
-import { fieldFrameClasses, fieldBaseClasses } from "./field";
 
 const filterIconButtonClasses = "size-7 shrink-0";
 const filterTextButtonClasses = /* @__PURE__ */ cn(
@@ -43,19 +43,20 @@ const clearDisabledClasses = /* @__PURE__ */ cn(
   "pointer-events-none",
 );
 
-const triggerLayoutClasses = "items-center gap-x-1 px-2 py-1 text-sm";
-const triggerClasses = /* @__PURE__ */ cn(
-  fieldBaseClasses,
-  fieldFrameClasses,
-  triggerLayoutClasses,
-  "cursor-pointer focus-visible:focus-ring bg-background text-foreground shadow-frame",
-);
-const triggerDisabledClasses = /* @__PURE__ */ cn(
-  fieldBaseClasses,
-  fieldFrameClasses,
-  triggerLayoutClasses,
-  "cursor-not-allowed bg-disabled text-disabled-foreground shadow-frame",
-);
+// trigger 与列选择器同款 compact outline 按钮（h-7）：直接复用成品常量（不再 cn 追加，
+// 避免合并出超长类串），抗缩由 root 的 shrink-0 承担。
+// 触控外距（3A 触控目标，schemes 第 12 条）：粗指针下伪元素向外出血——视觉仍是 h-7 与列选择器
+// 齐高（出血不占布局、不破坏对齐），命中区纵向 28 + 16 = 44；细指针不渲染出血。
+// root 不挂 @container：container-type: inline-size 让按内容宽的元素不再从内容取宽，
+// root 塌缩到近零宽、trigger 被拉成空壳（2026-12-10 bug：触发钮只剩图标宽）。
+const triggerBleedClasses =
+  "relative pointer-coarse:after:content-[''] pointer-coarse:after:absolute pointer-coarse:after:-inset-y-2 pointer-coarse:after:-inset-x-1.5";
+const triggerClasses = /* @__PURE__ */ cn(buttonCompactVariants.outline, triggerBleedClasses);
+const triggerDisabledClasses = buttonCompactVariants.disabled;
+
+// 文案不参与伸缩（shrink-0 + 不换行）：root 按内容宽、trigger 收缩到内容宽，
+// flex-1 会把 span 的 flex 基数归零、truncate 再把文案裁成 0 宽，按钮只剩图标
+const triggerLabelClasses = "shrink-0 whitespace-nowrap text-left";
 
 // 面板 = Dialog content，宽度与外观完全沿用 Dialog 内容卡；高度固定（flex 列 + 固定高），
 // 提示 / 列表出现与否不再推挤高度；列表区 flex-1 占满剩余空间、超出滚动
@@ -106,10 +107,13 @@ const footerClasses = /* @__PURE__ */ cn(
 );
 const hintClasses = "flex min-w-0 flex-wrap items-center justify-end gap-x-2 gap-y-1 text-xs text-foreground";
 
+// 唯一紧凑档（表格专用件）：root 按 trigger 内容宽收缩，供工具栏与列选择器并排
+const rootClasses = "flex min-w-0 shrink-0 flex-col";
+
 export const filterComboboxClasses = {
-  root: "flex w-full min-w-0 max-w-[20rem] flex-col @container",
+  root: rootClasses,
   trigger: triggerClasses,
-  triggerLabel: "min-w-0 flex-1 truncate text-left",
+  triggerLabel: triggerLabelClasses,
   panel: panelClasses,
   bar: barLayoutClasses,
   prefix: prefixClasses,

@@ -17,7 +17,7 @@ description: 支持受控、非受控以及分组多选模式的切换按钮组�
 
 ### 变体
 
-`variant` 切换组条形态——缺省 `capsule` 为描边胶囊，组条随内容取宽、列等宽（按最宽的标签定宽）；`borderless` 去边框与胶囊壳，条目各自按内容取宽、以固定间距排布并随窄容器折行，激活项填主题色块。
+`variant` 切换组条形态——缺省 `capsule` 为描边分段条（外壳圆角随方案圆角阶梯），组条随内容取宽、列等宽（按最宽的标签定宽）；`borderless` 去边框与组条壳，条目各自按内容取宽、以固定间距排布并随窄容器折行，激活项填主题色块。
 
 两种形态都不铺满容器，按场景选：需要一眼可扫的分段条用 `capsule`，轻量、可折行的标签行用 `borderless`。
 
@@ -60,7 +60,7 @@ description: 支持受控、非受控以及分组多选模式的切换按钮组�
 | `value`          | `string[]`                   | 受控的选中值                                     |
 | `defaultValue`   | `string[]`                   | 非受控模式下的默认选中值，默认 `[]`                       |
 | `onChange`       | `(values: string[]) => void` | 选中值变化时触发的回调函数                              |
-| `variant`        | `"capsule" \| "borderless"`  | 组条形态，默认 `capsule`：描边胶囊、组条按内容取宽（列等宽）；`borderless` 无边框、条目按内容取宽并以固定间距排布，激活项填主题色块 |
+| `variant`        | `"capsule" \| "borderless"`  | 组条形态，默认 `capsule`：描边分段条（外壳圆角随方案阶梯）、组条按内容取宽（列等宽）；`borderless` 无边框、条目按内容取宽并以固定间距排布，激活项填主题色块 |
 | `disabled`       | `boolean`                    | 禁用所有选项，默认 `false`                          |
 | `className`      | `string`                     | 自定义类名，应用于容器                                |
 | `itemClassName`  | `string`                     | 自定义类名，应用于每个切换按钮                            |

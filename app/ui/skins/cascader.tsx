@@ -35,7 +35,7 @@ const triggerDisabledClasses = /* @__PURE__ */ cn(
 
 const chevronClasses = "size-3.5 shrink-0 text-foreground";
 
-const menuClasses = /* @__PURE__ */ cn(popoverClasses.content, "p-[var(--radius-md)]");
+const menuClasses = /* @__PURE__ */ cn(popoverClasses.content, "p-[calc(var(--radius-md)/2)]");
 
 const optionClasses = "flex items-center justify-between gap-x-2";
 

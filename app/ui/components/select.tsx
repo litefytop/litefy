@@ -8,6 +8,7 @@ import { Field } from "./field";
 export type SelectOption = {
     label: string;
     value: string;
+    disabled?: boolean;
 };
 export type SelectOptionGroup = {
     group: string;
@@ -29,6 +30,7 @@ export interface SelectClassNames {
     onValueChange?: (value: string) => void;
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
+    matchMinWidth?: boolean;
     label?: React.ReactNode;
     description?: React.ReactNode;
     validate?: (value: string) => FieldValidateResult | Promise<FieldValidateResult>;
@@ -43,7 +45,7 @@ export interface SelectClassNames {
         panel?: React.CSSProperties;
     };
 }
-export function Select({ options, value: controlledValue, defaultValue = "", onValueChange, label, description, validate, validateTrigger, fieldClassNames, disabled, name, className, style, "aria-haspopup": ariaHasPopup, classNames, chevronNode, styles, open: controlledOpen, onOpenChange, ref, ...props }: SelectProps) {
+export function Select({ options, value: controlledValue, defaultValue = "", onValueChange, label, description, validate, validateTrigger, fieldClassNames, disabled, name, className, style, "aria-haspopup": ariaHasPopup, classNames, chevronNode, styles, open: controlledOpen, onOpenChange, matchMinWidth, ref, ...props }: SelectProps) {
     const isControlled = controlledValue !== undefined;
     const isOpenControlled = controlledOpen !== undefined;
     const uid = React.useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "");
@@ -95,7 +97,7 @@ export function Select({ options, value: controlledValue, defaultValue = "", onV
         }
     };
     const commit = (option: SelectOption) => {
-        if (disabled) return;
+        if (disabled || option.disabled) return;
         if (!isControlled)
             setValue(option.value);
         onValueChange?.(option.value);
@@ -172,7 +174,7 @@ export function Select({ options, value: controlledValue, defaultValue = "", onV
             ?.querySelector('[data-highlighted="true"]')
             ?.scrollIntoView({ block: "nearest" });
     }, [open, highlightIndex]);
-    const renderOption = (option: SelectOption, index: number) => (<div key={option.value} id={`${anchorName}-${index}`} role="option" aria-selected={option.value === value} data-highlighted={highlightIndex === index || undefined} data-selected={option.value === value || undefined} data-disabled={disabled || undefined} aria-disabled={disabled || undefined} onClick={disabled ? undefined : () => commit(option)} className={classNames?.option}>
+    const renderOption = (option: SelectOption, index: number) => (<div key={option.value} id={`${anchorName}-${index}`} role="option" aria-selected={option.value === value} data-highlighted={highlightIndex === index || undefined} data-selected={option.value === value || undefined} data-disabled={disabled || option.disabled || undefined} aria-disabled={disabled || option.disabled || undefined} onClick={disabled || option.disabled ? undefined : () => commit(option)} className={classNames?.option}>
       {option.label}
     </div>);
     const composeBody = (field?: { id: string; describedBy: string | undefined; invalid: boolean; label?: React.ReactNode; labeled?: boolean }) => (<>
@@ -192,7 +194,7 @@ export function Select({ options, value: controlledValue, defaultValue = "", onV
         <span className={classNames?.value} data-empty={!selectedLabel || undefined}>{selectedLabel ?? ""}</span>
       </button>
       </Field>
-      <div ref={panelRef} id={`${anchorName}-panel`} popover="manual" tabIndex={-1} role="listbox" aria-label={typeof label === "string" ? label : undefined} data-float-anchor={anchorName} data-float-side="bottom" data-float-align="center" data-float-gap={4} data-float-match-width="true" className={classNames?.panel} style={styles?.panel}>
+      <div ref={panelRef} id={`${anchorName}-panel`} popover="manual" tabIndex={-1} role="listbox" aria-label={typeof label === "string" ? label : undefined} data-float-anchor={anchorName} data-float-side="bottom" data-float-align="center" data-float-gap={4} data-float-match-width={matchMinWidth ? undefined : "true"} data-float-match-min-width={matchMinWidth ? "true" : undefined} className={classNames?.panel} style={styles?.panel}>
         {flat.length === 0 ? (<div className={classNames?.empty}>
             No options available
           </div>) : (options.map((item) => "options" in item ? (<div key={item.group} role="presentation">

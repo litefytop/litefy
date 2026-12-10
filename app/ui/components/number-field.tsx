@@ -53,6 +53,7 @@ export function groupThousands(numStr: string): string {
   return `${negative ? "-" : ""}${grouped}${decPart !== undefined ? `.${decPart}` : ""}`;
 }
 type NumberCoreOptions = {
+  native: boolean;
   positiveInteger: boolean;
   min: number;
   max: number;
@@ -71,6 +72,7 @@ type NumberCoreOptions = {
 };
 export function useNumberCore(opts: NumberCoreOptions) {
   const {
+    native,
     positiveInteger,
     min,
     max,
@@ -128,6 +130,13 @@ export function useNumberCore(opts: NumberCoreOptions) {
   );
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value.replaceAll(",", "");
+    if (native) {
+      /* 原生路（用户定 2026-12-10）：输入过程不发中间事件——原生对非法中间态（如 "1e"）
+         返回空串，统一等失焦归一裁决，避免把受控值打空；合法数字即时发射 */
+      if (raw === "" || Number.isNaN(Number(raw))) return;
+      emitChange(raw);
+      return;
+    }
     if (positiveInteger) {
       if (!/^\d*$/u.test(raw)) return;
     } else {
@@ -138,7 +147,8 @@ export function useNumberCore(opts: NumberCoreOptions) {
   };
   const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
     setFocused(false);
-    const current = valueRef.current;
+    /* 原生路失焦读 DOM 现值（非法中间态在 .value 里是空串），text 路读内部真值 */
+    const current = native ? e.currentTarget.value : valueRef.current;
     const normalized = normalize(current);
     if (normalized !== current) {
       emitChange(normalized);
@@ -186,7 +196,8 @@ export function useNumberCore(opts: NumberCoreOptions) {
   };
   React.useEffect(() => {
     const el = nodeRef.current;
-    if (!focused || !el) return;
+    /* 滚轮步进是 text 路专属（用户定 2026-12-10）：原生 type=number 的滚轮与触发器归浏览器 */
+    if (native || !focused || !el) return;
     const onWheel = (e: WheelEvent) => {
       if (disabled || e.deltaY === 0 || el.readOnly) return;
       e.preventDefault();
@@ -194,7 +205,7 @@ export function useNumberCore(opts: NumberCoreOptions) {
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
-  }, [disabled, focused, step, stepDelta]);
+  }, [native, disabled, focused, step, stepDelta]);
   const safeMin = Number.isFinite(min) ? min : undefined;
   const safeMax = Number.isFinite(max) ? max : undefined;
   const numValue = value === "" ? undefined : parseFloat(value);
@@ -202,25 +213,43 @@ export function useNumberCore(opts: NumberCoreOptions) {
   const displayValue = thousands && !focused ? groupThousands(value) : value;
   const canDecrement = !disabled && (valuenow ?? 0) > min;
   const canIncrement = !disabled && (valuenow ?? 0) < max;
-  const inputProps = {
-    ...rest,
-    type: "text" as const,
-    inputMode: positiveInteger ? ("numeric" as const) : ("decimal" as const),
-    role: "spinbutton" as const,
-    disabled,
-    value: displayValue,
-    onChange: handleChange,
-    onFocus: (e: React.FocusEvent<HTMLInputElement>) => {
-      nodeRef.current = e.currentTarget;
-      setFocused(true);
-      rest.onFocus?.(e);
-    },
-    onBlur: handleBlur,
-    onKeyDown: handleKeyDown,
-    "aria-valuemin": safeMin,
-    "aria-valuemax": safeMax,
-    "aria-valuenow": valuenow,
-  };
+  const inputProps = native
+    ? {
+        ...rest,
+        type: "number" as const,
+        disabled,
+        value,
+        min,
+        max,
+        step,
+        onChange: handleChange,
+        onFocus: (e: React.FocusEvent<HTMLInputElement>) => {
+          nodeRef.current = e.currentTarget;
+          setFocused(true);
+          rest.onFocus?.(e);
+        },
+        onBlur: handleBlur,
+        onKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => rest.onKeyDown?.(e),
+      }
+    : {
+        ...rest,
+        type: "text" as const,
+        inputMode: positiveInteger ? ("numeric" as const) : ("decimal" as const),
+        role: "spinbutton" as const,
+        disabled,
+        value: displayValue,
+        onChange: handleChange,
+        onFocus: (e: React.FocusEvent<HTMLInputElement>) => {
+          nodeRef.current = e.currentTarget;
+          setFocused(true);
+          rest.onFocus?.(e);
+        },
+        onBlur: handleBlur,
+        onKeyDown: handleKeyDown,
+        "aria-valuemin": safeMin,
+        "aria-valuemax": safeMax,
+        "aria-valuenow": valuenow,
+      };
   return { inputProps, stepDelta, canDecrement, canIncrement };
 }
 export type NumberFieldProps = Omit<
@@ -246,16 +275,12 @@ export type NumberFieldProps = Omit<
     root?: SlotClassName;
     stepper?: SlotClassName;
     stepperIcon?: string;
-    hint?: SlotClassName;
-    hintKey?: string;
   };
   styles?: {
     leading?: React.CSSProperties;
     trailing?: React.CSSProperties;
     root?: React.CSSProperties;
     stepper?: React.CSSProperties;
-    hint?: React.CSSProperties;
-    hintKey?: React.CSSProperties;
   };
   disabled?: boolean;
   label?: React.ReactNode;
@@ -297,7 +322,9 @@ export function NumberField(props: NumberFieldProps) {
     fieldClassNames,
     ...rest
   } = props;
+  const cell = variant === "inline";
   const { inputProps, stepDelta, canDecrement, canIncrement } = useNumberCore({
+    native: !cell,
     positiveInteger,
     min,
     max,
@@ -310,11 +337,9 @@ export function NumberField(props: NumberFieldProps) {
     isControlled: "value" in props,
     rest: rest as Parameters<typeof useNumberCore>[0]["rest"],
   });
-  const hintId = React.useId();
   const state = { disabled: disabled ?? false };
   const decrementDisabled = disabled || !canDecrement;
   const incrementDisabled = disabled || !canIncrement;
-  const cell = variant === "inline";
   const composeBox = (field?: {
     id: string;
     name: string;
@@ -324,7 +349,7 @@ export function NumberField(props: NumberFieldProps) {
     labeled?: boolean;
   }) => {
     const describedBy =
-      [field?.describedBy, rest["aria-describedby"], hintId].filter(Boolean).join(" ") || undefined;
+      [field?.describedBy, rest["aria-describedby"]].filter(Boolean).join(" ") || undefined;
     const stepperDown = (
       <NumberStepper
         direction="down"
@@ -360,20 +385,6 @@ export function NumberField(props: NumberFieldProps) {
         style={styles?.root}
       />
     );
-    const hint = (
-      <span
-        id={hintId}
-        className={resolveSlotClassName(classNames?.hint, state)}
-        style={styles?.hint}
-      >
-        <kbd className={classNames?.hintKey} style={styles?.hintKey}>
-          ↑
-        </kbd>
-        <kbd className={classNames?.hintKey} style={styles?.hintKey}>
-          ↓
-        </kbd>
-      </span>
-    );
     if (cell) {
       return (
         <div
@@ -385,7 +396,6 @@ export function NumberField(props: NumberFieldProps) {
           {stepperDown}
           {root}
           {stepperUp}
-          {hint}
         </div>
       );
     }
@@ -405,7 +415,6 @@ export function NumberField(props: NumberFieldProps) {
         styles={{ prefix: styles?.leading, suffix: styles?.trailing }}
       >
         {root}
-        {hint}
       </Field>
     );
   };

@@ -15,6 +15,12 @@ description: 网格布局的按钮组件，icon 与 children 各占一格
   name="button-basic"
 />
 
+### 紧凑档
+
+`size="compact"` 走 28px 档：高度、水平内距、间距与图标同步收紧，圆角降一档，供表格工具栏等密集布局。
+
+<ComponentPreview name="button-compact" />
+
 ### 状态
 
 配置 `status` 即转为网格：已传 `icon` 则两格恒在、原位换标；未传 `icon` 时 `active` 会在文字前显示状态图标。
@@ -55,6 +61,7 @@ text 变体保留透明背景，不叠加灰度滤镜。
 
 | 属性            | 类型                                          | 描述                                                                                                                            |
 | --------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `size`          | `"regular" \| "compact"`                      | 尺寸档位：regular 高 44 常规密度，compact 高 28、水平内距与间距收紧、图标 `size-3.5`，供表格工具栏等紧凑布局，默认 `"regular"` |
 | `className`     | `string`                                      | 自定义 CSS 类；按钮最大宽度默认 20rem（与字段控件同上限），需更宽时在此覆盖                                                              |
 | `icon`          | `React.ReactNode`                             | icon 格子，渲染在 children 前；图标尺寸由按钮统一强制（`size-4`，随 spacing 刻度逐案定值、全端不缩放）                                                                         |
 | `status`        | `{ icon: React.ReactNode; active: boolean }`  | 配置即转网格。已传 `icon`：两格恒在、原位换标；未传 `icon`：`active` 时在 children 前显示 `status.icon`。纯展示格——等待期请自行传 `disabled` / `aria-busy` |

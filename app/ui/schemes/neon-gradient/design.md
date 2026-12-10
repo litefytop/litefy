@@ -109,7 +109,6 @@ layout:
   height-field: 2.75rem
   stroke: 4px
   padding-control-x: 0.75rem
-  padding-pill-x: 1.375rem
   padding-panel: 1.5rem
   radius-md: 0.75rem
   radius-lg: 1rem

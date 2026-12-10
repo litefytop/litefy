@@ -7,8 +7,10 @@ import type { SiteSkin } from "@/components/site-skin";
 import { copyText } from "@/lib/clipboard";
 import { siteUrl } from "@/lib/shared";
 import { Dialog } from "@/ui/skins";
+import { useTheme } from "@/ui/utils/use-theme";
 import { TAILWIND_FAMILIES, TAILWIND_SHADES } from "@/lib/tailwind-palette";
 import {
+  DARK_SHELF,
   DEFAULT_SHADOW_INK,
   FACTORY_SNAPSHOT,
   SHADOW_SERIES,
@@ -17,7 +19,17 @@ import {
   shadowSeriesCss,
   useThemeTint,
   type CustomStyleSnapshot,
+  type ThemeMode,
 } from "@/lib/style-derive";
+
+/* 配色档位 = 全站主题的解析结果：浅色/深色直接同值，system 偏好在渲染期
+   解析系统偏好（与 useTheme 的 applyTheme 同律）；SSR 无 window 答 light，
+   与 server snapshot 一致，水合不错位。 */
+function resolveShelf(theme: "light" | "dark" | "system"): ThemeMode {
+  if (theme !== "system") return theme;
+  if (typeof window === "undefined") return "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
 
 /* 圆角只给四档（无 / 小 / 中 / 大），阴影只给系列——数值微调全部收掉。 */
 const RADIUS_PRESETS = [
@@ -41,6 +53,8 @@ const LABELS = {
     sub: "Tune the custom style's colours and shape, preview it live.",
     back: "Back",
     palette: "Colours",
+    shelf: "Light / dark shelf",
+    shelves: { light: "Light", dark: "Dark" } satisfies Record<ThemeMode, string>,
     shape: "Shape",
     brand: "Brand",
     muted: "Secondary surface",
@@ -60,6 +74,10 @@ const LABELS = {
       elevation: "Elevation",
     },
     shadowNote: "Pick a series; sizes are chosen per component.",
+    shadowHint: {
+      bright: "Pairs well with a bright shadow colour — pick a light tone for a glow.",
+      dark: "Pairs well with a dark shadow colour — pick a deep tone for a drop shadow.",
+    },
     fonts: "Fonts",
     fontSans: "Sans",
     fontMono: "Mono",
@@ -98,6 +116,8 @@ const LABELS = {
     sub: "调整自定义风格的配色与形状，实时预览。",
     back: "返回",
     palette: "配色",
+    shelf: "日/夜档位",
+    shelves: { light: "日档", dark: "夜档" } satisfies Record<ThemeMode, string>,
     shape: "形状",
     brand: "品牌色",
     muted: "次要背景",
@@ -117,6 +137,10 @@ const LABELS = {
       elevation: "层级",
     },
     shadowNote: "选系列即可，大小由组件决定。",
+    shadowHint: {
+      bright: "适合亮色阴影，想要发光感就选亮色。",
+      dark: "适合暗色阴影，想要投影感就选暗色。",
+    },
     fonts: "字体",
     fontSans: "正文",
     fontMono: "等宽",
@@ -262,12 +286,25 @@ function colorDistance(a: string, b: string) {
   return dl + dc + (x.c >= 0.002 && y.c >= 0.002 ? dh / 360 : 0);
 }
 
+/* 无彩度家族的同距撞车序：zinc-50 与 neutral-50 都是 oklch(98.5% 0 none)，
+   分量距离同为 0。此时按此序取「更纯的中性」——选中性灰 50 回显中性灰而非锌灰。 */
+const NEUTRAL_TIE_ORDER = ["neutral", "gray", "zinc", "slate"];
+
 function resolveColor(value: string, lang: "zh" | "en") {
   let best: { family: string; shade: number; name: string; distance: number } | null = null;
   for (const family of TAILWIND_FAMILIES) {
     for (const shade of TAILWIND_SHADES) {
       const distance = colorDistance(family.shades[shade], value);
-      if (distance === null || (best && best.distance <= distance)) continue;
+      if (distance === null) continue;
+      if (best) {
+        if (best.distance < distance) continue;
+        if (best.distance === distance) {
+          const a = NEUTRAL_TIE_ORDER.indexOf(best.family);
+          const b = NEUTRAL_TIE_ORDER.indexOf(family.key);
+          /* 两边都在中性序里时取更靠前者；都不在或同序则保留先命中者。 */
+          if (a < 0 || b < 0 || b >= a) continue;
+        }
+      }
       best = { family: family.key, shade, name: `${family.label[lang]} ${shade}`, distance };
     }
   }
@@ -277,7 +314,8 @@ function resolveColor(value: string, lang: "zh" | "en") {
 type Slot = "primary" | "muted" | "accent" | "background" | "shadowColor";
 
 /* 槽位收起时只有一行（当前色点 + 槽名 + 命中档位 + 右箭头）；点开才挂出弹窗，
-   弹窗里是整面 Tailwind 色墙：22 个色相家族为纵轴、11 档明度为横轴，点格即应用并关窗。 */
+   弹窗里是整面 Tailwind 色墙：22 个色相家族分段、每段 11 档宽度适配网格，点格即应用并关窗。
+   选中态圈中该格下方的档位数字（不落在色块上，色值可能恰好等于画布色）。 */
 function ColorRow({
   label,
   value,
@@ -319,66 +357,54 @@ function ColorWall({
   lang: "zh" | "en";
   onPick: (value: string) => void;
 }) {
-  const { cn } = useSiteSkin();
   const t = LABELS[lang];
   const current = resolveColor(value, lang);
 
   return (
     <div role="group" aria-label={`${label} ${t.wall}`} className="max-h-[62vh] overflow-auto">
-      <div className="sm:min-w-[21.25rem]">
-        <div className="sm:sticky sm:top-0 sm:z-10 sm:bg-background hidden sm:grid sm:grid-cols-[4.5rem_repeat(11,minmax(0,1fr))] sm:items-center sm:gap-1">
-          <span aria-hidden="true" />
-          {TAILWIND_SHADES.map((shade) => (
-            <span key={shade} className="text-center text-xs tabular-nums text-muted-foreground">
-              {shade}
-            </span>
-          ))}
-        </div>
-        {TAILWIND_FAMILIES.map((family, index) => (
-          <div
-            key={family.key}
-            className={cn(
-              "flex flex-col gap-2 pb-3 sm:grid sm:grid-cols-[4.5rem_repeat(11,minmax(0,1fr))] sm:items-center sm:gap-1 sm:pb-0",
-              index < TAILWIND_FAMILIES.length - 1 && "border-b border-border",
-              "sm:border-b-0",
-            )}
-          >
-            <span className="text-sm text-muted-foreground sm:truncate sm:pe-1">{family.label[lang]}</span>
-            <div className="grid grid-cols-4 gap-2 sm:contents">
-              {TAILWIND_SHADES.map((shade) => {
-                const cellValue = family.shades[shade];
-                const selected = current?.family === family.key && current.shade === shade;
-                const name = `${family.label[lang]} ${shade}`;
-                return (
-                  <button
-                    key={shade}
-                    type="button"
-                    aria-label={name}
-                    aria-pressed={selected}
-                    title={name}
-                    onClick={() => {
-                      const parsed = parseOklch(cellValue);
-                      if (parsed) onPick(formatOklch(parsed));
-                    }}
-                    className="flex flex-col items-center gap-1 sm:block"
+      {TAILWIND_FAMILIES.map((family, index) => (
+        <div
+          key={family.key}
+          className={index < TAILWIND_FAMILIES.length - 1 ? "border-b border-border pb-3" : ""}
+        >
+          <span className="mb-1.5 block text-sm text-muted-foreground">{family.label[lang]}</span>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(2.75rem,1fr))] gap-2">
+            {TAILWIND_SHADES.map((shade) => {
+              const cellValue = family.shades[shade];
+              const selected = current?.family === family.key && current.shade === shade;
+              const name = `${family.label[lang]} ${shade}`;
+              return (
+                <button
+                  key={shade}
+                  type="button"
+                  aria-label={name}
+                  aria-pressed={selected}
+                  title={name}
+                  onClick={() => {
+                    const parsed = parseOklch(cellValue);
+                    if (parsed) onPick(formatOklch(parsed));
+                  }}
+                  className="flex flex-col items-center gap-1"
+                >
+                  <span
+                    className="block aspect-square w-full rounded-xs border-hair border-border focus-visible:focus-ring"
+                    style={{ backgroundColor: cellValue }}
+                  />
+                  <span
+                    className={
+                      selected
+                        ? "rounded-full border border-foreground px-1.5 text-[11px] font-medium tabular-nums text-foreground"
+                        : "px-1.5 text-[11px] tabular-nums text-muted-foreground"
+                    }
                   >
-                    <span
-                      className={cn(
-                        "block aspect-square w-full rounded-xs border-hair border-border focus-visible:focus-ring",
-                        selected && "outline-2 outline-offset-1 outline-foreground",
-                      )}
-                      style={{ backgroundColor: cellValue }}
-                    />
-                    <span className="text-[11px] tabular-nums text-muted-foreground sm:hidden">
-                      {shade}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+                    {shade}
+                  </span>
+                </button>
+              );
+            })}
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
     </div>
   );
 }
@@ -395,6 +421,7 @@ export function AppearanceView() {
     Card,
     Checkbox,
     Input,
+    SegmentGroup,
     Select,
     Switch,
     cardClasses,
@@ -406,12 +433,24 @@ export function AppearanceView() {
   const value: CustomStyleSnapshot = tint.snapshot ?? FACTORY_SNAPSHOT;
   const radius = Math.round(Number.parseFloat(value.radius.base) || 0);
   const [editingColor, setEditingColor] = useState<Slot | null>(null);
-  const shadowColor = value.shadow.color || DEFAULT_SHADOW_INK;
+  /* 档位与全站主题是同一个状态（用户定 2026-12-10：配色区的日/夜与外观设置同步）——
+     点夜档即 setTheme("dark")，外观面板同步显示并持久化；面板切深浅编辑器档位
+     跟随。system 偏好在渲染期解析系统偏好（与 useTheme 的 applyTheme 同律）。 */
+  const { theme, setTheme } = useTheme();
+  const shelf: ThemeMode = resolveShelf(theme);
+  /* 夜档缺省答默认夜档（不做派生）——色墙预选与槽位行都读它，选色才真正落盘。 */
+  const shelfColors =
+    shelf === "dark" ? (value.colors.dark ?? DARK_SHELF) : value.colors.light;
+  /* 阴影色按档读：夜档取 darkColor（缺省回退日档色），与引擎 derive 同律。 */
+  const shadowColor =
+    shelf === "dark"
+      ? value.shadow.darkColor || value.shadow.color || DEFAULT_SHADOW_INK
+      : value.shadow.color || DEFAULT_SHADOW_INK;
   const colorSlots: { key: Slot; label: string; value: string }[] = [
-    { key: "primary", label: t.brand, value: value.colors.primary },
-    { key: "muted", label: t.muted, value: value.colors.muted },
-    { key: "accent", label: t.accent, value: value.colors.accent },
-    { key: "background", label: t.canvas, value: value.colors.background },
+    { key: "primary", label: t.brand, value: shelfColors.primary },
+    { key: "muted", label: t.muted, value: shelfColors.muted },
+    { key: "accent", label: t.accent, value: shelfColors.accent },
+    { key: "background", label: t.canvas, value: shelfColors.background },
     { key: "shadowColor", label: t.shadowInk, value: shadowColor },
   ];
   const editingSlot = colorSlots.find((slot) => slot.key === editingColor) ?? null;
@@ -464,7 +503,19 @@ export function AppearanceView() {
             classNames={{ inner: "flex flex-col gap-6 p-3" }}
           >
             <section className="flex flex-col gap-3">
-              <h2 className="text-lg font-semibold">{t.palette}</h2>
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-lg font-semibold">{t.palette}</h2>
+                <SegmentGroup
+                  aria-label={t.shelf}
+                  className="min-w-0"
+                  value={shelf}
+                  options={(["light", "dark"] as const).map((mode) => ({
+                    value: mode,
+                    label: t.shelves[mode],
+                  }))}
+                  onValueChange={(next) => setTheme(next as "light" | "dark")}
+                />
+              </div>
               <div className="flex flex-col gap-2">
                 {colorSlots.map((slot) => (
                   <ColorRow
@@ -541,14 +592,20 @@ export function AppearanceView() {
                             ? "border-primary font-medium text-primary"
                             : "border-border text-muted-foreground hover:border-foreground hover:text-foreground",
                         )}
-                        style={{ boxShadow: shadowSeriesCss(series) }}
+                        style={{ boxShadow: shadowSeriesCss(series, shelf) }}
                       >
                         {t.series[series]}
                       </button>
                     );
                   })}
                 </div>
-                <span className="text-xs text-muted-foreground">{t.shadowNote}</span>
+                <span className="text-xs text-muted-foreground">
+                  {value.shadow.series === "soft" ||
+                  value.shadow.series === "halo" ||
+                  value.shadow.series === "glow"
+                    ? t.shadowHint.bright
+                    : t.shadowHint.dark}
+                </span>
               </div>
             </section>
 
@@ -578,13 +635,15 @@ export function AppearanceView() {
               <Button data-variant="primary" onClick={() => void exportCss()}>
                 {copied ? t.copied : t.exportCss}
               </Button>
-              <Button data-variant="outline" onClick={() => tint.reset()}>
+              <Button data-variant="outline" onClick={() => void tint.reset()}>
                 {t.reset}
               </Button>
             </div>
           </Card>
 
-          {/* 预览区只在桌面出现：手机上编辑卡自上而下铺满，滑到底再看预览意义不大。 */}
+          {/* 预览区只在桌面出现：手机上编辑卡自上而下铺满，滑到底再看预览意义不大。
+              配色档位与全站主题同步——点夜档即切全站深色（html.dark），整个页面
+              就是预览，窄屏宽屏一致；面板切深浅编辑器档位同样跟随。 */}
           <div className={cn(cardClasses, "hidden lg:block")}>
             <div className="flex items-center gap-3 bg-muted px-4 py-2.5">
               <div className="flex gap-1.5" aria-hidden="true">
@@ -685,11 +744,11 @@ export function AppearanceView() {
         >
           <ColorWall
             label={editingSlot.label}
-            value={editingSlot.key === "shadowColor" ? shadowColor : value.colors[editingSlot.key]}
+            value={editingSlot.key === "shadowColor" ? shadowColor : shelfColors[editingSlot.key]}
             lang={lang}
             onPick={(next) => {
-              if (editingSlot.key === "shadowColor") tint.setShadowColor(next);
-              else tint.setColor(editingSlot.key, next);
+              if (editingSlot.key === "shadowColor") tint.setShadowColor(shelf, next);
+              else tint.setColor(shelf, editingSlot.key, next);
               setEditingColor(null);
             }}
           />

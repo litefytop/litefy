@@ -4,6 +4,8 @@ export {
   CUSTOM_STYLE_KEY,
   CUSTOM_STYLE_LAYER_ID,
   CUSTOM_STYLE_VERSION,
+  DARK_SHELF,
+  DEFAULT_DARK_SHADOW_INK,
   DEFAULT_SHADOW_INK,
   derive,
   exportCss,
@@ -19,7 +21,7 @@ export {
   subscribeSnapshot,
   writeSnapshot,
 } from "./engine";
-export type { CustomStyleSnapshot, ShadowSeries, ThemeMode } from "./engine";
+export type { CustomStyleSnapshot, ShadowSeries, StyleShelf, ThemeMode } from "./engine";
 export { contrastRatio, formatOklch, parseOklch, srgbToOklch } from "./color";
 export type { Oklch } from "./color";
 export { CUSTOM_STYLE_BOOT_SCRIPT } from "./boot";

@@ -10,7 +10,6 @@ export default function Demo() {
         suffix="USD"
         defaultValue={2026}
         max={999999}
-        thousands
         aria-label="Amount in US dollars"
       />
       <NumberField

@@ -8,9 +8,12 @@ const options = [
 
 export default function Demo() {
   return (
-    <div className="grid w-full grid-cols-2 items-start justify-items-center gap-4 *:min-w-0">
-      <Tabs options={options} defaultValue="overview" />
-      <Tabs orientation="vertical" options={options} defaultValue="overview" />
-    </div>
+    <Tabs
+      orientation="vertical"
+      options={options}
+      defaultValue="overview"
+      className="mx-auto max-w-md"
+      classNames={{ list: "shrink-0" }}
+    />
   );
 }

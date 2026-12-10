@@ -9,3 +9,4 @@
 7. 浮动提示（`fieldHintClasses`）：字段右上绝对定位的底色浮签——`accent` 背景 + 发丝边 + `text-xs` + `tracking-label` / `case-label` + `shadow-subtle`，由 `peer-focus-visible` 显形，`pointer-events-none`。
 8. 组合导出：`fieldClassesByState` / `fieldAddonClasses` / `fieldTrailingClasses` / `fieldInputClasses` / `fieldInputDisabledClasses` 自 `./field` 导入，`inputPartClasses`（槽键 `field` / `root` / `leading` / `trailing`）+ `fieldChromeClasses` / `fieldFloatingLabelClasses` 合成装配面。悬浮真值只读 headless `Field` 的 `data-float`（前缀 / 聚焦 / 有内容任一成立即 `up`），皮肤不再用兄弟选择器另算、不再需要常浮串 `fieldFloatingLabelPinnedClasses`。
 9. 专属令牌：无。
+10. 尺寸档位 `size`（用户定 2026-12-10）：`"regular"`（默认）与 `"compact"` 两档。紧凑档只换几何——字段壳叠 `rounded-none`（与筛选面板同口径，不圆角）、把 `--height-control` / `--height-field` 两枚令牌压到 `1.75rem`（28px，与紧凑按钮 `h-7` 齐高）；内层输入、前后置插槽随令牌自适应，颜色、内距与交互一律不变。用于表格工具栏、筛选面板等紧凑行中的裸输入。`size` 由消费方显式传，不做全局作用域（shadcn 口径，同 `skins/button.md` 第 2 条）。

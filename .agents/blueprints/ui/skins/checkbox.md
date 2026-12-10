@@ -8,5 +8,6 @@
 6. 覆盖折入：headless 把 `classNames.label` 与 `className` 挂上同一元素，皮肤把消费方 `className` 折进 label 槽，避免同串挂两遍。
 7. 组合导出：`checkboxPartClasses`（input / indicator / label）供 Transfer 行、Table 批量行等宿主复用。
 8. CheckboxGroup：纵向紧贴栈（禁纵向间距）；组标签格式与 Field label 同档（`block w-full ps-2 mb-1 select-none text-sm control-label`），与选项间 4px（`mb-1`）；分节标题与小节标题是两个文字角色——分节 `text-sm` + `control-label` + `foreground`，小节标题同款但 `foreground` 文字色。
-9. 专属令牌：无。
+9. 紧凑档位 `size`：`"regular"`（默认）与 `"compact"` 两档，`Checkbox` 与 `CheckboxGroup` 同收（Group 透传给每个 option）。compact 是原生方框档——指示框 `size-3.5`（14px）+ `rounded-none` 直角，不挂 `shadow-unchecked` / `shadow-checked` 外环光环（选中仍实心 `bg-primary` 填满、免边框、文字色 `primary-foreground`，图标照常显形），label 行 `min-h-7`（28px 行高）+ `gap-x-2`，隐藏 input 命中区与光标机制不变；禁用档同规则独立组串，不叠加覆盖类。皮肤按 `size` 整串组档，消费方不再手拼方框覆盖串（原 filter-lab 实验页的 `compactCheckbox` 手拼覆盖随本档入库清除）。
+10. 专属令牌：无。
 （frame 阴影）承载面阴影并入 `--shadow-unchecked`（引用 var(--shadow-frame)，随各案 frame 值走），不再单独挂 shadow-frame 类——可交互件必有阴影（neo design.md 阴影律）由令牌组合承担。

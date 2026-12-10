@@ -13,6 +13,12 @@ description: 支持键盘导航、高亮、选中与滚动到底回调的选择�
 
 <ComponentPreview name="listbox-basic" />
 
+### 紧凑档
+
+`size="compact"` 收成 28px 行并去掉行分隔线，组头同步收紧，供筛选面板、列选择器等密集浮层。
+
+<ComponentPreview name="listbox-compact" />
+
 ## API 参考
 
 ### 高阶组件
@@ -35,7 +41,8 @@ description: 支持键盘导航、高亮、选中与滚动到底回调的选择�
 | `onScrollBottom`    | `() => void`                                                        | 列表滚动到底部 16px 以内时触发，用于加载更多场景                             |
 | `onItemMouseMove`   | `(item: T, index: number) => void`                                  | 指针在行上移动时触发——把它接到 `setHighlightIndex` 可让 hover 与键盘共享同一高亮 |
 | `isItemDisabled`    | `(item: T, index: number) => boolean`                               | 逐项判断禁用；禁用行不响应点击或悬停，键盘高亮与选择也会跳过，默认所有项可用 |
-| `size`               | `"sm" \| "md" \| "lg" \| "xl"`                                                               | 外层滚动视口最大宽度依次为 20、24、28、32rem，默认 `"lg"`                    |
+| `width`             | `"sm" \| "md" \| "lg" \| "xl"`                                      | 外层滚动视口最大宽度依次为 20、24、28、32rem，默认 `"lg"`                   |
+| `size`              | `"regular" \| "compact"`                                            | 密度档位：regular 44 命中行带行分隔线，compact 28px 行、去行分隔线（组头同步收紧），默认 `"regular"` |
 | `className`         | `string`                                                                            | 外层滚动视口自定义类；默认 `w-full min-w-0`                              |
 | `style`             | `React.CSSProperties`                                                                   | 外层滚动视口内联样式                                                |
 | `classNames`        | `{ root?: string; viewport?: string; empty?: string; groups?: string; item?: SlotClassName; groupHeader?: string }` | `root` 控制内层 `ul` 或分组 `div`；`viewport` 控制外层滚动视口；`item` 接收 `({ disabled }) => string` |
@@ -64,7 +71,8 @@ description: 支持键盘导航、高亮、选中与滚动到底回调的选择�
 | `onScrollBottom`    | `() => void`                                                        | 列表滚动到底部 16px 以内时触发，用于加载更多场景             |
 | `onItemMouseMove`   | `(item: T, index: number) => void`                                  | 指针在行上移动时触发                              |
 | `isItemDisabled`    | `(item: T, index: number) => boolean`                               | 逐项判断禁用，与 `ListBox` 相同                    |
-| `size`               | `"sm" \| "md" \| "lg" \| "xl"`                                                               | 外层滚动视口最大宽度依次为 20、24、28、32rem，默认 `"lg"`                    |
+| `width`             | `"sm" \| "md" \| "lg" \| "xl"`                                      | 外层滚动视口最大宽度依次为 20、24、28、32rem，默认 `"lg"`                   |
+| `size`              | `"regular" \| "compact"`                                            | 密度档位：regular 44 命中行带行分隔线，compact 28px 行、去行分隔线（组头同步收紧），默认 `"regular"` |
 | `className`         | `string`                                                                            | 外层滚动视口自定义类；默认 `w-full min-w-0`                              |
 | `style`             | `React.CSSProperties`                                                                   | 外层滚动视口内联样式                                                |
 | `classNames`        | `{ root?: string; viewport?: string; empty?: string; item?: SlotClassName; groupHeader?: string }` | `root` 控制内层 `ol`；`viewport` 控制外层滚动视口；`item` 接收 `({ disabled }) => string`；`OrderedListBox` 不使用 `groupHeader` |

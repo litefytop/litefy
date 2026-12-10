@@ -6,5 +6,6 @@
 4. RadioGroup：方向为皮肤 wrapper 自有 `orientation` prop（骨架不收方向），解析成两套类串——纵向默认紧贴栈（禁纵向间距）；横向换行铺开，横向允许 `gap-x-4`。
 5. 组标签：格式与 Field label 同档（`block ps-2 select-none text-sm control-label`），与选项间 4px（`mb-1`）；横向取向时 `w-full` 独占首行。
 6. 覆盖折入：Radio 的 `className` 折进 label 槽、Group 的外观合进每个 option——自装式的选项仍保圆环。
-7. 专属令牌：无。
+7. 紧凑档位 `size`：`"regular"`（默认）与 `"compact"` 两档，`Radio` 与 `RadioGroup` 同收（Group 透传给每个 option）。compact 是原生档（用户定 2026-12-10）——input 不再隐藏、去掉绝对定位命中区，直接以浏览器原生 radio 外观呈现（`size-3.5` 定档 14px，选中色 `accent-primary`），indicator 不自绘（类串置空），label 行 `min-h-7`（28px 行高）+ `gap-x-2`；禁用档同规则独立组串：input `cursor-not-allowed`（禁用观感交原生），label `text-disabled-foreground` + `cursor-not-allowed`。
+8. 专属令牌：无。
 （frame 阴影）承载面阴影并入 `--shadow-unchecked`（引用 var(--shadow-frame)，随各案 frame 值走），不再单独挂 shadow-frame 类——可交互件必有阴影（neo design.md 阴影律）由令牌组合承担。

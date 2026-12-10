@@ -13,19 +13,30 @@ export type ThemeMode = "light" | "dark";
 export const SHADOW_SERIES = ["soft", "halo", "glow", "inner", "layered", "elevation"] as const;
 export type ShadowSeries = (typeof SHADOW_SERIES)[number];
 
+export interface StyleShelf {
+  primary: string;
+  muted: string;
+  accent: string;
+  background: string;
+}
+
 export interface CustomStyleSnapshot {
-  version: 1;
-  colors: { primary: string; muted: string; accent: string; background: string };
+  version: 2;
+  /* 日档必填；夜档缺省 = `DARK_SHELF` 默认夜档（不做派生，用户定 2026-12-10），
+     夜档选过色才落盘。 */
+  colors: { light: StyleShelf; dark?: StyleShelf };
   /* `--radius-md` as a px literal, e.g. "12px". */
   radius: { base: string };
-  /* 阴影色只喂墨色层（soft / inner / layered / elevation）；halo、glow 仍读品牌色。 */
-  shadow: { series: ShadowSeries; color: string };
+  /* 阴影色是六套系列（含 halo / glow）在同一档内共用的唯一色源；按档各取一色
+     （color = 日档、darkColor = 夜档）。darkColor 缺省时夜档回退 color，老快照
+     因此保持日夜同色。 */
+  shadow: { series: ShadowSeries; color: string; darkColor?: string };
   fonts: { sans: string; mono: string };
 }
 
 export const CUSTOM_STYLE_KEY = "custom-style";
 export const CUSTOM_STYLE_LAYER_ID = "custom-style-layer";
-export const CUSTOM_STYLE_VERSION = 1;
+export const CUSTOM_STYLE_VERSION = 2;
 const CUSTOM_STYLE_EVENT = "custom-style-change";
 
 /* Two fixed ends of the ink ladder — a derived foreground is always one of
@@ -34,58 +45,109 @@ export const INK: Oklch = { l: 0.145, c: 0, h: 0 };
 export const PAPER: Oklch = { l: 0.985, c: 0, h: 0 };
 const INK_LITERAL = "oklch(14.5% 0 none)";
 const PAPER_LITERAL = "oklch(98.5% 0 none)";
-/* 阴影墨色的默认值 = 墨阶最深的一档，跟色墙里的「中性灰 950」是同一个值。 */
-export const DEFAULT_SHADOW_INK = INK_LITERAL;
+/* 默认阴影色（用户定 2026-12-10）：日档中性灰 900、夜档 slate-900。色墙命中名
+   照常显示；老快照缺 darkColor 时夜档回退日档色，不受这两个默认值影响。 */
+export const DEFAULT_SHADOW_INK = "oklch(20.5% 0 none)";
+export const DEFAULT_DARK_SHADOW_INK = "oklch(20.8% 0.042 265.755)";
+
+/* 默认夜档四槽（用户定 2026-12-10 默认值）：全落 slate 梯——品牌 slate-200、
+   次要背景 slate-600、强调 slate-200、画布 slate-700。夜档不做派生——深色化
+   算法不可靠，缺省就答这套固定值，想要自己的夜色去夜档选色。 */
+export const DARK_SHELF: StyleShelf = {
+  primary: "oklch(92.9% 0.013 255.508)",
+  muted: "oklch(44.6% 0.043 257.281)",
+  accent: "oklch(92.9% 0.013 255.508)",
+  background: "oklch(37.2% 0.044 257.287)",
+};
 
 export const FACTORY_SNAPSHOT: CustomStyleSnapshot = {
   version: CUSTOM_STYLE_VERSION,
   colors: {
-    primary: "oklch(14.5% 0 none)",
-    muted: "oklch(92.2% 0 none)",
-    accent: "oklch(87% 0 none)",
-    background: "oklch(97% 0 none)",
+    light: {
+      primary: "oklch(20.5% 0 none)",
+      muted: "oklch(97% 0 none)",
+      accent: "oklch(87% 0 none)",
+      background: "oklch(98.5% 0 none)",
+    },
+    dark: DARK_SHELF,
   },
   radius: { base: "12px" },
-  shadow: { series: "soft", color: INK_LITERAL },
+  shadow: { series: "soft", color: DEFAULT_SHADOW_INK, darkColor: DEFAULT_DARK_SHADOW_INK },
   fonts: {
     sans: '"Gill Sans", "Gill Sans MT", Calibri, sans-serif',
     mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
   },
 };
 
+function isValidShelf(value: unknown): value is StyleShelf {
+  if (!value || typeof value !== "object") return false;
+  const shelf = value as Record<string, unknown>;
+  return (["primary", "muted", "accent", "background"] as const).every(
+    (key) => typeof shelf[key] === "string" && parseOklch(shelf[key] as string) !== null,
+  );
+}
+
 export function isCustomStyleSnapshot(value: unknown): value is CustomStyleSnapshot {
   if (!value || typeof value !== "object") return false;
   const s = value as Partial<CustomStyleSnapshot>;
   if (s.version !== CUSTOM_STYLE_VERSION) return false;
-  const colors = s.colors as Record<string, unknown> | undefined;
   const radius = s.radius as Record<string, unknown> | undefined;
   const shadow = s.shadow as Record<string, unknown> | undefined;
   const fonts = s.fonts as Record<string, unknown> | undefined;
-  if (!colors || !radius || !shadow || !fonts) return false;
-  for (const key of ["primary", "muted", "accent", "background"] as const) {
-    if (typeof colors[key] !== "string" || !parseOklch(colors[key] as string)) return false;
-  }
+  if (!radius || !shadow || !fonts) return false;
+  if (!isValidShelf(s.colors?.light)) return false;
+  if (s.colors?.dark !== undefined && !isValidShelf(s.colors.dark)) return false;
   if (typeof radius.base !== "string") return false;
   if (!SHADOW_SERIES.includes(shadow.series as ShadowSeries)) return false;
-  /* `color` 是后加的槽：老快照没有它也要照样认，读出来再补默认墨色。 */
+  /* `color` 是后加的槽：老快照没有它也要照样认，读出来再补默认墨色。
+     `darkColor` 是更晚加的夜档槽：同样可缺省，若给出必须合法。 */
   if (
     shadow.color !== undefined &&
     (typeof shadow.color !== "string" || !parseOklch(shadow.color))
   ) {
     return false;
   }
+  if (
+    shadow.darkColor !== undefined &&
+    (typeof shadow.darkColor !== "string" || !parseOklch(shadow.darkColor))
+  ) {
+    return false;
+  }
   return typeof fonts.sans === "string" && typeof fonts.mono === "string";
+}
+
+/* v1 老快照（单套基色）读取时迁移成 v2：原值落日档、夜档落默认夜档。
+   迁移只发生在读取侧，下一次写盘自然是 v2 整包。 */
+function migrateLegacy(parsed: unknown): CustomStyleSnapshot | null {
+  if (!parsed || typeof parsed !== "object") return null;
+  const raw = parsed as { version?: unknown; colors?: unknown };
+  if (raw.version !== 1 || !raw.colors) return null;
+  const migrated = {
+    ...(parsed as object),
+    version: CUSTOM_STYLE_VERSION,
+    colors: { light: raw.colors },
+  } as unknown;
+  return isCustomStyleSnapshot(migrated) ? migrated : null;
 }
 
 export function readSnapshot(): CustomStyleSnapshot | null {
   if (typeof localStorage === "undefined") return null;
   try {
     const parsed: unknown = JSON.parse(localStorage.getItem(CUSTOM_STYLE_KEY) ?? "null");
-    if (!isCustomStyleSnapshot(parsed)) return null;
-    const shadow = parsed.shadow as { series: ShadowSeries; color?: string };
+    const snapshot = isCustomStyleSnapshot(parsed) ? parsed : migrateLegacy(parsed);
+    if (!snapshot) return null;
+    const shadow = snapshot.shadow as { series: ShadowSeries; color?: string; darkColor?: string };
     return {
-      ...parsed,
-      shadow: { series: shadow.series, color: shadow.color ?? DEFAULT_SHADOW_INK },
+      ...snapshot,
+      /* 夜档缺省补默认夜档（v1 迁移产物与手写快照都可能不带）；
+         shadow.color 同律补默认日档色；darkColor 缺省回退日档色，老快照因此
+         保持日夜同色。 */
+      colors: { ...snapshot.colors, dark: snapshot.colors.dark ?? DARK_SHELF },
+      shadow: {
+        series: shadow.series,
+        color: shadow.color ?? DEFAULT_SHADOW_INK,
+        darkColor: shadow.darkColor ?? shadow.color ?? DEFAULT_SHADOW_INK,
+      },
     };
   } catch {
     return null;
@@ -162,67 +224,89 @@ function radiusPx(base: string): number {
   return Math.min(48, Math.max(0, Math.round(px)));
 }
 
-/* 阴影只留五个高度档（组件自己挑档），每档由系列给出整串值；
-   墨色用纯黑 / 品牌色混出，跟着主题走，不写死颜色。 */
+/* 阴影只留五个高度档（组件自己挑档）。六套系列共用同一色源 `--shadow-ink`
+   ——即用户在「阴影色」槽选的色；几何配方按系列分，色源不按系列分。换色只需
+   改这一个令牌，六套小样与落地值全部同步。配方只存「几何 + 浓度」。 */
 type ElevationScale = "faint" | "subtle" | "base" | "elevated" | "pressed";
 
-/* 墨色层读 `--shadow-ink`（快照里的阴影色），品牌层读 `--primary`：系列字符串
-   因此与颜色无关，换阴影色只需改一个令牌。 */
-const ink = (alpha: number) => `color-mix(in oklab, var(--shadow-ink) ${alpha}%, transparent)`;
-const brand = (alpha: number) => `color-mix(in oklab, var(--primary) ${alpha}%, transparent)`;
+/* 一层阴影 = 几何（偏移 / 扩散 / inset）+ 颜色浓度%。 */
+type ShadowLayer = readonly [geometry: string, alpha: number];
 
-const SHADOW_SETS: Record<ShadowSeries, Record<ElevationScale, string>> = {
+const SHADOW_RECIPES: Record<ShadowSeries, Record<ElevationScale, readonly ShadowLayer[]>> = {
   soft: {
-    faint: `0 1px 2px 0 ${ink(5)}`,
-    subtle: `0 2px 6px -1px ${ink(6)}, 0 1px 2px 0 ${ink(4)}`,
-    base: `0 4px 12px -2px ${ink(8)}, 0 1px 3px 0 ${ink(6)}`,
-    elevated: `0 8px 30px -4px ${ink(10)}, 0 2px 6px -1px ${ink(6)}`,
-    pressed: `inset 0 2px 4px 0 ${ink(10)}`,
+    faint: [["0 1px 2px 0", 5]],
+    subtle: [["0 2px 6px -1px", 6], ["0 1px 2px 0", 4]],
+    base: [["0 4px 12px -2px", 8], ["0 1px 3px 0", 6]],
+    elevated: [["0 8px 30px -4px", 10], ["0 2px 6px -1px", 6]],
+    pressed: [["inset 0 2px 4px 0", 10]],
   },
   halo: {
-    faint: `0 4px 14px -6px ${brand(28)}`,
-    subtle: `0 6px 20px -8px ${brand(32)}`,
-    base: `0 8px 30px -8px ${brand(35)}`,
-    elevated: `0 12px 44px -10px ${brand(45)}`,
-    pressed: `inset 0 2px 8px 0 ${brand(30)}`,
+    faint: [["0 4px 14px -6px", 28]],
+    subtle: [["0 6px 20px -8px", 32]],
+    base: [["0 8px 30px -8px", 35]],
+    elevated: [["0 12px 44px -10px", 45]],
+    pressed: [["inset 0 2px 8px 0", 30]],
   },
   glow: {
-    faint: `0 0 8px ${brand(20)}, 0 0 16px ${brand(10)}`,
-    subtle: `0 0 12px ${brand(26)}, 0 0 24px ${brand(14)}`,
-    base: `0 0 15px ${brand(36)}, 0 0 30px ${brand(18)}`,
-    elevated: `0 0 22px ${brand(46)}, 0 0 44px ${brand(24)}`,
-    pressed: `inset 0 0 12px 0 ${brand(32)}`,
+    faint: [["0 0 8px", 20], ["0 0 16px", 10]],
+    subtle: [["0 0 12px", 26], ["0 0 24px", 14]],
+    base: [["0 0 15px", 36], ["0 0 30px", 18]],
+    elevated: [["0 0 22px", 46], ["0 0 44px", 24]],
+    pressed: [["inset 0 0 12px 0", 32]],
   },
   inner: {
-    faint: `inset 0 1px 2px 0 ${ink(8)}`,
-    subtle: `inset 0 2px 5px 0 ${ink(10)}`,
-    base: `inset 0 4px 10px 0 ${ink(14)}`,
-    elevated: `inset 0 6px 16px 0 ${ink(18)}`,
-    pressed: `inset 0 4px 12px 0 ${ink(22)}`,
+    faint: [["inset 0 1px 2px 0", 8]],
+    subtle: [["inset 0 2px 5px 0", 10]],
+    base: [["inset 0 4px 10px 0", 14]],
+    elevated: [["inset 0 6px 16px 0", 18]],
+    pressed: [["inset 0 4px 12px 0", 22]],
   },
   layered: {
-    faint: `0 1px 1px ${ink(8)}, 0 2px 2px ${ink(6)}`,
-    subtle: `0 1px 1px ${ink(8)}, 0 2px 2px ${ink(6)}, 0 4px 4px ${ink(4)}`,
-    base: `0 1px 1px ${ink(8)}, 0 2px 2px ${ink(6)}, 0 4px 4px ${ink(4)}, 0 8px 8px ${ink(3)}`,
-    elevated: `0 1px 1px ${ink(8)}, 0 2px 2px ${ink(6)}, 0 4px 4px ${ink(4)}, 0 8px 8px ${ink(3)}, 0 16px 16px ${ink(2)}`,
-    pressed: `inset 0 2px 4px 0 ${ink(12)}`,
+    faint: [["0 1px 1px", 8], ["0 2px 2px", 6]],
+    subtle: [["0 1px 1px", 8], ["0 2px 2px", 6], ["0 4px 4px", 4]],
+    base: [["0 1px 1px", 8], ["0 2px 2px", 6], ["0 4px 4px", 4], ["0 8px 8px", 3]],
+    elevated: [["0 1px 1px", 8], ["0 2px 2px", 6], ["0 4px 4px", 4], ["0 8px 8px", 3], ["0 16px 16px", 2]],
+    pressed: [["inset 0 2px 4px 0", 12]],
   },
   elevation: {
-    faint: `0 1px 1px -1px ${ink(18)}, 0 1px 1px 0 ${ink(12)}, 0 1px 3px 0 ${ink(10)}`,
-    subtle: `0 1px 2px -1px ${ink(20)}, 0 2px 2px 0 ${ink(14)}, 0 1px 5px 0 ${ink(12)}`,
-    base: `0 3px 3px -2px ${ink(20)}, 0 3px 4px 0 ${ink(14)}, 0 1px 8px 0 ${ink(12)}`,
-    elevated: `0 3px 5px -1px ${ink(20)}, 0 6px 10px 0 ${ink(14)}, 0 1px 18px 0 ${ink(12)}`,
-    pressed: `inset 0 2px 6px 0 ${ink(18)}`,
+    faint: [["0 1px 1px -1px", 18], ["0 1px 1px 0", 12], ["0 1px 3px 0", 10]],
+    subtle: [["0 1px 2px -1px", 20], ["0 2px 2px 0", 14], ["0 1px 5px 0", 12]],
+    base: [["0 3px 3px -2px", 20], ["0 3px 4px 0", 14], ["0 1px 8px 0", 12]],
+    elevated: [["0 3px 5px -1px", 20], ["0 6px 10px 0", 14], ["0 1px 18px 0", 12]],
+    pressed: [["inset 0 2px 6px 0", 18]],
   },
 };
 
-/* 编辑器里的系列小样：每格预览该系列的 base 一档。 */
-export function shadowSeriesCss(series: ShadowSeries): string {
-  return SHADOW_SETS[series].base;
+const ink = (alpha: number) => `color-mix(in oklab, var(--shadow-ink) ${alpha}%, transparent)`;
+
+/* 夜档阴影加深（用户定 2026-12-10：方案 2 不反相 + 同日六套统一裁定）。
+   影子的可感知度来自相对明度差，而 L* 在暗端被压缩——白底 8% 影 ΔL*≈13，
+   27% 灰底同 alpha 只有 ΔL*≈1，夜档浓度 ×5（钳 ≤75%）才有与日档同级的
+   明度差，口径对齐 minimal 自家夜档（黑影 40~65%）。六套一律同律。 */
+const INK_NIGHT_BOOST = 5;
+const INK_NIGHT_MAX = 75;
+
+function composeShadow(layers: readonly ShadowLayer[], color: (alpha: number) => string): string {
+  return layers.map(([geometry, alpha]) => `${geometry} ${color(alpha)}`).join(", ");
 }
 
-function elevationByScale(series: ShadowSeries) {
-  const set = SHADOW_SETS[series];
+function shadowSet(series: ShadowSeries, mode: ThemeMode): Record<ElevationScale, string> {
+  const recipe = SHADOW_RECIPES[series];
+  const color = (alpha: number) =>
+    ink(mode === "dark" ? Math.min(INK_NIGHT_MAX, alpha * INK_NIGHT_BOOST) : alpha);
+  return Object.fromEntries(
+    (Object.keys(recipe) as ElevationScale[]).map((scale) => [scale, composeShadow(recipe[scale], color)]),
+  ) as Record<ElevationScale, string>;
+}
+
+/* 编辑器里的系列小样：每格预览该系列的 base 一档；mode 传当前主题，
+   小样与落地值同源同档（色源同为 --shadow-ink）。 */
+export function shadowSeriesCss(series: ShadowSeries, mode: ThemeMode = "light"): string {
+  return shadowSet(series, mode).base;
+}
+
+function elevationByScale(series: ShadowSeries, mode: ThemeMode) {
+  const set = shadowSet(series, mode);
   return {
     "--elevation-faint": set.faint,
     "--elevation-subtle": set.subtle,
@@ -235,7 +319,10 @@ function elevationByScale(series: ShadowSeries) {
 /* The one derivation law shared by the editor, the root sync, the export and
    the published hook. Pure: no DOM, no storage. */
 export function derive(snapshot: CustomStyleSnapshot, mode: ThemeMode): Record<string, string> {
-  const { colors, radius, fonts } = snapshot;
+  /* 日/夜各读各的档：夜档缺省时整档答默认夜档。 */
+  const colors =
+    mode === "dark" ? (snapshot.colors.dark ?? DARK_SHELF) : snapshot.colors.light;
+  const { radius, fonts } = snapshot;
   const md = radiusPx(radius.base);
   return {
     "--primary": colors.primary,
@@ -256,8 +343,13 @@ export function derive(snapshot: CustomStyleSnapshot, mode: ThemeMode): Record<s
        通道钳制 `--padding-pill-x` 会随 `--radius-pill` 自动退成基础 px。 */
     "--radius-pill": md === 0 ? "0px" : "9999px",
     "--radius-disc": md === 0 ? "0px" : "9999px",
-    "--shadow-ink": snapshot.shadow.color || DEFAULT_SHADOW_INK,
-    ...elevationByScale(snapshot.shadow.series),
+    /* 阴影色按档取：夜档读 darkColor（缺省回退日档色），日档读 color。
+       六套 elevation 与面状轨道内阴影都引用这个令牌，按档同步。 */
+    "--shadow-ink":
+      mode === "dark"
+        ? snapshot.shadow.darkColor || snapshot.shadow.color || DEFAULT_SHADOW_INK
+        : snapshot.shadow.color || DEFAULT_SHADOW_INK,
+    ...elevationByScale(snapshot.shadow.series, mode),
     "--font-sans": fonts.sans,
     "--font-mono": fonts.mono,
   };

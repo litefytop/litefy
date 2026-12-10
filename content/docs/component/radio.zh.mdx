@@ -15,6 +15,12 @@ description: 零件化组装的单选按钮组件，分组由 options 驱动—�
   name="radio-basic"
 />
 
+### 紧凑档
+
+`size="compact"` 走原生 radio 默认外观（`accent-primary` 上品牌色）配 28px 行；组与单件同收。
+
+<ComponentPreview name="radio-compact" />
+
 ### 禁用
 
 组级 `disabled` 与每个选项的 `disabled` 独立配置，最终按“任一为真”禁用该单选项。
@@ -33,6 +39,7 @@ radio 原生禁用，圆环使用 `bg-disabled`，标签使用 `text-disabled-fo
 
 | 属性              | 类型                             | 描述                                                         |
 | ----------------- | -------------------------------- | ------------------------------------------------------------------- |
+| `size`            | `"regular" \| "compact"`         | 尺寸档位：regular 16px 圆环配 44 命中行，compact 原生 radio 外观、28px 行，默认 `regular` |
 | `children`        | `React.ReactNode`                | 单选框内容                                                               |
 | `checked`         | `boolean`                        | 受控选中状态，默认 `false`                                                   |
 | `defaultChecked`  | `boolean`                        | 非受控模式下的默认选中状态，默认 `false`                                            |
@@ -61,7 +68,7 @@ radio 原生禁用，圆环使用 `bg-disabled`，标签使用 `text-disabled-fo
 
 #### RadioRoot
 
-裸的 radio 输入框——所加载方案的皮肤把它隐藏（写在 `classNames.input` 的工具类里），指示器再通过 `:has(:checked)` 读取它的选中态。
+裸的 radio 输入框——常规档皮肤把它隐藏（写在 `classNames.input` 的工具类里），指示器再通过 `:has(:checked)` 读取它的选中态；紧凑档皮肤不再隐藏，直接原生呈现。
 
 #### RadioIndicator
 
@@ -78,6 +85,7 @@ radio 原生禁用，圆环使用 `bg-disabled`，标签使用 `text-disabled-fo
 | 属性            | 类型                                   | 描述             |
 | --------------- | -------------------------------------- | ----------------------- |
 | `options`       | `RadioOptionConfig[]`                  | 选项数据数组                  |
+| `size`          | `"regular" \| "compact"`               | 尺寸档位：regular 16px 圆环配 44 命中行，compact 原生 radio 外观、28px 行，供表格筛选面板等紧凑布局，默认 `regular` |
 | `value`         | `string`                               | 受控选中值                   |
 | `defaultValue`  | `string`                               | 非受控模式下的默认选中值            |
 | `onValueChange` | `(value: string) => void`              | 选中值变化时的回调               |

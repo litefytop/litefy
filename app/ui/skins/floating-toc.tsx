@@ -8,7 +8,7 @@ const triggerRightClasses = "data-[placement=right]:right-4 data-[placement=righ
 const triggerLeftClasses = "data-[placement=left]:left-4 data-[placement=left]:items-start";
 
 const barBaseClasses =
-  "block h-3.5 w-4 py-1.5 bg-muted bg-clip-content origin-right " +
+  "block h-3.5 w-4 py-1.5 bg-track bg-clip-content origin-right " +
   "transition-[transform,background-color] duration-sm";
 const barOriginClasses = "data-[placement=left]:origin-left";
 const barDepthClasses =
@@ -47,7 +47,7 @@ export function FloatingTocBar({ className, ...props }: FloatingTocBarProps) {
 const tocPanelBaseClasses =
   "min-w-40 max-w-[min(--spacing(64),calc(100vw_-_--spacing(8)))] max-h-[min(--spacing(96),60vh)] overflow-auto";
 const tocPanelFaceClasses =
-  "rounded-md border-frame border-border bg-popover text-popover-foreground shadow-elevated p-[var(--radius-md)]";
+  "rounded-md border-frame border-border bg-popover text-popover-foreground shadow-elevated p-[calc(var(--radius-md)/2)]";
 
 export function FloatingTocContent({ className, ...props }: FloatingTocContentProps) {
   return (

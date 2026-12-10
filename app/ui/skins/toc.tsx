@@ -16,7 +16,7 @@ const railClasses =
 const titleClasses = "mb-3";
 
 const scrollClasses =
-  "relative max-h-[calc(100vh-8rem)] overflow-y-auto border-l-frame border-l-muted";
+  "relative max-h-[calc(100vh-8rem)] overflow-y-auto border-l-frame border-l-track";
 
 const listClasses = "flex flex-col text-inherit";
 
@@ -54,7 +54,7 @@ const ringClasses = "size-5 shrink-0";
 
 /* The ring's contract: the track is the quiet surface, the arc is the brand — the
    lightness step between them is the reading, in both schemes. */
-const ringTrackClasses = "fill-none stroke-muted stroke-1.5";
+const ringTrackClasses = "fill-none stroke-track stroke-1.5";
 
 const ringProgressClasses =
   "fill-none stroke-primary stroke-1.5 " +

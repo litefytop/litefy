@@ -1,0 +1,61 @@
+---
+title: MultiCombobox
+description: A multi-value combobox that filters candidates by typing and collects picks in a list below—input stays on top, candidates in the middle, selected values at the bottom, with no inline chips.
+---
+
+## Installation
+
+<Installation name="multi-combobox" />
+
+## Usage
+
+Type to narrow the candidates, then click or press Enter to move a value into the Selected list at the bottom; remove one value on its row, or clear all from the list header.
+
+<ComponentPreview name="multi-combobox-basic" />
+
+### Candidate source
+
+`options` gives static candidates matched locally by substring. When candidates live on the server, pass `fetcher({ keyword, page, size })` for remote search (300ms debounce, loads the next page at the end of the list); values are still plain strings.
+
+### Free values
+
+Pressing Enter with no highlighted candidate adds the typed text as an exact value—so a full name the dictionary does not contain can still be filtered.
+
+### Keyboard
+
+↑ / ↓ move the highlight, Enter selects it, and Backspace on an empty input removes the last selected value.
+
+## API Reference
+
+### MultiCombobox
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `value` / `defaultValue` | `string[]` | Selected values; controlled or uncontrolled, defaults to `[]` |
+| `onValueChange` | `(values: string[]) => void` | Fires on select, remove and clear |
+| `options` | `string[]` | Local candidates; use either this or `fetcher` |
+| `fetcher` | `(params) => Promise<{ list, total }>` | Remote candidates with `{ keyword, page, size }` |
+| `pageSize` | `number` | Candidates per page, defaults to `20` |
+| `debounceMs` | `number` | Remote search debounce, defaults to `300` |
+| `placeholder` | `string` | Input placeholder, defaults to `texts.searchText` |
+| `empty` | `React.ReactNode` | Empty state for the candidate list |
+| `disabled` | `boolean` | Disables the input, defaults to `false` |
+| `texts` | `Partial<MultiComboboxTexts>` | Text overrides |
+| `classNames` / `styles` | slots | Override styles for the selected list and candidate list |
+
+#### MultiComboboxTexts
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `selectedLabel` | `Selected` | Selected list heading (count follows) |
+| `clearText` | `Clear` | Clears all selected values |
+| `removeLabel` | `Remove` | Prefix of a row's remove button label |
+| `searchText` | `Search values` | Input placeholder and accessible name |
+| `emptyText` / `loadingText` | `No matches` / `Loading...` | Empty and loading text |
+
+## Data Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `[data-highlighted]` | Candidate row—highlighted by keyboard or pointer |
+| `aria-selected` | Candidate row—always `false`, selected values never repeat in the candidate list |

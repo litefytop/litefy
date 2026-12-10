@@ -15,6 +15,12 @@ description: 支持前后置插槽和验证状态的输入框组件
   name="input-basic"
 />
 
+### 紧凑档
+
+`size="compact"` 把字段壳压到 28px 高、去掉圆角，与紧凑按钮（`h-7`）齐高——用于表格工具栏、筛选面板这类紧凑行。
+
+<ComponentPreview name="input-compact" />
+
 ### 字段
 
 传入 `label` / `description` / `validate` 任一即组装字段：标签浮起嵌进输入框上边线豁口并缩小，带前置插槽时标签常浮不落、插件沉到值区同带。
@@ -47,6 +53,7 @@ description: 支持前后置插槽和验证状态的输入框组件
 | `leading`         | `ReactNode`                                                                                     | 前置插槽内容（如图标）                                            |
 | `trailing`        | `ReactNode`                                                                                     | 后置插槽内容（如按钮、图标）                                         |
 | `invalid`         | `boolean`                                                                                       | 输入框是否处于无效状态                                            |
+| `size`            | `'regular' \| 'compact'`                                                                        | 尺寸档位：`compact` 高 28px、无圆角，与紧凑按钮齐高；默认 `regular` |
 | `label`           | `React.ReactNode`                                                                               | 浮动标签，浮起时嵌进上边线豁口（聚焦、有值或带前置插槽）；同时作为输入框的可访问名称 |
 | `description`     | `React.ReactNode`                                                                               | 渲染于输入框下方的辅助文字，校验失败时被错误信息替代                             |
 | `validate`        | `(value: string) => FieldValidateResult`                                                        | 校验函数；字符串为错误文案、`false` 标红无文案、`null`/`true` 通过；传入即进入字段模式 |

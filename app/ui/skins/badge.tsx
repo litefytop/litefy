@@ -17,7 +17,7 @@ const rootClasses =
 
 const labelBaseClasses =
   "absolute top-0 right-0 inline-flex size-3 translate-x-1/2 -translate-y-1/2 " +
-  "items-center justify-center rounded-pill bg-primary";
+  "items-center justify-center rounded-md bg-primary";
 const labelClasses = /* @__PURE__ */ cn(
   labelBaseClasses,
   "text-primary-foreground text-sm/none tabular-nums control-label shadow-subtle truncate",

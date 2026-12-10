@@ -23,7 +23,7 @@ const toggleClassesByState = (disabled: boolean | undefined) =>
 export type ToggleGroupVariant = "capsule" | "borderless";
 
 const capsuleGroupClasses =
-  "grid w-fit grid-flow-col auto-cols-fr overflow-hidden rounded-pill border-hair border-border bg-background text-foreground select-none text-nowrap";
+  "grid w-fit grid-flow-col auto-cols-fr overflow-hidden rounded-md border-hair border-border bg-background text-foreground select-none text-nowrap";
 
 const capsuleItemLayoutClasses =
   "flex min-h-control min-w-control items-center justify-center gap-x-2 " +

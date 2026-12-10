@@ -5,22 +5,24 @@ import {
   apply,
   CUSTOM_STYLE_KEY,
   clear,
+  DARK_SHELF,
   exportCss,
   FACTORY_SNAPSHOT,
   readSnapshot,
   writeSnapshot,
   type CustomStyleSnapshot,
+  type ThemeMode,
 } from "./engine";
 
-export type ThemeTintColor = keyof CustomStyleSnapshot["colors"];
+export type ThemeTintColor = keyof CustomStyleSnapshot["colors"]["light"];
 
 export interface ThemeTintApi {
   /* `null` means "nothing customised yet" — the scheme's factory face answers. */
   snapshot: CustomStyleSnapshot | null;
-  setColor: (group: ThemeTintColor, value: string) => void;
+  setColor: (mode: ThemeMode, group: ThemeTintColor, value: string) => void;
   setRadius: (base: string) => void;
   setShadowSeries: (series: CustomStyleSnapshot["shadow"]["series"]) => void;
-  setShadowColor: (value: string) => void;
+  setShadowColor: (mode: ThemeMode, value: string) => void;
   setFonts: (sans: string, mono: string) => void;
   reset: () => void;
   exportCss: () => string;
@@ -84,10 +86,27 @@ export function useThemeTint(): ThemeTintApi {
 
   return {
     snapshot,
-    setColor: (group, value) => edit((base) => ({ ...base, colors: { ...base.colors, [group]: value } })),
+    /* Writing the dark shelf seeds it with the default dark shelf first, so the
+       very first pick starts from what the preview was showing. */
+    setColor: (mode, group, value) =>
+      edit((base) => ({
+        ...base,
+        colors: {
+          ...base.colors,
+          [mode]: {
+            ...(base.colors[mode] ?? DARK_SHELF),
+            [group]: value,
+          },
+        },
+      })),
     setRadius: (radius) => edit((base) => ({ ...base, radius: { base: radius } })),
     setShadowSeries: (series) => edit((base) => ({ ...base, shadow: { ...base.shadow, series } })),
-    setShadowColor: (color) => edit((base) => ({ ...base, shadow: { ...base.shadow, color } })),
+    /* 阴影色按档落盘：夜档写 darkColor、日档写 color（两档各自独立）。 */
+    setShadowColor: (mode, color) =>
+      edit((base) => ({
+        ...base,
+        shadow: { ...base.shadow, [mode === "dark" ? "darkColor" : "color"]: color },
+      })),
     setFonts: (sans, mono) => edit((base) => ({ ...base, fonts: { sans, mono } })),
     reset: () => {
       window.clearTimeout(timer.current);

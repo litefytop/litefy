@@ -711,7 +711,6 @@
   --padding-loose: calc((var(--height-control) - 1.625rem) / 2);
   --padding-panel: 1.5rem;
   --padding-control-x: 0.75rem;
-  --padding-pill-x: max(var(--spacing)*3, min(var(--radius-pill), var(--height-control)/2));
 
   --height-control: 2.75rem;
   --height-field: 2.75rem;

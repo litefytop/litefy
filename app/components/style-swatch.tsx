@@ -16,9 +16,9 @@ export function StyleSwatch({ template, className }: { template: StyleTemplate; 
      arrives right after mount. */
   const snapshot = React.useSyncExternalStore(subscribeSnapshot, getSnapshotCached, () => null);
 
-  /* The custom slot shows the live snapshot; presets show their own fixed
-     identity literals. */
-  const colors = template.editable && snapshot ? snapshot.colors : template.identity;
+  /* The custom slot shows the live snapshot's day shelf (identity literals are
+     light-mode originals too); presets show their own fixed identity. */
+  const colors = template.editable && snapshot ? snapshot.colors.light : template.identity;
   const cells: Array<[string, string]> = [
     ["primary", colors.primary],
     ["accent", colors.accent],

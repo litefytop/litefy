@@ -11,7 +11,7 @@ import {
 
 export type { NumberFieldProps } from "@/ui";
 
-const valueFaceClasses = "text-sm leading-5 font-field outline-none peer";
+const valueFaceClasses = "text-sm leading-5 font-field outline-none";
 const valueStateClasses =
   "placeholder:text-inherit selection:bg-primary selection:text-primary-foreground aria-invalid:text-destructive-independent focus:text-inherit dark:focus:text-inherit";
 
@@ -50,9 +50,6 @@ const stepperIconClasses = "size-4";
 const plainTextClasses = "text-sm leading-5 font-field";
 const plainLeadingClasses = /* @__PURE__ */ cn(fieldAddonClasses, plainTextClasses);
 const plainTrailingClasses = /* @__PURE__ */ cn(fieldTrailingClasses, plainTextClasses);
-
-const hintShellClasses =
-  "pointer-events-none absolute -top-7 right-0 z-10 hidden pointer-fine:min-sm:flex items-center gap-x-1 opacity-0 peer-focus-visible:opacity-100";
 
 const shellChromeClasses =
   "relative min-h-[calc(var(--height-field)+2px)] items-stretch motion-frame";
@@ -114,8 +111,6 @@ export function numberFieldSkinProps({
       stepperIcon: stepperIconClasses,
       leading: plainLeadingClasses,
       trailing: plainTrailingClasses,
-      hint: hintShellClasses,
-      hintKey: "kbd bg-muted text-muted-foreground",
     },
     fieldClassNames: floating
       ? {

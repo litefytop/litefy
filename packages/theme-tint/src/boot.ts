@@ -2,10 +2,19 @@
    anything renders. It is a string on purpose — it has to run inside `<head>`
    ahead of hydration, where no module has loaded yet. The unit test
    `tests/style-tint-boot.test.ts` holds its output equal to `layerCss()` for the
-   same snapshot; change one and the other must follow. */
+   same snapshot; change one and the other must follow. Legacy v1 snapshots
+   (single shelf) are migrated on read: stored colours land on the light shelf,
+   the dark one falls back to the same fixed default as `DARK_SHELF` — no
+   derivation, night needs its own pick. All six shadow series share the one
+   user-picked colour (`--shadow-ink`) and are boosted ×5 at night (clamped
+   ≤75%) — same law as the engine's `INK_NIGHT_BOOST` — so shadows read via
+   lightness difference instead of inverting. The shadow colour is per-shelf:
+   light reads `shadow.color`, dark reads `shadow.darkColor` (falling back to
+   `shadow.color`), matching the engine's `derive()`. */
 export const CUSTOM_STYLE_BOOT_SCRIPT = `(function(){try{
 var raw=localStorage.getItem("custom-style");if(!raw)return;
-var s=JSON.parse(raw);if(!s||s.version!==1||!s.colors||!s.radius||!s.shadow||!s.fonts)return;
+var s=JSON.parse(raw);if(!s||(s.version!==1&&s.version!==2)||!s.colors||!s.radius||!s.shadow||!s.fonts)return;
+var lite=s.colors.light||s.colors;if(!lite||!lite.primary||!lite.muted||!lite.accent||!lite.background)return;
 var seg=location.pathname.split("/").filter(Boolean)[0];
 if(seg==="neo"||seg==="neon"||seg==="flat")return;
 function P(v){var r=/^oklch\\(\\s*([\\d.]+)(%?)\\s+([\\d.]+|none)\\s+([\\d.]+|none)/.exec((v||"").trim());
@@ -28,50 +37,51 @@ function RPX(b){var v=parseFloat(b);if(!isFinite(v))return 12;var px=/rem$/.test
 return Math.min(48,Math.max(0,Math.round(px)));}
 function R(n){return Math.round(n*10)/10;}
 function I(v){return "color-mix(in oklab, var(--shadow-ink) "+v+"%, transparent)";}
-function BR(v){return "color-mix(in oklab, var(--primary) "+v+"%, transparent)";}
-var SH={
-soft:{faint:"0 1px 2px 0 "+I(5),
-subtle:"0 2px 6px -1px "+I(6)+", 0 1px 2px 0 "+I(4),
-base:"0 4px 12px -2px "+I(8)+", 0 1px 3px 0 "+I(6),
-elevated:"0 8px 30px -4px "+I(10)+", 0 2px 6px -1px "+I(6),
-pressed:"inset 0 2px 4px 0 "+I(10)},
-halo:{faint:"0 4px 14px -6px "+BR(28),
-subtle:"0 6px 20px -8px "+BR(32),
-base:"0 8px 30px -8px "+BR(35),
-elevated:"0 12px 44px -10px "+BR(45),
-pressed:"inset 0 2px 8px 0 "+BR(30)},
-glow:{faint:"0 0 8px "+BR(20)+", 0 0 16px "+BR(10),
-subtle:"0 0 12px "+BR(26)+", 0 0 24px "+BR(14),
-base:"0 0 15px "+BR(36)+", 0 0 30px "+BR(18),
-elevated:"0 0 22px "+BR(46)+", 0 0 44px "+BR(24),
-pressed:"inset 0 0 12px 0 "+BR(32)},
-inner:{faint:"inset 0 1px 2px 0 "+I(8),
-subtle:"inset 0 2px 5px 0 "+I(10),
-base:"inset 0 4px 10px 0 "+I(14),
-elevated:"inset 0 6px 16px 0 "+I(18),
-pressed:"inset 0 4px 12px 0 "+I(22)},
-layered:{faint:"0 1px 1px "+I(8)+", 0 2px 2px "+I(6),
-subtle:"0 1px 1px "+I(8)+", 0 2px 2px "+I(6)+", 0 4px 4px "+I(4),
-base:"0 1px 1px "+I(8)+", 0 2px 2px "+I(6)+", 0 4px 4px "+I(4)+", 0 8px 8px "+I(3),
-elevated:"0 1px 1px "+I(8)+", 0 2px 2px "+I(6)+", 0 4px 4px "+I(4)+", 0 8px 8px "+I(3)+", 0 16px 16px "+I(2),
-pressed:"inset 0 2px 4px 0 "+I(12)},
-elevation:{faint:"0 1px 1px -1px "+I(18)+", 0 1px 1px 0 "+I(12)+", 0 1px 3px 0 "+I(10),
-subtle:"0 1px 2px -1px "+I(20)+", 0 2px 2px 0 "+I(14)+", 0 1px 5px 0 "+I(12),
-base:"0 3px 3px -2px "+I(20)+", 0 3px 4px 0 "+I(14)+", 0 1px 8px 0 "+I(12),
-elevated:"0 3px 5px -1px "+I(20)+", 0 6px 10px 0 "+I(14)+", 0 1px 18px 0 "+I(12),
-pressed:"inset 0 2px 6px 0 "+I(18)}};
-var md=RPX(s.radius.base),sh=s.shadow&&s.shadow.series;if(!sh||!SH[sh])return;s.shadow.color=s.shadow.color||"oklch(14.5% 0 none)";
-function V(mode){return {
-"--primary":s.colors.primary,"--muted":s.colors.muted,"--accent":s.colors.accent,"--background":s.colors.background,
-"--foreground":FG(s.colors.background),"--primary-foreground":FG(s.colors.primary),
-"--muted-foreground":FG(s.colors.muted),"--accent-foreground":FG(s.colors.accent),
-"--primary-hover":HOV(s.colors.primary,mode),
+function NI(v,md){return I(md==="dark"?Math.min(75,v*5):v);}
+function SH(md){return {
+soft:{faint:"0 1px 2px 0 "+NI(5,md),
+subtle:"0 2px 6px -1px "+NI(6,md)+", 0 1px 2px 0 "+NI(4,md),
+base:"0 4px 12px -2px "+NI(8,md)+", 0 1px 3px 0 "+NI(6,md),
+elevated:"0 8px 30px -4px "+NI(10,md)+", 0 2px 6px -1px "+NI(6,md),
+pressed:"inset 0 2px 4px 0 "+NI(10,md)},
+halo:{faint:"0 4px 14px -6px "+NI(28,md),
+subtle:"0 6px 20px -8px "+NI(32,md),
+base:"0 8px 30px -8px "+NI(35,md),
+elevated:"0 12px 44px -10px "+NI(45,md),
+pressed:"inset 0 2px 8px 0 "+NI(30,md)},
+glow:{faint:"0 0 8px "+NI(20,md)+", 0 0 16px "+NI(10,md),
+subtle:"0 0 12px "+NI(26,md)+", 0 0 24px "+NI(14,md),
+base:"0 0 15px "+NI(36,md)+", 0 0 30px "+NI(18,md),
+elevated:"0 0 22px "+NI(46,md)+", 0 0 44px "+NI(24,md),
+pressed:"inset 0 0 12px 0 "+NI(32,md)},
+inner:{faint:"inset 0 1px 2px 0 "+NI(8,md),
+subtle:"inset 0 2px 5px 0 "+NI(10,md),
+base:"inset 0 4px 10px 0 "+NI(14,md),
+elevated:"inset 0 6px 16px 0 "+NI(18,md),
+pressed:"inset 0 4px 12px 0 "+NI(22,md)},
+layered:{faint:"0 1px 1px "+NI(8,md)+", 0 2px 2px "+NI(6,md),
+subtle:"0 1px 1px "+NI(8,md)+", 0 2px 2px "+NI(6,md)+", 0 4px 4px "+NI(4,md),
+base:"0 1px 1px "+NI(8,md)+", 0 2px 2px "+NI(6,md)+", 0 4px 4px "+NI(4,md)+", 0 8px 8px "+NI(3,md),
+elevated:"0 1px 1px "+NI(8,md)+", 0 2px 2px "+NI(6,md)+", 0 4px 4px "+NI(4,md)+", 0 8px 8px "+NI(3,md)+", 0 16px 16px "+NI(2,md),
+pressed:"inset 0 2px 4px 0 "+NI(12,md)},
+elevation:{faint:"0 1px 1px -1px "+NI(18,md)+", 0 1px 1px 0 "+NI(12,md)+", 0 1px 3px 0 "+NI(10,md),
+subtle:"0 1px 2px -1px "+NI(20,md)+", 0 2px 2px 0 "+NI(14,md)+", 0 1px 5px 0 "+NI(12,md),
+base:"0 3px 3px -2px "+NI(20,md)+", 0 3px 4px 0 "+NI(14,md)+", 0 1px 8px 0 "+NI(12,md),
+elevated:"0 3px 5px -1px "+NI(20,md)+", 0 6px 10px 0 "+NI(14,md)+", 0 1px 18px 0 "+NI(12,md),
+pressed:"inset 0 2px 6px 0 "+NI(18,md)}};}
+var md=RPX(s.radius.base),sh=s.shadow&&s.shadow.series;if(!sh||["soft","halo","glow","inner","layered","elevation"].indexOf(sh)<0)return;s.shadow.color=s.shadow.color||"oklch(20.5% 0 none)";s.shadow.darkColor=s.shadow.darkColor||s.shadow.color;
+var d2=s.colors.dark;var dk=(d2&&d2.primary&&d2.muted&&d2.accent&&d2.background)?d2:{primary:"oklch(92.9% 0.013 255.508)",muted:"oklch(44.6% 0.043 257.281)",accent:"oklch(92.9% 0.013 255.508)",background:"oklch(37.2% 0.044 257.287)"};
+function V(mode){var c=mode==="dark"?dk:lite,T=SH(mode);return {
+"--primary":c.primary,"--muted":c.muted,"--accent":c.accent,"--background":c.background,
+"--foreground":FG(c.background),"--primary-foreground":FG(c.primary),
+"--muted-foreground":FG(c.muted),"--accent-foreground":FG(c.accent),
+"--primary-hover":HOV(c.primary,mode),
 "--radius-xs":Math.max(0,md-8)+"px","--radius-sm":Math.max(0,md-4)+"px","--radius-md":md+"px",
 "--radius-lg":(md?md+4:0)+"px","--radius-xl":(md?md+12:0)+"px",
 "--radius-pill":(md?"9999px":"0px"),"--radius-disc":(md?"9999px":"0px"),
-"--shadow-ink":s.shadow.color||"oklch(14.5% 0 none)",
-"--elevation-faint":SH[sh].faint,"--elevation-subtle":SH[sh].subtle,"--elevation-base":SH[sh].base,
-"--elevation-elevated":SH[sh].elevated,"--elevation-pressed":SH[sh].pressed,
+"--shadow-ink":mode==="dark"?(s.shadow.darkColor||s.shadow.color||"oklch(20.5% 0 none)"):(s.shadow.color||"oklch(20.5% 0 none)"),
+"--elevation-faint":T[sh].faint,"--elevation-subtle":T[sh].subtle,"--elevation-base":T[sh].base,
+"--elevation-elevated":T[sh].elevated,"--elevation-pressed":T[sh].pressed,
 "--font-sans":s.fonts.sans,"--font-mono":s.fonts.mono};}
 function B(sel,mode){var vars=V(mode),out=sel+" {\\n";
 for(var k in vars)out+="  "+k+": "+vars[k]+";\\n";

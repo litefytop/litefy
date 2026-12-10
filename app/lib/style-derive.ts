@@ -6,6 +6,7 @@ export {
   clear,
   CUSTOM_STYLE_KEY,
   CUSTOM_STYLE_VERSION,
+  DARK_SHELF,
   DEFAULT_SHADOW_INK,
   derive,
   exportCss,
@@ -22,5 +23,5 @@ export {
   subscribeSnapshot,
   writeSnapshot,
 } from "litefy-theme-tint";
-export type { CustomStyleSnapshot, Oklch, ShadowSeries, ThemeMode } from "litefy-theme-tint";
+export type { CustomStyleSnapshot, Oklch, ShadowSeries, StyleShelf, ThemeMode } from "litefy-theme-tint";
 export { CUSTOM_STYLE_BOOT_SCRIPT, useThemeTint } from "litefy-theme-tint";

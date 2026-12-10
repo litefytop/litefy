@@ -2,6 +2,7 @@
 import * as React from "react";
 import { Minus } from "./icons";
 import { Checkbox, type CheckboxClassNames } from "./checkbox";
+import type { MultiComboboxClassNames } from "./multi-combobox";
 import { useVirtualScroll } from "../utils/use-virtual-scroll";
 
 export type SortDirection = "asc" | "desc";
@@ -11,6 +12,15 @@ export type SortState<T> = {
     sequence?: string[];
 } | null;
 export type TableFilterType = "text" | "enum" | "number" | "date";
+export interface TableFilterFetcherParams {
+    keyword: string;
+    page: number;
+    size: number;
+}
+export type TableFilterFetcher = (params: TableFilterFetcherParams) => Promise<{
+    list: string[];
+    total: number;
+}>;
 export interface TableColumn<T> {
     key: keyof T & string;
     header?: React.ReactNode;
@@ -27,6 +37,8 @@ export interface TableColumn<T> {
     filterable?: boolean;
     filterType?: TableFilterType;
     options?: string[];
+    /* 文字列筛选的远程候选（用户定 2026-12-10）：给了就走检索分页，不给就用 options / 数据去重值 */
+    filterFetcher?: TableFilterFetcher;
     customSort?: boolean;
 }
 export interface TableTexts {
@@ -41,6 +53,15 @@ export interface TableTexts {
     sequenceHandleText: string;
     searchValuesText: string;
     selectAllValuesText: string;
+    selectedValuesText: string;
+    clearSelectedText: string;
+    removeValueText: string;
+    greaterThanText: string;
+    greaterThanOrEqualText: string;
+    lessThanText: string;
+    lessThanOrEqualText: string;
+    addConditionText: string;
+    removeConditionText: string;
 }
 export interface TableControlClassNames<P> {
     className?: string;
@@ -56,6 +77,7 @@ export interface TableClassNames {
     headRow?: string;
     headCell?: string;
     headLabel?: string;
+    headActions?: string;
     sortIcon?: string;
     dragHandle?: string;
     body?: string;
@@ -77,12 +99,16 @@ export interface TableClassNames {
     valueSearch?: string;
     valueList?: string;
     valueRow?: string;
+    numberList?: string;
+    numberRow?: string;
+    addCondition?: string;
     conditionRow?: string;
     panelFooter?: string;
     toolbar?: string;
     columnsButton?: string;
     columnsPanel?: string;
     date?: TableControlClassNames<React.ComponentProps<typeof DatePicker>>;
+    multiCombobox?: MultiComboboxClassNames;
 }
 export interface TableProps<T> extends Omit<React.ComponentProps<"div">, "className" | "ref"> {
     data: T[];

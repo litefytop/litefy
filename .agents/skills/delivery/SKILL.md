@@ -13,7 +13,7 @@ description: 任何代码或文档改动前调用——蓝图先行，按域分�
    4. 新增风格（schemes 第三套起）→ 转 new-scheme 技能
 3. 门禁：源码 `pnpm types:check` 零警告（内含 tsc 与 check-blueprint-sync / check-doc-format / check-icon-adapters / check-ui-css / check-color-pairs / check-lane-routes / check-native-interactive 七道脚本门禁）+ lint 零警告；双语 `node scripts/check-i18n-sync.mjs`；交付不跑 build（翻译攒批会拦 build）。每次改动完成后必须跑门禁，报错当场清零，不许带违规交付。
 4. 源码门禁通过后必须走 `references/ui-docs.md` 交付 demo/文档，禁止跳过或绕开手写。
-5. 攒批判定：改中文文档只移出白名单不翻译，发布前一次性同步；一次性修复当场修——细则 `references/batching.md`。
+5. 攒批与不回退纪律：正本在 AGENTS.md 第 10 条（改中文移出白名单、英文发版前一次性补齐；发现违规只停手报告，禁止回退已写好的文档）。
 
 # 参考文件（按触发条件读，不凭记忆）
 
@@ -21,9 +21,8 @@ description: 任何代码或文档改动前调用——蓝图先行，按域分�
 2. `references/ui-source.md`——写改 UI 源码前读：源码律、门禁、维护链
 3. `references/ui-docs.md`——写改 demo/文档前读：格式路由与维护链
 4. `references/guide.md`——维护指南页前读
-5. `references/batching.md`——判定攒批 vs 当场修时读
-6. `references/skin-rules.md`——写改任何皮肤串前读：通用外观律（含间距层级、宽度车道、光学修正）
-7. `references/typography.md`——定字号 / 行高 / 字距 / 行宽、写中文正文前读
-8. `references/motion.md`——定时长 / 缓动、写过渡与动画前读
-9. `references/decoration.md`——写渐变背景 / 光晕 / 着色器 / 动态背景前读
-10. `references/doc-format.md` / `demo-format.md` / `i18n-gate.md`——写正文 / 写 demo / 双语门禁时读
+5. `references/skin-rules.md`——写改任何皮肤串前读：通用外观律（含间距层级、宽度车道、光学修正）
+6. `references/typography.md`——定字号 / 行高 / 字距 / 行宽、写中文正文前读
+7. `references/motion.md`——定时长 / 缓动、写过渡与动画前读
+8. `references/decoration.md`——写渐变背景 / 光晕 / 着色器 / 动态背景前读
+9. `references/doc-format.md` / `demo-format.md` / `i18n-gate.md`——写正文 / 写 demo / 双语门禁时读

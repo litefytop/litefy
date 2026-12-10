@@ -1,0 +1,99 @@
+---
+title: DataTable
+description: Data table with built-in column filtering, sorting and column visibility — the column filter opens a confirm-on-apply panel, and text columns filter through a multi-value combobox.
+---
+
+## Installation
+
+<Installation name="data-table" />
+
+## Usage
+
+Pass `data` and `columns`. `sortable` adds a sort button, `filterable` a filter button — two-row header: title, then buttons.
+
+<ComponentPreview name="data-table-filter" />
+
+The filter panel is confirm-on-apply (Ant Design / Element Plus idiom): the header funnel opens "search + value checklist" as a draft — `Reset` clears the draft only, `Apply` lands the rule. Date columns swap the checklist for a range picker (today / next 7 days / this month presets); two ends land "between", one end "after / before".
+
+Text columns (names, titles — more values than one screen can hold) swap the value area for [MultiCombobox](/en/docs/component/multi-combobox): type-ahead plus a selected list, all values landing in `is`. Pass `filterFetcher` to move the search to a paginated server call, so a table with hundreds of thousands of rows never ships its whole value set into the panel. Enum and number columns keep the search + checklist.
+
+### Sorting
+
+Non-enumerable columns (no `options`) cycle `asc → desc → none` from either the title or the button; enumerable columns open a sort panel — ascending / descending shortcuts on top, then the enum values, dragged to land a custom order.
+
+`compare` takes over the comparison; by default the field string is compared with a numeric-aware `Intl.Collator`.
+
+### Column visibility
+
+The "View" button toggles columns; at least one stays visible. Rendering, width weights and the empty-state colSpan all count visible columns only.
+
+### Composed filter bar
+
+To skip the header filter, set `filterable: false` and compose your own bar (search input + fields + condition chips) in `toolbarExtra` — that is consumer composition, not a component feature; column visibility and the advanced filter are still reused.
+
+<ComponentPreview name="data-table-filter-bar" />
+
+## API Reference
+
+### High-level component
+
+#### DataTable
+
+The data table. Inherits every prop from [Table](/en/docs/component/table) (`caption` / `empty` / `loading` / `headExtra` / `rowKey` / `zebra` / `virtual` / `rowHeight` / `classNames` / `styles`), plus:
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `sort` | `SortState<T>` | Sort state; omit for internal state, `null` means none |
+| `onSortChange` | `(sort: SortState<T>) => void` | Fires on every sort change, controlled or not |
+| `filters` | `FilterRule[]` | Filter rules; omit for internal state |
+| `defaultFilters` | `FilterRule[]` | Initial rules when uncontrolled, default `[]` |
+| `onFiltersChange` | `(rules: FilterRule[]) => void` | Fires on every rule change |
+| `remoteFilters` | `boolean` | Skips built-in filtering; rules are still edited and reported, default `false` |
+| `visibleColumns` | `string[]` | Visible column keys; omit for internal state |
+| `defaultVisibleColumns` | `string[]` | Initial visible columns when uncontrolled, defaults to all |
+| `onVisibleColumnsChange` | `(keys: string[]) => void` | Fires when visible columns change |
+| `toolbar` | `boolean` | Whether the toolbar renders the columns button, default `true` |
+| `toolbarExtra` | `React.ReactNode` | Right-aligned toolbar content (FilterCombobox, a composed filter bar) |
+| `texts` | `Partial<TableTexts>` | Text overrides |
+
+`FilterRule` and `FilterOperator` follow `utils/filter-query`: `{ id, field, operator, value }` with `field` set to `column.key`; the column panel writes `is` (value array) or date `between` / `before` / `after`.
+
+#### TableColumn&lt;T&gt;
+
+Column config; display fields match [Table](/en/docs/component/table). Data-operation fields:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `sortable` | `boolean` | Renders the sort button; default `false` |
+| `compare` | `(a: T, b: T) => number` | Sort comparator; defaults to field-string comparison |
+| `filterable` | `boolean` | Renders the filter button; default `false` |
+| `filterType` | `"text" \| "enum" \| "number" \| "date"` | Filter shape; defaults to `enum` when `options` is non-empty, otherwise `text`; date columns must declare it |
+| `options` | `string[]` | Value dictionary (local: de-duplicated set, remote: enum dictionary); omitted, local values are derived from data, capped at 500 |
+| `filterFetcher` | `(params) => Promise<{ list, total }>` | Remote candidates for text columns, `params` is `{ keyword, page, size }`; omitted, `options` or data-derived values are used |
+
+#### TableTexts
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `filterColumnLabel` | `Filter` | Accessible name prefix for the filter button (followed by the column name) |
+| `sortAscendingText` | `Sort ascending` | Ascending shortcut name |
+| `sortDescendingText` | `Sort descending` | Descending shortcut name |
+| `searchValuesText` | `Search values` | Value search placeholder and name |
+| `selectedValuesText` | `Selected` | Selected list heading for text columns (count follows) |
+| `clearSelectedText` | `Clear` | Clears all selected text values |
+| `removeValueText` | `Remove` | Prefix of a row's remove button label |
+| `sequenceHandleText` | `Drag to reorder` | Drag hint on custom-order rows |
+| `clearColumnText` | `Clear filter` | Clear-column-filter text (key kept) |
+| `columnsLabel` | `View` | Columns button label |
+| `sortTabText` / `filterTabText` | `Sort` / `Filter` | Reserved keys, unused in this version |
+
+## Data attributes
+
+| Attribute | Description |
+| --- | --- |
+| `[data-sortable]` | Header — the column is click-sortable (non-enumerable and `sortable`) |
+| `[data-sorted]` | Header — the column is the active sort |
+| `[data-filterable]` | Header — the column has a filter entry |
+| `[data-filtered]` | Header — the column already has filter rules |
+| `aria-sort` | Header — `ascending` / `descending`; not emitted for custom order |
+| `[data-label]` | Body cell — the column's string header, for narrow-screen layouts |

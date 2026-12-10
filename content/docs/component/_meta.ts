@@ -97,6 +97,13 @@ export default {
       zh: "对话",
     },
   },
+  "check-list-box": {
+    name: "CheckListBox",
+    displayName: {
+      en: "CheckListBox",
+      zh: "勾选清单",
+    },
+  },
   checkbox: {
     name: "Checkbox",
     displayName: {
@@ -160,6 +167,13 @@ export default {
       zh: "数字滚动",
     },
   },
+  "data-table": {
+    name: "DataTable",
+    displayName: {
+      en: "DataTable",
+      zh: "数据表格",
+    },
+  },
   "date-picker": {
     name: "Date Picker",
     displayName: {
@@ -214,13 +228,6 @@ export default {
     displayName: {
       en: "Filter Combobox",
       zh: "组合筛选器",
-    },
-  },
-  "filter-lab": {
-    name: "Filter Lab",
-    displayName: {
-      en: "Filter Lab",
-      zh: "筛选方案实验",
     },
   },
   "floating-toc": {
@@ -314,11 +321,25 @@ export default {
       zh: "分组计量",
     },
   },
+  "multi-combobox": {
+    name: "Multi Combobox",
+    displayName: {
+      en: "Multi Combobox",
+      zh: "多选组合框",
+    },
+  },
   "multi-select": {
     name: "Multi Select",
     displayName: {
       en: "Multi Select",
       zh: "多选框",
+    },
+  },
+  "native-select": {
+    name: "Native Select",
+    displayName: {
+      en: "Native Select",
+      zh: "原生选择器",
     },
   },
   "nav-bar": {
@@ -333,13 +354,6 @@ export default {
     displayName: {
       en: "Number Field",
       zh: "数字输入框",
-    },
-  },
-  "number-range-input": {
-    name: "Number Range Input",
-    displayName: {
-      en: "Number Range Input",
-      zh: "数值区间输入",
     },
   },
   pager: {

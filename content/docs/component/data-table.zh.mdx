@@ -1,0 +1,107 @@
+---
+title: DataTable 数据表格
+description: 带内置列筛选、排序与列显隐的数据表格——列头筛选走确认式面板，文字列用多选检索组合框。
+---
+
+## 安装
+
+<Installation name="data-table" />
+
+## 用法
+
+传 `data` 与 `columns` 渲染。列上 `sortable` 出排序钮、`filterable` 出筛选钮——两行表头：标题行 + 钮行。
+
+<ComponentPreview name="data-table-filter" />
+
+筛选面板是确认式（Ant Design / Element Plus 口径）：列头漏斗打开草稿面板，底部 `Reset` 只清草稿、`Apply` 才落规则；日期列的值区换成区间选择器（今天 / 未来 7 天 / 本月快捷项），两端齐落「之间」、单端落「之后 / 之前」。
+
+文字列（姓名、标题这类一屏选不完的值）的值区换成 [MultiCombobox](/zh/docs/component/multi-combobox)：输入检索 + 已选列表，多值同落 `is`；给了 `filterFetcher` 就把检索交给服务端分页，几十万行的表也不用把全量值塞进面板。枚举列仍是搜索 + 勾选。
+
+数字列的值区是条件行清单：每行 = 操作符选择器（缺省直接用数学符号 `>` / `≥` / `<` / `≤`，免国际化；`greaterThanText` / `greaterThanOrEqualText` / `lessThanText` / `lessThanOrEqualText` 可覆盖成文字）+ 数字输入，行尾可移除；「添加条件」只补未用的操作符，满四行不再出现。`Apply` 逐行落 `gt` / `gte` / `lt` / `lte` 各一条规则，大于族与小于族各落一条即区间（大于 5 + 小于 9 = 5 与 9 之间），不设单独的 between——所有数字条件都是同款「选择器 + 单值」格式；非数字输入的行忽略不落，重开面板时按已落规则回显。
+
+### 排序
+
+非枚举列（无 `options`）循环 `升 → 降 → 无`，点标题或点钮同链；枚举列开排序面板——正序 / 倒序两枚快捷钮，下方枚举值逐行拖动即落自定义顺序。
+
+`compare` 可接管排序比较，缺省按字段字符串的 `Intl.Collator`（数字感知）比较。
+
+### 列显隐
+
+工具栏「View」逐列勾选显示与否，至少保留一列；渲染、列宽权重与空态列数都只按可见列算。
+
+### 自组装筛选条
+
+不想用列头筛选时，把列设成 `filterable: false`，在 `toolbarExtra` 里自己拼条件条（搜索输入 + 字段 + 条件 chip）——这是消费方组合，不是组件内置能力；列显隐与高级筛选照旧复用。
+
+<ComponentPreview name="data-table-filter-bar" />
+
+## API 参考
+
+### 高阶组件
+
+#### DataTable
+
+数据表格。继承 [Table](/zh/docs/component/table) 的全部 props（`caption` / `empty` / `loading` / `headExtra` / `rowKey` / `zebra` / `virtual` / `rowHeight` / `classNames` / `styles`），另加：
+
+| 属性 | 类型 | 描述 |
+| --- | --- | --- |
+| `sort` | `SortState<T>` | 排序态；不传走内部态，`null` 表示无排序 |
+| `onSortChange` | `(sort: SortState<T>) => void` | 排序变化回调，受控 / 非受控都触发 |
+| `filters` | `FilterRule[]` | 筛选规则；不传走内部态 |
+| `defaultFilters` | `FilterRule[]` | 非受控初始规则，默认 `[]` |
+| `onFiltersChange` | `(rules: FilterRule[]) => void` | 规则变化回调，受控 / 非受控都触发 |
+| `remoteFilters` | `boolean` | 关掉内置过滤执行，规则仍由面板编辑并回调；默认 `false` |
+| `visibleColumns` | `string[]` | 可见列 key；不传走内部态 |
+| `defaultVisibleColumns` | `string[]` | 非受控初始可见列，默认全部 |
+| `onVisibleColumnsChange` | `(keys: string[]) => void` | 可见列变化回调 |
+| `toolbar` | `boolean` | 是否渲染工具栏列显隐钮，默认 `true` |
+| `toolbarExtra` | `React.ReactNode` | 工具栏右侧外挂内容（如 FilterCombobox、自组装筛选条） |
+| `texts` | `Partial<TableTexts>` | 文案覆盖 |
+
+`FilterRule` 与 `FilterOperator` 的契约见 `utils/filter-query`：`{ id, field, operator, value }`，`field` 取 `column.key`；本地列头面板写 `is`（值数组）、数字 `gt` / `lt`（单值，可同列两条）或日期 `between` / `before` / `after`。
+
+#### TableColumn&lt;T&gt;
+
+列配置，展示字段与 [Table](/zh/docs/component/table) 相同；数据操作字段：
+
+| 字段 | 类型 | 描述 |
+| --- | --- | --- |
+| `sortable` | `boolean` | 出排序钮；默认 `false` |
+| `compare` | `(a: T, b: T) => number` | 排序比较器；缺省按字段字符串比较 |
+| `filterable` | `boolean` | 出筛选钮；默认 `false` |
+| `filterType` | `"text" \| "enum" \| "number" \| "date"` | 筛选形态；缺省 `options` 非空为 `enum`，其余 `text`；日期 / 数字列必须显式声明 |
+| `options` | `string[]` | 值清单字典（本地传去重全集、远程传枚举字典）；不传时本地按数据去重，上限 500 条 |
+| `filterFetcher` | `(params) => Promise<{ list, total }>` | 文字列的远程候选，`params` 为 `{ keyword, page, size }`；不传就用 `options` / 数据去重值 |
+
+#### TableTexts
+
+| 键 | 默认值 | 描述 |
+| --- | --- | --- |
+| `filterColumnLabel` | `Filter` | 筛选钮无障碍名称前缀（后接列名） |
+| `sortAscendingText` | `Sort ascending` | 升序快捷钮名称 |
+| `sortDescendingText` | `Sort descending` | 降序快捷钮名称 |
+| `searchValuesText` | `Search values` | 值搜索框占位与名称 |
+| `selectedValuesText` | `Selected` | 文字列已选区标题（后接计数） |
+| `clearSelectedText` | `Clear` | 文字列清空已选 |
+| `removeValueText` | `Remove` | 文字列删除单值钮名称前缀 |
+| `greaterThanText` | `>` | 数字条件行操作符选项（可覆盖为文字） |
+| `greaterThanOrEqualText` | `≥` | 数字条件行操作符选项（可覆盖为文字） |
+| `lessThanText` | `<` | 数字条件行操作符选项（可覆盖为文字） |
+| `lessThanOrEqualText` | `≤` | 数字条件行操作符选项（可覆盖为文字） |
+| `addConditionText` | `Add condition` | 数字条件行添加条件钮文案 |
+| `removeConditionText` | `Remove condition` | 数字条件行移除钮名称 |
+| `sequenceHandleText` | `Drag to reorder` | 自定义顺序行的拖动提示 |
+| `clearColumnText` | `Clear filter` | 清除列筛选文案（保留键位） |
+| `columnsLabel` | `View` | 列显隐钮文案 |
+| `sortTabText` / `filterTabText` | `Sort` / `Filter` | 保留键位，本版无 tab 面板 |
+
+## 数据属性
+
+| 属性 | 描述 |
+| --- | --- |
+| `[data-sortable]` | 表头——该列可点击排序（非枚举且 `sortable`） |
+| `[data-sorted]` | 表头——该列排序中 |
+| `[data-filterable]` | 表头——该列有筛选入口 |
+| `[data-filtered]` | 表头——该列已有筛选规则 |
+| `aria-sort` | 表头——`ascending` / `descending`，自定义顺序时不发 |
+| `[data-label]` | 数据格——列的字符串表头，窄屏自建列名用 |

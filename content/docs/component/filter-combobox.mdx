@@ -9,7 +9,7 @@ description: A collapsible filter combobox — the trigger shows only the rule c
 
 ## Usage
 
-Collapsed, it is a single trigger button: placeholder text when there are no conditions, "N conditions" once there are; details and editing appear only in the panel, no longer bounded by inline width.
+Collapsed, it is a single compact trigger button (h-7 outline, same height as the column picker): placeholder text when empty, "N conditions" once set; details and editing appear only in the panel.
 
 <ComponentPreview name="filter-combobox-basic" />
 
@@ -42,7 +42,7 @@ The disabled appearance uses `bg-disabled`, `text-disabled-foreground` and `curs
 | `renderOption` | `FilterOptionRender` | Suggestion-row render channel; skins use it to inject row appearance, otherwise the unstyled default implementation applies |
 | `disabled` | `boolean` | Group-level disable: the trigger and action buttons are natively disabled, the panel does not open, the root element is marked `aria-disabled`; defaults to `false` |
 | `dialogClassNames` / `dialogStyles` | `FilterComboboxDialogClassNames` / `FilterComboboxDialogStyles` | Passed straight to the internal Dialog (the same one as `command`); `content` is concatenated with `classNames.panel` |
-| `className` | `string` | Custom class for the field root, merged with `classNames.root`; defaults to `w-full min-w-0 max-w-[20rem]`, the trigger width follows the root |
+| `className` | `string` | Custom class for the field root, merged with `classNames.root`; defaults to `min-w-0 shrink-0` (content width) so it sits beside the column picker in a toolbar |
 | `style` | `React.CSSProperties` | Inline styles for the field root, merged with `styles.root` |
 | `classNames` | `FilterComboboxClassNames` | Slot classes: `root` / `trigger` / `triggerLabel` / `panel` / `list` plus the input-area and suggestion-row slots |
 | `styles` | `FilterComboboxStyles` | Inline style slots named like `classNames`; the panel inherits the Dialog content wholesale — width and appearance match the Dialog |

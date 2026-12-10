@@ -9,7 +9,7 @@ description: 收合式组合筛选器——trigger 只显示条件数，点开�
 
 ## 用法
 
-收起时只有一个 trigger 按钮：没有条件时显示占位文案，已有条件时显示「N 个条件」；点开面板才看到明细并编辑，不再受行内宽度限制。
+收起时只有一个紧凑 trigger 按钮（h-7 outline，与列选择器同款同高）：没有条件时显示占位文案，已有条件时显示「N 个条件」；点开面板才看到明细并编辑，不再受行内宽度限制。
 
 <ComponentPreview name="filter-combobox-basic" />
 
@@ -42,7 +42,7 @@ description: 收合式组合筛选器——trigger 只显示条件数，点开�
 | `renderOption` | `FilterOptionRender` | 候选行渲染通道，皮肤用它注入候选行外观，默认无样式默认实现 |
 | `disabled` | `boolean` | 组级禁用：trigger 与操作按钮原生禁用，面板不打开，根元素标记 `aria-disabled`，默认 `false` |
 | `dialogClassNames` / `dialogStyles` | `FilterComboboxDialogClassNames` / `FilterComboboxDialogStyles` | 直通内部 Dialog（与 `command` 同款）；`content` 与 `classNames.panel` 拼接 |
-| `className` | `string` | 字段根节点自定义类名，与 `classNames.root` 合并；默认 `w-full min-w-0 max-w-[20rem]`，trigger 宽度随 root |
+| `className` | `string` | 字段根节点自定义类名，与 `classNames.root` 合并；默认 `min-w-0 shrink-0` 按内容宽，供工具栏与列选择器并排 |
 | `style` | `React.CSSProperties` | 字段根节点内联样式，与 `styles.root` 合并 |
 | `classNames` | `FilterComboboxClassNames` | 槽位类名：`root` / `trigger` / `triggerLabel` / `panel` / `list` 及输入区与候选行槽位 |
 | `styles` | `FilterComboboxStyles` | 与 `classNames` 同名的内联样式槽位；面板默认整体沿用 Dialog content——宽度与外观和 Dialog 一致 |

@@ -31,6 +31,7 @@
   --color-*: initial;
 
   --color-background: var(--background);
+  --color-track: var(--track);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
@@ -137,6 +138,11 @@
 
 @utility press-frame {
   @apply hover:lift hover:shadow-frame-hover active:crush active:shadow-frame-active;
+}
+
+/* 面状轨道的上缘内阴影：与六套 elevation 同源的 --shadow-ink，凹槽恒比画布沉。 */
+@utility shadow-track {
+  box-shadow: var(--track-inset);
 }
 
 @utility shadow-frame {
@@ -450,6 +456,18 @@
 /* ---------- Global base contract ---------- */
 
 @layer base {
+  /* 轨道凹槽色：从阅读画布派生固定暗端，与可自选的 muted 解耦（用户定 2026-12-10 方案 B）。
+     夜画布本就深，混更多深墨补偿 L* 暗端压缩；随 --background / .dark 自动重算。
+     --track-inset 是面状轨道的上缘暗影，随阴影色槽走，与六套 elevation 同源。 */
+  :root {
+    --track: color-mix(in oklab, var(--background) 88%, oklch(14.5% 0 none));
+    --track-inset: inset 0 1px 2px 0 color-mix(in oklab, var(--shadow-ink, oklch(14.5% 0 none)) 30%, transparent);
+  }
+
+  .dark {
+    --track: color-mix(in oklab, var(--background) 45%, oklch(14.5% 0 none));
+  }
+
   *,
   ::before,
   ::after,

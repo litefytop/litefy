@@ -14,7 +14,7 @@ const toastTextTypeClasses =
 const rootClasses = /* @__PURE__ */ cn(
   "group/toast pointer-events-auto relative isolate flex w-fit min-w-0 items-center overflow-hidden",
   "max-w-[min(20rem,calc(100vw_-_1rem))]",
-  "rounded-xl border-frame border-border py-2 px-3 shadow-hint",
+  "rounded-md border-frame border-border py-2 px-3 shadow-hint",
   toastTextTypeClasses,
 );
 

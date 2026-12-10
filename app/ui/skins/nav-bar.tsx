@@ -25,7 +25,7 @@ const panelItemClasses =
   "not-last:border-b-hair not-last:border-border hover:bg-accent hover:text-accent-foreground active:crush cursor-pointer select-none [&>*]:w-full [&>*]:justify-start [&>*]:hover:no-underline";
 
 const panelClasses =
-  /* @__PURE__ */ cn(popoverClasses.content, "w-48 p-[var(--radius-md)]");
+  /* @__PURE__ */ cn(popoverClasses.content, "w-48 p-[calc(var(--radius-md)/2)]");
 
 export function NavBar<T>({ className, classNames, ...props }: NavBarProps<T>) {
   return (

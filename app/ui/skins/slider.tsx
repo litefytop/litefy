@@ -11,7 +11,7 @@ const rootVariantClasses: Record<SliderVariant, Record<"horizontal" | "vertical"
         vertical: "flex flex-col-reverse items-center gap-3",
     },
     cell: {
-        horizontal: "flex w-full min-w-0 max-w-full",
+        horizontal: "flex w-full min-w-0 max-w-80",
         vertical: "flex w-fit min-w-0 max-w-full",
     },
 };
@@ -19,7 +19,7 @@ const rootVariantClasses: Record<SliderVariant, Record<"horizontal" | "vertical"
 const sliderRootClasses = (variant: SliderVariant, vertical: boolean) =>
     /* @__PURE__ */ cn(
         "relative min-w-0 max-w-full",
-        !vertical && variant === "default" && "w-full",
+        !vertical && variant === "default" && "w-full max-w-80",
         rootVariantClasses[variant][vertical ? "vertical" : "horizontal"],
     );
 const sliderRootDisabledClasses = (variant: SliderVariant, vertical: boolean) =>
@@ -55,14 +55,14 @@ const valueClasses = /* @__PURE__ */ cn(valueLayoutClasses, "text-foreground");
 const valueDisabledClasses = /* @__PURE__ */ cn(valueLayoutClasses, "text-disabled-foreground");
 
 const trackBaseClasses = "relative touch-none select-none";
-const trackDefaultHorizontalClasses = /* @__PURE__ */ cn(trackBaseClasses, "rounded-pill bg-muted h-1 w-112 grow min-w-0 max-w-112");
-const trackDefaultHorizontalDisabledClasses = /* @__PURE__ */ cn(trackBaseClasses, "rounded-pill bg-disabled h-1 w-112 grow min-w-0 max-w-112");
-const trackDefaultVerticalClasses = /* @__PURE__ */ cn(trackBaseClasses, "rounded-pill bg-muted w-1 h-64 shrink-0");
+const trackDefaultHorizontalClasses = /* @__PURE__ */ cn(trackBaseClasses, "rounded-pill bg-track shadow-track h-1 w-80 grow min-w-0");
+const trackDefaultHorizontalDisabledClasses = /* @__PURE__ */ cn(trackBaseClasses, "rounded-pill bg-disabled h-1 w-80 grow min-w-0");
+const trackDefaultVerticalClasses = /* @__PURE__ */ cn(trackBaseClasses, "rounded-pill bg-track shadow-track w-1 h-64 shrink-0");
 const trackDefaultVerticalDisabledClasses = /* @__PURE__ */ cn(trackBaseClasses, "rounded-pill bg-disabled w-1 h-64 shrink-0");
 const trackCellFaceClasses = "rounded-sm border-frame border-border shadow-frame overflow-hidden";
-const trackCellHorizontalClasses = /* @__PURE__ */ cn(trackBaseClasses, trackCellFaceClasses, "focus-within:focus-ring bg-muted text-muted-foreground h-control w-full min-w-0 max-w-112");
-const trackCellHorizontalDisabledClasses = /* @__PURE__ */ cn(trackBaseClasses, trackCellFaceClasses, "bg-disabled text-disabled-foreground h-control w-full min-w-0 max-w-112");
-const trackCellVerticalClasses = /* @__PURE__ */ cn(trackBaseClasses, trackCellFaceClasses, "focus-within:focus-ring bg-muted text-muted-foreground w-control h-64 shrink-0");
+const trackCellHorizontalClasses = /* @__PURE__ */ cn(trackBaseClasses, trackCellFaceClasses, "focus-within:focus-ring bg-track text-muted-foreground h-control w-full min-w-0");
+const trackCellHorizontalDisabledClasses = /* @__PURE__ */ cn(trackBaseClasses, trackCellFaceClasses, "bg-disabled text-disabled-foreground h-control w-full min-w-0");
+const trackCellVerticalClasses = /* @__PURE__ */ cn(trackBaseClasses, trackCellFaceClasses, "focus-within:focus-ring bg-track text-muted-foreground w-control h-64 shrink-0");
 const trackCellVerticalDisabledClasses = /* @__PURE__ */ cn(trackBaseClasses, trackCellFaceClasses, "bg-disabled text-disabled-foreground w-control h-64 shrink-0");
 
 const defaultThumbLayoutClasses =

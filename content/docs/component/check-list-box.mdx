@@ -1,0 +1,48 @@
+---
+title: CheckListBox
+description: A listbox-styled row checkbox list for multi-select semantics, with row hover and group-level checking
+---
+
+## Installation
+
+<Installation name="check-list-box" />
+
+## Usage
+
+`CheckListBox` carries multi-select semantics as a row-style checkbox list: `options` configures the rows and `value` is controlled.
+
+<ComponentPreview name="check-list-box-basic" />
+
+### Disabled
+
+Group-level `disabled` disables the whole list and option-level `disabled` disables a single row; disabled rows carry no hover highlight.
+
+<ComponentPreview name="check-list-box-disabled" />
+
+## API Reference
+
+### CheckListBox
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `options` | `{ label: string; value: string; disabled?: boolean }[]` | Option data array, one checkbox per row |
+| `value` | `string[]` | Controlled selected values |
+| `defaultValue` | `string[]` | Uncontrolled initial values, defaults to `[]` |
+| `onChange` | `(values: string[]) => void` | Fires when the selection changes |
+| `disabled` | `boolean` | Disables every option, defaults to `false` |
+| `bare` | `boolean` | When true, drops the frame and shadow for embedding into Popover / Dialog hosts, defaults to `false` (the frame itself is square) |
+| `size` | `"regular" \| "compact"` | Size tier: regular 44px hit rows with the standard box (row padding px-3), compact 14px square box on 28px rows (row padding px-2), defaults to `regular` |
+| `className` | `string` | Custom class for the viewport; max width 20rem, shrinks with narrower parents |
+| `classNames` | `{ viewport?: string }` | Custom class for the viewport slot |
+| `...props` | — | Remaining props pass through to the internal `CheckboxGroup`, e.g. `aria-label` |
+
+## Keyboard Interactions
+
+| Key | Description |
+| --- | --- |
+| `Space` / `Enter` | Natively toggles the focused checkbox |
+| `Tab` | Moves focus between row checkboxes |
+
+## Data Attributes
+
+Selection and disabled state are carried by the native `<input type="checkbox">` inside each row; the row hover highlight sits on the label row and disabled rows carry no highlight.

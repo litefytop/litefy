@@ -169,6 +169,22 @@
       "use-motion-preference"
     ]
   },
+  "data-table": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/data-table.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/data-table.tsx",
+    "dependence": [
+      "icons",
+      "button",
+      "date-picker",
+      "multi-combobox",
+      "popover",
+      "filter-query",
+      "date-math",
+      "table",
+      "checkbox"
+    ]
+  },
   "date-picker": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/date-picker.tsx",
@@ -252,8 +268,7 @@
       "dialog",
       "filter-query",
       "combobox-query",
-      "listbox",
-      "field"
+      "listbox"
     ]
   },
   "floating-toc": {
@@ -357,6 +372,17 @@
       "use-chart-palette"
     ]
   },
+  "multi-combobox": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/multi-combobox.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/multi-combobox.tsx",
+    "dependence": [
+      "icons",
+      "button",
+      "listbox",
+      "use-remote-pagination"
+    ]
+  },
   "multi-select": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/multi-select.tsx",
@@ -368,6 +394,16 @@
       "field",
       "cn",
       "listbox"
+    ]
+  },
+  "native-select": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/native-select.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/native-select.tsx",
+    "dependence": [
+      "icons",
+      "field",
+      "select"
     ]
   },
   "nav-bar": {
@@ -390,11 +426,6 @@
       "field",
       "cn"
     ]
-  },
-  "number-range-input": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/number-range-input.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/number-range-input.tsx"
   },
   "pager": {
     "type": "component",
@@ -552,6 +583,7 @@
     "dependence": [
       "icons",
       "checkbox",
+      "multi-combobox",
       "use-virtual-scroll",
       "date-picker"
     ]
@@ -793,6 +825,14 @@
   "card": {
     "type": "skin",
     "url": "https://litefy.top/r/app/ui/skins/card.tsx"
+  },
+  "check-list-box": {
+    "type": "skin",
+    "url": "https://litefy.top/r/app/ui/skins/check-list-box.tsx",
+    "dependence": [
+      "checkbox",
+      "listbox"
+    ]
   },
   "color-swatch": {
     "type": "skin",

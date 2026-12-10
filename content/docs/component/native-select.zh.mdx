@@ -1,0 +1,59 @@
+---
+title: NativeSelect 原生选择器
+description: 原生 select 单值选择器——触发壳与 Select 同观感，弹出层交 UA 渲染，适配筛选面板等工具型场景
+---
+
+## 安装
+
+<Installation name="native-select" />
+
+## 用法
+
+`options` 支持平铺与分组两种写法，触发器显示选中项；弹出层是原生下拉，昼夜跟随方案的 `color-scheme`。
+
+<ComponentPreview
+  name="native-select-basic"
+/>
+
+### 紧凑档
+
+`size="compact"` 与 Select 同款 28px 无圆角档；筛选面板、密集工具栏等场景优先用本件，表单与品牌化面板用 [Select](/zh/docs/component/select)。
+
+<ComponentPreview name="native-select-compact" />
+
+### 标签
+
+`label` 渲染在触发器左端，有选中值或聚焦时浮进上边线豁口为小字；无选中值时落回值线当空态文案。
+
+### 禁用
+
+`disabled` 原生禁用，选项级 `disabled` 原生透传。
+
+## API 参考
+
+### NativeSelect
+
+原生 `<select>` + 皮肤触发壳：弹出层交 UA，键盘与无障碍由浏览器提供。
+
+| 属性              | 类型                                     | 描述                                                                 |
+| ----------------- | ---------------------------------------- | -------------------------------------------------------------------- |
+| `options`         | `(SelectOption \| SelectOptionGroup)[]`  | 要展示的选项或选项分组数组，分组映射 `optgroup`                          |
+| `size`            | `"regular" \| "compact"`                 | 尺寸档位：regular 44px 圆角档（默认），compact 28px 无圆角档，同 Select     |
+| `value`           | `string`                                 | 受控的选中值                                                            |
+| `defaultValue`    | `string`                                 | 非受控模式的默认选中值，默认 `""`；值不在 options 中时显示空白               |
+| `onValueChange`   | `(value: string) => void`                | 选中选项时触发                                                          |
+| `label`           | `React.ReactNode`                        | 浮动标签，渲染在触发器左端；字符串 `label` 兼作 select 的可访问名            |
+| `name`            | `string`                                 | 原生表单提交名——本件不做字段组装，直接参与原生表单                          |
+| `disabled`        | `boolean`                                | 原生禁用，默认 `false`                                                  |
+| `className`       | `string`                                 | 自定义类名，作用于 select 元素                                           |
+| `style`           | `React.CSSProperties`                    | 内联样式，作用于 select 元素                                             |
+| `classNames`      | `{ field?; label?; suffix?; chevron? }` —— 值均为 `string` | 字段壳、浮动标签、包住箭头的覆层盒与箭头的自定义类名                      |
+| `...props`        | `React.ComponentProps<"select">`         | 其余原生 select 属性透传，如 `id`、`required`、`autoFocus`——没有 `onChange` / `size` / `multiple` |
+
+### SelectOption
+
+复用 [Select](/zh/docs/component/select) 的选项类型：`label` / `value` / `disabled`（原生透传）。
+
+## 键盘交互
+
+由原生 select 提供：`Space` / `Enter`（Windows）展开下拉，方向键移动，`Esc` 收起，`Home` / `End` 跳首尾；本件不做 JS 键盘处理。

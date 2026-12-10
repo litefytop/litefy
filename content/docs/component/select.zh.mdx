@@ -21,6 +21,12 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
 
 <ComponentPreview name="select-field" />
 
+### 紧凑档
+
+`size="compact"` 走 28px 无圆角档：触发器换 `border-hair` + `bg-background` + `shadow-frame` 着装，选项行与面板同步收 28px、面板去圆角与圆角补偿内边距；面板宽度不锁触发器，改为不小于触发器、随内容自适应，适配筛选面板等紧凑布局。
+
+<ComponentPreview name="select-compact" />
+
 ### 禁用
 
 `disabled` 原生禁用触发器，受控 `open` 也会被强制关闭，打开、选择与键盘处理由 JavaScript 阻断。
@@ -44,6 +50,7 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
 | 属性              | 类型                                                                    | 描述                                                                                                                                                                                              |
 | ----------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `options`         | `(SelectOption \| SelectOptionGroup)[]`                                 | 要展示的选项或选项分组数组                                                                                                                                                                                            |
+| `size`            | `"regular" \| "compact"`                                                | 尺寸档位：regular 44px 圆角档（默认），compact 28px 无圆角档（`border-hair` + `bg-background` + `shadow-frame`，面板免圆角补偿）                                                                                              |
 | `value`           | `string`                                                                | 受控的选中值                                                                                                                                                                                                   |
 | `defaultValue`    | `string`                                                                | 非受控模式的默认选中值，默认 `""`                                                                                                                                                                                      |
 | `onValueChange`   | `(value: string) => void`                                               | 选中选项时触发                                                                                                                                                                                                  |
@@ -69,6 +76,7 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
 | ------- | -------- | ---------------------- |
 | `label` | `string` | 选项的显示文本                |
 | `value` | `string` | 选项关联的值                 |
+| `disabled` | `boolean` | 禁用该选项——不可点选、键盘提交阻断，默认 `false` |
 
 ### SelectOptionGroup
 
@@ -94,4 +102,4 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
 | `[data-open]` | 位于触发器与人字形图标上——面板打开期间存在 |
 | `[data-highlighted]` | 位于键盘高亮所在的选项上 |
 | `[data-selected]` | 位于当前选中的选项上 |
-| `[data-disabled]` | 位于每个选项上——整个选择器被禁用时存在 |
+| `[data-disabled]` | 位于禁用选项上——选择器整体禁用或该选项自身 `disabled` 时存在 |

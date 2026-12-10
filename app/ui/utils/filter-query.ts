@@ -118,9 +118,9 @@ export function matchRule(row: object, rule: FilterRule): boolean {
         case "isNot":
             return Array.isArray(value) && !value.includes(text);
         case "contains":
-            return typeof value === "string" && text.includes(value);
+            return typeof value === "string" && text.toLowerCase().includes(value.toLowerCase());
         case "notContains":
-            return typeof value === "string" && !text.includes(value);
+            return typeof value === "string" && !text.toLowerCase().includes(value.toLowerCase());
         case "gt":
         case "gte":
         case "lt":

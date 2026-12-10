@@ -34,6 +34,7 @@
 
 - props：`fields`、`value` / `defaultValue`（`FilterRule[]`）、`onChange`、`texts`、`separators`、`fetcher` + `onResult` / `onError`（可选，沿用 AbortController 竞态）、`resultCount`（仅供状态区 sr-only 播报）、`renderOption`、`dialogClassNames` / `dialogStyles`（直通 Dialog，`content` 与 `panel` 槽拼接）、`classNames`、`styles`、`ref`
 - 组件内部只持有面板开合、阶段、草稿文本、active 索引、loading、error；查询正本只有 `rules`
+- 入口紧凑由皮肤承担（见 `ui/skins/filter-combobox.md`）：trigger 即 compact outline 按钮档，与列选择器同款同高——组件只有紧凑一档（表格专用件，用户定 2026-12-10，loose 字段框档与 `size` prop 已删）；骨架不感知尺寸档、不改任何交互与 aria
 - 面板关闭即放弃草稿；`disabled` 不改变面板开合，只是原生禁用 trigger 与全部控件并由 JS 阻断编辑链路（候选不渲染、focusInput 与开面板无效），面板开着时被禁用即冻结在禁用外观
 - 候选列表有条目才渲染；面板由 Dialog 的 showModal / close 控制开合，Dialog 内容保持挂载
 - 提交链路：`toFilterParams` 风格的扁平规则数组 + 新 `AbortController` + `onResult` / `onError`，`AbortError` 不写状态不回调
@@ -47,8 +48,9 @@
 
 ## 表格筛选入口（约定，用户定 2026-12-01）
 
-- 数据表格已按重构约定删除（用户定 2026-12-10），筛选入口待定：本组件作为独立组件产出 `FilterRule[]`，消费方把它放在表格上方或工具栏（筛选方案实验的 D 方案即此形态），`value` / `onChange` 直传规则状态，经 `applyFilters` 或后端生效
-- 独立使用仍合法（trigger 自行悬于表格上方）
+- 数据表格已按重构约定删除（用户定 2026-12-10），筛选入口待定：本组件作为独立组件产出 `FilterRule[]`，消费方把它放在表格上方或工具栏，`value` / `onChange` 直传规则状态，经 `applyFilters` 或后端生效
+- 作为高级筛选外挂在表格工具栏（筛选方案实验 A / B / C 即此形态，用户定 2026-12-10 三方案定案：C 的表级条件条也外挂高级筛选）：trigger 即紧凑 outline 按钮，与列选择器同款同高、避免一高一低；原「方案 D」独立形态退场（它只挂高级筛选、不叠加列头普通筛选，不够），但本组件本身仍是三方案的高级筛选实现，不删
+- 独立使用仍合法（trigger 自行悬于表格上方，同为紧凑档）
 - 重置走面板内 clear（RotateCcw 清空全部规则）；高频字段靠 `fields` 的 `aliases` 缩短输入路径
 - 控件形态配合：cell 变体仅限 list/settings 行；普通表单垂直 label——筛选区不再有独立控件形态
 - 未来扩展口：`FilterRule[]` / `toFilterParams` 值契约在数据层与其他筛选形态可组合，新形态不推翻本约定

@@ -20,14 +20,11 @@ const options = [
 
 export default function Demo() {
   return (
-    <div className="grid w-full grid-cols-2 items-start justify-items-center gap-4 *:min-w-0">
-      <CardSelectGroup label="With indicator" defaultValue="express" options={options} />
-      <CardSelectGroup
-        label="Without indicator"
-        defaultValue="express"
-        indicator={false}
-        options={options}
-      />
-    </div>
+    <CardSelectGroup
+      label="Without indicator"
+      defaultValue="express"
+      indicator={false}
+      options={options}
+    />
   );
 }

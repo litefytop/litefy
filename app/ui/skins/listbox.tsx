@@ -14,7 +14,9 @@ export const listBoxViewportClasses =
   "w-full min-w-0 overflow-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " +
   "[&_ol]:m-0 [&_ol]:list-none [&_ol]:p-0 [&_ul]:m-0 [&_ul]:list-none [&_ul]:p-0 [&>div]:block";
 
-export const listBoxFrameClasses = "rounded-md border-frame border-border shadow-frame";
+/* 直角口径（用户定 2026-12-10）：列表与表格类容器一律不带圆角——紧凑行档上圆角太窄，
+   需额外补偿内间距，不适合这种场景；独立框半只描边挂阴影。 */
+export const listBoxFrameClasses = "border-frame border-border shadow-frame";
 
 const rootClasses =
   "m-0 p-0 list-none data-[ordered]:list-decimal data-[ordered]:ps-6";
@@ -22,6 +24,7 @@ const rootClasses =
 const itemBaseClasses =
   "px-3 py-snug border-b-hair border-border text-sm leading-5 font-field text-foreground " +
   "cursor-pointer last:border-b-0";
+
 export const listBoxOptionHoverClasses =
   "hover:bg-accent hover:text-accent-foreground data-[highlighted=true]:bg-accent data-[highlighted=true]:text-accent-foreground";
 
@@ -37,20 +40,39 @@ const listBoxItemSelectedClasses =
 
 const itemClasses = /* @__PURE__ */ cn(itemBaseClasses, listBoxOptionHoverClasses, listBoxItemSelectedClasses);
 
+/* 密集行档：28px 行高、去行分隔线，hover / 键盘高亮与选中机制不变 */
+const itemCompactBaseClasses =
+  "px-2 py-1 text-sm leading-5 font-field text-foreground cursor-pointer";
+const itemCompactClasses = /* @__PURE__ */ cn(itemCompactBaseClasses, listBoxOptionHoverClasses, listBoxItemSelectedClasses);
+
 const itemDisabledClasses = /* @__PURE__ */ cn(
   itemBaseClasses,
   "cursor-not-allowed bg-disabled text-disabled-foreground",
 );
 
-export const listBoxItemClasses = ({ disabled }: SlotState) =>
-  disabled ? itemDisabledClasses : itemClasses;
+const itemCompactDisabledClasses = /* @__PURE__ */ cn(
+  itemCompactBaseClasses,
+  "cursor-not-allowed bg-disabled text-disabled-foreground",
+);
+
+export type ListBoxDensity = "regular" | "compact";
+
+const listBoxItemClassesFor = (compact: boolean) => ({ disabled }: SlotState) =>
+  compact
+    ? (disabled ? itemCompactDisabledClasses : itemCompactClasses)
+    : (disabled ? itemDisabledClasses : itemClasses);
+
+export const listBoxItemClasses = /* @__PURE__ */ listBoxItemClassesFor(false);
 
 const emptyClasses = "px-3 py-2 text-sm leading-5 text-foreground";
+const emptyCompactClasses = "px-2 py-1 text-sm leading-5 text-foreground";
 
 const groupsClasses = "outline-none";
 
 const groupHeaderClasses =
   "px-3 py-snug border-b-hair border-border text-sm leading-5 control-label ";
+const groupHeaderCompactClasses =
+  "px-2 py-1 text-sm leading-5 control-label";
 
 export const listBoxPartClasses = {
   item: (state: SlotState) => listBoxItemClasses(state),
@@ -66,46 +88,55 @@ export const listBoxClasses = {
   groupHeader: groupHeaderClasses,
 };
 
+function listSlots(compact: boolean) {
+  return {
+    root: rootClasses,
+    item: listBoxItemClassesFor(compact),
+    empty: compact ? emptyCompactClasses : emptyClasses,
+    groups: groupsClasses,
+    groupHeader: compact ? groupHeaderCompactClasses : groupHeaderClasses,
+  };
+}
+
+type ListBoxWidth = "sm" | "md" | "lg" | "xl";
+
 export function ListBox<T>({
-  size = "lg",
+  width = "lg",
+  size = "regular",
   className,
   classNames,
   bare = false,
   ...props
-}: ListBoxProps<T> & { bare?: boolean }) {
+}: Omit<ListBoxProps<T>, "size"> & { bare?: boolean; size?: ListBoxDensity; width?: ListBoxWidth }) {
   const { viewport: viewportOverride, ...slots } = classNames ?? {};
   const viewportBase = bare ? listBoxViewportClasses : listBoxClasses.viewport;
   return (
     <ListBoxHeadless
       {...props}
-      size={size}
-      className={/* @__PURE__ */ cn(viewportBase, listBoxSizeClasses[size], viewportOverride, className)}
-      classNames={mergeStateSlots(
-        { root: rootClasses, item: listBoxItemClasses, empty: emptyClasses, groups: groupsClasses, groupHeader: groupHeaderClasses },
-        slots,
-      )}
+      size={width}
+      className={/* @__PURE__ */ cn(viewportBase, listBoxSizeClasses[width], viewportOverride, className)}
+      classNames={mergeStateSlots(listSlots(size === "compact"), slots)}
     />
   );
 }
 
 export function OrderedListBox<T>({
-  size = "lg",
+  width = "lg",
+  size = "regular",
   className,
   classNames,
   bare = false,
   ...props
-}: OrderedListBoxProps<T> & { bare?: boolean }) {
+}: Omit<OrderedListBoxProps<T>, "size"> & { bare?: boolean; size?: ListBoxDensity; width?: ListBoxWidth }) {
   const { viewport: viewportOverride, ...slots } = classNames ?? {};
   const viewportBase = bare ? listBoxViewportClasses : listBoxClasses.viewport;
+  const { groups: _groups, ...slotsWithoutGroups } = listSlots(size === "compact");
   return (
     <OrderedListBoxHeadless
       {...props}
-      size={size}
-      className={/* @__PURE__ */ cn(viewportBase, listBoxSizeClasses[size], viewportOverride, className)}
-      classNames={mergeStateSlots(
-        { root: rootClasses, item: listBoxItemClasses, empty: emptyClasses, groupHeader: groupHeaderClasses },
-        slots,
-      )}
+      size={width}
+      className={/* @__PURE__ */ cn(viewportBase, listBoxSizeClasses[width], viewportOverride, className)}
+      classNames={mergeStateSlots(slotsWithoutGroups, slots)}
     />
   );
 }

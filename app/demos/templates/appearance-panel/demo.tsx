@@ -88,7 +88,7 @@ export default function Demo() {
             <h3 className="m-0 text-label control-label">Styles</h3>
             <ListBox
               bare
-              size="xl"
+              width="xl"
               items={STYLE_TEMPLATES}
               getKey={(template) => template.slug}
               highlightIndex={highlight}

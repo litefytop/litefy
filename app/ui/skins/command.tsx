@@ -9,10 +9,10 @@ import { listBoxClasses, listBoxOptionHoverClasses } from "./listbox";
 const rootClasses = "flex w-full min-w-0 flex-col";
 
 const fieldSlots = {
-  group: "flex w-full min-h-control items-center gap-x-2 px-3",
+  field: "flex w-full min-h-control min-w-0 items-center gap-x-2 px-3",
   root: "min-w-0 grow basis-0 self-stretch border-0 bg-transparent p-0 outline-none font-field text-inherit placeholder:text-foreground",
-  leading: "inline-flex shrink-0 items-center",
-  trailing: "inline-flex min-w-0 shrink items-center overflow-hidden",
+  leading: "inline-flex min-h-[var(--height-field)] -my-px shrink-0 items-center",
+  trailing: "inline-flex min-h-[var(--height-field)] -my-px shrink-0 items-center overflow-hidden",
 };
 
 const triggerClasses = /* @__PURE__ */ cn(buttonSquareFieldClasses, "px-control-x");

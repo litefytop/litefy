@@ -39,10 +39,12 @@ export * from "./menu";
 export * from "./masonry";
 export * from "./meter";
 export * from "./metergroup";
+export * from "./multi-combobox";
 export * from "./multi-select";
+export * from "./native-select";
 export * from "./nav-bar";
 export * from "./number-field";
-export * from "./number-range-input";
+
 export * from "./pager";
 export * from "./pagination";
 export * from "./password";
@@ -61,6 +63,7 @@ export * from "./slider";
 export * from "./steps";
 export * from "./swipe-actions";
 export * from "./switch";
+export * from "./data-table";
 export * from "./table";
 
 export * from "./tabs";

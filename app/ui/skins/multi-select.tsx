@@ -67,7 +67,7 @@ export function MultiSelect({
       classNames={mergeStateSlots(
         {
           content:
-            "w-fit min-w-0 max-w-[min(20rem,calc(100vw_-_1rem))] rounded-md border-frame border-border bg-popover text-popover-foreground shadow-elevated p-[var(--radius-md)]",
+            "w-fit min-w-0 max-w-[min(20rem,calc(100vw_-_1rem))] rounded-md border-frame border-border bg-popover text-popover-foreground shadow-elevated p-[calc(var(--radius-md)/2)]",
           list: listClasses,
           group: groupClasses,
           option: optionClassesByState,

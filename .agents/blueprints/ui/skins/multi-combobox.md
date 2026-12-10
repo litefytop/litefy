@@ -1,0 +1,12 @@
+# MultiCombobox 皮肤（app/ui/skins/multi-combobox.tsx）
+
+- 只出紧凑档（同 FilterCombobox 的先例）：表格筛选面板专用，字段 28px（`h-7`）、无圆角，跟 PanelInput / 紧凑 Input 齐高。
+- 版式（用户定 2026-12-10 体验反馈）：输入在最上、候选居中、已选沉底；候选 `max-h-40`、已选 `max-h-24`，两段各自内滚，面板总高封顶（默认态约 18rem，选满也不随选中数增高）。
+- 已选区：表头一行（`Selected (n)` + `Clear` 文字钮）；列表 `border-hair` 收边，行高 28px，值单行截断，移除钮 20px 见方、图标 12px。
+- 搜索区：`h-7`、`rounded-none`、`border-hair`、`shadow-frame`、`focus-visible:focus-ring`。
+- 候选列表：行高 28px、`data-[highlighted]:bg-accent`；空态一行灰字。
+- 不用 popover 定位，宽度随宿主；a11y 语义全在骨架里，皮肤只出几何与配色。
+
+## 导出
+
+- `MultiCombobox`（皮肤版）、`multiComboboxClassNames`（供 DataTable 等宿主复用槽位）

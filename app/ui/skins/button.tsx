@@ -5,12 +5,15 @@ import { cn } from "../utils/cn";
 
 export const buttonLayoutClasses = "inline-flex items-center justify-center";
 
-const buttonInlineFaceClasses = "[&_svg]:size-4 control-text motion-frame";
+export type ButtonSize = "regular" | "compact";
+
+const buttonIconFaceClasses = "control-text motion-frame";
+const buttonInlineFaceClasses = /* @__PURE__ */ cn(buttonIconFaceClasses, "[&_svg]:size-4");
 const buttonTextLayoutClasses = "h-control gap-x-2 text-nowrap";
 
 export const buttonInlineClasses = /* @__PURE__ */ cn(
   buttonLayoutClasses,
-  "rounded-pill",
+  "rounded-md",
   buttonInlineFaceClasses,
 );
 
@@ -20,6 +23,12 @@ export const buttonTextFieldClasses = /* @__PURE__ */ cn(
   buttonInlineClasses,
   buttonTextLayoutClasses,
   "max-w-[20rem]",
+);
+
+const buttonCompactFrameClasses = /* @__PURE__ */ cn(
+  buttonLayoutClasses,
+  "rounded-sm max-w-[20rem] h-7 gap-x-2 text-nowrap px-2 [&_svg]:size-3.5",
+  buttonIconFaceClasses,
 );
 
 export const buttonTextFaceClasses =
@@ -36,10 +45,12 @@ export const buttonDangerTextFaceClasses =
 export const buttonDisabledTextFaceClasses =
   "text-disabled-foreground px-2 cursor-not-allowed";
 
-const frame = /* @__PURE__ */ cn(buttonTextFieldClasses, "px-pill-x");
+const frame = /* @__PURE__ */ cn(buttonTextFieldClasses, "px-control-x");
 const outlineFaceClasses =
   "cursor-pointer border-hair bg-background text-foreground shadow-frame " +
   blockMotion + " hover:bg-accent hover:text-accent-foreground focus-visible:focus-ring";
+
+const compactFrame = buttonCompactFrameClasses;
 
 export const buttonSquareFieldClasses = /* @__PURE__ */ cn(
   buttonLayoutClasses,
@@ -88,13 +99,36 @@ function pickVariant(props: Record<string, unknown>): ButtonVariant {
     : "primary";
 }
 
-export function Button({ className, icon, status, children, ...props }: ButtonProps) {
+function variantFace(variant: ButtonVariant, compact: boolean): string {
+  const classes = buttonVariants[variant];
+  if (!compact)
+    return classes;
+  if (variant === "text")
+    return /* @__PURE__ */ cn(buttonCompactFrameClasses, buttonTextFaceClasses);
+  if (variant === "destructiveText")
+    return /* @__PURE__ */ cn(buttonCompactFrameClasses, buttonDangerTextFaceClasses);
+  if (variant === "disabledText")
+    return /* @__PURE__ */ cn(buttonCompactFrameClasses, buttonDisabledTextFaceClasses);
+  return /* @__PURE__ */ cn(classes, compactFrame);
+}
+
+export const buttonCompactVariants: Record<ButtonVariant, string> = {
+  primary: variantFace("primary", true),
+  outline: variantFace("outline", true),
+  text: variantFace("text", true),
+  destructiveText: variantFace("destructiveText", true),
+  destructive: variantFace("destructive", true),
+  disabled: variantFace("disabled", true),
+  disabledText: variantFace("disabledText", true),
+};
+
+export function Button({ className, icon, status, size = "regular", children, ...props }: ButtonProps & { size?: ButtonSize }) {
   return (
     <ButtonHeadless
       {...props}
       icon={icon}
       status={status}
-      className={/* @__PURE__ */ cn(buttonVariants[pickVariant(props)], children === null || children === undefined ? "pure-icon" : undefined, className)}
+      className={/* @__PURE__ */ cn(variantFace(pickVariant(props), size === "compact"), children === null || children === undefined ? "pure-icon" : undefined, className)}
     >
       {children}
     </ButtonHeadless>

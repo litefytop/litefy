@@ -32,7 +32,7 @@ export function DropdownMenu({
           },
           classNames,
         ),
-        content: /* @__PURE__ */ cn(popoverClasses.content, "w-48 p-[var(--radius-md)]", classNames?.content),
+        content: /* @__PURE__ */ cn(popoverClasses.content, "w-48 p-[calc(var(--radius-md)/2)]", classNames?.content),
         menuRoot: /* @__PURE__ */ cn(menuClasses.root, classNames?.menuRoot),
       }}
     />

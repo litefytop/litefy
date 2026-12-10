@@ -37,7 +37,7 @@ export const menuItemButtonClasses = ({ disabled }: SlotState) =>
 
 const subClasses = /* @__PURE__ */ cn(
   popoverWidthClasses,
-  "rounded-md border-frame border-border bg-popover text-popover-foreground shadow-elevated p-[var(--radius-md)]",
+  "rounded-md border-frame border-border bg-popover text-popover-foreground shadow-elevated p-[calc(var(--radius-md)/2)]",
 );
 
 const chevronClasses = "size-4 shrink-0 text-foreground";
