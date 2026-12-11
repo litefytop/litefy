@@ -1,14 +1,14 @@
+import * as React from "react";
 import { DataTableFilter as DataTableFilterHeadless } from "../components/data-table-filter";
-import type { DataTableFilterClassNames, DataTableFilterProps } from "../components/data-table-filter";
+import type { DataTableFilterClassNames, DataTableFilterProps, DateFilterSlotProps, TextFilterSlotProps } from "../components/data-table-filter";
 import { mergeSlots } from "../utils/cn";
 import { checkboxCompactPartClasses } from "./checkbox";
-import { datePickerSkinProps } from "./date-picker";
-import { multiComboboxClassNames } from "./multi-combobox";
 import { popoverClasses } from "./popover";
 import { dataTableHeadButtonClasses, dataTableValueRowClasses } from "./data-table-chrome";
 
 /* 列头筛选面板皮肤（用户定 2026-12-11 从 data-table 拆出）：面板紧凑档——无圆角 + 28px 双令牌
-   （与紧凑按钮齐高），令牌不外溢；触发钮沿用列头 icon 钮那串，两枚钮外观必须一致。 */
+   （与紧凑按钮齐高），令牌不外溢；触发钮沿用列头 icon 钮那串，两枚钮外观必须一致。
+   二次拆分（同日）：核心皮肤不带子能力，工厂 `createDataTableFilter` 绑槽，全量成品见 -full。 */
 
 /* 面板紧凑档：无圆角 + 28px 双令牌（与紧凑按钮齐高），令牌不外溢 */
 const filterPanelClasses = /* @__PURE__ */ `${popoverClasses.content} w-72 space-y-2 rounded-none p-2 [--height-control:1.75rem] [--height-field:1.75rem]`;
@@ -55,25 +55,23 @@ const filterClasses: DataTableFilterClassNames = {
   panelFooter: panelFooterClasses,
 };
 
-export function DataTableFilter<T extends object>({ classNames, ...props }: DataTableFilterProps<T>) {
-  const merged = mergeSlots(filterClasses as Record<string, unknown>, classNames) as DataTableFilterClassNames;
-  return (
-    <DataTableFilterHeadless
-      {...props}
-      classNames={{
-        ...merged,
-        checkbox: mergeSlots(checkboxCompactPartClasses, classNames?.checkbox as Record<string, string> | undefined),
-        multiCombobox: mergeSlots(
-          multiComboboxClassNames,
-          classNames?.multiCombobox as Record<string, string> | undefined,
-        ),
-        date: {
-          className: "w-full",
-          classNames: datePickerSkinProps({
-            classNames: classNames?.date?.classNames as Record<string, string> | undefined,
-          }) as Record<string, string>,
-        },
-      }}
-    />
-  );
+/* 工厂：把子能力槽绑成成品面板——宿主须提升为模块级常量，勿在渲染中内联调用 */
+export function createDataTableFilter({ date, text }: { date?: React.ComponentType<DateFilterSlotProps>; text?: React.ComponentType<TextFilterSlotProps> } = {}) {
+  return function DataTableFilterBound<T extends object>({ classNames, ...props }: DataTableFilterProps<T>) {
+    const merged = mergeSlots(filterClasses as Record<string, unknown>, classNames) as DataTableFilterClassNames;
+    return (
+      <DataTableFilterHeadless
+        {...props}
+        date={date}
+        text={text}
+        classNames={{
+          ...merged,
+          checkbox: mergeSlots(checkboxCompactPartClasses, classNames?.checkbox as Record<string, string> | undefined),
+        }}
+      />
+    );
+  };
 }
+
+/* 核心成品：不带子能力——date / text 列走回退值区，只用枚举与数字筛选的页面用它 */
+export const DataTableFilter = /* @__PURE__ */ createDataTableFilter();

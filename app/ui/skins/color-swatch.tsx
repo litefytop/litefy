@@ -8,7 +8,7 @@ const itemLayoutClasses = "m-1 size-6 rounded-md border-hair border-border shado
 
 const itemClasses = /* @__PURE__ */ cn(
   itemLayoutClasses,
-  "cursor-pointer bg-(--swatch-color) aria-checked:shadow-checked focus-visible:focus-ring",
+  "cursor-pointer bg-(--swatch-color) aria-checked:shadow-checked focus-visible:focus-ring-halo",
 );
 
 const itemDisabledClasses = /* @__PURE__ */ cn(

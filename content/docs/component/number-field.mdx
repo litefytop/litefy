@@ -1,6 +1,6 @@
 ---
 title: Number Field
-description: A numeric input — bare usage renders a plain input (with addon slots for currency symbols), `variant="inline"` turns it into an inline stepper; keyboard and focused-wheel stepping with built-in field support.
+description: A numeric input — native `type=number` (spinner, wheel and arrow keys belong to the browser) with field assembly and prefix / suffix addon slots; for the inline stepper see NumberStepper.
 ---
 
 ## Installation
@@ -9,102 +9,79 @@ description: A numeric input — bare usage renders a plain input (with addon sl
 
 ## Usage
 
-Bare usage is a plain numeric input with keyboard and focused-wheel stepping; `prefix` / `suffix` slots hold currency symbols or units (same as Input); `null` or an empty string renders nothing.
+Bare usage is a plain numeric input that defaults to the native `type=number` — the spinner, wheel and arrow keys belong to the browser; `prefix` / `suffix` addon slots work the same as Input.
 
 <ComponentPreview name="number-field-basic" />
 
-### Inline stepper
-
-`variant="inline"` switches the component into an inline stepper — a three-cell shell with clickable Minus / Plus buttons on both sides, no label, no addon slots, and no field mechanism; intended for compact inline contexts such as cards and list rows (e.g., order quantities).
-
-<ComponentPreview name="number-field-inline" />
-
 ### Field mode
 
-Passing any of `label` / `description` / `validate` assembles a full field, with the label notched into the input's top border on focus or when filled; with `prefix` it stays floated in the notch while the prefix drops into the value band, each taking its own row.
+Passing any of `label` / `description` / `validate` assembles the full field; the floating label notches into the top border on focus or when a value exists. With a `prefix` the label stays floated, the prefix sinks into the value band, each occupying its own band.
 
 <ComponentPreview name="number-field-field" />
 
 ### Disabled
 
-`disabled` natively disables the input and the stepper buttons; in the `inline` form the corresponding button is disabled independently when `min` / `max` is reached.
+`disabled` natively disables the input; editing and stepping are blocked by the browser.
 
 <ComponentPreview name="number-field-disabled" />
 
 ## API Reference
 
-### High-level Components
+### High-level components
 
-Ready-to-use finished components.
+Ready-made composite components.
 
 #### NumberField
 
-| Prop              | Type                                                   | Description                                                                                                                                                      |
-| ----------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `defaultValue`    | `number \| string`                                     | Initial value (uncontrolled mode)                                                                                                                                |
-| `value`           | `number \| string \| undefined`                        | Current value (controlled mode)                                                                                                                                  |
-| `onValueChange`   | `(value?: number) => void \| (value?: string) => void` | Called when the value changes. With `positiveInteger=true` it receives `number \| undefined`, otherwise `string`                                                 |
-| `invalid`         | `boolean`                                              | Marks the field invalid (validation failed)                                                                                                                      |
-| `min`             | `number`                                               | The minimum allowed value — the Minus button disables when reached; pass it explicitly when you need a negative lower bound, defaults to `0`                     |
-| `max`             | `number`                                               | The maximum allowed value — the Plus button disables when reached; the stepper ships a three-character default, so confirm the value area can hold it when raising the bound, defaults to `999` |
-| `step`            | `number`                                               | Step size for the stepper buttons, `ArrowUp` / `ArrowDown` and the wheel while focused, defaults to `1`                                                          |
-| `positiveInteger` | `boolean`                                              | Only positive integers allowed. The value type becomes `number \| undefined`, defaults to `false`                                                                |
-| `thousands`       | `boolean`                                              | Groups the integer part with thousand separators while unfocused; the committed value never contains separators, defaults to `false`                             |
-| `prefix`          | `React.ReactNode`                                      | Leading addon slot content (such as a currency symbol) — not consumed in the cell form; content renders the addon slot, `null` / empty string renders nothing there |
-| `suffix`          | `React.ReactNode`                                      | Trailing addon slot content — not consumed in the cell form; content renders the addon slot, `null` / empty string renders nothing there |
-| `label`           | `React.ReactNode`                                      | Floating label, notched into the top border when floated; with `prefix` it stays floated and never drops (the prefix pins it immediately), floating on focus or when filled; passing it enters field mode |
-| `variant`         | `'inline'`                                             | Inline stepper form: a three-cell shell with stepper buttons, no label slot, no addon slots, no field mechanism; in `inline` any `label` / `description` / `validate` passed alongside is ignored |
-| `fieldClassNames` | `FieldClassNames`                                      | Class name slots of the field mechanism (label, description, validation hint) |
-| `description`     | `React.ReactNode`                                      | Field description attached to the input via `aria-describedby`                                                                                                    |
-| `validate`        | `(value: string) => FieldValidateResult \| Promise<FieldValidateResult>` | Field validation function, triggered by `validateTrigger`                                                                                                         |
-| `validateTrigger` | `'submit' \| 'change' \| 'blur'`                       | When validation runs, defaults to `'submit'`                                                                                                                     |
-| `className`       | `string`                                               | Custom class name, applied to the shell. The cell stepper is a nominal 3-column width; other forms take the field lane (see Width below)                          |
-| `style`           | `React.CSSProperties`                                  | Inline styles, applied to the shell                                                                                                                              |
-| `classNames`      | `{ leading?: string; trailing?: string; root?: SlotClassName; stepper?: SlotClassName; stepperIcon?: string; hint?: SlotClassName; hintKey?: string }` | `root`, `stepper` and `hint` receive `({ disabled }) => string`; `stepper.disabled` covers both field-level disabling and individual button disabling caused by `min` / `max`; `leading` / `trailing` style the addon slots; `hintKey` styles the `↑` `↓` key caps |
-| `styles`          | `{ leading?; trailing?; root?; stepper?; hint?; hintKey? }` — all `React.CSSProperties` | Custom inline styles for the parts above                                                                                                                         |
-| `disabled`        | `boolean`                                              | Disables the field and the stepper buttons, defaults to `false`                                                                                                  |
-| `incrementLabel`  | `string`                                               | Accessible name for the built-in `+` stepper button in the cell form, defaults to `'Increase'`                                                                   |
-| `decrementLabel`  | `string`                                               | Accessible name for the built-in `−` stepper button in the cell form, defaults to `'Decrease'`                                                                   |
-| `...props`        | `React.ComponentProps<"input">`                        | Supports all native input props (except `type`), such as `onBlur`                                                                                                |
+| Prop | Type | Description |
+| --- | --- | --- |
+| `defaultValue` | `number \| string` | Initial value (uncontrolled) |
+| `value` | `number \| string \| undefined` | Current value (controlled) |
+| `onValueChange` | `(value?: number) => void \| (value?: string) => void` | Change callback. `number \| undefined` when `positiveInteger=true`, otherwise `string` |
+| `invalid` | `boolean` | Marks the field invalid (failed validation) |
+| `min` | `number` | Minimum allowed value — passed through to the native attribute; pass explicitly for a negative bound, defaults to `0` |
+| `max` | `number` | Maximum allowed value — passed through to the native attribute; confirm the value area fits when raising it, defaults to `999` |
+| `step` | `number` | Step, passed through to the native attribute, defaults to `1` |
+| `positiveInteger` | `boolean` | Integers only. Value type becomes `number \| undefined`, defaults to `false` (applied on blur normalization) |
+| `prefix` | `React.ReactNode` | Leading addon slot content (e.g. currency symbol) — renders the slot when set; `null` / empty string renders nothing |
+| `suffix` | `React.ReactNode` | Trailing addon slot content — renders the slot when set; `null` / empty string renders nothing |
+| `label` | `React.ReactNode` | Floating label, notches into the top border when floated; stays floated with a `prefix` (the prefix counts as active); floats on focus or content; passing it enters field mode |
+| `fieldClassNames` | `FieldClassNames` | Class names for each field slot (label, description, validation message) |
+| `description` | `React.ReactNode` | Field description, wired to the input via `aria-describedby` |
+| `validate` | `(value: string) => FieldValidateResult \| Promise<FieldValidateResult>` | Field validation function; timing controlled by `validateTrigger` |
+| `validateTrigger` | `'submit' \| 'change' \| 'blur'` | Validation trigger, defaults to `'submit'` |
+| `className` | `string` | Custom class on the shell (field lane, see width below) |
+| `style` | `React.CSSProperties` | Inline style on the shell |
+| `classNames` | `{ leading?: string; trailing?: string; root?: SlotClassName }` | `root` receives `({ disabled }) => string`; `leading` / `trailing` are addon slot classes |
+| `styles` | `{ leading?; trailing?; root? }` — all `React.CSSProperties` | Custom inline styles for the parts above |
+| `disabled` | `boolean` | Disables the input, defaults to `false` |
+| `...props` | `React.ComponentProps<"input">` | All native input props (except `type`), e.g. `onBlur` |
 
 ---
 
-### Composable Components
-
-#### NumberStepper
-
-A clickable stepper button — `direction="up"` renders a Plus icon and `direction="down"` a Minus icon; `children` overrides the icon.
-
-| Prop        | Type              | Description                                                             |
-| ----------- | ----------------- | ----------------------------------------------------------------------- |
-| `direction` | `"up" \| "down"`  | Icon and accessible label (`Increase` / `Decrease`), defaults to `"up"` |
-| `className` | `string`          | Custom class name                                                       |
-| `classNames` | `{ icon? }` | Class name for the icon |
-| `children`  | `React.ReactNode` | Custom icon content, replacing the default icon                         |
-
-Supports all native `<button>` props (except `type`).
+### Composable components
 
 #### NumberRoot
 
-The bare inner input. For a fully custom panel, put `NumberRoot` in a plain `div` (the look comes from your own classes or the scheme skin) and drive the value yourself with `useNumberCore`.
+The bare inner input. For a fully custom panel, place `NumberRoot` inside a plain `div` (looks come from your own classes or a scheme skin); value normalization follows `normalizeNumberValue` (`utils/number-value`).
+
+The inline stepper (three-cell shell with Minus / Plus buttons, keyboard / wheel stepping and thousands grouping) is a separate component — see [NumberStepper](/en/docs/component/number-stepper).
 
 ### Width
 
-- The cell stepper shell is always a nominal 3-cell width plus frame padding and border — the two stepper buttons and the value area take one cell each, fixed by each scheme's `--width-control` token (136px in the default scheme, constant on every platform); the value area uses `w-control`, matches the stepper buttons in width and stays centered — no runtime width calculation, so the width never changes while typing or stepping.
-- Bare usage and field mode take the field lane (`w-full min-w-0 max-w-[20rem]`), with the value area stretching left-aligned.
-- Overflowing content (thousands separators, a larger `max`) scrolls horizontally inside the value area; widen it yourself via `classNames.root` (e.g. `w-22`) when you need a wider value area.
+- The shell uses the field lane (`w-full min-w-0 max-w-[20rem]`), value area stretches left-aligned.
+- Overflowing content scrolls horizontally inside the value area; widen it yourself via `classNames.root` (e.g. `w-22`) when needed.
 
-## Interactions
+## Keyboard
 
 | Key | Description |
 | --- | --- |
-| `ArrowUp` / `ArrowDown` | Steps the value by `step`, clamped to `min` / `max` |
-| `Wheel` (while focused) | Scroll up to increase or down to decrease by `step`, blocks page scrolling, and is clamped to `min` / `max` |
-| `Blur` | Normalizes the edited value on blur; `thousands` separators only show while unfocused |
-| `−` / `+` | The stepper buttons render in the cell form only — they respond to the pointer only, stay out of the tab order, and auto-disable at `min` / `max` |
+| `ArrowUp` / `ArrowDown` | Step by `step`, clamped to `min` / `max` — native browser behavior |
+| `Wheel` (focused) | Wheel stepping, handled natively by the browser |
+| `Blur` | Normalizes the edited value on blur (non-numbers clear, positive integers floor, clamped to `min` / `max`) |
 
-## Data Attributes
+## Data attributes
 
 | Attribute | Description |
 | --- | --- |
-| `[data-invalid]` | On the root — present when `invalid` is true |
+| `[data-invalid]` | On the root node — present when `invalid` is true |

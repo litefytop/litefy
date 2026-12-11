@@ -5,6 +5,16 @@ import {
   parseOklch,
   type Oklch,
 } from "./color";
+import {
+  FACTORY_FONT_MONO,
+  FACTORY_FONT_SANS,
+  FACTORY_RADIUS_BASE,
+  FACTORY_SHADOW_INK_DARK,
+  FACTORY_SHADOW_INK_LIGHT,
+  FACTORY_SHADOW_SERIES,
+  FACTORY_SHELF_DARK,
+  FACTORY_SHELF_LIGHT,
+} from "./factory-snapshot.gen";
 
 export type ThemeMode = "light" | "dark";
 
@@ -45,37 +55,34 @@ export const INK: Oklch = { l: 0.145, c: 0, h: 0 };
 export const PAPER: Oklch = { l: 0.985, c: 0, h: 0 };
 const INK_LITERAL = "oklch(14.5% 0 none)";
 const PAPER_LITERAL = "oklch(98.5% 0 none)";
-/* 默认阴影色（用户定 2026-12-10）：日档中性灰 900、夜档 slate-900。色墙命中名
-   照常显示；老快照缺 darkColor 时夜档回退日档色，不受这两个默认值影响。 */
+/* 兼容回退墨色（用户定 2026-12-10）：只在老快照缺 `color` 槽时充当读取
+   回退（boot 脚本内同值插值）。它不属于出厂脸，不参与单一权威律。 */
 export const DEFAULT_SHADOW_INK = "oklch(20.5% 0 none)";
-export const DEFAULT_DARK_SHADOW_INK = "oklch(20.8% 0.042 265.755)";
+/* 出厂墨色：日/夜同用一色（slate-900），由 sync 脚本从 minimal index.css 的
+   --shadow-ink 生成。老快照缺 darkColor 时夜档回退日档色，不受默认值影响。 */
+export const DEFAULT_DARK_SHADOW_INK = FACTORY_SHADOW_INK_DARK;
 
-/* 默认夜档四槽（用户定 2026-12-10 默认值）：全落 slate 梯——品牌 slate-200、
-   次要背景 slate-600、强调 slate-200、画布 slate-700。夜档不做派生——深色化
-   算法不可靠，缺省就答这套固定值，想要自己的夜色去夜档选色。 */
-export const DARK_SHELF: StyleShelf = {
-  primary: "oklch(92.9% 0.013 255.508)",
-  muted: "oklch(44.6% 0.043 257.281)",
-  accent: "oklch(92.9% 0.013 255.508)",
-  background: "oklch(37.2% 0.044 257.287)",
-};
+/* 默认夜档四槽：由 sync 脚本从 minimal index.css 的 .dark 块生成。夜档不做
+   派生——深色化算法不可靠，缺省就答这套出厂夜色，想要自己的夜色去夜档选色
+   （用户定 2026-12-10）。 */
+export const DARK_SHELF: StyleShelf = { ...FACTORY_SHELF_DARK };
 
+/* 出厂快照 = 编辑器初始值。单一权威律（用户定 2026-12-11）：令牌只写在
+   minimal 静态出厂脸 app/ui/schemes/minimal/index.css，本快照及其引用的
+   夜档 / 墨色 / 圆角 / 字体全部由 scripts/sync-factory-snapshot.mjs 从该
+   文件生成的 factory-snapshot.gen.ts 读取，派生结果与静态 CSS 逐槽一致；
+   tests/factory-face-sync.test.ts 锁定两侧同步，改令牌只改 index.css。 */
 export const FACTORY_SNAPSHOT: CustomStyleSnapshot = {
   version: CUSTOM_STYLE_VERSION,
   colors: {
-    light: {
-      primary: "oklch(20.5% 0 none)",
-      muted: "oklch(97% 0 none)",
-      accent: "oklch(87% 0 none)",
-      background: "oklch(98.5% 0 none)",
-    },
-    dark: DARK_SHELF,
+    light: { ...FACTORY_SHELF_LIGHT },
+    dark: { ...FACTORY_SHELF_DARK },
   },
-  radius: { base: "12px" },
-  shadow: { series: "soft", color: DEFAULT_SHADOW_INK, darkColor: DEFAULT_DARK_SHADOW_INK },
+  radius: { base: FACTORY_RADIUS_BASE },
+  shadow: { series: FACTORY_SHADOW_SERIES, color: FACTORY_SHADOW_INK_LIGHT, darkColor: FACTORY_SHADOW_INK_DARK },
   fonts: {
-    sans: '"Gill Sans", "Gill Sans MT", Calibri, sans-serif',
-    mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+    sans: FACTORY_FONT_SANS,
+    mono: FACTORY_FONT_MONO,
   },
 };
 
@@ -215,8 +222,8 @@ function hoverOf(primary: string, mode: ThemeMode): string {
 }
 
 /* Radius ladder distance of the minimal scheme: xs −8, sm −4, lg +4, xl +12.
-   At base 0 the whole ladder answers 0, and the pill / disc pair is binary:
-   zero radius flattens capsules and discs, any positive base keeps them round. */
+   At base 0 the whole ladder answers 0, and the pill is binary:
+   zero radius flattens capsules, any positive base keeps them round. */
 function radiusPx(base: string): number {
   const value = Number.parseFloat(base);
   if (!Number.isFinite(value)) return 12;
@@ -342,7 +349,6 @@ export function derive(snapshot: CustomStyleSnapshot, mode: ThemeMode): Record<s
     /* 胶囊两态：无圆角一律归零（方角钮），其余档维持全圆。
        通道钳制 `--padding-pill-x` 会随 `--radius-pill` 自动退成基础 px。 */
     "--radius-pill": md === 0 ? "0px" : "9999px",
-    "--radius-disc": md === 0 ? "0px" : "9999px",
     /* 阴影色按档取：夜档读 darkColor（缺省回退日档色），日档读 color。
        六套 elevation 与面状轨道内阴影都引用这个令牌，按档同步。 */
     "--shadow-ink":

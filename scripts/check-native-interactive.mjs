@@ -55,6 +55,12 @@ const JUSTIFIED = new Map([
       ["button", "法则演示砖：演示 utility 法则的原始行为（component-first 教学豁免）"],
     ]),
   ],
+  [
+    "demos/card/button.tsx",
+    new Map([
+      ["button", "card-button 类配方正本：演示工具类在原生元素上的原始行为（component-first 教学豁免，ui/schemes/card.md）"],
+    ]),
+  ],
 ]);
 
 function walk(dir) {

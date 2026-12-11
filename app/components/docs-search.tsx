@@ -12,6 +12,25 @@ import type { CommandItemConfig } from "../ui/components/command";
 import { useSpin } from "../ui/utils/use-spin";
 import { useSiteSkin } from "./site-skin";
 
+const LABELS = {
+  en: {
+    placeholder: "Search docs…",
+    navigate: "Navigate",
+    open: "Open",
+    close: "Close",
+    searchDocs: "Search docs",
+    noResults: "No results found",
+  },
+  zh: {
+    placeholder: "搜索文档…",
+    navigate: "导航",
+    open: "打开",
+    close: "关闭",
+    searchDocs: "搜索文档",
+    noResults: "没有匹配的结果",
+  },
+} as const;
+
 function SearchSpinner() {
   const ref = useSpin<SVGSVGElement>();
   return <Loader2 ref={ref} className="size-4 shrink-0 text-foreground" aria-hidden />;
@@ -32,6 +51,14 @@ function initOrama(locale?: string) {
   });
 }
 
+function createSearchClient(locale: string) {
+  return oramaStaticClient({
+    initOrama,
+    locale,
+    from: `/${locale}/api/search`,
+  });
+}
+
 export function DocsSearchDialog({
   open,
   onOpenChange,
@@ -46,12 +73,21 @@ export function DocsSearchDialog({
   const { pathname } = useLocation();
   const [keyword, setKeyword] = React.useState("");
   const { setSearch, query } = useDocsSearch({
-    client: oramaStaticClient({
-      initOrama,
-      locale,
-      from: `/${locale}/api/search`,
-    }),
+    client: createSearchClient(locale),
   });
+
+  /* 页面加载即后台预热索引（拉 JSON + 建内存库），首次搜索零等待；见蓝图 site/shell/docs-search.md。 */
+  React.useEffect(() => {
+    const warm = () => {
+      void Promise.resolve(createSearchClient(locale).search("")).catch(() => {});
+    };
+    if (typeof requestIdleCallback === "function") {
+      const id = requestIdleCallback(warm);
+      return () => cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(warm, 200);
+    return () => window.clearTimeout(id);
+  }, [locale]);
 
   const items = React.useMemo<CommandItemConfig[]>(() => {
     const data = query.data;
@@ -94,9 +130,7 @@ export function DocsSearchDialog({
   const empty =
     !hasKeyword || query.isLoading
       ? null
-      : locale === "zh"
-        ? "没有匹配的结果"
-        : "No results found";
+      : LABELS[locale === "zh" ? "zh" : "en"].noResults;
 
   return (
     <Command
@@ -111,13 +145,13 @@ export function DocsSearchDialog({
       onSelect={(item) => {
         if (item.value?.startsWith("/")) navigate(toSchemeHref(pathname, item.value));
       }}
-      placeholder={locale === "zh" ? "搜索文档…" : "Search docs…"}
+      placeholder={LABELS[locale === "zh" ? "zh" : "en"].placeholder}
       empty={empty}
       trailing={query.isLoading ? <SearchSpinner /> : undefined}
       hints={{
-        navigate: locale === "zh" ? "导航" : "Navigate",
-        open: locale === "zh" ? "打开" : "Open",
-        close: locale === "zh" ? "关闭" : "Close",
+        navigate: LABELS[locale === "zh" ? "zh" : "en"].navigate,
+        open: LABELS[locale === "zh" ? "zh" : "en"].open,
+        close: LABELS[locale === "zh" ? "zh" : "en"].close,
       }}
     />
   );
@@ -135,7 +169,7 @@ export function DocsSearchTrigger({
   compactOnMobile?: boolean;
 }) {
   const { Button } = useSiteSkin();
-  const label = locale === "zh" ? "搜索文档" : "Search docs";
+  const label = LABELS[locale === "zh" ? "zh" : "en"].searchDocs;
   return (
     <Button
       type="button"

@@ -1,0 +1,7 @@
+# Heatmap 皮肤（app/ui/skins/heatmap.tsx）
+
+1. 组合（自上而下）：根（`w-full min-w-0`）+ 读数行 + SVG（`mt-2 w-full`）。
+2. 单元格：矩形默认无描边；`data-[hovered=true]` 补 `stroke-foreground` + `stroke-1` 描出当前格；格色由骨架按同族色阶内联（运行期数据色），皮肤不持色值。
+3. 标签：行/列标签 `fill-foreground` + `text-xs` + label 声（`control-label`）。
+4. 读数行：`mt-2 h-5 truncate` + `text-xs` + `leading-body` + `control-label` + `text-muted-foreground` + `tabular-nums`，固定行高不留塌陷。
+5. 专属令牌：无。

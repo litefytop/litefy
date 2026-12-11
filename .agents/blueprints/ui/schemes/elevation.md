@@ -22,7 +22,7 @@
 ## 交互态
 
 1. `accent` / `accent-foreground` 是交互态色，shadcn 双角色（用户定 2026-12-04）：hover 态 + 弱强调面（ghost 按钮、菜单键盘高亮行）；不做大面积常驻区块背景。
-2. `primary` / `primary-foreground` / `primary-hover` 是品牌三件（用户定 2026-12-05 三令牌方案）：`primary` 强色变体（solid 方案：控件激活面 `bg-primary` + `text-primary-foreground`；品牌文字 / marker / 描边同读它）、`primary-foreground` 强色块配对前景、`primary-hover` 同源深化档；阅读面激活（toc / tree / listbox）是 marker + `text-primary`、不铺包裹底（`primary-light` 浅色变体与 fill 方案包裹机制已删除，用户定 2026-12-05）；笔画角色（ring / focus outline / shadow-checked / 品牌染色柔光）读 `primary` 强色档，亮暗档画布可读；`primary` 稀缺使用，不做大面积常驻区块背景。
+2. `primary` / `primary-foreground` / `primary-hover` 是品牌三件（用户定 2026-12-05 三令牌方案）：`primary` 强色变体（solid 方案：控件激活面 `bg-primary` + `text-primary-foreground`；品牌文字 / marker / 描边同读它）、`primary-foreground` 强色块配对前景、`primary-hover` 同源深化档；阅读面激活（toc / tree / listbox）是 marker + `text-primary`、不铺包裹底（`primary-light` 浅色变体与 fill 方案包裹机制已删除，用户定 2026-12-05）；笔画角色（ring / focus outline / shadow-checked）读 `primary` 强色档，亮暗档画布可读；`primary` 稀缺使用，不做大面积常驻区块背景。
 3. 语义四族维持静置 / 悬停 / 块上文字三件成套，语义只用于状态。
 4. 悬停换底时同步换文字：换哪档背景就写哪档的配对前景（`hover:bg-accent hover:text-accent-foreground`）；`primary` 悬停换 `primary-hover` 而非 `accent`。
 5. 交互车道可辨：`accent` 对它可能压上的 `background` / `muted` 满足各案既有可辨判据（中性案 ≥5 个 L 点，用户定 2026-12-05 从 8 下调：5 点肉眼已可分辨；彩色案 OKLab 距离 ≥0.08 且彩度 ≥0.08），由 `check-color-pairs` 门禁核验。WCAG 1.4.11 的 3:1 是禁用豁免的非文本对比判据，本条明度步是项目自定替代判据，两者不同源。
@@ -46,7 +46,7 @@
 2. **线状轨道（无面、不叠阴影）**：Toc rail 左缘线 `border-l-track`、Toc 进度环轨 `stroke-track`、FloatingToc 横条 `bg-track`、Steps 未走完连线 `bg-track`——只靠 `--track` 与画布的明度差显影，不加 border、不加 inset（2px 以下细线的描边会读成框、内阴影无面积可落）。进度环的弧仍读 `primary`（品牌强色，与轨道的凹槽读法不同源）。
 3. **面状轨道（有面积、叠 inset）**：Slider default 细轨与 cell 厚轨、Progress / Meter / MeterGroup 未填充底、Switch 轨——底色 `bg-track`。凹槽有面积的 Progress / Meter / MeterGroup / Slider 另叠 `shadow-track` utility（`box-shadow: var(--track-inset)`，色源 `var(--shadow-ink, oklch(14.5% 0 none))` 30% 透明混合），做「槽底暗 + 上缘暗影」双层凹陷。Switch 轨与 Slider cell 轨已有 `shadow-frame` 承载壳层阴影，不另叠 `shadow-track`（避免两套阴影打架）；它们仍读 `bg-track` 与画布分离。填充 / 拇指 / 滑标一律读 `primary`（solid 方案），不随轨道色变。
 4. **禁用态**：各轨道禁用类仍整条换 `bg-disabled` + `text-disabled-foreground`（若有文字），不叠 `shadow-track`，与既有禁用观感一致。
-5. **Chart 轨道线**：SVG `stroke`，读 `border` 对比线，不引 `--track`（Chart 是图形坐标线，不是凹槽，见 `demo/demos.md`）。
+5. **LineChart 轨道线**：SVG `stroke`，读 `border` 对比线，不引 `--track`（LineChart 是图形坐标线，不是凹槽，见 `demo/demos.md`）。
 6. **配对门禁**：`bg-track` 不是文字承载面（Slider cell 上文字读 `muted-foreground` 是既有文字槽，配对仍按宿主），`check-color-pairing.mjs` 的 PARTNER 映射不纳入 `track`；`--track` 由 `color-mix` 派生，不进 `check-color-pairs.mjs` 的字面色板门禁。
 
 ## 归属判据

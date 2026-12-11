@@ -1,5 +1,5 @@
 ---
-title: Chart 图表
+title: LineChart 折线图
 description: 自研 canvas 时序图引擎，共享 chart-kit 数学层 —— 自动画布渲染、自适应宽度、可交互图例与悬浮提示
 ---
 
@@ -7,9 +7,9 @@ description: 自研 canvas 时序图引擎，共享 chart-kit 数学层 —— �
 
 ## 安装
 
-<Installation name="chart" />
+<Installation name="line-chart" />
 
-Chart 依赖 `chart-legend`、`useChartPalette` hook、`chart-kit`/`chart-paint`，`litefy add chart` 一并安装。
+LineChart 依赖 `chart-legend`、`useChartPalette` hook、`chart-kit`/`chart-paint`，`litefy add line-chart` 一并安装。
 
 观感来自方案自带的 `chart` 与 `chart-legend` CSS。
 
@@ -22,42 +22,49 @@ Chart 依赖 `chart-legend`、`useChartPalette` hook、`chart-kit`/`chart-paint`
 时间轴上的基础折线图。
 
 <ComponentPreview
-  name="chart-basic"
+  name="line-chart-basic"
+/>
+
+### 面积
+
+`type="area"` 把系列填到基线，适合看累计量与体量。
+
+<ComponentPreview
+  name="line-chart-area"
 />
 
 ### 卡面
 
-带卡面的图表，直接放在页面画布上时托起注意力；嵌入已有卡片容器时关闭避免双层卡面。
+卡面不是组件变体：在 `className` 上叠 `card`、`bg-card text-card-foreground` 与 `p-4`；嵌在已有卡面里时不要再叠。
 
 <ComponentPreview
-  name="chart-framed"
+  name="line-chart-card"
 />
 
 ## API 参考
 
-### ChartProps
+### LineChartProps
 
 | 属性 | 类型 | 描述 |
 | --- | --- | --- |
-| `data` | `ChartData`（`[number[], ...number[][]]`） | 对齐的图表数据，第一个数组为 x 值 |
-| `series` | `ChartSeriesConfig[]` | 数据系列配置，顺序与 `data` 的 y 数组一一对应 |
+| `data` | `LineChartData`（`[number[], ...number[][]]`） | 对齐的图表数据，第一个数组为 x 值 |
+| `series` | `LineChartSeriesConfig[]` | 数据系列配置，顺序与 `data` 的 y 数组一一对应 |
 | `height` | `number` | 图表高度（像素），宽度始终随容器自适应，默认 240 |
 | `time` | `boolean` | x 轴是否为时间刻度；为 false 时按普通数值处理，默认 true |
-| `label` | `string` | 图表的无障碍名称，落到 canvas 的 `role="img"` + `aria-label`；缺省取各系列 `label` 以 `, ` 连接，全空回退 `"Chart"` |
+| `label` | `string` | 图表的无障碍名称，落到 canvas 的 `role="img"` + `aria-label`；缺省取各系列 `label` 以 `, ` 连接，全空回退 `"LineChart"` |
 | `disableToolbar` | `boolean` | 隐藏画布上方的工具栏（放大 / 缩小 / 平移 / 还原四个图标按钮），默认 false 显示 |
-| `framed` | `boolean` | 根元素套卡面（accent 背景色 + 边框 + 阴影 + 内边距），在页面画布上托起图表；嵌入已有卡片容器时关闭避免双层卡面，默认 false |
 | `legendPlacement` | `"top" \| "bottom"` | 图例位置：画布下方（默认）或上方，默认 `"bottom"` |
 | `className` | `string` | 追加到根元素的类名；默认 `w-full min-w-0` |
-| `classNames` | `ChartClassNames` | 内部槽位的类名：`legend`、`toolbar`、`toolbarButton`、`body`、`canvasWrap`、`canvas`、`tooltip`、`tooltipHeader`、`tooltipRow`、`tooltipSwatch`、`tooltipValue` |
+| `classNames` | `LineChartClassNames` | 内部槽位的类名：`legend`、`toolbar`、`toolbarButton`、`body`、`canvasWrap`、`canvas`、`tooltip`、`tooltipHeader`、`tooltipRow`、`tooltipSwatch`、`tooltipValue` |
 | `onReady` | `() => void` | 首次渲染完成后回调一次 |
 
-### ChartSeriesConfig
+### LineChartSeriesConfig
 
 | 属性 | 类型 | 描述 |
 | --- | --- | --- |
 | `label` | `string` | 系列名称，显示在图例与悬浮提示中 |
-| `type` | `"line" \| "area" \| "bar"` | 系列的绘制方式，默认 `"line"` |
-| `stroke` | `string` | 线条颜色，任意合法 CSS 颜色，默认按色板自动取色 |
+| `type` | `"line" \| "area"` | 系列的绘制方式，默认 `"line"` |
+| `stroke` | `string` | 线条颜色，任意合法 CSS 颜色，默认按系列数取色——单系列为主题色，多系列为分类色板 |
 | `width` | `number` | 线宽（像素），仅折线与面积生效，默认 1.5 |
 | `fill` | `string \| boolean` | 面积填充；true 时取线条色并加 18% 透明度，传字符串则为自定义填充色 |
 | `value` | `(v: number) => string` | 悬浮提示中的数值格式化函数 |

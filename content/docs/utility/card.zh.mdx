@@ -1,0 +1,42 @@
+---
+title: Card 卡片
+description: 卡面的纯样式类——原生元素挂 card 得卡框，配色与内容排布由消费方组合，可点卡叠 card-button。
+---
+
+## 用法
+
+卡面的纯样式类，写在原生元素上——`card` 给卡框（圆角、发丝描边、块阴影），`bg-card text-card-foreground` 配色成对由消费方组合，静态卡不接管任何交互。
+
+<ComponentPreview
+  name="card-basic"
+/>
+
+### 可点卡
+
+整卡是一个按钮或链接——卡框叠 `card-button` 取交互态：悬停抬升、按压压平、自带焦点环；`data-variant="text"` 退底退边退阴影、hover 补描边。
+
+<ComponentPreview
+  name="card-button"
+/>
+
+## 类名参考
+
+| 类名 | 答什么 |
+| --- | --- |
+| `card` | 卡框结构：块级全宽、`--radius-lg` 圆角、发丝描边、块阴影 |
+| `card-button` | 可点卡态：hover 抬升 + 阴影加深、`focus-visible` 焦点环、按压压平；`data-variant="text"` 退底，hover 补描边 |
+
+配色与内容排布由消费方组合（经 `cn` 合并，覆盖照常生效）；内容尺寸四档配方：
+
+| 档位 | 外层宽度 | 内层排布 |
+| --- | --- | --- |
+| `sm` | `max-w-80` | `flex flex-col gap-3 p-3` |
+| `md`（默认） | `max-w-96` | `flex flex-col gap-4 p-6` |
+| `lg` | `max-w-112` | `flex flex-col gap-5 p-6` |
+| `xl` | `max-w-128` | `flex flex-col gap-6 p-8` |
+
+可点卡内边距随档走内层阶梯（`sm` p-3 · `md` p-6 · `lg` p-6 · `xl` p-8），不做两层。类随方案样式层自带，无需安装；[CardSelect](/zh/docs/component/card-select) / [PreviewCard](/zh/docs/component/preview-card) 的卡面同源引用 `card` 类。
+
+## 键盘交互
+
+`card` 不接管任何按键、不可聚焦；`card-button` 落在原生 `<button>` / `<a>` 上——`Enter` / `Space` 激活，`Tab` 按 DOM 顺序到达。

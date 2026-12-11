@@ -1,18 +1,18 @@
 import { useLocation } from "react-router";
+import { CodeSource, UI_ROOT } from "./source";
 import { findStyleTemplateByPath, schemeDir } from "@/lib/style-templates";
-import { FileSource, UI_ROOT } from "./source";
 
 interface StyleStylesheetsProps {
   className?: string;
 }
 
-/* 共享基底 + 当前车道瘦方案文件一起展示：两文件都读得到，列表态让开发者看清边界（blueprint: ui/schemes/base.md） */
+/* 共享基底 + 当前车道瘦方案文件两块直出代码（blueprint: site/widgets/source.md） */
 export function StyleStylesheets({ className }: StyleStylesheetsProps) {
   const tpl = findStyleTemplateByPath(useLocation().pathname);
   return (
-    <FileSource
-      className={className}
-      paths={[`${UI_ROOT}schemes/base.css`, `${UI_ROOT}schemes/${schemeDir(tpl)}/index.css`]}
-    />
+    <div className={className}>
+      <CodeSource path={`${UI_ROOT}schemes/base.css`} className="mb-4" />
+      <CodeSource path={`${UI_ROOT}schemes/${schemeDir(tpl)}/index.css`} />
+    </div>
   );
 }

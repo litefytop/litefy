@@ -5,37 +5,44 @@ export type { AvatarProps } from "@/ui";
 export { Badge, type BadgeProps } from "./badge";
 export { Banner } from "./banner";
 export type { BannerProps } from "@/ui";
+export { Bar } from "./bar";
+export type { BarProps } from "@/ui";
 export { Breadcrumb } from "./breadcrumb";
 export type { BreadcrumbProps } from "@/ui";
-export { Button, buttonVariants, buttonCompactVariants, type ButtonVariant, type ButtonSize } from "./button";
+export {
+  Button,
+  buttonVariants,
+  buttonCompactVariants,
+  type ButtonVariant,
+  type ButtonSize,
+} from "./button";
 export { cn } from "../utils/cn";
 export type { ButtonRootProps, ButtonStatus } from "@/ui";
 export { Calendar } from "./calendar";
 export type { CalendarProps } from "@/ui";
 export { Callout, type CalloutProps } from "./callout";
-export { Card, CardButton, cardClasses, cardButtonClasses, type CardProps, type CardButtonProps } from "./card";
 export { Cascader } from "./cascader";
 export type { CascaderProps } from "@/ui";
 export { Chat } from "./chat";
 export type { ChatProps, ChatMessage, ChatRoleConfig, ChatRoleMeta, ChatContentItem } from "@/ui";
-export { Chart } from "./chart";
-export type { ChartProps } from "@/ui";
-export type { ChartSkinProps } from "./chart";
+export { LineChart } from "./line-chart";
+export type { LineChartProps } from "@/ui";
 export { ChartLegend } from "./chart-legend";
 export type { ChartLegendProps } from "@/ui";
 export { CountUp } from "./count-up";
 export type { CountUpProps } from "@/ui";
-export { Paper, type PaperFormat, type PaperProps } from "./paper";
 export { Checkbox, CheckboxGroup } from "./checkbox";
-export type { CheckboxProps, CheckboxGroupProps, CheckboxOptionConfig, CheckboxOptionGroup } from "@/ui";
+export type {
+  CheckboxProps,
+  CheckboxGroupProps,
+  CheckboxOptionConfig,
+  CheckboxOptionGroup,
+} from "@/ui";
 export type { CheckboxSize } from "./checkbox";
 export { CheckListBox } from "./check-list-box";
 export type { CheckListBoxProps } from "./check-list-box";
 export { CardSelect, CardSelectGroup } from "./card-select";
-export type {
-  CardSelectSkinProps,
-  CardSelectGroupSkinProps,
-} from "./card-select";
+export type { CardSelectSkinProps, CardSelectGroupSkinProps } from "./card-select";
 export type {
   CardSelectProps,
   CardSelectGroupProps,
@@ -64,7 +71,13 @@ export { Disclosure, DisclosureGroup } from "./disclosure";
 export type { DisclosureVariant } from "./disclosure";
 export type { CollapseProps } from "@/ui";
 export { CollapseGroup } from "./collapse-group";
-export type { CollapseGroupProps, CollapseItemConfig, DisclosureProps, DisclosureGroupProps, DisclosureItemConfig } from "@/ui";
+export type {
+  CollapseGroupProps,
+  CollapseItemConfig,
+  DisclosureProps,
+  DisclosureGroupProps,
+  DisclosureItemConfig,
+} from "@/ui";
 export { Combobox } from "./combobox";
 export type { ComboboxProps, ComboboxFetcher } from "@/ui";
 export { Command } from "./command";
@@ -79,28 +92,75 @@ export { Drawer } from "./drawer";
 export type { DrawerProps } from "@/ui";
 export { DropdownMenu } from "./dropdown-menu";
 export type { DropdownMenuProps } from "@/ui";
-export { FloatingToc, FloatingTocTrigger, FloatingTocBar, FloatingTocContent, FloatingTocItem } from "./floating-toc";
-export type { FloatingTocProps, FloatingTocTriggerProps, FloatingTocBarProps, FloatingTocContentProps, FloatingTocItemProps } from "@/ui";
+export {
+  FloatingToc,
+  FloatingTocTrigger,
+  FloatingTocBar,
+  FloatingTocContent,
+  FloatingTocItem,
+} from "./floating-toc";
+export type {
+  FloatingTocProps,
+  FloatingTocTriggerProps,
+  FloatingTocBarProps,
+  FloatingTocContentProps,
+  FloatingTocItemProps,
+} from "@/ui";
 export { Field } from "./field";
 export type { FieldProps } from "@/ui";
-export { Group } from "./group";
-export type { GroupProps } from "@/ui";
 export { Form, FormSubmit } from "./form";
 export type { FormRef, FormValues } from "@/ui";
+export { Funnel } from "./funnel";
+export type { FunnelProps } from "@/ui";
+export { Gauge } from "./gauge";
+export type { GaugeProps } from "@/ui";
+export { Heatmap } from "./heatmap";
+export type { HeatmapProps } from "@/ui";
 export type {
-  FilterRule, FilterParam, FilterOperator, SortParam,
-  DateRangeValue, CalendarRange, DateRange,
+  FilterRule,
+  FilterParam,
+  FilterOperator,
+  SortParam,
+  DateRangeValue,
+  CalendarRange,
+  DateRange,
 } from "@/ui";
 export { isDateRangeValid, toFilterParams } from "../utils/filter-query";
 export { FilterCombobox, filterComboboxClasses } from "./filter-combobox";
 export type {
-  FilterComboboxProps, FilterComboboxClassNames, FilterComboboxStyles, FilterComboboxStatusProps,
-  FilterComboboxRef, FilterComboboxFetcher,
-  FilterOptionRender, FilterOptionRenderArgs,
-  FilterComboboxField, FilterComboboxFieldType, FilterComboboxState, FilterComboboxTexts,
-  ComboboxSuggestion, ValueValidation,
+  FilterComboboxProps,
+  FilterComboboxClassNames,
+  FilterComboboxStyles,
+  FilterComboboxStatusProps,
+  FilterComboboxRef,
+  FilterComboboxFetcher,
+  FilterOptionRender,
+  FilterOptionRenderArgs,
+  FilterComboboxField,
+  FilterComboboxFieldType,
+  FilterComboboxState,
+  FilterComboboxTexts,
+  ComboboxSuggestion,
+  ValueValidation,
 } from "@/ui";
-export { createComboboxState, suggestFields, suggestOperators, parseRangeValue, validateValue, appendRule, replaceRule, removeRule, clearRules, createRule, describeRule, resolveComboboxTexts, defaultComboboxTexts, defaultSeparators, isValueOperator, isRangeOperator } from "../utils/combobox-query";
+export {
+  createComboboxState,
+  suggestFields,
+  suggestOperators,
+  parseRangeValue,
+  validateValue,
+  appendRule,
+  replaceRule,
+  removeRule,
+  clearRules,
+  createRule,
+  describeRule,
+  resolveComboboxTexts,
+  defaultComboboxTexts,
+  defaultSeparators,
+  isValueOperator,
+  isRangeOperator,
+} from "../utils/combobox-query";
 export { fieldChromeClasses, fieldFloatingLabelClasses } from "./field";
 export { Image } from "./image";
 export type { ImageProps } from "@/ui";
@@ -115,7 +175,13 @@ export type { InputOtpProps } from "@/ui";
 export { List } from "./list";
 export type { ListProps, ListField, ListClassNames } from "@/ui";
 export { ListBox, OrderedListBox } from "./listbox";
-export type { ListBoxProps, OrderedListBoxProps, ListBoxClassNames, ListBoxStyles, ListBoxControllerProps } from "@/ui";
+export type {
+  ListBoxProps,
+  OrderedListBoxProps,
+  ListBoxClassNames,
+  ListBoxStyles,
+  ListBoxControllerProps,
+} from "@/ui";
 export type { ListBoxDensity } from "./listbox";
 export { Meter } from "./meter";
 export type { MeterProps } from "@/ui";
@@ -129,6 +195,10 @@ export { NavBar } from "./nav-bar";
 export type { NavBarProps } from "@/ui";
 export { NumberField, numberFieldSkinProps } from "./number";
 export type { NumberFieldProps } from "./number";
+export { NumberStepper, stepperSkinProps } from "./stepper";
+export type { NumberStepperProps } from "./stepper";
+export { PageNav } from "./page-nav";
+export type { PageNavProps } from "@/ui";
 export { Pagination } from "./pagination";
 export type { PaginationProps } from "@/ui";
 export { Password } from "./password";
@@ -143,6 +213,8 @@ export { Progress } from "./progress";
 export type { ProgressProps } from "@/ui";
 export { Radar } from "./radar";
 export type { RadarProps } from "@/ui";
+export { Scatter } from "./scatter";
+export type { ScatterProps } from "@/ui";
 export { Radio, RadioGroup } from "./radio";
 export type { RadioProps, RadioGroupProps } from "@/ui";
 export type { RadioSize } from "./radio";
@@ -167,11 +239,27 @@ export { SwipeActions, SwipeActionsBase } from "./swipe-actions";
 export type { SwipeActionsProps, SwipeActionConfig, SwipeActionsClassNames } from "@/ui";
 export { DataTable } from "./data-table";
 export type { DataTableProps } from "@/ui";
-export { DataTableFilter } from "./data-table-filter";
-export type { DataTableFilterProps, DataTableFilterClassNames } from "@/ui";
+export { DataTableFilter, createDataTableFilter } from "./data-table-filter";
+export { DataTableFilterDateSlot } from "./data-table-filter-date";
+export { DataTableFilterTextSlot } from "./data-table-filter-text";
+export { DataTableFilterFull } from "./data-table-filter-full";
+export type {
+  DataTableFilterProps,
+  DataTableFilterClassNames,
+  DateFilterSlotProps,
+  TextFilterSlotProps,
+} from "@/ui";
 export { Table } from "./table";
 
-export type { TableProps, TableColumn, TableClassNames, TableTexts, TableFilterType, SortState, SortDirection } from "@/ui";
+export type {
+  TableProps,
+  TableColumn,
+  TableClassNames,
+  TableTexts,
+  TableFilterType,
+  SortState,
+  SortDirection,
+} from "@/ui";
 export { Tabs } from "./tabs";
 export type { TabsProps } from "@/ui";
 export { Textarea, fieldTextareaClasses, fieldTextareaDisabledClasses } from "./textarea";

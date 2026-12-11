@@ -8,6 +8,27 @@ import { useMotionPreference } from "@/ui/utils/use-motion-preference";
 import { X } from "@/components/icons";
 import { useSiteSkin } from "./site-skin";
 
+const LABELS = {
+  en: {
+    fromApp: {
+      app: "Animations paused by your app's motion setting.",
+      system: "Animations paused by your system's reduced motion setting.",
+    },
+    viewSettings: "View settings",
+    viewSettingsChinese: "View settings (Chinese)",
+    dismiss: "Dismiss notice",
+  },
+  zh: {
+    fromApp: {
+      app: "已按应用内的动效设置暂停动画。",
+      system: "已按系统的减少动态效果设置暂停动画。",
+    },
+    viewSettings: "查看原因与设置方法",
+    viewSettingsChinese: "查看原因与设置方法",
+    dismiss: "关闭提示",
+  },
+} as const;
+
 const DISMISS_KEY = "litefy.motion-notice.dismissed";
 
 function readDismissed() {
@@ -69,29 +90,21 @@ function NoticeBar({
     >
       <div className="relative flex min-h-control flex-wrap items-center justify-center gap-x-2 gap-y-1 ps-4 pe-14 py-2 text-center text-sm md:ps-6 lg:ps-8 lg:pe-14">
         <span role="status">
-          {fromApp
-            ? locale === "zh"
-              ? "已按应用内的动效设置暂停动画。"
-              : "Animations paused by your app's motion setting."
-            : locale === "zh"
-              ? "已按系统的减少动态效果设置暂停动画。"
-              : "Animations paused by your system's reduced motion setting."}
+          {LABELS[locale].fromApp[fromApp ? "app" : "system"]}
         </span>
         <Link
           to={href}
           className="underline underline-offset-4 focus-visible:focus-ring"
         >
-          {locale === "zh"
-            ? "查看原因与设置方法"
-            : translated ? "View settings" : "View settings (Chinese)"}
+          {LABELS[locale][translated ? "viewSettings" : "viewSettingsChinese"]}
         </Link>
         <Button
           type="button"
           icon={<X className="size-4" aria-hidden />}
           data-variant="text"
           onClick={onDismiss}
-          aria-label={locale === "zh" ? "关闭提示" : "Dismiss notice"}
-          title={locale === "zh" ? "关闭提示" : "Dismiss notice"}
+          aria-label={LABELS[locale].dismiss}
+          title={LABELS[locale].dismiss}
           className="absolute end-1 top-1/2 -translate-y-1/2 text-muted-foreground md:end-3 lg:end-5"
         />
       </div>

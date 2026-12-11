@@ -4,7 +4,7 @@ import * as React from "react";
 import { useLocation } from "react-router";
 import { type TabsOptionConfig } from "@/ui";
 import { stripSchemePrefix } from "@/lib/style-templates";
-import { tabsScrollLabels } from "@/lib/shared";
+import { labelsOf } from "@/lib/shared";
 import { useSiteSkin } from "./site-skin";
 import { PackageManagerTabs } from "./package-manager-tabs";
 import { Source } from "./source";
@@ -12,6 +12,11 @@ import { Source } from "./source";
 export interface InstallationProps {
   name: string;
 }
+
+const LABELS = {
+  en: { preview: "Preview" },
+  zh: { preview: "预览" },
+} as const;
 
 export function Installation({ name }: InstallationProps) {
   const { Tabs } = useSiteSkin();
@@ -31,14 +36,14 @@ export function Installation({ name }: InstallationProps) {
     {
       value: "preview",
       // Manual installation no longer exists: this tab is source preview only.
-      label: zh ? "预览" : "Preview",
+      label: LABELS[zh ? "zh" : "en"].preview,
       content: <Source name={name} className="min-h-0 flex-1 h-auto max-h-none" />,
     },
   ];
 
   return (
     <Tabs
-      {...tabsScrollLabels(zh)}
+      {...labelsOf("tabsScroll", zh ? "zh" : "en")}
       options={items}
       className="flex flex-col aspect-square md:aspect-video overflow-hidden rounded-xl border"
       panelClassName="flex min-h-0 flex-1 flex-col overflow-hidden"

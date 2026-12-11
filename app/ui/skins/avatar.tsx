@@ -3,7 +3,7 @@ import type { AvatarProps } from "../components/avatar";
 import { cn, mergeSlots } from "../utils/cn";
 
 const rootClasses =
-  "size-11 shrink-0 overflow-hidden rounded-disc border-hair border-border bg-muted shadow-base";
+  "size-11 shrink-0 overflow-hidden rounded-md border-hair border-border bg-muted shadow-base";
 
 const imageClasses = "size-full object-cover";
 

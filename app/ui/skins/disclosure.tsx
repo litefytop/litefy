@@ -24,6 +24,10 @@ const iconMotionClasses =
 
 const bodyBaseClasses = "text-sm leading-body font-medium";
 
+/* 条目外框（bordered 档）：cn 不可嵌套，拍平成两个常量供条目分支直取 */
+const itemFrameClasses = /* @__PURE__ */ cn(collapseFrameClasses, collapseItemClasses);
+const itemFrameDisabledClasses = /* @__PURE__ */ cn(collapseFrameClasses, collapseItemClasses, collapseDisabledItemClasses);
+
 const iconClasses = (direction: CollapseDirection) =>
   direction === "up"
     ? /* @__PURE__ */ cn(iconMotionClasses, "rotate-180 group-open:rotate-0")
@@ -110,9 +114,7 @@ export function DisclosureGroup({
           ...item,
           disabled: itemDisabled,
           className: /* @__PURE__ */ cn(
-            borderless
-              ? undefined
-              : /* @__PURE__ */ cn(collapseFrameClasses, collapseItemClasses, itemDisabled ? collapseDisabledItemClasses : undefined),
+            borderless ? undefined : itemDisabled ? itemFrameDisabledClasses : itemFrameClasses,
             itemDirection === "up" ? "flex-col-reverse" : undefined,
             common?.className,
             item.className,

@@ -1,0 +1,55 @@
+---
+title: Page Nav
+description: A router-agnostic previous / next page navigation — the consumer supplies both targets, navigation is handed back through a callback
+---
+
+## Installation
+
+<Installation name="page-nav" />
+
+## Usage
+
+Two adjacent page links: targets and order come from `previous` / `next`, and navigation is handed back through `onNavigate` — the component itself knows nothing about routing.
+
+<ComponentPreview
+  name="page-nav-basic"
+/>
+
+## API Reference
+
+#### PageNav
+
+| Prop           | Type                                                                            | Description                                                                                                    |
+| :------------- | :------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------- |
+| `previous`     | `PageNavItem`                                                                   | Previous entry, rendered first; when omitted that side does not render                                          |
+| `next`         | `PageNavItem`                                                                   | Next entry, rendered last; when omitted that side does not render                                               |
+| `onNavigate`   | `(href: string, event: React.MouseEvent<HTMLAnchorElement>) => void`            | Intercepts a plain left click and hands the target URL back; modified clicks keep native behavior, and nothing is intercepted when omitted |
+| `previousIcon` | `React.ReactNode`                                                               | Previous icon, defaults to the built-in `ArrowLeft`                                                            |
+| `nextIcon`     | `React.ReactNode`                                                               | Next icon, defaults to the built-in `ArrowRight`                                                               |
+| `className`    | `string`                                                                        | Custom class name, applied to the root `<nav>`                                                                 |
+| `style`        | `React.CSSProperties`                                                           | Inline style, applied to the root `<nav>`                                                                      |
+| `classNames`   | `previous` / `next` / `label` / `previousIcon` / `nextIcon`                     | Custom class names per slot                                                                                    |
+| `styles`       | `previous` / `next`                                                             | Inline styles for the two links                                                                                |
+| `...props`     | `React.ComponentProps<"nav">`                                                   | Native nav props, spread onto the root element                                                                 |
+
+#### PageNavItem
+
+| Field       | Type              | Description                                                                       |
+| :---------- | :---------------- | :-------------------------------------------------------------------------------- |
+| `label`     | `React.ReactNode` | Entry text; keep it short, long labels truncate with an ellipsis                  |
+| `href`      | `string`          | Target URL, rendered as a real `<a href>`; copying the link and opening a new window both read it |
+| `ariaLabel` | `string`          | Accessible name; defaults to the entry text                                       |
+
+## Keyboard Interactions
+
+| Key | Description |
+| --- | --- |
+| `Tab` | Reaches the two links in turn; they are native `<a>` elements. A side without a target does not render and stays out of the tab order |
+| `Enter` | Activates natively; with `onNavigate` the callback takes over the navigation |
+| `Ctrl` / `⌘` / `Shift` / `Alt` + click | Keeps native behavior (new tab, new window) and skips `onNavigate` |
+
+## Data Attributes
+
+The skeleton emits no `data-*` on this component.
+
+The root `<nav>` takes its `aria-label` from the consumer; each link falls back to its entry text for the accessible name.

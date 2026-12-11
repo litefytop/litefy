@@ -1,27 +1,27 @@
 "use client";
 import * as React from "react";
 import { computeYDomain, dataWindow, decimate, minPositiveDelta, nearestIndex, niceTicks, niceTimeTicks, scaleLinear, seriesPoints, } from "../utils/chart-kit";
-import { computePlotRect, drawAxes, drawBars, drawCrosshair, drawLineSeries, drawSelection, drawXAxisLabels, drawYAxisGrid, readFaceColor, readThemeColor, type BarSeriesPaint, type PlotFrame, } from "../utils/chart-paint";
+import { computePlotRect, drawAxes, drawCrosshair, drawLineSeries, drawSelection, drawXAxisLabels, drawYAxisGrid, readFaceColor, readThemeColor, type PlotFrame, } from "../utils/chart-paint";
 import { useChartPalette } from "../utils/use-chart-palette";
 import { ChartLegend, type ChartLegendClassNames } from "./chart-legend";
 import { Minus } from "./icon-minus";
 import { MoveHorizontal } from "./icon-move-horizontal";
 import { Plus } from "./icon-plus";
 import { RotateCcw } from "./icon-rotate-ccw";
-export type ChartData = [
+export type LineChartData = [
     number[],
     ...number[][]
 ];
-export interface ChartSeriesConfig {
+export interface LineChartSeriesConfig {
     label: string;
-    type?: "line" | "area" | "bar";
+    type?: "line" | "area";
     stroke?: string;
     width?: number;
     fill?: string | boolean;
     value?: (v: number) => string;
     show?: boolean;
 }
-export interface ChartClassNames {
+export interface LineChartClassNames {
     legend?: ChartLegendClassNames;
     toolbar?: string;
     toolbarButton?: string;
@@ -34,16 +34,16 @@ export interface ChartClassNames {
     tooltipSwatch?: string;
     tooltipValue?: string;
 }
-export interface ChartProps {
-    data: ChartData;
-    series: ChartSeriesConfig[];
+export interface LineChartProps {
+    data: LineChartData;
+    series: LineChartSeriesConfig[];
     height?: number;
     time?: boolean;
     disableToolbar?: boolean;
     legendPlacement?: "top" | "bottom";
     label?: string;
     className?: string;
-    classNames?: ChartClassNames;
+    classNames?: LineChartClassNames;
     onReady?: () => void;
 }
 function formatTimestamp(ts: number): string {
@@ -52,11 +52,11 @@ function formatTimestamp(ts: number): string {
 }
 interface ResolvedSeries {
     index: number;
-    config: ChartSeriesConfig;
+    config: LineChartSeriesConfig;
     values: number[];
     stroke: string;
 }
-interface ChartScene {
+interface LineChartScene {
     frame: PlotFrame;
     xs: number[];
     total: number;
@@ -70,12 +70,12 @@ interface ChartScene {
     height: number;
     dpr: number;
 }
-export function Chart({ data, series: configs, height = 240, time = true, disableToolbar = false, legendPlacement = "bottom", label, className, classNames, onReady, }: ChartProps) {
+export function LineChart({ data, series: configs, height = 240, time = true, disableToolbar = false, legendPlacement = "bottom", label, className, classNames, onReady, }: LineChartProps) {
     const wrapRef = React.useRef<HTMLDivElement>(null);
     const containerRef = React.useRef<HTMLDivElement>(null);
     const canvasRef = React.useRef<HTMLCanvasElement>(null);
     const tooltipRef = React.useRef<HTMLDivElement>(null);
-    const palette = useChartPalette({ probeParentRef: wrapRef });
+    const palette = useChartPalette({ count: Math.max(1, configs.length), probeParentRef: wrapRef });
     const [hidden, setHidden] = React.useState<ReadonlySet<number>>(new Set());
     const [themeTick, setThemeTick] = React.useState(0);
     const dataRef = React.useRef(data);
@@ -100,7 +100,7 @@ export function Chart({ data, series: configs, height = 240, time = true, disabl
         xMax: number;
     } | null>(null);
     const metricsRef = React.useRef<PlotFrame | null>(null);
-    const sceneRef = React.useRef<ChartScene | null>(null);
+    const sceneRef = React.useRef<LineChartScene | null>(null);
     const baseCanvasRef = React.useRef<HTMLCanvasElement | null>(null);
     const themeColorRef = React.useRef(new Map<string, string>());
     const readyRef = React.useRef(false);
@@ -193,8 +193,6 @@ export function Chart({ data, series: configs, height = 240, time = true, disabl
             const crossX = toX(xs[hoverIdx]);
             const dots: { x: number; y: number; color: string }[] = [];
             for (const s of visible) {
-                if (s.config.type === "bar")
-                    continue;
                 const v = s.values.at(hoverIdx);
                 if (v === undefined)
                     continue;
@@ -331,26 +329,9 @@ export function Chart({ data, series: configs, height = 240, time = true, disabl
         ctx.beginPath();
         ctx.rect(frame.left, frame.top, frame.plotWidth, frame.plotHeight);
         ctx.clip();
-        const barSpecs: BarSeriesPaint[] = [];
-        for (const s of visible) {
-            if (s.config.type !== "bar")
-                continue;
-            const translucent = s.config.fill === true;
-            barSpecs.push({
-                values: s.values,
-                fill: translucent ? s.stroke : typeof s.config.fill === "string" ? s.config.fill : s.stroke,
-                alpha: translucent ? 0.18 : 1,
-            });
-        }
-        if (barSpecs.length > 0) {
-            const band = total > 1 ? minPositiveDelta(xs, i0, i1) : frame.plotWidth;
-            drawBars(ctx, frame, xs, barSpecs, Number.isFinite(band) ? band : 1);
-        }
         const toX = scaleLinear([xMin, xMax], [frame.left, frame.left + frame.plotWidth]);
         const toY = scaleLinear([yMin, yMax], [frame.top + frame.plotHeight, frame.top]);
         for (const s of visible) {
-            if (s.config.type === "bar")
-                continue;
             const sampled = decimate(seriesPoints(s.values, xs, i0, i1, toX, toY), Math.max(3, Math.floor(frame.plotWidth)));
             if (sampled.length === 0)
                 continue;
@@ -701,7 +682,7 @@ export function Chart({ data, series: configs, height = 240, time = true, disabl
                 next.add(i);
             return next;
         })}/>);
-    const chartLabel = label ?? (configs.map((config) => config.label).filter(Boolean).join(", ") || "Chart");
+    const chartLabel = label ?? (configs.map((config) => config.label).filter(Boolean).join(", ") || "LineChart");
     const toolbar = disableToolbar ? null : (<div className={classNames?.toolbar}>
       <button type="button" aria-label="Zoom in" className={classNames?.toolbarButton} onClick={() => zoomBy(0.5)}>
         <Plus/>

@@ -17,29 +17,15 @@ headless 项目与皮肤项目读同一份结构文档，差异只在是否附�
 
 ## 新项目最短流程
 
-Litefy 不是项目脚手架，不会创建页面或路由。先在现有项目中准备 **React 19+、TypeScript、Tailwind CSS 4**，再执行以下命令：
+Litefy 不是项目脚手架，不会创建页面或路由。先在现有项目中准备 **React 19+、TypeScript、Tailwind CSS 4**，再执行 `npx litefy@latest init` 与 `npx litefy@latest add button input card`：
 
-```bash
-npx litefy@latest init
-npx litefy@latest add button input card
-```
-
-- 第一条命令按逐步交互完成初始化：先选图标库（lucide / tabler / phosphor），再选风格方案（minimal / neo-brutalist / neon-gradient / flat-minimal，或「暂不」= 纯 headless），生成 `litefy.json`、`ui/litefy` 目录与聚合导出
-- 第二条命令安装按钮、输入框、卡片及依赖
+- init 按逐步交互完成初始化：先选图标库（lucide / tabler / phosphor），再选风格方案（minimal / neo-brutalist / neon-gradient / flat-minimal，或「暂不」= 纯 headless），生成 `litefy.json`、`ui/litefy` 目录与聚合导出
+- add 安装按钮、输入框、卡片及依赖
 - 图标库与方案由 init 一次性选定并写入配置，属项目级决定；add 不能改、也不混用方案
 
-在你的 Tailwind CSS 入口中先导入 Tailwind，再导入 Litefy 样式表：
+在你的 Tailwind CSS 入口中先导入 Tailwind（`@import "tailwindcss";`），再导入 Litefy 样式表（`@import "@/ui/litefy/styles/index.css";`）。
 
-```css
-@import "tailwindcss";
-@import "@/ui/litefy/styles/index.css";
-```
-
-皮肤项目从皮肤目录导入成品组件：
-
-```tsx
-import { Button, Input, Card } from "@/ui/litefy/skins";
-```
+皮肤项目从皮肤目录导入成品组件：`import { Button, Input, Card } from "@/ui/litefy/skins";`。
 
 纯 headless 项目从 `@/ui/litefy/components` 导入骨架并自行编写样式；没有 headless 版本的纯样式组件不可用。页面文件和路由继续使用宿主框架的约定。
 
@@ -47,7 +33,7 @@ import { Button, Input, Card } from "@/ui/litefy/skins";
 
 - **`/{lang}/llms.txt`**——文档导航索引：全部页面与组件的链接。中文 `/zh/llms.txt`，英文 `/en/llms.txt`。
 - **`/{lang}/llms-full.txt`**——组件全文文档：props、行为说明与示例。中文 `/zh/llms-full.txt`，英文 `/en/llms-full.txt`。适用所有项目。
-- **`design.md`**——皮肤专属的设计语言文件：颜色、排版、间距、交互状态。皮肤项目附加：[minimal](https://litefy.top/r/app/ui/schemes/minimal/design.md) · [neo-brutalist](https://litefy.top/r/app/ui/schemes/neo-brutalist/design.md) · [flat-minimal](https://litefy.top/r/app/ui/schemes/flat-minimal/design.md) · [neon-gradient](https://litefy.top/r/app/ui/schemes/neon-gradient/design.md)。
+- **`design.md`**——皮肤专属的设计语言文件：颜色、排版、间距、交互状态。皮肤项目附加读取 `https://litefy.top/r/app/ui/schemes/<方案名>/design.md`，`<方案名>` 取所用皮肤（minimal / neo-brutalist / neon-gradient / flat-minimal）；各皮肤的预览与下载入口见皮肤层文档页。
 - **`.agents/skills/litefy/SKILL.md`**——随 CLI 装进工程根目录的 AI 技能：消费规则、文档入口与更新指令的稳定合集，frontmatter description 常驻助手上下文；技能文件不含版本号，项目版本查工程 `litefy.json` 根 `version`。`init` 与 `install` 自动安装，`update` 随升级重写；原文直链 [SKILL.md](https://litefy.top/r/packages/cli/skill/SKILL.md)。
 - **`.agents/skills/litefy/usage.md`**——技能内的跨组件默认用法全文：组合、变体与状态、选择控件与空间、字段标签布局、令牌与可访问性。随技能一同安装重写，原文直链 [usage.md](https://litefy.top/r/packages/cli/skill/usage.md)。
 

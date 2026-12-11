@@ -15,7 +15,7 @@ const indicatorBaseClasses =
 const indicatorClasses = /* @__PURE__ */ cn(
   indicatorBaseClasses,
   "data-selected:border-0 data-selected:bg-primary data-selected:text-primary-foreground data-selected:shadow-checked",
-  "has-[:focus-visible]:focus-ring",
+  "has-[:focus-visible]:focus-ring-halo",
 );
 
 const iconClasses =

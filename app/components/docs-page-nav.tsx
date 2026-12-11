@@ -1,8 +1,7 @@
 "use client";
 
-import { findNeighbour, type Root } from "fumadocs-core/page-tree";
-import { ArrowLeft, ArrowRight } from "@/components/icons";
-import { Link, useLocation } from "react-router";
+import { findNeighbour, type Item, type Root } from "fumadocs-core/page-tree";
+import { useLocation, useNavigate } from "react-router";
 import { stripSchemePrefix, toSchemeHref } from "@/lib/style-templates";
 import { useSiteSkin } from "./site-skin";
 
@@ -15,42 +14,32 @@ function pageName(name: unknown) {
   return typeof name === "string" ? name : "";
 }
 
+function toItem(item: Item, pathname: string, direction: string) {
+  const name = pageName(item.name);
+  return {
+    href: toSchemeHref(pathname, item.url),
+    label: name,
+    ariaLabel: name ? `${direction}：${name}` : direction,
+  };
+}
+
 export function DocsPageNav({ tree }: { tree: Root }) {
-  const { chipClasses, cn } = useSiteSkin();
+  const { PageNav } = useSiteSkin();
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const current = stripSchemePrefix(pathname);
-  const t = current.startsWith("/zh") ? labels.zh : labels.en;
+  const t = labels[current.startsWith("/zh") ? "zh" : "en"];
   const url = current.replace(/\/$/u, "") || "/";
   const { previous, next } = findNeighbour(tree, url);
   if (!previous && !next) return null;
 
-  const chipClass = cn(chipClasses, "bg-background");
-
   return (
-    <nav
+    <PageNav
       aria-label={t.nav}
-      className="not-typography mt-8 flex flex-wrap items-center justify-between gap-2 sm:mt-12"
-    >
-      {previous && (
-        <Link
-          to={toSchemeHref(pathname, previous.url)}
-          aria-label={`${t.prev}：${pageName(previous.name)}`}
-          className={chipClass}
-        >
-          <ArrowLeft className="size-3.5 shrink-0" aria-hidden />
-          <span className="max-w-40 truncate">{pageName(previous.name)}</span>
-        </Link>
-      )}
-      {next && (
-        <Link
-          to={toSchemeHref(pathname, next.url)}
-          aria-label={`${t.next}：${pageName(next.name)}`}
-          className={cn(chipClass, "ms-auto")}
-        >
-          <span className="max-w-40 truncate">{pageName(next.name)}</span>
-          <ArrowRight className="size-3.5 shrink-0" aria-hidden />
-        </Link>
-      )}
-    </nav>
+      className="not-typography mt-8 sm:mt-12"
+      previous={previous ? toItem(previous, pathname, t.prev) : undefined}
+      next={next ? toItem(next, pathname, t.next) : undefined}
+      onNavigate={(href) => navigate(href)}
+    />
   );
 }

@@ -6,6 +6,7 @@ import {
   fieldClassesByState,
 } from "./field";
 import { listBoxOptionHoverClasses } from "./listbox";
+import { hintFooterClasses, hintKeyClasses, hintRowClasses } from "./hint";
 
 const triggerClasses =
   "flex min-h-field w-full min-w-0 flex-wrap items-center gap-1 border-0 bg-transparent px-2 text-left outline-none";
@@ -77,6 +78,9 @@ export function MultiSelect({
             fieldClassesByState(disabled),
             disabled ? undefined : "cursor-pointer",
           ),
+          footer: hintFooterClasses,
+          hint: hintRowClasses,
+          hintKey: hintKeyClasses,
         },
         classNames,
       )}

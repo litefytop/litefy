@@ -13,19 +13,23 @@ description: 列头筛选面板——确认式草稿面板，文字列多值检�
 
 <ComponentPreview name="data-table-filter" />
 
-面板自己管草稿：打开时按已落规则回显，`Apply` 才写回 `onFiltersChange`。
-
-```tsx
-import { DataTable, DataTableFilter } from "@/ui/skins";
-
-<DataTable data={rows} columns={columns} filter={DataTableFilter} />;
-```
+面板自己管草稿：打开时按已落规则回显，`Apply` 才写回 `onFiltersChange`。从 `@/ui/skins` 导入 `DataTableFilterFull`，作为 `filter` 传给 `DataTable`：`<DataTable data={rows} columns={columns} filter={DataTableFilterFull} />`。
 
 筛选面板是确认式（Ant Design / Element Plus 口径）：列头漏斗打开草稿面板，底部 `Reset` 只清草稿、`Apply` 才落规则；日期列的值区换成区间选择器（今天 / 未来 7 天 / 本月快捷项），两端齐落「之间」、单端落「之后 / 之前」。
 
 文字列（姓名、标题这类一屏选不完的值）的值区换成 [MultiCombobox](/zh/docs/component/multi-combobox)：输入检索 + 已选列表，多值同落 `is`；给了 `filterFetcher` 就把检索交给服务端分页，几十万行的表也不用把全量值塞进面板。枚举列仍是搜索 + 勾选。
 
 数字列的值区是条件行清单：每行 = 操作符选择器（缺省直接用数学符号 `>` / `≥` / `<` / `≤`，免国际化；`greaterThanText` / `greaterThanOrEqualText` / `lessThanText` / `lessThanOrEqualText` 可覆盖成文字）+ 数字输入，行尾可移除；「添加条件」只补未用的操作符，满四行不再出现。`Apply` 逐行落 `gt` / `gte` / `lt` / `lte` 各一条规则，大于族与小于族各落一条即区间（大于 5 + 小于 9 = 5 与 9 之间），不设单独的 between。
+
+## 子能力按需注入
+
+`DataTableFilter` 是核心面板——枚举勾选与数字条件行随核心走，日期区间与文字多值检索是两个可选子能力；`DataTableFilterFull` 绑齐两槽，rich 场景直接用它。
+
+<ComponentPreview name="data-table-filter-lite" />
+
+只用枚举 / 数字筛选的页面挂核心 `DataTableFilter`，闭包不含 DatePicker 与 MultiCombobox；要哪个子能力就从 `@/ui/skins` 导入 `createDataTableFilter` 与槽位件，把槽绑上——`const DataTableFilterLite = createDataTableFilter({ date: DataTableFilterDateSlot })`（宿主提升为模块级常量，勿在渲染中内联调用）。
+
+> 未注入时对应列型的值区退化为枚举勾选，面板永远可用；工厂对子能力件只 `import type`，绑哪个付哪个的体积。
 
 ## API 参考
 
@@ -40,6 +44,8 @@ import { DataTable, DataTableFilter } from "@/ui/skins";
 | `onChange` | `(rules: FilterRule[]) => void` | `Apply` 后回写整份规则 |
 | `texts` | `TableTexts` | 与表格共用一份文案 |
 | `classNames` | `DataTableFilterClassNames` | 面板专属槽 |
+| `date` | `ComponentType<DateFilterSlotProps>` | 日期列值区子能力槽；不传走枚举勾选回退 |
+| `text` | `ComponentType<TextFilterSlotProps>` | 文字列值区子能力槽；不传走枚举勾选回退 |
 
 ### DataTableFilterClassNames
 
@@ -52,7 +58,7 @@ import { DataTable, DataTableFilter } from "@/ui/skins";
 | `numberList` / `numberRow` / `addCondition` | 数字条件区 |
 | `conditionRow` | 日期列值区 |
 | `panelFooter` | 底部 Reset / Apply 区 |
-| `date` / `multiCombobox` / `checkbox` | 内嵌件的控制槽（皮肤已整注入） |
+| `checkbox` | 内嵌件的控制槽（皮肤已整注入） |
 
 ### TableTexts（面板消费的键）
 

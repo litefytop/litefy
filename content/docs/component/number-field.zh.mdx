@@ -1,6 +1,6 @@
 ---
 title: Number Field 数字输入框
-description: 数值输入框——裸用与字段版走原生 `type=number`（触发器、滚轮与方向键归浏览器），`variant="inline"` 即自绘加减钮的行内步进器；内建字段能力。
+description: 数值输入框——原生 `type=number`（触发器、滚轮与方向键归浏览器），装配字段能力与前后置插件槽；行内步进器见 NumberStepper。
 ---
 
 ## 安装
@@ -13,12 +13,6 @@ description: 数值输入框——裸用与字段版走原生 `type=number`（�
 
 <ComponentPreview name="number-field-basic" />
 
-### 行内步进器
-
-`variant="inline"` 将组件切换为行内步进器——两侧为可点击加减钮的三格壳，无标签、无插件槽、不进字段机制；用于卡片、列表行等紧凑行内场景（如下单数量）。步进器值区是文本输入（`role="spinbutton"`）：键盘、聚焦滚轮与千分位显示只有这个形态提供。
-
-<ComponentPreview name="number-field-inline" />
-
 ### 字段模式
 
 传入 `label` / `description` / `validate` 任一即组装完整字段，聚焦或已有内容时标签浮起嵌进输入框上边线豁口；带 `prefix` 时标签常浮不沉，前缀沉到值区水平带，两者各占一条带。
@@ -27,7 +21,7 @@ description: 数值输入框——裸用与字段版走原生 `type=number`（�
 
 ### 禁用
 
-`disabled` 原生禁用输入框与步进钮，`inline` 形态下到达 `min` / `max` 时对应按钮单独禁用。
+`disabled` 原生禁用输入框，编辑与步进由浏览器阻断。
 
 <ComponentPreview name="number-field-disabled" />
 
@@ -45,63 +39,46 @@ description: 数值输入框——裸用与字段版走原生 `type=number`（�
 | `value`           | `number \| string \| undefined`                        | 当前值（受控模式）                                                          |
 | `onValueChange`   | `(value?: number) => void \| (value?: string) => void` | 值变化回调。`positiveInteger=true` 时为 `number \| undefined`，否则为 `string` |
 | `invalid`         | `boolean`                                              | 标记字段无效（校验未通过）                                                      |
-| `min`             | `number`                                               | 允许的最小值——缺省形态直透原生属性约束触发器与校验；inline 步进器到达后 Minus 按钮禁用；需要负数下界时显式传入，默认 `0`   |
-| `max`             | `number`                                               | 允许的最大值——缺省形态直透原生属性；inline 步进器到达后 Plus 按钮禁用；步进件三字符缺省，改大界时自行确认值区可容，默认 `999` |
-| `step`            | `number`                                               | 步长，默认 `1`——缺省形态直透原生属性，inline 步进器供按钮、`ArrowUp` / `ArrowDown` 与聚焦后滚轮使用     |
-| `positiveInteger` | `boolean`                                              | 仅允许正整数。值类型变为 `number \| undefined`，默认 `false`（缺省形态在失焦归一时生效）             |
-| `thousands`       | `boolean`                                              | 仅 `variant="inline"` 消费（原生 `type=number` 不接受千分位逗号）：未聚焦时整数部分按千分位分组显示；提交值始终不带分隔符，默认 `false` |
-| `prefix`          | `React.ReactNode`                                      | 左侧插件槽内容（如货币符号）——cell 形态不消费；传内容渲染插件槽，传 `null` / 空串该侧不渲染 |
-| `suffix`          | `React.ReactNode`                                      | 右侧插件槽内容——cell 形态不消费；传内容渲染插件槽，传 `null` / 空串该侧不渲染 |
+| `min`             | `number`                                               | 允许的最小值——直透原生属性约束触发器与校验；需要负数下界时显式传入，默认 `0`   |
+| `max`             | `number`                                               | 允许的最大值——直透原生属性；需要更大界时自行确认值区可容，默认 `999` |
+| `step`            | `number`                                               | 步长，直透原生属性，默认 `1`     |
+| `positiveInteger` | `boolean`                                              | 仅允许正整数。值类型变为 `number \| undefined`，默认 `false`（在失焦归一时生效）             |
+| `prefix`          | `React.ReactNode`                                      | 左侧插件槽内容（如货币符号）——传内容渲染插件槽，传 `null` / 空串该侧不渲染 |
+| `suffix`          | `React.ReactNode`                                      | 右侧插件槽内容——传内容渲染插件槽，传 `null` / 空串该侧不渲染 |
 | `label`           | `React.ReactNode`                                      | 浮动标签，浮起时嵌进上边线豁口；带 `prefix` 时恒浮不沉（前缀即激活态），聚焦或已有内容时浮起；传入即进入字段模式 |
-| `variant`         | `'inline'`                                             | 行内步进器形态：三格壳 + 加减钮，无标签位、无插件槽、不进字段机制，`inline` 下搭配的 `label` / `description` / `validate` 一律忽略 |
 | `fieldClassNames` | `FieldClassNames`                                      | 字段机制各槽位（标签、描述、校验提示）的类名 |
 | `description`     | `React.ReactNode`                                      | 字段描述文案，经 `aria-describedby` 挂到输入框                          |
 | `validate`        | `(value: string) => FieldValidateResult \| Promise<FieldValidateResult>` | 字段校验函数，触发时机由 `validateTrigger` 决定                          |
 | `validateTrigger` | `'submit' \| 'change' \| 'blur'`                       | 校验触发时机，默认 `'submit'`                                               |
-| `className`       | `string`                                               | 自定义类名，作用于外壳；cell 步进器为名义 3 格宽，其余形态走字段车道（见下方宽度）                            |
+| `className`       | `string`                                               | 自定义类名，作用于外壳（字段车道，见下方宽度）                            |
 | `style`           | `React.CSSProperties`                                  | 内联样式，作用于外壳                                                         |
-| `classNames`      | `{ leading?: string; trailing?: string; root?: SlotClassName; stepper?: SlotClassName; stepperIcon?: string }` | `root`、`stepper` 接收 `({ disabled }) => string`；`stepper.disabled` 同时包含字段禁用与 `min` / `max` 导致的单按钮禁用；`leading` / `trailing` 为插件槽类名 |
-| `styles`          | `{ leading?; trailing?; root?; stepper? }` —— 值均为 `React.CSSProperties` | 上述各部分的自定义内联样式                                                      |
-| `disabled`        | `boolean`                                              | 禁用字段与步进钮，默认 `false`                                             |
-| `incrementLabel`  | `string`                                               | cell 形态自带的 `+` 步进按钮的可访问名称，默认 `'Increase'`                              |
-| `decrementLabel`  | `string`                                               | cell 形态自带的 `−` 步进按钮的可访问名称，默认 `'Decrease'`                              |
+| `classNames`      | `{ leading?: string; trailing?: string; root?: SlotClassName }` | `root` 接收 `({ disabled }) => string`；`leading` / `trailing` 为插件槽类名 |
+| `styles`          | `{ leading?; trailing?; root? }` —— 值均为 `React.CSSProperties` | 上述各部分的自定义内联样式                                                      |
+| `disabled`        | `boolean`                                              | 禁用输入框，默认 `false`                                             |
 | `...props`        | `React.ComponentProps<"input">`                        | 支持所有原生 input 属性（除 `type`），如 `onBlur`                               |
 
 ---
 
 ### 可组合组件
 
-#### NumberStepper
-
-可点击的步进按钮——`direction="up"` 渲染 Plus 图标、`direction="down"` 渲染 Minus 图标；`children` 可覆盖图标。
-
-| 属性          | 类型                | 描述                                          |
-| ----------- | ----------------- | ------------------------------------------- |
-| `direction` | `"up" \| "down"`  | 图标与无障碍标签（`Increase` / `Decrease`），默认 `"up"` |
-| `className` | `string`          | 自定义类名                                       |
-| `classNames` | `{ icon? }` | 加减图标的类名 |
-| `children`  | `React.ReactNode` | 自定义图标内容，替换默认图标                              |
-
-支持所有原生 `<button>` 属性（`type` 除外）。
-
 #### NumberRoot
 
-裸的内部输入框。需要完全自定义面板时，把 `NumberRoot` 放进普通 `div`（观感由你自己的类或方案皮肤提供），并用 `useNumberCore` 自管数值。
+裸的内部输入框。需要完全自定义面板时，把 `NumberRoot` 放进普通 `div`（观感由你自己的类或方案皮肤提供），数值归一逻辑参考 `normalizeNumberValue`（`utils/number-value`）。
+
+行内步进器（两侧加减钮的三格壳、键盘 / 滚轮步进与千分位）是独立组件，见 [NumberStepper](/zh/docs/component/number-stepper)。
 
 ### 宽度
 
-- cell 步进器外壳恒为名义 3 格加框距与边框——两侧步进钮与值区各 1 格，随各方案 `--width-control` 令牌定值（默认方案 136px，全端恒定）；值区 `w-control` 与步进钮同宽居中，不做运行期宽度计算，输入与步进过程宽度不变。
-- 裸用与字段模式外壳走字段车道（`w-full min-w-0 max-w-[20rem]`），值区左对齐拉伸。
-- 超宽内容（千分位、更大的 `max`）在值区内横向滚动；需要更宽值区时经 `classNames.root` 自行加宽（如 `w-22`）。
+- 外壳走字段车道（`w-full min-w-0 max-w-[20rem]`），值区左对齐拉伸。
+- 超宽内容在值区内横向滚动；需要更宽值区时经 `classNames.root` 自行加宽（如 `w-22`）。
 
 ## 交互
 
 | 按键 | 描述 |
 | --- | --- |
-| `ArrowUp` / `ArrowDown` | 按 `step` 步进数值，受 `min` / `max` 钳制——缺省形态归浏览器原生行为，inline 步进器由内核处理 |
-| `Wheel`（聚焦后） | inline 步进器：滚轮向上加、向下减，按 `step` 步进并阻断页面滚动；缺省形态的聚焦滚轮由浏览器原生处理 |
-| `Blur` | 失焦时规范化编辑后的数值（非数字清空、正整数取整、钳位到 `min` / `max`）；`thousands` 的千分位分隔仅在未聚焦时显示 |
-| `−` / `+` | 步进按钮仅 cell 形态渲染——仅响应指针、不进入 Tab 序列——并在 `min` / `max` 处自动禁用 |
+| `ArrowUp` / `ArrowDown` | 按 `step` 步进数值，受 `min` / `max` 钳制——归浏览器原生行为 |
+| `Wheel`（聚焦后） | 滚轮步进，由浏览器原生处理 |
+| `Blur` | 失焦时规范化编辑后的数值（非数字清空、正整数取整、钳位到 `min` / `max`） |
 
 ## 数据属性
 

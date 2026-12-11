@@ -9,24 +9,7 @@ description: 基于指针事件的拖拽 hook，带指针捕获、拖拽信息�
 
 ## 用法
 
-指针拖拽 hook：捕获指针并追踪移动，回调上报偏移量。
-
-```tsx
-import { useState } from "react";
-import { useDrag } from "@/ui";
-
-function DraggableBox() {
-  const [pos, setPos] = useState({ x: 0, y: 0 });
-  const drag = useDrag({ onDragMove: ({ dx, dy }) => setPos({ x: dx, y: dy }) });
-
-  return (
-    <div
-      onPointerDown={drag.handlePointerDown}
-      style={{ transform: `translate(${pos.x}px, ${pos.y}px)` }}
-    />
-  );
-}
-```
+指针拖拽 hook：捕获指针并追踪移动，回调上报偏移量。从 `@/ui` 导入 `useDrag`——`const drag = useDrag({ onDragMove: ({ dx, dy }) => setPos({ x: dx, y: dy }) })`，把 `drag.handlePointerDown` 绑到拖拽手柄的 `onPointerDown`，回调里拿偏移量更新位置（如 `style={{ transform: \`translate(\${pos.x}px, \${pos.y}px)\` }}`）。
 
 ## API 参考
 

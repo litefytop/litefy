@@ -1,0 +1,9 @@
+# 文档侧栏（app/components/docs-sidebar.tsx）
+
+- 层：界面域·壳层——文档页左侧常驻导航，桌面固定列与窄档抽屉复用同一份面板内容。
+- 导出：`SidebarPanel`（header 工具区 + 搜索入口 + 树导航 + footer 工具区），供 `DocsShell` 在桌面列与移动抽屉两处挂载；`swapLocale` 留在 `shell-header.md`（顶栏语言切换与侧栏共用语言跳转语义时才引，本文件不复制）。
+- 树数据：`toTreeItems` 把 fumadocs `page-tree` 的 `Folder / Item / Separator` 递归转成 `TreeNodeConfig[]`——folder 的 `defaultOpen` 由 `folderContains` 按当前路径命中子页决定，叶节点 href 经 `toSchemeHref` 留在当前车道；导航标题一律取树节点名，不在壳层复制正文或标题。
+- header 工具区：站点标识（logo + `appName`，链当前车道首页）、收起钮（桌面，回调由宿主给）、关闭钮（抽屉，回调由宿主给）；搜索入口 `DocsSearchTrigger` 占一行；中间列 `Tree` 随内容伸缩并独立滚动。抽屉关闭挂在 `Tree` 的 `navigate` 回调（`onClose?.()` 再导航，桌面无 onClose 即 no-op），不在 `nav` 上监听 click——非交互元素挂点击处理器违反 a11y 门禁。
+- footer 工具区 `SidebarFooter`：外观面板、语言切换、GitHub 纯图标链接，右对齐 `gap-1`；GitHub 直挂 `data-pure-icon="true"` 与 `pure-icon` 类复用纯图标契约，禁手写 `px-0` / `aspect-square`。三控件保持 44×44 命中区，侧栏宽 `w-64` 不改。
+- 文案收在文件头 `LABELS`（`site/shell/i18n.md`），按 `labelsOf(locale)` 索引；语言切换的往返目标 `"zh" / "en"` 是逻辑值，不进字典。
+- 蓝图之外：壳层网格定位与抽屉断点见 `site/shell/navigation.md`，外观面板见 `site/shell/appearance-panel.md`，搜索入口见 `site/shell/docs-search.md`。

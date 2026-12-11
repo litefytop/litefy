@@ -81,7 +81,7 @@ Assemble the exported parts below to build a custom toast card.
 
 #### ToastRoot
 
-The toast card container (a single-line chip). `data-tapped` marks the tap-expanded state and `data-exiting` the exit-animation state.
+The toast card container. `data-tapped` marks the tapped state (which pauses the countdown) and `data-exiting` the exit-animation state.
 
 | Prop | Type | Description |
 | :--- | :--- | :--- |
@@ -146,13 +146,13 @@ Supports all native `<button>` attributes.
 | `Tab` | Reaches the viewport container `<section>` (`tabIndex={0}`) and then the close button of every toast rendered with `closable` |
 | `Enter` / `Space` | Activates the focused close button — the browser's own button click runs the dismiss flow |
 
-The skeleton binds no keys of its own, so `Escape` does nothing. Hovering the viewport or tapping a card pauses the countdown; tapping a card also toggles the description between expanded and collapsed.
+The skeleton binds no keys of its own, so `Escape` does nothing. Hovering the viewport or tapping a card pauses the countdown; the title and description stay visible, and the description wraps to at most two lines.
 
 ## Data Attributes
 
 | Attribute | Description |
 | :--- | :--- |
 | `[data-expanded]` | On each toast and on the viewport container — `"true"` while hovering the viewport pauses the countdown |
-| `[data-tapped]` | On each toast — present while it is tapped open (which also pauses the countdown) |
+| `[data-tapped]` | On each toast — present while it is tapped (which also pauses the countdown) |
 | `[data-exiting]` | On each toast — `"true"` while it plays its exit animation |
 | `[data-type]` | On the icon — `"success"`, `"error"`, `"warning"` or `"info"` |

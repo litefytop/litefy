@@ -23,6 +23,9 @@ export interface SelectClassNames {
     empty?: string;
     field?: string;
     suffix?: string;
+    footer?: string;
+    hint?: string;
+    hintKey?: string;
 }export interface SelectProps extends Omit<React.ComponentProps<"button">, "onChange" | "value" | "defaultValue" | "children" | "type" | "className" | "style"> {
     options: (SelectOption | SelectOptionGroup)[];
     value?: string;
@@ -174,7 +177,7 @@ export function Select({ options, value: controlledValue, defaultValue = "", onV
             ?.querySelector('[data-highlighted="true"]')
             ?.scrollIntoView({ block: "nearest" });
     }, [open, highlightIndex]);
-    const renderOption = (option: SelectOption, index: number) => (<div key={option.value} id={`${anchorName}-${index}`} role="option" aria-selected={option.value === value} data-highlighted={highlightIndex === index || undefined} data-selected={option.value === value || undefined} data-disabled={disabled || option.disabled || undefined} aria-disabled={disabled || option.disabled || undefined} onClick={disabled || option.disabled ? undefined : () => commit(option)} className={classNames?.option}>
+    const renderOption = (option: SelectOption, index: number) => (<div key={option.value} id={`${anchorName}-${index}`} role="option" aria-selected={option.value === value} data-highlighted={highlightIndex === index || undefined} data-selected={option.value === value || undefined} data-disabled={disabled || option.disabled || undefined} aria-disabled={disabled || option.disabled || undefined} onClick={disabled || option.disabled ? undefined : () => commit(option)} onMouseMove={disabled || option.disabled || highlightIndex === index ? undefined : () => setHighlightIndex(index)} className={classNames?.option}>
       {option.label}
     </div>);
     const composeBody = (field?: { id: string; describedBy: string | undefined; invalid: boolean; label?: React.ReactNode; labeled?: boolean }) => (<>
@@ -197,12 +200,29 @@ export function Select({ options, value: controlledValue, defaultValue = "", onV
       <div ref={panelRef} id={`${anchorName}-panel`} popover="manual" tabIndex={-1} role="listbox" aria-label={typeof label === "string" ? label : undefined} data-float-anchor={anchorName} data-float-side="bottom" data-float-align="center" data-float-gap={4} data-float-match-width={matchMinWidth ? undefined : "true"} data-float-match-min-width={matchMinWidth ? "true" : undefined} className={classNames?.panel} style={styles?.panel}>
         {flat.length === 0 ? (<div className={classNames?.empty}>
             No options available
-          </div>) : (options.map((item) => "options" in item ? (<div key={item.group} role="presentation">
-                <div className={classNames?.label}>
-                  {item.group}
-                </div>
-                {item.options.map((option) => renderOption(option, flat.findIndex((o) => o.value === option.value)))}
-              </div>) : (renderOption(item, flat.findIndex((o) => o.value === item.value)))))}
+          </div>) : (<>
+            {options.map((item) => "options" in item ? (<div key={item.group} role="presentation">
+                  <div className={classNames?.label}>
+                    {item.group}
+                  </div>
+                  {item.options.map((option) => renderOption(option, flat.findIndex((o) => o.value === option.value)))}
+                </div>) : (renderOption(item, flat.findIndex((o) => o.value === item.value))))}
+            <div data-hint-footer="" aria-hidden className={classNames?.footer}>
+              <span data-hint="" className={classNames?.hint}>
+                <kbd data-hint-key="" className={classNames?.hintKey}>↑</kbd>
+                <kbd data-hint-key="" className={classNames?.hintKey}>↓</kbd>
+                <span>Move</span>
+              </span>
+              <span data-hint="" className={classNames?.hint}>
+                <kbd data-hint-key="" className={classNames?.hintKey}>↵</kbd>
+                <span>Select</span>
+              </span>
+              <span data-hint="" className={classNames?.hint}>
+                <kbd data-hint-key="" className={classNames?.hintKey}>esc</kbd>
+                <span>Close</span>
+              </span>
+            </div>
+          </>)}
       </div>
     </>);
     if (description === undefined && validate === undefined) {

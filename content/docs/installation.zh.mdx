@@ -31,28 +31,7 @@ Litefy 不提供完整项目脚手架，请在已有 React 项目中使用。硬
 
 > ⚠️ 不要手动修改 `litefy.json` 中的路径字段。若你自行挪动这些目录，需同步更新导入路径以保持一致，CLI 不会替你改写。
 
-<Tabs items={["npm", "yarn", "pnpm", "bun"]}>
-  <Tab value="npm">
-    ```bash
-    npx litefy@latest init
-    ```
-  </Tab>
-  <Tab value="yarn">
-    ```bash
-    yarn dlx litefy@latest init
-    ```
-  </Tab>
-  <Tab value="pnpm">
-    ```bash
-    pnpm dlx litefy@latest init
-    ```
-  </Tab>
-  <Tab value="bun">
-    ```bash
-    bunx --bun litefy@latest init
-    ```
-  </Tab>
-</Tabs>
+<PackageManagerCard command="litefy@latest init" />
 
 **Options**
 
@@ -70,28 +49,7 @@ Litefy 不提供完整项目脚手架，请在已有 React 项目中使用。硬
 
 图标库与风格方案均以 `litefy.json` 里 init 选定的值为准，add 不提供修改入口——每次 `add` 末尾按选定方案自动整包重同步其完整样式表。
 
-<Tabs items={["npm", "yarn", "pnpm", "bun"]}>
-  <Tab value="npm">
-    ```bash
-    npx litefy@latest add [components...]
-    ```
-  </Tab>
-  <Tab value="yarn">
-    ```bash
-    yarn dlx litefy@latest add [components...]
-    ```
-  </Tab>
-  <Tab value="pnpm">
-    ```bash
-    pnpm dlx litefy@latest add [components...]
-    ```
-  </Tab>
-  <Tab value="bun">
-    ```bash
-    bunx --bun litefy@latest add [components...]
-    ```
-  </Tab>
-</Tabs>
+<PackageManagerCard command="litefy@latest add [components...]" />
 
 **Options**
 
@@ -112,28 +70,7 @@ Litefy 不提供完整项目脚手架，请在已有 React 项目中使用。硬
 
 内部委托给 `add`，依赖解析与导出更新逻辑完全一致；未初始化时同样自动触发交互初始化。裸 `install` 会跳过图标适配器条目（`icons/*` 只随 init 选定的图标库生效）。
 
-<Tabs items={["npm", "yarn", "pnpm", "bun"]}>
-  <Tab value="npm">
-    ```bash
-    npx litefy@latest install
-    ```
-  </Tab>
-  <Tab value="yarn">
-    ```bash
-    yarn dlx litefy@latest install
-    ```
-  </Tab>
-  <Tab value="pnpm">
-    ```bash
-    pnpm dlx litefy@latest install
-    ```
-  </Tab>
-  <Tab value="bun">
-    ```bash
-    bunx --bun litefy@latest install
-    ```
-  </Tab>
-</Tabs>
+<PackageManagerCard command="litefy@latest install" />
 
 **Options**
 
@@ -144,55 +81,13 @@ Litefy 不提供完整项目脚手架，请在已有 React 项目中使用。硬
 
 移除已安装组件：删除对应文件，并更新配置清单与聚合导出。
 
-<Tabs items={["npm", "yarn", "pnpm", "bun"]}>
-  <Tab value="npm">
-    ```bash
-    npx litefy@latest rm <names...>
-    ```
-  </Tab>
-  <Tab value="yarn">
-    ```bash
-    yarn dlx litefy@latest rm <names...>
-    ```
-  </Tab>
-  <Tab value="pnpm">
-    ```bash
-    pnpm dlx litefy@latest rm <names...>
-    ```
-  </Tab>
-  <Tab value="bun">
-    ```bash
-    bunx --bun litefy@latest rm <names...>
-    ```
-  </Tab>
-</Tabs>
+<PackageManagerCard command="litefy@latest rm <names...>" />
 
 ### repair
 
 校验本地资源完整性，在线补拉缺失的组件与 hooks，并重新生成聚合导出。
 
-<Tabs items={["npm", "yarn", "pnpm", "bun"]}>
-  <Tab value="npm">
-    ```bash
-    npx litefy@latest repair
-    ```
-  </Tab>
-  <Tab value="yarn">
-    ```bash
-    yarn dlx litefy@latest repair
-    ```
-  </Tab>
-  <Tab value="pnpm">
-    ```bash
-    pnpm dlx litefy@latest repair
-    ```
-  </Tab>
-  <Tab value="bun">
-    ```bash
-    bunx --bun litefy@latest repair
-    ```
-  </Tab>
-</Tabs>
+<PackageManagerCard command="litefy@latest repair" />
 
 ### update
 
@@ -204,84 +99,21 @@ Litefy 不提供完整项目脚手架，请在已有 React 项目中使用。硬
 
 把输出交给你的 AI 助手（或让它读 `.agents/skills/litefy/SKILL.md`），即可按变更清单完成迁移检查。
 
-<Tabs items={["npm", "yarn", "pnpm", "bun"]}>
-  <Tab value="npm">
-    ```bash
-    npx litefy@latest update
-    ```
-  </Tab>
-  <Tab value="yarn">
-    ```bash
-    yarn dlx litefy@latest update
-    ```
-  </Tab>
-  <Tab value="pnpm">
-    ```bash
-    pnpm dlx litefy@latest update
-    ```
-  </Tab>
-  <Tab value="bun">
-    ```bash
-    bunx --bun litefy@latest update
-    ```
-  </Tab>
-</Tabs>
+<PackageManagerCard command="litefy@latest update" />
 
 ### clean
 
 清理：移除配置中已失效的条目（本地文件缺失或 registry 不存在）并刷新 barrel；需要联网。
 
-<Tabs items={["npm", "yarn", "pnpm", "bun"]}>
-  <Tab value="npm">
-    ```bash
-    npx litefy@latest clean
-    ```
-  </Tab>
-  <Tab value="yarn">
-    ```bash
-    yarn dlx litefy@latest clean
-    ```
-  </Tab>
-  <Tab value="pnpm">
-    ```bash
-    pnpm dlx litefy@latest clean
-    ```
-  </Tab>
-  <Tab value="bun">
-    ```bash
-    bunx --bun litefy@latest clean
-    ```
-  </Tab>
-</Tabs>
+<PackageManagerCard command="litefy@latest clean" />
 
 ### uninstall
 
 完全卸载：删除所有 Litefy 本地文件与 `litefy.json`。业务代码中的手写导入不会自动清除，需自行清理。
 
-<Tabs items={["npm", "yarn", "pnpm", "bun"]}>
-  <Tab value="npm">
-    ```bash
-    npx litefy@latest uninstall
-    ```
-  </Tab>
-  <Tab value="yarn">
-    ```bash
-    yarn dlx litefy@latest uninstall
-    ```
-  </Tab>
-  <Tab value="pnpm">
-    ```bash
-    pnpm dlx litefy@latest uninstall
-    ```
-  </Tab>
-  <Tab value="bun">
-    ```bash
-    bunx --bun litefy@latest uninstall
-    ```
-  </Tab>
-</Tabs>
+<PackageManagerCard command="litefy@latest uninstall" />
 
-## litefy.json
+## 配置文件
 
 配置分四层——`components` / `skins` / `utils` / `styles`——各自记录 `path` 与已安装清单 `installed`，聚合导出文件由 CLI 整份重写。
 

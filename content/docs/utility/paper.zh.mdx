@@ -1,0 +1,46 @@
+---
+title: Paper 纸张
+description: 真实纸张尺寸的打印面纯样式类——屏显与打印恒白底黑字；原生元素挂 paper-a4 得一张 A4，内容自行组合。
+---
+
+## 用法
+
+真实纸张的纯样式类，写在原生元素上——`paper-a4` 给一张 A4 纸：物理尺寸、恒白底黑字，打印时去掉屏显阴影。正文排版由[排版类](/zh/docs/utility/typography)承担。
+
+<ComponentPreview
+  name="paper-basic"
+/>
+
+纸张是封闭的物理盒集：换纸就换类，不要用 `w-full` 把一张纸改窄。`min-height` 承内容增高，浏览器不会按高度自己换页——每页一个元素，除末页外挂 `break-after: page`。打印样式不要写 `@page size`——一旦声明具体尺寸，Chromium 会锁死打印对话框的纸张与方向选项；只写 `@page { margin: 0 }`，纸型默认值交打印机驱动与对话框记忆，纸张自带物理尺寸，换什么纸都按 100% 排布（A5 横向单据在 A4 纵向上正好占上半张，方便裁剪）。
+
+## 类名参考
+
+| 类名 | 纸张 |
+| --- | --- |
+| `paper-a3` | A3 纵向——297mm × 420mm |
+| `paper-a3-landscape` | A3 横向——420mm × 297mm |
+| `paper-a4` | A4 纵向——210mm × 297mm |
+| `paper-a4-landscape` | A4 横向——297mm × 210mm |
+| `paper-a5` | A5 纵向——148mm × 210mm |
+| `paper-a5-landscape` | A5 横向——210mm × 148mm |
+| `paper-b4` | B4 纵向——250mm × 353mm |
+| `paper-b4-landscape` | B4 横向——353mm × 250mm |
+| `paper-b5` | B5 纵向——176mm × 250mm |
+| `paper-b5-landscape` | B5 横向——250mm × 176mm |
+| `paper-jis-b4` | JIS-B4 纵向——257mm × 364mm |
+| `paper-jis-b4-landscape` | JIS-B4 横向——364mm × 257mm |
+| `paper-jis-b5` | JIS-B5 纵向——182mm × 257mm |
+| `paper-jis-b5-landscape` | JIS-B5 横向——257mm × 182mm |
+| `paper-letter` | Letter 纵向——215.9mm × 279.4mm |
+| `paper-letter-landscape` | Letter 横向——279.4mm × 215.9mm |
+| `paper-legal` | Legal 纵向——215.9mm × 355.6mm |
+| `paper-legal-landscape` | Legal 横向——355.6mm × 215.9mm |
+| `paper-tabloid` | Tabloid 纵向——279.4mm × 431.8mm |
+| `paper-tabloid-landscape` | Tabloid 横向——431.8mm × 279.4mm（即规范的 ledger） |
+| `paper` | 只有纸面观感与内边距、不含尺寸，供自定盒 |
+
+档位即 CSS 规范命名纸型全集；不带方向后缀即纵向，与 `@page { size: A4 }` 同读法。类随方案样式层自带，无需安装；`paper` 经 `cn` 合并，两个档位不会同时留下。
+
+## 键盘交互
+
+`paper` 不是控件、不接管任何按键——可聚焦内容归内部内容自己。

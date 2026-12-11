@@ -6,6 +6,7 @@ import {
 } from "./button";
 import { dialogPartClasses } from "./dialog";
 import { listBoxOptionHoverClasses } from "./listbox";
+import { hintFooterClasses, hintKeyClasses, hintRowClasses } from "./hint";
 import type { FilterComboboxProps, FilterOptionRenderArgs } from "../components/filter-combobox";
 import { cn, mergeSlots } from "../utils/cn";
 
@@ -98,14 +99,17 @@ const inputDisabledClasses = /* @__PURE__ */ cn(
   "pointer-events-none placeholder:text-inherit",
 );
 
-// 底部提示行与 cmd footer 同款：左固定键帽、右动态提示，border-t 分隔；触屏与窄屏整行隐藏。
+// 底部提示行与 cmd footer 同款：基串取 hintFooterClasses（skins/hint.md 面板车道），触屏与窄屏整行隐藏。
 // 动态提示可能多条（条件态三组、日期区间两组）——footer 允许换行、右侧组 min-w-0 可收缩换行，横向不溢出；
 // 面板固定高 + 列表 flex-1，footer 增高只会压缩列表区，不撑破面板
 const footerClasses = /* @__PURE__ */ cn(
-  "flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border pt-1",
-  "pointer-coarse:hidden max-sm:hidden",
+  hintFooterClasses,
+  "min-w-0 flex-wrap justify-between gap-y-1",
 );
-const hintClasses = "flex min-w-0 flex-wrap items-center justify-end gap-x-2 gap-y-1 text-xs text-foreground";
+const hintClasses = /* @__PURE__ */ cn(
+  hintRowClasses,
+  "min-w-0 flex-wrap justify-end gap-y-1",
+);
 
 // 唯一紧凑档（表格专用件）：root 按 trigger 内容宽收缩，供工具栏与列选择器并排
 const rootClasses = "flex min-w-0 shrink-0 flex-col";
@@ -132,7 +136,7 @@ export const filterComboboxClasses = {
   clear: clearClasses,
   hint: hintClasses,
   hintKeys: "inline-flex shrink-0 items-center gap-x-1",
-  hintKey: "kbd bg-muted text-muted-foreground",
+  hintKey: hintKeyClasses,
   footer: footerClasses,
   status: "min-h-5 px-2 text-sm text-foreground",
   error: "text-destructive-independent",

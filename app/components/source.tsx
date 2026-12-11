@@ -13,6 +13,27 @@ interface RegistryEntry {
   url: string;
 }
 
+const LABELS = {
+  en: {
+    headless: "Headless",
+    skin: "Skin",
+    stylesheet: "Stylesheet",
+    loading: "Loading…",
+    noSource: "No source to show",
+    backToFileList: "Back to file list",
+    back: "Back",
+  },
+  zh: {
+    headless: "无样式骨架",
+    skin: "皮肤",
+    stylesheet: "样式入口",
+    loading: "加载中…",
+    noSource: "没有可展示的源码",
+    backToFileList: "返回文件列表",
+    back: "返回",
+  },
+} as const;
+
 export const UI_ROOT = "app/ui/";
 
 const entries = registry as Record<string, RegistryEntry>;
@@ -27,6 +48,7 @@ for (const glob of [
   import.meta.glob("../ui/skins/*.@(tsx|ts)", { query: "?raw", import: "default" }),
   import.meta.glob("../ui/schemes/*.css", { query: "?raw", import: "default" }),
   import.meta.glob("../ui/schemes/*/index.css", { query: "?raw", import: "default" }),
+  import.meta.glob("../ui/schemes/*/design.md", { query: "?raw", import: "default" }),
 ]) {
   for (const [key, load] of Object.entries(glob)) {
     rawFiles[key.replace("../ui/", UI_ROOT)] = load as () => Promise<string>;
@@ -49,6 +71,7 @@ function skinPath(dir: string, base: string): string {
 
 function langOf(path: string): string {
   if (path.endsWith(".css")) return "css";
+  if (path.endsWith(".md")) return "md";
   return path.endsWith(".tsx") ? "tsx" : "ts";
 }
 
@@ -107,17 +130,17 @@ export function FileSource({ paths, className }: FileSourceProps) {
   const code = useRawCode(active);
 
   const groups = [
-    { label: zh ? "无样式骨架" : "Headless", files: paths.filter((p) => p.includes("/components/") || p.includes("/utils/")) },
-    { label: zh ? "皮肤" : "Skin", files: paths.filter((p) => p.includes("/skins/")) },
-    { label: zh ? "样式入口" : "Stylesheet", files: paths.filter((p) => p.endsWith(".css")) },
+    { label: LABELS[zh ? "zh" : "en"].headless, files: paths.filter((p) => p.includes("/components/") || p.includes("/utils/")) },
+    { label: LABELS[zh ? "zh" : "en"].skin, files: paths.filter((p) => p.includes("/skins/")) },
+    { label: LABELS[zh ? "zh" : "en"].stylesheet, files: paths.filter((p) => p.endsWith(".css")) },
   ].filter((group) => group.files.length > 0);
 
-  const hint = zh ? "加载中…" : "Loading…";
+  const hint = LABELS[zh ? "zh" : "en"].loading;
 
   if (paths.length === 0) {
     return (
       <div className={cn("not-typography p-4 text-sm text-foreground", className)}>
-        {zh ? "没有可展示的源码" : "No source to show"}
+        {LABELS[zh ? "zh" : "en"].noSource}
       </div>
     );
   }
@@ -172,10 +195,10 @@ export function FileSource({ paths, className }: FileSourceProps) {
           icon={<ChevronLeft className="size-4" aria-hidden />}
           data-variant="text"
           onClick={() => setPreviewing(false)}
-          aria-label={zh ? "返回文件列表" : "Back to file list"}
+          aria-label={LABELS[zh ? "zh" : "en"].backToFileList}
           className="shrink-0 gap-1 px-2 text-xs"
         >
-          {zh ? "返回" : "Back"}
+          {LABELS[zh ? "zh" : "en"].back}
         </Button>
       </div>
       <div className="min-h-0 min-w-0 flex-1 overflow-hidden p-3">
@@ -203,7 +226,7 @@ export function CodeSource({ path, className }: CodeSourceProps) {
   if (!path) {
     return (
       <div className={cn("not-typography p-4 text-sm text-foreground", className)}>
-        {zh ? "没有可展示的源码" : "No source to show"}
+        {LABELS[zh ? "zh" : "en"].noSource}
       </div>
     );
   }
@@ -220,7 +243,7 @@ export function CodeSource({ path, className }: CodeSourceProps) {
         {code ? (
           <CodeStage lang={langOf(path)} code={code} className="h-full! aspect-auto!" />
         ) : (
-          <div className="p-4 text-sm text-foreground">{zh ? "加载中…" : "Loading…"}</div>
+          <div className="p-4 text-sm text-foreground">{LABELS[zh ? "zh" : "en"].loading}</div>
         )}
       </div>
     </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { AnimatedContent, Button, Card } from "@/ui/skins";
+import { AnimatedContent, Button } from "@/ui/skins";
 
 const PANELS = [
   { title: "Draft", body: "Collect the raw notes and outline the structure." },
@@ -14,14 +14,14 @@ export default function Demo() {
   const panel = PANELS[step];
   return (
     <div className="flex flex-col items-center gap-2">
-      <Card className="h-36">
+      <div className="card bg-card text-card-foreground h-36 flex flex-col gap-4 p-6">
         <AnimatedContent direction="up" distance={20}>
           <div key={panel.title} className="flex flex-col gap-2">
             <h3 className="text-sm font-medium">{panel.title}</h3>
             <p className="text-sm text-foreground">{panel.body}</p>
           </div>
         </AnimatedContent>
-      </Card>
+      </div>
       <Button data-variant="outline" onClick={() => setStep((step + 1) % PANELS.length)}>
         Next step
       </Button>

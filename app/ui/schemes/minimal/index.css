@@ -20,14 +20,14 @@
   --fill-warning: none;
   --fill-warning-hover: none;
   --swipe-action-w: 4rem;
-  --background: oklch(97% 0 none);
+  --background: oklch(98.5% 0 none);
   --foreground: oklch(14.5% 0 none);
-  --muted: oklch(92.2% 0 none);
-  --muted-foreground: oklch(26.9% 0 none);
+  --muted: oklch(97% 0 none);
+  --muted-foreground: oklch(14.5% 0 none);
   --disabled: oklch(87% 0 none); /* 禁用档固定中性灰 300 档，与悬停档 400 档错开一阶 */
   --disabled-foreground: oklch(43.9% 0 none);
   --accent: oklch(87% 0 none);
-  --accent-foreground: oklch(26.9% 0 none);
+  --accent-foreground: oklch(14.5% 0 none);
   --border: color-mix(in oklab, var(--accent) 50%, transparent);
 
   /* shadcn-aligned alias slots (schemes.md target state 2026-12-04 rule 2) */
@@ -41,9 +41,9 @@
      strong variant — the solid lane (bg-primary + text-primary-foreground)
      and the brand text / marker / stroke colour; the foreground pairs with
      the strong block. */
-  --primary: oklch(14.5% 0 none);
+  --primary: oklch(20.5% 0 none);
   --primary-foreground: oklch(98.5% 0 none);
-  --primary-hover: oklch(37.1% 0 0);
+  --primary-hover: oklch(42.5% 0 none);
   --ring: color-mix(in oklab, var(--primary) 50%, transparent);
   --focus-outline: 1px solid var(--primary);
   --focus-offset: 2px;
@@ -86,17 +86,24 @@
   --text-info-independent: var(--info-foreground);
   --text-success-independent: var(--success-foreground);
   --text-warning-independent: var(--warning-foreground);
-  --elevation-faint: 0 1px 2px 0 oklch(0% 0 0 / 4%);
+  /* Elevation 出厂答引擎纯墨版（用户定 2026-12-11）：色源唯一 --shadow-ink
+     （日/夜同墨 slate-900），夜档浓度 ×5 由 .dark 重答。本文件是出厂令牌的
+     唯一权威（用户定 2026-12-11 单一权威律）：引擎出厂快照、默认夜档、boot
+     脚本与外观面板色板全部由 scripts/sync-factory-snapshot.mjs 从本文件
+     生成，同步测试锁定派生律输出与静态 CSS 逐槽一致。阴影系列读下方标记。 */
+  /* litefy-shadow-series: soft */
+  --shadow-ink: oklch(20.8% 0.042 265.755);
+  --elevation-faint: 0 1px 2px 0 color-mix(in oklab, var(--shadow-ink) 5%, transparent);
   --elevation-subtle:
-    0 1px 4px 0 oklch(0% 0 0 / 5%), 0 2px 6px -2px oklch(0% 0 0 / 4%),
-    0 4px 12px -3px color-mix(in oklab, var(--primary) 8%, transparent);
+    0 2px 6px -1px color-mix(in oklab, var(--shadow-ink) 6%, transparent),
+    0 1px 2px 0 color-mix(in oklab, var(--shadow-ink) 4%, transparent);
   --elevation-base:
-    0 2px 6px -1px oklch(0% 0 0 / 6%), 0 4px 10px -2px oklch(0% 0 0 / 6%),
-    0 8px 20px -4px color-mix(in oklab, var(--primary) 14%, transparent);
+    0 4px 12px -2px color-mix(in oklab, var(--shadow-ink) 8%, transparent),
+    0 1px 3px 0 color-mix(in oklab, var(--shadow-ink) 6%, transparent);
   --elevation-elevated:
-    0 4px 12px -2px oklch(0% 0 0 / 10%), 0 8px 20px -4px oklch(0% 0 0 / 10%),
-    0 12px 24px -6px color-mix(in oklab, var(--primary) 20%, transparent);
-  --elevation-pressed: inset 0 2px 6px 0 var(--accent);
+    0 8px 30px -4px color-mix(in oklab, var(--shadow-ink) 10%, transparent),
+    0 2px 6px -1px color-mix(in oklab, var(--shadow-ink) 6%, transparent);
+  --elevation-pressed: inset 0 2px 4px 0 color-mix(in oklab, var(--shadow-ink) 10%, transparent);
 
   --pad-block: 3rem;
   --duration-sm: 150ms;
@@ -127,22 +134,22 @@
 
 .dark {
   color-scheme: dark;
-  --background: oklch(26.9% 0 none);
-  --foreground: oklch(97% 0 0);
-  --muted: oklch(20.5% 0 none);
-  --muted-foreground: oklch(92.2% 0 none);
+  --background: oklch(37.2% 0.044 257.287);
+  --foreground: oklch(98.5% 0 none);
+  --muted: oklch(44.6% 0.043 257.281);
+  --muted-foreground: oklch(98.5% 0 none);
   --disabled: oklch(26.9% 0 none); /* 禁用档固定中性灰 800 档 */
   --disabled-foreground: oklch(70.8% 0 none);
-  --accent: oklch(37.1% 0 none);
-  --accent-foreground: oklch(87% 0 none);
+  --accent: oklch(92.9% 0.013 255.508);
+  --accent-foreground: oklch(14.5% 0 none);
   --border: color-mix(in oklab, var(--accent) 50%, transparent);
 
   /* Night inverts the strong block (paper block + deep ink) and answers the
      fill lane with a dark chip so bright text-primary stays readable;
      stroke roles read the strong block. */
-  --primary: oklch(98.5% 0 none);
+  --primary: oklch(92.9% 0.013 255.508);
   --primary-foreground: oklch(14.5% 0 none);
-  --primary-hover: oklch(87% 0 0);
+  --primary-hover: oklch(70.9% 0.013 255.508);
   --ring: color-mix(in oklab, var(--primary) 50%, transparent);
   --focus-outline: 1px solid var(--primary);
   --focus-glow: 0 0 0 3px color-mix(in oklab, var(--primary) 50%, transparent);
@@ -155,17 +162,19 @@
   --text-info-independent: var(--info-hover);
   --text-success-independent: var(--success-hover);
   --text-warning-independent: var(--warning-hover);
-  --elevation-faint: inset 0 1px 0 0 oklch(100% 0 0 / 5%), 0 1px 2px 0 oklch(0% 0 0 / 45%);
+  /* 夜档答引擎 soft 系列浓度 ×5（锦 ≤75%）：影子恒墨色不反相，墨源同
+     --shadow-ink（日/夜同墨，不覆盖日档值）。 */
+  --elevation-faint: 0 1px 2px 0 color-mix(in oklab, var(--shadow-ink) 25%, transparent);
   --elevation-subtle:
-    0 0 0 1px oklch(100% 0 0 / 7%), inset 0 1px 0 0 oklch(100% 0 0 / 7%),
-    0 1px 4px 0 oklch(0% 0 0 / 45%), 0 2px 6px -2px oklch(0% 0 0 / 40%);
+    0 2px 6px -1px color-mix(in oklab, var(--shadow-ink) 30%, transparent),
+    0 1px 2px 0 color-mix(in oklab, var(--shadow-ink) 20%, transparent);
   --elevation-base:
-    0 0 0 1px oklch(100% 0 0 / 9%), inset 0 1px 0 0 oklch(100% 0 0 / 9%),
-    0 2px 6px -1px oklch(0% 0 0 / 50%), 0 4px 10px -2px oklch(0% 0 0 / 45%);
+    0 4px 12px -2px color-mix(in oklab, var(--shadow-ink) 40%, transparent),
+    0 1px 3px 0 color-mix(in oklab, var(--shadow-ink) 30%, transparent);
   --elevation-elevated:
-    0 0 0 1px oklch(100% 0 0 / 14%), inset 0 1px 0 0 oklch(100% 0 0 / 11%),
-    0 4px 12px -2px oklch(0% 0 0 / 60%), 0 8px 20px -4px oklch(0% 0 0 / 65%);
-  --elevation-pressed: inset 0 1px 0 0 oklch(100% 0 0 / 9%), inset 0 -2px 6px 0 oklch(0% 0 0 / 45%);
+    0 8px 30px -4px color-mix(in oklab, var(--shadow-ink) 50%, transparent),
+    0 2px 6px -1px color-mix(in oklab, var(--shadow-ink) 30%, transparent);
+  --elevation-pressed: inset 0 2px 4px 0 color-mix(in oklab, var(--shadow-ink) 50%, transparent);
 }
 
 /* Brand tiers answer the strong pair: each hue answers the strong block
@@ -647,14 +656,13 @@
   --shadow-elevated: var(--elevation-elevated);
   --shadow-hint: var(--elevation-elevated);
   --radius-*: initial;
-  --radius-xs: 0.25rem;
+  --radius-xs: 10px;
   --radius-check: min(var(--radius-xs), var(--spacing));
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
+  --radius-sm: 14px;
+  --radius-md: 18px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
   --radius-pill: 9999px;
-  --radius-disc: var(--radius-pill);
   --font-sans: "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",

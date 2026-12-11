@@ -1,0 +1,59 @@
+---
+title: NativeSelect
+description: A native select for single-value picking — the trigger shell matches Select while the popup is rendered by the UA, fitting tool-type scenes such as filter panels
+---
+
+## Installation
+
+<Installation name="native-select" />
+
+## Usage
+
+`options` accepts flat and grouped shapes; the trigger displays the selected item. The popup is a native dropdown and follows the scheme's `color-scheme` in light/dark.
+
+<ComponentPreview
+  name="native-select-basic"
+/>
+
+### Compact
+
+`size="compact"` uses the same 28px square tier as Select; prefer this part in filter panels, dense toolbars and similar scenes, and use [Select](/en/docs/component/select) for forms and branded panels.
+
+<ComponentPreview name="native-select-compact" />
+
+### Label
+
+`label` renders at the start of the trigger and notches into the top border as small text when a value is selected or on focus; with no selected value it falls back into the value band as the empty-state text.
+
+### Disabled
+
+`disabled` disables natively, and per-option `disabled` passes through natively as well.
+
+## API Reference
+
+### NativeSelect
+
+A native `<select>` with a skinned trigger shell: the popup is left to the UA, and keyboard and accessibility come from the browser.
+
+| Property         | Type                                     | Description                                                                 |
+| ---------------- | ---------------------------------------- | ---------------------------------------------------------------------------- |
+| `options`        | `(SelectOption \| SelectOptionGroup)[]`  | Array of options or option groups to display; groups map to `optgroup`       |
+| `size`           | `"regular" \| "compact"`                 | Size tier: regular is the 44px rounded tier (default), compact is the 28px square tier, same as Select |
+| `value`          | `string`                                 | Controlled selected value                                                    |
+| `defaultValue`   | `string`                                 | Default selected value in uncontrolled mode, defaults to `""`; shows blank when the value is not among the options |
+| `onValueChange`  | `(value: string) => void`                | Fired when an option is selected                                             |
+| `label`          | `React.ReactNode`                        | Floating label rendered at the start of the trigger; a string `label` also serves as the select's accessible name |
+| `name`           | `string`                                 | Native form submission name — this part does no field assembly and joins native forms directly |
+| `disabled`       | `boolean`                                | Natively disables, defaults to `false`                                       |
+| `className`      | `string`                                 | Custom class name, applied to the select element                             |
+| `style`          | `React.CSSProperties`                    | Inline styles, applied to the select element                                 |
+| `classNames`     | `{ field?; label?; suffix?; chevron? }` — all `string` | Custom class names for the field shell, the floating label, the overlay box wrapping the chevron and the chevron |
+| `...props`       | `React.ComponentProps<"select">`         | Remaining native select props pass through, such as `id`, `required`, `autoFocus` — there is no `onChange` / `size` / `multiple` |
+
+### SelectOption
+
+Reuses the option types of [Select](/en/docs/component/select): `label` / `value` / `disabled` (passed through natively).
+
+## Keyboard Interactions
+
+Provided by the native select: `Space` / `Enter` (Windows) opens the dropdown, arrow keys move, `Esc` collapses, `Home` / `End` jump to the ends; this part adds no JS key handling.

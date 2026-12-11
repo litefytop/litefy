@@ -1,0 +1,66 @@
+---
+title: Bar 柱状图
+description: 零依赖 SVG 柱状/条形图，类目轴，支持分组、堆叠与横向，图例可切换
+---
+
+类目轴上的分组柱状图，图例可切换系列。
+
+## 安装
+
+<Installation name="bar" />
+
+## 用法
+
+<ComponentPreview
+  name="bar-basic"
+/>
+
+### 堆叠
+
+`stacked` 把系列按类目累加，正负值分向零轴两侧。
+
+<ComponentPreview
+  name="bar-stacked"
+/>
+
+### 横向
+
+`orientation="horizontal"` 切换为条形，高度随类目数自动撑开。
+
+<ComponentPreview
+  name="bar-horizontal"
+/>
+
+## API 参考
+
+### Bar
+
+| 属性 | 类型 | 描述 |
+| --- | --- | --- |
+| `categories` | `string[]` | 类目标签，对应每个柱组 |
+| `series` | `BarSeries[]` | 系列：`{ label, values, color? }`，`values` 与 `categories` 对齐 |
+| `orientation` | `"vertical" \| "horizontal"` | 竖向柱或横向条形，默认 `"vertical"` |
+| `stacked` | `boolean` | 同一类目的系列累加为一根堆叠柱，默认 false |
+| `height` | `number` | svg 视口高（宽固定 640，随容器等比缩放），默认 240；横向时默认按类目数撑高 |
+| `valueFormatter` | `(value: number) => string` | 悬停读数的数值格式化，默认 `toLocaleString` |
+| `showLegend` | `boolean` | 是否渲染图例，默认 true |
+| `ariaLabel` | `string` | 图表无障碍名；省略时 svg 标记为 `role="presentation"` |
+| `className` | `string` | 追加到根元素的类名；默认 `w-full min-w-0` |
+| `classNames` | `BarClassNames` | 槽位覆盖：`root` / `svg` / `grid` / `axis` / `label` / `bar` / `readout` / `legend` |
+| `styles` | `BarStyles` | 与 `classNames` 对应的内联样式 |
+
+## 键盘交互
+
+| 按键 | 描述 |
+| --- | --- |
+| `Enter` / `Space` | 图例项上按下——切换该系列的可见性 |
+
+柱与读数仅跟随指针悬停——没有键盘等价操作。
+
+## 数据属性
+
+| 属性 | 描述 |
+| --- | --- |
+| `[data-hovered]` | 位于命中类目的柱上 |
+| `[data-dimmed]` | 位于非命中类目或非命中系列的柱上 |
+| `[data-hidden]` | 位于图例项按钮上——该系列被切换为隐藏时存在 |

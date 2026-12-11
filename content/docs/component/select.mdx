@@ -21,6 +21,12 @@ description: A select built on the native popover API and a listbox panel — su
 
 <ComponentPreview name="select-field" />
 
+### Compact
+
+`size="compact"` uses the 28px square-tier: the trigger switches to the `border-hair` + `bg-background` + `shadow-frame` dress, option rows and the panel shrink to 28px in step, and the panel drops its radius and radius-compensation padding; the panel width no longer locks to the trigger — it stays at least as wide as the trigger and adapts to its content, fitting compact layouts such as filter panels.
+
+<ComponentPreview name="select-compact" />
+
 ### Disabled
 
 `disabled` natively disables the trigger, and a controlled `open` is forcibly closed as well; opening, selection and keyboard handling are blocked by JavaScript.
@@ -44,6 +50,7 @@ Writing `tabIndex={-1}` on the trigger takes it out of tab order while its own l
 | Prop               | Type                                                                    | Description                                                                                                                                                                                                                                                                                                                                                              |
 | ------------------ | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `options`          | `(SelectOption \| SelectOptionGroup)[]`                                 | Array of options or option groups to display                                                                                                                                                                                                                                                                                                                             |
+| `size`             | `"regular" \| "compact"`                                                | Size tier: regular is the 44px rounded tier (default), compact is the 28px square tier (`border-hair` + `bg-background` + `shadow-frame`, panel without radius compensation)                                                                                                                                                                                                                                                              |
 | `value`            | `string`                                                                | Controlled selected value                                                                                                                                                                                                                                                                                                                                                |
 | `defaultValue`     | `string`                                                                | Default selected value for uncontrolled state, defaults to `""`                                                                                                                                                                                                                                                                                                          |
 | `onValueChange`    | `(value: string) => void`                                               | Fired when an option is selected                                                                                                                                                                                                                                                                                                                                         |
@@ -69,6 +76,7 @@ Writing `tabIndex={-1}` on the trigger takes it out of tab order while its own l
 | ------- | -------- | -------------------------------- |
 | `label` | `string` | Display text for the option      |
 | `value` | `string` | Value associated with the option |
+| `disabled` | `boolean` | Disables the option — not clickable, keyboard commit blocked, defaults to `false` |
 
 ### SelectOptionGroup
 
@@ -94,4 +102,4 @@ Writing `tabIndex={-1}` on the trigger takes it out of tab order while its own l
 | `[data-open]` | On the trigger and the chevron — present while the panel is open |
 | `[data-highlighted]` | On the option under the keyboard highlight |
 | `[data-selected]` | On the currently selected option |
-| `[data-disabled]` | On every option — present when the whole select is disabled |
+| `[data-disabled]` | On disabled options — present when the whole select is disabled or the option itself has `disabled` |

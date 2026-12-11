@@ -15,6 +15,12 @@ A basic radio in standalone and group modes — unchecked shows a hollow ring, c
   name="radio-basic"
 />
 
+### Compact
+
+`size="compact"` uses the native radio default look (brand color on `accent-primary`) with 28px rows; the group and the standalone radio take it the same way.
+
+<ComponentPreview name="radio-compact" />
+
 ### Disabled
 
 Group-level `disabled` and each option's `disabled` are configured independently; the radio is disabled when either is true.
@@ -33,6 +39,7 @@ Ready-to-use finished components.
 
 | Prop              | Type                             | Description                                                                                         |
 | ----------------- | -------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `size`            | `"regular" \| "compact"`         | Size tier: regular is the 16px ring with a 44px hit row, compact uses the native radio look with 28px rows, defaults to `regular` |
 | `children`        | `React.ReactNode`                | The radio's label content                                                                           |
 | `checked`         | `boolean`                        | Controlled checked state, defaults to `false`                                                       |
 | `defaultChecked`  | `boolean`                        | Default checked state in uncontrolled mode, defaults to `false`                                     |
@@ -61,7 +68,7 @@ Ready-to-use finished components.
 
 #### RadioRoot
 
-The bare radio input — the skin of the loaded scheme hides it (via the utility classes in `classNames.input`), and the indicator reads its checked state through `:has(:checked)`.
+The bare radio input — the regular-tier skin hides it (via the utility classes in `classNames.input`), and the indicator reads its checked state through `:has(:checked)`; the compact-tier skin no longer hides it and presents it natively.
 
 #### RadioIndicator
 
@@ -78,6 +85,7 @@ The label wrapper (clicking it toggles the selection).
 | Prop            | Type                                   | Description                                                                     |
 | --------------- | -------------------------------------- | ------------------------------------------------------------------------------- |
 | `options`       | `RadioOptionConfig[]`                  | The options data array                                                          |
+| `size`          | `"regular" \| "compact"`               | Size tier: regular is the 16px ring with a 44px hit row, compact uses the native radio look with 28px rows, for compact layouts such as table filter panels, defaults to `regular` |
 | `value`         | `string`                               | Controlled selected value                                                       |
 | `defaultValue`  | `string`                               | Default selected value in uncontrolled mode                                     |
 | `onValueChange` | `(value: string) => void`              | Called when the selected value changes                                          |

@@ -5,10 +5,18 @@ type Oklch = {
     c: number;
     h: number;
 };
+interface ProbedColor {
+    raw: string;
+    oklch: Oklch;
+}
 const PRIMARY_VAR = "--primary";
+const BACKGROUND_VAR = "--background";
 const COLOR_COUNT = 8;
 const ACHROMATIC_HUE = 250;
 const GOLDEN_ANGLE = 137.508;
+const FAMILY_SPAN = 0.34;
+const FAMILY_L_MIN = 0.15;
+const FAMILY_L_MAX = 0.95;
 const TAILWIND = [
     "oklch(70.4% 0.191 22.216)",
     "oklch(79.2% 0.209 151.711)",
@@ -22,10 +30,13 @@ const TAILWIND = [
 export type ChartPaletteMode = "fixed" | "mono";
 export interface ChartPaletteOptions {
     mode?: ChartPaletteMode;
+    defaultMode?: ChartPaletteMode;
     count?: number;
     probeParentRef?: RefObject<HTMLElement | null>;
 }
 const BLACK: Oklch = { l: 0, c: 0, h: 0 };
+const BLACK_PROBE: ProbedColor = { raw: "#000000", oklch: BLACK };
+const PAPER_PROBE: ProbedColor = { raw: "oklch(100% 0 none)", oklch: { l: 1, c: 0, h: 0 } };
 function srgbToOklch(r: number, g: number, b: number): Oklch {
     const lin = (v: number) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
     const R = lin(r);
@@ -129,34 +140,20 @@ function parseHex(value: string): Oklch | null {
 function parseColor(value: string): Oklch | null {
     return parseOklch(value) ?? parseRgb(value) ?? parseSrgbColor(value) ?? parseHex(value);
 }
-function readVarColor(name: string, parent?: HTMLElement | null): Oklch {
+function readVarColor(name: string, parent?: HTMLElement | null, fallback: ProbedColor = BLACK_PROBE): ProbedColor {
     if (typeof document === "undefined")
-        return BLACK;
+        return fallback;
     const probe = document.createElement("span");
     probe.style.display = "none";
-    probe.style.color = `var(${name}, #000)`;
+    probe.style.color = `var(${name}, ${fallback.raw})`;
     (parent ?? document.body).append(probe);
     const computed = getComputedStyle(probe).color;
     probe.remove();
-    return parseColor(computed.replaceAll(/\bnone\b/gu, "0")) ?? BLACK;
+    const normalized = computed.replaceAll(/\bnone\b/gu, "0");
+    const parsed = parseColor(normalized);
+    return parsed ? { raw: normalized, oklch: parsed } : fallback;
 }
-function buildPalette(primary: Oklch, mode: ChartPaletteMode, count: number): string[] {
-    if (mode === "mono") {
-        const hueBase = primary.c > 1e-4 ? primary.h : ACHROMATIC_HUE;
-        const chroma = Math.min(Math.max(primary.c, 0.14), 0.28);
-        const baseL = primary.c > 1e-4 ? Math.min(Math.max(primary.l, 0.4), 0.7) : 0.55;
-        const lightnessCandidates = [baseL, baseL - 0.15, baseL + 0.15, 0.25, 0.85, 0.15, 0.95];
-        const c0 = primary.c > 1e-4 ? chroma : 0;
-        const colors: string[] = [];
-        for (const chromaScale of [1, 0.5]) {
-            for (const l of lightnessCandidates) {
-                if (colors.length >= count)
-                    break;
-                colors.push(toOklch(clampChroma({ l, c: c0 * chromaScale, h: hueBase })));
-            }
-        }
-        return colors;
-    }
+function buildFixed(primary: Oklch, count: number): string[] {
     const colors = TAILWIND.slice(0, count);
     const hueBase = primary.c > 1e-4 ? primary.h : ACHROMATIC_HUE;
     const chroma = Math.min(Math.max(primary.c, 0.14), 0.28);
@@ -169,63 +166,78 @@ function buildPalette(primary: Oklch, mode: ChartPaletteMode, count: number): st
     }
     return colors;
 }
+function buildFamilyRamp(primary: ProbedColor, background: Oklch, count: number): string[] {
+    const base = primary.oklch;
+    const hue = base.c > 1e-4 ? base.h : ACHROMATIC_HUE;
+    const direction = background.l > 0.5 ? 1 : -1;
+    const towardBackground = base.l + direction * FAMILY_SPAN;
+    const weakL = towardBackground > FAMILY_L_MAX || towardBackground < FAMILY_L_MIN
+        ? base.l - direction * FAMILY_SPAN
+        : towardBackground;
+    const colors: string[] = [];
+    for (let i = 0; i < count; i++) {
+        const t = count === 1 ? 1 : i / (count - 1);
+        if (t === 1) {
+            colors.push(primary.raw);
+            continue;
+        }
+        const l = weakL + (base.l - weakL) * t;
+        colors.push(toOklch(clampChroma({
+            l: Math.min(FAMILY_L_MAX, Math.max(FAMILY_L_MIN, l)),
+            c: base.c * (0.35 + 0.65 * t),
+            h: hue,
+        })));
+    }
+    return colors;
+}
 function computePalette(mode: ChartPaletteMode, count: number, parent?: HTMLElement | null): string[] {
     const primary = readVarColor(PRIMARY_VAR, parent);
-    return buildPalette(primary, mode, count);
+    if (mode === "mono")
+        return buildFamilyRamp(primary, readVarColor(BACKGROUND_VAR, parent, PAPER_PROBE).oklch, count);
+    return buildFixed(primary.oklch, count);
 }
 function sameColors(a: string[], b: string[]): boolean {
     return a.length === b.length && a.every((color, i) => color === b[i]);
 }
-function readPaletteMode(parent?: HTMLElement | null): ChartPaletteMode {
+function readPaletteMode(parent?: HTMLElement | null): ChartPaletteMode | null {
     if (!parent || typeof getComputedStyle !== "function")
-        return "fixed";
-    return getComputedStyle(parent).getPropertyValue("--chart-palette-mode").trim() === "mono" ? "mono" : "fixed";
+        return null;
+    const value = getComputedStyle(parent).getPropertyValue("--chart-palette-mode").trim();
+    return value === "fixed" || value === "mono" ? value : null;
+}
+function resolveMode(explicit: ChartPaletteMode | null, count: number, defaultMode: ChartPaletteMode | undefined): ChartPaletteMode {
+    return explicit ?? (count === 1 ? "mono" : defaultMode ?? "fixed");
 }
 export function useChartPalette(options?: ChartPaletteOptions): string[] {
     const mode = options?.mode;
+    const defaultMode = options?.defaultMode;
     const count = Math.max(1, options?.count ?? COLOR_COUNT);
     const probeParentRef = options?.probeParentRef;
-    const [palette, setPalette] = useState<string[]>(() => buildPalette(BLACK, mode ?? "fixed", count));
+    const [palette, setPalette] = useState<string[]>(() => buildFixed(BLACK, count));
     useEffect(() => {
-        const resolved = mode ?? readPaletteMode(probeParentRef?.current ?? null);
-        const next = computePalette(resolved, count, probeParentRef?.current ?? null);
-        setPalette((prev) => (sameColors(prev, next) ? prev : next));
-        const observer = new MutationObserver(() => {
-            const recomputed = computePalette(resolved, count, probeParentRef?.current ?? null);
-            setPalette((prev) => (sameColors(prev, recomputed) ? prev : recomputed));
-        });
+        const apply = () => {
+            const parent = probeParentRef?.current ?? null;
+            const next = computePalette(resolveMode(mode ?? readPaletteMode(parent), count, defaultMode), count, parent);
+            setPalette((prev) => (sameColors(prev, next) ? prev : next));
+        };
+        apply();
+        const observer = new MutationObserver(apply);
         observer.observe(document.documentElement, {
             attributes: true,
             attributeFilter: ["class", "style"],
         });
         return () => observer.disconnect();
-    }, [mode, count, probeParentRef]);
+    }, [mode, defaultMode, count, probeParentRef]);
     return palette;
 }
-function buildSameFamilyShades(count: number, primary: Oklch): string[] {
-    const hue = primary.c > 1e-4 ? primary.h : ACHROMATIC_HUE;
-    const chroma = Math.min(Math.max(primary.c, 0.12), 0.24);
-    const paleL = 0.72;
-    const strongL = 0.55;
-    const paleC = chroma * 0.55;
-    const strongC = chroma;
-    const shades: string[] = [];
-    for (let i = 0; i < count; i++) {
-        const t = count === 1 ? 1 : i / (count - 1);
-        const l = paleL + (strongL - paleL) * t;
-        const c = paleC + (strongC - paleC) * t;
-        shades.push(toOklch(clampChroma({ l, c, h: hue })));
-    }
-    return shades;
-}
 export function useSameFamilyShades(count: number): string[] {
-    const [shades, setShades] = useState<string[]>(() => buildSameFamilyShades(count, BLACK));
+    const [shades, setShades] = useState<string[]>(() => buildFamilyRamp(BLACK_PROBE, PAPER_PROBE.oklch, count));
     const shadesRef = useRef(shades);
     useEffect(() => {
         shadesRef.current = shades;
     });
     useEffect(() => {
-        const resolve = () => buildSameFamilyShades(count, readVarColor(PRIMARY_VAR));
+        const resolve = () => buildFamilyRamp(readVarColor(PRIMARY_VAR), readVarColor(BACKGROUND_VAR, undefined, PAPER_PROBE).oklch, count);
         const next = resolve();
         if (!sameColors(shadesRef.current, next)) {
             shadesRef.current = next;

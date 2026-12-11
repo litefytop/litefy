@@ -1,7 +1,7 @@
 # 路由
 
 1. `content/docs/**/_meta.ts`——文档结构（导航即目录），查结构直接读 _meta.ts
-2. [./doc-format.md](./doc-format.md)——写/改正文前读：文档书写格式
+2. 文档正文（mdx）归 docs-writing 技能：模板见 docs-writing 技能 `references/doc-format.md`
 3. [./demo-format.md](./demo-format.md)——写/改 demo 前读：demo 格式
 4. [./i18n-gate.md](./i18n-gate.md)——修改文档正文、补译双语、发布前检查时读
 

@@ -1,0 +1,30 @@
+---
+title: Paper
+description: Pure style classes for a print sheet at real paper sizes — always white with black text on screen and in print; put `paper-a4` on a native element and compose the content yourself.
+---
+
+## Usage
+
+Pure style classes for a real paper sheet, written on native elements — `paper-a4` gives one A4 sheet: physical size, always white with black ink, screen shadow dropped in print. Prose typography comes from the [typography classes](/en/docs/utility/typography).
+
+<ComponentPreview
+  name="paper-basic"
+/>
+
+A paper is a closed set of physical boxes: to print on another paper, switch the class — never narrow a sheet with `w-full`. `min-height` lets the content grow, and the browser never breaks the page by itself, so give each page its own element and hang `break-after: page` on all but the last. Declare the paper itself at the app layer with `@page { size: A4; margin: 0 }`; drop `size` when the user may pick the paper, and keep the print dialog at 100% scale or a half-sheet slip gets blown up to fill the page.
+
+## Class reference
+
+| Class | Paper |
+| --- | --- |
+| `paper-a4` | A4 portrait — 210mm × 297mm |
+| `paper-a4-landscape` | A4 landscape — 297mm × 210mm |
+| `paper-a5` | A5 portrait — 148mm × 210mm |
+| `paper-a5-landscape` | A5 landscape — 210mm × 148mm |
+| `paper` | The sheet look and padding alone — no size, for custom boxes |
+
+No size suffix means portrait, the same reading as `@page { size: A4 }`. The classes ship with the scheme style layer, nothing to install; `paper` merges through `cn`, so two sizes never survive together.
+
+## Keyboard interactions
+
+`paper` is not a control and handles no keys — anything focusable inside belongs to the content.

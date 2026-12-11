@@ -1,6 +1,7 @@
 import { MultiCombobox as MultiComboboxHeadless } from "../components/multi-combobox";
 import type { MultiComboboxProps } from "../components/multi-combobox";
 import { cn, mergeSlots } from "../utils/cn";
+import { hintFooterClasses, hintKeyClasses, hintRowClasses } from "./hint";
 
 export type { MultiComboboxProps } from "@/ui";
 
@@ -27,6 +28,9 @@ export const multiComboboxClassNames = {
     "motion-frame flex h-7 shrink-0 cursor-pointer items-center px-2 text-sm text-foreground hover:bg-accent hover:text-accent-foreground " +
     "data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground",
   empty: "px-2 py-1.5 text-sm text-muted-foreground",
+  footer: hintFooterClasses,
+  hint: hintRowClasses,
+  hintKey: hintKeyClasses,
 };
 
 export function MultiCombobox({ className, classNames, ...props }: MultiComboboxProps) {

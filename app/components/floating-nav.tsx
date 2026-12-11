@@ -55,7 +55,7 @@ export function FloatingNav({ tree }: { tree: Root }) {
   const navigate = useNavigate();
 
   const current = stripSchemePrefix(pathname);
-  const t = current.startsWith("/zh") ? labels.zh : labels.en;
+  const t = labels[current.startsWith("/zh") ? "zh" : "en"];
   const url = current.replace(/\/$/u, "") || "/";
   const { previous, next } = useMemo(() => findNeighbour(tree, url), [tree, url]);
 

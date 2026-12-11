@@ -1,5 +1,0 @@
-# Card 皮肤（app/ui/skins/card.tsx）
-
-1. Card（静态卡）：根默认 `w-full min-w-0 max-w-[24rem]`，`size` 按场景定档——`sm` 20rem 商品图卡 / `md` 24rem 登录表单卡（默认）/ `lg` 28rem 表单设置卡 / `xl` 32rem 大内容面板；`className` 可覆盖默认宽度。其余外观为 `rounded-lg` + `bg-background` 内容容器底（底档分派见 `ui/schemes/elevation.md`「两层底色」——卡是「比画布更亮一档」的内容承载件，亮档 `--accent` 独立后必须显式挂才有明度阶，禁回落 `bg-background` / `bg-muted`）+ `border-frame` 描边 + `shadow-block`；边框与阴影是第二道线，不承担主要分离。内层包一件内容包裹层，纵向 gap 与内边距随档走（数字乘道，按恒定的 `--spacing` 基础值计算；用户定 2026-11-28 场景定档与阶梯）：`sm` `gap-3 p-3` / `md` `gap-4 p-6` / `lg` `gap-5 p-6` / `xl` `gap-6 p-8`；`classNames.inner` 经 `cn` 与默认串合并、tailwind-merge 解冲突——消费方只写差异类，不整串替换（合并律同全库槽位约定）。无交互态、无 hover 动效。
-2. CardButton（可点卡）：与 Card 共用尺寸 prop、场景档与同一默认 `md`、同一 `bg-background` 卡底；单件无内层，自身 padding 随档走同 Card 内层阶梯（`sm` p-3 / `md` p-6 / `lg` p-6 / `xl` p-8）；同卡框叠按钮态——单一 outline 外观，无变体；`motion-frame` 过渡束，hover `lift` 抬升 + `shadow-block-hover`，`focus-visible:focus-ring` 焦点环，`active:crush` 压平 + `shadow-frame-active`；`plain` 容器适配退透明底无阴影（含 `bg-background` 一并退掉），hover 才补描边。`data-variant=text` 的退底退边退阴影 + hover 补描边由本皮肤 `cardButtonClasses` 上的 `data-[variant=text]:` 变体直接表达（用户定 2026-12-03，`card-plain` 从共享 utility 回写本皮肤）。
-3. 专属令牌：无。

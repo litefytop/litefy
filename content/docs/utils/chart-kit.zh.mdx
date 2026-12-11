@@ -9,78 +9,27 @@ description: SVG 图表的纯函数数学层 —— 极坐标路径、环形布�
 
 ## 用法
 
-chart-kit 是 SVG 图表组件（Donut、Radar、Sparkline）背后的共享数学层——一组零依赖纯函数，在自绘 SVG、只缺几何计算（路径字符串、角度布局、坐标映射）时使用。
+chart-kit 是 SVG 图表组件（Donut、Radar、Sparkline、Bar、Heatmap）背后的共享数学层——一组零依赖纯函数，在自绘 SVG、只缺几何计算（路径字符串、角度布局、坐标映射）时使用。
 
 ### 环形图
 
-数值数组进、角度段出；把角度段交给 `arcPath`，圆环就画出来了。
-
-```tsx
-import { arcPath, donutLayout } from "@/ui";
-
-const segments = donutLayout([3, 2, 1], -90, 2);
-// segments[0] => { index: 0, start: -88, end: 88, mid: 0, ratio: 0.5 }
-
-<path d={arcPath(100, 100, 62, 96, segments[0].start, segments[0].end)} />;
-```
+从 `@/ui` 导入 `arcPath` 与 `donutLayout`：`const segments = donutLayout([3, 2, 1], -90, 2)`（`segments[0]` 得 `{ index: 0, start: -88, end: 88, mid: 0, ratio: 0.5 }`）；把角度段交给 `arcPath`，圆环就画出来了——`<path d={arcPath(100, 100, 62, 96, segments[0].start, segments[0].end)} />`。
 
 ### 雷达图
 
-同心环与辐条已按原点预计算好；`polygonPoints` 把数据多边形拼成 SVG `points` 字符串。
-
-```tsx
-import { polygonPoints, radarPolygon, radarRings, radarSpokes } from "@/ui";
-
-const rings = radarRings(4, 100, 3).map(polygonPoints);
-const spokes = radarSpokes(4, 100);
-const shape = polygonPoints(radarPolygon([5, 2, 8, 6], 10, 100));
-// shape => "0,-50 20,0 0,80 -60,0"
-```
+从 `@/ui` 导入 `polygonPoints`、`radarPolygon`、`radarRings` 与 `radarSpokes`。同心环与辐条已按原点预计算好：`const rings = radarRings(4, 100, 3).map(polygonPoints)`、`const spokes = radarSpokes(4, 100)`；`polygonPoints` 把数据多边形拼成 SVG `points` 字符串——`const shape = polygonPoints(radarPolygon([5, 2, 8, 6], 10, 100))`，得 `"0,-50 20,0 0,80 -60,0"`。
 
 ### 折线与面积
 
-`scaleLinear` 把数据映射进视口；`linePath` / `areaPath` 把映射后的点变成路径。
-
-```tsx
-import { areaPath, linePath, scaleLinear } from "@/ui";
-
-const y = scaleLinear([0, 100], [29, 3]);
-// y(10) => 26.4, y(50) => 16
-
-const points = [
-  { x: 0, y: y(10) },
-  { x: 50, y: y(50) },
-];
-
-<path d={linePath(points, true)} />;
-<path d={areaPath(points, 30)} />;
-```
+从 `@/ui` 导入 `areaPath`、`linePath` 与 `scaleLinear`。`scaleLinear` 把数据映射进视口——`const y = scaleLinear([0, 100], [29, 3])`（`y(10)` 得 `26.4`，`y(50)` 得 `16`）；`linePath` / `areaPath` 把映射后的点变成路径——`const points = [{ x: 0, y: y(10) }, { x: 50, y: y(50) }]`，渲染 `<path d={linePath(points, true)} />` 与 `<path d={areaPath(points, 30)} />`。
 
 ### 坐标轴刻度
 
-两个辅助函数都能给出人类可读的刻度；`niceTimeTicks` 还会返回格式化函数，按跨度自动标注时钟、日、月或年。
-
-```ts
-import { niceTicks, niceTimeTicks } from "@/ui";
-
-niceTicks(0, 100); // => [0, 50, 100]
-
-const { ticks, format } = niceTimeTicks(dayStart, dayStart + 7200);
-// format(ticks[0]) => "09:00" —— 一天以内用时钟标注，
-// 跨天用 "12/3"，跨月用 "2026/12"
-```
+从 `@/ui` 导入 `niceTicks` 与 `niceTimeTicks`，两个辅助函数都能给出人类可读的刻度：`niceTicks(0, 100)` 得 `[0, 50, 100]`；`const { ticks, format } = niceTimeTicks(dayStart, dayStart + 7200)`，`format(ticks[0])` 得 `"09:00"`——`niceTimeTicks` 还会返回格式化函数，按跨度自动标注时钟、日、月或年（跨天用 `"12/3"`，跨月用 `"2026/12"`）。
 
 ### 缩放窗口
 
-用于平移/缩放图表：先用 `dataWindow` 定位可见切片，求出它的 y 轴定义域，再只为该切片重建点集。
-
-```tsx
-import { computeYDomain, dataWindow, scaleLinear, seriesPoints } from "@/ui";
-
-const { i0, i1 } = dataWindow(xs, viewMin, viewMax); // { i0: 1, i1: 4 }
-const [yMin, yMax] = computeYDomain(series, i0, i1); // => [1, 9]
-const points = seriesPoints(series[0], xs, i0, i1, toX, toY);
-```
+用于平移/缩放图表，从 `@/ui` 导入 `computeYDomain`、`dataWindow`、`scaleLinear` 与 `seriesPoints`：先用 `const { i0, i1 } = dataWindow(xs, viewMin, viewMax)` 定位可见切片（得 `{ i0: 1, i1: 4 }`），`const [yMin, yMax] = computeYDomain(series, i0, i1)` 求出它的 y 轴定义域（得 `[1, 9]`），再只为该切片重建点集——`const points = seriesPoints(series[0], xs, i0, i1, toX, toY)`。
 
 ## API 参考
 
@@ -99,6 +48,7 @@ const points = seriesPoints(series[0], xs, i0, i1, toX, toY);
 | 名称 | 签名 | 描述 |
 | ---- | ---- | ---- |
 | `scaleLinear` | `(domain: [number, number], range: [number, number]): (value: number) => number` | 把值从定义域映射到值域；定义域两端相等时，一切值映射到值域中点。 |
+| `bandScale` | `(count: number, start: number, end: number, padding?: number): BandScale` | 把一段像素区间按 `count` 个类目切为等宽带，返回步长 `step`、带宽 `band` 与按类目取中心点的 `at`；`padding`（默认 `0.2`）是带宽相对步长的留白比例，`count` 为 0 时按 1 计。 |
 | `polygonPoints` | `(points: ChartPoint[]): string` | 把点集拼接为 `<polygon>` 使用的 SVG `points` 属性字符串。 |
 
 ### 雷达图
@@ -145,5 +95,6 @@ const points = seriesPoints(series[0], xs, i0, i1, toX, toY);
 | 名称 | 结构 |
 | ---- | ---- |
 | `ChartPoint` | `{ x: number; y: number }` |
+| `BandScale` | `{ step: number; band: number; at: (index: number) => number }` |
 | `DonutSegment` | `{ index: number; start: number; end: number; mid: number; ratio: number }` |
 | `TimeTicks` | `{ ticks: number[]; format: (value: number) => string }` |

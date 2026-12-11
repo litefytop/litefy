@@ -186,6 +186,7 @@ async function generateRegistry() {
     const sf = ts.createSourceFile(filePath, source, ts.ScriptTarget.Latest, true, kind);
     const uiAliases = new Map(); // local alias -> component base
     const local = new Set();
+    const shared = new Set(); // ../utils/* and ../components/* — utils like cn and cross-lane skeletons
     const jsxTags = new Set();
     const visit = (node) => {
       if (ts.isImportDeclaration(node)) {
@@ -200,6 +201,9 @@ async function generateRegistry() {
         }
         if (spec.startsWith("./")) {
           local.add(path.basename(spec, path.extname(spec)));
+        } else if (spec.startsWith("../utils/") || spec.startsWith("../components/")) {
+          const base = path.basename(spec, path.extname(spec));
+          if (base && base !== "index") shared.add(base);
         }
       }
       if (
@@ -215,16 +219,16 @@ async function generateRegistry() {
     for (const [alias, comp] of uiAliases) {
       if (jsxTags.has(alias)) served.add(comp);
     }
-    return { served, uiAliases, local };
+    return { served, uiAliases, local, shared };
   };
 
   const skinServes = new Map();
   const compRenderers = new Map(); // component base -> skins rendering it as JSX
   for (const fname of skinFiles) {
     const base = path.basename(fname, path.extname(fname));
-    const { served, uiAliases, local } = scanSkinImports(path.join(skinDir, fname));
+    const { served, uiAliases, local, shared } = scanSkinImports(path.join(skinDir, fname));
     const cross = new Set([...served].filter((comp) => !skinBases.has(comp)));
-    skinServes.set(base, { serves: cross, uiAliases, local });
+    skinServes.set(base, { serves: cross, uiAliases, local, shared });
     for (const comp of served) {
       if (!compRenderers.has(comp)) compRenderers.set(comp, new Set());
       compRenderers.get(comp).add(base);
@@ -253,11 +257,17 @@ async function generateRegistry() {
     for (const d of scanLocalImports(filePath)) deps.add(d);
     for (const d of scanBarrelImports(filePath, barrelExportMap, name)) deps.add(d);
     // The skin ships with the component; its own relative imports that are skins
-    // rather than components (cn / slots) ride along as skin entries.
+    // rather than components (cn / slots) ride along as skin entries. Its
+    // `../utils/*` and `../components/*` imports (cn, cross-lane skeletons) are
+    // runtime imports of the installed pair, so they ride along as dependence.
     const skinBase = skinOf.get(name);
     if (skinBase) {
-      for (const d of skinServes.get(skinBase).local) {
+      const skinInfo = skinServes.get(skinBase);
+      for (const d of skinInfo.local) {
         if (skinBases.has(d)) deps.add(d);
+      }
+      for (const d of skinInfo.shared) {
+        if (d !== name) deps.add(d);
       }
     }
     const npmDeps = [...scanExternalImports(filePath)];
@@ -307,7 +317,7 @@ async function generateRegistry() {
   /* Pure-style skins (no skeleton counterpart) get their own entries — add callout
      installs the skin file itself, so a skin-only component never fails. Skins of
      skeleton components ride on the component entry's `skin` field instead. */
-  for (const [base, { serves, uiAliases, local }] of skinServes) {
+  for (const [base, { serves, uiAliases, local, shared }] of skinServes) {
     if (serves.size || compBases.has(base) || registry[base]) continue;
     const deps = new Set();
     for (const comp of uiAliases.values()) {
@@ -315,6 +325,9 @@ async function generateRegistry() {
     }
     for (const d of local) {
       if (skinBases.has(d)) deps.add(d);
+    }
+    for (const d of shared) {
+      if (d !== base) deps.add(d);
     }
     const npmDeps = [...scanExternalImports(path.join(skinDir, skinFileName.get(base)))];
     registry[base] = {
@@ -491,12 +504,12 @@ async function generateRegistry() {
   const isComponent = (name) =>
     registry[name]?.type === "component" && !name.startsWith("icon-") && name !== "icon-base";
   const relations = {};
-  for (const name of Object.keys(registry).sort()) {
+  for (const name of Object.keys(registry).toSorted()) {
     if (!isComponent(name)) continue;
-    const uses = (registry[name].dependence ?? []).filter(isComponent).sort();
+    const uses = (registry[name].dependence ?? []).filter((dep) => isComponent(dep)).toSorted();
     const usedBy = Object.keys(registry)
       .filter((other) => other !== name && isComponent(other) && (registry[other].dependence ?? []).includes(name))
-      .sort();
+      .toSorted();
     if (uses.length === 0 && usedBy.length === 0) continue;
     relations[name] = { uses, usedBy };
   }

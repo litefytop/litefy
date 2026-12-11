@@ -7,12 +7,13 @@ import { CodeSurface, DocsCodeBlock } from "./docs-codeblock";
 import { IconAdapterPlayground } from "./icon-adapter-playground";
 import { Installation } from "./installation";
 import { PackageManagerTabs } from "./package-manager-tabs";
+import { PackageManagerCard } from "./package-manager-card";
 import { ComponentPreview } from "./component-preview";
 import { MotionPreferenceStatus } from "./motion-preference-status";
 import { Source } from "./source";
 import { useSiteSkin } from "./site-skin";
 import { i18n, siteDefaultLanguage } from "@/lib/i18n";
-import { tabsScrollLabels } from "@/lib/shared";
+import { labelsOf } from "@/lib/shared";
 
 const STATIC_HREF = /\.(md|mdx|txt|xml|json|webp|png|jpe?g|svg|ico|css|js)$/iu;
 function MdxLink({ href, download, ...props }: React.ComponentProps<"a">) {
@@ -52,7 +53,7 @@ function DocsTabs({ items, children, className }: DocsTabsProps) {
     content: tab.props.children,
   }));
   if (options.length === 0) return null;
-  return <Tabs {...tabsScrollLabels(lang === "zh")} options={options} className={className} defaultValue={options[0].value} />;
+  return <Tabs {...labelsOf("tabsScroll", lang ?? "")} options={options} className={className} defaultValue={options[0].value} />;
 }
 
 function mdxHeading(tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6") {
@@ -168,6 +169,7 @@ export function useMDXComponents(components?: MDXComponents) {
     ComponentPreview,
     MotionPreferenceStatus,
     PackageManagerTabs,
+    PackageManagerCard,
     Source,
     Installation,
     IconAdapterPlayground,

@@ -1,0 +1,42 @@
+---
+title: Card
+description: Pure style classes for the card surface — put `card` on a native element for the frame, compose colors and layout yourself; stack `card-button` for the clickable kind.
+---
+
+## Usage
+
+Pure style classes for the card surface, written on native elements — `card` gives the frame (radius, hairline border, block shadow); the `bg-card text-card-foreground` color pair is composed by the consumer, and the static card takes over no interaction.
+
+<ComponentPreview
+  name="card-basic"
+/>
+
+### Clickable card
+
+The whole card is a button or a link — stack `card-button` on the frame for the interactive states: hover lifts, pressing flattens, focus ring built in; `data-variant="text"` drops the fill, border and shadow and restores the border on hover.
+
+<ComponentPreview
+  name="card-button"
+/>
+
+## Class reference
+
+| Class | What it answers |
+| --- | --- |
+| `card` | Frame structure: block full-width, `--radius-lg` radius, hairline border, block shadow |
+| `card-button` | Clickable-card states: hover lift + deeper shadow, `focus-visible` ring, press flatten; `data-variant="text"` drops the surface, hover restores the border |
+
+Colors and content layout are composed by the consumer (merged through `cn`, overrides keep working); the four content-size recipes:
+
+| Size | Outer width | Inner layout |
+| --- | --- | --- |
+| `sm` | `max-w-80` | `flex flex-col gap-3 p-3` |
+| `md` (default) | `max-w-96` | `flex flex-col gap-4 p-6` |
+| `lg` | `max-w-112` | `flex flex-col gap-5 p-6` |
+| `xl` | `max-w-128` | `flex flex-col gap-6 p-8` |
+
+Clickable cards take only the padding tier of the inner ladder (`sm` p-3 · `md` p-6 · `lg` p-6 · `xl` p-8), never two layers. The classes ship with the scheme style layer, nothing to install; the surfaces of [CardSelect](/en/docs/component/card-select) / [PreviewCard](/en/docs/component/preview-card) reference the same `card` class.
+
+## Keyboard interactions
+
+`card` takes over no keys and is not focusable; `card-button` sits on a native `<button>` / `<a>` — `Enter` / `Space` activate, `Tab` reaches it in DOM order.

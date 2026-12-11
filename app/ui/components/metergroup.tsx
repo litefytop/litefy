@@ -74,7 +74,7 @@ export interface MeterGroupProps extends Omit<React.ComponentProps<"div">, "role
 const clamp = (num: number, min: number, max: number) => Math.min(max, Math.max(min, num));
 
 export function MeterGroup({ value: items, min = 0, max: rawMax, classNames, style, ...props }: MeterGroupProps) {
-    const palette = useChartPalette({ count: Math.max(1, items.length) });
+    const palette = useChartPalette({ count: Math.max(1, items.length), defaultMode: "mono" });
     const total = items.reduce((acc, item) => acc + Math.max(min, item.value), 0);
     const max = rawMax ?? total;
     const span = max - min;

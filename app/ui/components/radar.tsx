@@ -39,7 +39,7 @@ export interface RadarProps extends Omit<React.ComponentProps<"div">, "className
 }
 export function Radar({ axes, series, max, levels = 4, showLegend = true, ariaLabel, className, classNames, styles, ...props }: RadarProps) {
     const rootRef = React.useRef<HTMLDivElement>(null);
-    const palette = useChartPalette({ probeParentRef: rootRef });
+    const palette = useChartPalette({ count: Math.max(1, series.length), probeParentRef: rootRef });
     const [hover, setHover] = React.useState<number | null>(null);
     const [hidden, setHidden] = React.useState<ReadonlySet<number>>(() => new Set());
     const count = Math.max(3, axes.length);

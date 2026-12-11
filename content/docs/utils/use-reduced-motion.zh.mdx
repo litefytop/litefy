@@ -9,17 +9,7 @@ description: 读取并订阅系统的减少动态效果偏好，不修改用户�
 
 ## 用法
 
-返回系统 `prefers-reduced-motion` 原始值，变化自动更新——适合状态展示、诊断或自行决定暂停策略。
-
-```tsx
-import { useReducedMotion } from "@/ui";
-
-function Pulse() {
-  const reduced = useReducedMotion();
-
-  return <div className={reduced ? "animate-none" : "motion-safe:animate-pulse"} />;
-}
-```
+返回系统 `prefers-reduced-motion` 原始值，变化自动更新——适合状态展示、诊断或自行决定暂停策略。从 `@/ui` 导入 `useReducedMotion`——`const reduced = useReducedMotion()`，按布尔值分支类名，如 `reduced ? "animate-none" : "motion-safe:animate-pulse"`。
 
 ## API 参考
 

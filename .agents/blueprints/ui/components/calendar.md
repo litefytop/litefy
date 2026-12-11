@@ -12,7 +12,7 @@
 - 每次渲染后的 effect 消费 `pendingFocusRef`：按 attribute 精确找目标按钮，落空则从该位置向后（再整体反向）取首个未禁用单元聚焦；带方向时自动续翻月重试（≤12 次）
 - 视图切换：标题两个 `CalendarTitleButton` 分别切 years / months，`data-active` 标记激活项；月份选中回 days、年份选中回 months；header `ArrowDown` 聚焦网格 `tabindex=0` 单元格
 - data 标记：单元格 `data-date`、`data-outside-month`、`aria-selected`；月/年网格 `data-view="month|year"`、行 `data-cols="3"`；表头行 `data-heading="true"`，星期为 `role=columnheader`
-- 渲染隔离：`CalendarGridCell` 按日期与选中 / 区间状态 memo，悬停预览与选中更新只重渲状态变化的单元格，不重渲整月网格
+- 性能约束：渲染隔离——`CalendarGridCell` 按日期与选中 / 区间状态 memo，悬停预览与选中更新只重渲状态变化的单元格，不重渲整月网格
 - 槽位：`classNames.header/nav/navIcon/title/titleRow/grid/week/weekday/day`（无 styles）
 - 区间扩展（供 `DatePicker` 的 range 模式复用，不传时行为不变）：`CalendarRange { start: Date | null; end: Date | null }` 经 `CalendarGridProps` / `CalendarGridRowProps` / `CalendarProps` 的 `range?: CalendarRange` 下传；`weekdayLabels` / `monthLabels` 可替换表头与月份文案；`onHoverDateChange?: (date: Date | null) => void` 经 `CalendarGrid` / `Calendar` 下传，悬停非禁用日回调该日、移出网格回调 `null`
 - `rangeRoleFor` 按日历日比较（`compareDates`），不用毫秒相等：网格日期由 `dateFromParts` 构造在中午 12 点，外部传入零点的 `Date` 也必须正确识别端点；起止反序时归一化；**无 `single` 态**（用户定 2026-11-23）——只有起点时该格标 `start`，起止同天的一天区间仍只标 `start`

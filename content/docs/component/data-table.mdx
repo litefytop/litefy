@@ -15,12 +15,12 @@ Pass `data` and `columns`. `sortable` adds a sort button. Filtering is a separat
 
 ## The filter panel is optional
 
-The table ships no filter UI. For header filtering, pass [DataTableFilter](/en/docs/component/data-table-filter) to `filter`:
+The table ships no filter UI. For header filtering, pass [DataTableFilterFull](/en/docs/component/data-table-filter) to `filter`:
 
 ```tsx
-import { DataTable, DataTableFilter } from "@/ui/skins";
+import { DataTable, DataTableFilterFull } from "@/ui/skins";
 
-<DataTable data={rows} columns={columns} filter={DataTableFilter} />;
+<DataTable data={rows} columns={columns} filter={DataTableFilterFull} />;
 ```
 
 That split is about payload: the panel drags a date range picker, a multi-value combobox and floating positioning, and pages that never filter should not download them. Without `filter`, `filterable: true` only records intent — no funnel, no `data-filterable` — while `filters` / `onFiltersChange` still work with a host-built condition bar.

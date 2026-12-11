@@ -14,7 +14,7 @@ const indicatorBaseClasses =
   "border-hair motion-frame";
 const indicatorStateClasses =
   "has-[:checked]:border-0 has-[:checked]:bg-primary has-[:checked]:shadow-checked " +
-  "has-[:focus-visible]:focus-ring";
+  "has-[:focus-visible]:focus-ring-halo";
 
 const indicatorClasses = /* @__PURE__ */ cn(indicatorBaseClasses, indicatorStateClasses);
 

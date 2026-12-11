@@ -1,6 +1,6 @@
 ---
 title: chart-paint
-description: The canvas painting layer for the chart family — plot rect, grid, axes and axis labels, line/area/bar series, crosshair and drag selection, all theme-aware
+description: The canvas painting layer for the chart family — plot rect, grid, axes and axis labels, line/area series, crosshair and drag selection, all theme-aware
 ---
 
 ## Installation
@@ -40,7 +40,6 @@ drawLineSeries(ctx, frame, points, { stroke: color, width: 2, fill: color, fillA
 | `drawYAxisGrid(ctx, frame, yTicks, textColor, gridColor)` | Horizontal grid lines and y-axis labels                   |
 | `drawXAxisLabels(ctx, frame, xLabels, textColor)` | x-axis labels; `xLabels` is `{ value, text }[]`, mapped through the frame's scale |
 | `drawAxes(ctx, frame, axisColor)`                | The x bottom spine and y left spine, 1px half-pixel aligned |
-| `drawBars(ctx, frame, xs, barSpecs, band)`       | Grouped bars; `barSpecs` is `BarSeriesPaint[]` and `band` is the category width (px) |
 | `drawLineSeries(ctx, frame, points, options)`    | Line or area path; `options` is `LineSeriesPaint` (`stroke`, `width`, `fill`, `fillAlpha`) |
 | `drawCrosshair(ctx, frame, crossX, dots, background, textColor)` | The hover vertical line and one dot per series     |
 | `drawSelection(ctx, frame, startPx, endPx, color)` | The drag-zoom selection box between two x pixel positions        |
@@ -50,5 +49,4 @@ drawLineSeries(ctx, frame, points, { stroke: color, width: 2, fill: color, fillA
 | Type              | Fields                                                                                                     |
 | :---------------- | :--------------------------------------------------------------------------------------------------------- |
 | `PlotFrame`       | `left`, `top`, `plotWidth`, `plotHeight`, `xMin`, `xMax`, `yMin`, `yMax`, `i0`, `i1` (the visible data window) |
-| `BarSeriesPaint`  | `values: number[]`, `fill: string`, `alpha: number`                                                         |
 | `LineSeriesPaint` | `stroke: string`, `width: number`, `fill?: string`, `fillAlpha: number`                                     |

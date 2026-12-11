@@ -113,31 +113,6 @@ export function drawAxes(ctx: CanvasRenderingContext2D, frame: PlotFrame, axisCo
     ctx.lineTo(frame.left + frame.plotWidth, bottom);
     ctx.stroke();
 }
-export interface BarSeriesPaint {
-    values: number[];
-    fill: string;
-    alpha: number;
-}
-export function drawBars(ctx: CanvasRenderingContext2D, frame: PlotFrame, xs: number[], series: BarSeriesPaint[], bandDelta: number) {
-    const toX = scaleLinear([frame.xMin, frame.xMax], [frame.left, frame.left + frame.plotWidth]);
-    const toY = scaleLinear([frame.yMin, frame.yMax], [frame.top + frame.plotHeight, frame.top]);
-    const groupWidth = Math.max(2, bandDelta * (frame.plotWidth / (frame.xMax - frame.xMin)) * 0.7);
-    const barWidth = groupWidth / series.length;
-    series.forEach((s, slot) => {
-        const offset = (slot - (series.length - 1) / 2) * barWidth;
-        fillWith(ctx, s.fill, s.alpha);
-        for (let i = frame.i0; i <= frame.i1; i++) {
-            const v = s.values.at(i);
-            if (v === undefined)
-                continue;
-            const centerX = toX(xs[i]) + offset;
-            const yTop = toY(Math.max(v, 0));
-            const yBottom = toY(Math.min(v, 0));
-            ctx.fillRect(centerX - barWidth / 2, yTop, barWidth, yBottom - yTop);
-        }
-    });
-    resetAlpha(ctx);
-}
 export interface LineSeriesPaint {
     stroke: string;
     width: number;

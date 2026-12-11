@@ -33,7 +33,7 @@ const AUTOPLAY_MS = 6000;
    grow) and not a prompt (user-set 2026-12-06). It advances on its own, and any
    pointer or focus holds it. */
 export function StyleSwitchCard({ lang = "en" }: { lang?: "zh" | "en" }) {
-  const { Button, Card, Image, buttonVariants, cn } = useSiteSkin();
+  const { Button, Image, buttonVariants, cn } = useSiteSkin();
   const motion = useMotionPreference();
   const t = LABELS[lang] ?? LABELS.en;
   const presets = STYLE_TEMPLATES.filter((template) => !template.editable);
@@ -50,7 +50,7 @@ export function StyleSwitchCard({ lang = "en" }: { lang?: "zh" | "en" }) {
   }, [held, motion.reduced, presets.length]);
 
   return (
-    <Card className="max-w-none" classNames={{ inner: "flex flex-col gap-3 p-6" }}>
+    <div className="card bg-card text-card-foreground max-w-none"><div className="flex flex-col gap-3 p-6">
       <h2 className="m-0 text-base font-medium">{t.title}</h2>
 
       <div
@@ -121,6 +121,6 @@ export function StyleSwitchCard({ lang = "en" }: { lang?: "zh" | "en" }) {
         <Palette className="size-4" aria-hidden />
         {t.customize}
       </Link>
-    </Card>
+    </div></div>
   );
 }

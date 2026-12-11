@@ -1,0 +1,47 @@
+---
+title: Funnel 漏斗图
+description: 零依赖 SVG 漏斗图，按阶段值收窄，标签与值分列右侧，悬停高亮
+---
+
+按阶段值逐层收窄的漏斗图。
+
+## 安装
+
+<Installation name="funnel" />
+
+## 用法
+
+<ComponentPreview
+  name="funnel-basic"
+/>
+
+## API 参考
+
+### Funnel
+
+| 属性 | 类型 | 描述 |
+| --- | --- | --- |
+| `data` | `FunnelStage[]` | 阶段：`{ label, value, color? }`，自上而下 |
+| `gap` | `number` | 层间纵向留白，默认 4 |
+| `valueFormatter` | `(value: number) => string` | 阶段值的格式化，默认 `toLocaleString` |
+| `showLegend` | `boolean` | 是否渲染图例，默认 false（标签已在层右侧列出） |
+| `ariaLabel` | `string` | 图表无障碍名；省略时 svg 标记为 `role="presentation"` |
+| `className` | `string` | 追加到根元素的类名；默认 `w-full min-w-0` |
+| `classNames` | `FunnelClassNames` | 槽位覆盖：`root` / `svg` / `band` / `label` / `value` / `legend` |
+| `styles` | `FunnelStyles` | 与 `classNames` 对应的内联样式 |
+
+## 键盘交互
+
+| 按键 | 描述 |
+| --- | --- |
+| `Enter` / `Space` | 图例项上按下——切换该阶段的可见性（`showLegend` 开启时） |
+
+层高亮仅跟随指针悬停——没有键盘等价操作。
+
+## 数据属性
+
+| 属性 | 描述 |
+| --- | --- |
+| `[data-hovered]` | 位于当前悬停的层上 |
+| `[data-dimmed]` | 位于非命中层上 |
+| `[data-hidden]` | 位于图例项按钮上——该阶段被切换为隐藏时存在 |

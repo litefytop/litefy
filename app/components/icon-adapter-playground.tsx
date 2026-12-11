@@ -51,7 +51,7 @@ const glyphEntries = (set: IconSet) =>
 export function IconAdapterPlayground() {
   const { lang } = useParams<{ lang?: string }>();
   const zh = lang === "zh";
-  const t = zh ? labels.zh : labels.en;
+  const t = labels[zh ? "zh" : "en"];
   const [mode, setMode] = React.useState<"lucide" | "tabler" | "phosphor">("lucide");
   const [copied, setCopied] = React.useState<string | null>(null);
   const copiedTimer = React.useRef<ReturnType<typeof setTimeout>>(undefined);

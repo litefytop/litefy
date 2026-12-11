@@ -34,6 +34,9 @@ export interface ComboboxProps extends Omit<React.ComponentProps<"input">, "valu
         leading?: string;
         trailing?: string;
         list?: ListBoxClassNames;
+        footer?: string;
+        hint?: string;
+        hintKey?: string;
     };
     styles?: {
         panel?: React.CSSProperties;
@@ -130,11 +133,29 @@ export function Combobox({ options, fetcher, value: controlledValue, defaultValu
             if (!e.defaultPrevented)
                 handleKeyDown(e);
         }} className={className} classNames={{ leading: classNames?.leading, input: classNames?.input, trailing: classNames?.trailing, popover: classNames?.panel }} styles={{ leading: styles?.leading, popover: styles?.panel }}>
-      <ListBox highlightIndex={highlightIndex} onHighlightChange={setHighlightIndex} items={items} renderItem={(item) => item} getKey={(item, index) => `${item}-${index}`} empty={emptyNode} onSelect={commit} onScrollBottom={fetcher
+      <ListBox highlightIndex={highlightIndex} onHighlightChange={setHighlightIndex} items={items} renderItem={(item) => item} getKey={(item, index) => `${item}-${index}`} empty={emptyNode} onSelect={commit} onItemMouseMove={(_, index) => {
+        if (highlightIndex !== index)
+            setHighlightIndex(index);
+    }} onScrollBottom={fetcher
             ? () => {
                 if (remote.hasMore && !remote.loading)
                     remote.loadMore();
             }
             : undefined} className={classNames?.list?.viewport} classNames={{ ...classNames?.list, item: classNames?.item ?? classNames?.list?.item }} styles={{ item: styles?.item }}/>
+      <div data-hint-footer="" aria-hidden className={classNames?.footer}>
+        <span data-hint="" className={classNames?.hint}>
+          <kbd data-hint-key="" className={classNames?.hintKey}>↑</kbd>
+          <kbd data-hint-key="" className={classNames?.hintKey}>↓</kbd>
+          <span>Move</span>
+        </span>
+        <span data-hint="" className={classNames?.hint}>
+          <kbd data-hint-key="" className={classNames?.hintKey}>↵</kbd>
+          <span>Select</span>
+        </span>
+        <span data-hint="" className={classNames?.hint}>
+          <kbd data-hint-key="" className={classNames?.hintKey}>esc</kbd>
+          <span>Close</span>
+        </span>
+      </div>
     </Picker>);
 }

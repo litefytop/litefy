@@ -4,6 +4,7 @@ import { cn, mergeSlots, resolveSlotClassName, type SlotState } from "../utils/c
 import { buttonSquareFieldClasses, buttonVariants } from "./button";
 import { dialogPartClasses } from "./dialog";
 import { listBoxClasses, listBoxOptionHoverClasses } from "./listbox";
+import { hintFooterClasses, hintKeyClasses, hintRowClasses } from "./hint";
 
 
 const rootClasses = "flex w-full min-w-0 flex-col";
@@ -25,14 +26,9 @@ const panelClasses = /* @__PURE__ */ cn(
   "w-full min-w-0",
 );
 
-const footerClasses = /* @__PURE__ */ cn(
-  "flex items-center gap-x-3 border-t border-border pt-1",
-  "pointer-coarse:hidden max-sm:hidden",
-);
+const footerClasses = hintFooterClasses;
 
-const hintClasses = "flex items-center gap-x-2 text-xs text-foreground";
-
-const hintKeyClasses = "kbd bg-muted text-muted-foreground";
+const hintClasses = hintRowClasses;
 
 const viewportClasses = /* @__PURE__ */ cn(
   "w-full min-w-0 overflow-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>div]:block",

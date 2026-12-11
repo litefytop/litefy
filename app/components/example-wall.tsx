@@ -8,6 +8,11 @@ import { useLoadMore } from "@/ui";
 import { DemoFitBox } from "./demo-fit-box";
 import { useSiteSkin } from "./site-skin";
 
+const LABELS = {
+  en: { loadFailed: "Failed to load this example" },
+  zh: { loadFailed: "该示例加载失败" },
+} as const;
+
 type MetaEntry = { name?: string; displayName?: { en: string; zh: string } };
 type DemoLoaders = ReturnType<typeof useSiteSkin>["demoModules"];
 type DemoLoader = DemoLoaders[string];
@@ -30,6 +35,14 @@ for (const [path, mod] of Object.entries(
   metaBySection.set(path.split("/").at(-2)!, mod.default);
 }
 
+const [docsMeta] = Object.values(
+  import.meta.glob("../../content/docs/_meta.ts", { eager: true }) as Record<
+    string,
+    { default: Record<string, MetaEntry> }
+  >,
+);
+const sectionMeta = docsMeta?.default ?? {};
+
 function titleize(value: string) {
   return value
     .split("-")
@@ -40,9 +53,15 @@ function titleize(value: string) {
 interface WallItem {
   path: string;
   folder: string;
+  section: string;
   loader: DemoLoader;
   title: (locale: "en" | "zh") => string;
   href: (locale: "en" | "zh") => string;
+}
+
+interface WallGroup {
+  section: string;
+  items: WallItem[];
 }
 
 function folderOf(path: string) {
@@ -66,6 +85,7 @@ function buildWallItems(demoModules: DemoLoaders): WallItem[] {
       return {
         path,
         folder,
+        section,
         loader,
         title: (locale: "en" | "zh") => {
           return meta?.displayName?.[locale] ?? meta?.name ?? titleize(folder);
@@ -77,6 +97,25 @@ function buildWallItems(demoModules: DemoLoaders): WallItem[] {
 
 const lazyCache = new Map<DemoLoader, React.LazyExoticComponent<React.ComponentType>>();
 const nearCache = new Set<string>();
+
+function sectionTitle(section: string, locale: "en" | "zh") {
+  return sectionMeta[section]?.displayName?.[locale] ?? titleize(section);
+}
+
+/** 分组展示：段序读 docs 根 `_meta.ts` 键序（与侧栏一致），段内保持 demo 目录名字母序。 */
+function buildWallGroups(demoModules: DemoLoaders): WallGroup[] {
+  const bySection = new Map<string, WallItem[]>();
+  for (const item of buildWallItems(demoModules)) {
+    const list = bySection.get(item.section) ?? [];
+    list.push(item);
+    bySection.set(item.section, list);
+  }
+  const ordered = [
+    ...Object.keys(sectionMeta).filter((section) => bySection.has(section)),
+    ...[...bySection.keys()].filter((section) => !(section in sectionMeta)),
+  ];
+  return ordered.map((section) => ({ section, items: bySection.get(section)! }));
+}
 
 function getLazyDemo(item: WallItem) {
   let component = lazyCache.get(item.loader);
@@ -142,7 +181,7 @@ class DemoErrorBoundary extends React.Component<
     if (this.state.failed) {
       return (
         <div className="py-6 text-xs text-foreground">
-          {this.props.locale === "zh" ? "该示例加载失败" : "Failed to load this example"}
+          {LABELS[this.props.locale === "zh" ? "zh" : "en"].loadFailed}
         </div>
       );
     }
@@ -211,7 +250,11 @@ const SCALE_LADDER = [1, 0.75, 0.5, 0.35, 0.25];
 
 export function ExampleWall({ locale }: { locale: "en" | "zh" }) {
   const { demoModules } = useSiteSkin();
-  const wallItems = useMemo(() => buildWallItems(demoModules), [demoModules]);
+  const wallGroups = useMemo(() => buildWallGroups(demoModules), [demoModules]);
+  const wallItems = useMemo(
+    () => wallGroups.flatMap((group) => group.items),
+    [wallGroups],
+  );
   const t = wallContent[locale] ?? wallContent.en;
   const { ref, near } = useNearViewport<HTMLDivElement>("400px");
   const scrollRootRef = React.useRef<HTMLElement | null>(null);
@@ -223,6 +266,12 @@ export function ExampleWall({ locale }: { locale: "en" | "zh" }) {
     total: wallItems.length,
     pageSize: 12,
     root: scrollRootRef,
+  });
+  let offset = 0;
+  const blocks = wallGroups.map((group) => {
+    const start = offset;
+    offset += group.items.length;
+    return { group, start };
   });
 
   return (
@@ -236,13 +285,26 @@ export function ExampleWall({ locale }: { locale: "en" | "zh" }) {
           {t.description}
         </p>
       </header>
-      {near && (
-        <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))]">
-          {wallItems.slice(0, visibleCount).map((item) => (
-            <WallCard key={item.path} item={item} locale={locale} />
-          ))}
-        </div>
-      )}
+      {near &&
+        blocks.map(({ group, start }) => {
+          const count = Math.max(
+            0,
+            Math.min(visibleCount - start, group.items.length),
+          );
+          if (count === 0) return null;
+          return (
+            <section key={group.section} className="flex flex-col gap-4">
+              <h2 className="m-0 typo-h2">
+                {sectionTitle(group.section, locale)}
+              </h2>
+              <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))]">
+                {group.items.slice(0, count).map((item) => (
+                  <WallCard key={item.path} item={item} locale={locale} />
+                ))}
+              </div>
+            </section>
+          );
+        })}
       {near && hasMore && (
         <div ref={sentinelRef} aria-hidden className="w-full" style={{ height: 1 }} />
       )}

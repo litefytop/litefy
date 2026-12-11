@@ -3,7 +3,8 @@
 - 本蓝图只负责指示性正文：介绍、安装、骨架、皮肤、AI 接入、动画与系统设置；总览归 `site/pages/overview.md`（主体是示例墙，不是文档），组件与 utils API 的骨架与外观分别归 `ui/components/`、`ui/skins/`、`ui/utils/` 蓝图。
 - 导航外壳（侧栏面板、顶栏、页脚工具区、目录）归 `site/shell/navigation.md`；外观与动效面板归 `site/shell/appearance-panel.md`；应用内动效偏好归 `ui/utils/use-motion-preference.md`；顶部横幅归 `site/shell/motion-preference-notice.md`。本蓝图只维护篇目与正文。
 - 侧栏由界面域渲染，本域只提供它消费的导航数据；一级、二级只表示显示层级，领域不随侧栏层级变化。
-- 指南页以正文说明为主，不使用组件 demo 与源码框；正文里必要的文档站业务交互（icon 网格、实时偏好状态）放 `app/components/`，按 `site/widgets/` 蓝图维护。
+- 指南页不使用组件 demo；正文里必要的文档站业务交互（icon 网格、实时偏好状态）放 `app/components/`，按 `site/widgets/` 蓝图维护。
+- 文风律（用户定 2026-12-11，shadcn 同款）：代码块为主、文字辅助——每条命令、每个文件只配一句话，不做解释、不复述代码、不写收尾总结、不做括号解释；组件文档禁 codeblock、一律 demo 展示，安装、骨架、皮肤等非组件指南页以代码块为主。规范正本在 docs-writing 技能。
 - 正文与文档站交互组件按 delivery 的 guide 参考维护；引用的 UI 库能力按对应源码蓝图交付。
 - 中文为正本；日常修改完成局部验证；英文同步与完整构建属于发版流程。
 - 篇目按导航顺序：介绍 → 安装 → 骨架 → 皮肤 → AI 接入 → 动画与系统设置；slug 与中英标题以 `content/docs/_meta.ts` 为准。
@@ -20,15 +21,12 @@
 
 ## 2. 安装（installation → content/docs/installation.zh.mdx）
 
-```markdown
-# 安装
+shadcn CLI 文档同款结构，每条命令一节 = 一句话说明 + Tabs 四包管理器命令块 + 选项代码块（Usage / Options 帮助文本样式）；说明以 `packages/cli/readme.md` 为准。
 
-组件采用源码分发，经 cli 工具安装；组件源码与皮肤样式在文档站的组件页、骨架页、皮肤页直接预览（用户定 2026-11-27：取消手动安装章节，只保留 cli——源码预览由文档站承担）。
-
-## 安装cli
-
-{介绍 cli 指令使用方法，以 packages/cli/readme.md 为准}
-```
+- 篇目：init / add / install / rm / repair / update / clean / uninstall / litefy.json
+- init 节：一句话（生成 `litefy.json`、创建 `ui/litefy` 目录结构与聚合 barrel、安装依赖）+ 命令块 + 选项块（`-y` / `-s` / `-i`）；交互流程、图标库与方案的一次性决定、样式自动同步、删配置重 init、未初始化自动触发等机制细节不进正文（用户定 2026-12-11）
+- litefy.json 节：目录四层与默认父目录 `./src` 一句话 + 根级四字段（scheme / iconLibrary / version / skill）各一行
+- 其余命令节各一句话，不加机制解释段
 
 ## 3. 骨架（headless → content/docs/headless.zh.mdx）
 
@@ -44,11 +42,10 @@
 
 主旨：提示可以切换风格，然后根据当前路由，展示不同皮肤。
 
-- showcase 入口：查看不同皮肤效果，再决定安装什么皮肤；方案的观感介绍（色盘 / 排版 / 交互 / 规则 / 实时令牌）归三条预设车道的 showcase，本页不重复（用户定 2026-11-27：消除双倍维护，本页只留功能件与通用约定）。正文不内置车道链接（`ShowcaseLink` 已删除），发现入口归首页「选一套预设风格」卡；**默认车道（自定义槽）没有 showcase，观感就是首页与组件页本身，定制入口是主题编辑器**。
-- 风格模型在正文里的陈述：一槽三车道——默认槽是「自定义」，出厂身份原样可用、可在主题编辑器改配色 / 圆角 / 阴影 / 字体并存为快照；neo / neon / flat 三条预设不可编辑、整页换脸，预设这一组会随版本继续增加与升级（不写成固定三套）。预设色板分层换肤与运行期档位属性已不存在，正文不得再写「三档色板 / 预设码 / 四套方案同开色阶」。默认车道的样式表文件路径取 `app/ui/schemes/minimal`（自定义槽的出厂身份仍是这套 CSS）。
-- 当前车道皮肤的 index.css（代码块，按当前路由取方案，每车道只展示自己那一份）
-- 当前车道皮肤 design.md 的预览/下载入口（design.md 是皮肤专属的设计语言文件，同样按当前路由取方案）
-- 尺寸与留白、宽度车道不设跨方案章节（用户定 2026-11-27）：各方案尺寸规则不同，归各自 showcase 规则区与 design.md；宽度正本在 delivery `references/skin-rules.md` 第 16 条，样式页不再复述
+- 正文不硬编码任何风格事实（用户定 2026-12-11）：方案名、方案数量、样式表路径、命名空间维度等随版本随时改变，一律不进正文文本；方案信息只由组件按当前路由动态渲染（StyleStylesheets / DesignDocs）。
+- 风格模型一句话：一槽三车道——默认槽「自定义」，可在主题编辑器改配色 / 圆角 / 阴影 / 字体并存为本地快照；预设车道整页换脸、不可局部改，随版本继续增加与升级。默认车道样式表的出厂身份是 `app/ui/schemes/minimal`（此路径只归蓝图与本域源码，正文不写）。
+- 样式只给出代码块直出（用户定 2026-12-11）：StyleStylesheets 直出 base.css 与当前车道 index.css 两块 CodeSource，DesignDocs 直出当前车道 design.md；无列表无切换，其他什么都不解释，正文不写跨页提及（安装、首页入口）。
+- 尺寸与留白、宽度车道不设跨方案章节：各方案规则归各自 showcase 与 design.md；宽度正本在 delivery `references/skin-rules.md` 第 16 条。
 - 未成文条目（蓝图保留意图、正文尚未写，补写时另立任务）：禁用色（`disabled` / `disabled-foreground` 独立令牌对与禁用变体纪律）、明度分层（画布 / 内容容器 / 强调的面积预算与「更亮一档」消费方说法）
 
 ## 5. 动画与系统设置（motion → content/docs/motion.zh.mdx）
@@ -69,7 +66,7 @@
 
 - `/:lang/llms.txt`：文档导航索引（app/llms/ 路由输出）
 - `/:lang/llms-full.txt`：组件全文文档；按 locale 分语，即 antd 的 llms-full + llms-full-cn
-- `design.md`：皮肤专属，由各皮肤目录产出；本页列链接与用途，链接取主站镜像（registry 条目 `style/<scheme>/design`，`litefy.top/r/app/ui/schemes/<方案>/design.md`）。中英两份，英文按攒批补齐。这是唯一的皮肤专属文件——技能不随包分发，消费方只读文档与 design.md
+- `design.md`：皮肤专属，由各皮肤目录产出；本页文件清单只写用途与占位符链接口径（`https://litefy.top/r/app/ui/schemes/<方案名>/design.md`，与 `agents-prompt` 文案同口径），不列各皮肤直链——皮肤直链是人的浏览入口，归皮肤层（styles 页与各车道文档页的 design-docs 件，每车道只展示自己那份），接入页不重复分发（用户定 2026-12-11）。中英两份，英文按攒批补齐。这是唯一的皮肤专属文件——技能不随包分发，消费方只读文档与 design.md
 
 页面内容：
 

@@ -4,7 +4,8 @@
     "url": "https://litefy.top/r/app/ui/components/animated-content.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/animated-content.tsx",
     "dependence": [
-      "use-motion-preference"
+      "use-motion-preference",
+      "cn"
     ]
   },
   "avatar": {
@@ -12,7 +13,8 @@
     "url": "https://litefy.top/r/app/ui/components/avatar.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/avatar.tsx",
     "dependence": [
-      "use-image-status"
+      "use-image-status",
+      "cn"
     ]
   },
   "banner": {
@@ -22,7 +24,19 @@
     "dependence": [
       "icon-x",
       "use-motion-preference",
-      "button"
+      "button",
+      "cn"
+    ]
+  },
+  "bar": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/bar.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/bar.tsx",
+    "dependence": [
+      "chart-kit",
+      "use-chart-palette",
+      "chart-legend",
+      "cn"
     ]
   },
   "breadcrumb": {
@@ -30,13 +44,17 @@
     "url": "https://litefy.top/r/app/ui/components/breadcrumb.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/breadcrumb.tsx",
     "dependence": [
-      "icon-chevron-right"
+      "icon-chevron-right",
+      "cn"
     ]
   },
   "button": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/button.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/button.tsx"
+    "skin": "https://litefy.top/r/app/ui/skins/button.tsx",
+    "dependence": [
+      "cn"
+    ]
   },
   "calendar": {
     "type": "component",
@@ -50,6 +68,18 @@
       "date-math"
     ]
   },
+  "callout": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/callout.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/callout.tsx",
+    "dependence": [
+      "icon-circle-alert",
+      "icon-circle-check",
+      "icon-circle-info",
+      "icon-triangle-alert",
+      "cn"
+    ]
+  },
   "card-select": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/card-select.tsx",
@@ -57,7 +87,7 @@
     "dependence": [
       "radio",
       "checkbox",
-      "card"
+      "cn"
     ]
   },
   "cascader": {
@@ -67,27 +97,17 @@
     "dependence": [
       "icon-chevron-right",
       "listbox",
-      "popover"
+      "popover",
+      "hint",
+      "cn"
     ]
   },
   "chart-legend": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/chart-legend.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/chart-legend.tsx"
-  },
-  "chart": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/chart.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/chart.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/chart-legend.tsx",
     "dependence": [
-      "chart-kit",
-      "chart-paint",
-      "use-chart-palette",
-      "chart-legend",
-      "icon-minus",
-      "icon-move-horizontal",
-      "icon-plus",
-      "icon-rotate-ccw"
+      "cn"
     ]
   },
   "chat": {
@@ -99,7 +119,8 @@
       "icon-rotate-ccw",
       "icon-thumbs-down",
       "icon-thumbs-up",
-      "button"
+      "button",
+      "cn"
     ]
   },
   "checkbox": {
@@ -109,20 +130,25 @@
     "dependence": [
       "icon-check",
       "icon-minus",
-      "form-context"
+      "form-context",
+      "cn"
     ]
   },
   "chip-group": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/chip-group.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/chip-group.tsx"
+    "skin": "https://litefy.top/r/app/ui/skins/chip-group.tsx",
+    "dependence": [
+      "cn"
+    ]
   },
   "collapse-group": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/collapse-group.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/collapse-group.tsx",
     "dependence": [
-      "collapse"
+      "collapse",
+      "cn"
     ]
   },
   "collapse": {
@@ -130,7 +156,8 @@
     "url": "https://litefy.top/r/app/ui/components/collapse.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/collapse.tsx",
     "dependence": [
-      "icon-chevron-down"
+      "icon-chevron-down",
+      "cn"
     ]
   },
   "combobox": {
@@ -143,7 +170,9 @@
       "icon-search",
       "use-combobox",
       "use-remote-pagination",
-      "field"
+      "field",
+      "hint",
+      "cn"
     ]
   },
   "command": {
@@ -156,7 +185,9 @@
       "dialog",
       "input",
       "listbox",
-      "use-combobox"
+      "use-combobox",
+      "hint",
+      "cn"
     ]
   },
   "context-menu": {
@@ -165,7 +196,8 @@
     "skin": "https://litefy.top/r/app/ui/skins/context-menu.tsx",
     "dependence": [
       "menu",
-      "popover"
+      "popover",
+      "cn"
     ]
   },
   "count-up": {
@@ -173,7 +205,29 @@
     "url": "https://litefy.top/r/app/ui/components/count-up.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/count-up.tsx",
     "dependence": [
-      "use-motion-preference"
+      "use-motion-preference",
+      "cn"
+    ]
+  },
+  "data-table-filter-date": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/data-table-filter-date.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/data-table-filter-date.tsx",
+    "dependence": [
+      "date-picker",
+      "date-math",
+      "data-table-filter",
+      "cn"
+    ]
+  },
+  "data-table-filter-text": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/data-table-filter-text.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/data-table-filter-text.tsx",
+    "dependence": [
+      "multi-combobox",
+      "data-table-filter",
+      "cn"
     ]
   },
   "data-table-filter": {
@@ -185,12 +239,11 @@
       "icon-plus",
       "icon-x",
       "button",
-      "date-picker",
-      "multi-combobox",
       "popover",
       "date-math",
       "checkbox",
-      "data-table-chrome"
+      "data-table-chrome",
+      "cn"
     ]
   },
   "data-table": {
@@ -208,7 +261,8 @@
       "filter-query",
       "table",
       "checkbox",
-      "data-table-chrome"
+      "data-table-chrome",
+      "cn"
     ]
   },
   "date-picker": {
@@ -225,7 +279,8 @@
       "use-floating-panel",
       "date-math",
       "button",
-      "field"
+      "field",
+      "cn"
     ]
   },
   "dialog": {
@@ -239,7 +294,8 @@
       "icon-triangle-alert",
       "icon-x",
       "trap-tab-key",
-      "button"
+      "button",
+      "cn"
     ]
   },
   "disclosure": {
@@ -249,7 +305,8 @@
     "dependence": [
       "icon-chevron-down",
       "collapse",
-      "button"
+      "button",
+      "cn"
     ]
   },
   "donut": {
@@ -259,7 +316,8 @@
     "dependence": [
       "use-chart-palette",
       "chart-kit",
-      "chart-legend"
+      "chart-legend",
+      "cn"
     ]
   },
   "drawer": {
@@ -269,7 +327,8 @@
     "dependence": [
       "trap-tab-key",
       "scheme-duration",
-      "use-drag"
+      "use-drag",
+      "cn"
     ]
   },
   "dropdown-menu": {
@@ -278,13 +337,17 @@
     "skin": "https://litefy.top/r/app/ui/skins/dropdown-menu.tsx",
     "dependence": [
       "menu",
-      "popover"
+      "popover",
+      "cn"
     ]
   },
   "field": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/field.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/field.tsx"
+    "skin": "https://litefy.top/r/app/ui/skins/field.tsx",
+    "dependence": [
+      "cn"
+    ]
   },
   "filter-combobox": {
     "type": "component",
@@ -299,7 +362,9 @@
       "dialog",
       "filter-query",
       "combobox-query",
-      "listbox"
+      "listbox",
+      "hint",
+      "cn"
     ]
   },
   "floating-toc": {
@@ -307,7 +372,8 @@
     "url": "https://litefy.top/r/app/ui/components/floating-toc.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/floating-toc.tsx",
     "dependence": [
-      "popover"
+      "popover",
+      "cn"
     ]
   },
   "form-context": {
@@ -330,13 +396,38 @@
       "icon-loader2",
       "use-spin",
       "form-context",
-      "form-field"
+      "form-field",
+      "cn"
     ]
   },
-  "group": {
+  "funnel": {
     "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/group.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/group.tsx"
+    "url": "https://litefy.top/r/app/ui/components/funnel.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/funnel.tsx",
+    "dependence": [
+      "use-chart-palette",
+      "chart-legend",
+      "cn"
+    ]
+  },
+  "gauge": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/gauge.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/gauge.tsx",
+    "dependence": [
+      "chart-kit",
+      "use-chart-palette",
+      "cn"
+    ]
+  },
+  "heatmap": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/heatmap.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/heatmap.tsx",
+    "dependence": [
+      "use-chart-palette",
+      "cn"
+    ]
   },
   "icon-arrow-down": {
     "type": "component",
@@ -635,13 +726,17 @@
     "skin": "https://litefy.top/r/app/ui/skins/image.tsx",
     "dependence": [
       "use-image-status",
-      "icon-x"
+      "icon-x",
+      "cn"
     ]
   },
   "input-otp": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/input-otp.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/input-otp.tsx"
+    "skin": "https://litefy.top/r/app/ui/skins/input-otp.tsx",
+    "dependence": [
+      "cn"
+    ]
   },
   "input": {
     "type": "component",
@@ -649,7 +744,8 @@
     "skin": "https://litefy.top/r/app/ui/skins/input.tsx",
     "dependence": [
       "form-field",
-      "field"
+      "field",
+      "cn"
     ]
   },
   "lattice-loader": {
@@ -658,13 +754,33 @@
     "skin": "https://litefy.top/r/app/ui/skins/lattice-loader.tsx",
     "dependence": [
       "icon-check",
-      "icon-x"
+      "icon-x",
+      "cn"
+    ]
+  },
+  "line-chart": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/line-chart.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/line-chart.tsx",
+    "dependence": [
+      "chart-kit",
+      "chart-paint",
+      "use-chart-palette",
+      "chart-legend",
+      "icon-minus",
+      "icon-move-horizontal",
+      "icon-plus",
+      "icon-rotate-ccw",
+      "cn"
     ]
   },
   "list": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/list.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/list.tsx"
+    "skin": "https://litefy.top/r/app/ui/skins/list.tsx",
+    "dependence": [
+      "cn"
+    ]
   },
   "listbox": {
     "type": "component",
@@ -692,14 +808,18 @@
   "meter": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/meter.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/meter.tsx"
+    "skin": "https://litefy.top/r/app/ui/skins/meter.tsx",
+    "dependence": [
+      "cn"
+    ]
   },
   "metergroup": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/metergroup.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/metergroup.tsx",
     "dependence": [
-      "use-chart-palette"
+      "use-chart-palette",
+      "cn"
     ]
   },
   "multi-combobox": {
@@ -710,7 +830,9 @@
       "icon-x",
       "button",
       "listbox",
-      "use-remote-pagination"
+      "use-remote-pagination",
+      "hint",
+      "cn"
     ]
   },
   "multi-select": {
@@ -723,7 +845,8 @@
       "form-field",
       "field",
       "cn",
-      "listbox"
+      "listbox",
+      "hint"
     ]
   },
   "native-select": {
@@ -733,7 +856,9 @@
     "dependence": [
       "icon-chevron-down",
       "field",
-      "select-shell"
+      "select-shell",
+      "hint",
+      "cn"
     ]
   },
   "nav-bar": {
@@ -743,17 +868,38 @@
     "dependence": [
       "button",
       "icon-chevron-down",
-      "popover"
+      "popover",
+      "cn"
     ]
   },
   "number-field": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/number-field.tsx",
     "dependence": [
-      "icon-minus",
-      "icon-plus",
       "form-field",
       "field",
+      "number-value",
+      "cn"
+    ]
+  },
+  "number-stepper": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/number-stepper.tsx",
+    "dependence": [
+      "icon-minus",
+      "icon-plus",
+      "number-value",
+      "cn"
+    ]
+  },
+  "page-nav": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/page-nav.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/page-nav.tsx",
+    "dependence": [
+      "icon-arrow-left",
+      "icon-arrow-right",
+      "chip-group",
       "cn"
     ]
   },
@@ -786,7 +932,9 @@
       "icon-eye",
       "icon-eye-off",
       "form-field",
-      "field"
+      "field",
+      "hint",
+      "cn"
     ]
   },
   "picker": {
@@ -795,7 +943,8 @@
     "skin": "https://litefy.top/r/app/ui/skins/picker.tsx",
     "dependence": [
       "use-floating-panel",
-      "floating-position"
+      "floating-position",
+      "cn"
     ]
   },
   "popover": {
@@ -805,7 +954,8 @@
     "dependence": [
       "button",
       "use-floating-panel",
-      "floating-position"
+      "floating-position",
+      "cn"
     ]
   },
   "preview-card": {
@@ -815,13 +965,16 @@
     "dependence": [
       "image",
       "tooltip",
-      "card"
+      "cn"
     ]
   },
   "progress": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/progress.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/progress.tsx"
+    "skin": "https://litefy.top/r/app/ui/skins/progress.tsx",
+    "dependence": [
+      "cn"
+    ]
   },
   "radar": {
     "type": "component",
@@ -830,7 +983,8 @@
     "dependence": [
       "use-chart-palette",
       "chart-kit",
-      "chart-legend"
+      "chart-legend",
+      "cn"
     ]
   },
   "radio": {
@@ -838,7 +992,19 @@
     "url": "https://litefy.top/r/app/ui/components/radio.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/radio.tsx",
     "dependence": [
-      "form-context"
+      "form-context",
+      "cn"
+    ]
+  },
+  "scatter": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/scatter.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/scatter.tsx",
+    "dependence": [
+      "chart-kit",
+      "use-chart-palette",
+      "chart-legend",
+      "cn"
     ]
   },
   "segment": {
@@ -846,7 +1012,8 @@
     "url": "https://litefy.top/r/app/ui/components/segment.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/segment.tsx",
     "dependence": [
-      "button"
+      "button",
+      "cn"
     ]
   },
   "select": {
@@ -860,18 +1027,26 @@
       "form-field",
       "field",
       "select-shell",
-      "listbox"
+      "listbox",
+      "hint",
+      "cn"
     ]
   },
   "separator": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/separator.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/separator.tsx"
+    "skin": "https://litefy.top/r/app/ui/skins/separator.tsx",
+    "dependence": [
+      "cn"
+    ]
   },
   "sidebar": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/sidebar.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/sidebar.tsx"
+    "skin": "https://litefy.top/r/app/ui/skins/sidebar.tsx",
+    "dependence": [
+      "cn"
+    ]
   },
   "slider": {
     "type": "component",
@@ -886,7 +1061,8 @@
     "url": "https://litefy.top/r/app/ui/components/sparkline.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/sparkline.tsx",
     "dependence": [
-      "chart-kit"
+      "chart-kit",
+      "cn"
     ]
   },
   "steps": {
@@ -905,13 +1081,17 @@
     "dependence": [
       "icon-arrow-left",
       "icon-arrow-right",
-      "use-motion-preference"
+      "use-motion-preference",
+      "cn"
     ]
   },
   "switch": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/switch.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/switch.tsx"
+    "skin": "https://litefy.top/r/app/ui/skins/switch.tsx",
+    "dependence": [
+      "cn"
+    ]
   },
   "table": {
     "type": "component",
@@ -920,7 +1100,8 @@
     "dependence": [
       "icon-minus",
       "checkbox",
-      "use-virtual-scroll"
+      "use-virtual-scroll",
+      "cn"
     ]
   },
   "tabs": {
@@ -939,7 +1120,8 @@
     "skin": "https://litefy.top/r/app/ui/skins/textarea.tsx",
     "dependence": [
       "form-field",
-      "field"
+      "field",
+      "cn"
     ]
   },
   "thought-line": {
@@ -950,13 +1132,17 @@
       "icon-check",
       "icon-chevron-down",
       "icon-sparkle",
-      "lattice-loader"
+      "lattice-loader",
+      "cn"
     ]
   },
   "timeline": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/timeline.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/timeline.tsx"
+    "skin": "https://litefy.top/r/app/ui/skins/timeline.tsx",
+    "dependence": [
+      "cn"
+    ]
   },
   "toast": {
     "type": "component",
@@ -969,7 +1155,8 @@
       "icon-triangle-alert",
       "icon-x",
       "use-spin",
-      "scheme-duration"
+      "scheme-duration",
+      "cn"
     ]
   },
   "toc": {
@@ -979,20 +1166,25 @@
     "dependence": [
       "icon-chevron-down",
       "popover",
-      "use-scroll-spy"
+      "use-scroll-spy",
+      "cn"
     ]
   },
   "toggle": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/toggle.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/toggle.tsx"
+    "skin": "https://litefy.top/r/app/ui/skins/toggle.tsx",
+    "dependence": [
+      "cn"
+    ]
   },
   "tooltip": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/tooltip.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/tooltip.tsx",
     "dependence": [
-      "floating-position"
+      "floating-position",
+      "cn"
     ]
   },
   "transfer": {
@@ -1019,12 +1211,18 @@
   "upload": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/upload.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/upload.tsx"
+    "skin": "https://litefy.top/r/app/ui/skins/upload.tsx",
+    "dependence": [
+      "cn"
+    ]
   },
   "watermark": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/watermark.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/watermark.tsx"
+    "skin": "https://litefy.top/r/app/ui/skins/watermark.tsx",
+    "dependence": [
+      "cn"
+    ]
   },
   "chart-kit": {
     "type": "util",
@@ -1070,6 +1268,10 @@
   "is-icon-only": {
     "type": "util",
     "url": "https://litefy.top/r/app/ui/utils/is-icon-only.ts"
+  },
+  "number-value": {
+    "type": "util",
+    "url": "https://litefy.top/r/app/ui/utils/number-value.ts"
   },
   "scheme-duration": {
     "type": "util",
@@ -1159,48 +1361,72 @@
   },
   "badge": {
     "type": "skin",
-    "url": "https://litefy.top/r/app/ui/skins/badge.tsx"
-  },
-  "callout": {
-    "type": "skin",
-    "url": "https://litefy.top/r/app/ui/skins/callout.tsx"
-  },
-  "card": {
-    "type": "skin",
-    "url": "https://litefy.top/r/app/ui/skins/card.tsx"
+    "url": "https://litefy.top/r/app/ui/skins/badge.tsx",
+    "dependence": [
+      "cn"
+    ]
   },
   "check-list-box": {
     "type": "skin",
     "url": "https://litefy.top/r/app/ui/skins/check-list-box.tsx",
     "dependence": [
       "checkbox",
-      "listbox"
+      "listbox",
+      "cn"
     ]
   },
   "color-swatch": {
     "type": "skin",
-    "url": "https://litefy.top/r/app/ui/skins/color-swatch.tsx"
+    "url": "https://litefy.top/r/app/ui/skins/color-swatch.tsx",
+    "dependence": [
+      "segment",
+      "cn"
+    ]
   },
   "data-table-chrome": {
     "type": "skin",
     "url": "https://litefy.top/r/app/ui/skins/data-table-chrome.ts"
   },
+  "data-table-filter-full": {
+    "type": "skin",
+    "url": "https://litefy.top/r/app/ui/skins/data-table-filter-full.tsx",
+    "dependence": [
+      "data-table-filter",
+      "data-table-filter-date",
+      "data-table-filter-text"
+    ]
+  },
+  "hint": {
+    "type": "skin",
+    "url": "https://litefy.top/r/app/ui/skins/hint.ts",
+    "dependence": [
+      "cn"
+    ]
+  },
   "number": {
     "type": "skin",
     "url": "https://litefy.top/r/app/ui/skins/number.tsx",
     "dependence": [
-      "field"
+      "field",
+      "number-field",
+      "cn"
     ]
-  },
-  "paper": {
-    "type": "skin",
-    "url": "https://litefy.top/r/app/ui/skins/paper.tsx"
   },
   "select-shell": {
     "type": "skin",
     "url": "https://litefy.top/r/app/ui/skins/select-shell.ts",
     "dependence": [
-      "field"
+      "field",
+      "cn"
+    ]
+  },
+  "stepper": {
+    "type": "skin",
+    "url": "https://litefy.top/r/app/ui/skins/stepper.tsx",
+    "dependence": [
+      "field",
+      "number-stepper",
+      "cn"
     ]
   },
   "icons/phosphor": {
@@ -1320,7 +1546,6 @@
     "url": "https://litefy.top/r/app/demos/templates/app-gallery/demo.tsx",
     "installAs": "app-gallery.tsx",
     "dependence": [
-      "card",
       "chip-group",
       "cn",
       "use-dominant-color"
@@ -1391,7 +1616,6 @@
     "installAs": "login.tsx",
     "dependence": [
       "button",
-      "card",
       "form",
       "input",
       "password"

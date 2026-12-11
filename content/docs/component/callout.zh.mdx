@@ -9,24 +9,36 @@ description: 承载提示语义的引用块——默认 info，data-variant 切�
 
 ## 用法
 
-块级提示容器，`data-variant` 切 `success` / `warning` / `destructive` 语义色。
+块级语义提示，`data-variant` 切语义色，缺省 `info`。
 
 <ComponentPreview
   name="callout-basic"
+/>
+
+### 自定义
+
+`label` 换标题文案（传 `null` 去掉标题行），`iconNode` 整位换图标。
+
+<ComponentPreview
+  name="callout-custom"
 />
 
 ## API 参考
 
 ### Callout
 
-纯样式组件——无骨架、无交互态，内容直接渲染在块内。
+骨架自带头结构——类型图标 + 类型标题，正文渲染在 `children`。
 
-| 属性          | 类型                            | 描述                                                 |
-| ----------- | ----------------------------- | -------------------------------------------------- |
-| `role`      | `string`                      | 块的 ARIA 角色，可按语义改为 `alert` / `status` 等，默认 `"note"` |
-| `children`  | `React.ReactNode`             | 提示内容                                               |
-| `className` | `string`                      | 块的自定义类名；默认 `w-full min-w-0`                                            |
-| `...props`  | `React.ComponentProps<"div">` | 支持全部 div 原生属性                                      |
+| 属性          | 类型                                                            | 描述                                                                                 |
+| ----------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `data-variant` | `"info" \| "success" \| "warning" \| "destructive"`           | 语义变体，默认 `info`；越界值先归一到 `info`                                                          |
+| `label`     | `React.ReactNode`                                             | 类型标题；缺省随变体取英文类型词 Info / Success / Warning / Destructive，传 `null` 不渲染标题行                 |
+| `iconNode`  | `React.ReactNode`                                             | 图标内容，整位替换内置字形                                                                      |
+| `role`      | `string`                                                      | 块的 ARIA 角色，可按语义改为 `alert` / `status` 等，默认 `"note"`                                       |
+| `className` | `string`                                                      | 块的自定义类名；默认 `w-full min-w-0`                                                          |
+| `classNames` | `{ icon?; content?; label?; body? }`，值为 `string`             | 图标盒、文本列、标题与正文的自定义类名                                                                |
+| `styles`    | `{ icon?; content?; label?; body? }`，值为 `React.CSSProperties` | 对应槽位的内联样式                                                                          |
+| `...props`  | `React.ComponentProps<"div">`                                 | 支持全部 div 原生属性                                                                       |
 
 ## 键盘交互
 
@@ -34,6 +46,6 @@ description: 承载提示语义的引用块——默认 info，data-variant 切�
 
 ## 数据属性
 
-| 属性        | 描述                                                            |
-| ---------------- | ---------------------------------------------------------------------- |
-| `[data-variant]` | 语义变体：`success` / `warning` / `destructive`，缺省 `info`；铺对应语义静置背景色档（日夜同值）为底，start 侧深色竖线，图标与标题取配对 `*-fg` |
+| 属性               | 描述                                                                             |
+| ---------------- | ------------------------------------------------------------------------------ |
+| `[data-variant]` | 语义变体：`success` / `warning` / `destructive`，缺省 `info`（骨架输出归一后的值）；铺对应语义静置背景色档（日夜同值）为底，起始侧深色竖线，图标与标题取配对 `*-foreground` |

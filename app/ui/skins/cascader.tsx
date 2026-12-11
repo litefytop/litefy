@@ -3,6 +3,7 @@ import type { CascaderProps } from "../components/cascader";
 import { cn, mergeSlots } from "../utils/cn";
 import { listBoxClasses, listBoxViewportClasses } from "./listbox";
 import { popoverClasses } from "./popover";
+import { hintFooterClasses, hintKeyClasses, hintRowClasses } from "./hint";
 
 
 const rootLayoutClasses =
@@ -64,6 +65,9 @@ export function Cascader({ className, classNames, disabled, ...props }: Cascader
           slots,
         ),
         list: mergeSlots(listBoxClassesInPanel, classNames?.list),
+        footer: hintFooterClasses,
+        hint: hintRowClasses,
+        hintKey: hintKeyClasses,
       }}
     />
   );

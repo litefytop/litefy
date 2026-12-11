@@ -8,31 +8,49 @@ const rootVerticalClasses = "flex w-full min-w-0 flex-row";
 const listLayoutHorizontalClasses = "group flex min-w-0 items-center";
 const listLayoutVerticalClasses = "group flex min-w-0 flex-col items-stretch";
 
-const listSurfaceClasses = "bg-background text-foreground shadow-surface";
-
+/* line 横向：条底发丝线走满条宽，触发件常驻 2px 标示线占位 */
 const listLineHorizontalClasses = /* @__PURE__ */ cn(
   listLayoutHorizontalClasses,
-  "gap-x-2 border-b-frame border-b-border",
-  listSurfaceClasses,
+  "gap-x-2 border-b border-border",
 );
 const listLineVerticalClasses = /* @__PURE__ */ cn(
   listLayoutVerticalClasses,
-  "gap-x-2 border-b-frame border-b-border",
-  listSurfaceClasses,
+  "gap-y-2 border-e border-border",
 );
-const listBrowserHorizontalClasses = /* @__PURE__ */ cn(
+
+/* button：条无描边无底色，块状页签 */
+const listButtonHorizontalClasses = /* @__PURE__ */ cn(
   listLayoutHorizontalClasses,
-  "w-full gap-x-1 rounded-t-lg bg-muted",
+  "gap-x-2",
 );
-const listBrowserVerticalClasses = /* @__PURE__ */ cn(
+const listButtonVerticalClasses = /* @__PURE__ */ cn(
   listLayoutVerticalClasses,
-  "gap-x-1 rounded-s-lg bg-muted",
+  "gap-y-2",
+);
+
+/* card：发丝线以条内 before 伪元素绘制（条 relative 锚定），先于定位触发件绘制——激活页自铺底色盖住相连段 */
+const listCardHorizontalClasses = /* @__PURE__ */ cn(
+  listLayoutHorizontalClasses,
+  "relative gap-x-2 items-stretch",
+  "before:absolute before:inset-x-0 before:bottom-0 before:h-px before:bg-border before:content-['']",
+);
+const listCardVerticalClasses = /* @__PURE__ */ cn(
+  listLayoutVerticalClasses,
+  "relative gap-y-2",
+  "before:absolute before:inset-y-0 before:end-0 before:w-px before:bg-border before:content-['']",
+);
+
+/* slash：斜线分隔，仅横向（Semi 口径） */
+const listSlashClasses = /* @__PURE__ */ cn(
+  listLayoutHorizontalClasses,
+  "gap-x-6",
 );
 
 const scrollerClasses =
   "flex min-w-0 flex-1 items-center gap-x-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
-const scrollerBrowserClasses =
-  "flex min-w-0 flex-1 items-stretch gap-x-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+/* card 横向滚动轨：条目撑满条高 + 1px 底部内距容纳 -mb-px 探出，避免被裁切 */
+const scrollerCardHorizontalClasses =
+  "flex min-w-0 flex-1 items-stretch gap-x-2 overflow-x-auto pb-px [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
 const scrollLayoutClasses =
   "hidden min-h-control min-w-control shrink-0 items-center justify-center rounded-md " +
@@ -48,61 +66,98 @@ const scrollDisabledClasses = /* @__PURE__ */ cn(
 const scrollClassesByState = ({ disabled }: SlotState) =>
   disabled ? scrollDisabledClasses : scrollClasses;
 
-const triggerLayoutClasses =
-  "flex min-h-control items-center border-b-hair border-b-transparent px-4 py-2";
-const triggerStateClasses =
-  "data-[state=inactive]:hover:text-primary-hover data-[state=inactive]:hover:border-current " +
-  "data-[state=active]:text-primary data-[state=active]:border-current";
-
-const triggerClasses = /* @__PURE__ */ cn(
-  triggerLayoutClasses,
+/* line 触发件：文字态变体——未选中次要文字，hover 转主文字 + 灰线现形，激活主文字加粗 + primary 标示线 */
+const triggerLineLayoutHorizontalClasses =
+  "relative flex min-h-control items-center border-b-2 border-b-transparent px-4 py-2";
+const triggerLineLayoutVerticalClasses =
+  "relative flex min-h-control items-center border-s-2 border-s-transparent px-4 py-2";
+const triggerLineHorizontalClasses = /* @__PURE__ */ cn(
+  triggerLineLayoutHorizontalClasses,
   "cursor-pointer",
-  "text-sm control-label text-nowrap text-foreground",
-  triggerStateClasses,
+  "text-sm control-label text-nowrap text-muted-foreground",
+  "data-[state=inactive]:hover:border-border data-[state=inactive]:hover:text-foreground",
+  "data-[state=active]:border-b-primary data-[state=active]:text-foreground data-[state=active]:font-strong",
+);
+const triggerLineVerticalClasses = /* @__PURE__ */ cn(
+  triggerLineLayoutVerticalClasses,
+  "cursor-pointer",
+  "text-sm control-label text-nowrap text-muted-foreground",
+  "data-[state=inactive]:hover:border-border data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-foreground",
+  "data-[state=active]:border-s-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:font-strong",
 );
 
-const triggerDisabledClasses = /* @__PURE__ */ cn(
-  triggerLayoutClasses,
+/* button 触发件：块状 pill——hover accent 对，激活 primary 对（solid） */
+const triggerButtonLayoutClasses =
+  "relative flex min-h-control items-center rounded-md px-4 py-2";
+const triggerButtonClasses = /* @__PURE__ */ cn(
+  triggerButtonLayoutClasses,
+  "cursor-pointer",
+  "text-sm control-label text-nowrap text-muted-foreground",
+  "data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-foreground",
+  "data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:font-strong",
+);
+
+/* card 触发件：页签卡——常驻 -mb-px/-me-px 探进滚动轨内距贴住条内发丝线，激活页铺底盖线与内容体相连 */
+const triggerCardLayoutHorizontalClasses =
+  "relative flex min-h-control items-center -mb-px rounded-t-md border-x border-t border-transparent px-4 py-2";
+const triggerCardLayoutVerticalClasses =
+  "relative flex min-h-control items-center -me-px rounded-l-md border-y border-s border-transparent px-4 py-2";
+const triggerCardHorizontalClasses = /* @__PURE__ */ cn(
+  triggerCardLayoutHorizontalClasses,
+  "cursor-pointer",
+  "text-sm control-label text-nowrap text-muted-foreground",
+  "data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-foreground",
+  "data-[state=active]:border-border data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:font-strong",
+);
+const triggerCardVerticalClasses = /* @__PURE__ */ cn(
+  triggerCardLayoutVerticalClasses,
+  "cursor-pointer",
+  "text-sm control-label text-nowrap text-muted-foreground",
+  "data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-foreground",
+  "data-[state=active]:border-border data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:font-strong",
+);
+
+/* slash 触发件：斜线分隔——after 落在条目间隙，末项隐藏 */
+const triggerSlashLayoutClasses =
+  "relative flex min-h-control items-center px-4 py-2 " +
+  "after:absolute after:end-[-0.75rem] after:top-1/2 after:h-3.5 after:w-px after:-translate-y-1/2 after:rotate-[30deg] after:bg-border after:content-[''] " +
+  "last:after:hidden";
+const triggerSlashClasses = /* @__PURE__ */ cn(
+  triggerSlashLayoutClasses,
+  "cursor-pointer",
+  "text-sm control-label text-nowrap text-muted-foreground",
+  "data-[state=inactive]:hover:text-foreground",
+  "data-[state=active]:text-foreground data-[state=active]:font-strong",
+);
+
+const triggerLineDisabledClasses = /* @__PURE__ */ cn(
+  triggerLineLayoutHorizontalClasses,
+  "cursor-not-allowed text-disabled-foreground",
+);
+const triggerLineVerticalDisabledClasses = /* @__PURE__ */ cn(
+  triggerLineLayoutVerticalClasses,
+  "cursor-not-allowed text-disabled-foreground",
+);
+const triggerBlockDisabledClasses = /* @__PURE__ */ cn(
+  triggerButtonLayoutClasses,
+  "cursor-not-allowed bg-disabled text-disabled-foreground",
+);
+const triggerCardHorizontalDisabledClasses = /* @__PURE__ */ cn(
+  triggerCardLayoutHorizontalClasses,
+  "cursor-not-allowed bg-disabled text-disabled-foreground",
+);
+const triggerCardVerticalDisabledClasses = /* @__PURE__ */ cn(
+  triggerCardLayoutVerticalClasses,
+  "cursor-not-allowed bg-disabled text-disabled-foreground",
+);
+const triggerSlashDisabledClasses = /* @__PURE__ */ cn(
+  triggerSlashLayoutClasses,
   "cursor-not-allowed text-disabled-foreground",
 );
 
-const contentClasses = "w-full rounded-lg bg-background p-4 text-base leading-body";
-const contentBrowserHorizontalClasses = "w-full rounded-b-lg bg-background p-4 text-base leading-body";
-const contentBrowserVerticalClasses = "w-full rounded-e-lg bg-background p-4 text-base leading-body";
+const contentClasses = "w-full p-4 text-base leading-body";
 
-/* browser 纵向沿用块状 pill（激活铺 primary 对），落在 muted 条上 */
-const triggerPillLayoutClasses =
-  "flex min-h-control items-center rounded-md px-4 py-2";
-const triggerPillClasses = /* @__PURE__ */ cn(
-  triggerPillLayoutClasses,
-  "cursor-pointer",
-  "text-sm leading-5 control-label text-nowrap text-foreground",
-  "data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-foreground",
-  "data-[state=active]:bg-primary data-[state=active]:text-primary-foreground",
-);
-const triggerPillDisabledClasses = /* @__PURE__ */ cn(
-  triggerPillLayoutClasses,
-  "cursor-not-allowed bg-disabled text-disabled-foreground",
-);
-
-const triggerBrowserLayoutClasses =
-  "flex min-h-control items-center rounded-t-lg px-4 py-2";
-
-const triggerBrowserClasses = /* @__PURE__ */ cn(
-  triggerBrowserLayoutClasses,
-  "cursor-pointer",
-  "text-sm leading-5 control-label text-nowrap",
-  "data-[state=inactive]:text-muted-foreground data-[state=inactive]:hover:bg-accent " +
-    "data-[state=inactive]:hover:text-accent-foreground",
-  "data-[state=active]:bg-background data-[state=active]:text-foreground",
-);
-
-const triggerBrowserDisabledClasses = /* @__PURE__ */ cn(
-  triggerBrowserLayoutClasses,
-  "cursor-not-allowed bg-disabled text-disabled-foreground",
-);
-
-type TabsVariant = "line" | "browser";
+type TabsVariant = "line" | "button" | "card" | "slash";
 
 const tabsClassesByState = (
   variant: TabsVariant,
@@ -111,14 +166,15 @@ const tabsClassesByState = (
 ) => {
   const vertical = orientation === "vertical";
   if (disabled) {
-    return variant === "browser"
-      ? vertical ? triggerPillDisabledClasses : triggerBrowserDisabledClasses
-      : triggerDisabledClasses;
+    if (variant === "line") return vertical ? triggerLineVerticalDisabledClasses : triggerLineDisabledClasses;
+    if (variant === "card") return vertical ? triggerCardVerticalDisabledClasses : triggerCardHorizontalDisabledClasses;
+    if (variant === "slash") return triggerSlashDisabledClasses;
+    return triggerBlockDisabledClasses;
   }
-  if (variant === "browser") {
-    return vertical ? triggerPillClasses : triggerBrowserClasses;
-  }
-  return triggerClasses;
+  if (variant === "line") return vertical ? triggerLineVerticalClasses : triggerLineHorizontalClasses;
+  if (variant === "card") return vertical ? triggerCardVerticalClasses : triggerCardHorizontalClasses;
+  if (variant === "slash") return triggerSlashClasses;
+  return triggerButtonClasses;
 };
 
 export interface TabsSkinProps extends TabsProps {
@@ -127,23 +183,23 @@ export interface TabsSkinProps extends TabsProps {
 
 const tabsSlots = (variant: TabsVariant, orientation: TabsOrientation) => {
   const vertical = orientation === "vertical";
-  const browser = variant === "browser";
-  const listClasses = vertical ? listLineVerticalClasses : listLineHorizontalClasses;
-  const listBrowserClasses = vertical ? listBrowserVerticalClasses : listBrowserHorizontalClasses;
+  const listClasses = (() => {
+    if (variant === "line") return vertical ? listLineVerticalClasses : listLineHorizontalClasses;
+    if (variant === "button") return vertical ? listButtonVerticalClasses : listButtonHorizontalClasses;
+    if (variant === "card") return vertical ? listCardVerticalClasses : listCardHorizontalClasses;
+    return listSlashClasses;
+  })();
+  const scroller = (() => {
+    if (variant === "card" && !vertical) return scrollerCardHorizontalClasses;
+    return scrollerClasses;
+  })();
   return {
-    root: browser
-      ? /* @__PURE__ */ cn(
-          vertical ? rootVerticalClasses : rootHorizontalClasses,
-          "rounded-lg border-frame border-border bg-background",
-        )
-      : vertical ? rootVerticalClasses : rootHorizontalClasses,
-    list: browser ? listBrowserClasses : listClasses,
-    scroller: browser && !vertical ? scrollerBrowserClasses : scrollerClasses,
+    root: vertical ? rootVerticalClasses : rootHorizontalClasses,
+    list: listClasses,
+    scroller,
     scroll: scrollClassesByState,
     trigger: (state: SlotState) => tabsClassesByState(variant, orientation, state),
-    content: browser
-      ? vertical ? contentBrowserVerticalClasses : contentBrowserHorizontalClasses
-      : contentClasses,
+    content: contentClasses,
   };
 };
 

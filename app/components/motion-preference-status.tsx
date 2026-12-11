@@ -8,6 +8,23 @@ const MODE_LABELS: Record<"zh" | "en", Record<MotionMode, string>> = {
   en: { system: "System", reduce: "Reduce", full: "Full" },
 };
 
+const LABELS = {
+  en: {
+    systemPreference: "System preference: ",
+    appSetting: "App setting: ",
+    result: "Result: ",
+    paused: " — animations are paused.",
+    playing: " — animations play.",
+  },
+  zh: {
+    systemPreference: "系统偏好：",
+    appSetting: "应用内设置：",
+    result: "实际结果：",
+    paused: "，动画类示例会暂停。",
+    playing: "，动画类示例会播放。",
+  },
+} as const;
+
 export function MotionPreferenceStatus() {
   const systemReduced = useReducedMotion();
   const motion = useMotionPreference();
@@ -19,23 +36,17 @@ export function MotionPreferenceStatus() {
   return (
     <div role="status" className="flex flex-col gap-1 text-sm">
       <p className="m-0">
-        {zh ? "系统偏好：" : "System preference: "}
+        {LABELS[zh ? "zh" : "en"].systemPreference}
         <code>{systemValue}</code>
       </p>
       <p className="m-0">
-        {zh ? "应用内设置：" : "App setting: "}
+        {LABELS[zh ? "zh" : "en"].appSetting}
         {MODE_LABELS[zh ? "zh" : "en"][motion.mode]}
       </p>
       <p className="m-0">
-        {zh ? "实际结果：" : "Result: "}
+        {LABELS[zh ? "zh" : "en"].result}
         <code>{effective}</code>
-        {zh
-          ? motion.reduced
-            ? "，动画类示例会暂停。"
-            : "，动画类示例会播放。"
-          : motion.reduced
-            ? " — animations are paused."
-            : " — animations play."}
+        {LABELS[zh ? "zh" : "en"][motion.reduced ? "paused" : "playing"]}
       </p>
     </div>
   );

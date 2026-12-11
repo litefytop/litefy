@@ -1,7 +1,7 @@
 import type { LinksFunction, MetaFunction } from "react-router";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import neonShowcaseHref from "./neon-showcase.css?url";
-import { AnimatedContent, Button, Card, NavBar } from "@/ui/skins";
+import { AnimatedContent, Button, NavBar } from "@/ui/skins";
 import { buttonVariants, chipBase, chipVariants, cn } from "@/ui/skins";
 import { ShaderBackground } from "../components/shader-background";
 import { AppearancePanel } from "../components/appearance-panel";
@@ -32,9 +32,11 @@ type Lang = "zh" | "en";
 
 const tpl = findStyleTemplate("neon-gradient");
 
+const META_NAME_SUFFIX = { zh: "方案", en: " Style" } as const;
+
 export const meta: MetaFunction = ({ params }) => {
   const lang = params.lang === "zh" ? "zh" : "en";
-  const name = lang === "zh" ? `${tpl?.name.zh}方案` : `${tpl?.name.en} Style`;
+  const name = `${tpl?.name[lang]}${META_NAME_SUFFIX[lang]}`;
   return [{ title: `${name} — Litefy UI` }];
 };
 
@@ -550,8 +552,8 @@ function Hero({ t, lang }: { t: T; lang: Lang }) {
       <div className={cn(CONTAINER, "relative flex flex-col gap-8")}>
         <div className="flex flex-col gap-3">
           <p className="typo-kicker">{t.hero.eyebrow}</p>
-          <h1 className="typo-headline">{lang === "zh" ? tpl?.name.zh : tpl?.name.en}</h1>
-          <p className={LEAD}>{lang === "zh" ? tpl?.desc.zh : tpl?.desc.en}</p>
+          <h1 className="typo-headline">{tpl?.name[lang]}</h1>
+          <p className={LEAD}>{tpl?.desc[lang]}</p>
           <div className="flex flex-wrap gap-2">
             <Link to={`/neon/${lang}/docs/overview`} className={buttonVariants.primary}>
               {t.hero.cta1}
@@ -716,7 +718,7 @@ function LawsBlock({ t }: { t: T }) {
         <SectionHead eyebrow={l.eyebrow} title={l.title} lead={l.lead} onSurface />
         <div className="grid gap-4 md:grid-cols-2">
           {l.items.map((item, i) => (
-            <Card key={item.tag} className="h-full max-w-none">
+            <div key={item.tag} className="card bg-card text-card-foreground h-full max-w-none flex flex-col gap-4 p-6">
               <div className="flex items-center gap-2">
                 <span className={cn(chipBase, chipVariants.primary)}>
                   {String(i + 1).padStart(2, "0")}
@@ -785,7 +787,7 @@ function LawsBlock({ t }: { t: T }) {
                   </>
                 )}
               </div>
-            </Card>
+            </div>
           ))}
         </div>
       </AnimatedContent>
@@ -833,7 +835,7 @@ function TypeBlock({ t }: { t: T }) {
       <AnimatedContent className={cn(CONTAINER, "flex flex-col gap-6")}>
         <SectionHead eyebrow={ty.eyebrow} title={ty.title} lead={ty.lead} />
         <div className="grid gap-4 lg:grid-cols-3">
-          <Card className="h-full max-w-none">
+          <div className="card bg-card text-card-foreground h-full max-w-none flex flex-col gap-4 p-6">
             <h3 className="text-sm font-bold">{ty.ladder}</h3>
             <div className="flex flex-col gap-5">
               {groups.map(({ caption, rows }) => (
@@ -855,8 +857,8 @@ function TypeBlock({ t }: { t: T }) {
                 </div>
               ))}
             </div>
-          </Card>
-          <Card className="h-full max-w-none lg:col-span-2">
+          </div>
+          <div className="card bg-card text-card-foreground h-full max-w-none lg:col-span-2 flex flex-col gap-4 p-6">
             <h3 className="text-sm font-bold">{ty.prose}</h3>
             <div className="typography max-w-[40em] [&_p]:mt-4 [&_h2]:mt-7 [&_h3]:mt-6 [&_ul]:mt-4 [&_blockquote]:mt-5 [&_li+li]:mt-2 [&>:first-child]:mt-0">
               <h2>{ty.essayTitle}</h2>
@@ -875,7 +877,7 @@ function TypeBlock({ t }: { t: T }) {
               </ul>
               <blockquote>{ty.quote}</blockquote>
             </div>
-          </Card>
+          </div>
         </div>
       </AnimatedContent>
     </section>
@@ -890,7 +892,7 @@ function RulesBlock({ t }: { t: T }) {
         <SectionHead eyebrow={r.eyebrow} title={r.title} lead={r.lead} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {r.principles.map((p) => (
-            <Card key={p.n} className="h-full max-w-none">
+            <div key={p.n} className="card bg-card text-card-foreground h-full max-w-none flex flex-col gap-4 p-6">
               <div className="flex items-center gap-2">
                 <span className={cn(chipBase, chipVariants.outline)}>
                   {p.n}
@@ -898,11 +900,11 @@ function RulesBlock({ t }: { t: T }) {
                 <h3 className="text-sm font-bold">{p.title}</h3>
               </div>
               <p className="text-sm text-foreground">{p.body}</p>
-            </Card>
+            </div>
           ))}
         </div>
         <div className="grid gap-4 md:grid-cols-2">
-          <Card className="h-full max-w-none">
+          <div className="card bg-card text-card-foreground h-full max-w-none flex flex-col gap-4 p-6">
             <div className="flex items-center gap-2 border-b-control border-border pb-3">
               <Check className="size-4" aria-hidden />
               <h3 className="text-sm font-bold tracking-label uppercase">{r.doTitle}</h3>
@@ -915,8 +917,8 @@ function RulesBlock({ t }: { t: T }) {
                 </li>
               ))}
             </ul>
-          </Card>
-          <Card className="h-full max-w-none">
+          </div>
+          <div className="card bg-card text-card-foreground h-full max-w-none flex flex-col gap-4 p-6">
             <div className="flex items-center gap-2 border-b-control border-border pb-3">
               <X className="size-4" aria-hidden />
               <h3 className="text-sm font-bold tracking-label uppercase">{r.dontTitle}</h3>
@@ -929,7 +931,7 @@ function RulesBlock({ t }: { t: T }) {
                 </li>
               ))}
             </ul>
-          </Card>
+          </div>
         </div>
       </AnimatedContent>
     </section>

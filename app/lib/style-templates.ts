@@ -1,3 +1,4 @@
+import { FACTORY_SNAPSHOT } from "litefy-theme-tint";
 import { i18n, siteDefaultLanguage } from "./i18n";
 
 export const LANGUAGES: string[] = [...i18n.languages];
@@ -5,14 +6,15 @@ export const LANGUAGES: string[] = [...i18n.languages];
 /* Swatch literals: a swatch never paints a runtime variable — the panel lives
    inside the lane's own page, so `var(--primary)` would resolve to the lane the
    panel happens to sit on and all four swatches would come out identical.
-   Values are the lane's light-mode `:root` originals, copied verbatim, plus the
-   corner radius the swatch should borrow from that style. */
+   Values are the lane's light-mode `:root` originals, copied verbatim.
+   自定义槽不抄字面量：出厂身份直接读引擎出厂快照（单一权威律，源头是
+   minimal index.css，用户定 2026-12-11）；预设三套仍逐案抄录自己的字面。
+   identity 只答四色——形状签名（圆角）曾在预留槽里，从未被消费，已撤。 */
 export interface StyleIdentity {
   primary: string;
   accent: string;
   background: string;
   muted: string;
-  radius: string;
 }
 
 export interface StyleTemplate {
@@ -41,11 +43,10 @@ export const STYLE_TEMPLATES: StyleTemplate[] = [
     pathPrefix: "",
     editable: true,
     identity: {
-      primary: "oklch(14.5% 0 none)",
-      accent: "oklch(87% 0 none)",
-      background: "oklch(97% 0 none)",
-      muted: "oklch(92.2% 0 none)",
-      radius: "6px",
+      primary: FACTORY_SNAPSHOT.colors.light.primary,
+      accent: FACTORY_SNAPSHOT.colors.light.accent,
+      background: FACTORY_SNAPSHOT.colors.light.background,
+      muted: FACTORY_SNAPSHOT.colors.light.muted,
     },
   },
   {
@@ -63,7 +64,6 @@ export const STYLE_TEMPLATES: StyleTemplate[] = [
       accent: "oklch(90.5% 0.182 98.111)",
       background: "oklch(96% 0.014 85)",
       muted: "oklch(89.7% 0.196 126.665)",
-      radius: "0px",
     },
   },
   {
@@ -81,7 +81,6 @@ export const STYLE_TEMPLATES: StyleTemplate[] = [
       accent: "#f472b6",
       background: "oklch(97.5% 0.015 325)",
       muted: "#e9d5ff",
-      radius: "12px",
     },
   },
   {
@@ -99,7 +98,6 @@ export const STYLE_TEMPLATES: StyleTemplate[] = [
       accent: "oklch(82.8% 0.09 240.876)",
       background: "oklch(97.7% 0.009 236)",
       muted: "oklch(95.1% 0.018 236)",
-      radius: "0px",
     },
   },
 ];
@@ -133,7 +131,7 @@ export function stripSchemePrefix(pathname: string): string {
   return pathname.slice(prefix.length) || "/";
 }
 
-const LANE_HREF = /^\/(en|zh)(?:\/docs(?:\/|$)|\/tools\/(?:color|appearance)(?:\/|$)|$)/u;
+const LANE_HREF = /^\/(en|zh)(?:\/docs(?:\/|$)|\/tools\/color(?:\/|$)|$)/u;
 
 export function toSchemeHref(pathname: string, href: string): string {
   const prefix = schemePrefixOf(pathname);
@@ -141,10 +139,10 @@ export function toSchemeHref(pathname: string, href: string): string {
   return `${prefix}${href}`;
 }
 
-/* The theme editor exists on the default route only — entrances always point at
-   the prefix-less path, never at the lane they sit on. */
+/* The theme editor is the custom slot's showcase itself (`/:lang/showcase/custom`)
+   — entrances always point at the prefix-less path, never at the lane they sit on. */
 export function editorHref(lang: string): string {
-  return `/${lang}/tools/appearance`;
+  return `/${lang}/showcase/custom`;
 }
 
 export function toStylePath(pathname: string, target: StyleTemplate): string {
@@ -153,12 +151,6 @@ export function toStylePath(pathname: string, target: StyleTemplate): string {
     ? pathname.slice(current.pathPrefix.length)
     : pathname;
   if (rest === "/") return target.pathPrefix || "/";
-  /* The editor has no preset twin (preset lanes redirect back), so a preset
-     picked while editing lands on that lane's home instead of a bounce. */
-  const editorTail = /^\/(en|zh)\/tools\/appearance$/u;
-  if (target.pathPrefix && editorTail.test(rest)) {
-    return `${target.pathPrefix}${rest.replace(/\/tools\/appearance$/u, "")}`;
-  }
   const tail = rest.replace(/^(\/[^/]+\/showcase\/)[^/]+$/u, `$1${target.slug}`);
   return `${target.pathPrefix}${tail}` || "/";
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Card, chipBase, chipVariants, cn } from "@/ui/skins";
+import { chipBase, chipVariants, cn } from "@/ui/skins";
 import { useDominantColor } from "@/ui/utils";
 
 interface AppEntry {
@@ -91,7 +91,7 @@ export default function Demo() {
 function GalleryTile({ app }: { app: AppEntry }) {
   const color = useDominantColor(app.icon);
   return (
-    <Card size="sm" className="h-full max-w-none" classNames={{ inner: "gap-2" }}>
+    <div className="card bg-card text-card-foreground h-full max-w-none flex flex-col gap-2 p-3">
       <div
         className="flex h-28 items-center justify-center rounded-md"
         style={{ backgroundColor: color }}
@@ -111,6 +111,6 @@ function GalleryTile({ app }: { app: AppEntry }) {
           <span className="text-xs font-field">{app.price}</span>
         )}
       </div>
-    </Card>
+    </div>
   );
 }

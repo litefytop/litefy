@@ -1,0 +1,55 @@
+---
+title: PageNav 页间导航
+description: 路由无关的相邻页导航——上一页 / 下一页，目标由消费方给，跳转经回调回交
+---
+
+## 安装
+
+<Installation name="page-nav" />
+
+## 用法
+
+两条相邻页跳转：目标与顺序由 `previous` / `next` 给定，跳转经 `onNavigate` 回交，组件本身不认识路由。
+
+<ComponentPreview
+  name="page-nav-basic"
+/>
+
+## API 参考
+
+#### PageNav
+
+| 属性             | 类型                                                                              | 描述                                                        |
+| :------------- | :------------------------------------------------------------------------------ | :-------------------------------------------------------- |
+| `previous`     | `PageNavItem`                                                                   | 上一页条目，渲染在首端；缺省时该侧不渲染                                     |
+| `next`         | `PageNavItem`                                                                   | 下一页条目，渲染在尾端；缺省时该侧不渲染                                     |
+| `onNavigate`   | `(href: string, event: React.MouseEvent<HTMLAnchorElement>) => void`            | 普通左键点击拦截默认跳转并把目标地址回交；带修饰键与非主键放行原生，缺省时不拦截                 |
+| `previousIcon` | `React.ReactNode`                                                               | 上一页图标，缺省渲染内置 `ArrowLeft`                                  |
+| `nextIcon`     | `React.ReactNode`                                                               | 下一页图标，缺省渲染内置 `ArrowRight`                                 |
+| `className`    | `string`                                                                        | 自定义类名，作用于根 `<nav>`                                        |
+| `style`        | `React.CSSProperties`                                                           | 内联样式，作用于根 `<nav>`                                         |
+| `classNames`   | `previous` / `next` / `label` / `previousIcon` / `nextIcon`                     | 按插槽自定义类名                                                  |
+| `styles`       | `previous` / `next`                                                             | 两侧链接的内联样式                                                 |
+| `...props`     | `React.ComponentProps<"nav">`                                                   | 原生 nav 属性，展开到根元素                                         |
+
+#### PageNavItem
+
+| 字段          | 类型                | 描述                                |
+| :---------- | :---------------- | :-------------------------------- |
+| `label`     | `React.ReactNode` | 条目文字，单行短文本；超长时截断为省略号              |
+| `href`      | `string`          | 目标地址，渲染为真实 `<a href>`，右键复制与新窗口打开都读它 |
+| `ariaLabel` | `string`          | 可访问名；缺省时读条目文字                     |
+
+## 键盘交互
+
+| 按键 | 描述 |
+| --- | --- |
+| `Tab` | 依次到达两侧链接，它们是原生 `<a>`；无目标的一侧不渲染，不进入 Tab 序 |
+| `Enter` | 原生激活；传了 `onNavigate` 时由回调接管跳转 |
+| `Ctrl` / `⌘` / `Shift` / `Alt` + 点击 | 放行原生行为（新标签页、新窗口），不触发 `onNavigate` |
+
+## 数据属性
+
+骨架不在本组件上发射 `data-*`。
+
+根 `<nav>` 的 `aria-label` 由消费方传入，两侧链接的可访问名缺省读条目文字。

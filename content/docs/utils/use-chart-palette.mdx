@@ -14,7 +14,7 @@ Chart series color hook: returns `count` (default 8) colors as CSS color strings
 ```tsx
 import { useChartPalette } from "@/ui";
 
-function Chart({ series }: { series: number[][] }) {
+function TrendChart({ series }: { series: number[][] }) {
   const palette = useChartPalette({ mode: "mono" });
 
   return series.map((data, i) => (

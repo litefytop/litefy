@@ -9,24 +9,7 @@ description: 锚定面板的原生 popover 生命周期 —— 显隐同步、�
 
 ## 用法
 
-锚定面板的原生 popover 生命周期：用 `open` 同步面板显隐，外点按下时关闭（排除锚点），并在开关前后保存与恢复焦点。
-
-```tsx
-import { useFloatingPanel } from "@/ui";
-
-function Popover({ open, onOpenChange }) {
-  const panelRef = useRef<HTMLDivElement>(null);
-  const anchorRef = useRef<HTMLButtonElement>(null);
-  useFloatingPanel({ open, panelRef, anchorRef, onOpenChange });
-
-  return (
-    <>
-      <button ref={anchorRef} data-anchor-name="trigger">触发器</button>
-      <div ref={panelRef} popover="manual" data-float-anchor="trigger" />
-    </>
-  );
-}
-```
+锚定面板的原生 popover 生命周期：用 `open` 同步面板显隐，外点按下时关闭（排除锚点），并在开关前后保存与恢复焦点。从 `@/ui` 导入 `useFloatingPanel`——`const panelRef = useRef<HTMLDivElement>(null)`、`const anchorRef = useRef<HTMLButtonElement>(null)`，调 `useFloatingPanel({ open, panelRef, anchorRef, onOpenChange })`；触发器绑 `anchorRef` 并写 `data-anchor-name="trigger"`，面板绑 `panelRef` 并写 `popover="manual"` 与 `data-float-anchor="trigger"`。
 
 ## API 参考
 

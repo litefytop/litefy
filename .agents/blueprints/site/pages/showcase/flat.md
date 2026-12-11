@@ -9,5 +9,6 @@
 - 规则：Do / Don't 两卡（形态见 `shared.md`「设计规则区形态律」）+ 七条识别点原则卡（冷调蓝系 / 发丝边界 / 全直角 / 零阴影 / 边界建层级 / 颜色带语义 / 克制）；原则卡静态
 - 收尾：六卡「为什么选 flat-minimal」（企业密度 / 状态分明 / AA 对比 / 克制动效 / 无阴影层级 / 零装饰），共享边框卡片表发丝版——容器四边闭合，分隔线只落非末行底边与非末列右边
 - 页脚：muted + 顶部发丝线，文档 / 样式 / 安装链接与语言切换，底行另设主页链接；文案双语内置路由内；meta 标题读方案名（用户定 2026-11-27：四车道全部放开收录，不再 noindex）
+- 文案律（`site/shell/i18n.md` 第 8 条）：界面文案住文件开头字典按归一 `lang` 索引；方案名、描述等 `{ zh, en }` 数据一律 `tpl?.name[lang]` / `tpl?.desc[lang]` 形态取值，不写 `lang === "zh" ? …zh : …en` 三元；meta 标题的语种后缀（zh「方案」/ en「 Style」）住文件开头 `META_NAME_SUFFIX` 字典，与方案名拼接
 - 缩略图：`assets/showcase/flat-minimal.webp`（2:1，本页首屏截图）登记进 ShowcaseCard THUMBS
 - 文字色配对：`EYEBROW` / `LEAD` 常量不固定文字色，hero 与统计格调用时配 `muted-foreground`，画布上的 `SectionHead` 配 `foreground`；色卡角色、交互说明、轨道标签、排版规格、原则卡与收尾卡正文 `foreground`；无状态背景的危险演示文字 `text-destructive`；真实 `bg-muted` 色块、收尾分区标题与页脚 `muted-foreground`，收尾分区内的 `bg-background` 卡片及其中 `bg-muted` 图标盒分别重新配对

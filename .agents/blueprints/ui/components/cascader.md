@@ -14,6 +14,8 @@
 - 面包屑：`inline-grid`，`gridTemplateColumns: repeat(cols, minmax(64px, 1fr))`，cols = max(1, path.length + (selected ? 1 : 0))——初始态 1 列全宽，选中后按路径级数动态增列，每列最小 64px；`path` 节点间插 `ChevronRight`（`aria-hidden`）分隔；每个触发钮带 `aria-expanded={openLevel === i}`，选中节点触发钮加 `aria-current="step"`；空态在面包屑根输出 `data-placeholder-shown`
 - 面板 `onOpenChange(false)` 时统一 `setOpenLevel(null)`
 - 锚点：`React.useId` 清洗为 `--cascader-{uid}-root`，根 div 输出 `data-anchor-name`，各级 `PopoverContent` 以 `anchorName` 关联
-- 导出 `CascaderTrigger`：纯透传 `<button>`
-- classNames 槽位：root/breadcrumb/trigger/chevron/menu/option/list；styles：root/trigger/menu；其余 props 透传根 div
+- 导出 `CascaderTrigger`：纯透传 `<button>`，转发 `ref`（供面板关闭后归还焦点）
+- 键盘导航（用户定 2026-12-11）：触发钮 ArrowDown / ArrowUp / Enter / Space 打开当前层级面板（`preventDefault` 防 Enter 误提交表单）；面板内 ↑↓ 移高亮与 Enter / Space 选中由内嵌 ListBox 自答（有 `children` 即进下级，叶子即提交）；面板内 `→` 同 Enter（进下级或提交叶子）、`←` 回上一层级面板（焦点随面板切换）、Esc 关闭当前面板并归还焦点到触发钮、Tab 关闭面板；`disabled` 时键盘整体失效（JS 守卫阻断）
+- 面板底部渲染固定键盘提示 footer（aria-hidden 装饰行，语义由真实键行为自答）：键帽 `↑` `↓` 配 "Move"、`↵` 配 "Select"、`←` 配 "Back"、`esc` 配 "Close"（缺省英文文案，Command footer 同款惯例），键帽节点发 `data-hint-key`；外观由皮肤 `footer` / `hint` / `hintKey` 槽着装（skins/hint.md 车道）
+- classNames 槽位：root/breadcrumb/trigger/chevron/menu/option/list/footer/hint/hintKey；styles：root/trigger/menu；其余 props 透传根 div
 - 图标通道：`chevronNode` 覆盖全部三处 chevron（面包屑分隔、选中节点前分隔、行展开箭头；缺省 `ChevronRight`，契约见 ui/components.md）

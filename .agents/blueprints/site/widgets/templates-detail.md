@@ -7,4 +7,4 @@
 - 延期项：playground 式实时调参预览（props 面板驱动 demo 状态，astryx playground 同款）暂不实施，另立任务。
 - 预览态：整页 demo 挂响应式全宽画布（`w-full`，随容器铺满，窄屏为真移动端布局）；画布容器不加内边距（用户定 2026-12-02：页面横向间距由 demo 自己的页面壳 `px-4`（对齐 GitHub container）提供，画布禁止再叠一层 p-4）；`DemoFitBox fit="auto"` 兜底防意外溢出，不出滚动条。
 - 源码态：`CodeStage` 渲染 raw 注入的 demo 全文（lang tsx），点开才加载。
-- 文案与卡序同源 `app/lib/templates.ts`，按 `lang` 出中英；slug 不存在时整段不渲染（docs-view 兜底走未知路径逻辑）。
+- 双语（`site/shell/i18n.md` 第 8 条）：文案与卡序同源 `app/lib/templates.ts`，语言取路由归一成 `"zh" | "en"` 键后索引——页头标签住文件开头 `LABELS` 字典 `LABELS[lang]`，模板标题 / 一句话读 `copy.title[lang]` / `copy.desc[lang]`，不写 `zh ? x.zh : x.en` 语言三元；slug 不存在时整段不渲染（docs-view 兜底走未知路径逻辑）。

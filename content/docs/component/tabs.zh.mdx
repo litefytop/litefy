@@ -17,18 +17,30 @@ description: 基于 options 驱动、支持多种变体和方向设置的标签�
 
 ### 变体
 
-`variant` 切换触发器样式，默认 `line`（基础 demo 即该形态）：未选中项 hover 文字与下横线转 `primary-hover`，选中项 `primary` 文字加横线。
+`variant` 切换页签形态（Semi Design 四形态口径），默认 `line`（基础 demo 即该形态）：线条式——未选中次要文字，hover 转主文字并现形灰色标示线，激活主文字加粗、`primary` 标示线；纵向排布时激活铺 `primary` 对。
+
+### 按钮式
+
+`button` 变体把每个页签渲染为块状按钮：未选中次要文字，hover 铺 `accent` 对，激活铺 `primary` 对并加粗。
 
 <ComponentPreview
-  name="tabs-basic"
+  name="tabs-button"
 />
 
-### 浏览器标签页
+### 卡片式
 
-`browser` 变体把标签条与内容体合成一块带边框的浏览器窗口面：标签条读 `muted` 工具条面，标签以自身圆角贴在条内，激活页与内容面板同色无缝相接（条底与面板顶零间距）；纵向排布时触发件沿用块状 pill 形态（激活铺 `primary` 对），落在 muted 条上。
+`card` 变体的页签是一张张卡片：条内发丝线为轨，未选中 hover 铺 `accent` 对，激活页自铺画布底、描边加粗并盖住相连段，与内容体零缝相接。
 
 <ComponentPreview
-  name="tabs-browser"
+  name="tabs-card"
+/>
+
+### 斜线式
+
+`slash` 变体以斜线分隔页签（仅横向），无标示线：未选中次要文字，hover 转主文字，激活主文字加粗。
+
+<ComponentPreview
+  name="tabs-slash"
 />
 
 ### 方向
@@ -41,7 +53,7 @@ description: 基于 options 驱动、支持多种变体和方向设置的标签�
 
 每个选项卡的 `disabled` 独立原生禁用触发器，方向键跳过。
 
-`trigger` 使用 `text-disabled-foreground` 与 `cursor-not-allowed`，`browser` 变体使用 `bg-disabled`。
+`line` / `slash` 换 `text-disabled-foreground`，`button` / `card` 另铺 `bg-disabled`，均不挂 hover。
 
 <ComponentPreview name="tabs-disabled" />
 
@@ -58,7 +70,7 @@ options 驱动的容器组件，管理活动值并以参数形式向 `TabsList`�
 | 属性             | 类型                                                            | 描述                                         |
 | ---------------- | --------------------------------------------------------------- | --------------------------------------------------- |
 | `options`        | `TabsOptionConfig[]`                                            | 标签定义                                                |
-| `variant`        | `'line' \| 'browser'`                                           | 触发器样式，默认 `'line'`：未选中项 hover 文字与下横线转 `primary-hover`、选中项 `primary` 文字加横线；`browser` 为浏览器标签页形态（条铺 `muted`、激活页与内容体同色相接） |
+| `variant`        | `'line' \| 'button' \| 'card' \| 'slash'`                       | 页签形态，默认 `'line'`：线条式（未选中次要文字、hover 现形灰线、激活主文字加粗 + `primary` 标示线）；`button` 块状按钮（激活铺 `primary` 对）；`card` 页签卡（激活与内容体同色相连）；`slash` 斜线分隔（仅横向） |
 | `defaultValue`   | `string`                                                        | 初始活动标签值（非受控模式），缺省时取第一个选项的值                          |
 | `value`          | `string`                                                        | 活动标签值（受控模式）                                         |
 | `onValueChange`  | `(value: string) => void`                                       | 活动标签变化时的回调                                          |

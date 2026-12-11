@@ -13,7 +13,10 @@ description: AI 需要了解项目结构、判断新文件落位、找某个职�
 
 1. `app/` — 文档站与组件库的全部源码
    1. `app/ui/components/` — 无头组件骨架：零样式，只发逻辑 `data-*` 与 aria
-   2. `app/ui/skins/` — 皮肤正本：全部组件一份类串，方案只切 token
+   2. `app/ui/skins/` — 皮肤正本：全部组件一份类串，方案只切 token。组件按三形态落位（用户定 2026-12-11，查 `packages/cli/registry.json` 条目 `type` 即辨，不必翻文件）：
+      - 有骨架组件：`components/<name>.tsx` + `skins/<name>.tsx` 同名配对，registry `type: "component"` 条目（url + skin 字段），`add` 装骨架带皮肤
+      - 纯样式组件（无骨架）：只有 `skins/<name>.tsx`，registry `type: "skin"` 条目（仅 url，如 callout / badge），`add` 直接装皮肤文件
+      - 纯样式类（kbd / card / capsules）：连 TS 文件都没有——`app/ui/schemes/base.css` 的 `@utility`，无 registry 条目、无需安装，正本 `ui/schemes/kbd.md`、`ui/schemes/card.md` 与 `ui/schemes/capsules.md`；判据：样式服务跨组件复用且零逻辑，配色由消费方 class 串组合
    3. `app/ui/schemes/<slug>/` — 方案包：只有 `index.css` 与 `design.md`（设计语言正本，中英两份，英文攒批翻译）；四案同构的共享样式基底在 `app/ui/schemes/base.css`，方案文件只留令牌值、色梯块（历史兼容）与签名补丁
    4. `app/ui/utils/` — 无头 hooks 与工具
    5. `app/components/` — 文档站业务壳
@@ -24,7 +27,7 @@ description: AI 需要了解项目结构、判断新文件落位、找某个职�
    10. `app/styles/` — 业务层 CSS：reset、shiki、site
    11. `app/assets/` — 静态资源（logo、showcase 图）
    12. `app/generated/` — 生成物，不手改
-2. `content/docs/` — 双语文档 mdx：根目录为指南页与总览，`component/` 与 `utils/` 为各自 API 文档，`templates/` 为模板章节（常见场景的成品组合）；`_meta.ts` 管导航，`sync.json` 记录双语同步白名单
+2. `content/docs/` — 双语文档 mdx：根目录为指南页与总览，`component/` 与 `utils/` 为各自 API 文档，`utility/` 为纯样式类页（kbd / typography / card / capsules），`templates/` 为模板章节（常见场景的成品组合）；`_meta.ts` 管导航，`sync.json` 记录双语同步白名单
 3. `packages/cli/` — npm 包 `litefy` 分发正本；用法见 `packages/cli/readme.md`
 4. `packages/theme-tint/` — npm 包 `litefy-theme-tint` 分发正本：自定义风格快照的运行时换色引擎与 hook（蓝图 `distribution/theme-tint.md`）；站点经 workspace 依赖引用同一份源码
 5. `scripts/` — 仓库自有脚本，逐文件见下节
@@ -43,6 +46,7 @@ description: AI 需要了解项目结构、判断新文件落位、找某个职�
 7. `security-audit.mjs` — `cli:publish` 的前置安全检查
 8. `sync-sources.mjs` — 经 `cli:sync` 把 registry 指向的仓库源文件镜像进 `packages/cli/sources`，CLI 离线安装兜底
 9. `check-lane-routes.mjs` — 车道页面族完整性门禁，挂 types:check（以 STYLE_TEMPLATES 为单一事实源比对 routes.ts、预渲染与链接白名单；页面族为首页 / docs / showcase / tools/color / tools/appearance）
+10. `preview-static.mjs` — `preview:static` 脚本：构建后本地静态预览，按产物 SPA 回退约定伺服 `build/client/`（路由路径回落 `__spa-fallback.html`、缺失资源 404），正本 `site/shell/react-router-config.md`「本地静态预览」节
 
 # 落位与维护
 

@@ -1,10 +1,10 @@
-﻿import { Chart as ChartHeadless } from "../components/chart";
-import type { ChartProps } from "../components/chart";
+import { LineChart as LineChartHeadless } from "../components/line-chart";
+import type { LineChartProps } from "../components/line-chart";
 import { cn, mergeSlots } from "../utils/cn";
 import { chartLegendClasses, chartLegendPartClasses } from "./chart-legend";
 
 
-const rootClasses = "group/chart w-full min-w-0";
+const rootClasses = "group/line-chart w-full min-w-0";
 
 const toolbarClasses = "flex items-center justify-end gap-1 mb-1";
 
@@ -32,25 +32,17 @@ const tooltipSwatchClasses = "w-2.5 h-0.5 rounded-sm border-control border-borde
 
 const tooltipValueClasses = "ml-auto font-strong tabular-nums";
 
-const framedClasses =
-  "rounded-lg bg-popover text-popover-foreground border-frame border-border shadow-block p-3";
-
-export interface ChartSkinProps extends ChartProps {
-  framed?: boolean;
-}
-
-export function Chart({
+export function LineChart({
   className,
   classNames,
   disableToolbar = false,
-  framed = false,
   ...props
-}: ChartSkinProps) {
+}: LineChartProps) {
   return (
-    <ChartHeadless
+    <LineChartHeadless
       {...props}
       disableToolbar={disableToolbar}
-      className={/* @__PURE__ */ cn(rootClasses, framed && framedClasses, className)}
+      className={/* @__PURE__ */ cn(rootClasses, className)}
       classNames={{
         ...mergeSlots(
           {

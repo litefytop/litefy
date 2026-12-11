@@ -26,3 +26,4 @@ export * from "./use-theme";
 export * from "./use-scroll-spy";
 export * from "./use-reduced-motion";
 export * from "./use-motion-preference";
+export * from "./number-value";

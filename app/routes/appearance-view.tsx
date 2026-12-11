@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { ArrowLeft, Bell, ChevronRight } from "@/components/icons";
 import { HomeShell } from "@/components/docs-shell";
 import { useSiteSkin } from "@/components/site-skin";
-import type { SiteSkin } from "@/components/site-skin";
 import { copyText } from "@/lib/clipboard";
 import { siteUrl } from "@/lib/shared";
 import { Dialog } from "@/ui/skins";
@@ -240,7 +239,7 @@ export function appearanceMeta() {
       { title: `${t.title} - Litefy UI` },
       { name: "description", content: t.sub },
       { name: "robots", content: "index, follow" },
-      { rel: "canonical", href: `${siteUrl}/${lang}/tools/appearance` },
+      { rel: "canonical", href: `${siteUrl}/${lang}/showcase/custom` },
     ];
   };
 }
@@ -250,22 +249,22 @@ function PreviewCard({
   note,
   children,
   className,
-  Card,
 }: {
   title: string;
   note: string;
   children: React.ReactNode;
   className?: string;
-  Card: SiteSkin["Card"];
 }) {
   return (
-    <Card className={`max-w-none${className ? ` ${className}` : ""}`} classNames={{ inner: "flex flex-col gap-4 p-4" }}>
-      <div className="flex flex-col gap-1">
-        <h3 className="text-base font-semibold">{title}</h3>
-        <span className="text-xs text-muted-foreground">{note}</span>
+    <div className={`card bg-card text-card-foreground max-w-none${className ? ` ${className}` : ""}`}>
+      <div className="flex flex-col gap-4 p-4">
+        <div className="flex flex-col gap-1">
+          <h3 className="text-base font-semibold">{title}</h3>
+          <span className="text-xs text-muted-foreground">{note}</span>
+        </div>
+        {children}
       </div>
-      {children}
-    </Card>
+    </div>
   );
 }
 
@@ -418,13 +417,11 @@ export function AppearanceView() {
   const {
     Badge,
     Button,
-    Card,
     Checkbox,
     Input,
     SegmentGroup,
     Select,
     Switch,
-    cardClasses,
     chipBase,
     chipVariants,
     cn,
@@ -498,10 +495,8 @@ export function AppearanceView() {
         </header>
 
         <div className="grid items-start gap-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
-          <Card
-            className="max-w-none"
-            classNames={{ inner: "flex flex-col gap-6 p-3" }}
-          >
+          <div className="card bg-card text-card-foreground max-w-none">
+            <div className="flex flex-col gap-6 p-3">
             <section className="flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-lg font-semibold">{t.palette}</h2>
@@ -639,12 +634,13 @@ export function AppearanceView() {
                 {t.reset}
               </Button>
             </div>
-          </Card>
+          </div>
+          </div>
 
           {/* 预览区只在桌面出现：手机上编辑卡自上而下铺满，滑到底再看预览意义不大。
               配色档位与全站主题同步——点夜档即切全站深色（html.dark），整个页面
               就是预览，窄屏宽屏一致；面板切深浅编辑器档位同样跟随。 */}
-          <div className={cn(cardClasses, "hidden lg:block")}>
+          <div className={cn("card bg-card text-card-foreground", "hidden lg:block")}>
             <div className="flex items-center gap-3 bg-muted px-4 py-2.5">
               <div className="flex gap-1.5" aria-hidden="true">
                 <span className="size-2.5 rounded-pill bg-destructive" />
@@ -655,7 +651,7 @@ export function AppearanceView() {
             </div>
 
             <div className="grid gap-4 p-4 sm:grid-cols-2">
-              <PreviewCard title={t.actions} note={t.actionsNote} Card={Card}>
+              <PreviewCard title={t.actions} note={t.actionsNote}>
                 <div className="flex flex-wrap items-center gap-3">
                   <Button>{t.primary}</Button>
                   <Button data-variant="outline">{t.outline}</Button>
@@ -673,14 +669,14 @@ export function AppearanceView() {
                 </div>
               </PreviewCard>
 
-              <PreviewCard title={t.account} note={t.accountNote} Card={Card}>
+              <PreviewCard title={t.account} note={t.accountNote}>
                 <Input type="email" label={t.email} aria-label={t.email} />
                 <Checkbox defaultChecked>{t.terms}</Checkbox>
                 <Switch defaultChecked>{t.newsletter}</Switch>
                 <Button className="w-full">{t.signUp}</Button>
               </PreviewCard>
 
-              <PreviewCard title={t.shadow} note={t.shadowNote} Card={Card}>
+              <PreviewCard title={t.shadow} note={t.shadowNote}>
                 <div className="grid grid-cols-5 gap-3 rounded-sm bg-muted px-3 py-4">
                   {ELEVATION_SCALES.map((scale) => (
                     <div key={scale.token} className="flex min-w-0 flex-col items-center gap-2">
@@ -700,7 +696,6 @@ export function AppearanceView() {
                   key={demo.key}
                   title={t.motion.tags[demo.key]}
                   note={t.motion.notes[demo.key]}
-                  Card={Card}
                 >
                   <code className="font-mono text-xs text-muted-foreground">{demo.code}</code>
                   <div className="flex justify-center rounded-sm bg-muted px-4 py-4">

@@ -26,7 +26,6 @@ const families = [
   { name: "文档", suffix: "/docs/*" },
   { name: "展示页", suffix: "/showcase/:slug" },
   { name: "颜色工具", suffix: "/tools/color" },
-  { name: "主题编辑器", suffix: "/tools/appearance" },
 ];
 
 for (const { prefix } of templates) {
@@ -71,7 +70,7 @@ if (!laneHrefMatch) {
   failures.push("style-templates.ts 未找到 LANE_HREF");
 } else {
   const laneHref = new Function(`return ${laneHrefMatch[1]}`)();
-  for (const path of ["/zh", "/en/docs/button", "/zh/tools/color", "/en/tools/color", "/zh/tools/appearance", "/en/tools/appearance"]) {
+  for (const path of ["/zh", "/en/docs/button", "/zh/tools/color", "/en/tools/color"]) {
     if (!laneHref.test(path)) failures.push(`LANE_HREF 未放行车道内路径: ${path}`);
   }
 }
@@ -81,4 +80,4 @@ if (failures.length) {
   console.error("\n✗ 车道页面族不完整:\n" + failures.map((item) => `  - ${item}`).join("\n"));
   process.exit(1);
 }
-console.log(`✓ 四条车道 × 五类页面完整（${templates.length} 套方案）`);
+console.log(`✓ 四条车道 × 四类页面完整（${templates.length} 套方案）`);

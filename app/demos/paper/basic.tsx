@@ -1,23 +1,26 @@
 "use client";
 
-import { Paper } from "@/ui/skins";
+import * as React from "react";
+import { Button } from "@/ui/skins";
+import { printSheet } from "./print-sheet";
 
 export default function Demo() {
+  const slip = React.useRef<HTMLDivElement>(null);
+
   return (
-    <div className="flex w-full justify-center overflow-x-auto py-2">
-      <Paper>
-        <div className="typography flex max-w-none flex-col gap-2">
-          <h3>Invoice #2048</h3>
+    <div className="flex w-full justify-center py-2">
+      <div ref={slip} className="paper-a5-landscape border-2 border-dashed">
+        <div className="typography flex flex-col gap-1">
+          <h4>Lab report #7781</h4>
           <p>
-            Paper is always white with black ink — on screen and on print — so a dark scheme never
-            reaches the printer.
+            A5 landscape is 210mm × 148mm — half of an A4 sheet, printed as one
+            slip.
           </p>
-          <ul>
-            <li>A4 and letter sizes are real physical dimensions</li>
-            <li>Print drops the screen shadow and keeps the sheet toner-safe</li>
-          </ul>
         </div>
-      </Paper>
+        <Button className="mt-6 print:hidden" data-variant="outline" onClick={() => printSheet(slip.current)}>
+          Print
+        </Button>
+      </div>
     </div>
   );
 }

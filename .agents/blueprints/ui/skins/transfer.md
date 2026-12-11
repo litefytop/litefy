@@ -5,4 +5,5 @@
    1. 头行与条目左缘对齐（用户定 2026-12-10）：头行 `px-4`、体 `p-1` + 条目 `px-3`——两者离面板边框都是 17px（边框 1 + 内距），全选框指示框与行内指示框同 x；头行 `gap-x-2` 接 24px 槽 → 标题起于 49px，与条目文字起于 49px（指示框 16 + 条目 `gap-x-4`）同轨。计数器随标题。
 3. 行：headless 渲染的 Checkbox——皮肤经 `item` 通道中继 Checkbox 零件并叠行 delta（`w-full` + `rounded-sm` + `px-3 py-2` + accent 悬停态悬停（并写它的配对前景 `accent-foreground`））；悬停染色落在 label 行盒上，框不吃行悬停。
 4. 移动钮：text 按钮直叠 `move` 槽（用户定 2026-12-05：原 outline 改 text），收进各面板 header 右端（源面板右移、目标面板左移）；皮肤 `move` 槽按 `disabled` 自答完整按钮外观——可用 `cn(buttonVariants.text, "pure-icon")`（`cursor-pointer` + `text-foreground` + hover 下划线），禁用 `cn(buttonVariants.disabledText, "pure-icon")`（`cursor-not-allowed` + `text-disabled-foreground`，仅前景变淡）。**不用 `data-variant` / `pickVariant` 通道**（用户定 2026-12-05 纠正）：transfer 骨架导入的是 headless `Button`（`@/ui/components/button.tsx`），它不消费 `data-variant`、也不跑 skins 层 `pickVariant`；皮肤若只答 `pure-icon` 会把按钮外观与光标全丢（实测 computed cursor 为 `default`）。骨架仍传 `data-variant="text"` 作语义标记，但样式通道在皮肤槽。纯图标态（骨架发 `data-pure-icon`）方型与零内距由 `pure-icon` utility 作答；骨架 `showMoveLabels` 开启时移动钮渲图标 + 可见文字（children 非空，纯图标态自动退出），头行文字档随之变宽、标题保留截断。
-5. 专属令牌：无。
+5. 键盘提示车道：无（用户定 2026-12-11）——骨架未实现方向键导航，不设提示；后续补导航时按 Select 同款 footer 车道（skins/hint.md）加。
+6. 专属令牌：无。

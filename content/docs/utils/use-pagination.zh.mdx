@@ -9,25 +9,7 @@ description: 无头分页状态 Hook，支持循环翻页、动态总页数与�
 
 ## 用法
 
-无头分页状态 Hook：与[分页器](/zh/docs/component/pagination)组件配对使用，或配合自定义导航控件。
-
-```tsx
-import { usePagination } from "@/ui";
-import { Pagination } from "@/ui/skins";
-
-function Demo() {
-  const pagination = usePagination({ base: 1, total: 12 });
-
-  return (
-    <Pagination
-      page={pagination.index}
-      totalPages={12}
-      onPageChange={pagination.goTo}
-      summary={`第 ${(pagination.index - 1) * 10 + 1}–${pagination.index * 10} 条`}
-    />
-  );
-}
-```
+无头分页状态 Hook：与[分页器](/zh/docs/component/pagination)组件配对使用，或配合自定义导航控件。从 `@/ui` 导入 `usePagination`——`const pagination = usePagination({ base: 1, total: 12 })`，把 `pagination.index` 接到分页器的 `page`、`pagination.goTo` 接到 `onPageChange`，汇总行可用 `第 ${(pagination.index - 1) * 10 + 1}–${pagination.index * 10} 条` 形式拼出区间。
 
 ## API 参考
 

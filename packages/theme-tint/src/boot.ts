@@ -10,7 +10,10 @@
    ≤75%) — same law as the engine's `INK_NIGHT_BOOST` — so shadows read via
    lightness difference instead of inverting. The shadow colour is per-shelf:
    light reads `shadow.color`, dark reads `shadow.darkColor` (falling back to
-   `shadow.color`), matching the engine's `derive()`. */
+   `shadow.color`), matching the engine's `derive()`. 内联回退值（默认夜档 /
+   兼容墨色）从生成的出厂令牌插值，单一权威律同引擎（用户定 2026-12-11）。 */
+import { DEFAULT_SHADOW_INK, DARK_SHELF } from "./engine";
+
 export const CUSTOM_STYLE_BOOT_SCRIPT = `(function(){try{
 var raw=localStorage.getItem("custom-style");if(!raw)return;
 var s=JSON.parse(raw);if(!s||(s.version!==1&&s.version!==2)||!s.colors||!s.radius||!s.shadow||!s.fonts)return;
@@ -69,8 +72,8 @@ subtle:"0 1px 2px -1px "+NI(20,md)+", 0 2px 2px 0 "+NI(14,md)+", 0 1px 5px 0 "+N
 base:"0 3px 3px -2px "+NI(20,md)+", 0 3px 4px 0 "+NI(14,md)+", 0 1px 8px 0 "+NI(12,md),
 elevated:"0 3px 5px -1px "+NI(20,md)+", 0 6px 10px 0 "+NI(14,md)+", 0 1px 18px 0 "+NI(12,md),
 pressed:"inset 0 2px 6px 0 "+NI(18,md)}};}
-var md=RPX(s.radius.base),sh=s.shadow&&s.shadow.series;if(!sh||["soft","halo","glow","inner","layered","elevation"].indexOf(sh)<0)return;s.shadow.color=s.shadow.color||"oklch(20.5% 0 none)";s.shadow.darkColor=s.shadow.darkColor||s.shadow.color;
-var d2=s.colors.dark;var dk=(d2&&d2.primary&&d2.muted&&d2.accent&&d2.background)?d2:{primary:"oklch(92.9% 0.013 255.508)",muted:"oklch(44.6% 0.043 257.281)",accent:"oklch(92.9% 0.013 255.508)",background:"oklch(37.2% 0.044 257.287)"};
+var md=RPX(s.radius.base),sh=s.shadow&&s.shadow.series;if(!sh||["soft","halo","glow","inner","layered","elevation"].indexOf(sh)<0)return;s.shadow.color=s.shadow.color||${JSON.stringify(DEFAULT_SHADOW_INK)};s.shadow.darkColor=s.shadow.darkColor||s.shadow.color;
+var d2=s.colors.dark;var dk=(d2&&d2.primary&&d2.muted&&d2.accent&&d2.background)?d2:${JSON.stringify(DARK_SHELF)};
 function V(mode){var c=mode==="dark"?dk:lite,T=SH(mode);return {
 "--primary":c.primary,"--muted":c.muted,"--accent":c.accent,"--background":c.background,
 "--foreground":FG(c.background),"--primary-foreground":FG(c.primary),
@@ -78,8 +81,8 @@ function V(mode){var c=mode==="dark"?dk:lite,T=SH(mode);return {
 "--primary-hover":HOV(c.primary,mode),
 "--radius-xs":Math.max(0,md-8)+"px","--radius-sm":Math.max(0,md-4)+"px","--radius-md":md+"px",
 "--radius-lg":(md?md+4:0)+"px","--radius-xl":(md?md+12:0)+"px",
-"--radius-pill":(md?"9999px":"0px"),"--radius-disc":(md?"9999px":"0px"),
-"--shadow-ink":mode==="dark"?(s.shadow.darkColor||s.shadow.color||"oklch(20.5% 0 none)"):(s.shadow.color||"oklch(20.5% 0 none)"),
+"--radius-pill":(md?"9999px":"0px"),
+"--shadow-ink":mode==="dark"?(s.shadow.darkColor||s.shadow.color||${JSON.stringify(DEFAULT_SHADOW_INK)}):(s.shadow.color||${JSON.stringify(DEFAULT_SHADOW_INK)}),
 "--elevation-faint":T[sh].faint,"--elevation-subtle":T[sh].subtle,"--elevation-base":T[sh].base,
 "--elevation-elevated":T[sh].elevated,"--elevation-pressed":T[sh].pressed,
 "--font-sans":s.fonts.sans,"--font-mono":s.fonts.mono};}

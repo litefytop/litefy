@@ -104,7 +104,7 @@ The current value text, rendered as a `<span aria-hidden>`; the semantic value i
 
 ### Width
 
-The horizontal track flexes with its container (capped at 112 and floored at 32 spacing units); vertical fixes a `w-1` thickness with `h-64` and does not flex. Give the root a width and the track fills the remaining space; values scale with `--spacing`.
+The whole horizontal row (label, track and value) flexes with its container, capped at 80 spacing units — 20rem, the same cap as field controls; override the root's `max-w` when you need more width. Vertical fixes a `w-1` thickness with `h-64` and does not flex; values scale with `--spacing`.
 
 ## Data Attributes
 

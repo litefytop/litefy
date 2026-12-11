@@ -9,30 +9,7 @@ description: 固定行高列表虚拟滚动 hook，返回容器属性、渲染�
 
 ## 用法
 
-无界面 hook：`containerProps` 展开到滚动容器，`totalHeight` 撑起占位层，`visibleItems` 的行绝对定位，只渲染窗口内（加 overscan）的行。
-
-```tsx
-import { useVirtualScroll } from "@/ui";
-
-function List({ rows }: { rows: string[] }) {
-  const virtual = useVirtualScroll({ itemCount: rows.length, itemHeight: 40, visibleCount: 8 });
-
-  return (
-    <div {...virtual.containerProps} className="overflow-auto">
-      <div className="relative" style={{ height: virtual.totalHeight }}>
-        {virtual.visibleItems.map(({ index, top }) => (
-          <div
-            key={index}
-            style={{ position: "absolute", top: 0, width: "100%", height: 40, transform: `translateY(${top}px)` }}
-          >
-            {rows[index]}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-```
+无界面 hook：`containerProps` 展开到滚动容器，`totalHeight` 撑起占位层，`visibleItems` 的行绝对定位，只渲染窗口内（加 overscan）的行。从 `@/ui` 导入 `useVirtualScroll`——`const virtual = useVirtualScroll({ itemCount: rows.length, itemHeight: 40, visibleCount: 8 })`；滚动容器展开 `virtual.containerProps`（外加 `overflow-auto`），内部放 `style={{ height: virtual.totalHeight }}` 的相对定位占位层，按 `virtual.visibleItems.map(({ index, top }) => …)` 绝对定位渲染各行（行高 40px，`transform` 用 `translateY(top)` 移到偏移位）。
 
 ## API 参考
 

@@ -47,6 +47,9 @@ export interface MultiComboboxClassNames {
     list?: string;
     option?: string;
     empty?: string;
+    footer?: string;
+    hint?: string;
+    hintKey?: string;
 }
 
 export interface MultiComboboxProps {
@@ -211,6 +214,21 @@ export function MultiCombobox({
         style={styles?.list}
         classNames={{ viewport: classNames?.list, item: classNames?.option, empty: classNames?.empty }}
       />
+      <div data-hint-footer="" aria-hidden className={classNames?.footer}>
+        <span data-hint="" className={classNames?.hint}>
+          <kbd data-hint-key="" className={classNames?.hintKey}>↑</kbd>
+          <kbd data-hint-key="" className={classNames?.hintKey}>↓</kbd>
+          <span>Move</span>
+        </span>
+        <span data-hint="" className={classNames?.hint}>
+          <kbd data-hint-key="" className={classNames?.hintKey}>↵</kbd>
+          <span>Select</span>
+        </span>
+        <span data-hint="" className={classNames?.hint}>
+          <kbd data-hint-key="" className={classNames?.hintKey}>⌫</kbd>
+          <span>Delete</span>
+        </span>
+      </div>
       {values.length > 0 && (<div className={classNames?.selectedSection}>
           <div className={classNames?.selectedHeader}>
             <span className={classNames?.selectedTitle}>

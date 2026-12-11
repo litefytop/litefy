@@ -22,7 +22,11 @@ const surfaceClasses =
   "pointer-events-none absolute inset-0 -z-10 isolate bg-info " +
   "data-[type=success]:bg-success data-[type=error]:bg-destructive data-[type=warning]:bg-warning";
 
-const iconClasses = "shrink-0 self-start mt-0.5 me-3 cursor-pointer text-info-foreground";
+/* icon 与 title 首行行盒中心对齐：行高走 --leading-body（1.75）、图标 1em，
+   mt = (行盒高 − 图标高)/2；用算式不用字面量，行高或图标尺寸变档不漂。 */
+const iconClasses =
+  "shrink-0 self-start me-3 cursor-pointer text-info-foreground " +
+  "mt-[calc((var(--leading-body)*1em_-_1em)/2)]";
 
 const contentClasses = /* @__PURE__ */ cn(
   "flex min-w-0 cursor-pointer flex-col text-info-foreground group-has-[button]/toast:pr-5",

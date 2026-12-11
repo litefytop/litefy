@@ -4,7 +4,7 @@ import React, { Suspense, lazy, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { stripSchemePrefix } from "@/lib/style-templates";
 import { copyText } from "@/lib/clipboard";
-import { tabsScrollLabels } from "@/lib/shared";
+import { labelsOf } from "@/lib/shared";
 import { TEMPLATE_COPY } from "@/lib/templates";
 import { Check, Copy } from "@/components/icons";
 import { CodeStage } from "./docs-codeblock";
@@ -62,9 +62,27 @@ function GallerySkeleton() {
   );
 }
 
+const LABELS = {
+  en: {
+    back: "← All templates",
+    copyCommand: "Copy command",
+    preview: "Preview",
+    viewCode: "View Code",
+    loading: "Loading…",
+  },
+  zh: {
+    back: "← 返回模板",
+    copyCommand: "复制命令",
+    preview: "预览",
+    viewCode: "查看源码",
+    loading: "加载中…",
+  },
+} as const;
+
 export function TemplatesDetail({ slug }: { slug: string }) {
   const { demos, Tabs, Button } = useSiteSkin();
   const zh = stripSchemePrefix(useLocation().pathname).startsWith("/zh");
+  const lang: "zh" | "en" = zh ? "zh" : "en";
   const [codePicked, setCodePicked] = useState(false);
   const [copied, setCopied] = useState(false);
   const entry = demos[`templates-${slug}-demo`];
@@ -87,12 +105,12 @@ export function TemplatesDetail({ slug }: { slug: string }) {
         to={`/${zh ? "zh" : "en"}/docs/templates`}
         className="w-fit text-sm no-underline hover:underline"
       >
-        {zh ? "← 返回模板" : "← All templates"}
+        {LABELS[zh ? "zh" : "en"].back}
       </Link>
 
       <div className="flex flex-col gap-1">
-        <h1 className="m-0 text-h2 font-strong">{zh ? copy.title.zh : copy.title.en}</h1>
-        <p className="m-0 text-sm font-field">{zh ? copy.desc.zh : copy.desc.en}</p>
+        <h1 className="m-0 text-h2 font-strong">{copy.title[lang]}</h1>
+        <p className="m-0 text-sm font-field">{copy.desc[lang]}</p>
         <div className="flex items-center gap-2">
           <code className="min-w-0 truncate whitespace-nowrap rounded-md border border-border bg-muted px-3 py-1.5 font-mono text-sm text-muted-foreground">
             {pullCommand}
@@ -100,7 +118,7 @@ export function TemplatesDetail({ slug }: { slug: string }) {
           <Button
             data-variant="text"
             onClick={copyPull}
-            aria-label={zh ? "复制命令" : "Copy command"}
+            aria-label={LABELS[zh ? "zh" : "en"].copyCommand}
             icon={
               copied ? (
                 <Check className="size-4 text-success-independent" aria-hidden />
@@ -113,7 +131,7 @@ export function TemplatesDetail({ slug }: { slug: string }) {
       </div>
 
       <Tabs
-        {...tabsScrollLabels(zh)}
+        {...labelsOf("tabsScroll", zh ? "zh" : "en")}
         className="flex-col-reverse"
         panelClassName="min-h-0 overflow-hidden"
         defaultValue="preview"
@@ -123,7 +141,7 @@ export function TemplatesDetail({ slug }: { slug: string }) {
         }}
         options={[
           {
-            label: zh ? "预览" : "Preview",
+            label: LABELS[zh ? "zh" : "en"].preview,
             value: "preview",
             content: (
               <div className="flex justify-center bg-background">
@@ -136,10 +154,10 @@ export function TemplatesDetail({ slug }: { slug: string }) {
             ),
           },
           {
-            label: zh ? "查看源码" : "View Code",
+            label: LABELS[zh ? "zh" : "en"].viewCode,
             value: "code",
             content: codePicked ? (
-              <DemoCode load={entry.loadCode} hint={zh ? "加载中…" : "Loading…"} />
+              <DemoCode load={entry.loadCode} hint={LABELS[zh ? "zh" : "en"].loading} />
             ) : null,
           },
         ]}

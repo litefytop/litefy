@@ -21,12 +21,21 @@ export const listBoxFrameClasses = "border-frame border-border shadow-frame";
 const rootClasses =
   "m-0 p-0 list-none data-[ordered]:list-decimal data-[ordered]:ps-6";
 
-const itemBaseClasses =
+/* 行底版：只放布局与行分隔，颜色高亮另挂车道（第 3 条）——供面板宿主自己拼高亮配方 */
+export const listBoxRowClasses =
   "px-3 py-snug border-b-hair border-border text-sm leading-5 font-field text-foreground " +
   "cursor-pointer last:border-b-0";
 
+const itemBaseClasses = listBoxRowClasses;
+
 export const listBoxOptionHoverClasses =
   "hover:bg-accent hover:text-accent-foreground data-[highlighted=true]:bg-accent data-[highlighted=true]:text-accent-foreground";
+
+/* 高亮单源车道（用户定 2026-12-11）：指针移动即把同一个 highlightIndex 挪过去，颜色只由
+   data-highlighted 一条道写——键盘与指针任何时刻只亮一行。供指针接管高亮的宿主（Select）；
+   指针不接管高亮的宿主仍用上面那条 hover + highlighted 双写的串，二选一，不许同挂。 */
+export const listBoxOptionActiveClasses =
+  "data-[highlighted=true]:bg-accent data-[highlighted=true]:text-accent-foreground";
 
 /* The standalone list reads its selection through data-highlighted, and that
    selection is the brand text reading (user-set 2026-12-05, same as toc/tree):

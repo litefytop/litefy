@@ -691,7 +691,7 @@
   }
 
   /* Large rounding everywhere (design.md rule 7): buttons md (12px ≈ rounded-xl),
-     cards lg (16px ≈ rounded-2xl), shells xl/2xl; pills and discs fully round. */
+     cards lg (16px ≈ rounded-2xl), shells xl/2xl; pills fully round. */
   --radius-*: initial;
   --radius: 0.375rem;
   --radius-xs: 0.375rem;
@@ -704,7 +704,6 @@
   --radius-3xl: 2rem;
   --radius-4xl: 2.5rem;
   --radius-pill: 9999px;
-  --radius-disc: 9999px;
 
   --padding-tight: calc((var(--height-control) - 1.2rem) / 2);
   --padding-snug: calc((var(--height-control) - 1.25rem) / 2);

@@ -6,10 +6,26 @@ import { cn, mergeSlots } from "../utils/cn";
 export const fieldBaseClasses =
   "relative flex min-h-control w-full min-w-0 max-w-[20rem] items-center motion-frame";
 
-export const fieldClasses = /* @__PURE__ */ cn(
+/* 帧基串：描边 + 透明面，焦点环另挂两条车道（见下方 fieldClasses / fieldKeyboardClasses） */
+export const fieldFrameBaseClasses = /* @__PURE__ */ cn(
   fieldBaseClasses,
-  "rounded-md border-frame border-border borderless:border-0 text-foreground shadow-none ",
+  "rounded-md border-frame border-border borderless:border-0 text-foreground shadow-none",
+);
+
+/* 焦点环车道（用户定 2026-12-11）：输入类件走这条——指针聚焦也出环，输入框点击即聚焦，
+   环是唯一的聚焦提示，不能省。 */
+export const fieldClasses = /* @__PURE__ */ cn(
+  fieldFrameBaseClasses,
   "focus-within:focus-ring field-invalid group cursor-text",
+);
+
+/* 触发类件的键盘车道：只认键盘聚焦出环（与 checkbox / radio / switch / card-select 同车道），
+   鼠标点开不出环；破坏性环同车道自答——field-invalid 的破坏性环钉在 :focus-within，
+   指针聚焦也会红，这条车道不吃它。 */
+export const fieldKeyboardClasses = /* @__PURE__ */ cn(
+  fieldFrameBaseClasses,
+  "has-[:focus-visible]:focus-ring group cursor-text",
+  "data-[invalid=true]:border-destructive-independent data-[invalid=true]:has-[:focus-visible]:focus-ring-destructive",
 );
 
 export const fieldDisabledClasses = /* @__PURE__ */ cn(
@@ -18,8 +34,10 @@ export const fieldDisabledClasses = /* @__PURE__ */ cn(
   "cursor-not-allowed select-none text-disabled-foreground group",
 );
 
-export const fieldClassesByState = (disabled?: boolean) =>
-  disabled ? fieldDisabledClasses : fieldClasses;
+export type FieldRingLane = "focus-within" | "keyboard";
+
+export const fieldClassesByState = (disabled?: boolean, ring: FieldRingLane = "focus-within") =>
+  disabled ? fieldDisabledClasses : ring === "keyboard" ? fieldKeyboardClasses : fieldClasses;
 
 export const fieldFrameClasses = "rounded-md border-frame border-border borderless:border-0";
 

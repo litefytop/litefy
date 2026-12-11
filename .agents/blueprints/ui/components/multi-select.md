@@ -13,6 +13,7 @@
 - 触发钮缺省内容：`trigger` 自定义渲染优先；缺省渲染值文案 `valueText`——未选为空串（值区隐去，空态由沉底标签承担），已选非零时为 `${count} selected`；`label` 传入时作为 `Field.label` 浮层（在触发 button 之前），悬浮由 Field 的 `data-float` 判定；值文案 `<span className={classNames.triggerValue} data-empty>` 空档时隐藏让位（值区下带由皮肤承担）；触发钮输出 `aria-controls` 指向面板，`aria-label` 取字符串 `label`，非字符串时回退 `props["aria-label"]`
 - 字段 props：`description` / `validate` / `validateTrigger` / `fieldClassNames` / `name`，组装条件为 `description`、`validate` 任一传入（render-prop，触发钮经 Popover 接线 `id` / `aria-describedby` / `aria-invalid`；组装 FormField 时 `label` 不传给 FormField——标签已在触发钮内）；`name` 存在时渲染同名 hidden input（值为选中值逗号连接），值变化时于隐藏域派发 `change`（供 Field 重验），FormData 提交值为逗号连接字符串
 - `classNames.triggerLabel` / `triggerValue` 为 string，其余 `content/list/option/check` 中 `option` / `check` 为 `SlotClassName`（string 或 `(state: SlotState) => string | undefined`）；option 与 check 均按 `itemDisabled = disabled || option.disabled` 用 `resolveSlotClassName` 解析；`mergeStateSlots` 对 string/string 静态 `cn`，含 function 时返回状态函数，双方按同一状态求值后 `cn`
-- 槽位：`classNames: content / list / group / option / check / triggerLabel / triggerValue`；`styles: list / option`
+- 面板列表下方渲染固定键盘提示 footer（aria-hidden 装饰行，语义由真实键行为自答）：键帽 `↑` `↓` 配 "Move"、`↵` 配 "Toggle"、`esc` 配 "Close"（缺省英文文案，Command footer 同款惯例），键帽节点发 `data-hint-key`；外观由皮肤 `footer` / `hint` / `hintKey` 槽着装（skins/hint.md 车道）
+- 槽位：`classNames: content / list / group / option / check / triggerLabel / triggerValue / footer / hint / hintKey`；`styles: list / option`
 - 禁用遵循 `ui/schemes.md`「皮肤行为契约」第 1 条：整组 disabled 时 input / trigger 禁用，`setOpenState(true)` 被 JS 拒绝，toggle 同时检查组级与项级 disabled；皮肤完整替换 trigger 与 option 正常类串并移除 hover/active，check 改用禁用文字色，所有相关状态显式 `cursor-not-allowed`
 - 图标通道：`checkNode` 覆盖选中项尾部 Check（缺省 `Check`，契约见 ui/components.md）

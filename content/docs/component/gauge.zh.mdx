@@ -1,0 +1,33 @@
+---
+title: Gauge 仪表盘
+description: 零依赖 SVG 半圆仪表盘，轨道、数值弧与中心读数
+---
+
+半圆仪表盘，以数值弧表达当前进度。
+
+## 安装
+
+<Installation name="gauge" />
+
+## 用法
+
+<ComponentPreview
+  name="gauge-basic"
+/>
+
+## API 参考
+
+### Gauge
+
+| 属性 | 类型 | 描述 |
+| --- | --- | --- |
+| `value` | `number` | 当前值，超出 `min`–`max` 时弧长按边界钳制 |
+| `min` / `max` | `number` | 量程，默认 `0` – `100`；`max <= min` 时弧长按 0 |
+| `label` | `string` | 读数下方的说明文字；省略时不渲染 |
+| `valueFormatter` | `(value: number) => string` | 读数的数值格式化，默认 `toLocaleString` |
+| `thickness` | `number` | 弧宽（视口单位），默认 16 |
+| `color` | `string` | 数值弧颜色，默认取主题色 |
+| `ariaLabel` | `string` | 图表无障碍名；省略时 svg 标记为 `role="presentation"` |
+| `className` | `string` | 追加到根元素的类名；默认 `w-full min-w-0` |
+| `classNames` | `GaugeClassNames` | 槽位覆盖：`root` / `svg` / `track` / `arc` / `readout` / `label` |
+| `styles` | `GaugeStyles` | 与 `classNames` 对应的内联样式 |

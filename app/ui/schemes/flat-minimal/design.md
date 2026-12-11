@@ -127,7 +127,6 @@ rounded:
   4xl: 0px
   full: 9999px
   pill: 0px
-  disc: 0px
 spacing:
   base: 0.25rem
   pad-block: 3rem
@@ -143,9 +142,6 @@ motion:
   duration-md: 240ms
   duration-lg: 480ms
   ease-frame: 'cubic-bezier(0.4, 0, 0.2, 1)'
-components:
-  avatar:
-    rounded: '{rounded.disc}'
 ---
 
 ## 总览
@@ -201,7 +197,7 @@ components:
 2. 层级三车道，只靠它们建立：**边界线**（1px `border`，control / hair / frame 同值 1px）、**两层底色**（`muted` 基底与局部容器、`background` 阅读画布，逐案数值见 YAML 与 `ui/schemes/elevation.md`）、**留白**。禁止用阴影或透明度补深度。
 3. 浮层（Dialog / Drawer / Menu / Popover / Tooltip / 命令面板）一律带框：`border-frame` 描边 + `accent` 背景，无阴影派不出现；轻提示（Tooltip / Toast）同样只有描边（`shadow-hint` 答 `none`），Toast 卡面为语义浅底（状态块规则）。
 4. 无边框宿主上的操作控件必须自带边界：控件默认形态「填充或文字 + 1px 边框」，承重面不裸放。容器自带边界宿主复位；业务侧出口 `data-border="none | solid"`。
-5. 焦点（机制值，`index.css` 的 `--focus-*`）：2px 实线 outline、offset 2px、无阴影 glow，昼夜同读 `primary` 强色档（亮暗档画布可读）；invalid / destructive 在亮档转 `destructive-foreground`、暗档转 `destructive`，保持同形。方案不设全局 `:focus-visible` 兜底——每个可聚焦件由皮肤显式挂 `focus-visible:focus-ring`（destructive 挂 `focus-ring-destructive`），内层件不挂即无环；环是方案层机制，皮肤只挂角色类、不自绘样式。焦点环禁止消失，允许换形态，不得只去掉 outline 而不给替代。
+5. 焦点（机制值，`index.css` 的 `--focus-*`）：2px 实线 outline、offset 2px、无阴影 glow，昼夜同读 `primary` 强色档（亮暗档画布可读）；invalid / destructive 在亮档转 `destructive-foreground`、暗档转 `destructive`，保持同形。方案不设全局 `:focus-visible` 兜底——每个可聚焦件由皮肤显式挂 `focus-visible:focus-ring`（destructive 挂 `focus-ring-destructive`），内层件不挂即无环；环是方案层机制，皮肤只挂角色类、不自绘样式。常态或选中已外挂双环的控件（Checkbox / Radio / ColorSwatch / CardSelect 的 `shadow-unchecked` / `shadow-checked`，占 2px 画布间隙 + 2px 外环）挂 `focus-ring-halo`：只画 2px outline、offset 取 `--focus-offset` + 4px，让开状态环足迹再留 2px 空隙，静置环与焦点环两层共存（`focus-ring` 的 box-shadow 会顶掉状态环，见 `ui/schemes.md`「共享角色类」第 6 条）。焦点环禁止消失，允许换形态，不得只去掉 outline 而不给替代。
 6. 滚动条：全方案统一 6px 常显经典滚动条——`::-webkit-scrollbar` 定宽、thumb 答 `var(--border)`、track 与 corner 透明、箭头按钮隐藏；Firefox 车道（`@-moz-document`）标准属性答 `thin` + `var(--border)`。标准属性不得出现在 Chromium——非初始值会丢弃 webkit 定档、退化为覆盖式滚动条自动隐藏；组件层一律不设 scrollbar 样式。
 
 ## Motion
@@ -215,14 +211,14 @@ components:
 
 ## Shapes
 
-1. **全直角是唯一形状答案**：`@theme` 用 0px 回答半径阶梯每一档（含 `pill` / `disc` / `swipe`），共享代码写来的 `rounded-lg` 在这里得到直角而不是不生成——切换方案时改变的是观感而不是丢失。皮肤禁止写 `rounded-full`（静态圆不读令牌，谁也答不成 0）——圆点、胶囊、圆钮一律 `rounded-pill` / `rounded-disc`（本方案答 0px，得直角），本方案无圆形。
+1. **全直角是唯一形状答案**：`@theme` 用 0px 回答半径阶梯每一档（含 `pill` / `swipe`），共享代码写来的 `rounded-lg` 在这里得到直角而不是不生成——切换方案时改变的是观感而不是丢失。皮肤禁止写 `rounded-full`（静态圆不读令牌，谁也答不成 0）——圆点、胶囊一律 `rounded-pill`（本方案答 0px，得直角），本方案无圆形。
 2. 轨道族（滑块 / 进度条 / 开关轨）：矩形直角、无额外描边、纯色块，未填充底挂 `bg-border` 对比线（读 `--color-border`，用户定 2026-11-26，见 Elevation 第 2 条）、填充 `primary`；轨道一律连续条，格子形态不进本方案——输入滑块的反馈靠值气泡与按压，不靠格子与速度波。
 3. 连体控制组（拼接输入 + 按钮）内角自然为 0，端帽无需处理。
 
 ## Components
 
 1. 组件不拥有颜色与尺寸，只挑档位：颜色取 `colors` 语义名，间距取数字尺度，命中区按 44。数值唯一权威是文件头 YAML；逐属性 API 与变体归组件文档。已迁移组件的角色与槽位见 `.agents/blueprints/ui/skins/<name>.md`，此处不再重述。
-2. Avatar 专属令牌：`disc`（`--radius-disc`，答 0px）。SwipeActions 行体为方角轨道面（同 Banner），不用圆角（全直角宪法）。
+2. Avatar 圆角走主题圆角阶梯（`rounded-md`，本方案答 0px）。SwipeActions 行体为方角轨道面（同 Banner），不用圆角（全直角宪法）。
 3. 未迁移组件档位短条（随各组件重构迁入其皮肤蓝图）：
 
    1. Input / Select 触发器 / 字段壳：`background` 背景色 + `foreground` 前景色，1px `border` 描边 + `--height-field` 下限，无阴影；聚焦 = 描边转 `primary` 2px 或外壳换 `accent` 填充，`invalid` 转 `destructive-foreground`。
@@ -235,7 +231,7 @@ components:
 
 ## Do / Don't（方案语言边界）
 
-1. 禁圆角：任何非零半径；本方案皮肤只写 `rounded-none` 与 `rounded-pill` / `rounded-disc`（本方案答 0px），禁止 `rounded-full` 与任何字面圆角值。
+1. 禁圆角：任何非零半径；本方案皮肤只写 `rounded-none` 与 `rounded-pill`（本方案答 0px），禁止 `rounded-full` 与任何字面圆角值。
 2. 禁阴影：`shadow-sm|md|lg|xl|2xl`、`drop-shadow-*`、任何 blur ≥ 0 的 box-shadow；唯一豁免 `shadow-checked` / `shadow-unchecked` 扁平双环（blur 0）。层级只靠边界线、两层底色与留白。
 3. 焦点环原样保留——它是无障碍的下限；禁止 `focus:outline-none` 而不给替代描边。
 4. 品牌色稀缺：一屏一个主操作，`primary` 禁止大面积铺面；状态色只用于状态，不当装饰、不当层级。暗档禁止白字压 sky-600 / sky-700 一类中亮蓝（4.12 / 5.34 的 700 虽过 4.5 但描边不过 3:1——品牌统一走 sky-500 + 深字）。

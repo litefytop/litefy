@@ -5,6 +5,7 @@
 3. 前缀（`leading`）：控制档槽位 `inline-flex w-control shrink-0 self-stretch items-center justify-center`——44×44 整槽、图标居中（视觉内缩不贴边），骨架缺省 `Search` 图标。
 4. 后缀（`trailing`）：控制档槽位钉在容器右端 `pointer-events-none absolute inset-y-0 right-0 inline-flex w-control items-center justify-center`——44×44 整槽、图标居中（视觉内缩不贴边）；有 trailing 时输入框 `data-[trailing=true]:pr-9` 给图标让位。
 5. 面板：`pickerClasses.content`（圆角补偿 `p-[calc(var(--radius-md)/2)]` 已随配方自带，律见 `ui/schemes.md`「浮层与面板」第 1 条），锚定字段组容器、宽度锁容器。
-6. 面板内视口：`listBoxViewportClasses` + `max-h-64` 上限——去 ListBox 自己的框（`border-0`）且不设自身圆角（圆角归面板，行 hover 由面板内边距兜住）；行吃 `listBoxClasses.item`（宿主菜单行不进独立列表的选中通道，键盘高亮仍吃共用 accent 配方，见 `ui/skins/listbox.md`）。`list` 槽逐键经 `mergeSlots` 与默认合并（viewport 合入 `viewportInPanel`、item 合入 `listBoxClasses.item`），消费方覆盖只写差异类、不整串替换——合并律同全库槽位约定（用户定 2026-11-28）。
+6. 面板内视口：`listBoxViewportClasses` + `max-h-64` 上限——去 ListBox 自己的框（`border-0`）且不设自身圆角（圆角归面板，行 hover 由面板内边距兜住）。行（用户定 2026-12-11）：`listBoxRowClasses`（行底版）+ `listBoxOptionActiveClasses`（高亮单源），**不许**再拿 `listBoxClasses.item`——那条含独立列表的选中品牌字方案（`data-[highlighted=true]:bg-transparent` + 字读 `primary`），面板里键盘移动只剩字色变化、看着像没有高亮；指针由骨架写同一 highlightIndex（ui/components/combobox.md），所以不写 `hover:` 半边。`list` 槽逐键经 `mergeSlots` 与默认合并（viewport 合入 `viewportInPanel`、item 合入同一面板行串），消费方覆盖只写差异类、不整串替换——合并律同全库槽位约定（用户定 2026-11-28）。
 7. 面板与面板内默认组件一律 `background`（用户定 2026-11-26）：面板沿用 Picker 的 background 底；面板内视口与条目透明融进面板、读面板继承的前景色，不铺 `muted`；自带面的件才挂 `bg-muted` 配 `muted-foreground`。
-8. 专属令牌：无。
+8. 键盘提示车道（用户定 2026-12-11）：面板视口下方 footer 提示行——`footer` / `hint` / `hintKey` 三槽：footer 串取 `hintFooterClasses`（skins/hint.md 面板车道：顶部发丝分隔、面板展开期间常驻、触屏与窄屏整条隐藏），提示组走 `hintRowClasses`，键帽走 `hintKeyClasses`；内容为键帽 `↑` `↓` 配 "Move"、`↵` 配 "Select"、`esc` 配 "Close"（骨架渲染，缺省英文文案，Command footer 同款惯例，aria-hidden 装饰行）。
+9. 专属令牌：无。

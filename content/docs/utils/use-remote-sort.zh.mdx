@@ -9,30 +9,7 @@ description: 面向数据库表格的排序状态管理——升/降/清除循�
 
 ## 用法
 
-为数据库表格管理排序状态，与远程模式的 [Table](/zh/docs/component/table) 配对；自定义顺序会以 `sequence` 附加在同一份排序状态上，重建的数据表格直接从同一状态读它。
-
-接入 `toggleSort`（或 Table 自带的 `onSortChange`），并在 `onSortChange` 里用 `queryString` 重新拉取。
-
-```tsx
-import { useRemoteSort } from "@/ui";
-import { Table } from "@/ui/skins";
-
-function Demo({ rows }) {
-  const remote = useRemoteSort({
-    sortableKeys: ["name", "price", "stock"],
-    onSortChange: () => refetch(),
-  });
-
-  return (
-    <Table
-      data={rows}
-      sort={remote.sort}
-      onSortChange={remote.setSort}
-      columns={[{ key: "name", header: "名称", sortable: true }]}
-    />
-  );
-}
-```
+为数据库表格管理排序状态，与远程模式的 [Table](/zh/docs/component/table) 配对；自定义顺序会以 `sequence` 附加在同一份排序状态上，重建的数据表格直接从同一状态读它。从 `@/ui` 导入 `useRemoteSort`——`const remote = useRemoteSort({ sortableKeys: ["name", "price", "stock"], onSortChange: () => refetch() })`，接入 `toggleSort`（或 Table 自带的 `onSortChange`），把 `remote.sort` 与 `remote.setSort` 接到 Table 的 `sort` / `onSortChange`，并在 `onSortChange` 里用 `queryString` 重新拉取。
 
 ## API 参考
 

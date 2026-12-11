@@ -2,7 +2,6 @@ import { PreviewCard as PreviewCardHeadless } from "../components/preview-card";
 import type { ImageClassNames } from "../components/image";
 import type { PreviewCardProps } from "../components/preview-card";
 import { cn, mergeSlots } from "../utils/cn";
-import { cardClasses } from "./card";
 import { imagePartClasses } from "./image";
 
 const contentSizeClasses = {
@@ -13,7 +12,8 @@ const contentSizeClasses = {
 };
 
 const rootClasses = /* @__PURE__ */ cn(
-  cardClasses,
+  /* 卡面 = card 类（结构框）+ 配色两件，见 ui/schemes/card.md */
+  "card bg-card text-card-foreground",
   "p-0 data-[floating=true]:w-72 data-[floating=true]:max-w-[min(20rem,calc(100vw_-_1rem))]",
 );
 

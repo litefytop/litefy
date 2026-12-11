@@ -207,6 +207,16 @@
   box-shadow: var(--focus-glow-inset);
 }
 
+/* Halo lane: controls whose resting / checked state already paints an outer
+   double ring (shadow-unchecked / shadow-checked: 2px canvas gap + 2px ring,
+   0-4px of footprint in every scheme). focus-ring's box-shadow would overwrite
+   that ring, so focus only draws an outline and steps beyond the footprint —
+   the state ring and the focus ring coexist instead of trading places. */
+@utility focus-ring-halo {
+  outline: var(--focus-outline);
+  outline-offset: calc(var(--focus-offset) + 4px);
+}
+
 @utility thumb-hit {
   &::after {
     content: "";
@@ -341,8 +351,44 @@
   &:where(.dark, .dark *) {
     color: var(--typo-link-color-dark, var(--typo-link-color, var(--primary)));
   }
+
+  /* 导航档链接观感（blueprint ui/schemes/typography.md 链接档观感 1）：
+     静置无下划线、hover 下划线；行尾 ArrowUpRight 箭头——mask 内联 SVG，
+     ::after 是 atomic inline，不吃文字下划线。链接整体不内折行：
+     white-space: nowrap 让文本与箭头同生共死，折行时整枚链接换行。
+     React 侧站点件的导航链接经 DocLink 单挂；toc / 侧栏等壳层导航在
+     .typography 作用域之外，不受影响。 */
+  text-decoration-line: none;
+  &:hover {
+    text-decoration-line: underline;
+    text-underline-offset: calc(var(--spacing) * 1);
+  }
+  white-space: nowrap;
+  &::after {
+    content: "";
+    display: inline-block;
+    inline-size: calc(var(--spacing) * 3.5);
+    block-size: calc(var(--spacing) * 3.5);
+    margin-inline-start: calc(var(--spacing) * 1);
+    vertical-align: -0.125em;
+    background-color: var(--muted-foreground);
+    mask:
+      url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill='none'%20stroke='%23000'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%20d='M7%207h10v10'/%3E%3Cpath%20fill='none'%20stroke='%23000'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%20d='M7%2017%2017%207'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+}
+
+/* 正文档链接观感（同蓝图链接档观感 2）：导航档全部观感 + 常显下划线——
+   长文里颜色不足以识别链接（实测：minimal 主色与正文 1.19:1、flat-minimal
+   浅色 2.14:1，均低于靠颜色可辨所需的 3:1），箭头只标终点不标起点。
+   本档唯一增量是下划线：静置即显，hover 抬高一档。 */
+@utility typo-inline-link {
+  @apply typo-link;
   text-decoration-line: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: calc(var(--spacing) * 1);
+  &:hover {
+    text-underline-offset: calc(var(--spacing) * 2);
+  }
 }
 
 /* Kbd is a static keycap shape. Colors are given by each consumer's class
@@ -364,6 +410,201 @@
   line-height: calc(var(--spacing) * 4);
   letter-spacing: var(--tracking-label);
   box-shadow: var(--shadow-subtle);
+}
+
+/* Card is a static card surface: structure, radius, hairline border and block
+   shadow only. Colors (bg-card / text-card-foreground) stay in the consumer's
+   class string so disabled / checked overrides keep the known bg-* cascade. */
+@utility card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--radius-lg);
+  border: var(--border-width-frame) solid var(--color-border);
+  box-shadow: var(--shadow-block);
+}
+
+/* Clickable-card states for buttons and links sitting on a `card` surface.
+   @apply keeps every state single-source with the utilities (press-frame's
+   block-shadow sibling); variant specificity beats the card base layer. */
+@utility card-button {
+  font: inherit;
+  @apply cursor-pointer text-left motion-frame;
+  @apply hover:lift hover:shadow-block-hover focus-visible:focus-ring;
+  @apply active:crush active:shadow-frame-active;
+  @apply data-[variant=text]:bg-transparent data-[variant=text]:border-transparent data-[variant=text]:shadow-none;
+  @apply hover:data-[variant=text]:border-border;
+}
+
+/* Paper is a real sheet at physical paper size — classes only, no component.
+   Always white with black ink (mechanism values, identical in every scheme and
+   both color modes) so dark mode never reaches the printer. The size suffix
+   carries size + orientation; no suffix means portrait, the same reading as
+   `@page { size: A4 }`. Consumers swap the class to change paper, never to
+   shrink one: a sheet is a closed set of physical boxes. */
+@utility paper {
+  background-color: var(--paper-surface);
+  color: var(--paper-ink);
+  padding: calc(var(--spacing) * 8);
+  border-radius: 0;
+  box-shadow: var(--shadow-surface);
+  @media print {
+    box-shadow: none;
+  }
+}
+
+@utility paper-a3 {
+  @apply paper;
+  width: 297mm;
+  min-height: 420mm;
+}
+
+@utility paper-a3-landscape {
+  @apply paper;
+  width: 420mm;
+  min-height: 297mm;
+}
+
+@utility paper-a4 {
+  @apply paper;
+  width: 210mm;
+  min-height: 297mm;
+}
+
+@utility paper-a4-landscape {
+  @apply paper;
+  width: 297mm;
+  min-height: 210mm;
+}
+
+@utility paper-a5 {
+  @apply paper;
+  width: 148mm;
+  min-height: 210mm;
+}
+
+@utility paper-a5-landscape {
+  @apply paper;
+  width: 210mm;
+  min-height: 148mm;
+}
+
+@utility paper-b4 {
+  @apply paper;
+  width: 250mm;
+  min-height: 353mm;
+}
+
+@utility paper-b4-landscape {
+  @apply paper;
+  width: 353mm;
+  min-height: 250mm;
+}
+
+@utility paper-b5 {
+  @apply paper;
+  width: 176mm;
+  min-height: 250mm;
+}
+
+@utility paper-b5-landscape {
+  @apply paper;
+  width: 250mm;
+  min-height: 176mm;
+}
+
+@utility paper-jis-b4 {
+  @apply paper;
+  width: 257mm;
+  min-height: 364mm;
+}
+
+@utility paper-jis-b4-landscape {
+  @apply paper;
+  width: 364mm;
+  min-height: 257mm;
+}
+
+@utility paper-jis-b5 {
+  @apply paper;
+  width: 182mm;
+  min-height: 257mm;
+}
+
+@utility paper-jis-b5-landscape {
+  @apply paper;
+  width: 257mm;
+  min-height: 182mm;
+}
+
+@utility paper-letter {
+  @apply paper;
+  width: 215.9mm;
+  min-height: 279.4mm;
+}
+
+@utility paper-letter-landscape {
+  @apply paper;
+  width: 279.4mm;
+  min-height: 215.9mm;
+}
+
+@utility paper-legal {
+  @apply paper;
+  width: 215.9mm;
+  min-height: 355.6mm;
+}
+
+@utility paper-legal-landscape {
+  @apply paper;
+  width: 355.6mm;
+  min-height: 215.9mm;
+}
+
+@utility paper-tabloid {
+  @apply paper;
+  width: 279.4mm;
+  min-height: 431.8mm;
+}
+
+@utility paper-tabloid-landscape {
+  @apply paper;
+  width: 431.8mm;
+  min-height: 279.4mm;
+}
+
+/* Capsules is a segmented-cluster shell: zero-gap horizontal grid, seam rules
+   collapse child corners, container radius and shadow stay on the shell and
+   children lose their own shadow and hover lift. Colors and child faces are
+   given by each consumer's class string (e.g. outline buttons). */
+@utility capsules {
+  display: grid;
+  width: fit-content;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-frame);
+  & > * {
+    min-width: 0;
+    box-shadow: none !important;
+  }
+  & > *:hover {
+    transform: none !important;
+  }
+  & > * + * {
+    margin-inline-start: -1px;
+  }
+  & > *:not(:first-child):not(:last-child) {
+    border-radius: 0;
+  }
+  & > *:first-child:not(:last-child) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+  & > *:last-child:not(:first-child) {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
 }
 
 @property --litefy-percent {
@@ -584,7 +825,7 @@
     }
 
     a {
-      @apply typo-link;
+      @apply typo-inline-link;
     }
   }
 }

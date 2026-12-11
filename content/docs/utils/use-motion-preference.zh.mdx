@@ -9,23 +9,7 @@ description: 合并系统减少动态效果与应用内设置，返回动画组�
 
 ## 用法
 
-合并系统偏好与应用内设置，返回 `reduced`，变化自动更新。
-
-```tsx
-import { useMotionPreference } from "@/ui";
-
-function MotionSettings() {
-  const { mode, setMode } = useMotionPreference();
-
-  return (
-    <select value={mode} onChange={(e) => setMode(e.target.value as "system" | "reduce" | "full")}>
-      <option value="system">跟随系统</option>
-      <option value="reduce">减少动态</option>
-      <option value="full">完整动态</option>
-    </select>
-  );
-}
-```
+合并系统偏好与应用内设置，返回 `reduced`，变化自动更新。从 `@/ui` 导入 `useMotionPreference`——`const { mode, setMode } = useMotionPreference()`，把 `mode` 接到选择控件的 `value`，`onChange` 里调 `setMode(e.target.value as "system" | "reduce" | "full")`（选项为跟随系统 / 减少动态 / 完整动态）。
 
 ## API 参考
 

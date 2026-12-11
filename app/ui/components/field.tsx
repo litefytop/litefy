@@ -1,9 +1,11 @@
 "use client";
 import * as React from "react";
-import { type GroupProps } from "./group";
 
 export interface FieldProps
-  extends Omit<GroupProps, "children" | "prefix" | `data-${string}`> {
+  extends Omit<
+    React.ComponentProps<"div">,
+    "children" | "prefix" | `data-${string}`
+  > {
   children: React.ReactNode;
   [key: `data-${string}`]: string | number | null | undefined | true;
   label?: React.ReactNode;

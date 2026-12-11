@@ -17,15 +17,23 @@ Uncontrolled tabs driven by `options` (`value` / `label` / `content`).
 
 ### Variants
 
-`variant` switches the trigger style and defaults to `line` (the basic demo uses this form); `primary` gives the selected item a `primary` color pair.
+`variant` switches the trigger style and defaults to `line` (the basic demo uses this form): unselected items turn hover text and underline to `primary-hover`, selected items get `primary` text and underline.
 
 <ComponentPreview
-  name="tabs-primary"
+  name="tabs-basic"
+/>
+
+### Browser tabs
+
+The `browser` variant merges the tab strip and the content body into one bordered browser-window surface: the strip reads the `muted` toolbar surface, tabs sit inside the strip with their own rounded corners, and the active page meets the content panel seamlessly in the same color (zero gap between the strip bottom and the panel top); in vertical orientation the triggers keep the blocky pill shape (active fills the `primary` pair), resting on the muted strip.
+
+<ComponentPreview
+  name="tabs-browser"
 />
 
 ### Orientation
 
-`orientation` switches the tab strip layout and defaults to `horizontal` (the left cell uses this form); `vertical` stacks the triggers and content panels.
+`orientation` switches the tab strip layout and defaults to `horizontal`; `vertical` stacks the triggers and content panels.
 
 <ComponentPreview name="tabs-orientation" />
 
@@ -33,7 +41,7 @@ Uncontrolled tabs driven by `options` (`value` / `label` / `content`).
 
 Each tab's `disabled` independently and natively disables its trigger, and the arrow keys skip it.
 
-The `trigger` uses `text-disabled-foreground` and `cursor-not-allowed`, and the `primary` variant uses `bg-disabled`.
+The `trigger` uses `text-disabled-foreground` and `cursor-not-allowed`, and the `browser` variant uses `bg-disabled`.
 
 <ComponentPreview name="tabs-disabled" />
 
@@ -53,7 +61,7 @@ One shape at every width: when labels do not fit, the bar scrolls horizontally a
 | `defaultValue` | `string` | Initial active tab value (uncontrolled mode); falls back to the first option's value when omitted |
 | `value` | `string` | Active tab value (controlled mode) |
 | `onValueChange` | `(value: string) => void` | Callback when the active tab changes |
-| `variant` | `'line' \| 'primary'` | Trigger style, defaults to `'line'`: unselected items turn hover text and underline to `primary-hover`, selected items get `primary` text and underline; `primary` paints selected items with the `primary` pair, and unselected items take the `hover` tier on hover |
+| `variant` | `'line' \| 'browser'` | Trigger style, defaults to `'line'`: unselected items turn hover text and underline to `primary-hover`, selected items get `primary` text and underline; `browser` is the browser-tab form (the strip paints `muted`, and the active page meets the content body in the same color) |
 | `orientation` | `'horizontal' \| 'vertical'` | Layout orientation, defaults to `'horizontal'` |
 | `unmountOnHide` | `boolean` | Unmount the panel while its tab is inactive; `false` keeps it mounted and hides it — use it for panels holding search, pagination or scroll state, defaults to `true` |
 | `panelClassName` | `string` | Class applied to every panel this component renders |

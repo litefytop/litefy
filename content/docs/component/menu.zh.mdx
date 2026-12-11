@@ -43,22 +43,7 @@ description: 可直接在文档流中使用的菜单组件，支持分组、二�
 
 #### items
 
-```ts
-type MenuItemConfig = {
-  label: React.ReactNode;
-  disabled?: boolean;
-  className?: string;
-  onClick?: React.MouseEventHandler<HTMLButtonElement>;
-  children?: Omit<MenuItemConfig, "children">[];
-};
-
-type MenuGroupConfig = {
-  group: React.ReactNode;
-  items: MenuItemConfig[];
-};
-
-type MenuConfig = MenuGroupConfig | MenuItemConfig;
-```
+`MenuItemConfig` 含 `label`（`React.ReactNode`）、`disabled`（`boolean`）、`className`、`onClick`（`React.MouseEventHandler<HTMLButtonElement>`）与 `children`（嵌套 `MenuItemConfig[]`）；`MenuGroupConfig` 含 `group`（`React.ReactNode`）与 `items`（`MenuItemConfig[]`）；`MenuConfig` = `MenuGroupConfig | MenuItemConfig`。
 
 ---
 

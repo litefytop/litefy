@@ -12,24 +12,20 @@
     "length": 453
   },
   {
-    "source": "app/ui/skins/card.tsx:59",
-    "length": 418
+    "source": "app/ui/skins/tabs.tsx:81",
+    "length": 428
   },
   {
-    "source": "app/ui/skins/card.tsx:59",
-    "length": 418
+    "source": "app/ui/skins/tabs.tsx:105",
+    "length": 403
   },
   {
-    "source": "app/ui/skins/card.tsx:59",
-    "length": 418
+    "source": "app/ui/skins/tabs.tsx:112",
+    "length": 403
   },
   {
-    "source": "app/ui/skins/card.tsx:59",
-    "length": 418
-  },
-  {
-    "source": "app/ui/skins/drawer.tsx:54",
-    "length": 344
+    "source": "app/ui/skins/tabs.tsx:125",
+    "length": 403
   },
   {
     "source": "app/ui/skins/drawer.tsx:54",
@@ -38,6 +34,18 @@
   {
     "source": "app/ui/skins/drawer.tsx:54",
     "length": 344
+  },
+  {
+    "source": "app/ui/skins/drawer.tsx:54",
+    "length": 344
+  },
+  {
+    "source": "app/ui/skins/tabs.tsx:74",
+    "length": 344
+  },
+  {
+    "source": "app/ui/skins/tabs.tsx:92",
+    "length": 328
   },
   {
     "source": "app/ui/skins/toast.tsx:14",
@@ -62,10 +70,6 @@
   {
     "source": "app/ui/skins/drawer.tsx:54",
     "length": 321
-  },
-  {
-    "source": "app/ui/skins/tabs.tsx:91",
-    "length": 316
   },
   {
     "source": "app/ui/skins/button.tsx:112",
@@ -94,10 +98,6 @@
   {
     "source": "app/ui/skins/button.tsx:74",
     "length": 307
-  },
-  {
-    "source": "app/ui/skins/card.tsx:36",
-    "length": 306
   },
   {
     "source": "app/ui/skins/drawer.tsx:54",

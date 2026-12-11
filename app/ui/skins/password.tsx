@@ -2,6 +2,7 @@ import { Password as PasswordHeadless } from "../components/password";
 import type { PasswordProps } from "../components/password";
 import { cn, mergeSlots } from "../utils/cn";
 import { fieldChromeClasses, fieldFloatingLabelClasses } from "./field";
+import { hintFloatClasses, hintKeyClasses } from "./hint";
 import {
   fieldClassesByState,
   fieldInputClasses,
@@ -27,15 +28,12 @@ const toggleIconClasses = "flex-none size-4";
 export const passwordShellClasses = /* @__PURE__ */ fieldClassesByState(false);
 export const passwordShellDisabledClasses = /* @__PURE__ */ fieldClassesByState(true);
 
-const hintShellClasses =
-  "pointer-events-none absolute -top-7 right-0 z-10 hidden pointer-fine:min-sm:flex opacity-0 peer-focus-visible:opacity-100";
-
 export const passwordPartClasses = {
   root: inputClasses,
   toggle: toggleClasses,
   toggleIcon: toggleIconClasses,
-  hint: hintShellClasses,
-  hintKey: "kbd bg-muted text-muted-foreground",
+  hint: hintFloatClasses,
+  hintKey: hintKeyClasses,
 };
 
 export function Password({ className, classNames, disabled, label, ...props }: PasswordProps) {

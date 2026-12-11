@@ -9,17 +9,7 @@ description: 颜色模式 hook，亮色 / 暗色 / 跟随系统持久化到 loca
 
 ## 用法
 
-全局主题状态：读写 localStorage 并应用，支持跟随系统。
-
-```tsx
-import { useTheme } from "@/ui";
-
-function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme();
-
-  return <button onClick={toggleTheme}>{theme === "dark" ? "亮色" : "暗色"}</button>;
-}
-```
+全局主题状态：读写 localStorage 并应用，支持跟随系统。从 `@/ui` 导入 `useTheme`——`const { theme, toggleTheme } = useTheme()`，切换钮绑 `onClick={toggleTheme}`，文案按 `theme === "dark" ? "亮色" : "暗色"` 展示。
 
 ## API 参考
 

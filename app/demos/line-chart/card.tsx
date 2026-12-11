@@ -1,7 +1,7 @@
 "use client";
 
-import { Chart } from "@/ui/skins";
-import type { ChartSeriesConfig } from "@/ui";
+import { LineChart } from "@/ui/skins";
+import type { LineChartSeriesConfig } from "@/ui";
 
 function seeded(seed: number) {
   let state = seed;
@@ -22,15 +22,18 @@ const revenue = x.map((_, i) => Math.round(1000 + Math.sin(i / 6) * 250 + random
 
 const data: [number[], ...number[][]] = [x, visits, revenue];
 
-const series: ChartSeriesConfig[] = [
+const series: LineChartSeriesConfig[] = [
   { label: "Visits" },
   { label: "Revenue", width: 2 },
 ];
 
-export default function ChartFramedDemo() {
+export default function Demo() {
   return (
-    <div className="w-full items-center">
-      <Chart framed data={data} series={series} height={260} />
-    </div>
+    <LineChart
+      className="card bg-card p-4 text-card-foreground"
+      data={data}
+      series={series}
+      height={260}
+    />
   );
 }

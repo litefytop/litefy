@@ -7,8 +7,8 @@ import type { StyleTemplate } from "../lib/style-templates";
 import { STYLE_THUMBS } from "../lib/style-thumbs";
 
 const content = {
-  en: { open: "Open full showcase" },
-  zh: { open: "进入全屏示例" },
+  en: { open: "Open full showcase", altPreview: " style preview" },
+  zh: { open: "进入全屏示例", altPreview: "方案预览" },
 } as const;
 
 export function ShowcaseCard({
@@ -19,7 +19,6 @@ export function ShowcaseCard({
   template: StyleTemplate;
 }) {
   const { Image, chipClasses } = useSiteSkin();
-  const zh = lang === "zh";
   const t = content[lang] ?? content.en;
   const tpl = template;
 
@@ -30,18 +29,18 @@ export function ShowcaseCard({
     >
       <Image
         src={STYLE_THUMBS[tpl.slug]}
-        alt={zh ? `${tpl.name.zh}方案预览` : `${tpl.name.en} style preview`}
+        alt={`${tpl.name[lang]}${content[lang].altPreview}`}
         className="aspect-[2/1]"
       />
       <span className="flex items-baseline gap-2">
-        <span className="text-base font-medium">{zh ? tpl.name.zh : tpl.name.en}</span>
-        {zh && <span className="text-sm text-muted-foreground">{tpl.name.en}</span>}
+        <span className="text-base font-medium">{tpl.name[lang]}</span>
+        {lang === "zh" && <span className="text-sm text-muted-foreground">{tpl.name.en}</span>}
       </span>
       <span className="line-clamp-3 min-h-[3lh] text-sm text-muted-foreground">
-        {zh ? tpl.desc.zh : tpl.desc.en}
+        {tpl.desc[lang]}
       </span>
       <span className="flex gap-2">
-        {(zh ? tpl.tags.zh : tpl.tags.en).map((tag) => (
+        {tpl.tags[lang].map((tag) => (
           <span key={tag} className={chipClasses}>
             {tag}
           </span>

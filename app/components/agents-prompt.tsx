@@ -32,12 +32,17 @@ function promptOf(zh: boolean): string {
 - Examples: npx litefy@latest add templates/article-list copies the rich-slot List usage; npx litefy@latest add templates/download-list copies the GitHub Releases page (collapsible Assets panel + divider-separated List rows + reactions); npx litefy@latest add templates/app-gallery copies the Microsoft Store style catalog grid.`;
 }
 
+const LABELS = {
+  en: { copyPrompt: "Copy prompt" },
+  zh: { copyPrompt: "复制 prompt" },
+} as const;
+
 export function AgentPrompt() {
   const zh = stripSchemePrefix(useLocation().pathname).startsWith("/zh");
   const prompt = promptOf(zh);
 
   return (
-    <CodeSurface code={prompt} label={zh ? "复制 prompt" : "Copy prompt"}>
+    <CodeSurface code={prompt} label={LABELS[zh ? "zh" : "en"].copyPrompt}>
       <pre className="overflow-x-auto rounded-lg border border-border py-3 pe-[calc(var(--height-control)+var(--spacing)*3)] ps-4 font-mono text-[0.8125rem] leading-[1.7] text-foreground">
         <code>{prompt}</code>
       </pre>

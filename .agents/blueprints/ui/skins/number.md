@@ -1,13 +1,10 @@
 # NumberField 皮肤（app/ui/skins/number.tsx）
 
-1. 单组件双壳，由 `variant` 单轴选定不推断：`variant="inline"` → 步进器壳（独立三格，不装配 Field）；缺省（裸用 / 字段模式）→ 复用的 headless `Field` 定位框。
-2. 壳（字段形态，用户定 2026-12-09 定位式）：`fieldClasses`（relative flex、`rounded-md border-frame border-border` 描边、**透明面**——不写 `bg-background`、不写 `shadow-frame`，无浅灰填充块）+ `min-h-[calc(var(--height-field)+2px)] items-stretch motion-frame cursor-text`，`focus-within:focus-ring` 焦点环与 `field-invalid` 角色类挂 Field 根（边转 `destructive-foreground` + focus-within 危险环，见 `ui/schemes.md`「共享角色类」第 3 条）；未聚焦时值文字转 `destructive-independent`（`aria-invalid` 读法）；禁用走 `fieldDisabledClasses`（透明面 + 禁用文字色 + `select-none cursor-not-allowed`，无填充块、无阴影、不留正常态焦点类）；组内后代强制 `m-0`、无 gap。
-3. 步进器壳（`variant="inline"`）：`w-fit max-w-full` + `rounded-md border-frame`（描边留壳上，透明面）；名义 3 格加框距与边框（`w-control` 基准），窄容器随 `max-w-full` 让位。
-4. 步进钮：两端 `w-control` 竖条（`--width-control` 派生自 `--height-control`）+ 自带完整描边（`border-control` + `border-border`）+ 透明底，文字色继承壳；贴壳侧两角读 `--radius-field-inner`（start 侧 `rounded-s`、end 侧 `rounded-e`，贴值区一侧直角）；命中区即盒子；hover 吃 `accent` 背景档 + 配对前景 `accent-foreground`，按下沿 `--translate-crush` 压平；± 字形 `size-4`；禁用挂 `pointer-events-none`（原生 `disabled` 保留），颜色由壳承担。
-5. 字段形态三槽（缺省 variant）：宽度走字段车道 `w-full min-w-0 max-w-[20rem]`；`prefix` → `Field.prefix`、`suffix` → `Field.suffix`（共享附件类 `fieldAddonClasses` / `fieldTrailingClasses`，`px-3` 呼吸、透明融入、文字色继承壳），input 为输入区；字符串 `prefix` / `suffix` 文字整形（`text-sm font-field`）由附件槽类承担，自定义节点直通。
-   - 同带：字段形态输入区与附件槽 padding 恒定（值文字与图标同轴居中，浮起时零位移，用户定 2026-12-09 聚焦不抖）；插件宽度不参与任何计算。
-6. 值区：输入无边框、透明融入壳面，继承壳前景色；值区单档，不写 `placeholder:text-transparent`（保留 `placeholder:text-inherit` 供裸用；控件字段模式不写 `placeholder`，空态文案由沉底标签承担，值区 padding 恒定）；步进器形态定档车道 `w-control` 与步进钮同宽、零运行期计算，超宽内容框内横向滚动，值文本 `text-center tabular-nums`；字段形态值区 `flex-1 min-w-0` 左对齐（`px-3` 记在输入元素上）；选区 `primary` 背景 + `primary-foreground` 前景，`aria-invalid` 时值文字转 `destructive-independent`；禁用挂 `pointer-events-none`（原生 `disabled` 保留）；开发者改大 `max` 时自行经 `classNames.root` 加宽值区。
-7. 浮动标签（字段形态，`label !== undefined` 且非 inline）：`Field.label` 叠 `fieldFloatingLabelClasses`（skins/field.md 共享串，纯浮层由 `bg-background` 遮出豁口，起点 `start-3`）；悬浮由 Field 的 `data-float` 统一判定——有 `prefix` / 聚焦 / 有内容即 `up`，否则落回值线当空态文案（用户定 2026-12-09）；不再叠常浮串 `fieldFloatingLabelPinnedClasses`（前缀已在 Field 判据内）；inline 形态 `fieldClassNames` 用裸 `fieldChromeClasses`，标签位不存在。
-8. 键帽提示卡已拆除（用户定 2026-12-10）：不渲染 `↑` `↓` 提示、无 `hint` / `hintKey` 槽、值文本不再挂 `peer`；kbd 键帽消费方清单见 `ui/schemes/kbd.md`（NumberField 已除名）。
-9. 专属令牌：无。
-- 组合导出 `numberFieldSkinProps({ disabled, cell, label })`：`cell` 参数语义为 inline 步进器（与骨架 `variant === "inline"` 对应）；`prefix` 供内嵌组合皮肤判空（空串 / `null` / `false` 视为无），整包注入壳串、槽位串与 Field 框（`NumberField` 皮肤本体也经它取串）。
+1. 服务数字输入框（`components/number-field.md`）：复用 headless `Field` 定位框；行内步进器壳已拆出（见 `skins/stepper.md`），本文件无双形态分支。
+2. 壳（用户定 2026-12-09 定位式）：`fieldClasses`（relative flex、`rounded-md border-frame border-border` 描边、**透明面**——不写 `bg-background`、不写 `shadow-frame`，无浅灰填充块）+ `min-h-[calc(var(--height-field)+2px)] items-stretch motion-frame cursor-text`，`focus-within:focus-ring` 焦点环与 `field-invalid` 角色类挂 Field 根（边转 `destructive-foreground` + focus-within 危险环，见 `ui/schemes.md`「共享角色类」第 3 条）；未聚焦时值文字转 `destructive-independent`（`aria-invalid` 读法）；禁用挂 `bg-disabled` 面与 `shadow-frame`（`fieldClassesByState(true)` 底串 + 禁用档叠加：禁用文字色 + `select-none cursor-not-allowed`，不留正常态焦点类）；组内后代强制 `m-0`、无 gap。
+3. 三槽：宽度走字段车道 `w-full min-w-0 max-w-[20rem]`；`prefix` → `Field.prefix`、`suffix` → `Field.suffix`（共享附件类 `fieldAddonClasses` / `fieldTrailingClasses`，`px-3` 呼吸、透明融入、文字色继承壳），input 为输入区；字符串 `prefix` / `suffix` 文字整形（`text-sm font-field`）由附件槽类承担，自定义节点直通。
+   - 同带：输入区与附件槽 padding 恒定（值文字与图标同轴居中，浮起时零位移，用户定 2026-12-09 聚焦不抖）；插件宽度不参与任何计算。
+4. 值区：输入无边框、透明融入壳面，继承壳前景色；值区 `flex-1 min-w-0` 左对齐（`px-3` 记在输入元素上）；选区 `primary` 背景 + `primary-foreground` 前景，`aria-invalid` 时值文字转 `destructive-independent`；禁用挂 `pointer-events-none`（原生 `disabled` 保留）；不写 `placeholder:text-transparent`（保留 `placeholder:text-inherit`，字段模式不写 `placeholder`，空态文案由沉底标签承担，值区 padding 恒定）；开发者改大 `max` 时自行经 `classNames.root` 加宽值区。
+5. 浮动标签（`label !== undefined`）：`Field.label` 叠 `fieldFloatingLabelClasses`（skins/field.md 共享串，纯浮层由 `bg-background` 遮出豁口，起点 `start-3`）；悬浮由 Field 的 `data-float` 统一判定——有 `prefix` / 聚焦 / 有内容即 `up`，否则落回值线当空态文案（用户定 2026-12-09）。
+6. 专属令牌：无。
+- 组合导出 `numberFieldSkinProps({ disabled, label })`：整包注入壳串、槽位串与 Field 框（`NumberField` 皮肤本体也经它取串）。

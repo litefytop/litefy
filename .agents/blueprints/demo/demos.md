@@ -19,7 +19,7 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - 只写一个该组件的 demo：单实例、默认形态。
 - 组件具有 group（CheckboxGroup / ToggleGroup 等组形态）时，basic 直接用 group——group 是单件的父集，一屏载全组条 API。
 - radio、segment 没有 group 概念：它们单个无法使用，组件本体就是多个排列，basic 即本体排列（RadioGroup / SegmentGroup 本身）；「有 group 用 group」不适用于它们。
-- 宽度消费组件自带的语义宽度：字段不超过 320px，Card / Form / ListBox / Chat / Transfer 使用各自默认档位，Banner / Callout / Accordion / Collapse / Disclosure native 变体与结构组件保持全宽；不重复给组件补默认最大宽度，也不添加桌面 75% 限制。只有展示内容宽度、固定形态或多实例排布时才在业务层显式给尺寸；优先直接渲染组件，必要时使用 `mx-auto min-w-0`，浮层触发组与固定形态控件按内容尺寸展示。
+- 宽度消费组件自带的语义宽度：字段不超过 320px，Form / ListBox / Chat / Transfer 使用各自默认档位，Banner / Callout / Accordion / Collapse / Disclosure native 变体与结构组件保持全宽；不重复给组件补默认最大宽度，也不添加桌面 75% 限制。只有展示内容宽度、固定形态或多实例排布时才在业务层显式给尺寸；优先直接渲染组件，必要时使用 `mx-auto min-w-0`，浮层触发组与固定形态控件按内容尺寸展示。
   - 例外：watermark basic 的 `Watermark` 根不挂 `w-full`，改 `max-w-[28rem]` 贴合卡片宽度——`w-full` 让 canvas 取预览井整幅尺寸，水印越过内容卡片印到空白区；卡片保持默认宽度档。
 
 ### field —— 标签 demo（接受 label 的表单控件必有）
@@ -36,7 +36,7 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - Calendar 通过 `isDateDisabled` 限制可选日期，限制之外的日期保留显示并禁用，不传整组件 `disabled`，日期格与正常态保持相同盒模型。
 - 禁用观感由组件各自的禁用变体与禁用状态自答，禁止用 `dim`、`inert` 或禁用用途的 `pointer-events: none` 包裹层兜底，禁用光标必须可见；包裹层只承担 basic 所需的宽度形态。
 - 原生控件传原生 `disabled`，组合控件传组级禁用；自定义可点击、可键盘激活或可导航条目由骨架或皮肤在 JavaScript 中阻断动作。
-- 清单（33）：collapse-group、button、calendar、cascader、card-select、check-list-box、checkbox、collapse、color-swatch、combobox、command、date-picker、disclosure、filter-combobox、input、input-otp、menu、multi-select、number-field、number-range-input、password、radio、segment、select、slider、swipe-actions、switch、tabs、textarea、toggle、transfer、upload、tree；未实现禁用态的组件不配。
+- 清单（33）：collapse-group、button、calendar、cascader、card-select、check-list-box、checkbox、collapse、color-swatch、combobox、command、date-picker、disclosure、filter-combobox、input、input-otp、menu、multi-select、number-field、number-range-input、number-stepper、password、radio、segment、select、slider、swipe-actions、switch、tabs、textarea、toggle、transfer、upload、tree；未实现禁用态的组件不配。
 - check-list-box：`basic` 单实例清单（`CheckListBox` 本身即组形态）、`disabled` 整组禁用（组级 `disabled`）。
 
 ### variants —— 变体 demo（按组件尺度分档）
@@ -57,8 +57,8 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 
 ## 文档挂载
 
-- zh.mdx 用法节末尾加 `### 禁用` 小节——一行概括 + `<ComponentPreview name="<name>-disabled" />`（doc-format「额外能力自成小节」）。
-- 带 `label` 的表单控件在 basic 之后挂 `### 标签` / `### 字段` 小节——一行概括 + `<ComponentPreview name="<name>-field" />`（doc-format「额外能力自成小节」）。
+- zh.mdx 用法节末尾加 `### 禁用` 小节——一行概括 + `<ComponentPreview name="<name>-disabled" />`（docs-writing 技能 references/doc-format.md「额外能力自成小节」）。
+- 带 `label` 的表单控件在 basic 之后挂 `### 标签` / `### 字段` 小节——一行概括 + `<ComponentPreview name="<name>-field" />`（docs-writing 技能 references/doc-format.md「额外能力自成小节」）。
 - 支持紧凑档的组件在 basic 之后挂 `### 紧凑档` 小节——一行概括 + `<ComponentPreview name="<name>-compact" />`。
 - 有 group 的组件（checkbox、toggle）不设组条小节——basic 即组条；`common.lineThrough` 一类特有属性自成小节挂对应 demo。
 - 变体 / 方向 demo 在文档页各自小节挂载。
@@ -69,6 +69,7 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 按组件列出已定规格；改 demo 时同步对应条目。
 
 - button：`basic` 单枚 primary、`status` 网格状态、`variants` 四个外观、`disabled`、`compact` 紧凑档单枚（`size="compact"`）。
+- card（用户定 2026-12-11 去组件化为纯样式类）：`basic` 静态卡配方（`card` + `bg-card text-card-foreground` 配色 + md 档内层排布）、`button` 可点卡配方（叠 `card-button` 的原生按钮）；两者直接返回原生元素、根带 `mx-auto` 居中令牌；文档页迁 `utility/card`。
 - card-select：`basic` 单卡（checkbox 语义）、`group` 单选组（mode 默认 single）、`multiple` 多选组（`mode="multiple"`）、`disabled` 禁单卡；`indicator.tsx` 单实例 `indicator={false}`，不进示例墙与注册表。
 - checkbox：`basic` 用 `CheckboxGroup`（模板：有 group 用 group）、`line-through` 经 `common.lineThrough` 统一开启删除线（不堆裸多实例）、`disabled` 禁单控件、`compact` 组形态紧凑档（`size="compact"`）；组条条目级禁用不单独配 demo（API 表已载 `option.disabled`）。
 - check-list-box：`basic` 单实例清单（受控，`CheckListBox` 本身即组形态）、`disabled` 整组禁用、`compact` 紧凑档（`size="compact"`，14px 方框、28px 行、行内距 px-2）。
@@ -83,8 +84,9 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - input 三件：`basic` 前后置插槽、`field` 单实例带 label（浮动标签正本）、`disabled` 带种子值展示禁用观感；三者直接返回组件（免居中容器豁免）。
 - list：`basic` + `vertical` 两个 demo；竖排只放 2 条短标题条目（媒体通栏 + 独立卡面，不带 description），避免 16:9 舞台装不下；`List` 的真实用法以整页模板 `templates/article-list`（富槽位）承载——模板不进示例墙，不占组件 demo 名额。
 - listbox：`basic` 分组任务清单（`ListBox` + 组头）、`compact` 紧凑档（`size="compact"`，28px 行、去行分隔线、组头同步收紧）。
-- masonry：basic 是图片墙——Masonry 挂 Image（skins）条目，高度内联 `aspectRatio` 按图片比例错落、不依赖图片加载；每张传 `previewSrc`（同 seed 低清小图）渐进加载、`fullSrc`（大图）点击放大；图源 picsum.photos，seed 固定。load-more 是懒加载图片墙——照片池 seed 固定 15 张，初始 6 张、哨兵触底每次追加 3 张，池子耗尽 `hasMore` 自动停观察；`root` 指向哨兵最近的滚动容器（预览舞台内滚动按容器相交触发，与浏览器视口无关）；条目内联 `aspectRatio` 预留尺寸（替身后端下发的图片元数据）；滚动加载属数据层编排，API 归 utils/use-load-more 文档。
-- number-field 四件：`basic` 默认字段形态（浮动标签）、`field` 双实例（Quantity 带 description 与 validate、Price 带 prefix 与 blur 校验）、`inline` 行内步进器——Card 内购物清单多实例步进（qty 受控 Map + 小计汇总，展示 list 行内批量场景，`variant="inline"` 不进示例墙）、`disabled` 带种子值展示禁用观感。
+- masonry：basic 是图片墙——Masonry 挂 Image（skins）条目，高度内联 `aspectRatio` 按图片比例错落、不依赖图片加载；每张传 `previewSrc`（同 seed 低清小图）渐进加载、`fullSrc`（大图）点击放大；图源 picsum.photos，seed 固定。load-more 是懒加载图片墙——照片池 seed 固定 15 张，初始 6 条、哨兵触底每次追加 3 张，池子耗尽 `hasMore` 自动停观察；`root` 指向哨兵最近的滚动容器（预览舞台内滚动按容器相交触发，与浏览器视口无关）；条目内联 `aspectRatio` 预留尺寸（替身后端下发的图片元数据）；滚动加载属数据层编排，API 归 utils/use-load-more 文档。
+- number-field 三件：`basic` 前后置插槽裸用、`field` 双实例（Quantity 带 description 与 validate、Price 带 prefix 与 blur 校验）、`disabled` 带种子值展示禁用观感；行内步进器场景归 `number-stepper/`（用户定 2026-12-11 拆分）。
+- number-stepper 两件（用户定 2026-12-11 拆分自 number-field）：`basic` 行内步进器——Card 内购物清单多实例步进（qty 受控 Map + 小计汇总，展示 list 行内批量场景，不进示例墙）、`disabled` 带种子值展示禁用观感。
 - number-range-input 两件：`basic` 受控区间（useState 正本、`startPlaceholder="Min"` / `endPlaceholder="Max"`、`maxLength={5}`）、`disabled` 带种子值展示禁用观感；两者直接返回组件（免居中容器豁免）。
 - password 三件：`basic` 无标签的密码输入框、`field` 单实例带 label（多行域的标签正本）、`disabled` 原生禁用观感；三者直接返回组件（免居中容器豁免）。
 - popover：basic 是自定义内容面板，不是菜单——设置卡式面板（面板标题 + 分节分段控件与开关的通用偏好内容），形态呼应外观与动效面板（`site/shell/appearance-panel.md`）但不读写全局主题/动效状态，只演示「内容完全自定义」；`alignX` start/center/end 三实例枚举保留（对齐是 Popover 本体属性，同属性枚举合规），内容面板给固定宽度档，避免塌成菜单宽。
@@ -94,8 +96,10 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - slider：`variant.tsx` 单实例 cell、`orientation.tsx` 单实例纵向，以属性命名；文档 zh 变体节挂 `slider-variant`、垂直方向节挂 `slider-orientation`，只进文档页。
 - steps：额外配 `vertical.tsx`——纵向步骤内联每步 `content`，页脚导航按钮由使用方组合，终结态同 basic（走完 Next 隐去、Back 留守）；向导场景归 Steps 自答，不设独立向导组件。
 - table（用户定 2026-12-08 拆分：`Table` 普通表格纯展示 / `DataTable` 数据表格，demo 按组件归属分挂）：`Table`——`basic`（默认形态）、`zebra`、`collapse`（折叠列）、`virtual` 各一页；数据表格 demo 归 `data-table/`。
+- tabs（用户定 2026-12-11 复刻 Semi 四形态）：`basic` 默认 line、`button` / `card` / `slash` 变体各一页（容器型逐变体单实例、文档逐变体挂载）、`orientation` 纵向、`disabled` 整组禁用；slash 仅横向；browser / muted 变体撤，browser demo 删除。
 - multi-combobox（用户定 2026-12-10）：`basic` 静态候选（6 个姓名，预选 1 个，居中容器内定宽 16rem）——演示「输入常驻 → 候选 → 已选」三段版式与行尾删除；不做浮层与确认，宿主（DataTable 筛选面板）自备 Reset / Apply。
-- data-table（用户定 2026-12-10 重建，筛选方案 A 定稿；方案 B 退场、方案 C 降级为自组装示例）：`filter`（确认式列面板，Ant Design / Element Plus 口径）——列头漏斗开「搜索 + 值清单」，`ValueRow` 整行 checkbox、草稿态，底部 `Reset` 只清草稿 / `Apply` 才落规则；文字列（Task / Owner）值区换 `MultiCombobox`（Owner 列演示 `filterFetcher` 服务端检索，Task 列用数据去重值），枚举 / 数字列仍是搜索 + 勾选；日期列换 `DatePicker mode="range"` + 今天 / 未来 7 天 / 本月快捷项，两端落 `between`、单端落 `before` / `after`（`applyFilters` 的 `between` 必须两端齐备，日期不走数值比较）；工具栏内置「View」列显隐钮，`toolbarExtra` 外挂 FilterCombobox 高级筛选（紧凑 trigger，与列显隐钮同高 h-7），高级筛选规则先在 demo 侧筛成数据再交给表格叠加列头筛选；`filter-bar`（自组装示例，用户定 2026-12-10：这是消费方组合、不是组件能力）——列 `filterable: false`，`toolbarExtra` 里自己拼「紧凑 Input 搜索（contains 即输即筛）+ 枚举 `+ 字段` 弹层（CheckListBox 即点即筛）+ 条件 chip 可单条移除 / 全清」，列显隐与高级筛选复用；数据（任务清单、列配置、`ADVANCED_FIELDS` 字段契约）归 `data-table/data.ts`，`toQueryRules` 把 FilterCombobox 的单值 is / isNot 对齐执行器的字符串数组契约；文档页 `component/data-table` 挂载。
+- data-table（用户定 2026-12-10 重建，筛选方案 A 定稿；方案 B 退场、方案 C 降级为自组装示例）：`filter`（确认式列面板，Ant Design / Element Plus 口径；挂 `DataTableFilterFull` 全量成品——日期 / 文字子能力全注入）——列头漏斗开「搜索 + 值清单」，`ValueRow` 整行 checkbox、草稿态，底部 `Reset` 只清草稿 / `Apply` 才落规则；文字列（Task / Owner）值区换 `MultiCombobox`（Owner 列演示 `filterFetcher` 服务端检索，Task 列用数据去重值），枚举 / 数字列仍是搜索 + 勾选；日期列换 `DatePicker mode="range"` + 今天 / 未来 7 天 / 本月快捷项，两端落 `between`、单端落 `before` / `after`（`applyFilters` 的 `between` 必须两端齐备，日期不走数值比较）；工具栏内置「View」列显隐钮，`toolbarExtra` 外挂 FilterCombobox 高级筛选（紧凑 trigger，与列显隐钮同高 h-7），高级筛选规则先在 demo 侧筛成数据再交给表格叠加列头筛选；`filter-bar`（自组装示例，用户定 2026-12-10：这是消费方组合、不是组件能力）——列 `filterable: false`，`toolbarExtra` 里自己拼「紧凑 Input 搜索（contains 即输即筛）+ 枚举 `+ 字段` 弹层（CheckListBox 即点即筛）+ 条件 chip 可单条移除 / 全清」，列显隐与高级筛选复用；数据（任务清单、列配置、`ADVANCED_FIELDS` 字段契约）归 `data-table/data.ts`，`toQueryRules` 把 FilterCombobox 的单值 is / isNot 对齐执行器的字符串数组契约；文档页 `component/data-table` 挂载。
+- data-table-filter（用户定 2026-12-11 二次拆分子能力）：`lite` 核心面板——不绑 date / text 子能力，表格只收敛枚举与数字列 filterable（title / owner / dueDate 关筛选），演示「只用勾选与数字条件时不必注入子能力」的瘦身用法；列配置取 `data-table/data.ts` 的 `taskColumns` 派生；文档页 `component/data-table-filter` 的「子能力按需注入」节挂载。
 - filter-combobox：`basic`（组合筛选器，即紧凑 trigger——组件唯一档，用户定 2026-12-10 砍 loose：表格专用件只留紧凑）、`i18n` 语言切换、`disabled` 禁用；`compact` 变体 demo 已撤（紧凑即唯一档，无 size prop，不再单独配页）。
 - textarea 三件：`basic` 单实例带 label（多行域的标签正本）、`field` 单实例演示浮动标签字段形态、`disabled` 原生禁用；三者直接返回组件（免居中容器豁免）。
 - toggle：条目一律图标钮（Bold / Italic / Underline，`attrs` 传 `aria-label`，用户定 2026-12-09：文字留给 Radio / Checkbox 与 Segment）。`basic` 用 `ToggleGroup`（模板：有 group 用 group，受控三态）、`variants` 只演示 `borderless`（缺省 `capsule` 由 basic 承载）、`disabled` 整组禁用并带种子值。
@@ -107,7 +111,7 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 
 - 组条 / group 本体：CheckboxGroup、ToggleGroup、RadioGroup、SegmentGroup 等组形态组件。
 - 场景件与被演示机制同 demo：Dialog / Drawer / Toast / Steps / Progress / Form / Upload 的触发按钮、表单协作、命令式 API。
-- 组形 / 场景语义：`disclosure/native-group` 同名互斥组、`swipe-actions` 多行列表、`number-field/inline` 购物清单步进。
+- 组形 / 场景语义：`disclosure/native-group` 同名互斥组、`swipe-actions` 多行列表、`number-stepper/basic` 购物清单步进。
 
 ## 相连堆叠的同族条目
 
@@ -118,5 +122,5 @@ demo（disclosure native 组、collapse 组等消费端自行成组的形态）�
 - 页面壳统一用 div，禁用 `<main>`——站点详情页已有 main landmark，demo 内不得再包一层 main。
 - demo 内边距逐层对齐参考稿。`templates/download-list` 按 GitHub Releases 终稿：页面壳 div `px-4 py-4 md:px-6 md:py-8`（GitHub container px-4）；release 区不包框（section 去 bg-background/border/边框分隔线）；header 行 py-1、描述 mt-2、Disclosure mt-3、List mt-3、reactions mt-3；Assets 标题 text-h3 font-strong + Counter 徽标；List 的 content/body/field 槽位骨架零内边距。
 - `templates/download-list` 是 GitHub Releases 式发布资产：`Disclosure variant="native"`（原生 details + summary）折叠 Assets 面板 + `List` 紧凑字段行（Package 图标 + 加粗无下划线文件名链接 + sha256/复制 + 大小 / 时间，底部表情反应行）；List 传 `orientation="auto"` 按容器实测宽度（640px 断点）在 row/card 间切换——row（桌面）：name 字段靠左，body（sha256+复制+大小+时间）`data-[layout=row]:ml-auto data-[layout=row]:justify-end` 整体右贴行尾，间隔走皮肤 gap-x-3，超宽省略（文件名链接 truncate、sha256 连写 `sha256:<hash>` 整串 `max-w-[250px]` 可收缩（复制值同含前缀）、大小/时间 shrink-0 且 muted），放不下自动折行且折行后整行 start 对齐（flex-wrap 即满足，不引入 grid）；card（窄容器）：item 行内距 `p-2 px-4`、卡片间 gap-2，body 转 `flex-row flex-wrap items-center justify-end gap-x-2.5 gap-y-1`——name 与 sha256 字段 `min-w-full` 各占一行，sha256 连写整串 `max-w-[250px]` 截断 + 复制钮（size-4 图标）紧跟文本，大小/时间同行右对齐紧挨；field 空 label 与值之间 gap 全归零、去字段间发丝线、fieldValue 左对齐；文件名行单行省略（加粗无下划线，图标 muted）。
-- `templates/app-gallery` 是应用商店网格范例：Card + 主色背景色块居中放图（共享 hook `useDominantColor`，@/ui/utils）+ 应用名 + 末行末尾 outline chip 包 text 下载按钮 / 价格，不用 Avatar 不用 Button，不新增 Grid 组件。
+- `templates/app-gallery` 是应用商店网格范例：card 卡面 + 主色背景色块居中放图（共享 hook `useDominantColor`，@/ui/utils）+ 应用名 + 末行末尾 outline chip 包 text 下载按钮 / 价格，不用 Avatar 不用 Button，不新增 Grid 组件。
 - 列表富槽位场景归 `templates/article-list`；发布资产与应用商店两类场景并存，各有模板。

@@ -3,9 +3,14 @@
 import { type ComponentType, Suspense, lazy, useEffect, useState } from "react";
 import { useParams } from "react-router";
 import { siteDefaultLanguage } from "@/lib/i18n";
-import { tabsScrollLabels } from "@/lib/shared";
+import { labelsOf } from "@/lib/shared";
 import { CodeStage } from "./docs-codeblock";
 import { useSiteSkin } from "./site-skin";
+
+const LABELS = {
+  en: { viewCode: "View Code", preview: "Preview", loading: "Loading…" },
+  zh: { viewCode: "查看源码", preview: "展示", loading: "加载中…" },
+} as const;
 
 export interface ComponentPreviewProps extends React.HTMLAttributes<HTMLDivElement> {
   name: string;
@@ -16,8 +21,10 @@ export interface ComponentPreviewProps extends React.HTMLAttributes<HTMLDivEleme
 }
 
 type DemoLoader = () => Promise<ComponentType>;
+type DemoSourceLoader = () => Promise<string>;
 
 const lazyDemos = new Map<DemoLoader, React.LazyExoticComponent<ComponentType>>();
+const demoSources = new Map<DemoSourceLoader, Promise<string>>();
 
 export function getLazyDemo(load: DemoLoader) {
   let component = lazyDemos.get(load);
@@ -28,12 +35,21 @@ export function getLazyDemo(load: DemoLoader) {
   return component;
 }
 
-function DemoCode({ load, hint }: { load: () => Promise<string>; hint: string }) {
+function getDemoSource(load: DemoSourceLoader): Promise<string> {
+  let source = demoSources.get(load);
+  if (!source) {
+    source = load();
+    demoSources.set(load, source);
+  }
+  return source;
+}
+
+function DemoCode({ load, hint }: { load: DemoSourceLoader; hint: string }) {
   const [code, setCode] = useState("");
 
   useEffect(() => {
     let alive = true;
-    load().then((source) => {
+    getDemoSource(load).then((source) => {
       if (alive) setCode(source);
       return undefined;
     });
@@ -77,7 +93,7 @@ export function ComponentPreview({
   const zh = locale === "zh";
   const [codePicked, setCodePicked] = useState(false);
 
-  const defaultCodeLabel = zh ? "查看源码" : "View Code";
+  const defaultCodeLabel = LABELS[zh ? "zh" : "en"].viewCode;
   const displayLabel = codeLabel || defaultCodeLabel;
 
   const demo = demos[name];
@@ -115,7 +131,7 @@ export function ComponentPreview({
           stage
         ) : (
           <Tabs
-            {...tabsScrollLabels(zh)}
+            {...labelsOf("tabsScroll", zh ? "zh" : "en")}
             className="flex-col-reverse"
             panelClassName="min-h-0 overflow-hidden"
             classNames={{ scroller: "justify-center" }}
@@ -126,7 +142,7 @@ export function ComponentPreview({
             }}
             options={[
               {
-                label: zh ? "展示" : "Preview",
+                label: LABELS[zh ? "zh" : "en"].preview,
                 value: "preview",
                 content: stage,
               },
@@ -134,7 +150,7 @@ export function ComponentPreview({
                 label: displayLabel,
                 value: "code",
                 content: codePicked ? (
-                  <DemoCode load={demo.loadCode} hint={zh ? "加载中…" : "Loading…"} />
+                  <DemoCode load={demo.loadCode} hint={LABELS[zh ? "zh" : "en"].loading} />
                 ) : null,
               },
             ]}

@@ -20,6 +20,21 @@ const featureReasons: Record<string, { en: string; zh: string }> = {
   },
 };
 
+const LABELS = {
+  en: {
+    unsupported: "Browser not supported",
+    cannotView: "This browser can't view this site",
+    missingFeatures: "The demos on this site rely on the following modern browser features, which are missing here. Rendering has been stopped:",
+    suggestion: "Please visit with the latest Chrome, Edge, Firefox, or Safari.",
+  },
+  zh: {
+    unsupported: "浏览器不支持",
+    cannotView: "当前浏览器无法查看本站",
+    missingFeatures: "本站的组件演示依赖以下现代浏览器特性，当前浏览器缺少它们，页面已停止渲染：",
+    suggestion: "请使用最新版的 Chrome、Edge、Firefox 或 Safari 访问。",
+  },
+} as const;
+
 function UnsupportedScreen({ missing }: { missing: string[] }) {
   const zh = stripSchemePrefix(window.location.pathname).startsWith("/zh");
   return (
@@ -28,29 +43,25 @@ function UnsupportedScreen({ missing }: { missing: string[] }) {
     >
       <div className="flex flex-col items-center gap-4 w-full max-w-112 text-center">
         <span className="m-0 scroll-mt-20 text-foreground text-xs font-medium tracking-widest uppercase">
-          {zh ? "浏览器不支持" : "Browser not supported"}
+          {LABELS[zh ? "zh" : "en"].unsupported}
         </span>
         <h1 className="text-3xl font-bold">
-          {zh ? "当前浏览器无法查看本站" : "This browser can't view this site"}
+          {LABELS[zh ? "zh" : "en"].cannotView}
         </h1>
         <p className="text-sm text-foreground">
-          {zh
-            ? "本站的组件演示依赖以下现代浏览器特性，当前浏览器缺少它们，页面已停止渲染："
-            : "The demos on this site rely on the following modern browser features, which are missing here. Rendering has been stopped:"}
+          {LABELS[zh ? "zh" : "en"].missingFeatures}
         </p>
         <ul
           className="flex flex-col gap-2 p-4 w-full rounded-lg border text-left text-sm"
         >
           {missing.map((feature) => (
             <li key={feature}>
-              {zh ? featureReasons[feature]?.zh ?? feature : featureReasons[feature]?.en ?? feature}
+              {featureReasons[feature]?.[zh ? "zh" : "en"] ?? feature}
             </li>
           ))}
         </ul>
         <p className="text-sm text-foreground">
-          {zh
-            ? "请使用最新版的 Chrome、Edge、Firefox 或 Safari 访问。"
-            : "Please visit with the latest Chrome, Edge, Firefox, or Safari."}
+          {LABELS[zh ? "zh" : "en"].suggestion}
         </p>
       </div>
     </main>

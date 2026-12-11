@@ -27,6 +27,13 @@ export default {
       zh: "横幅",
     },
   },
+  bar: {
+    name: "Bar",
+    displayName: {
+      en: "Bar",
+      zh: "柱状图",
+    },
+  },
   breadcrumb: {
     name: "Breadcrumb",
     displayName: {
@@ -55,13 +62,6 @@ export default {
       zh: "提示块",
     },
   },
-  card: {
-    name: "Card",
-    displayName: {
-      en: "Card",
-      zh: "卡片",
-    },
-  },
   "card-select": {
     name: "CardSelect",
     displayName: {
@@ -74,13 +74,6 @@ export default {
     displayName: {
       en: "Cascader",
       zh: "级联选择器",
-    },
-  },
-  chart: {
-    name: "Chart",
-    displayName: {
-      en: "Chart",
-      zh: "图表",
     },
   },
   "chart-legend": {
@@ -251,11 +244,25 @@ export default {
       zh: "表单",
     },
   },
-  group: {
-    name: "Group",
+  funnel: {
+    name: "Funnel",
     displayName: {
-      en: "Group",
-      zh: "组",
+      en: "Funnel",
+      zh: "漏斗图",
+    },
+  },
+  gauge: {
+    name: "Gauge",
+    displayName: {
+      en: "Gauge",
+      zh: "仪表盘",
+    },
+  },
+  heatmap: {
+    name: "Heatmap",
+    displayName: {
+      en: "Heatmap",
+      zh: "热力图",
     },
   },
   image: {
@@ -284,6 +291,13 @@ export default {
     displayName: {
       en: "Lattice Loader",
       zh: "格阵加载",
+    },
+  },
+  "line-chart": {
+    name: "LineChart",
+    displayName: {
+      en: "LineChart",
+      zh: "折线图",
     },
   },
   list: {
@@ -363,6 +377,13 @@ export default {
       zh: "数字输入框",
     },
   },
+  "number-stepper": {
+    name: "Number Stepper",
+    displayName: {
+      en: "Number Stepper",
+      zh: "数字步进器",
+    },
+  },
   pager: {
     name: "Pager",
     displayName: {
@@ -370,18 +391,18 @@ export default {
       zh: "分页容器",
     },
   },
+  "page-nav": {
+    name: "Page Nav",
+    displayName: {
+      en: "Page Nav",
+      zh: "页间导航",
+    },
+  },
   pagination: {
     name: "Pagination",
     displayName: {
       en: "Pagination",
       zh: "分页器",
-    },
-  },
-  paper: {
-    name: "Paper",
-    displayName: {
-      en: "Paper",
-      zh: "纸张",
     },
   },
   password: {
@@ -424,6 +445,13 @@ export default {
     displayName: {
       en: "Radio",
       zh: "单选框",
+    },
+  },
+  scatter: {
+    name: "Scatter",
+    displayName: {
+      en: "Scatter",
+      zh: "散点图",
     },
   },
   segment: {

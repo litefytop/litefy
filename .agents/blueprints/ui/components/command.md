@@ -4,7 +4,8 @@
 
 ## 行为 / 状态
 
-- 导出 `CommandRoot` / `CommandInput` / `CommandList` 与组合 `Command`（Dialog 弹窗版）；Root 经 Context 向下游分发 keyword、rows、inputRef、高亮、键盘处理、`selectRow`，脱离 Root 使用抛错；Context value 经 memo，依赖不变时引用稳定
+- 导出 `CommandRoot` / `CommandInput` / `CommandList` 与组合 `Command`（Dialog 弹窗版）；Root 经 Context 向下游分发 keyword、rows、inputRef、高亮、键盘处理、`selectRow`，脱离 Root 使用抛错
+- 性能约束：Command Context value 经 memo——依赖不变时引用稳定，不得改为每次渲染新建 value（下游行列表全量重渲）
 - 配置 `CommandConfig`：单项 `{ label, value?, icon?, shortcut?, keywords?, disabled? }` 或分组 `{ group, items }`；`flattenItems` 拍平为带 group 归属的行
 - 过滤：keyword trim + 小写；匹配文本由 `value + label（仅字符串） + keywords` 拼接，`defaultFilter` 为 `includes`，可传 `filter` 覆盖；过滤排除 `disabled` 项
 - 键盘与高亮复用 `useCombobox`（utils/use-combobox，open 恒 true）；rows 变化时高亮重置为首个非 disabled 项（无则 null）

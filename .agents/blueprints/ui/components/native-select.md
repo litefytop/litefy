@@ -9,6 +9,6 @@
 - 值不在 options 中（如缺省 ""）→ `selectedIndex` -1 空白显示，浮层标签落回值线充当空态文案
 - `label` 交 Field 浮层（floating label 机制同 Select，用户定 2026-12-09）；字符串 `label` 兼作 select 的可访问名，否则回退 `aria-label`
 - 不做 `description` / `validate` 的 FormField 组装——原生 select 自带 `name` 参与表单提交，无需隐藏域
-- 结构：headless `Field` 包原生 `<select>`——`Field.suffix` 容器 = chevron（`classNames.suffix` 覆层盒装 `classNames.chevron` 图标，皮肤贴穿透类）；Field `filled`（值有匹配项）驱动 `data-float`
-- 槽位：`classNames: field / label / suffix / chevron`；全部为 string；`className` / `style` 落在 select 元素上
+- 结构：headless `Field` 包原生 `<select>`——`Field.suffix` 容器 = chevron（`classNames.suffix` 覆层盒装 `classNames.chevron` 图标，皮肤贴穿透类）；Field `filled`（值有匹配项）驱动 `data-float`；select 元素后渲染浮动键盘提示节点（用户定 2026-12-11，Password 同款：`hint` 槽 span 内 kbd `↑↓`（`hintKey` 槽）配 "Select"（缺省英文文案），aria-hidden 装饰行，提示 id 接进 select 的 `aria-describedby`；外观走 skins/hint.md 浮动车道）
+- 槽位：`classNames: field / label / suffix / chevron / hint / hintKey`；全部为 string；`className` / `style` 落在 select 元素上
 - 禁用：`disabled` 同时传 Field（禁用观感）与 select（原生禁用）

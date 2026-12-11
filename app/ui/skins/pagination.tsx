@@ -6,7 +6,10 @@ import { buttonInlineClasses } from "./button";
 
 const controlsClasses = "flex min-w-0 flex-wrap items-center gap-x-2 gap-y-2";
 
-const pagesClasses = "hidden @3xl:flex min-w-0 items-center gap-x-2";
+/* 页码列两端对齐（用户定 2026-12-11）：grow 撑满 controls 剩余行宽，
+   首页靠列首、末页靠列尾，中间页码与省略号摊开；gap-x-2 为拥挤时最小间距兜底 */
+const pagesClasses =
+  "hidden @3xl:flex grow min-w-0 items-center justify-between gap-x-2";
 
 const pageInputClasses =
   "w-11 shrink-0 rounded-sm border-hair border-border bg-background px-1 py-1 text-center text-sm leading-5 tabular-nums text-foreground shadow-frame focus-visible:focus-ring @3xl:hidden";

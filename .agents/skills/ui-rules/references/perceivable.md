@@ -1,7 +1,7 @@
 # 可感知（WCAG 1.1 / 1.2 / 1.3 / 1.4）
 
 1. 文本替代：图标按钮的名字走 `aria-label`，装饰图标写 `aria-hidden="true"`；`Image` 的 `alt` 必填，装饰图给空串（`app/ui/components/image.tsx`）
-2. 图形要有名字：图表 canvas 要 `role="img"` + `aria-label`（`app/ui/components/chart.tsx` 已接：`label` prop 优先，缺省取各系列 label 连接，全空回退 "Chart"），或外挂等价数据表
+2. 图形要有名字：图表 canvas 要 `role="img"` + `aria-label`（`app/ui/components/line-chart.tsx` 已接：`label` prop 优先，缺省取各系列 label 连接，全空回退 "LineChart"），或外挂等价数据表
 3. 对比下限：正文 4.5:1（1.4.3，AA）；大字号（≥24px = 18pt，或 ≥18.66px = 14pt 粗体）3:1；非文本件（控件边框、图标、状态图形）3:1（1.4.11）；比率不进位（4.499:1 不合格），暗档单独再核一遍
 4. 文字色取与背景色配对的 `*-foreground` 令牌：对比不达下限是令牌层的事，不在皮肤里就地调色
 5. 颜色不单独传信：错误、选中、危险除变色外还要有属性、图标或文字差异之一

@@ -1,6 +1,6 @@
 # 方案令牌（app/ui/schemes/<slug>/index.css）
 
-> 正本即本文件；词表与运行期模型对齐 shadcn v4、唯 `secondary` 退场（用户定 2026-12-04：库内非主按钮一律走 outline 变体、可自行上色，shadcn 迁移消费方需要次按钮面时用 `muted` 或 outline 自答）。交互态与底档分派的判据正本在 `ui/schemes/elevation.md`，排版在 `ui/schemes/typography.md`，键帽在 `ui/schemes/kbd.md`，共享基底职责在 `ui/schemes/base.md`。
+> 正本即本文件；词表与运行期模型对齐 shadcn v4、唯 `secondary` 退场（用户定 2026-12-04：库内非主按钮一律走 outline 变体、可自行上色，shadcn 迁移消费方需要次按钮面时用 `muted` 或 outline 自答）。交互态与底档分派的判据正本在 `ui/schemes/elevation.md`，排版在 `ui/schemes/typography.md`，键帽在 `ui/schemes/kbd.md`，卡面在 `ui/schemes/card.md`，纸张在 `ui/schemes/paper.md`，胶囊在 `ui/schemes/capsules.md`，共享基底职责在 `ui/schemes/base.md`。
 
 ## 词表（shadcn v4 对齐 + 兼容扩展）
 
@@ -14,11 +14,11 @@
 ## 圆角
 
 1. 圆角族 `--radius-xs` / `sm` / `md` / `lg` / `xl`（flat / neo / neon 另有 `2xl` / `3xl` / `4xl`）逐案字面定值，全部圆角消费读这些令牌，禁止组件写字面量圆角（行内代码 `typo-code` 读 `--radius-xs`，浮层内边距补偿读 `--radius-md` 取半）。四案 `@theme` 皆先 `--radius-*: initial` 再答各自阶梯；minimal 不设 `2xl`–`4xl`，该车道 class 在 minimal 不生成。
-2. 形态常量：`--radius-pill` 与 `--radius-disc` 是形状档（minimal / neon 9999px，flat / neo 0），不参与圆角档语义。
+2. 形态常量：`--radius-pill` 是形状档（minimal / neon 9999px，flat / neo 0），不参与圆角档语义。
 3. 圆角是方案签名、运行期不可调（用户定 2026-12-04 回归「签名圆角锁死」）：不设 `data-radius` 切换入口，无对应运行期存储键；圆角只在各案 `@theme` 阶梯里定值。
 4. `--radius-field-inner` 各案答 `max(0px, calc(var(--radius-md) - var(--border-width-frame)))`，随方案圆角自动归零。
-5. `--radius-check` 各案答 `min(var(--radius-xs), var(--spacing))`（上限 4px）：16px 方框类小控件（Checkbox 指示器）读它——运行期放大圆角时 `--radius-xs` 会顶到半高，方框被画成圆形、与 Radio 混读（用户定 2026-12-10）；圆形车道仍只归 `--radius-pill` / `--radius-disc`。
-6. 紧凑降档与控件族禁胶囊（用户定 2026-12-10）：控件族（按钮、分页、分段簇、chips）圆角读圆角阶梯、不固定胶囊——胶囊答满 9999px 时 sm / md / lg 各档控件全成胶囊、阶梯失去区分度。紧凑档较宽松同族降一档：按钮 regular `rounded-md` / compact `rounded-sm`，文字钮族（Toggle 按下钮、pagination 页码钮）`rounded-sm`，容器壳随成员档（ToggleGroup capsule 条、Group 簇壳 `rounded-md`），小尺寸 chips `rounded-sm`。`rounded-pill` 只归形状语义车道（radio、switch 轨道与拇指、进度 / 滑块轨道、头像、装饰圆点）；形状语义控件跟随方案圆角、不参考 shadcn 的字面量解耦——radio / checkbox 在直角方案下直角，辨识靠选中态与形态语义（用户定 2026-12-10）。
+5. `--radius-check` 各案答 `min(var(--radius-xs), var(--spacing))`（上限 4px）：16px 方框类小控件（Checkbox 指示器）读它——运行期放大圆角时 `--radius-xs` 会顶到半高，方框被画成圆形、与 Radio 混读（用户定 2026-12-10）；圆形车道只归 `--radius-pill`。
+6. 紧凑降档与控件族禁胶囊（用户定 2026-12-10）：控件族（按钮、分页、分段簇、chips）圆角读圆角阶梯、不固定胶囊——胶囊答满 9999px 时 sm / md / lg 各档控件全成胶囊、阶梯失去区分度。紧凑档较宽松同族降一档：按钮 regular `rounded-md` / compact `rounded-sm`，文字钮族（Toggle 按下钮、pagination 页码钮）`rounded-sm`，容器壳随成员档（ToggleGroup capsule 条、capsules 胶囊簇壳 `rounded-md`），小尺寸 chips `rounded-sm`。`rounded-pill` 只归形状语义车道（radio、switch 轨道与拇指、进度 / 滑块轨道、装饰圆点）；形状语义控件跟随方案圆角、不参考 shadcn 的字面量解耦——radio / checkbox 在直角方案下直角，辨识靠选中态与形态语义（用户定 2026-12-10）。
 
 ## 皮肤行为契约
 
@@ -43,8 +43,9 @@
 3. 错误面捆绑 `field-invalid`：`[data-invalid="true"]` / `[aria-invalid="true"]` 双 hook 边转 `--color-destructive-foreground`，focus-within 叠危险环——直读 `--focus-outline-destructive` / `--focus-offset` / `--shadow-frame-focus-destructive`，与 `focus-ring-destructive` 同配方；文字转红是单轴差异由各件自挂。危险焦点环的两枚机制别名随语义档冻结，`.dark` 只重映射别名、不重发语义四族。
 4. 纯图标方盒 `pure-icon`：`&[data-pure-icon="true"]` 答 `aspect-ratio: 1 / 1` + `padding: 0`，属性由骨架钩子发射、utility 只作答。
 5. 焦点环内画档 `focus-ring-inset`：outline 读 `--focus-outline`、offset 取 `--focus-offset` 负值、光晕读 `--focus-glow-inset`；日历零间隙网格等 44 盒内聚焦取用。
-6. 接缝捆绑 `group-seam`：相连组子件接缝三律（中间件四角归零、首件 end 侧两角归零、末件 start 侧两角归零），`:not(:first-child)` / `:not(:last-child)` 双守卫独子不削角。
-7. 禁用档取值、轨道车道与 Chart 画布正本在 `ui/schemes/elevation.md`；单组件角色（`tree-item` / `field-label-float` / `card-plain` / `drawer-static-motion`）已回写各自皮肤。
+6. 状态环让位档 `focus-ring-halo`：给常态或选中已外挂双环的控件（`shadow-unchecked` / `shadow-checked` 占 0–4px 足迹：2px 画布间隙 + 2px 外环，几何四案同构）——outline 读 `--focus-outline`、offset 取 `calc(var(--focus-offset) + 4px)`（让开状态环足迹，再留 2px 空隙），**不写 box-shadow**。两层因此共存：状态环留在原位、焦点环落在 6px 起的带。反例是常态档 `focus-ring`——它的 `box-shadow` 与 `shadow-unchecked` / `shadow-checked` 同属性，`has:` 变体 (0,3,0) 恒压过 `shadow-*` (0,1,0) 与 `data-selected:shadow-checked` (0,2,0)，聚焦时深环被换成更细更浅的 outline 加光晕，聚焦反比静置弱（用户定 2026-12-11）。代价：这几件聚焦时不抬升 `--shadow-frame-focus`，焦点只读 outline 单层；六档几何（`--focus-offset` 2px + 状态环 4px）四案同构，故不新增令牌、不进 design.md 的 YAML 逐案表与快照。Checkbox / Radio / ColorSwatch / CardSelect 四件取此档，其余可聚焦件仍挂 `focus-ring`。
+7. 胶囊壳 `capsules`：相连子件接缝三律（中间件四角归零、首件 end 侧两角归零、末件 start 侧两角归零），`:not(:first-child)` / `:not(:last-child)` 双守卫独子不削角；正本 `ui/schemes/capsules.md`（用户定 2026-12-11：Group 皮肤组件去组件化，接缝三律并入簇壳共享类）。
+8. 禁用档取值、轨道车道与 LineChart 画布正本在 `ui/schemes/elevation.md`；单组件角色（`tree-item` / `field-label-float` / `drawer-static-motion`）已回写各自皮肤，`card-plain` 的退底机制现居 `card-button`（见 `ui/schemes/card.md`）。
 
 ## 浮层与面板
 
@@ -70,13 +71,13 @@
 2. 每案 `app/ui/schemes/<slug>/index.css` 只保留：① `:root` / `.dark` 令牌值、机制值与别名槽（含 `--litefy-scheme`）；② `[data-brand]` / `[data-muted]` / `[data-background]` 三组色梯块（历史兼容，站点 UI 不写这些属性；新案不再新增）；③ 方案专属补丁——`@theme` 个案重答（排版 / 字重 / 圆角 / 阴影 / 动效档）、`::selection`、reduced-motion 零化、个案 keyframes。四案不得复制基底的 `@custom-variant`、`@utility` 或 `@theme inline`。
 3. 入口接线：7 条样式入口（`app/global.css` 与 6 个 route CSS）先 `@import` 基底，再 `@import` 对应方案 `index.css`。分发（registry / CLI）里方案项含共享基底文件。
 4. `bg-*` 家族本体固定两行：`background-color: var(--color-<角色>)` + `background-image: var(--fill-<角色>, none)`；`bg-disabled` 的 image 通道固定 `none`；`bg-primary` / `bg-primary-hover` 额外读 `--bg-primary-*` 位移档。primary 三令牌的方案分工（用户定 2026-12-05）：`--primary` 强色变体走 solid 方案（控件激活面 + 品牌文字 / marker / 描边；阅读面激活 toc / tree / listbox 是品牌文字 + marker、不铺包裹底），`--primary-foreground` 为强色块配对前景；分工细则见 `ui/schemes/base.md` 职责 4。四案各答 primary 三件 + `--fill-*`，不重写本体。
-5. `@utility` 只声明结构、几何、动效与机制值，不写 `background-color` / `color` 配色；配色一律由皮肤 class 串显式给出。单组件角色不占全局 utility（`tree-item` / `field-label-float` / `card-plain` / `drawer-static-motion` / `group-seam` 已回写各自皮肤）；跨组件角色（`kbd` / `pure-icon` / `field-invalid` / `focus-ring` / `motion-frame` / `typo-*` / `bg-*` / `shadow-*` 系 / `control-label` / `control-text` / `case-label` / `font-label` / `lift` / `crush` / `press-frame` / `thumb-hit` / `line-cap` / `line-join`）保留。
+5. `@utility` 只声明结构、几何、动效与机制值，不写 `background-color` / `color` 配色；配色一律由皮肤 class 串显式给出（机制值例外：`--paper-surface` / `--paper-ink` 属物理常量非色板槽，随 `paper` 系入本类，见 `ui/schemes/paper.md`）。单组件角色不占全局 utility（`tree-item` / `field-label-float` / `drawer-static-motion` 已回写各自皮肤）；跨组件角色（`kbd` / `card` / `card-button` / `capsules` / `paper-*` / `pure-icon` / `field-invalid` / `focus-ring` / `focus-ring-halo` / `motion-frame` / `typo-*` / `bg-*` / `shadow-*` 系 / `control-label` / `control-text` / `case-label` / `font-label` / `lift` / `crush` / `press-frame` / `thumb-hit` / `line-cap` / `line-join`）保留，`card` / `card-button` 正本见 `ui/schemes/card.md`、`paper` 系正本见 `ui/schemes/paper.md`、`capsules` 正本见 `ui/schemes/capsules.md`（用户定 2026-12-11：card、Group 皮肤组件与 Paper 三件去组件化，卡框 / 可点态 / 胶囊壳 / 纸型档位升为共享类，配色仍由消费方组合）。
 6. `index.css` 六块定序：① `:root` / `.dark` 令牌与机制值；② 色梯块（历史兼容）；③ `@custom-variant`（各案随基底共享，仅补丁差异时重答）；④ `@theme` 个案重答；⑤ 方案专属 `@utility` 覆盖（neo 硬阴影、neon 滚动条渐变等）；⑥ `@layer base` 补丁。几何令牌全端恒定，无媒体 ramp，`--height-control` / `--height-field` 2.75rem（44×44，AAA）；间距走 `--spacing` 数字乘道，不自造命名刻度。每案 `:root` 必须在令牌末尾闭合，`.dark` 与色梯块均为顶层选择器——否则浏览器把它们当根块后代，`<html class="dark">` 匹配不到（2026-12-06 修复 neon 的此结构缺陷）。
 
 ## 逐案签名
 
 1. neo-brutalist：硬偏移纯色阴影（静置 4px / hover 6px 档）、2px 实线边框、零圆角签名、双色 hover 车道（日亮黄 yellow-300 / 夜酸绿 lime-400）、夜间画布反转（画布 stone-900 暖近黑 ≈ `#1a1815`、描边随反转）；身份色逐档字面、不做夜间对调，且**大面积面夜间保持深色**（用户定 2026-12-07，夜间参考 neobrutalism.com 主题 rCmm：日 muted lime-300 ≈ `#ccff00`、primary rose-500 ≈ `#ff006e`；夜 muted stone-800 深暖面配纸白字、primary red-500 ≈ `#ff4c34`；强色块前景一律墨字，`primary-hover` 同族亮一档保墨字过 AA）。`--stroke` 2px 恒定、`--shadow-brutal-*` 不设翻倍档；夜档硬阴影墨色钉死 `#0a0a0a`（`--shadow-color` 夜档不再随 foreground 翻白，用户定 2026-12-10 方案 2：影子恒墨色靠明度差显影，分界由翻白的纸白 border 承担）。方格底纹机制已整体撤销（同日用户定：纹理与承重面交叠观感碎），见 neo design.md 第 6 条。
-2. minimal：大圆角阶梯（sm 8 / md 12 / lg 16 / xl 24）、按钮族默认 pill、四级扩散柔影 + 品牌染色层（足迹 ≤24px）、暗档投影同形加倍律；`lift` 半步纵向位移、`crush` 先落回再内凹（`--press-inset-delay` 80ms）。
+2. minimal：大圆角阶梯（xs/sm/md/lg/xl = 10/14/18/22/30，出厂 base 18px 与编辑器出厂快照同源同值，用户定 2026-12-11）、按钮族默认 pill、四级扩散柔影（soft 纯墨，色源 --shadow-ink 日/夜同墨 slate-900，夜档浓度 ×5 钳 ≤75% 加深，用户定 2026-12-11，染色柔光与暗档内高光签名已随出厂脸对齐快照派生而退场）；`lift` 半步纵向位移、`crush` 先落回再内凹（`--press-inset-delay` 80ms）。
 3. flat-minimal：发丝边 + 零阴影 + 全直角签名，静态三档必须两两可辨（sky 家族同名阶）；品牌块自答 `--accent` 随色相派生，该签名不随 muted / background 梯变。
 4. neon-gradient：背景三档随站内日 / 夜分档（浅紫 ↔ 深蓝），品牌 / 语义 / 交互色单档霓虹值；渐变只走 `--fill-*` 填充车道（`--fill-primary` 循环流动、`--fill-accent`、语义族、`--fill-muted` 随画布分档），文字 / 边框 / 焦点环 / 阴影一律实心；日柔影、夜光晕，足迹 ≤24px；对比 border 日 amber-700、夜 yellow-400。品牌与 muted 梯切换时实心令牌与对应 `--fill-*` 同步重指向，默认档保留青→粉撞色签名；语义四族与 `accent` 渐变不随梯变（用户定 2026-12-06：只换纯色部分对应的渐变，避免另设令牌通道）。
 5. 所有方案：滚动条由方案全局层统一定义、组件层禁止设置 scrollbar 样式（Chromium / Safari 走 webkit 定档、Firefox 车道内才允许标准属性）；焦点环机制值 `--focus-*` 全局唯一；print 车道恒白底黑字；阴影可见足迹上限 24px；`--paper-surface` / `--paper-ink` 纸白墨黑恒亮机制值。

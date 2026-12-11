@@ -9,19 +9,7 @@ description: Avatar 与 Image 共用的图片加载状态机 —— 通过 `new 
 
 ## 用法
 
-Avatar 与 Image 共用的图片加载状态机：通过 `new Image()` 预加载地址，解析为 `loading`、`success` 或 `failure`。
-
-```tsx
-import { useImageStatus } from "@/ui";
-
-function Preview({ src }: { src: string }) {
-  const { status } = useImageStatus(src);
-
-  if (status === "loading") return <Skeleton />;
-  if (status === "failure") return <Fallback />;
-  return <img src={src} />;
-}
-```
+Avatar 与 Image 共用的图片加载状态机：通过 `new Image()` 预加载地址，解析为 `loading`、`success` 或 `failure`。从 `@/ui` 导入 `useImageStatus`——`const { status } = useImageStatus(src)`，按状态分支渲染：`loading` 出占位骨架、`failure` 出兜底内容、其余渲染 `<img src={src} />`。
 
 ## API 参考
 

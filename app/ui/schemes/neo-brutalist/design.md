@@ -162,13 +162,9 @@ rounded:
   4xl: 0px
   full: 9999px
   pill: 0px
-  disc: 0px
 spacing:
   base: 0.25rem
   pad-block: 3rem
-components:
-  avatar:
-    rounded: '{rounded.disc}'
 ---
 
 ## 总览
@@ -244,7 +240,7 @@ components:
 
 2. `--shadow-*` 默认命名空间被整档删除，`shadow-sm|md|lg|xl|2xl` 与 `drop-shadow-*` 在本车道根本不生成。透明背景色角色要取消上一档必须写 `shadow-none`。
 3. **边框与阴影成套**（与 minimal 的「二选一」相反）：凡承重的面同带 `border-2 border-border` 与一档硬阴影；半档表面（行内状态标签）只描边、不承重，没有阴影。容器自带边界宿主复位；业务侧出口只有 `data-border="none | solid"`。例外：轻提示（Tooltip / Toast）是不承重的浮层，只有描边、没有阴影（`shadow-hint` 答 `none`）。选中/未选中环 `shadow-checked` / `shadow-unchecked` 是 blur 0 双环不是阴影；`--shadow-unchecked` 引用 `var(--shadow-frame)` 并入承重硬阴影，radio 未选中环不破承重律。
-4. 焦点：2px 硬描边 outline（`--focus-outline: 2px solid var(--foreground)`，offset 2px）+ 抬升一档阴影，**禁止发光与柔和阴影**（`--focus-glow: none`）。方案不设全局 `:focus-visible` 兜底——每个可聚焦件由皮肤显式挂 `focus-visible:focus-ring` 或由外壳洪泛自答，内层件不挂即无环。焦点环禁止消失，允许换形态（背景色洪泛），不得只去掉 outline 而不给替代。
+4. 焦点：2px 硬描边 outline（`--focus-outline: 2px solid var(--foreground)`，offset 2px）+ 抬升一档阴影，**禁止发光与柔和阴影**（`--focus-glow: none`）。方案不设全局 `:focus-visible` 兜底——每个可聚焦件由皮肤显式挂 `focus-visible:focus-ring` 或由外壳洪泛自答，内层件不挂即无环。焦点环禁止消失，允许换形态（背景色洪泛），不得只去掉 outline 而不给替代。常态或选中已外挂双环的控件（Checkbox / Radio / ColorSwatch / CardSelect 的 `shadow-unchecked` / `shadow-checked`，占 2px 画布间隙 + 2px 外环）挂 `focus-ring-halo`：2px 实线 outline、offset 取 `--focus-offset` + 4px，让开状态环足迹再留 2px 空隙——这两件聚焦时不抬升硬阴影，外环与焦点描边共存即焦点证据（`focus-ring` 的 box-shadow 会顶掉状态环，见 `ui/schemes.md`「共享角色类」第 6 条）。
 5. 滚动条：硬边方块——12px 宽、`foreground` 色滑块、2px 背景色描边、无圆角（`-webkit-` 专有属性：标准 thin scrollbar 会被渲染成圆头胶囊）；箭头按钮隐藏、corner 透明；Firefox 车道（`@-moz-document`）标准属性答 `thin` + `var(--foreground)`。标准属性不得出现在 Chromium——非初始值会丢弃 webkit 定档、退化为覆盖式滚动条自动隐藏；组件层一律不设 scrollbar 样式。
 6. 暗档：深度仍由描边与硬阴影读出，`--shadow-color` 恒等于 `foreground`，夜间随文字反转为纸白——近黑画布上的纸白硬阴影正是本案夜档的承重手段；不引入任何发光。
 
@@ -269,7 +265,7 @@ components:
 4. 按钮档位按同排内容选，不按好看选：同排同优先级不许出现 `bg-primary`；次高 outline（`bg-background text-foreground` + 硬阴影）；destructive 只标危险动作（`bg-destructive text-destructive-foreground`）；同排有文字读数用文字角色（透明背景色、文字色恒 `foreground`，hover 加下划线、不换色不换底）；同排无文字也不分优先级默认 outline。基准串正本 `app/ui/skins/button.tsx`，写角色名不写字面量。
 5. 骨架脉冲：走核心模板 `animate-pulse`，本方案在 `@theme` 把 `--animate-pulse` 重答为硬两档切 opacity（0–49% 全亮、50–100% 0.85，linear——本语言没有渐变洗色）；**必须配 `motion-safe:` 前缀**。
 6. 共享皮肤层写的语义档：`shadow-faint` / `shadow-subtle` = `shadow-brutal-2`、`shadow-base` = `shadow-brutal-4`；`shadow-elevated` = `shadow-brutal-6`、`shadow-surface` = `shadow-brutal-4`（恒定，不随断点翻倍）；`shadow-hint` = `none`（轻提示例外：Tooltip / Toast 只有描边、不带阴影）；`border-hair` / `border-frame` / `border-control` 都读 `--stroke`（恒 2px）；字重三角色 `font-field` / `font-emphasis` / `font-strong` = 700 / 700 / 900，标签字体档 `font-label` = mono 族 + `font-strong`；`line-cap` / `line-join` 答 `butt` / `miter`（SVG 初始值——本方案的线切平）。
-7. Avatar 专属令牌：`disc`（`--radius-disc` 0px）。
+7. Avatar 圆角走主题圆角阶梯（`rounded-md`，本方案阶梯全 0，得直角）。
 8. 未迁移组件档位短条（随各组件重构迁入其皮肤蓝图）：
 
    1. Card：`rounded-lg` + `border-frame` + `p-panel` + `background`/`foreground` + `shadow-block`；可点卡再接 `hover:lift` / `active:crush` / `hover:shadow-block-hover`；静态卡禁一切 hover 动效。

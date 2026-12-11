@@ -1,6 +1,7 @@
 import browserCollections from "collections/browser";
 import type { Root } from "fumadocs-core/page-tree";
 import { DocsArticle, DocsShell, type TocHeading } from "@/components/docs-shell";
+import { RELATED_LABELS, relatedComponentNames } from "@/components/related-components";
 import { ExampleWall } from "@/components/example-wall";
 import { TemplatesDetail } from "@/components/templates-detail";
 import { TemplatesGallery } from "@/components/templates-gallery";
@@ -19,6 +20,18 @@ import { TEMPLATE_ORDER } from "@/lib/templates";
 const TEMPLATE_SLUGS = TEMPLATE_ORDER;
 
 type Locale = keyof typeof pageTrees;
+
+const TEMPLATE_LABELS = {
+  en: {
+    templates: "Templates",
+    description:
+      "Full-page compositions for common scenarios — preview, source and the parts involved; copy and paste.",
+  },
+  zh: {
+    templates: "模板",
+    description: "常见场景的整页成品组合——预览、源码与组成清单，复制粘贴即可用。",
+  },
+} as const;
 
 function docPageMeta(path: string): { locale: "en" | "zh"; url: string } {
   const locale: "en" | "zh" = path.endsWith(".zh.mdx") ? "zh" : "en";
@@ -101,7 +114,16 @@ const clientLoader = browserCollections.docs.createClientLoader({
     };
 
     const toc: TocHeading[] =
-      frontmatter.toc === false ? [] : ((pageToc as TocHeading[] | undefined) ?? []);
+      frontmatter.toc === false
+        ? []
+        : [...((pageToc as TocHeading[] | undefined) ?? [])];
+    const slug = path.replace(/\.zh\.mdx$|\.mdx$/u, "").replace(/^component\//u, "");
+    if (
+      frontmatter.toc !== false &&
+      relatedComponentNames(slug, locale).length > 0
+    ) {
+      toc.push({ title: RELATED_LABELS[locale], url: "#related-components", depth: 2 });
+    }
     setToc(new URL(url).pathname, toc);
     return (
       <>
@@ -174,11 +196,9 @@ export default function DocsView() {
 
   // 模板章节：画廊页与详情页都不进正文 article，宽度全放开
   if (slugs[0] === "templates" && slugs.length === 1) {
-    const zh = locale === "zh";
-    const pageTitle = `${zh ? "模板" : "Templates"} - ${appName}`;
-    const description = zh
-      ? "常见场景的整页成品组合——预览、源码与组成清单，复制粘贴即可用。"
-      : "Full-page compositions for common scenarios — preview, source and the parts involved; copy and paste.";
+    const labels = TEMPLATE_LABELS[locale];
+    const pageTitle = `${labels.templates} - ${appName}`;
+    const description = labels.description;
     return (
       <DocsShell tree={rawTree} locale={locale}>
         <title>{pageTitle}</title>

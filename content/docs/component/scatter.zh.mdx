@@ -1,0 +1,49 @@
+---
+title: Scatter 散点图
+description: 零依赖 SVG 散点/气泡图，数值双轴、多系列叠加，悬停点位读数
+---
+
+数值双轴上的多系列散点图。
+
+## 安装
+
+<Installation name="scatter" />
+
+## 用法
+
+<ComponentPreview
+  name="scatter-basic"
+/>
+
+## API 参考
+
+### Scatter
+
+| 属性 | 类型 | 描述 |
+| --- | --- | --- |
+| `series` | `ScatterSeries[]` | 系列：`{ label, points, color? }`，`points` 为 `{ x, y, size? }[]` |
+| `xDomain` / `yDomain` | `[number, number]` | 轴定义域；省略时取可见点极值并外扩 5% |
+| `height` | `number` | svg 视口高（宽固定 640，随容器等比缩放），默认 320 |
+| `sizeRange` | `[number, number]` | 气泡半径范围，默认 `[3.5, 14]`；点未给 `size` 时取首值 |
+| `valueFormatter` | `(value: number) => string` | 读数中 x / y 的数值格式化，默认 `toLocaleString` |
+| `showLegend` | `boolean` | 是否渲染图例，默认 true |
+| `ariaLabel` | `string` | 图表无障碍名；省略时 svg 标记为 `role="presentation"` |
+| `className` | `string` | 追加到根元素的类名；默认 `w-full min-w-0` |
+| `classNames` | `ScatterClassNames` | 槽位覆盖：`root` / `svg` / `grid` / `axis` / `label` / `point` / `readout` / `legend` |
+| `styles` | `ScatterStyles` | 与 `classNames` 对应的内联样式 |
+
+## 键盘交互
+
+| 按键 | 描述 |
+| --- | --- |
+| `Enter` / `Space` | 图例项上按下——切换该系列的可见性 |
+
+点位读数仅跟随指针悬停——没有键盘等价操作。
+
+## 数据属性
+
+| 属性 | 描述 |
+| --- | --- |
+| `[data-hovered]` | 位于当前悬停的点上 |
+| `[data-dimmed]` | 位于非命中系列的点上 |
+| `[data-hidden]` | 位于图例项按钮上——该系列被切换为隐藏时存在 |

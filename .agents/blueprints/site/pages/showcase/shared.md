@@ -1,6 +1,6 @@
 # Showcase 共享律（routes/*-showcase.tsx 三车道共用）
 
-- 三条车道有 showcase：neo-brutalist 走 `/neo/:lang/showcase/:slug`（routes/neo-showcase.tsx），flat-minimal 走 `/flat/:lang/showcase/:slug`（routes/flat-showcase.tsx），neon-gradient 走 `/neon/:lang/showcase/:slug`（routes/neon-showcase.tsx）；slug 不可识别渲染 BareNotFound。默认车道（自定义槽）没有 showcase：`/:lang/showcase/:slug` 由 routes/showcase.tsx 薄重定向回首页，任何 slug 一致。
+- 三条车道有 showcase：neo-brutalist 走 `/neo/:lang/showcase/:slug`（routes/neo-showcase.tsx），flat-minimal 走 `/flat/:lang/showcase/:slug`（routes/flat-showcase.tsx），neon-gradient 走 `/neon/:lang/showcase/:slug`（routes/neon-showcase.tsx）；slug 不可识别渲染 BareNotFound。默认车道（自定义槽）的 showcase 就是主题编辑器：`/:lang/showcase/custom` 渲染主题编辑器（见 `site/pages/appearance.md`），其余 slug 薄重定向回首页（用户定 2026-12-11：编辑器迁入其对应 showcase 页）。
 - 裸页壳：不挂 docs-shell，自带头部与页脚，观感由当前车道方案令牌渲染
 - 头部：三车道内行统一收进居中内容容器（flat / neon 走 `mx-auto w-full max-w-320`，neo 走 `mx-auto max-w-288`），左侧两词块字标标识符链接本车道首页（aria-label 与 title 标「主页」）+ 锚点导航（flat 与 neon 走 色盘 / 交互 / 排版 / 规则，neo 走 色板 / 法则 / 文字 / 规则），标识符按方案名取两块——NEO / BRUTAL、FLAT / MINIMAL、NEON / GRADIENT；右侧控件组固定顺序：风格与外观面板（`AppearancePanel`）→ 本风格 CSS 弹层（`CopyStyleCss`）→ 语言切换；面板触发钮、CSS 弹层触发钮与语言切换均为图标钮，纯图标经 `data-pure-icon` 属性 + `pure-icon` 类契约，禁手写 `px-0` / `aspect-square` 与 after 外扩命中（命中即盒，见 ui/skins/button.md 第 2 条）；CSS 触发钮为纯图标钮（FileCode，无文案，aria-label 与 title 恒在「查看本风格 CSS」/ `View this style's CSS`，用户定 2026-12-07：去掉「图标 + 文案」旧形态），点击弹出 Dialog 皮肤弹层（契约见本表「本风格 CSS 弹层」）
 - 页脚底行：版权文案独占一行居中（`text-center`）；主页链接移入页脚右列导航并带图标（neo，用户定 2026-12-07），语言切换 / 切换车道按钮已从页脚删除——切换语义归顶栏；flat / neon 底行仍按旧构（右对齐主页 + 语言切换）待同构

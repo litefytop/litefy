@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 // 硬约束 1：组件文档用法节首个 demo 前只允许一行概括（恰好一个非空段落）。
 // 长度限制按语言：中文 ≤ 100 字符，英文 ≤ 200 字符（同等内容英文约为中文两倍）。
-// 规则正本：.agents/skills/delivery/references/doc-format.md 第 3 条。
+// 规则正本：.agents/skills/docs-writing/references/doc-format.md 第 2 条。
 // 中文正本 (*.zh.mdx) 全查；英文 (*.mdx) 只查白名单内（已登记双语同步）的篇目。
 // utils 文档暂不门禁：其用法节多为多段说明，属存量欠账，随各自改版收敛。
 //
@@ -11,7 +11,7 @@ import { join } from "node:path";
 // 根元素为普通 DOM 元素时 className 必须带居中令牌（items-center / justify-center / mx-auto），
 // 铺满舞台的根（h-full + w-full）与直接返回组件的 demo 豁免。
 //
-// 硬约束 3：utils 文档统一模板（规则正本：references/doc-format.md 第 5 条）——
+// 硬约束 3：utils 文档统一模板（规则正本：.agents/skills/docs-writing/references/doc-format.md 第 4 条）——
 // a) 禁止 <ComponentPreview>，工具函数没有 live demo，配对用法演示归组件文档；
 // b) 用法节必须存在，且恰好包含 1 个可复制代码块；
 // c) 全文任意两个代码块之间必须有文字，否则合并为一个；

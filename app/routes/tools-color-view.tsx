@@ -292,15 +292,14 @@ function PaletteTile({
 }
 
 function TokenPairs({ lang }: { lang: "en" | "zh" }) {
-  const { Card } = useSiteSkin();
-  const t = LABELS[lang];
+    const t = LABELS[lang];
   const [rows, setRows] = useState<{ name: string; ratio: number | null }[]>([]);
   useEffect(() => {
     const read = () => {
       setRows(
         TOKEN_PAIRS.map((name) => {
           const bg = resolveColor(`var(--${name})`);
-          const fg = resolveColor(`var(--${name}-fg)`);
+          const fg = resolveColor(`var(--${name}-foreground)`);
           const ratio = bg && fg ? contrastRatio(bg, fg) : null;
           return { name, ratio };
         }),
@@ -315,7 +314,7 @@ function TokenPairs({ lang }: { lang: "en" | "zh" }) {
     return () => mo.disconnect();
   }, []);
   return (
-    <Card className="max-w-none" classNames={{ inner: `flex flex-col ${DENSITY.sectionGap} ${DENSITY.cardPad}` }}>
+    <div className="card bg-card text-card-foreground max-w-none"><div className={`flex flex-col ${DENSITY.sectionGap} ${DENSITY.cardPad}`}>
       <div className="flex items-baseline justify-between gap-2">
         <h2 className="text-lg font-semibold">{t.pairs}</h2>
         <span className="text-xs text-foreground">{t.pairsNote}</span>
@@ -329,7 +328,7 @@ function TokenPairs({ lang }: { lang: "en" | "zh" }) {
               className={`flex flex-col justify-between rounded-sm border border-border p-3 ${DENSITY.pairCell}`}
               style={{
                 backgroundColor: `var(--${name})`,
-                color: `var(--${name}-fg)`,
+                color: `var(--${name}-foreground)`,
               }}
             >
               <span className="text-2xl font-bold leading-none">Aa</span>
@@ -350,12 +349,12 @@ function TokenPairs({ lang }: { lang: "en" | "zh" }) {
           );
         })}
       </div>
-    </Card>
+    </div></div>
   );
 }
 
 export function ColorToolsView() {
-  const { Button, Card, NumberField, Slider } = useSiteSkin();
+  const { Button, NumberStepper, Slider } = useSiteSkin();
   const params = useParams<{ lang: string }>();
   const { pathname, key } = useLocation();
   const navigate = useNavigate();
@@ -375,12 +374,12 @@ export function ColorToolsView() {
     setMounted(true);
   }, []);
 
-  const [fg, setFg] = useState("#b91c1c");
+  const [fg, setFg] = useState("#000000");
   const [base, setBase] = useState("#ffffff");
   const [alphaPct, setAlphaPct] = useState(15);
 
-  const [txt, setTxt] = useState("#b91c1c");
-  const [bgc, setBgc] = useState("#fee2e2");
+  const [txt, setTxt] = useState("#000000");
+  const [bgc, setBgc] = useState("#ffffff");
 
   const [hexCopied, setHexCopied] = useState(false);
   const hexTimer = useRef<number | undefined>(undefined);
@@ -447,7 +446,7 @@ export function ColorToolsView() {
         </header>
 
         <div className={`grid ${DENSITY.sectionGap} grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))] items-start`}>
-          <Card className="max-w-none" classNames={{ inner: `flex flex-col ${DENSITY.sectionGap} ${DENSITY.cardPad}` }}>
+          <div className="card bg-card text-card-foreground max-w-none"><div className={`flex flex-col ${DENSITY.sectionGap} ${DENSITY.cardPad}`}>
             <div className="flex items-baseline justify-between gap-2">
               <h2 className="text-lg font-semibold">{t.effective}</h2>
               <span className="text-xs text-foreground">{t.effNote}</span>
@@ -466,8 +465,7 @@ export function ColorToolsView() {
             <div className="flex flex-col gap-1">
               <span className="text-xs font-medium text-foreground">{t.alpha} %</span>
               <div className="flex items-center gap-3">
-                <NumberField
-                  variant="inline"
+                <NumberStepper
                   value={alphaPct}
                   onValueChange={(v?: number | string) => setAlphaPct(Number(v ?? 0))}
                   min={0}
@@ -515,9 +513,9 @@ export function ColorToolsView() {
                 </Button>
               </div>
             </div>
-          </Card>
+          </div></div>
 
-          <Card className="max-w-none" classNames={{ inner: `flex flex-col ${DENSITY.sectionGap} ${DENSITY.cardPad}` }}>
+          <div className="card bg-card text-card-foreground max-w-none"><div className={`flex flex-col ${DENSITY.sectionGap} ${DENSITY.cardPad}`}>
             <h2 className="text-lg font-semibold">{t.contrast}</h2>
             <div className="grid gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
               <ColorField label={t.text} value={txt} onChange={setTxt} />
@@ -554,10 +552,10 @@ export function ColorToolsView() {
               {badge(t.aaaLarge, 4.5, (ratio ?? 0) >= 4.5)}
               {badge(t.ui, 3, (ratio ?? 0) >= 3)}
             </div>
-          </Card>
+          </div></div>
         </div>
 
-        <Card className="max-w-none" classNames={{ inner: `flex flex-col ${DENSITY.sectionGap} ${DENSITY.cardPad}` }}>
+        <div className="card bg-card text-card-foreground max-w-none"><div className={`flex flex-col ${DENSITY.sectionGap} ${DENSITY.cardPad}`}>
           <div className="flex items-baseline justify-between gap-2">
             <h2 className="text-lg font-semibold">{t.tokens}</h2>
             <span className="text-xs text-foreground">{t.tokensNote}</span>
@@ -567,7 +565,7 @@ export function ColorToolsView() {
               <PaletteTile key={name} name={name} raw={raw} copiedLabel={t.copied} />
             ))}
           </div>
-        </Card>
+        </div></div>
 
         <TokenPairs lang={lang} />
       </section>

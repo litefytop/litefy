@@ -10,3 +10,15 @@ description: 键盘按键名的行内键帽——纯样式类，写在原生 kbd
 <ComponentPreview name="kbd-basic" />
 
 类随方案样式层自带，无需安装；键帽在行内贴排，快捷键说明、表格与提示文里都可内联使用。
+
+## 类名参考
+
+| 类名 | 答什么 |
+| --- | --- |
+| `kbd` | 键帽形体：行内贴排、`--spacing` 定档（h-5 min-w-5）、border-frame 描边、固定小圆角、mono 小字排版、subtle 投影 |
+
+配色由消费方类串给出——静置一档 `bg-muted text-muted-foreground`，禁用态按 `disabled` / `disabled-foreground` 配对；静态件不带 hover 动效。提示性键帽在移动端（粗指针或窄于 40rem）不显形，显隐由消费方壳控或键帽双隐藏（`pointer-coarse:hidden max-sm:hidden`）。Command / Dialog / FilterCombobox / Password 与 DocsSearchTrigger 的键帽同源引用 `kbd` 类。
+
+## 键盘交互
+
+`kbd` 不是控件、不接管任何按键——键名语义随原生 `kbd` 元素自带。

@@ -60,7 +60,7 @@ const CUSTOMISED_DARK: CustomStyleSnapshot = {
   },
 };
 
-/* 无圆角档：胶囊与圆盘一律归零，lg / xl 不因 md = 0 而残留正偏移。 */
+/* 无圆角档：胶囊一律归零，lg / xl 不因 md = 0 而残留正偏移。 */
 const SHARP: CustomStyleSnapshot = { ...CUSTOMISED, radius: { base: "0px" } };
 
 const SNAPSHOTS = [FACTORY_SNAPSHOT, CUSTOMISED, CUSTOMISED_DARK, SHARP];
@@ -89,7 +89,7 @@ describe("custom-style boot script", () => {
   });
 
   it.each(SNAPSHOTS)("keeps both shelves in one block", (snapshot) => {
-    const text = runBoot(snapshot, "/en/tools/appearance");
+    const text = runBoot(snapshot, "/en/showcase/custom");
     expect(text).toContain(":root {");
     expect(text).toContain(".dark {");
     expect(text?.match(/--primary:/gu)).toHaveLength(2);
@@ -189,7 +189,7 @@ describe("custom-style boot script", () => {
     expect(document.documentElement.dataset.customStyle).toBeUndefined();
   });
 
-  it.each(["/neo/zh", "/neon/en/docs", "/flat/zh/tools/appearance"])(
+  it.each(["/neo/zh", "/neon/en/docs", "/flat/zh/showcase/custom"])(
     "stays out of the way on a preset lane (%s)",
     (pathname) => {
       expect(runBoot(CUSTOMISED, pathname)).toBeNull();
@@ -203,7 +203,6 @@ describe("custom-style boot script", () => {
   it("flattens the pill and the tall steps when radius is zero", () => {
     const text = runBoot(SHARP, "/zh") ?? "";
     expect(text).toContain("--radius-pill: 0px;");
-    expect(text).toContain("--radius-disc: 0px;");
     expect(text).toContain("--radius-lg: 0px;");
     expect(text).toContain("--radius-xl: 0px;");
   });

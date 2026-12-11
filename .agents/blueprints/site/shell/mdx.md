@@ -5,4 +5,6 @@
 - 表格：表体 `w-full` 定宽撑满正文列，不挂滚动容器与最小宽度，不裁切——超宽由表内换行机制兜底；3 列表挂 `colgroup` 权重 `[1, 2, 3]`、4 列表 `[1, 2, 1, 2]`（宽度权重属结构几何，定值在组件内），配 `table-fixed`；无权重的表不挂固定布局。
 - 表内换行：单元格内行内 `code` 在渲染时自动按词界插入 `<wbr>`——小写→大写驼峰界（`defaultActiveKeys` → `default|Active|Keys`）与 `.` `-` `_` `/` 之后；正文层（docs-shell）另挂 `overflow-wrap` 兜底无词界长串；MDX 源码不手写 `<wbr>`。
 - 子元素 key 归一：MDX 编译产物给组件的子元素是无 key 数组，直出会触发 React "unique key prop" 警告——表格子树渲染前经 `React.Children.toArray` 逐层归一补 key，克隆节点时子级以展开参数下传（不成数组）；无 key 的 MDX 子元素不告警。
+- 性能约束：mdx 代码块构建期高亮（用户定 2026-12-11）——fumadocs 预设的 rehype-code 在编译期输出 shiki 双主题 HTML（github-light / dark、`defaultColor: false`），`pre` 组件识别 `shiki` 类直通渲染（`CodeSurface` 包壳），运行时不重复高亮；无 `shiki` 类的 `pre` 才走运行时 `DocsCodeBlock` 兜底（缓存见 `site/widgets/docs-codeblock.md`）。
+- 包管理器命令卡：`PackageManagerCard` 注册进 MDX 组件表（用户定 2026-12-11）——CLI 安装文档以 `<PackageManagerCard command="litefy@latest …" />` 替换原 `<Tabs>` 四包管理器块；组件文档安装模块（Installation）不换。
 - 待定项：无。

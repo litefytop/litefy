@@ -32,6 +32,9 @@ export interface MultiSelectProps extends Omit<React.ComponentProps<"button">, "
         check?: SlotClassName;
         triggerValue?: string;
         field?: string;
+        footer?: string;
+        hint?: string;
+        hintKey?: string;
     };
     checkNode?: React.ReactNode;
     styles?: {
@@ -181,6 +184,21 @@ export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange
             })}
           </React.Fragment>))}
       </ul>
+      <div data-hint-footer="" aria-hidden className={classNames?.footer}>
+        <span data-hint="" className={classNames?.hint}>
+          <kbd data-hint-key="" className={classNames?.hintKey}>↑</kbd>
+          <kbd data-hint-key="" className={classNames?.hintKey}>↓</kbd>
+          <span>Move</span>
+        </span>
+        <span data-hint="" className={classNames?.hint}>
+          <kbd data-hint-key="" className={classNames?.hintKey}>↵</kbd>
+          <span>Toggle</span>
+        </span>
+        <span data-hint="" className={classNames?.hint}>
+          <kbd data-hint-key="" className={classNames?.hintKey}>esc</kbd>
+          <span>Close</span>
+        </span>
+      </div>
       </PopoverContent>
     </>);
     if (description === undefined && validate === undefined) {

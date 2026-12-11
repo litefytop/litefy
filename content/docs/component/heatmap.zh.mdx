@@ -1,0 +1,42 @@
+---
+title: Heatmap 热力图
+description: 零依赖 SVG 热力图，行列类目与同族色阶，悬停单元格读数
+---
+
+行列类目交叉的强度热力图。
+
+## 安装
+
+<Installation name="heatmap" />
+
+## 用法
+
+<ComponentPreview
+  name="heatmap-basic"
+/>
+
+## API 参考
+
+### Heatmap
+
+| 属性 | 类型 | 描述 |
+| --- | --- | --- |
+| `rows` | `string[]` | 行标签，自上而下 |
+| `columns` | `string[]` | 列标签，自左向右 |
+| `values` | `number[][]` | 行优先数值矩阵，`values[row][column]` |
+| `min` / `max` | `number` | 色阶映射的上下界；省略时取全部有限值的极值 |
+| `levels` | `number` | 同族色阶档数，默认 6（至少按 2 档渲染） |
+| `valueFormatter` | `(value: number) => string` | 读数的数值格式化，默认 `toLocaleString` |
+| `ariaLabel` | `string` | 图表无障碍名；省略时 svg 标记为 `role="presentation"` |
+| `className` | `string` | 追加到根元素的类名；默认 `w-full min-w-0` |
+| `classNames` | `HeatmapClassNames` | 槽位覆盖：`root` / `svg` / `cell` / `rowLabel` / `columnLabel` / `readout` |
+| `styles` | `HeatmapStyles` | 与 `classNames` 对应的内联样式 |
+
+## 数据属性
+
+| 属性 | 描述 |
+| --- | --- |
+| `[data-value]` | 位于单元格上——该格的原始数值 |
+| `[data-hovered]` | 位于当前悬停的单元格上 |
+
+单元格没有键盘通路，读数仅跟随指针悬停。

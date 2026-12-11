@@ -1,0 +1,5 @@
+# 车道设计文档展示（app/components/design-docs.tsx）
+
+- 层：界面域·交互件——styles 文档页「当前车道 design.md」的代码块直出（blueprint 引用见 `content/guide.md` §4）。
+- 数据：方案经 `findStyleTemplateByPath(useLocation().pathname)` 取当前车道，路径恒为 `app/ui/schemes/<方案目录>/design.md`；源码经 `CodeSource`（rawFiles glob `schemes/*/design.md`）直接展示，无方案名、无描述、无预览/下载链接——不硬编码任何风格事实。
+- 外观与高度消费方接管：`className` 透传 `CodeSource`。

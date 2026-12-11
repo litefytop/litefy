@@ -5,6 +5,11 @@ import { siteDefaultLanguage } from "@/lib/i18n";
 import { useParams } from "react-router";
 import { useState } from "react";
 
+const LABELS = {
+  en: { copyCommand: "Copy command" },
+  zh: { copyCommand: "复制命令" },
+} as const;
+
 interface PackageManagerTabsProps {
   command: string;
 }
@@ -43,7 +48,7 @@ export function PackageManagerTabs({ command }: PackageManagerTabsProps) {
               data-variant="text"
               className="shrink-0 group-hover:text-accent-foreground"
               onClick={() => handleCopy(item.cmd, item.key)}
-              aria-label={locale === "zh" ? "复制命令" : "Copy command"}
+              aria-label={LABELS[locale === "zh" ? "zh" : "en"].copyCommand}
               icon={
                 copied === item.key ? (
                   <Check className="size-4" />

@@ -80,6 +80,21 @@ export function scaleLinear(domain: [
 export function polygonPoints(points: ChartPoint[]): string {
     return points.map((p) => `${round(p.x)},${round(p.y)}`).join(" ");
 }
+export interface BandScale {
+    step: number;
+    band: number;
+    at: (index: number) => number;
+}
+export function bandScale(count: number, start: number, end: number, padding = 0.2): BandScale {
+    const span = Math.max(0, end - start);
+    const step = span / Math.max(1, count);
+    const band = step * Math.max(0, 1 - padding);
+    return {
+        step,
+        band,
+        at: (index) => start + step * (index + 0.5),
+    };
+}
 export function radarRings(count: number, radius: number, levels: number): ChartPoint[][] {
     const start = -90;
     const step = 360 / count;

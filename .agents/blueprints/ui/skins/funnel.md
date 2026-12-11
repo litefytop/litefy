@@ -1,0 +1,6 @@
+# Funnel 皮肤（app/ui/skins/funnel.tsx）
+
+1. 组合（自上而下）：根（`w-full min-w-0`）+ 图例（ChartLegend 皮肤整包，居中，`showLegend` 时）+ SVG（`mt-2 w-full`）。
+2. 梯形层：无描边；`transition-opacity duration-sm`，`data-[dimmed=true]` 折到 35% 显（图表数据编码豁免）；层色由骨架内联（运行期色板），皮肤不持色值。
+3. 标签区：层名 `fill-foreground` + `text-xs` + label 声（`control-label`）；阶段值 `fill-muted-foreground` + `text-xs` + `tabular-nums`。
+4. 专属令牌：无。

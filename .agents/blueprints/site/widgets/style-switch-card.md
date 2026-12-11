@@ -7,5 +7,5 @@
 - 缩略图取 `lib/style-thumbs.ts` 的 `STYLE_THUMBS`（`app/assets/showcase/*.webp`，与 `ShowcaseCard` 同一份映射；自定义槽没有车道缩略图）。
 - 自动播放：6s 一页，`useMotionPreference().reduced` 为真或指针进入 / 焦点进入时暂停（`held` 状态由 `onPointerEnter` / `onPointerLeave` / `onFocusCapture` / `onBlurCapture` 驱动）；卸载清定时器。
 - 控件：画廊下方一行左右各一枚 `Button`（`buttonVariants.text` + `pure-icon` + `size-control`，`aria-label`「上一套风格」/「下一套风格」），中间 `index + 1 / 总数` 计数（`text-xs tabular-nums text-muted-foreground`，`aria-live="polite"`）；翻页按 `(prev + delta + n) % n` 环绕。
-- 次级链接：「定制默认风格」/ `Customize the default style` → `/{lang}/tools/appearance`（不挂车道前缀），`Palette` 图标 + `primary` 文字。
+- 次级链接：「定制默认风格」/ `Customize the default style` → `/{lang}/showcase/custom`（编辑器即默认车道 showcase 页，不挂车道前缀），`Palette` 图标 + `primary` 文字。
 - 文案随 `lang`，LABELS 内置组件文件。

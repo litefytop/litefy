@@ -1,0 +1,85 @@
+---
+title: Number Stepper
+description: An inline stepper — a three-cell shell (− value +) with plus/minus buttons on both sides; keyboard, focused wheel and thousands stepping; no field mechanism, made for compact quantity selection on cards and list rows.
+---
+
+## Installation
+
+<Installation name="number-stepper" />
+
+## Usage
+
+A three-cell shell with Minus / Plus buttons — no label, no field mechanism; compact quantity selection for cards and list rows. Field-shell input: [NumberField](/en/docs/component/number-field).
+
+<ComponentPreview name="number-stepper-basic" />
+
+### Disabled
+
+`disabled` disables the value area and both buttons; the button hitting `min` / `max` disables on its own.
+
+<ComponentPreview name="number-stepper-disabled" />
+
+## API Reference
+
+### High-level components
+
+Ready-made composite components.
+
+#### NumberStepper
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `defaultValue` | `number \| string` | Initial value (uncontrolled) |
+| `value` | `number \| string \| undefined` | Current value (controlled) |
+| `onValueChange` | `(value?: number) => void \| (value?: string) => void` | Change callback. `number \| undefined` when `positiveInteger=true`, otherwise `string` |
+| `invalid` | `boolean` | Marks the stepper invalid (failed validation) |
+| `min` | `number` | Minimum allowed value — the Minus button disables once reached; pass explicitly for a negative bound, defaults to `0` |
+| `max` | `number` | Maximum allowed value — the Plus button disables once reached; the value area fits three characters by default, confirm it fits when raising, defaults to `999` |
+| `step` | `number` | Step used by the buttons, `ArrowUp` / `ArrowDown` and the focused wheel, defaults to `1` |
+| `positiveInteger` | `boolean` | Integers only. Value type becomes `number \| undefined`, defaults to `false` |
+| `thousands` | `boolean` | Groups the integer part with thousands separators while unfocused; submitted values never carry separators, defaults to `false` |
+| `className` | `string` | Custom class on the shell (nominal 3 cells wide, see width below) |
+| `style` | `React.CSSProperties` | Inline style on the shell |
+| `classNames` | `{ root?: SlotClassName; stepper?: SlotClassName; stepperIcon?: string }` | `root` and `stepper` receive `({ disabled }) => string`; `stepper.disabled` covers both field disabling and per-button disabling at `min` / `max` |
+| `styles` | `{ root?; stepper? }` — all `React.CSSProperties` | Custom inline styles for the parts above |
+| `disabled` | `boolean` | Disables the value area and both buttons, defaults to `false` |
+| `incrementLabel` | `string` | Accessible name of the `+` step button, defaults to `'Increase'` |
+| `decrementLabel` | `string` | Accessible name of the `−` step button, defaults to `'Decrease'` |
+| `...props` | `React.ComponentProps<"input">` | All native input props (except `type`), e.g. `onBlur` |
+
+---
+
+### Composable components
+
+#### StepperButton
+
+A clickable step button — `direction="up"` renders the Plus icon, `direction="down"` renders the Minus icon; `children` can override the icon.
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `direction` | `"up" \| "down"` | Icon and accessible label (`Increase` / `Decrease`), defaults to `"up"` |
+| `className` | `string` | Custom class |
+| `classNames` | `{ icon? }` | Class for the plus / minus icon |
+| `children` | `React.ReactNode` | Custom icon content, replacing the default icon |
+
+Supports all native `<button>` props (except `type`).
+
+### Width
+
+- The shell is always a nominal 3 cells plus frame padding and border — one cell each for the two step buttons and the value area, sized by each scheme's `--width-control` token (136px in the default scheme, constant across platforms); the value area is `w-control`, same width as the step buttons, centered, with no runtime width calculation — width stays constant while typing and stepping.
+- Overflowing content (thousands separators, a larger `max`) scrolls horizontally inside the value area; widen it yourself via `classNames.root` (e.g. `w-22`) when needed.
+
+## Keyboard
+
+| Key | Description |
+| --- | --- |
+| `ArrowUp` / `ArrowDown` | Step by `step`, clamped to `min` / `max` |
+| `Wheel` (focused) | Wheel up increments, wheel down decrements, stepping by `step` and blocking page scroll |
+| `Blur` | Normalizes the edited value on blur (non-numbers clear, positive integers floor, clamped to `min` / `max`); the `thousands` separators show only while unfocused |
+| `−` / `+` | Step buttons — pointer-only, kept out of the tab order — and auto-disabled at `min` / `max` |
+
+## Data attributes
+
+| Attribute | Description |
+| --- | --- |
+| `[data-invalid]` | On the root node — present when `invalid` is true |

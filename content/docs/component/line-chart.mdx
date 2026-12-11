@@ -1,5 +1,5 @@
 ---
-title: Chart
+title: LineChart
 description: A self-built canvas time-series engine sharing the chart-kit math layer — automatic canvas rendering, responsive width, interactive legend and hover tooltip
 ---
 
@@ -7,9 +7,9 @@ A canvas time-series chart for large datasets.
 
 ## Installation
 
-<Installation name="chart" />
+<Installation name="line-chart" />
 
-Chart depends on `chart-legend`, the `useChartPalette` hook, and `chart-kit`/`chart-paint` — `litefy add chart` installs them all.
+LineChart depends on `chart-legend`, the `useChartPalette` hook, and `chart-kit`/`chart-paint` — `litefy add line-chart` installs them all.
 
 The look comes from the scheme's own `chart` and `chart-legend` CSS.
 
@@ -22,41 +22,48 @@ See [use-chart-palette](/en/docs/utils/use-chart-palette) for details.
 A basic line chart over a time axis.
 
 <ComponentPreview
-  name="chart-basic"
+  name="line-chart-basic"
 />
 
-### Framed
+### Area
 
-A framed chart that sits on the raised card face; keep it off when the chart is embedded in an existing card to avoid a double card face.
+Set `type="area"` to fill each series down to the baseline, for cumulative volume.
 
 <ComponentPreview
-  name="chart-framed"
+  name="line-chart-area"
+/>
+
+### Card
+
+The card face is not a variant: stack `card`, `bg-card text-card-foreground` and `p-4` on `className`; skip it inside an existing card.
+
+<ComponentPreview
+  name="line-chart-card"
 />
 
 ## API Reference
 
-### ChartProps
+### LineChartProps
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `data` | `ChartData` (`[number[], ...number[][]]`) | Aligned chart data; the first array holds the x values |
-| `series` | `ChartSeriesConfig[]` | Series configs, one per y array in `data`, in the same order |
+| `data` | `LineChartData` (`[number[], ...number[][]]`) | Aligned chart data; the first array holds the x values |
+| `series` | `LineChartSeriesConfig[]` | Series configs, one per y array in `data`, in the same order |
 | `height` | `number` | Chart height in pixels; width always adapts to the container, defaults to 240 |
 | `time` | `boolean` | Whether the x axis is a time scale; when false the values are treated as plain numbers, defaults to true |
-| `label` | `string` | The chart's accessible name, applied to the canvas's `role="img"` + `aria-label`; unset it joins each series `label` with `, `, falling back to `"Chart"` when all are empty |
+| `label` | `string` | The chart's accessible name, applied to the canvas's `role="img"` + `aria-label`; unset it joins each series `label` with `, `, falling back to `"LineChart"` when all are empty |
 | `disableToolbar` | `boolean` | Hides the toolbar above the canvas (zoom in / zoom out / pan / reset icon buttons), defaults to false |
-| `framed` | `boolean` | Wraps the chart root in the card face (accent background, border, shadow, padding) so it stands out on the page canvas; keep it off when the chart is embedded in an existing card, defaults to false |
 | `legendPlacement` | `"top" \| "bottom"` | Legend position: below the canvas (default) or above, defaults to `"bottom"` |
 | `className` | `string` | Classes appended to the root element; defaults to `w-full min-w-0` |
-| `classNames` | `ChartClassNames` | Classes for the internal slots: `legend`, `toolbar`, `toolbarButton`, `body`, `canvasWrap`, `canvas`, `tooltip`, `tooltipHeader`, `tooltipRow`, `tooltipSwatch`, `tooltipValue` |
+| `classNames` | `LineChartClassNames` | Classes for the internal slots: `legend`, `toolbar`, `toolbarButton`, `body`, `canvasWrap`, `canvas`, `tooltip`, `tooltipHeader`, `tooltipRow`, `tooltipSwatch`, `tooltipValue` |
 | `onReady` | `() => void` | Called once after the first render completes |
 
-### ChartSeriesConfig
+### LineChartSeriesConfig
 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `label` | `string` | Series name, shown in the legend and the tooltip |
-| `type` | `"line" \| "area" \| "bar"` | How the series is drawn, defaults to `"line"` |
+| `type` | `"line" \| "area"` | How the series is drawn, defaults to `"line"` |
 | `stroke` | `string` | Line color, any valid CSS color, defaults to automatic palette colors |
 | `width` | `number` | Line width in pixels; applies to line / area only, defaults to 1.5 |
 | `fill` | `string \| boolean` | Area fill; `true` takes the line color at 18% opacity, a string is a custom fill color |

@@ -31,28 +31,7 @@ Initialize the project: generate the `litefy.json` config file, create the `ui/l
 
 > ⚠️ Do not manually modify the path fields in `litefy.json`. If you relocate these directories yourself, update your import paths to stay consistent; the CLI will not rewrite them for you.
 
-<Tabs items={["npm", "yarn", "pnpm", "bun"]}>
-  <Tab value="npm">
-    ```bash
-    npx litefy@latest init
-    ```
-  </Tab>
-  <Tab value="yarn">
-    ```bash
-    yarn dlx litefy@latest init
-    ```
-  </Tab>
-  <Tab value="pnpm">
-    ```bash
-    pnpm dlx litefy@latest init
-    ```
-  </Tab>
-  <Tab value="bun">
-    ```bash
-    bunx --bun litefy@latest init
-    ```
-  </Tab>
-</Tabs>
+<PackageManagerCard command="litefy@latest init" />
 
 **Options**
 
@@ -70,28 +49,7 @@ Download component skeletons, their matching skins and the associated hooks and 
 
 The icon library and style scheme both follow the values chosen at init in `litefy.json`, and add provides no way to change them — every `add` re-syncs the chosen scheme's complete stylesheet as a whole at the end.
 
-<Tabs items={["npm", "yarn", "pnpm", "bun"]}>
-  <Tab value="npm">
-    ```bash
-    npx litefy@latest add [components...]
-    ```
-  </Tab>
-  <Tab value="yarn">
-    ```bash
-    yarn dlx litefy@latest add [components...]
-    ```
-  </Tab>
-  <Tab value="pnpm">
-    ```bash
-    pnpm dlx litefy@latest add [components...]
-    ```
-  </Tab>
-  <Tab value="bun">
-    ```bash
-    bunx --bun litefy@latest add [components...]
-    ```
-  </Tab>
-</Tabs>
+<PackageManagerCard command="litefy@latest add [components...]" />
 
 **Options**
 
@@ -112,28 +70,7 @@ Install **all** registry entries in one go — every component, hook, util and s
 
 It delegates to `add` internally, with identical dependency resolution and export-update logic; when uninitialized it likewise auto-triggers the interactive initialization. A bare `install` skips the icon adapter entries (`icons/*` only take effect for the icon library chosen at init).
 
-<Tabs items={["npm", "yarn", "pnpm", "bun"]}>
-  <Tab value="npm">
-    ```bash
-    npx litefy@latest install
-    ```
-  </Tab>
-  <Tab value="yarn">
-    ```bash
-    yarn dlx litefy@latest install
-    ```
-  </Tab>
-  <Tab value="pnpm">
-    ```bash
-    pnpm dlx litefy@latest install
-    ```
-  </Tab>
-  <Tab value="bun">
-    ```bash
-    bunx --bun litefy@latest install
-    ```
-  </Tab>
-</Tabs>
+<PackageManagerCard command="litefy@latest install" />
 
 **Options**
 
@@ -144,55 +81,13 @@ It delegates to `add` internally, with identical dependency resolution and expor
 
 Remove installed components: delete the corresponding files and update the config manifest and aggregate exports.
 
-<Tabs items={["npm", "yarn", "pnpm", "bun"]}>
-  <Tab value="npm">
-    ```bash
-    npx litefy@latest rm <names...>
-    ```
-  </Tab>
-  <Tab value="yarn">
-    ```bash
-    yarn dlx litefy@latest rm <names...>
-    ```
-  </Tab>
-  <Tab value="pnpm">
-    ```bash
-    pnpm dlx litefy@latest rm <names...>
-    ```
-  </Tab>
-  <Tab value="bun">
-    ```bash
-    bunx --bun litefy@latest rm <names...>
-    ```
-  </Tab>
-</Tabs>
+<PackageManagerCard command="litefy@latest rm <names...>" />
 
 ### repair
 
 Validate the integrity of local resources, fetch missing components and hooks online, and regenerate aggregate exports.
 
-<Tabs items={["npm", "yarn", "pnpm", "bun"]}>
-  <Tab value="npm">
-    ```bash
-    npx litefy@latest repair
-    ```
-  </Tab>
-  <Tab value="yarn">
-    ```bash
-    yarn dlx litefy@latest repair
-    ```
-  </Tab>
-  <Tab value="pnpm">
-    ```bash
-    pnpm dlx litefy@latest repair
-    ```
-  </Tab>
-  <Tab value="bun">
-    ```bash
-    bunx --bun litefy@latest repair
-    ```
-  </Tab>
-</Tabs>
+<PackageManagerCard command="litefy@latest repair" />
 
 ### update
 
@@ -204,82 +99,19 @@ It also rewrites the AI skill file and prints the changelog sections between the
 
 Hand the output to your AI assistant (or have it read `.agents/skills/litefy/SKILL.md`) to complete the migration checks against the change list.
 
-<Tabs items={["npm", "yarn", "pnpm", "bun"]}>
-  <Tab value="npm">
-    ```bash
-    npx litefy@latest update
-    ```
-  </Tab>
-  <Tab value="yarn">
-    ```bash
-    yarn dlx litefy@latest update
-    ```
-  </Tab>
-  <Tab value="pnpm">
-    ```bash
-    pnpm dlx litefy@latest update
-    ```
-  </Tab>
-  <Tab value="bun">
-    ```bash
-    bunx --bun litefy@latest update
-    ```
-  </Tab>
-</Tabs>
+<PackageManagerCard command="litefy@latest update" />
 
 ### clean
 
 Cleanup: prune stale entries from the config (missing local files or registry entries) and refresh the barrels. Needs network.
 
-<Tabs items={["npm", "yarn", "pnpm", "bun"]}>
-  <Tab value="npm">
-    ```bash
-    npx litefy@latest clean
-    ```
-  </Tab>
-  <Tab value="yarn">
-    ```bash
-    yarn dlx litefy@latest clean
-    ```
-  </Tab>
-  <Tab value="pnpm">
-    ```bash
-    pnpm dlx litefy@latest clean
-    ```
-  </Tab>
-  <Tab value="bun">
-    ```bash
-    bunx --bun litefy@latest clean
-    ```
-  </Tab>
-</Tabs>
+<PackageManagerCard command="litefy@latest clean" />
 
 ### uninstall
 
 Complete uninstall: delete all local Litefy files and `litefy.json`. Hand-written imports in your business code are not removed automatically; clean them up yourself.
 
-<Tabs items={["npm", "yarn", "pnpm", "bun"]}>
-  <Tab value="npm">
-    ```bash
-    npx litefy@latest uninstall
-    ```
-  </Tab>
-  <Tab value="yarn">
-    ```bash
-    yarn dlx litefy@latest uninstall
-    ```
-  </Tab>
-  <Tab value="pnpm">
-    ```bash
-    pnpm dlx litefy@latest uninstall
-    ```
-  </Tab>
-  <Tab value="bun">
-    ```bash
-    bunx --bun litefy@latest uninstall
-    ```
-  </Tab>
-</Tabs>
+<PackageManagerCard command="litefy@latest uninstall" />
 
 ## litefy.json
 

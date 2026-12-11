@@ -3,7 +3,7 @@
 1. 入口只做再导出：`export *` 与具名再导出，零运行时代码、零顶层初始化。
 2. 引用通道：库内部与站点业务一律走深路径（`@/ui/components/<name>`、`@/ui/utils/<name>`）；只有同一文件要取三个以上骨架或工具、且它们都被用满时，才允许走桶。`app/ui/**` 内部禁止运行时导入 `@/ui`、`@/ui/utils`、`@/ui/components`（类型导入与 `export type` 放行）。
 3. 顶层零可观察副作用。必须执行的初始化二选一：
-   - 调用点前置 `/* @__PURE__ */`（`cn(...)`、`new Set/Map`、`Object.assign`、`Object.fromEntries`、`React.memo`、`React.createContext`、`createIcon` 系）。
+   - 性能约束：调用点前置 `/* @__PURE__ */`（`cn(...)`、`new Set/Map`、`Object.assign`、`Object.fromEntries`、`React.memo`、`React.createContext`、`createIcon` 系）——保摇树，删除即整体不可摇。
    - 把初始化收进 `initXxx()`，再以 `/* @__PURE__ */ initXxx();` 触发：模块被引用才执行，未被引用时可整段摘除。
 4. 顶层不得读导入值的属性：`X.prop` 作为顶层对象字面量的属性值（如 `dismiss: ToasterHeadless.dismiss`）会让该模块整体不可摇，必须改写成函数体内读取（`(...args) => X.prop(...args)`）。
 5. 皮肤桶 `app/ui/skins/index.ts` 同样只再导出；它的运行时再导出逐个指向深路径，不再回指 `@/ui`。

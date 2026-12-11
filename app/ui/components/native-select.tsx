@@ -8,6 +8,8 @@ export interface NativeSelectClassNames {
     label?: string;
     suffix?: string;
     chevron?: string;
+    hint?: string;
+    hintKey?: string;
 }
 export interface NativeSelectProps extends Omit<React.ComponentProps<"select">, "onChange" | "value" | "defaultValue" | "children" | "className" | "style" | "size" | "multiple"> {
     options: (SelectOption | SelectOptionGroup)[];
@@ -25,6 +27,15 @@ export function NativeSelect({ options, value: controlledValue, defaultValue = "
     const value = isControlled ? controlledValue : uncontrolledValue;
     const flat = React.useMemo(() => options.flatMap((item) => ("options" in item ? item.options : [item])), [options]);
     const filled = flat.some((option) => option.value === value);
+    const hintId = React.useId();
+    const describedBy = [hintId, props["aria-describedby"]].filter(Boolean).join(" ") || undefined;
+    /* 值不在 options 中时，UA 会自动选中并显示首个选项，其文字压住落回值线的浮层标签——
+       commit 阶段强制 selectedIndex=-1 空白显示（蓝图 components/native-select.md 第 9 条，用户定 2026-12-11） */
+    const setSelectRef = (node: HTMLSelectElement | null) => {
+        if (node && !filled && node.selectedIndex !== -1) {
+            node.selectedIndex = -1;
+        }
+    };
     const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
         if (!isControlled)
             setValue(event.target.value);
@@ -32,11 +43,13 @@ export function NativeSelect({ options, value: controlledValue, defaultValue = "
     };
     return (<Field disabled={disabled} filled={filled} label={label} className={classNames?.field} classNames={{ label: classNames?.label, suffix: classNames?.suffix }} suffix={<ChevronDown aria-hidden className={classNames?.chevron}/>}>
       <select
+        ref={setSelectRef}
         {...props}
         disabled={disabled}
         value={isControlled ? controlledValue : undefined}
         defaultValue={isControlled ? undefined : defaultValue}
         aria-label={typeof label === "string" ? label : ariaLabel}
+        aria-describedby={describedBy}
         onChange={handleChange}
         className={className}
         style={style}
@@ -49,5 +62,10 @@ export function NativeSelect({ options, value: controlledValue, defaultValue = "
             {item.label}
           </option>))}
       </select>
+      <span id={hintId} aria-hidden className={classNames?.hint}>
+        <kbd className={classNames?.hintKey}>↑</kbd>
+        <kbd className={classNames?.hintKey}>↓</kbd>
+        <span>Select</span>
+      </span>
     </Field>);
 }

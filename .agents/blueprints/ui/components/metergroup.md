@@ -14,7 +14,7 @@
    - 自有元素槽 `classNames: { track?, segment?, tip?, legend?, legendItem?, swatch?, label?, percent? }` 逐槽下发到原子件（blueprint.md 第 10 条）
    - 根 `role="meter"` + `aria-valuemin` / `aria-valuemax` / `aria-valuenow`（now = 钳后的各项和，可访问名由消费者经 `aria-label` 提供）+ `aria-valuetext`（缺省串接各项 `label 占比%`，以 `, ` 连接；消费者显式 `aria-valuetext` 优先）——分项语义由根 `aria-valuetext` 承担，不引入可聚焦件（守 robust 5）
    - 各项 `value` 钳入 `[min, max]` 后计宽，宽 = `value / (max − min) × 100`%，算好的 `percent` 传给 `MeterSegment`；零值段不渲染；段宽总和超出轨道由轨道裁剪
-   - 段色缺省由色板 hook 按序抽取（语义同款 300 / 200 档），显式 `color` 直通覆盖（PrimeVue 同法）；图例色点与对应段同源同色
+   - 段色缺省由色板 hook 按序抽取（`defaultMode: "mono"`，同族阶梯：单段即 `--primary` 原值，多段沿明度推开，见 use-chart-palette.md 第 3 / 5 条），显式 `color` 直通覆盖（PrimeVue 同法）；图例色点与对应段同源同色
    - 段 `tip` = `label · percent%`，与图例同源，信息不依赖 hover（1.4.13 由图例常显满足）
 3. 行为：骨架不做 JS 补间，段宽随渲染直接跳变（过渡由皮肤表达）
 

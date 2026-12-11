@@ -9,23 +9,7 @@ description: 基于 XMLHttpRequest 监控文件上传进度，支持中止与删
 
 ## 用法
 
-与 Upload 解耦的上传 hook，基于 `XMLHttpRequest`；实时示例见 [Upload](/zh/docs/component/upload) 文档。
-
-```tsx
-import { Upload, useUploadMonitor } from "@/ui";
-
-function Demo() {
-  const upload = useUploadMonitor({ action: "/api/upload" });
-
-  return (
-    <Upload
-      multiple
-      onFilesAccepted={upload.acceptFiles}
-      onFileRemove={upload.removeItem}
-    />
-  );
-}
-```
+与 Upload 解耦的上传 hook，基于 `XMLHttpRequest`；实时示例见 [Upload](/zh/docs/component/upload) 文档。从 `@/ui` 导入 `Upload` 与 `useUploadMonitor`——`const upload = useUploadMonitor({ action: "/api/upload" })`，把 `upload.acceptFiles` 接到 Upload 的 `onFilesAccepted`、`upload.removeItem` 接到 `onFileRemove`，上传进度从 `upload.fileList` 读。
 
 ## API 参考
 

@@ -1,7 +1,6 @@
 import { CardSelect as CardSelectHeadless, CardSelectGroup as CardSelectGroupHeadless } from "../components/card-select";
 import type { CardSelectClassNames, CardSelectGroupProps, CardSelectMultipleGroupProps, CardSelectProps, CardSelectSingleGroupProps } from "../components/card-select";
 import { cn, mergeSlots } from "../utils/cn";
-import { cardClasses } from "./card";
 import { radioDisabledPartClasses, radioPartClasses } from "./radio";
 import {
   checkboxDisabledPartClasses,
@@ -11,12 +10,15 @@ import {
 const rootLayoutClasses =
   "flex w-full min-w-0 max-w-[24rem] items-start gap-x-4 p-4 text-left select-none";
 
+/* 卡面 = card 类（结构框）+ 配色两件，见 ui/schemes/card.md */
+const cardClasses = "card bg-card text-card-foreground";
+
 const rootClasses = /* @__PURE__ */ cn(
   cardClasses,
   rootLayoutClasses,
   "cursor-pointer motion-frame",
   "hover:lift active:crush",
-  "has-[:focus-visible]:focus-ring",
+  "has-[:focus-visible]:focus-ring-halo",
   "has-[:checked]:shadow-checked",
 );
 

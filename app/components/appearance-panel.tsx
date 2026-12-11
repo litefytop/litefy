@@ -39,9 +39,8 @@ const LABELS = {
   },
 } as const;
 
-/* The custom slot has no showcase of its own — on a showcase page its entry
-   is disabled instead of bouncing the visitor home. */
-const SHOWCASE_PATH = /\/(?:en|zh)\/showcase\//u;
+/* The custom slot's showcase is the theme editor itself, so the custom row is
+   selectable everywhere — on a preset showcase it lands on `/{lang}/showcase/custom`. */
 type Lang = keyof typeof LABELS;
 
 const STYLESHEET_TIMEOUT = 2000;
@@ -137,7 +136,6 @@ export function AppearancePanel({
   const { theme, setTheme } = useTheme();
   const motion = useMotionPreference();
   const current = findStyleTemplateByPath(pathname);
-  const customLocked = SHOWCASE_PATH.test(pathname);
   const currentIndex = Math.max(
     0,
     STYLE_TEMPLATES.findIndex((template) => template.slug === current.slug),
@@ -217,7 +215,6 @@ export function AppearancePanel({
               highlightIndex={highlight}
               onHighlightChange={setHighlight}
               onSelect={(template) => switchStyle(template)}
-              isItemDisabled={(template) => customLocked && template.editable}
               className="max-h-56"
               renderItem={(template) => {
                 const isCurrent = template.slug === current.slug;

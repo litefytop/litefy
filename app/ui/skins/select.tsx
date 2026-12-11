@@ -7,7 +7,8 @@ import {
   selectShellSlots,
   type SelectSize,
 } from "./select-shell";
-import { listBoxOptionHoverClasses } from "./listbox";
+import { listBoxOptionActiveClasses } from "./listbox";
+import { hintFooterClasses, hintKeyClasses, hintRowClasses } from "./hint";
 
 export type { SelectProps } from "../components/select";
 export type { SelectSize } from "./select-shell";
@@ -32,7 +33,7 @@ const emptyClasses = "px-3 py-2 text-sm leading-5 text-foreground";
 const optionBaseClasses = "flex h-control cursor-pointer select-none items-center px-3 text-sm leading-5";
 const optionClasses = /* @__PURE__ */ cn(
   optionBaseClasses,
-  listBoxOptionHoverClasses,
+  listBoxOptionActiveClasses,
   "data-[selected=true]:font-strong",
 );
 
@@ -52,6 +53,9 @@ const defaultSlots = {
   label: labelClasses,
   option: optionClasses,
   empty: emptyClasses,
+  footer: hintFooterClasses,
+  hint: hintRowClasses,
+  hintKey: hintKeyClasses,
 };
 
 export const selectClasses = defaultSlots;

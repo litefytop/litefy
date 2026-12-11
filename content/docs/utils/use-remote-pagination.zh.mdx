@@ -9,28 +9,7 @@ description: 关键词防抖搜索加分页追加，用于远程数据源
 
 ## 用法
 
-防抖搜索与追加加载共用同一 fetcher，内置防重守卫。
-
-```tsx
-import { useRemotePagination } from "@/ui";
-
-function SearchList() {
-  const remote = useRemotePagination({
-    fetcher: ({ page, size, keyword }) =>
-      fetch(`/api/items?page=${page}&size=${size}&q=${keyword}`).then((res) => res.json()),
-  });
-
-  return (
-    <>
-      <input onChange={(e) => remote.search(e.target.value)} />
-      {remote.data.map((item) => (
-        <div key={item}>{item}</div>
-      ))}
-      {remote.hasMore && <button onClick={remote.loadMore}>加载更多</button>}
-    </>
-  );
-}
-```
+防抖搜索与追加加载共用同一 fetcher，内置防重守卫。从 `@/ui` 导入 `useRemotePagination`——`const remote = useRemotePagination({ fetcher: ({ page, size, keyword }) => fetch(\`/api/items?page=\${page}&size=\${size}&q=\${keyword}\`).then((res) => res.json()) })`；搜索输入的 `onChange` 里调 `remote.search(e.target.value)`，数据按 `remote.data` 渲染，`remote.hasMore` 为真时挂「加载更多」钮调 `remote.loadMore`。
 
 ## API 参考
 

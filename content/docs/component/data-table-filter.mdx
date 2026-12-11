@@ -16,9 +16,9 @@ Mount it through [DataTable](/en/docs/component/data-table)'s `filter` slot; a c
 The panel owns the draft: it echoes the current rules when opened, and only `Apply` writes back through `onFiltersChange`.
 
 ```tsx
-import { DataTable, DataTableFilter } from "@/ui/skins";
+import { DataTable, DataTableFilterFull } from "@/ui/skins";
 
-<DataTable data={rows} columns={columns} filter={DataTableFilter} />;
+<DataTable data={rows} columns={columns} filter={DataTableFilterFull} />;
 ```
 
 The panel is confirm-on-apply (Ant Design / Element Plus idiom): `Reset` clears the draft only, `Apply` lands the rule. Date columns swap the value area for a range picker (today / next 7 days / this month presets); two ends land "between", one end "after / before".
@@ -26,6 +26,22 @@ The panel is confirm-on-apply (Ant Design / Element Plus idiom): `Reset` clears 
 Text columns (names, titles — more values than one screen can hold) use [MultiCombobox](/en/docs/component/multi-combobox): type-ahead plus a selected list, all values landing in `is`. Pass `filterFetcher` to move the search to a paginated server call, so a table with hundreds of thousands of rows never ships its whole value set into the panel. Enum columns keep search + checklist.
 
 Number columns get a list of condition rows: an operator select (`>` / `≥` / `<` / `≤` by default — override with `greaterThanText` / `greaterThanOrEqualText` / `lessThanText` / `lessThanOrEqualText`), a number input, and a remove button. "Add condition" only offers unused operators and disappears at four rows. `Apply` lands `gt` / `gte` / `lt` / `lte` rules; a greater-than plus a less-than row is the range (greater than 5 and less than 9 = between 5 and 9), so there is no separate `between`.
+
+## Optional sub-abilities
+
+`DataTableFilter` is the core panel — enum checklists and number condition rows ship with the core; the date range picker and the text multi-value search are two optional sub-abilities. `DataTableFilterFull` binds both — rich scenes use it directly.
+
+<ComponentPreview name="data-table-filter-lite" />
+
+Pages that only filter enums and numbers mount the core `DataTableFilter`, whose closure carries no DatePicker and no MultiCombobox; bind whichever slot you need through the factory (hosts hoist the result to a module-level constant, never inline it in render):
+
+```tsx
+import { createDataTableFilter, DataTableFilterDateSlot } from "@/ui/skins";
+
+const DataTableFilterLite = createDataTableFilter({ date: DataTableFilterDateSlot });
+```
+
+Without a bound slot the matching column type falls back to the enum checklist and the panel always works; the factory imports sub-abilities type-only, so you only pay for what you bind.
 
 ## API Reference
 
@@ -40,6 +56,8 @@ Number columns get a list of condition rows: an operator select (`>` / `≥` / `
 | `onChange` | `(rules: FilterRule[]) => void` | Writes the whole rule list back on `Apply` |
 | `texts` | `TableTexts` | Shared text set with the table |
 | `classNames` | `DataTableFilterClassNames` | Panel-only slots |
+| `date` | `ComponentType<DateFilterSlotProps>` | Date-column value-area slot; falls back to the enum checklist when absent |
+| `text` | `ComponentType<TextFilterSlotProps>` | Text-column value-area slot; falls back to the enum checklist when absent |
 
 ### DataTableFilterClassNames
 
@@ -52,7 +70,7 @@ Number columns get a list of condition rows: an operator select (`>` / `≥` / `
 | `numberList` / `numberRow` / `addCondition` | Number condition area |
 | `conditionRow` | Date value area |
 | `panelFooter` | Reset / Apply footer |
-| `date` / `multiCombobox` / `checkbox` | Control slots of embedded parts (injected by the skin) |
+| `checkbox` | Control slot of the embedded part (injected by the skin) |
 
 ### TableTexts (keys the panel reads)
 

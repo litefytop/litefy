@@ -37,7 +37,7 @@ export interface DonutProps extends Omit<React.ComponentProps<"div">, "className
 }
 export function Donut({ data, variant = "donut", gap = 2, valueFormatter, showLegend = true, ariaLabel, className, classNames, styles, ...props }: DonutProps) {
     const rootRef = React.useRef<HTMLDivElement>(null);
-    const palette = useChartPalette({ count: Math.max(1, data.length), probeParentRef: rootRef });
+    const palette = useChartPalette({ count: Math.max(1, data.length), defaultMode: "mono", probeParentRef: rootRef });
     const [hover, setHover] = React.useState<number | null>(null);
     const [hidden, setHidden] = React.useState<ReadonlySet<number>>(() => new Set());
     const format = valueFormatter ?? ((value: number) => value.toLocaleString());

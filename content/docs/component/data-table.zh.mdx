@@ -15,15 +15,9 @@ description: 带排序与列显隐的数据表格——列头筛选面板是独�
 
 ## 筛选面板是可选的
 
-表格本身不含筛选 UI。要做列头筛选，把 [DataTableFilter](/zh/docs/component/data-table-filter) 传给 `filter`：
+表格本身不含筛选 UI。要做列头筛选，从 `@/ui/skins` 导入 [DataTableFilterFull](/zh/docs/component/data-table-filter)，作为 `filter` 传给 `DataTable`：`<DataTable data={rows} columns={columns} filter={DataTableFilterFull} />`。
 
-```tsx
-import { DataTable, DataTableFilter } from "@/ui/skins";
-
-<DataTable data={rows} columns={columns} filter={DataTableFilter} />;
-```
-
-这样分层的理由是体积：筛选面板拖着日期区间选择器、多值检索组合框与浮层定位，不用面板的页面没必要下载这些。不传 `filter` 时列上 `filterable: true` 只登记意图，不渲染漏斗、表头也不发 `data-filterable`；`filters` / `onFiltersChange` 照旧可用，条件条由宿主自己拼。
+> 这样分层的理由是体积：筛选面板拖着日期区间选择器、多值检索组合框与浮层定位，不用面板的页面没必要下载这些。不传 `filter` 时列上 `filterable: true` 只登记意图，不渲染漏斗、表头也不发 `data-filterable`；`filters` / `onFiltersChange` 照旧可用，条件条由宿主自己拼。
 
 ### 排序
 

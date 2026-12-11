@@ -5,6 +5,8 @@ Newest first. Each release adds a `## x.y.z` section at the top; `litefy update`
 ## 0.3.0
 
 - Breaking: remove the `card-table`, `checkbox-card`, `radio-card`, `date-range-picker`, `details`, `field` components and the `data-table` template — migrate to `card-select`, `disclosure`, the `date-picker` range mode (`mode="range"`), the field API exported from `form`, and the remaining scene templates; run the migration checklist after `npx litefy update`.
+- Add the `bar`, `scatter`, `heatmap`, `funnel` and `gauge` chart components.
+- Rename `chart` to `line-chart`: the component is now `LineChart`, with `LineChartProps`, `LineChartData`, `LineChartSeriesConfig` and `LineChartClassNames`; `npx litefy add line-chart` replaces `npx litefy add chart`. `type: "bar"` is removed from the series config — use the `bar` component instead; `chart-paint` drops `drawBars` and `BarSeriesPaint` with it. The skin no longer has a `framed` prop — compose the card face with the `card` utility on `className`.
 - Add the `card-select`, `disclosure`, `filter`, `listbox` and `number-range-input` components.
 - Add the `useDominantColor` hook for extracting a dominant color from an image.
 - Add the `app-gallery`, `article-list` and `download-list` scene templates.

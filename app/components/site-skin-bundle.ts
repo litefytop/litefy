@@ -4,7 +4,6 @@ import {
   Badge,
   Button,
   Callout,
-  Card,
   Checkbox,
   Command,
   Drawer,
@@ -14,6 +13,8 @@ import {
   ListBox,
   Menu,
   NumberField,
+  NumberStepper,
+  PageNav,
   Popover,
   Radio,
   SegmentGroup,
@@ -26,8 +27,6 @@ import {
   Toc,
   Tree,
   buttonVariants,
-  cardButtonClasses,
-  cardClasses,
   chipBase,
   chipClasses,
   chipVariants,
@@ -36,7 +35,10 @@ import {
 import { buildDemoTable } from "@/lib/demo-table";
 
 const demoModules = import.meta.glob<{ default: ComponentType }>("/app/demos/**/*.tsx");
-const demoCodes = import.meta.glob<string>("/app/demos/**/*.tsx", { query: "?raw", import: "default" });
+const demoCodes = import.meta.glob<string>("/app/demos/**/*.tsx", {
+  query: "?raw",
+  import: "default",
+});
 
 const demos = buildDemoTable(demoModules, demoCodes);
 
@@ -45,7 +47,6 @@ export const siteSkin = {
   Badge,
   Button,
   Callout,
-  Card,
   Checkbox,
   Command,
   Drawer,
@@ -55,6 +56,8 @@ export const siteSkin = {
   ListBox,
   Menu,
   NumberField,
+  NumberStepper,
+  PageNav,
   Popover,
   Radio,
   SegmentGroup,
@@ -67,8 +70,6 @@ export const siteSkin = {
   Toc,
   Tree,
   buttonVariants,
-  cardButtonClasses,
-  cardClasses,
   chipBase,
   chipClasses,
   chipVariants,

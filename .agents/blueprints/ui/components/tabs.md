@@ -15,4 +15,4 @@
 - 方向只由 prop 决定：`role="tablist"` 发 `aria-orientation`（键盘读它判定纵向追加方向键）；方向外观由皮肤按 orientation prop 选串解析，骨架不发方向标记
 - 槽位：`classNames: root / list / scroll / scroller / trigger / content`；皮肤将 `className` 与 `classNames.root` 合并后，骨架只透传根类；`panelClassName` 与 `classNames.content` 拼到每个 tabpanel
 - `classNames.trigger/scroll` 为 `SlotClassName`（string 或 `(state: SlotState) => string | undefined`），trigger 按 option disabled、scroll 按左右边界 disabled 解析；`mergeStateSlots` 对 string/string 静态 `cn`，含 function 时返回状态函数，双方按同一状态求值后 `cn`
-- 禁用遵循 `ui/schemes.md`「皮肤行为契约」第 1 条：tab 与滚动按钮原生 disabled；皮肤按 line/browser 外观与 disabled 完整替换 trigger/scroll 正常类串，移除 hover/active 类并显式禁用色与 `cursor-not-allowed`
+- 禁用遵循 `ui/schemes.md`「皮肤行为契约」第 1 条：tab 与滚动按钮原生 disabled；皮肤按 line / button / card / slash 四形态与 disabled 完整替换 trigger/scroll 正常类串，移除 hover/active 类并显式禁用色与 `cursor-not-allowed`
