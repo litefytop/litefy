@@ -1,0 +1,76 @@
+---
+title: DataTableFilter
+description: Header filter panel — a confirm-on-apply draft for text, enum, number and date columns.
+---
+
+## Installation
+
+<Installation name="data-table-filter" />
+
+## Usage
+
+Mount it through [DataTable](/en/docs/component/data-table)'s `filter` slot; a column needs `filterable: true` to show the funnel.
+
+<ComponentPreview name="data-table-filter" />
+
+The panel owns the draft: it echoes the current rules when opened, and only `Apply` writes back through `onFiltersChange`.
+
+```tsx
+import { DataTable, DataTableFilter } from "@/ui/skins";
+
+<DataTable data={rows} columns={columns} filter={DataTableFilter} />;
+```
+
+The panel is confirm-on-apply (Ant Design / Element Plus idiom): `Reset` clears the draft only, `Apply` lands the rule. Date columns swap the value area for a range picker (today / next 7 days / this month presets); two ends land "between", one end "after / before".
+
+Text columns (names, titles — more values than one screen can hold) use [MultiCombobox](/en/docs/component/multi-combobox): type-ahead plus a selected list, all values landing in `is`. Pass `filterFetcher` to move the search to a paginated server call, so a table with hundreds of thousands of rows never ships its whole value set into the panel. Enum columns keep search + checklist.
+
+Number columns get a list of condition rows: an operator select (`>` / `≥` / `<` / `≤` by default — override with `greaterThanText` / `greaterThanOrEqualText` / `lessThanText` / `lessThanOrEqualText`), a number input, and a remove button. "Add condition" only offers unused operators and disappears at four rows. `Apply` lands `gt` / `gte` / `lt` / `lte` rules; a greater-than plus a less-than row is the range (greater than 5 and less than 9 = between 5 and 9), so there is no separate `between`.
+
+## API Reference
+
+### DataTableFilter
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `column` | `TableColumn<T>` | Column to filter; reads `key` / `filterType` / `options` / `filterFetcher` |
+| `data` | `readonly T[]` | Rows, only used to derive local candidates (skipped when `options` is given) |
+| `header` | `string` | Column name, used in accessible labels |
+| `rules` | `FilterRule[]` | Current rules (controlled) |
+| `onChange` | `(rules: FilterRule[]) => void` | Writes the whole rule list back on `Apply` |
+| `texts` | `TableTexts` | Shared text set with the table |
+| `classNames` | `DataTableFilterClassNames` | Panel-only slots |
+
+### DataTableFilterClassNames
+
+| Slot | Description |
+| --- | --- |
+| `trigger` | Header funnel button |
+| `panel` | Panel container |
+| `panelInput` | Search box and condition-row inputs |
+| `valueSearch` / `valueList` / `valueRow` | Enum value area |
+| `numberList` / `numberRow` / `addCondition` | Number condition area |
+| `conditionRow` | Date value area |
+| `panelFooter` | Reset / Apply footer |
+| `date` / `multiCombobox` / `checkbox` | Control slots of embedded parts (injected by the skin) |
+
+### TableTexts (keys the panel reads)
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `filterColumnLabel` | `Filter` | Funnel accessible name prefix |
+| `searchValuesText` | `Search values` | Value search placeholder and name |
+| `selectedValuesText` | `Selected` | Selected heading for text columns |
+| `clearSelectedText` | `Clear` | Clears selected text values |
+| `removeValueText` | `Remove` | Remove-one-value button name |
+| `greaterThanText` / `greaterThanOrEqualText` | `>` / `≥` | Number operator options |
+| `lessThanText` / `lessThanOrEqualText` | `<` / `≤` | Number operator options |
+| `addConditionText` | `Add condition` | Add-condition button label |
+| `removeConditionText` | `Remove condition` | Remove-condition button name |
+
+## Data attributes
+
+| Attribute | Description |
+| --- | --- |
+| `[data-filtered]` | Funnel button — the column already has rules |
+| `[data-open]` | Funnel button — panel is open |

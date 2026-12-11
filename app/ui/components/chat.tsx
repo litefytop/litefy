@@ -1,6 +1,9 @@
 "use client";
 import * as React from "react";
-import { Copy, RotateCcw, ThumbsDown, ThumbsUp } from "./icons";
+import { Copy } from "./icon-copy";
+import { RotateCcw } from "./icon-rotate-ccw";
+import { ThumbsDown } from "./icon-thumbs-down";
+import { ThumbsUp } from "./icon-thumbs-up";
 import { Button } from "./button";
 
 export type ChatMessageStatus =

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { FormField, type FieldClassNames, type FieldValidateResult } from "./form";
+import { FormField, type FieldClassNames, type FieldValidateResult } from "./form-field";
 import { Field } from "./field";
 
 export type InputProps = Omit<React.ComponentProps<"input">, "type" | "className"> & {

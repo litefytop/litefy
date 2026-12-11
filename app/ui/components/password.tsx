@@ -1,7 +1,8 @@
 "use client";
 import * as React from "react";
-import { Eye, EyeOff } from "./icons";
-import { FormField, type FieldClassNames, type FieldValidateResult } from "./form";
+import { Eye } from "./icon-eye";
+import { EyeOff } from "./icon-eye-off";
+import { FormField, type FieldClassNames, type FieldValidateResult } from "./form-field";
 import { Field, type FieldProps } from "./field";
 export type PasswordFieldProps = FieldProps;
 export function PasswordField(props: PasswordFieldProps) {

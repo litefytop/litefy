@@ -9,13 +9,21 @@ description: Data table with built-in column filtering, sorting and column visib
 
 ## Usage
 
-Pass `data` and `columns`. `sortable` adds a sort button, `filterable` a filter button — two-row header: title, then buttons.
+Pass `data` and `columns`. `sortable` adds a sort button. Filtering is a separate entry — this is the panel-free shape:
 
-<ComponentPreview name="data-table-filter" />
+<ComponentPreview name="data-table-basic" />
 
-The filter panel is confirm-on-apply (Ant Design / Element Plus idiom): the header funnel opens "search + value checklist" as a draft — `Reset` clears the draft only, `Apply` lands the rule. Date columns swap the checklist for a range picker (today / next 7 days / this month presets); two ends land "between", one end "after / before".
+## The filter panel is optional
 
-Text columns (names, titles — more values than one screen can hold) swap the value area for [MultiCombobox](/en/docs/component/multi-combobox): type-ahead plus a selected list, all values landing in `is`. Pass `filterFetcher` to move the search to a paginated server call, so a table with hundreds of thousands of rows never ships its whole value set into the panel. Enum and number columns keep the search + checklist.
+The table ships no filter UI. For header filtering, pass [DataTableFilter](/en/docs/component/data-table-filter) to `filter`:
+
+```tsx
+import { DataTable, DataTableFilter } from "@/ui/skins";
+
+<DataTable data={rows} columns={columns} filter={DataTableFilter} />;
+```
+
+That split is about payload: the panel drags a date range picker, a multi-value combobox and floating positioning, and pages that never filter should not download them. Without `filter`, `filterable: true` only records intent — no funnel, no `data-filterable` — while `filters` / `onFiltersChange` still work with a host-built condition bar.
 
 ### Sorting
 
@@ -48,7 +56,8 @@ The data table. Inherits every prop from [Table](/en/docs/component/table) (`cap
 | `filters` | `FilterRule[]` | Filter rules; omit for internal state |
 | `defaultFilters` | `FilterRule[]` | Initial rules when uncontrolled, default `[]` |
 | `onFiltersChange` | `(rules: FilterRule[]) => void` | Fires on every rule change |
-| `remoteFilters` | `boolean` | Skips built-in filtering; rules are still edited and reported, default `false` |
+| `remoteFilters` | `boolean` | Skips built-in filtering; rules are still reported, default `false` |
+| `filter` | `ComponentType<DataTableFilterProps<T>>` | Header filter panel slot; omit and no funnel appears (see [DataTableFilter](/en/docs/component/data-table-filter)) |
 | `visibleColumns` | `string[]` | Visible column keys; omit for internal state |
 | `defaultVisibleColumns` | `string[]` | Initial visible columns when uncontrolled, defaults to all |
 | `onVisibleColumnsChange` | `(keys: string[]) => void` | Fires when visible columns change |
@@ -66,7 +75,7 @@ Column config; display fields match [Table](/en/docs/component/table). Data-oper
 | --- | --- | --- |
 | `sortable` | `boolean` | Renders the sort button; default `false` |
 | `compare` | `(a: T, b: T) => number` | Sort comparator; defaults to field-string comparison |
-| `filterable` | `boolean` | Renders the filter button; default `false` |
+| `filterable` | `boolean` | Allows a filter entry on this column; needs the `filter` panel slot to render, default `false` |
 | `filterType` | `"text" \| "enum" \| "number" \| "date"` | Filter shape; defaults to `enum` when `options` is non-empty, otherwise `text`; date columns must declare it |
 | `options` | `string[]` | Value dictionary (local: de-duplicated set, remote: enum dictionary); omitted, local values are derived from data, capped at 500 |
 | `filterFetcher` | `(params) => Promise<{ list, total }>` | Remote candidates for text columns, `params` is `{ keyword, page, size }`; omitted, `options` or data-derived values are used |

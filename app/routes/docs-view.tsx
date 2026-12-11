@@ -115,6 +115,7 @@ const clientLoader = browserCollections.docs.createClientLoader({
           locale={locale}
           markdownUrl={markdownUrl}
           githubPath={`content/docs/${path}`}
+          slug={path.replace(/\.zh\.mdx$|\.mdx$/u, "").replace(/^component\//u, "")}
           tree={pageTrees[locale].data as unknown as Root}
         >
           <Mdx components={useMDXComponents()} />

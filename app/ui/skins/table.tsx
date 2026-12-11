@@ -72,8 +72,8 @@ export const tableClasses: TableClassNames = {
 };
 
 function tableSkinClassNames(classNames?: TableClassNames): TableClassNames {
-  /* mergeSlots 把每个槽折成字符串，date 控制槽不属 Table——丢弃后重挂 checkbox */
-  const { date: _date, checkbox: _checkbox, ...slots } = mergeSlots(tableClasses, classNames);
+  /* mergeSlots 把每个槽折成字符串，checkbox 是控制槽不属字符串面——单独重挂 */
+  const { checkbox: _checkbox, ...slots } = mergeSlots(tableClasses, classNames);
   return {
     ...slots,
     checkbox: mergeSlots(checkboxPartClasses, classNames?.checkbox),

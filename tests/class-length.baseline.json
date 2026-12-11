@@ -1,0 +1,114 @@
+[
+  {
+    "source": "app/ui/skins/tree.tsx:25",
+    "length": 805
+  },
+  {
+    "source": "app/ui/skins/tree.tsx:36",
+    "length": 626
+  },
+  {
+    "source": "app/ui/skins/filter-combobox.tsx:54",
+    "length": 453
+  },
+  {
+    "source": "app/ui/skins/card.tsx:59",
+    "length": 418
+  },
+  {
+    "source": "app/ui/skins/card.tsx:59",
+    "length": 418
+  },
+  {
+    "source": "app/ui/skins/card.tsx:59",
+    "length": 418
+  },
+  {
+    "source": "app/ui/skins/card.tsx:59",
+    "length": 418
+  },
+  {
+    "source": "app/ui/skins/drawer.tsx:54",
+    "length": 344
+  },
+  {
+    "source": "app/ui/skins/drawer.tsx:54",
+    "length": 344
+  },
+  {
+    "source": "app/ui/skins/drawer.tsx:54",
+    "length": 344
+  },
+  {
+    "source": "app/ui/skins/toast.tsx:14",
+    "length": 327
+  },
+  {
+    "source": "app/ui/skins/listbox.tsx:41",
+    "length": 325
+  },
+  {
+    "source": "app/ui/skins/combobox.tsx:49",
+    "length": 325
+  },
+  {
+    "source": "app/ui/skins/native-select.tsx:34",
+    "length": 323
+  },
+  {
+    "source": "app/ui/skins/button.tsx:112",
+    "length": 321
+  },
+  {
+    "source": "app/ui/skins/drawer.tsx:54",
+    "length": 321
+  },
+  {
+    "source": "app/ui/skins/tabs.tsx:91",
+    "length": 316
+  },
+  {
+    "source": "app/ui/skins/button.tsx:112",
+    "length": 314
+  },
+  {
+    "source": "app/ui/skins/popover.tsx:7",
+    "length": 310
+  },
+  {
+    "source": "app/ui/skins/dropdown-menu.tsx:22",
+    "length": 310
+  },
+  {
+    "source": "app/ui/skins/steps.tsx:15",
+    "length": 309
+  },
+  {
+    "source": "app/ui/skins/checkbox.tsx:15",
+    "length": 308
+  },
+  {
+    "source": "app/ui/skins/chat.tsx:69",
+    "length": 308
+  },
+  {
+    "source": "app/ui/skins/button.tsx:74",
+    "length": 307
+  },
+  {
+    "source": "app/ui/skins/card.tsx:36",
+    "length": 306
+  },
+  {
+    "source": "app/ui/skins/drawer.tsx:54",
+    "length": 305
+  },
+  {
+    "source": "app/ui/skins/menu.tsx:21",
+    "length": 302
+  },
+  {
+    "source": "app/ui/skins/swipe-actions.tsx:47",
+    "length": 302
+  }
+]

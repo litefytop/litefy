@@ -174,6 +174,13 @@ export default {
       zh: "数据表格",
     },
   },
+  "data-table-filter": {
+    name: "DataTableFilter",
+    displayName: {
+      en: "DataTable Filter",
+      zh: "表格筛选面板",
+    },
+  },
   "date-picker": {
     name: "Date Picker",
     displayName: {

@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { ChevronRight } from "./icons";
+import { ChevronRight } from "./icon-chevron-right";
 import { ListBox, type ListBoxClassNames } from "./listbox";
 import { PopoverContent } from "./popover";
 export interface CascaderClassNames {

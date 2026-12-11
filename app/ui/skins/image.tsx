@@ -20,7 +20,7 @@ const fullClasses =
   "[grid-area:1/1] block max-h-[90dvh] max-w-[90dvw] object-contain rounded-lg shadow-elevated";
 
 const closeClasses =
-  "fixed top-4 right-4 z-10 grid size-9 cursor-pointer place-items-center rounded-disc border-hair border-border bg-muted text-muted-foreground shadow-base hover:bg-accent focus-visible:focus-ring [&_svg]:size-4";
+  "fixed top-4 right-4 z-10 grid size-9 cursor-pointer place-items-center rounded-disc border-hair border-border bg-muted text-muted-foreground shadow-base hover:bg-accent hover:text-accent-foreground focus-visible:focus-ring [&_svg]:size-4";
 
 export const imagePartClasses = { root: rootClasses, view: viewClasses, preview: previewClasses };
 

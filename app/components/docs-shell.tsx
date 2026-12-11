@@ -12,6 +12,7 @@ import { AppearancePanel } from "./appearance-panel";
 import { DocsSearchDialog, DocsSearchTrigger, useSearchHotkey } from "./docs-search";
 import { MotionPreferenceNotice } from "./motion-preference-notice";
 import { DocsPageNav } from "./docs-page-nav";
+import { RelatedComponents } from "./related-components";
 import { type TocItem, type TreeNodeConfig } from "@/ui";
 import { useSiteSkin } from "./site-skin";
 
@@ -455,6 +456,7 @@ export function DocsArticle({
   markdownUrl,
   githubPath,
   tree,
+  slug,
   children,
 }: {
   title: string;
@@ -463,6 +465,8 @@ export function DocsArticle({
   markdownUrl?: string;
   githubPath?: string;
   tree?: Root;
+  /* 组件条目的 slug（如 data-table）：有正反依赖时在正文末尾出「相关组件」模块 */
+  slug?: string;
   children: React.ReactNode;
 }) {
   const { Button, DropdownMenu } = useSiteSkin();
@@ -554,6 +558,7 @@ export function DocsArticle({
         )}
       </div>
       {children}
+      <RelatedComponents locale={locale} slug={slug} />
       {tree && <DocsPageNav tree={tree} />}
     </article>
   );

@@ -1,5 +1,9 @@
 "use client";
-import { CircleCheck, CircleHelp, Loader2, TriangleAlert, X } from "./icons";
+import { CircleCheck } from "./icon-circle-check";
+import { CircleHelp } from "./icon-circle-help";
+import { Loader2 } from "./icon-loader2";
+import { TriangleAlert } from "./icon-triangle-alert";
+import { X } from "./icon-x";
 import React, { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { useSpin } from "../utils/use-spin";
 import { getSchemeDurationMs } from "../utils/scheme-duration";

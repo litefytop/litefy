@@ -1,4 +1,4 @@
-import { createFilledIcon, createIcon } from "../ui/components/icons";
+import { createFilledIcon, createIcon } from "../ui/components/icon-base";
 
 export {
   ArrowLeft,

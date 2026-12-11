@@ -10,7 +10,8 @@ const toolbarClasses = "flex items-center justify-end gap-1 mb-1";
 
 const toolbarButtonClasses =
   "flex h-7 w-7 items-center justify-center rounded-md border border-border text-foreground " +
-  "cursor-pointer not-aria-pressed:hover:bg-accent aria-pressed:bg-primary aria-pressed:text-primary-foreground";
+  "cursor-pointer not-aria-pressed:hover:bg-accent not-aria-pressed:hover:text-accent-foreground " +
+  "aria-pressed:bg-primary aria-pressed:text-primary-foreground";
 
 const bodyClasses = "relative mt-2 mb-2";
 

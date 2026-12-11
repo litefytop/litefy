@@ -1,5 +1,6 @@
 import * as React from "react";
-import { ArrowLeft, ArrowRight } from "./icons";
+import { ArrowLeft } from "./icon-arrow-left";
+import { ArrowRight } from "./icon-arrow-right";
 import { useMotionPreference } from "../utils/use-motion-preference";
 
 const HYST = 10;

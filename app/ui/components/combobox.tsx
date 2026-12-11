@@ -2,7 +2,7 @@
 import * as React from "react";
 import { ListBox, type ListBoxClassNames } from "./listbox";
 import { Picker } from "./picker";
-import { Search } from "./icons";
+import { Search } from "./icon-search";
 import { useCombobox } from "../utils/use-combobox";
 import { useRemotePagination } from "../utils/use-remote-pagination";
 export type ComboboxFetcher = (params: {

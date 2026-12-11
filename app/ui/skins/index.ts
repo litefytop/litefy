@@ -167,6 +167,8 @@ export { SwipeActions, SwipeActionsBase } from "./swipe-actions";
 export type { SwipeActionsProps, SwipeActionConfig, SwipeActionsClassNames } from "@/ui";
 export { DataTable } from "./data-table";
 export type { DataTableProps } from "@/ui";
+export { DataTableFilter } from "./data-table-filter";
+export type { DataTableFilterProps, DataTableFilterClassNames } from "@/ui";
 export { Table } from "./table";
 
 export type { TableProps, TableColumn, TableClassNames, TableTexts, TableFilterType, SortState, SortDirection } from "@/ui";

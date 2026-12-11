@@ -4,7 +4,10 @@ import { computeYDomain, dataWindow, decimate, minPositiveDelta, nearestIndex, n
 import { computePlotRect, drawAxes, drawBars, drawCrosshair, drawLineSeries, drawSelection, drawXAxisLabels, drawYAxisGrid, readFaceColor, readThemeColor, type BarSeriesPaint, type PlotFrame, } from "../utils/chart-paint";
 import { useChartPalette } from "../utils/use-chart-palette";
 import { ChartLegend, type ChartLegendClassNames } from "./chart-legend";
-import { Minus, MoveHorizontal, Plus, RotateCcw } from "./icons";
+import { Minus } from "./icon-minus";
+import { MoveHorizontal } from "./icon-move-horizontal";
+import { Plus } from "./icon-plus";
+import { RotateCcw } from "./icon-rotate-ccw";
 export type ChartData = [
     number[],
     ...number[][]

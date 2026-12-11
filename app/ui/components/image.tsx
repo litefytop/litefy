@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { useImageStatus } from "../utils/use-image-status";
-import { X } from "./icons";
+import { X } from "./icon-x";
 export interface ImageRootProps extends Omit<React.ComponentProps<"div">, "className"> {
     className?: string;
 }

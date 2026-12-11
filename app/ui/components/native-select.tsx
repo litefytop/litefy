@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { ChevronDown } from "./icons";
+import { ChevronDown } from "./icon-chevron-down";
 import { Field } from "./field";
 import type { SelectOption, SelectOptionGroup } from "./select";
 export interface NativeSelectClassNames {

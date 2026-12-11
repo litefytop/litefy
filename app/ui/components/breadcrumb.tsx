@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { ChevronRight } from "./icons";
+import { ChevronRight } from "./icon-chevron-right";
 export interface BreadcrumbRootProps extends Omit<React.ComponentProps<"nav">, "className"> {
     className?: string;
 }

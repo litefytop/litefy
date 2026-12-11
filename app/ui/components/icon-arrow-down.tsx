@@ -1,0 +1,3 @@
+import { createIcon } from "./icon-base";
+
+export const ArrowDown = /* @__PURE__ */ createIcon("ArrowDown", [["path",{"d":"M12 5v14","key":"s699le"}],["path",{"d":"m19 12-7 7-7-7","key":"1idqje"}]]);

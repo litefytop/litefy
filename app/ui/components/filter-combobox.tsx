@@ -1,6 +1,9 @@
 "use client";
 import * as React from "react";
-import { Check, RotateCcw, Search, X } from "./icons";
+import { Check } from "./icon-check";
+import { RotateCcw } from "./icon-rotate-ccw";
+import { Search } from "./icon-search";
+import { X } from "./icon-x";
 import { Button } from "./button";
 import { Dialog } from "./dialog";
 import { type FilterRule, toFilterParams } from "../utils/filter-query";

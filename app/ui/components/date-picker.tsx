@@ -1,6 +1,8 @@
 "use client";
 import * as React from "react";
-import { Calendar as CalendarIcon, Check, X as CloseIcon } from "./icons";
+import { Calendar as CalendarIcon } from "./icon-calendar";
+import { Check } from "./icon-check";
+import { X as CloseIcon } from "./icon-x";
 import { type CalendarClassNames, type CalendarRange, type CalendarView, Calendar } from "./calendar";
 import { PickerContent, PickerRoot } from "./picker";
 import { usePanelFocus } from "../utils/use-panel-focus";

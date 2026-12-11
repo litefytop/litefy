@@ -33,6 +33,20 @@ function scanLocalImports(filePath) {
   const deps = new Set();
   const visit = (node) => {
     if (ts.isImportDeclaration(node) || (ts.isExportDeclaration(node) && node.moduleSpecifier)) {
+      /* 纯类型导入不进 dependence：按需分发是按文件闭包取件的，把 `import type` 算进去
+         会让消费者多下一个运行时根本用不到的模块（native-select 曾因此拖进整个 select）。 */
+      const clause = node.importClause;
+      if (ts.isImportDeclaration(node) && clause?.isTypeOnly) return;
+      if (
+        ts.isImportDeclaration(node) &&
+        clause?.namedBindings &&
+        ts.isNamedImports(clause.namedBindings) &&
+        clause.namedBindings.elements.length > 0 &&
+        clause.namedBindings.elements.every((elt) => elt.isTypeOnly) &&
+        !clause.name
+      ) {
+        return;
+      }
       const spec = node.moduleSpecifier.text;
       if (spec.startsWith(".") && spec !== "." && spec !== "..") {
         const base = path.basename(spec, path.extname(spec));
@@ -469,6 +483,29 @@ async function generateRegistry() {
 
   await fsp.mkdir(path.dirname(registryRoot), { recursive: true });
   await fsp.writeFile(registryRoot, JSON.stringify(registry, null, 2) + "\n");
+
+  /* 文档「相关组件」模块的数据源：每个条目的正反依赖（组件条目才有意义），
+     只留组件本身与组件的依赖，过滤掉模板 / 样式 / 资源这类非组件条目。 */
+  const relationsRoot = path.resolve(__dirname, "../app/generated/component-relations.ts");
+  /* 字形（icon-*）与字形工厂只是内部原语，不进「相关组件」——那不是要读者跳转的组件页 */
+  const isComponent = (name) =>
+    registry[name]?.type === "component" && !name.startsWith("icon-") && name !== "icon-base";
+  const relations = {};
+  for (const name of Object.keys(registry).sort()) {
+    if (!isComponent(name)) continue;
+    const uses = (registry[name].dependence ?? []).filter(isComponent).sort();
+    const usedBy = Object.keys(registry)
+      .filter((other) => other !== name && isComponent(other) && (registry[other].dependence ?? []).includes(name))
+      .sort();
+    if (uses.length === 0 && usedBy.length === 0) continue;
+    relations[name] = { uses, usedBy };
+  }
+  await fsp.mkdir(path.dirname(relationsRoot), { recursive: true });
+  await fsp.writeFile(
+    relationsRoot,
+    `/* 由 scripts/copy-registry.js 生成，勿手改：registry 的组件依赖正反表，供文档「相关组件」模块用 */\nexport const componentRelations: Record<string, { uses: string[]; usedBy: string[] }> = ${JSON.stringify(relations, null, 2)};\n`,
+  );
+  console.log(`Generated component-relations.ts: ${Object.keys(relations).length} components`);
 
   const keys = Object.keys(registry);
   console.log(

@@ -1,7 +1,8 @@
 "use client";
 import * as React from "react";
-import { Minus, Plus } from "./icons";
-import { FormField, type FieldClassNames, type FieldValidateResult } from "./form";
+import { Minus } from "./icon-minus";
+import { Plus } from "./icon-plus";
+import { FormField, type FieldClassNames, type FieldValidateResult } from "./form-field";
 import { Field } from "./field";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 export interface NumberStepperProps extends Omit<

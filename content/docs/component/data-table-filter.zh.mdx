@@ -1,0 +1,76 @@
+---
+title: DataTableFilter 表格筛选面板
+description: 列头筛选面板——确认式草稿面板，文字列多值检索、枚举列勾选、数字列条件行、日期列区间。
+---
+
+## 安装
+
+<Installation name="data-table-filter" />
+
+## 用法
+
+挂到 [DataTable](/zh/docs/component/data-table) 的 `filter` 组件位，列上写 `filterable: true` 才出漏斗。
+
+<ComponentPreview name="data-table-filter" />
+
+面板自己管草稿：打开时按已落规则回显，`Apply` 才写回 `onFiltersChange`。
+
+```tsx
+import { DataTable, DataTableFilter } from "@/ui/skins";
+
+<DataTable data={rows} columns={columns} filter={DataTableFilter} />;
+```
+
+筛选面板是确认式（Ant Design / Element Plus 口径）：列头漏斗打开草稿面板，底部 `Reset` 只清草稿、`Apply` 才落规则；日期列的值区换成区间选择器（今天 / 未来 7 天 / 本月快捷项），两端齐落「之间」、单端落「之后 / 之前」。
+
+文字列（姓名、标题这类一屏选不完的值）的值区换成 [MultiCombobox](/zh/docs/component/multi-combobox)：输入检索 + 已选列表，多值同落 `is`；给了 `filterFetcher` 就把检索交给服务端分页，几十万行的表也不用把全量值塞进面板。枚举列仍是搜索 + 勾选。
+
+数字列的值区是条件行清单：每行 = 操作符选择器（缺省直接用数学符号 `>` / `≥` / `<` / `≤`，免国际化；`greaterThanText` / `greaterThanOrEqualText` / `lessThanText` / `lessThanOrEqualText` 可覆盖成文字）+ 数字输入，行尾可移除；「添加条件」只补未用的操作符，满四行不再出现。`Apply` 逐行落 `gt` / `gte` / `lt` / `lte` 各一条规则，大于族与小于族各落一条即区间（大于 5 + 小于 9 = 5 与 9 之间），不设单独的 between。
+
+## API 参考
+
+### DataTableFilter
+
+| 属性 | 类型 | 描述 |
+| --- | --- | --- |
+| `column` | `TableColumn<T>` | 要筛的列，读 `key` / `filterType` / `options` / `filterFetcher` |
+| `data` | `readonly T[]` | 行集，只用于本地去重取候选值（有 `options` 时不读） |
+| `header` | `string` | 列名，进无障碍名称 |
+| `rules` | `FilterRule[]` | 当前规则（受控） |
+| `onChange` | `(rules: FilterRule[]) => void` | `Apply` 后回写整份规则 |
+| `texts` | `TableTexts` | 与表格共用一份文案 |
+| `classNames` | `DataTableFilterClassNames` | 面板专属槽 |
+
+### DataTableFilterClassNames
+
+| 槽 | 描述 |
+| --- | --- |
+| `trigger` | 列头漏斗钮 |
+| `panel` | 面板容器 |
+| `panelInput` | 搜索框与条件行输入 |
+| `valueSearch` / `valueList` / `valueRow` | 枚举列的值区 |
+| `numberList` / `numberRow` / `addCondition` | 数字条件区 |
+| `conditionRow` | 日期列值区 |
+| `panelFooter` | 底部 Reset / Apply 区 |
+| `date` / `multiCombobox` / `checkbox` | 内嵌件的控制槽（皮肤已整注入） |
+
+### TableTexts（面板消费的键）
+
+| 键 | 默认值 | 描述 |
+| --- | --- | --- |
+| `filterColumnLabel` | `Filter` | 漏斗钮无障碍名称前缀 |
+| `searchValuesText` | `Search values` | 值搜索框占位与名称 |
+| `selectedValuesText` | `Selected` | 文字列已选区标题 |
+| `clearSelectedText` | `Clear` | 文字列清空已选 |
+| `removeValueText` | `Remove` | 文字列删除单值钮名称 |
+| `greaterThanText` / `greaterThanOrEqualText` | `>` / `≥` | 数字条件操作符选项 |
+| `lessThanText` / `lessThanOrEqualText` | `<` / `≤` | 数字条件操作符选项 |
+| `addConditionText` | `Add condition` | 添加条件钮文案 |
+| `removeConditionText` | `Remove condition` | 移除条件钮名称 |
+
+## 数据属性
+
+| 属性 | 描述 |
+| --- | --- |
+| `[data-filtered]` | 漏斗钮——该列已有规则 |
+| `[data-open]` | 漏斗钮——面板展开中 |

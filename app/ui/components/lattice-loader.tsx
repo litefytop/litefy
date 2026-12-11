@@ -1,6 +1,7 @@
 "use client";
 import * as React from "react";
-import { Check, X } from "./icons";
+import { Check } from "./icon-check";
+import { X } from "./icon-x";
 
 export type LatticeStatus = "working" | "done" | "error";
 export type LatticeGrid = 3 | 4;

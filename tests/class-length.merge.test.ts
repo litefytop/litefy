@@ -78,7 +78,7 @@ function collectStaticJsxClasses() {
 }
 
 describe("class-length merged output", () => {
-  it("writes every resolvable merged class string over 300 characters", async () => {
+  it("reports every resolvable merged class string over 300 characters", async () => {
     const skins = path.resolve("app/ui/skins");
     const files = fs.readdirSync(skins).filter((name) => name.endsWith(".tsx")).toSorted();
     const propSets = [
@@ -141,6 +141,7 @@ describe("class-length merged output", () => {
     const lines = [
       "# Vitest class-length merged report",
       "# Threshold: >300",
+      "# Report-only: 长串不代表冗余，配对/状态类必须成套保留；是否拆分由人工审核，不在测试里删类",
       `CN_MERGED: ${cn.length}`,
       `JSX_STATIC: ${jsx.length}`,
       "",
@@ -152,6 +153,33 @@ describe("class-length merged output", () => {
     }
     const output = path.resolve("temp/class-length-merged-vitest.txt");
     fs.writeFileSync(output, lines.join("\n"), "utf8");
-    expect(cn.length + jsx.length).toBe(0);
+    // 报告制 + 存量白名单（用户定 2026-12-11）：超 300 只登记供审核，不自动删类——
+    // 长串多是状态配对与语义类的叠加，删类会直接丢样式。存量登记在 baseline，
+    // 只有「新出现的来源」才判失败；存量长度变化不报警，避免每次编辑都炸。
+    const baselinePath = path.resolve("tests/class-length.baseline.json");
+    const current = [...cn, ...jsx].map((entry) => ({ source: entry.source, length: entry.text.length }));
+    const longest = current.map((entry) => entry.length);
+    process.stdout.write(
+      `[class-length] >300：${current.length} 处（CN ${cn.length} / JSX ${jsx.length}）` +
+        `${longest.length ? `，最长 ${Math.max(...longest)} 字符` : ""} → ${path.relative(process.cwd(), output)}\n`,
+    );
+    if (process.env.UPDATE_BASELINE === "1" || !fs.existsSync(baselinePath)) {
+      fs.writeFileSync(baselinePath, `${JSON.stringify(current, null, 2)}\n`, "utf8");
+      process.stdout.write(
+        `[class-length] 已登记存量 ${current.length} 条 → tests/class-length.baseline.json\n`,
+      );
+      return;
+    }
+    const known = new Set(
+      (JSON.parse(fs.readFileSync(baselinePath, "utf8")) as Array<{ source: string }>).map(
+        (entry) => entry.source,
+      ),
+    );
+    const fresh = current.filter((entry) => !known.has(entry.source));
+    if (fresh.length) {
+      console.error(`[class-length] 新增超长串 ${fresh.length} 处（需审核，可用 UPDATE_BASELINE=1 重登记）：`);
+      for (const entry of fresh) console.error(`  ${entry.length} 字符  ${entry.source}`);
+    }
+    expect(fresh).toEqual([]);
   });
 });

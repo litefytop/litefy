@@ -1,6 +1,10 @@
 "use client";
 import * as React from "react";
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, MoreHorizontal, } from "./icons";
+import { ChevronLeft } from "./icon-chevron-left";
+import { ChevronRight } from "./icon-chevron-right";
+import { ChevronsLeft } from "./icon-chevrons-left";
+import { ChevronsRight } from "./icon-chevrons-right";
+import { MoreHorizontal } from "./icon-more-horizontal";
 import { Button, ButtonRoot } from "./button";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 export interface PaginationRootProps extends Omit<React.ComponentProps<"nav">, "className"> {

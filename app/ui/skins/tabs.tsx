@@ -24,10 +24,15 @@ const listBrowserHorizontalClasses = /* @__PURE__ */ cn(
   listLayoutHorizontalClasses,
   "w-full gap-x-1 rounded-t-lg bg-muted",
 );
-const listBrowserVerticalClasses = /* @__PURE__ */ cn(listLayoutVerticalClasses, "gap-x-1 rounded-lg bg-muted");
+const listBrowserVerticalClasses = /* @__PURE__ */ cn(
+  listLayoutVerticalClasses,
+  "gap-x-1 rounded-s-lg bg-muted",
+);
 
 const scrollerClasses =
   "flex min-w-0 flex-1 items-center gap-x-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+const scrollerBrowserClasses =
+  "flex min-w-0 flex-1 items-stretch gap-x-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
 const scrollLayoutClasses =
   "hidden min-h-control min-w-control shrink-0 items-center justify-center rounded-md " +
@@ -62,6 +67,8 @@ const triggerDisabledClasses = /* @__PURE__ */ cn(
 );
 
 const contentClasses = "w-full rounded-lg bg-background p-4 text-base leading-body";
+const contentBrowserHorizontalClasses = "w-full rounded-b-lg bg-background p-4 text-base leading-body";
+const contentBrowserVerticalClasses = "w-full rounded-e-lg bg-background p-4 text-base leading-body";
 
 /* browser 纵向沿用块状 pill（激活铺 primary 对），落在 muted 条上 */
 const triggerPillLayoutClasses =
@@ -79,15 +86,7 @@ const triggerPillDisabledClasses = /* @__PURE__ */ cn(
 );
 
 const triggerBrowserLayoutClasses =
-  "relative flex min-h-control items-center rounded-lg px-4 py-2";
-
-const triggerBrowserFilletClasses =
-  "data-[state=active]:before:absolute data-[state=active]:before:bottom-0 data-[state=active]:before:content-[''] " +
-  "data-[state=active]:before:-left-2 data-[state=active]:before:h-2 data-[state=active]:before:w-2 " +
-  "data-[state=active]:before:rounded-tl-lg data-[state=active]:before:bg-background " +
-  "data-[state=active]:after:absolute data-[state=active]:after:bottom-0 data-[state=active]:after:content-[''] " +
-  "data-[state=active]:after:-right-2 data-[state=active]:after:h-2 data-[state=active]:after:w-2 " +
-  "data-[state=active]:after:rounded-tr-lg data-[state=active]:after:bg-background";
+  "flex min-h-control items-center rounded-t-lg px-4 py-2";
 
 const triggerBrowserClasses = /* @__PURE__ */ cn(
   triggerBrowserLayoutClasses,
@@ -95,8 +94,7 @@ const triggerBrowserClasses = /* @__PURE__ */ cn(
   "text-sm leading-5 control-label text-nowrap",
   "data-[state=inactive]:text-muted-foreground data-[state=inactive]:hover:bg-accent " +
     "data-[state=inactive]:hover:text-accent-foreground",
-  "data-[state=active]:rounded-t-lg data-[state=active]:rounded-b-none data-[state=active]:bg-background data-[state=active]:text-foreground",
-  triggerBrowserFilletClasses,
+  "data-[state=active]:bg-background data-[state=active]:text-foreground",
 );
 
 const triggerBrowserDisabledClasses = /* @__PURE__ */ cn(
@@ -129,15 +127,23 @@ export interface TabsSkinProps extends TabsProps {
 
 const tabsSlots = (variant: TabsVariant, orientation: TabsOrientation) => {
   const vertical = orientation === "vertical";
+  const browser = variant === "browser";
   const listClasses = vertical ? listLineVerticalClasses : listLineHorizontalClasses;
   const listBrowserClasses = vertical ? listBrowserVerticalClasses : listBrowserHorizontalClasses;
   return {
-    root: vertical ? rootVerticalClasses : rootHorizontalClasses,
-    list: variant === "browser" ? listBrowserClasses : listClasses,
-    scroller: scrollerClasses,
+    root: browser
+      ? /* @__PURE__ */ cn(
+          vertical ? rootVerticalClasses : rootHorizontalClasses,
+          "rounded-lg border-frame border-border bg-background",
+        )
+      : vertical ? rootVerticalClasses : rootHorizontalClasses,
+    list: browser ? listBrowserClasses : listClasses,
+    scroller: browser && !vertical ? scrollerBrowserClasses : scrollerClasses,
     scroll: scrollClassesByState,
     trigger: (state: SlotState) => tabsClassesByState(variant, orientation, state),
-    content: contentClasses,
+    content: browser
+      ? vertical ? contentBrowserVerticalClasses : contentBrowserHorizontalClasses
+      : contentClasses,
   };
 };
 

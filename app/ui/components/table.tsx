@@ -1,8 +1,7 @@
 "use client";
 import * as React from "react";
-import { Minus } from "./icons";
+import { Minus } from "./icon-minus";
 import { Checkbox, type CheckboxClassNames } from "./checkbox";
-import type { MultiComboboxClassNames } from "./multi-combobox";
 import { useVirtualScroll } from "../utils/use-virtual-scroll";
 
 export type SortDirection = "asc" | "desc";
@@ -63,10 +62,12 @@ export interface TableTexts {
     addConditionText: string;
     removeConditionText: string;
 }
+
 export interface TableControlClassNames<P> {
     className?: string;
     classNames?: P extends { classNames?: infer C } ? NonNullable<C> : never;
 }
+
 export interface TableClassNames {
     table?: string;
     caption?: string;
@@ -95,20 +96,10 @@ export interface TableClassNames {
     sortOption?: string;
     sequenceList?: string;
     sequenceRow?: string;
-    panelInput?: string;
-    valueSearch?: string;
-    valueList?: string;
     valueRow?: string;
-    numberList?: string;
-    numberRow?: string;
-    addCondition?: string;
-    conditionRow?: string;
-    panelFooter?: string;
     toolbar?: string;
     columnsButton?: string;
     columnsPanel?: string;
-    date?: TableControlClassNames<React.ComponentProps<typeof DatePicker>>;
-    multiCombobox?: MultiComboboxClassNames;
 }
 export interface TableProps<T> extends Omit<React.ComponentProps<"div">, "className" | "ref"> {
     data: T[];
@@ -152,8 +143,6 @@ export interface TableBaseProps extends Omit<React.ComponentProps<"table">, "cla
 export function TableBase(props: TableBaseProps) {
     return <table {...props} style={{ tableLayout: "fixed", ...props.style }}/>;
 }
-/* `DatePicker` 只作 `date` 控制槽的类型引用（仅重建的数据表格消费），运行时零依赖 */
-import type { DatePicker } from "./date-picker";
 export const SELECTION_KEY = "__selection";
 const EMPTY_KEY_SET: Set<string> = /* @__PURE__ */ new Set();
 const DEFAULT_ROW_HEIGHT = 45;

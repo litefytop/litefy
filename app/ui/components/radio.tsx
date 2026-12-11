@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { FormContext } from "./form";
+import { FormContext } from "./form-context";
 export interface RadioRootProps extends Omit<React.ComponentProps<"input">, "type" | "className"> {
   className?: string;
 }

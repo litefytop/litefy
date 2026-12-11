@@ -16,7 +16,7 @@ const markerClasses = /* @__PURE__ */ cn(
   markerLayoutClasses,
   "bg-primary text-primary-foreground cursor-pointer",
   "hover:bg-primary-hover thumb-hit",
-  "upcoming:bg-transparent upcoming:text-inherit upcoming:hover:bg-accent",
+  "upcoming:bg-transparent upcoming:text-inherit upcoming:hover:bg-accent upcoming:hover:text-accent-foreground",
 );
 
 const markerDisabledClasses = /* @__PURE__ */ cn(

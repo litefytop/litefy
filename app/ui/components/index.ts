@@ -27,7 +27,8 @@ export * from "./group";
 export * from "./dropdown-menu";
 export * from "./floating-toc";
 export { Form, FormSubmit, FormContext } from "./form";
-export type { FormValues, FormRef, FieldApi, FieldValidateResult, FieldClassNames } from "./form";
+export type { FormValues, FormRef, FieldValidateResult, FieldClassNames } from "./form";
+export type { FieldApi } from "./form-context";
 export * from "./filter-combobox";
 export * from "./image";
 export * from "./input";
@@ -64,6 +65,7 @@ export * from "./steps";
 export * from "./swipe-actions";
 export * from "./switch";
 export * from "./data-table";
+export * from "./data-table-filter";
 export * from "./table";
 
 export * from "./tabs";

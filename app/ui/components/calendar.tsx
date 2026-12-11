@@ -1,6 +1,7 @@
 "use client";
 import * as React from "react";
-import { ChevronLeft, ChevronRight } from "./icons";
+import { ChevronLeft } from "./icon-chevron-left";
+import { ChevronRight } from "./icon-chevron-right";
 import { Button } from "./button";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 import {

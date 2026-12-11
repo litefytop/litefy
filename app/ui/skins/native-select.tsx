@@ -2,7 +2,7 @@ import { NativeSelect as NativeSelectHeadless } from "../components/native-selec
 import type { NativeSelectProps } from "../components/native-select";
 import { cn, mergeSlots } from "../utils/cn";
 import { fieldFloatingLabelClasses } from "./field";
-import { selectSkinProps, type SelectSize } from "./select";
+import { selectShellSlots, type SelectSize } from "./select-shell";
 
 export type { NativeSelectProps } from "../components/native-select";
 export type NativeSelectSize = SelectSize;
@@ -15,7 +15,9 @@ const selectElementCompactClasses = /* @__PURE__ */ cn(selectElementClasses, "h-
 
 export function NativeSelect({ className, classNames, label, disabled, size, ...props }: NativeSelectProps & { size?: NativeSelectSize }) {
   const compact = size === "compact";
-  const base = selectSkinProps({ disabled, size });
+  /* 只取壳体三槽（field / suffix / chevron）——原生 select 没有面板与选项行，
+     取 selectSkinProps 会整包拉入 Select 与浮层定位（蓝图 skins/native-select.md 第 1 条）。 */
+  const shell = selectShellSlots({ disabled, size });
   return (
     <NativeSelectHeadless
       {...props}
@@ -28,15 +30,15 @@ export function NativeSelect({ className, classNames, label, disabled, size, ...
       )}
       classNames={mergeSlots(
         {
-          field: base.classNames.field,
+          field: shell.field,
           label: /* @__PURE__ */ cn(
             "block select-none text-sm control-label",
             fieldFloatingLabelClasses,
             compact && "translate-y-1",
             disabled && "text-disabled-foreground",
           ),
-          suffix: base.classNames.suffix,
-          chevron: base.classNames.chevron,
+          suffix: shell.suffix,
+          chevron: shell.chevron,
         },
         classNames,
       )}

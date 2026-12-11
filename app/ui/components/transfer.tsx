@@ -1,6 +1,7 @@
 "use client";
 import * as React from "react";
-import { ArrowLeft, ArrowRight } from "./icons";
+import { ArrowLeft } from "./icon-arrow-left";
+import { ArrowRight } from "./icon-arrow-right";
 import { Button } from "./button";
 import { Checkbox, type CheckboxClassNames } from "./checkbox";
 import { resolveSlotClassName, type SlotClassName, type SlotState } from "../utils/cn";

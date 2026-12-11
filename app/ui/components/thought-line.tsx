@@ -1,6 +1,8 @@
 "use client";
 import * as React from "react";
-import { Check, ChevronDown, Sparkle } from "./icons";
+import { Check } from "./icon-check";
+import { ChevronDown } from "./icon-chevron-down";
+import { Sparkle } from "./icon-sparkle";
 import { LatticeLoader, type LatticeLoaderClassNames } from "./lattice-loader";
 
 export type ThoughtLineGlyph = "sparkle" | "lattice" | "dot" | "none" | React.ReactNode;

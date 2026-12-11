@@ -79,9 +79,9 @@ export function DocsSearchDialog({
         value,
         label: (
           <span className="block">
-            <span className="block truncate text-sm text-foreground">{title}</span>
+            <span className="block truncate text-sm">{title}</span>
             {breadcrumb && (
-              <span className="block truncate text-xs text-foreground">{breadcrumb}</span>
+              <span className="block truncate text-xs">{breadcrumb}</span>
             )}
           </span>
         ),

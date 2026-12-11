@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { X } from "./icons";
+import { X } from "./icon-x";
 import { ButtonRoot } from "./button";
 import { ListBox } from "./listbox";
 import { useRemotePagination } from "../utils/use-remote-pagination";

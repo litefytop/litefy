@@ -1,12 +1,14 @@
 "use client";
 import * as React from "react";
-import { ArrowDown, ArrowUp, ArrowUpDown, GripVertical, ListFilter, Plus, X } from "./icons";
+import { ArrowDown } from "./icon-arrow-down";
+import { ArrowUp } from "./icon-arrow-up";
+import { ArrowUpDown } from "./icon-arrow-up-down";
+import { GripVertical } from "./icon-grip-vertical";
+import { ListFilter } from "./icon-list-filter";
 import { ButtonRoot } from "./button";
-import { DatePicker, type DatePickerPreset, type DateRange } from "./date-picker";
-import { MultiCombobox } from "./multi-combobox";
 import { Popover } from "./popover";
-import { applyFilters, type FilterOperator, type FilterRule } from "../utils/filter-query";
-import { addDays, currentDate, endOfMonth, parseISODate, startOfMonth, toISODate } from "../utils/date-math";
+import { applyFilters, type FilterRule } from "../utils/filter-query";
+import type { DataTableFilterProps } from "./data-table-filter";
 import {
     TableGrid,
     ValueRow,
@@ -19,13 +21,13 @@ import {
     type TableTexts,
 } from "./table";
 
-/* 数据表格（用户定 2026-12-10 重建，筛选方案 A 定稿；同日数字筛选改条件行）：两行表头制——第一行列标题（单行截断），
-   第二行固定「排序 + 筛选」两枚 icon 钮，按钮定宽、标题截断。筛选是确认式列面板（草稿态，
-   底部 Reset / Apply，点 Apply 才落规则）；文字列用多值组合框（输入检索 + 已选列表，用户定
-   2026-12-10：姓名一类的值一屏选不完），枚举列是搜索 + 勾选，数字列是「选择器 + 输入」
-   条件行（大于 / 小于各一行，两条规则拼出区间，不再设 between），日期列换区间选择器。
+/* 数据表格（用户定 2026-12-10 重建，筛选方案 A 定稿；2026-12-11 筛面板拆成独立条目）：
+   两行表头制——第一行列标题（单行截断），第二行固定「排序 + 筛选」两枚 icon 钮，按钮定宽、标题截断。
    排序按列分形态：非枚举列（无 options）循环 升 → 降 → 无；枚举列开排序面板，
-   正序 / 倒序快捷 + 拖动自定义顺序。列显隐与 toolbarExtra 挂在表上方工具栏。 */
+   正序 / 倒序快捷 + 拖动自定义顺序。列显隐与 toolbarExtra 挂在表上方工具栏。
+   筛选面板不在本文件：列头漏斗由 `filter` 组件位渲染，传 `DataTableFilter`（或其皮肤）才出钮，
+   不传则列上 filterable 无效、筛选完全由宿主自己组合——这样不用面板的宿主不必下载
+   DatePicker / MultiCombobox / 浮层定位（拆前约 107KB 陪跑）。 */
 
 export interface DataTableProps<T> extends TableProps<T> {
     sort?: SortState<T>;
@@ -34,6 +36,8 @@ export interface DataTableProps<T> extends TableProps<T> {
     defaultFilters?: FilterRule[];
     onFiltersChange?: (rules: FilterRule[]) => void;
     remoteFilters?: boolean;
+    /* 列头筛选面板的组件位（如 DataTableFilter）：不传则不出漏斗、不渲染面板 */
+    filter?: React.ComponentType<DataTableFilterProps<T>>;
     visibleColumns?: string[];
     defaultVisibleColumns?: string[];
     onVisibleColumnsChange?: (keys: string[]) => void;
@@ -45,9 +49,7 @@ export interface DataTableProps<T> extends TableProps<T> {
 type SortValue = { key: string; direction: SortDirection; sequence?: string[] } | null;
 
 const DEFAULT_ROW_HEIGHT = 45;
-const MAX_VALUE_OPTIONS = 500;
 const COLLATOR = /* @__PURE__ */ new Intl.Collator(undefined, { numeric: true });
-const EMPTY_RANGE: DateRange = { start: null, end: null };
 
 const DEFAULT_TEXTS: TableTexts = {
     filterColumnLabel: "Filter",
@@ -75,88 +77,6 @@ const DEFAULT_TEXTS: TableTexts = {
 const textOf = <T extends object>(row: T, field: string): string =>
     String((row as Record<string, unknown>)[field] ?? "");
 
-const ruleIdOf = (field: string, operator: FilterOperator): string => `filter-${field}-${operator}`;
-
-const withColumnRules = (rules: FilterRule[], field: string, added: FilterRule[]): FilterRule[] => [
-    ...rules.filter((item) => item.field !== field),
-    ...added,
-];
-
-const valuesOf = <T extends object>(rows: T[], column: TableColumn<T>): string[] => {
-    if (column.options && column.options.length > 0)
-        return column.options;
-    const seen = new Set<string>();
-    for (const row of rows) {
-        const text = textOf(row, column.key);
-        if (text !== "")
-            seen.add(text);
-        if (seen.size >= MAX_VALUE_OPTIONS)
-            break;
-    }
-    return [...seen].toSorted(COLLATOR.compare);
-};
-
-const rangeOf = (rules: FilterRule[], field: string): DateRange => {
-    const rule = rules.find((item) => item.field === field && ["between", "before", "after"].includes(item.operator));
-    if (!rule)
-        return EMPTY_RANGE;
-    if (rule.operator === "between" && Array.isArray(rule.value))
-        return { start: parseISODate(rule.value[0]), end: parseISODate(rule.value[1]) };
-    if (rule.operator === "after" && typeof rule.value === "string")
-        return { start: parseISODate(rule.value), end: null };
-    if (rule.operator === "before" && typeof rule.value === "string")
-        return { start: null, end: parseISODate(rule.value) };
-    return EMPTY_RANGE;
-};
-
-const dateRuleOf = (field: string, range: DateRange): FilterRule | null => {
-    const start = range.start ? toISODate(range.start) : null;
-    const end = range.end ? toISODate(range.end) : null;
-    if (start && end)
-        return { id: ruleIdOf(field, "between"), field, operator: "between", value: [start, end] };
-    if (start)
-        return { id: ruleIdOf(field, "after"), field, operator: "after", value: start };
-    if (end)
-        return { id: ruleIdOf(field, "before"), field, operator: "before", value: end };
-    return null;
-};
-
-const datePresets = (): DatePickerPreset[] => {
-    const today = currentDate();
-    return [
-        { label: "Today", value: { start: today, end: today } },
-        { label: "Next 7 days", value: { start: today, end: addDays(today, 7) } },
-        { label: "This month", value: { start: startOfMonth(today), end: endOfMonth(today) } },
-    ];
-};
-
-/* 数字条件行（用户定 2026-12-10，同日补 ≥ / ≤）：四操作符各至多一行，
-   大于族 + 小于族齐备即区间，不再设 between——所有数字条件都是「选择器 + 单值」同款格式 */
-type NumberCondition = { operator: "gt" | "gte" | "lt" | "lte"; value: string };
-
-const NUMBER_OPERATORS = ["gt", "gte", "lt", "lte"] as const;
-
-const numberLabelOf = (operator: NumberCondition["operator"], texts: TableTexts): string => {
-    if (operator === "gt") return texts.greaterThanText;
-    if (operator === "gte") return texts.greaterThanOrEqualText;
-    if (operator === "lt") return texts.lessThanText;
-    return texts.lessThanOrEqualText;
-};
-
-const numberConditionsOf = (rules: FilterRule[], field: string): NumberCondition[] => {
-    const rows: NumberCondition[] = [];
-    for (const operator of NUMBER_OPERATORS) {
-        const rule = rules.find((item) => item.field === field && item.operator === operator);
-        if (rule && typeof rule.value === "string")
-            rows.push({ operator, value: rule.value });
-    }
-    return rows;
-};
-
-const numberRuleList = (field: string, conditions: NumberCondition[]): FilterRule[] =>
-    conditions
-        .filter((item) => item.value.trim() !== "" && Number.isFinite(Number(item.value)))
-        .map((item) => ({ id: ruleIdOf(field, item.operator), field, operator: item.operator, value: item.value }));
 
 function SortMenu({ field, header, options, sequence, onSort, texts, classNames }: {
     field: string;
@@ -241,194 +161,6 @@ function SortMenu({ field, header, options, sequence, onSort, texts, classNames 
     </Popover>);
 }
 
-function FilterMenu<T extends object>({ column, header, values, rules, onChange, texts, classNames }: {
-    column: TableColumn<T>;
-    header: string;
-    values: string[];
-    rules: FilterRule[];
-    onChange: (next: FilterRule[]) => void;
-    texts: TableTexts;
-    classNames?: TableClassNames;
-}) {
-    const field = column.key;
-    const isDate = column.filterType === "date";
-    const isText = column.filterType === "text";
-    const isNumber = column.filterType === "number";
-    const ownValues = rules.find((item) => item.field === field && item.operator === "is");
-    const selected = React.useMemo(
-        () => (Array.isArray(ownValues?.value) ? ownValues.value : []),
-        [ownValues],
-    );
-    const [open, setOpen] = React.useState(false);
-    const [draft, setDraft] = React.useState<string[]>(selected);
-    const [range, setRange] = React.useState<DateRange>(EMPTY_RANGE);
-    const [conditions, setConditions] = React.useState<NumberCondition[]>([]);
-    const [search, setSearch] = React.useState("");
-    const keyword = search.trim().toLowerCase();
-    const shown = keyword ? values.filter((value) => value.toLowerCase().includes(keyword)) : values;
-    const echoConditions = React.useCallback(() => {
-        const rows = numberConditionsOf(rules, field);
-        return rows.length > 0 ? rows : [{ operator: "gt" as const, value: "" }];
-    }, [rules, field]);
-    const openPanel = (next: boolean) => {
-        setOpen(next);
-        if (next) {
-            setDraft(selected);
-            setRange(rangeOf(rules, field));
-            setConditions(echoConditions());
-            setSearch("");
-        }
-    };
-    const toggle = (value: string) => {
-        setDraft((prev) => (prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]));
-    };
-    const updateCondition = (index: number, next: NumberCondition) => {
-        setConditions((prev) => {
-            if (prev[index] === undefined)
-                return prev;
-            /* 目标操作符已被其他行占用时对调两行的操作符，保证每操作符至多一行 */
-            const clash = prev.findIndex((item, i) => i !== index && item.operator === next.operator);
-            if (clash >= 0 && prev[index].operator !== next.operator)
-                return prev.map((item, i) => (i === index ? next : i === clash ? { ...item, operator: prev[index].operator } : item));
-            return prev.map((item, i) => (i === index ? next : item));
-        });
-    };
-    const addCondition = () => {
-        setConditions((prev) => {
-            if (prev.length >= NUMBER_OPERATORS.length)
-                return prev;
-            const used = new Set(prev.map((item) => item.operator));
-            const operator = NUMBER_OPERATORS.find((item) => !used.has(item));
-            return operator ? [...prev, { operator, value: "" }] : prev;
-        });
-    };
-    const removeCondition = (index: number) => {
-        setConditions((prev) => prev.filter((_, i) => i !== index));
-    };
-    const reset = () => {
-        if (isDate)
-            setRange(EMPTY_RANGE);
-        else if (isNumber)
-            setConditions(echoConditions());
-        else
-            setDraft([]);
-    };
-    const apply = () => {
-        const next = isDate
-            ? [dateRuleOf(field, range)].filter((item): item is FilterRule => item !== null)
-            : isNumber
-                ? numberRuleList(field, conditions)
-                : draft.length > 0
-                    ? [{ id: ruleIdOf(field, "is"), field, operator: "is" as const, value: [...draft].toSorted(COLLATOR.compare) }]
-                    : [];
-        onChange(withColumnRules(rules, field, next));
-        setOpen(false);
-    };
-    const hasRule = rules.some((item) => item.field === field);
-    return (<Popover
-      open={open}
-      onOpenChange={openPanel}
-      alignX="end"
-      data-variant="text"
-      aria-label={`${texts.filterColumnLabel} ${header}`}
-      data-filtered={hasRule || undefined}
-      trigger={<ListFilter aria-hidden />}
-      classNames={{ trigger: classNames?.filterButton, content: classNames?.filterPanel }}
-    >
-      {isDate ? (<div className={classNames?.conditionRow}>
-          <DatePicker
-            mode="range"
-            value={range}
-            onValueChange={(next) => setRange(next as DateRange)}
-            presets={datePresets()}
-            className={classNames?.date?.className}
-            classNames={classNames?.date?.classNames}
-          />
-        </div>) : isText ? (<MultiCombobox
-          value={draft}
-          onValueChange={setDraft}
-          options={column.options ?? values}
-          fetcher={column.filterFetcher}
-          pageSize={50}
-          classNames={classNames?.multiCombobox}
-          texts={{
-              selectedLabel: texts.selectedValuesText,
-              clearText: texts.clearSelectedText,
-              removeLabel: texts.removeValueText,
-              searchText: texts.searchValuesText,
-              emptyText: "No matches",
-          }}
-        />) : isNumber ? (<>
-          <div className={classNames?.numberList}>
-            {conditions.map((condition, index) => (<div key={condition.operator} className={classNames?.numberRow}>
-                  <select
-                    value={condition.operator}
-                    aria-label={numberLabelOf(condition.operator, texts)}
-                    className={classNames?.panelInput}
-                    onChange={(event) => updateCondition(index, { ...condition, operator: event.target.value as NumberCondition["operator"] })}
-                  >
-                    {NUMBER_OPERATORS.map((operator) => (
-                      <option key={operator} value={operator} disabled={operator !== condition.operator && conditions.some((item, i) => i !== index && item.operator === operator)}>
-                        {numberLabelOf(operator, texts)}
-                      </option>
-                    ))}
-                  </select>
-                  <input
-                    type="number"
-                    value={condition.value}
-                    aria-label={`${numberLabelOf(condition.operator, texts)} ${header}`}
-                    className={classNames?.panelInput}
-                    onChange={(event) => updateCondition(index, { ...condition, value: event.target.value })}
-                  />
-                  <ButtonRoot
-                    type="button"
-                    data-variant="text"
-                    aria-label={texts.removeConditionText}
-                    className={classNames?.filterButton}
-                    onClick={() => removeCondition(index)}
-                  >
-                    <X aria-hidden />
-                  </ButtonRoot>
-                </div>))}
-          </div>
-          {conditions.length < NUMBER_OPERATORS.length && (<ButtonRoot
-            type="button"
-            data-variant="text"
-            className={classNames?.addCondition}
-            onClick={addCondition}
-          >
-            <Plus aria-hidden />
-            {texts.addConditionText}
-          </ButtonRoot>)}
-        </>) : (<>
-          <div className={classNames?.valueSearch}>
-            <input
-              type="search"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder={texts.searchValuesText}
-              aria-label={texts.searchValuesText}
-              className={classNames?.panelInput}
-            />
-          </div>
-          <div className={classNames?.valueList} role="group" aria-label={texts.searchValuesText}>
-            {shown.length === 0 ? (<span className={classNames?.valueRow}>No matches</span>) : shown.map((value) => (<ValueRow
-              key={value}
-              text={value}
-              checked={draft.includes(value)}
-              onToggle={() => toggle(value)}
-              rowClass={classNames?.valueRow}
-              checkboxClassNames={classNames?.checkbox}
-            />))}
-          </div>
-        </>)}
-      <div className={classNames?.panelFooter}>
-        <ButtonRoot type="button" data-variant="text" onClick={reset}>Reset</ButtonRoot>
-        <ButtonRoot type="button" onClick={apply}>Apply</ButtonRoot>
-      </div>
-    </Popover>);
-}
-
 function ColumnsMenu({ columns, visible, onChange, texts, classNames }: {
     columns: Array<{ key: string; header?: React.ReactNode }>;
     visible: string[];
@@ -487,6 +219,7 @@ export function DataTable<T extends object>({
     defaultFilters,
     onFiltersChange,
     remoteFilters = false,
+    filter: FilterPanel,
     visibleColumns: visibleProp,
     defaultVisibleColumns,
     onVisibleColumnsChange,
@@ -573,7 +306,7 @@ export function DataTable<T extends object>({
         const active = sort?.key === field;
         const filtered = filters.some((rule) => rule.field === field);
         const sortable = column.sortable === true;
-        const filterable = column.filterable === true;
+        const filterable = column.filterable === true && FilterPanel !== undefined;
         return {
             content: (<>
               <span data-head-label="" className={classNames?.headLabel}>{header}</span>
@@ -600,14 +333,13 @@ export function DataTable<T extends object>({
                         ? sort?.direction === "desc" ? <ArrowDown aria-hidden /> : <ArrowUp aria-hidden />
                         : <ArrowUpDown aria-hidden />}
                   </ButtonRoot>))}
-                  {filterable && (<FilterMenu
+                  {filterable && FilterPanel && (<FilterPanel
                     column={column}
+                    data={data}
                     header={headerText}
-                    values={valuesOf(data, column)}
                     rules={filters}
                     onChange={notifyFilters}
                     texts={texts}
-                    classNames={classNames}
                   />)}
                 </div>)}
             </>),

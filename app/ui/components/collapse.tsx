@@ -1,4 +1,4 @@
-import { ChevronDown } from "./icons";
+import { ChevronDown } from "./icon-chevron-down";
 import * as React from "react";
 export interface CollapseRootProps extends Omit<React.ComponentProps<"div">, "className"> {
     className?: string;
