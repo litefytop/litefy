@@ -9,7 +9,15 @@ description: 基于 XMLHttpRequest 监控文件上传进度，支持中止与删
 
 ## 用法
 
-与 Upload 解耦的上传 hook，基于 `XMLHttpRequest`；实时示例见 [Upload](/zh/docs/component/upload) 文档。从 `@/ui` 导入 `Upload` 与 `useUploadMonitor`——`const upload = useUploadMonitor({ action: "/api/upload" })`，把 `upload.acceptFiles` 接到 Upload 的 `onFilesAccepted`、`upload.removeItem` 接到 `onFileRemove`，上传进度从 `upload.fileList` 读。
+与 Upload 解耦的上传 hook，基于 `XMLHttpRequest`；实时示例见 [Upload](/zh/docs/component/upload)。
+
+```tsx
+import { Upload, useUploadMonitor } from "@/ui";
+
+const upload = useUploadMonitor({ action: "/api/upload" });
+
+<Upload onFilesAccepted={upload.acceptFiles} onFileRemove={upload.removeItem} />;
+```
 
 ## API 参考
 
@@ -34,9 +42,11 @@ description: 基于 XMLHttpRequest 监控文件上传进度，支持中止与删
 | `removeItem`  | `(uid: string) => void`           | 中止对应请求并移除条目                              |
 | `clearAll`    | `() => void`                      | 中止全部请求并清空列表                              |
 
-每个 `UploadMonitorItem` 携带：
+每个 `UploadMonitorItem` 的字段：
 
-- `uid`：与 Upload 条目对应的唯一标识。
-- `file`：正在上传的文件。
-- `status`：`'pending' | 'uploading' | 'success' | 'error'`。
-- `progress`：`0`–`100`。
+| 字段 | 类型 | 描述 |
+| --- | --- | --- |
+| `uid` | `string` | 与 Upload 条目对应的唯一标识 |
+| `file` | `File` | 正在上传的文件 |
+| `status` | `"pending" \| "uploading" \| "success" \| "error"` | 上传状态 |
+| `progress` | `number` | 进度，`0`–`100` |

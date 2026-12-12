@@ -1,0 +1,60 @@
+---
+title: Bar
+description: Zero-dependency SVG bar / column chart on a category axis, with grouping, stacking and horizontal orientation; legend toggles series
+---
+
+Grouped columns over a category axis, with a legend that toggles series.
+
+## Installation
+
+<Installation name="bar" />
+
+## Usage
+
+<ComponentPreview name="bar-basic" />
+
+### Stacked
+
+`stacked` accumulates series per category, positives and negatives split around the zero axis; the hover readout lists each entry as category + swatch / series name / value, swatches matching the legend.
+
+<ComponentPreview name="bar-stacked" />
+
+### Horizontal
+
+`orientation="horizontal"` switches to bars, height growing with the category count.
+
+<ComponentPreview name="bar-horizontal" />
+
+## API Reference
+
+### Bar
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `categories` | `string[]` | Category labels, one per column group |
+| `series` | `BarSeries[]` | Series: `{ label, values, color? }`, `values` aligned to `categories` |
+| `orientation` | `"vertical" \| "horizontal"` | Columns or bars, defaults to `"vertical"` |
+| `stacked` | `boolean` | Accumulates series per category into one bar, defaults to false |
+| `height` | `number` | SVG viewport height (width fixed at 640, scales with the container), defaults to 240; horizontal mode grows with categories by default |
+| `valueFormatter` | `(value: number) => string` | Readout value formatting, defaults to `toLocaleString` |
+| `showLegend` | `boolean` | Whether to render the legend, defaults to true |
+| `ariaLabel` | `string` | Accessible chart name; omitted marks the svg `role="presentation"` |
+| `className` | `string` | Appended to the root class; defaults to `w-full min-w-0` |
+| `classNames` | `BarClassNames` | Slot overrides: `root` / `svg` / `grid` / `axis` / `label` / `bar` / `readout` / `readoutCategory` / `readoutItem` / `readoutSwatch` / `readoutValue` / `legend` |
+| `styles` | `BarStyles` | Inline styles matching `classNames` |
+
+## Keyboard Interactions
+
+| Key | Description |
+| --- | --- |
+| `Enter` / `Space` | On a legend item — toggles that series' visibility |
+
+Bars and readouts follow pointer hover only — there is no keyboard equivalent.
+
+## Data Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `[data-hovered]` | On bars of the hit category |
+| `[data-dimmed]` | On bars outside the hit category or series |
+| `[data-hidden]` | On a legend button — present while the series is toggled off |

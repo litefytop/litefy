@@ -2,19 +2,21 @@
 import type { SparklineProps } from "../components/sparkline";
 import { cn, mergeSlots } from "../utils/cn";
 
-
 const rootClasses = "h-12 w-32";
 
-const barClasses = "fill-current";
-const areaClasses = "fill-current [fill-opacity:0.15]";
-const lineClasses = "fill-none stroke-current stroke-2 line-cap line-join";
+const lineClasses =
+  "fill-none stroke-2 line-cap line-join data-[tone=up]:stroke-success-independent data-[tone=down]:stroke-destructive-independent";
+
+const areaClasses = "data-[tone=up]:fill-success data-[tone=down]:fill-destructive";
+
+const barClasses = "data-[tone=up]:fill-success data-[tone=down]:fill-destructive";
 
 export function Sparkline({ className, classNames, ...props }: SparklineProps) {
   return (
     <SparklineHeadless
       {...props}
       className={/* @__PURE__ */ cn(rootClasses, className)}
-      classNames={mergeSlots({ bar: barClasses, area: areaClasses, line: lineClasses }, classNames)}
+      classNames={mergeSlots({ line: lineClasses, area: areaClasses, bar: barClasses }, classNames)}
     />
   );
 }

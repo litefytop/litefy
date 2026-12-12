@@ -5,7 +5,7 @@
 ## 行为 / 状态
 
 - 导出 `Funnel`；`data: FunnelStage[]`（`{ label, value, color? }`）、`gap` 默认 4、`valueFormatter` 默认 `toLocaleString`、`showLegend` 默认 false、`ariaLabel`
-- 颜色：`stage.color` 优先，否则 `useChartPalette`（utils/use-chart-palette，`count = max(1, data.length)`、`defaultMode: "mono"`、`probeParentRef` 指向根）按 index 取模——单阶段返回 `--primary` 原值，多阶段为同色系阶梯（层是大色块，靠明度区分，见 use-chart-palette.md 第 3 / 5 条）
+- 颜色：`stage.color` 优先，否则 `useChartPalette`（utils/use-chart-palette，`count = max(1, data.length)`、`defaultMode: "mono"`、`probeParentRef` 指向根）按 index 取模——单阶段返回 `--chart` 原值，多阶段为同色系阶梯（层是大色块，靠明度区分，见 use-chart-palette.md 第 3 / 5 条）
 - 自身状态：`hover`（阶段索引）、`hidden`（阶段索引集）；hidden 阶段不绘制、不参与最大宽度计算
 - 布局：svg 视口宽 640、高取 `max(160, data.length × 56)`；漏斗区 x 40–340（最大宽 300），标签区自 360 起；每层高 = 绘图高 / 阶段数 − `gap`
 - 宽度：本层顶边 = 可见值 / 最大可见值 × 300（负值归零），底边取下一可见层的宽度，末层底边与顶边同宽；`FunnelStage` 值全部为 0 时梯形按 0 宽输出、只剩标签

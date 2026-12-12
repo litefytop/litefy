@@ -11,5 +11,5 @@ description: 写或改 content/docs/ 正文（组件与 utils 的 API 文档、�
 4. 用法节纪律：首个 demo 前一行概括（一句话单段落），utils 文档三节缺一不可——细则与门禁口径见蓝图第 1、4 条；门禁 `node scripts/check-doc-format.mjs` 挂 `types:check` 与 prebuild，违规当场修。
 5. 双语攒批：只改中文正本 `*.zh.mdx`，改完把 slug 移出 `content/docs/sync.json` 白名单；英文发版前一次性补齐；双语门禁 `node scripts/check-i18n-sync.mjs`，细则见 delivery 技能 `references/i18n-gate.md`。
 6. demo 不归本技能：demo 文件格式与维护链见 delivery 技能 `references/demo-format.md` 与 `references/ui-docs.md`；文档页只经 `<ComponentPreview>` / `<Installation>` 引用，不复写代码。
-7. 正文链接观感零手写（用户定 2026-12-11 三定）：mdx 里一律写普通 markdown 链接，静置无下划线、hover 下划线、行尾导航箭头与不内折行由 `typo-link` 的 typography 作用域自动承担——禁止手写图标组件、箭头字符或折行处理类串；站点件（`app/components/`）独立链接清单一律经业务组件 `DocLink` 装配（`site/widgets/doc-link.md`），观感同由 `typo-link` 承担，不得手写链接观感类串。
+7. 正文链接观感零手写（用户定 2026-12-11 三定，2026-12-12 二次收口）：mdx 里一律写普通 markdown 链接，静置无下划线、hover 下划线、行尾导航箭头与不内折行由 `typo-link` 的 typography 作用域自动承担——禁止手写图标组件、箭头字符或折行处理类串；站点件（`app/components/`）的导航链接清单一律经 `PageNav` 的 `text` 变体装配（`ui/components/page-nav.md`），不得自拼 `<a>` 或手写链接观感类串。
 8. 指南页（content/docs 根目录六篇）正文：域规则见 `.agents/blueprints/content/guide.md`，文风与双语纪律同本技能第 2、5 条。

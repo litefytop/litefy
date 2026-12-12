@@ -9,7 +9,15 @@ description: 颜色模式 hook，亮色 / 暗色 / 跟随系统持久化到 loca
 
 ## 用法
 
-全局主题状态：读写 localStorage 并应用，支持跟随系统。从 `@/ui` 导入 `useTheme`——`const { theme, toggleTheme } = useTheme()`，切换钮绑 `onClick={toggleTheme}`，文案按 `theme === "dark" ? "亮色" : "暗色"` 展示。
+全局颜色模式状态：读写 localStorage 并应用，支持跟随系统。
+
+```tsx
+import { useTheme } from "@/ui";
+
+const { theme, toggleTheme } = useTheme();
+
+<button onClick={toggleTheme}>{theme === "dark" ? "亮色" : "暗色"}</button>;
+```
 
 ## API 参考
 
@@ -23,6 +31,4 @@ description: 颜色模式 hook，亮色 / 暗色 / 跟随系统持久化到 loca
 | `setTheme`    | `(mode: ThemeMode) => void`         | 设置颜色模式，持久化并应用                            |
 | `toggleTheme` | `() => void`                        | 在亮色与暗色之间切换（system 时先解析系统实际模式）      |
 
-全部状态存放在 React 之外，多个组件调用 `useTheme` 共享同一个 store、一起重渲染，持久化在 `theme-storage` localStorage 键下。
-
-`theme` 为 `"system"` 时保留存储值，实际应用模式随 `prefers-color-scheme` 实时变化。
+状态存在 React 之外，多处调用共享同一 store，持久化在 `theme-storage`；`theme` 为 `"system"` 时随 `prefers-color-scheme` 实时变化。

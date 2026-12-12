@@ -1,6 +1,6 @@
 ---
 title: DataTable
-description: Data table with built-in column filtering, sorting and column visibility — the column filter opens a confirm-on-apply panel, and text columns filter through a multi-value combobox.
+description: Data table with sorting, column order and visibility — the header filter panel is a separate entry mounted at the filter slot
 ---
 
 ## Installation
@@ -9,100 +9,82 @@ description: Data table with built-in column filtering, sorting and column visib
 
 ## Usage
 
-Pass `data` and `columns`. `sortable` adds a sort button. Filtering is a separate entry — this is the panel-free shape:
+Pass `data` and `columns` to render; `sortable` on a column adds its sort button, and a filter panel is mounted separately.
 
 <ComponentPreview name="data-table-basic" />
 
-## The filter panel is optional
+### Self-assembled filter bar
 
-The table ships no filter UI. For header filtering, pass [DataTableFilterFull](/en/docs/component/data-table-filter) to `filter`:
-
-```tsx
-import { DataTable, DataTableFilterFull } from "@/ui/skins";
-
-<DataTable data={rows} columns={columns} filter={DataTableFilterFull} />;
-```
-
-That split is about payload: the panel drags a date range picker, a multi-value combobox and floating positioning, and pages that never filter should not download them. Without `filter`, `filterable: true` only records intent — no funnel, no `data-filterable` — while `filters` / `onFiltersChange` still work with a host-built condition bar.
-
-### Sorting
-
-Non-enumerable columns (no `options`) cycle `asc → desc → none` from either the title or the button; enumerable columns open a sort panel — ascending / descending shortcuts on top, then the enum values, dragged to land a custom order.
-
-`compare` takes over the comparison; by default the field string is compared with a numeric-aware `Intl.Collator`.
-
-### Column visibility
-
-The "View" button toggles columns; at least one stays visible. Rendering, width weights and the empty-state colSpan all count visible columns only.
-
-### Composed filter bar
-
-To skip the header filter, set `filterable: false` and compose your own bar (search input + fields + condition chips) in `toolbarExtra` — that is consumer composition, not a component feature; column visibility and the advanced filter are still reused.
+With `filterable: false` on columns, the condition bar is composed in `toolbarExtra`.
 
 <ComponentPreview name="data-table-filter-bar" />
 
 ## API Reference
 
-### High-level component
+### High-level Components
 
 #### DataTable
 
-The data table. Inherits every prop from [Table](/en/docs/component/table) (`caption` / `empty` / `loading` / `headExtra` / `rowKey` / `zebra` / `virtual` / `rowHeight` / `classNames` / `styles`), plus:
+A data table. Inherits every [Table](/en/docs/component/table) prop (`caption` / `empty` / `loading` / `headExtra` / `rowKey` / `zebra` / `virtual` / `rowHeight` / `classNames` / `styles`), plus:
 
 | Prop | Type | Description |
-| --- | --- | --- |
-| `sort` | `SortState<T>` | Sort state; omit for internal state, `null` means none |
-| `onSortChange` | `(sort: SortState<T>) => void` | Fires on every sort change, controlled or not |
-| `filters` | `FilterRule[]` | Filter rules; omit for internal state |
-| `defaultFilters` | `FilterRule[]` | Initial rules when uncontrolled, default `[]` |
-| `onFiltersChange` | `(rules: FilterRule[]) => void` | Fires on every rule change |
-| `remoteFilters` | `boolean` | Skips built-in filtering; rules are still reported, default `false` |
-| `filter` | `ComponentType<DataTableFilterProps<T>>` | Header filter panel slot; omit and no funnel appears (see [DataTableFilter](/en/docs/component/data-table-filter)) |
-| `visibleColumns` | `string[]` | Visible column keys; omit for internal state |
+| :--- | :--- | :--- |
+| `sort` | `SortState<T>` | Sort state; omitted uses internal state, `null` means no sorting |
+| `onSortChange` | `(sort: SortState<T>) => void` | Fires on sort change, controlled or not |
+| `filters` | `FilterRule[]` | Filter rules; omitted uses internal state |
+| `defaultFilters` | `FilterRule[]` | Initial rules when uncontrolled, defaults to `[]` |
+| `onFiltersChange` | `(rules: FilterRule[]) => void` | Fires on rule change, controlled or not |
+| `remoteFilters` | `boolean` | Turns off built-in filtering while rules still report; defaults to `false` |
+| `filter` | `ComponentType<DataTableFilterProps<T>>` | Header filter panel slot; without it no funnel appears (see [Filter panel](/en/docs/component/data-table-filter)) |
+| `columnOrder` | `string[]` | Order of all column keys, hidden ones included; omitted uses internal state |
+| `defaultColumnOrder` | `string[]` | Initial order when uncontrolled, defaults to `columns` order |
+| `onColumnOrderChange` | `(keys: string[]) => void` | Fires on column order change |
+| `visibleColumns` | `string[]` | Visible column keys; omitted uses internal state |
 | `defaultVisibleColumns` | `string[]` | Initial visible columns when uncontrolled, defaults to all |
-| `onVisibleColumnsChange` | `(keys: string[]) => void` | Fires when visible columns change |
-| `toolbar` | `boolean` | Whether the toolbar renders the columns button, default `true` |
-| `toolbarExtra` | `React.ReactNode` | Right-aligned toolbar content (FilterCombobox, a composed filter bar) |
-| `texts` | `Partial<TableTexts>` | Text overrides |
+| `onVisibleColumnsChange` | `(keys: string[]) => void` | Fires on visible column change |
+| `toolbar` | `boolean` | Whether to render the column visibility button, defaults to `true` |
+| `toolbarExtra` | `React.ReactNode` | Extra content at the toolbar's right end (FilterCombobox, a self-assembled filter bar) |
+| `texts` | `Partial<TableTexts>` | Copy overrides |
 
-`FilterRule` and `FilterOperator` follow `utils/filter-query`: `{ id, field, operator, value }` with `field` set to `column.key`; the column panel writes `is` (value array) or date `between` / `before` / `after`.
+`FilterRule` and `FilterOperator` follow `utils/filter-query`: `{ id, field, operator, value }` with `field` taken from `column.key`; the panel writes `is` (value array), numeric `gt` / `lt` (single value, two rules per column allowed) or date `between` / `before` / `after`.
 
 #### TableColumn&lt;T&gt;
 
-Column config; display fields match [Table](/en/docs/component/table). Data-operation fields:
+Column config whose display fields match [Table](/en/docs/component/table); data operation fields:
 
 | Field | Type | Description |
-| --- | --- | --- |
-| `sortable` | `boolean` | Renders the sort button; default `false` |
-| `compare` | `(a: T, b: T) => number` | Sort comparator; defaults to field-string comparison |
-| `filterable` | `boolean` | Allows a filter entry on this column; needs the `filter` panel slot to render, default `false` |
-| `filterType` | `"text" \| "enum" \| "number" \| "date"` | Filter shape; defaults to `enum` when `options` is non-empty, otherwise `text`; date columns must declare it |
-| `options` | `string[]` | Value dictionary (local: de-duplicated set, remote: enum dictionary); omitted, local values are derived from data, capped at 500 |
-| `filterFetcher` | `(params) => Promise<{ list, total }>` | Remote candidates for text columns, `params` is `{ keyword, page, size }`; omitted, `options` or data-derived values are used |
+| :--- | :--- | :--- |
+| `sortable` | `boolean` | Adds the sort button; defaults to `false` |
+| `compare` | `(a: T, b: T) => number` | Sort comparator; defaults to string comparison of the field |
+| `filterable` | `boolean` | Allows the column into the filter entry; needs the `filter` slot too, defaults to `false` |
+| `filterType` | `"text" \| "enum" \| "number" \| "date"` | Panel value form; defaults to `enum` when `options` is non-empty, `text` otherwise |
+| `options` | `string[]` | Value dictionary (deduplicated full set locally, enum dictionary remotely); omitted, the panel dedupes from data up to 500 entries |
+| `filterFetcher` | `(params) => Promise<{ list, total }>` | Remote candidates for a text column, `params` being `{ keyword, page, size }` |
 
 #### TableTexts
 
 | Key | Default | Description |
-| --- | --- | --- |
-| `filterColumnLabel` | `Filter` | Accessible name prefix for the filter button (followed by the column name) |
+| :--- | :--- | :--- |
+| `filterColumnLabel` | `Filter` | Accessible name prefix of the filter button (column name follows) |
 | `sortAscendingText` | `Sort ascending` | Ascending shortcut name |
 | `sortDescendingText` | `Sort descending` | Descending shortcut name |
 | `searchValuesText` | `Search values` | Value search placeholder and name |
-| `selectedValuesText` | `Selected` | Selected list heading for text columns (count follows) |
-| `clearSelectedText` | `Clear` | Clears all selected text values |
-| `removeValueText` | `Remove` | Prefix of a row's remove button label |
-| `sequenceHandleText` | `Drag to reorder` | Drag hint on custom-order rows |
-| `clearColumnText` | `Clear filter` | Clear-column-filter text (key kept) |
-| `columnsLabel` | `View` | Columns button label |
-| `sortTabText` / `filterTabText` | `Sort` / `Filter` | Reserved keys, unused in this version |
+| `sequenceHandleText` | `Drag to reorder` | Drag hint, shared by custom-order and column-order rows |
+| `columnsLabel` | `View` | Column visibility button label |
+| `sortTabText` / `filterTabText` | `Sort` / `Filter` | Reserved keys, no tab panel in this version |
 
-## Data attributes
+Panel-side copy (selected, clear, numeric conditions, date shortcuts) lives on the [Filter panel](/en/docs/component/data-table-filter) page.
+
+## Data Attributes
 
 | Attribute | Description |
-| --- | --- |
-| `[data-sortable]` | Header — the column is click-sortable (non-enumerable and `sortable`) |
-| `[data-sorted]` | Header — the column is the active sort |
-| `[data-filterable]` | Header — the column has a filter entry |
-| `[data-filtered]` | Header — the column already has filter rules |
-| `aria-sort` | Header — `ascending` / `descending`; not emitted for custom order |
-| `[data-label]` | Body cell — the column's string header, for narrow-screen layouts |
+| :--- | :--- |
+| `[data-sortable]` | Header — the column is click-to-sort (non-enum and `sortable`) |
+| `[data-sorted]` | Header — the column is sorted |
+| `[data-filterable]` | Header — the column has a filter entry (only when `filter` is passed) |
+| `[data-filtered]` | Header — the column has filter rules |
+| `aria-sort` | Header — `ascending` / `descending`, omitted for custom order |
+| `[data-drag-handle]` | Column-order / enum sequence row — the drag handle button |
+| `[data-dragging]` | Row — being dragged |
+| `[data-drop]` | Row — insertion side `before` / `after` |
+| `[data-label]` | Data cell — the column's string header, for narrow-screen self-built column labels |

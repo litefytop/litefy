@@ -1,5 +1,5 @@
-import { Scatter as ScatterHeadless } from "../components/scatter";
-import type { ScatterProps } from "../components/scatter";
+import { DivergingBar as DivergingBarHeadless } from "../components/diverging-bar";
+import type { DivergingBarProps } from "../components/diverging-bar";
 import { cn, mergeSlots } from "../utils/cn";
 import { chartLegendClasses, chartLegendPartClasses } from "./chart-legend";
 
@@ -13,20 +13,22 @@ const axisClasses = "stroke-border";
 
 const labelClasses = "fill-foreground text-xs control-label";
 
-const pointClasses = "transition-opacity duration-sm data-[dimmed=true]:opacity-35";
+const barClasses = "transition-opacity duration-sm data-[dimmed=true]:opacity-35";
+
+const hitClasses = "fill-transparent";
 
 const readoutClasses =
-  "mt-2 h-5 truncate text-xs leading-body control-label text-muted-foreground tabular-nums";
+  "mt-2 h-5 truncate text-xs leading-body control-label typo-secondary tabular-nums";
 
 const legendClasses = {
   root: chartLegendClasses,
   ...chartLegendPartClasses,
 };
 
-export function Scatter({ className, classNames, ...props }: ScatterProps) {
+export function DivergingBar({ className, classNames, ...props }: DivergingBarProps) {
   const { root: rootOverride, ...slots } = classNames ?? {};
   return (
-    <ScatterHeadless
+    <DivergingBarHeadless
       {...props}
       className={/* @__PURE__ */ cn(rootClasses, rootOverride, className)}
       classNames={{
@@ -36,7 +38,8 @@ export function Scatter({ className, classNames, ...props }: ScatterProps) {
             grid: gridClasses,
             axis: axisClasses,
             label: labelClasses,
-            point: pointClasses,
+            bar: barClasses,
+            hit: hitClasses,
             readout: readoutClasses,
           },
           slots,

@@ -1,6 +1,6 @@
 ---
 title: Table
-description: Display-only table on a shared rendering engine — column rendering, caption, empty and loading states, zebra stripes, virtual scrolling and collapsing cells.
+description: Display-only table on the shared render engine — column rendering, caption, empty and loading states, zebra, virtual scrolling and collapsing columns.
 ---
 
 ## Installation
@@ -9,37 +9,27 @@ description: Display-only table on a shared rendering engine — column renderin
 
 ## Usage
 
-`Table` is the display-only table — pass `data` and `columns`, and it renders columns, caption, empty and loading states, zebra stripes, virtual scrolling and collapsing cells.
+A display-only table with no sorting, header filtering, toolbar or selection column — use [DataTable](/en/docs/component/data-table) for those.
 
 <ComponentPreview name="table-basic" />
 
-It carries no data operations — no sort icons, no header clicks, no filter buttons, no toolbar or selection column. Reach for [DataTable](/en/docs/component/data-table) when you need sorting, header filtering or column visibility.
+> `caption` belongs to display-only tables: add one when the table is entirely non-interactive and must read on its own out of context, as its title and accessible name; interactive data tables do not pass it.
 
-### Table caption
+### Zebra
 
-`caption` is for display-only tables — a `Table` with no interaction at all that must be read standalone outside of context gets one, serving as the table's caption and accessible name; an interactive data table is built on top of it later and relies on the page heading and column names instead.
-
-### Zebra striping
-
-`zebra` shades odd rows by data order — the pattern stays correct through virtualization.
+`zebra` keeps stripes correct under virtual scrolling.
 
 <ComponentPreview name="table-zebra" />
 
 ### Virtual scrolling
 
-`virtual` renders only the visible window for large datasets; `rowHeight` must match the rendered row stride (defaults to `45`: the 44px control-height row plus the 1px divider).
-
-Rows must stay single-line — wrapped content changes the row height and desynchronizes the window.
-
-Scrolling happens inside the body — x-axis scrolling lives on the card container, the body scrolls y only and owns the scrollbar; the scrollbar look is defined globally by the loaded scheme and is always visible, components never touch it.
+`virtual` renders only the visible window; `rowHeight` must match the real row pitch (default `45`: a 44px row plus a 1px divider), and row content stays on one line — wrapping offsets the window.
 
 <ComponentPreview name="table-virtual" />
 
-### Cell text collapse
+### Collapsing cell text
 
-Columns with `collapse: true` collapse their cell content to a single ellipsized line with a native `title` tooltip (shown only while truncated); clicking fully expands the content and it does not collapse back.
-
-The first render never shifts layout; expanding changes the row height, which conflicts with the fixed-height constraint of `virtual` — do not enable it on expandable rows in virtual tables. Customize the collapsed cell via `classNames.cellCollapse`.
+A column with `collapse: true` truncates to one line with a native `title` (only when truncated); clicking expands fully and never re-collapses, which changes row height, so never combine it with `virtual`.
 
 <ComponentPreview name="table-collapse" />
 
@@ -47,41 +37,42 @@ The first render never shifts layout; expanding changes the row height, which co
 
 ### High-level Components
 
-Ready-to-use finished components.
-
 #### Table
 
-The display-only table.
+A display-only table.
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `data` | `T[]` | Row data **Required** |
-| `columns` | `TableColumn<T>[]` | Column config **Required** |
-| `caption` | `React.ReactNode` | Table caption, rendered as a standalone block above the card — no background, centered, label formatting; serves as the table's accessible name via `aria-labelledby`; overridable via `classNames.caption` |
-| `empty` | `React.ReactNode` | Rendered when the data is empty, defaults to `"No data"` |
-| `loading` | `boolean` | Switches the empty-state text to Loading, defaults to `false` |
-| `headExtra` | `React.ReactNode` | Extra node at the end of the header row; the consumer brings its own `<tr>` |
-| `rowKey` | `(row: T) => string` | Row identity key: feeds the row React key; defaults to index |
-| `zebra` | `boolean` | Shade odd rows by data order, defaults to `false` |
-| `virtual` | `boolean` | Render only the visible window of rows, defaults to `false` |
-| `rowHeight` | `number` | Row stride used by virtual scrolling; must match the rendered row height, defaults to `45` (44px control-height row + 1px divider) |
-| `className` | `string` | Custom class name, applied to the outer wrapper; defaults to `w-full min-w-0` |
-| `classNames` | `table` / `col` / `caption` / `frame` / `head` / `headRow` / `headCell` / `headLabel` / `body` / `row` / `cell` / `cellCollapse` / `empty` | Custom classes per part |
-| `styles` | `{ wrapper?, table? }` | Inline styles for the outer wrapper and both tables |
+| `data` | `T[]` | Row data — **required** |
+| `columns` | `TableColumn<T>[]` | Column config — **required** |
+| `caption` | `React.ReactNode` | Table caption rendered as a separate block above the card — no background, centered, label style; wired as the accessible name via `aria-labelledby`; overridable through `classNames.caption` |
+| `empty` | `React.ReactNode` | Rendered when data is empty, defaults to `"No data"` |
+| `loading` | `boolean` | Switches the empty copy to Loading, defaults to `false` |
+| `headExtra` | `React.ReactNode` | Extra node at the header row's end; the consumer supplies the `<tr>` |
+| `rowKey` | `(row: T) => string` | Row identity for React keys; defaults to the index |
+| `zebra` | `boolean` | Tints odd rows in data order, defaults to `false` |
+| `virtual` | `boolean` | Renders only the visible row window, defaults to `false` |
+| `rowHeight` | `number` | Row pitch for virtual scrolling; must match the real row height, defaults to `45` (44px control row + 1px divider) |
+| `className` | `string` | Class on the outer wrapper; defaults to `w-full min-w-0` |
+| `classNames` | `table` / `col` / `caption` / `frame` / `head` / `headContent` / `headRow` / `headCell` / `headLabel` / `body` / `row` / `cell` / `cellCollapse` / `empty` | Per-part classes |
+| `styles` | `{ wrapper?, table? }` | Inline styles for the wrapper and both tables |
 
 #### TableColumn&lt;T&gt;
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `key` | `keyof T & string` | Row field to display **Required** |
-| `header` | `React.ReactNode` | Header label; a string header also becomes the cell's `data-label`, defaults to `key` |
-| `render` | `(row: T) => React.ReactNode` | Custom cell renderer, defaults to raw value |
-| `align` | `"left" \| "right" \| "center"` | Cell alignment; the design spec keeps columns start-aligned (center is fine for control columns), defaults to `"left"` |
-| `span` | `number` | Width weight: the column's share of the container width = its own `span` ÷ the sum of visible data columns' `span` (the selection column is excluded — it is fixed at 44px); columns keep this proportion regardless of content or paging, but never below their header's natural width (headers never wrap), defaults to `1` |
-| `collapse` | `boolean` | Collapse cell content to a single ellipsized line with a native `title` tooltip (shown only while truncated); clicking fully expands it with no collapse-back; expanding changes row height — do not combine with `virtual`, defaults to `false` |
-| `className` | `string` | Custom classes applied to the column's header cell and body cells (your own layout, e.g. truncating long text) |
+| `key` | `keyof T & string` | Row field to display — **required** |
+| `header` | `React.ReactNode` | Header label; a string header also becomes the cell `data-label`, defaults to `key` |
+| `render` | `(row: T) => React.ReactNode` | Custom cell renderer, defaults to the raw value |
+| `align` | `"left" \| "right" \| "center"` | Cell alignment; keep design-standard columns start-aligned (control columns may center), defaults to `"left"` |
+| `span` | `number` | Weight for distributing leftover width: spare container width goes to columns by `span` ratio (a fixed 44px selection column takes no part), defaults to `1` |
+| `width` | `number` | Starting width in px; raised to the natural header width when below it, clamped to `maxWidth` when above |
+| `minWidth` | `number` | Column lower bound in px, the greater of this, the natural header width and 64px |
+| `maxWidth` | `number` | Column upper bound in px; once reached it takes no more spare width |
+| `collapse` | `boolean` | Truncates cell content to one line with a native `title` (only when truncated); clicking expands fully and never re-collapses; it changes row height — never combine with `virtual`, defaults to `false` |
+| `className` | `string` | Class added to that column's header and data cells (bring your own layout, such as long-text truncation) |
 
-The data-operation fields `sortable` / `compare` / `filterable` / `filterType` / `options` are consumed by [DataTable](/en/docs/component/data-table).
+Data operation fields `sortable` / `compare` / `filterable` / `filterType` / `options` are consumed by [DataTable](/en/docs/component/data-table).
 
 ---
 
@@ -89,25 +80,21 @@ The data-operation fields `sortable` / `compare` / `filterable` / `filterType` /
 
 | Part | Element | Emitted attributes | Description |
 | --- | --- | --- | --- |
-| `TableRoot` | `<div>` | - | Outer wrapper — horizontal scroll fallback for hand-assembled wide content |
+| `TableRoot` | `<div>` | - | Outer wrapper — horizontal scroll fallback when assembling wide content by hand |
 | `TableHead` | `<div>` | - | Header strip; never scrolls |
-| `TableBody` | `<div>` | - | Body scroller |
-| `TableBase` | `<table>` | - | The table element rendered by the header strip and by the body (built-in `table-layout: fixed`) |
+| `TableBody` | `<div>` | - | Body scroll container |
+| `TableBase` | `<table>` | - | The table element rendered by head and body alike (built-in `table-layout: fixed`) |
 
-All parts accept native element props plus `className`. Head and body are two separate tables sharing one `<colgroup>`, so column widths never depend on the row count and paging never shifts the layout; the default body height and every other visual are defined by the loaded scheme.
+Every part takes native element props and `className`; head and body share one px `<colgroup>` and table width, so keep them consistent when assembling by hand.
 
-Scroll contract: the card container is the only horizontal scroll container (it never scrolls y), the body scrolls y only and owns the scrollbar; head and body containers get a `min-width` of the summed visible column floors, so when the floors exceed the container head and body grow to the same width and the card container scrolls horizontally as the fallback.
+Scroll contract: the card container scrolls horizontally while the body scrolls y only and holds the scrollbar (styled by the scheme); column widths resolve from body content width, overflow falling back to the card container.
 
-Scrollbar styling is defined globally by the scheme and is always visible — components never set scrollbar styles.
-
-When hand-assembling, keep the `<colgroup>` identical to what `Table` emits.
-
-Headers never wrap: the floor of every column is its header's natural width (label plus icons and cell padding), measured by the component and shared by the head and body tables, so the two tables always agree; when the floors exceed the container the card container scrolls horizontally instead. Every column gets `width: max(header floor, calc(span * 100% / total span))`; with `selectable`, the selection column is fixed at `44px` and data columns split the remaining width.
+Header width is the column lower bound: the greatest of the natural header width, 64px and `minWidth`; header copy beyond it truncates with an ellipsis.
 
 ## Data Attributes
 
 | Attribute | Description |
 | --- | --- |
-| `[data-align]` | On header and body cells — `"left"`, `"center"` or `"right"`, matching the column's `align` |
-| `[data-label]` | On body cells — the column's string `header`, used as the cell's label |
-| `[data-zebra="odd"]` | On body rows — present on odd data rows when `zebra` |
+| `[data-align]` | Header and data cells — `"left"`, `"center"` or `"right"`, following the column `align` |
+| `[data-label]` | Data cells — the column's string `header`, as the cell label |
+| `[data-zebra="odd"]` | Data rows — present on odd rows when `zebra` |

@@ -1,6 +1,6 @@
 ---
 title: Drawer
-description: A slide-in panel component with multiple placement options
+description: Slide-in panel component with multiple placement options
 ---
 
 ## Installation
@@ -9,46 +9,40 @@ description: A slide-in panel component with multiple placement options
 
 ## Usage
 
-A drawer that slides in from the right by default; without `drag` there is no drag handle.
+A drawer sliding in from the right by default; without `drag` there is no drag handle.
 
-<ComponentPreview
-  name="drawer-basic"
-/>
+<ComponentPreview name="drawer-basic" />
 
 ### Resizable drawer
 
-Pass `drag` and a drag handle bar appears at the edge, letting you resize the drawer by dragging — the handle and resizing are built in, no extra wiring needed.
+With `drag` the edge grows a drag handle for resizing — the handle and resizing are built in, no extra wiring.
 
-<ComponentPreview
-  name="drawer-expandable"
-/>
+<ComponentPreview name="drawer-expandable" />
 
 ## API Reference
 
 ### High-level Components
 
-Ready-made components that work out of the box.
-
 #### Drawer
 
-A slide-in panel with focus management and keyboard navigation.
+Slide-in panel with focus management and keyboard navigation.
 
-| Prop              | Type                                                                                             | Description                                                                                                                                                         |
-| ----------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ref`             | `React.Ref<HTMLDivElement>`                                                                      | Forwarded to `DrawerWrapper` (the drawer panel body) for imperative needs such as drag-to-resize                                                                    |
-| `placement`       | `'left' \| 'right' \| 'top' \| 'bottom'`                                                         | Placement of the drawer, defaults to `"right"`                                                                                                                      |
-| `open`            | `boolean`                                                                                        | Controls whether the drawer is open                                                                                                                                 |
-| `onOpenChange`    | `(open: boolean) => void`                                                                        | Called when the drawer state changes **Required**                                                                                                                   |
-| `onBackdropClick` | `(e: React.MouseEvent<HTMLDialogElement>) => void`                                               | Clicking the backdrop closes the drawer by default; this callback is for extra side effects                                                                         |
-| `size`            | `'sm' \| 'md' \| 'lg'`                                                                           | Main-axis maximum size tiers: left/right drawers are 20, 24 and 32rem wide, and top/bottom drawers are 20, 24 and 32rem high, defaults to `"md"`; narrow viewports shrink with an 80vw cap, controlled and overridable through `classNames.wrapper` / `styles.wrapper` |
-| `onCancel`        | `(e: React.SyntheticEvent<HTMLDialogElement>) => void`                                           | Extra callback for when the dialog is canceled (Esc); the default close behavior always runs first                                                                  |
-| `drag`            | `boolean`                                                                                        | Built-in drag resizing: renders the drag handle bar, adjusts width / height derived from `placement`, clamped to an 80px minimum and shrunk by the viewport; omit it for a plain drawer. For custom drag semantics (edge-to-close, snap points, etc.), compose `DrawerDrag` + `useDrag` from the composable parts |
-| `className`       | `string`                                                                                         | Custom class name, applied to the native `<dialog>` shell; does not control the panel's main-axis size                                                              |
-| `style`           | `React.CSSProperties`                                                                            | Inline styles, applied to the native `<dialog>` shell; does not control the panel's main-axis size                                                                  |
-| `classNames`      | `{ stage?: string; wrapper?: string; drag?: string; content?: string }`                          | `wrapper` controls the sliding panel body and main-axis size, `drag` controls the handle, and `content` controls the inner scrolling content                        |
-| `styles`          | `{ stage?: React.CSSProperties; wrapper?: React.CSSProperties; drag?: React.CSSProperties; content?: React.CSSProperties }` | Inline styles for each inner element; override the main-axis size with `styles.wrapper.width` for left/right drawers or `styles.wrapper.height` for top/bottom drawers |
-| `children`        | `React.ReactNode`                                                                                | Drawer panel content                                                                                                                                                |
-| `...props`        | `React.ComponentProps<"div">`                                                                    | Remaining native div props pass through to `DrawerWrapper`; `style` applies to the dialog shell, so use `styles.wrapper` for panel body styles                      |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `ref` | `React.Ref<HTMLDivElement>` | Forwarded to `DrawerWrapper` (the panel body) for imperative use such as resizing |
+| `placement` | `'left' \| 'right' \| 'top' \| 'bottom'` | Side, defaults to `"right"` |
+| `open` | `boolean` | Controls open and closed |
+| `onOpenChange` | `(open: boolean) => void` | State callback. **Required** |
+| `onBackdropClick` | `(e: React.MouseEvent<HTMLDialogElement>) => void` | Backdrop clicks close by default; this callback adds side effects |
+| `size` | `'sm' \| 'md' \| 'lg'` | Max size on the main axis: side drawers 20, 24, 32rem wide, top / bottom 20, 24, 32rem tall, defaults to `"md"`; narrow viewports cap at 80vw, controlled via `classNames.wrapper` / `styles.wrapper` |
+| `onCancel` | `(e: React.SyntheticEvent<HTMLDialogElement>) => void` | Extra callback when the dialog is cancelled (Esc); the default close always runs first |
+| `drag` | `boolean` | Built-in resize: renders a drag handle and derives width / height from `placement`, clamped to 80px at the bottom and shrinking with the viewport; without it a plain drawer. For custom drag semantics (edge-close, snap points) compose `DrawerDrag` with `useDrag` |
+| `className` | `string` | Custom class on the native `<dialog>` shell; does not set the panel's main-axis size |
+| `style` | `React.CSSProperties` | Inline style on the dialog shell; does not set the main-axis size |
+| `classNames` | `{ stage?: string; wrapper?: string; drag?: string; content?: string }` | `wrapper` sets the sliding body and main-axis size, `drag` the handle, `content` the inner scroll area |
+| `styles` | `{ stage?: React.CSSProperties; wrapper?: React.CSSProperties; drag?: React.CSSProperties; content?: React.CSSProperties }` | Inline styles per part; use `styles.wrapper.width` for side drawers and `styles.wrapper.height` for top / bottom to override the main-axis size |
+| `children` | `React.ReactNode` | Panel content |
+| `...props` | `React.ComponentProps<"div">` | Remaining div props go to `DrawerWrapper`; `style` targets the dialog shell, so style the body with `styles.wrapper` |
 
 ---
 
@@ -58,54 +52,52 @@ A slide-in panel with focus management and keyboard navigation.
 
 The dialog element, rendered as a native `dialog` with no built-in styles or behavior.
 
-| Prop        | Type                             | Description                                             |
-| ----------- | -------------------------------- | ------------------------------------------------------- |
-| `className` | `string`                         | Custom class name, applied to the native dialog element |
-| `...props`  | `React.ComponentProps<"dialog">` | Supports all native dialog props (except `className`)   |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `className` | `string` | Custom class on the native dialog |
+| `...props` | `React.ComponentProps<"dialog">` | All native dialog props (except `className`) |
 
 #### DrawerWrapper
 
-The sliding panel body, carrying the `data-placement` / `data-size` state attributes.
+The sliding body, carrying `data-placement` / `data-size`; position, size clamping and the slide transition come from the scheme skin's `classNames.wrapper` utility strings.
 
-Positioning, size tiers and min/max clamping, plus the slide transition, all come from the loaded scheme skin's `classNames.wrapper` utility string.
-
-| Prop        | Type                                     | Description                                            |
-| ----------- | ---------------------------------------- | ------------------------------------------------------ |
-| `placement` | `'left' \| 'right' \| 'top' \| 'bottom'` | Placement of the drawer, rendered as `data-placement`  |
-| `size`      | `'sm' \| 'md' \| 'lg'`                   | Size tier, rendered as `data-size`, defaults to `"md"` |
-| `className` | `string`                                 | Custom class name                                      |
-| `...props`  | `React.ComponentProps<"div">`            | Supports all native div props (except `className`)     |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `placement` | `'left' \| 'right' \| 'top' \| 'bottom'` | Side, rendered as `data-placement` |
+| `size` | `'sm' \| 'md' \| 'lg'` | Size tier, rendered as `data-size`, defaults to `"md"` |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"div">` | All native div props (except `className`) |
 
 #### DrawerDrag
 
-The drag handle bar (a thin bar with a grip indicator); use it with `useDrag` for custom drag semantics when composing from parts. The finished Drawer renders the built-in handle when `drag` is passed.
+The drag handle bar (a thin strip with grip marks) for atomic setups with `useDrag`; the finished `Drawer` renders it when `drag` is set.
 
-| Prop          | Type                          | Description                                        |
-| ------------- | ----------------------------- | -------------------------------------------------- |
-| `className`   | `string`                      | Custom class name                                  |
-| `...props`    | `React.ComponentProps<"div">` | Supports all native div props (except `className`) |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"div">` | All native div props (except `className`) |
 
 #### DrawerContent
 
-The content panel container: a built-in scrolling column (`overflow-auto`) with no padding; spacing is managed by the content itself.
+The content container, a plain built-in scroll column (`overflow-auto`) with no padding — spacing is yours.
 
-| Prop          | Type                          | Description                                        |
-| ------------- | ----------------------------- | -------------------------------------------------- |
-| `className`   | `string`                      | Custom class name                                  |
-| `children`    | `React.ReactNode`             | Panel content                                      |
-| `...props`    | `React.ComponentProps<"div">` | Supports all native div props (except `className`) |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `className` | `string` | Custom class |
+| `children` | `React.ReactNode` | Panel content |
+| `...props` | `React.ComponentProps<"div">` | All native div props (except `className`) |
 
 ## Keyboard Interactions
 
-| Key                  | Description                                                                                      |
-| -------------------- | ------------------------------------------------------------------------------------------------ |
-| `Tab` / `Shift + Tab` | Moves focus within the drawer; while open, focus is trapped inside the drawer                    |
-| `Escape`             | Closes the drawer                                                                                |
+| Key | Description |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus inside; focus stays trapped while open |
+| `Escape` | Closes the drawer |
 
 ## Data Attributes
 
-| Attribute          | Description                                                                                                              |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| `[data-placement]` | On the drawer panel — `"left"`, `"right"`, `"top"` or `"bottom"`, matching the `placement` prop                          |
-| `[data-size]`      | On the drawer panel — `"sm"`, `"md"` or `"lg"`, matching the `size` prop                                                 |
-| `[data-static]`    | On the drawer panel — present while the drawer is not being dragged (at rest); absent during drag-to-resize, so duration tokens stop applying and size changes take effect immediately |
+| Attribute | Description |
+| :--- | :--- |
+| `[data-placement]` | On the panel — `"left"`, `"right"`, `"top"` or `"bottom"`, matching `placement` |
+| `[data-size]` | On the panel — `"sm"`, `"md"` or `"lg"`, matching `size` |
+| `[data-static]` | On the panel — present while not being dragged; absent during resize so the duration token drops and size changes apply instantly |

@@ -1,6 +1,6 @@
 ---
 title: use-motion-preference
-description: Merges the system's reduced-motion preference with the in-app setting and returns the effective value animation components should honor
+description: Merges the OS reduced-motion preference with the in-app setting and returns the effective value animations should obey
 ---
 
 ## Installation
@@ -9,22 +9,14 @@ description: Merges the system's reduced-motion preference with the in-app setti
 
 ## Usage
 
-Merges the system preference with the in-app setting and returns `reduced`, updating automatically on change.
+Merges the OS reduced-motion preference with the in-app setting and returns the effective value.
 
 ```tsx
 import { useMotionPreference } from "@/ui";
 
-function MotionSettings() {
-  const { mode, setMode } = useMotionPreference();
+const { mode, setMode } = useMotionPreference();
 
-  return (
-    <select value={mode} onChange={(e) => setMode(e.target.value as "system" | "reduce" | "full")}>
-      <option value="system">System</option>
-      <option value="reduce">Reduce motion</option>
-      <option value="full">Full motion</option>
-    </select>
-  );
-}
+<Segment value={mode} onChange={(value) => setMode(value as "system" | "reduce" | "full")} />;
 ```
 
 ## API Reference
@@ -33,17 +25,13 @@ function MotionSettings() {
 
 #### Returns
 
-| Member          | Type                                          | Description                                                                                                                                                     |
-| --------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `mode`          | `"system" \| "reduce" \| "full"`              | The in-app choice, default `"system"`                                                                                                                            |
-| `systemReduced` | `boolean`                                     | Whether the browser reports `prefers-reduced-motion: reduce`, i.e. the value of [useReducedMotion](/en/docs/utils/use-reduced-motion)                             |
-| `reduced`       | `boolean`                                     | The merged result: always `true` for `"reduce"`, always `false` for `"full"`, and equal to `systemReduced` for `"system"`. The Banner and `useSpin` read this value |
-| `setMode`       | `(mode: "system" \| "reduce" \| "full") => void` | Sets the in-app mode and persists it; after writing, the root element carries `data-motion="system \| reduce \| full"`                                           |
+| Member | Type | Description |
+| :--- | :--- | :--- |
+| `mode` | `"system" \| "reduce" \| "full"` | In-app choice, defaults to `"system"` |
+| `systemReduced` | `boolean` | Whether the browser reports `prefers-reduced-motion: reduce`, i.e. the value of [useReducedMotion](/en/docs/utils/use-reduced-motion) |
+| `reduced` | `boolean` | Merged result: `"reduce"` is always `true`, `"full"` always `false`, `"system"` equals `systemReduced`. Banner and `useSpin` read this |
+| `setMode` | `(mode: "system" \| "reduce" \| "full") => void` | Sets and persists the in-app mode; the root element then carries `data-motion="system \| reduce \| full"` |
 
-State lives outside React, so multiple components calling `useMotionPreference` share the same store.
+State lives outside React, so every caller shares one store, persisted under `motion-preference-storage`.
 
-It persists under the `motion-preference-storage` localStorage key, affecting only this site and never the operating system.
-
-On the server and during the first hydration it returns `"system"` with `systemReduced = true`, pausing conservatively; after mount it reads the stored value and the browser's actual preference.
-
-Skin CSS uses `data-motion` to tell the in-app `"reduce"` and `"full"` modes apart, and the system media rules exclude `data-motion="full"`.
+SSR and first hydration return `"system"` with `systemReduced = true`; skin CSS keys off the root `data-motion`.

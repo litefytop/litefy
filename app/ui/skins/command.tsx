@@ -3,7 +3,7 @@ import type { CommandProps } from "../components/command";
 import { cn, mergeSlots, resolveSlotClassName, type SlotState } from "../utils/cn";
 import { buttonSquareFieldClasses, buttonVariants } from "./button";
 import { dialogPartClasses } from "./dialog";
-import { listBoxClasses, listBoxOptionHoverClasses } from "./listbox";
+import { listBoxClasses, listBoxOptionActiveClasses } from "./listbox";
 import { hintFooterClasses, hintKeyClasses, hintRowClasses } from "./hint";
 
 
@@ -41,7 +41,7 @@ const itemLayoutClasses =
 const itemClasses = /* @__PURE__ */ cn(
   itemLayoutClasses,
   "cursor-pointer text-foreground",
-  listBoxOptionHoverClasses,
+  listBoxOptionActiveClasses,
 );
 
 const itemDisabledClasses = /* @__PURE__ */ cn(

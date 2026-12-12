@@ -2,7 +2,7 @@
 import * as React from "react";
 import { X } from "./icon-x";
 import { ButtonRoot } from "./button";
-import { ListBox } from "./listbox";
+import { ListBox, useListBoxNavigation } from "./listbox";
 import { useRemotePagination } from "../utils/use-remote-pagination";
 
 /* 内嵌式多值组合框（用户定 2026-12-10）：输入检索候选、选中落到下方「已选」列表。
@@ -150,32 +150,28 @@ export function MultiCombobox({
             .slice(0, fetcher ? source.length : pageSize);
     }, [fetcher, remote.data, options, keyword, values, pageSize]);
 
+    /* 键盘与 ListBox 同一内核（用户定 2026-12-12）：↑↓ 环绕、Enter 选高亮项都由 useListBoxNavigation 自答，
+       这里只补输入框特有的两件事——空输入 Backspace 删末尾已选、无高亮时 Enter 落自由值。 */
+    const navigation = useListBoxNavigation<string>({
+        items: candidates,
+        highlightIndex: highlight,
+        onHighlightChange: setHighlight,
+        onSelect: (item) => add(item),
+    });
+
     const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
         if (event.key === "Backspace" && keyword === "" && values.length > 0) {
             event.preventDefault();
             remove(values.at(-1) ?? "");
             return;
         }
-        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-            if (candidates.length === 0)
-                return;
+        if (event.key === "Enter" && highlight === null) {
             event.preventDefault();
-            setHighlight((prev) => {
-                if (prev === null)
-                    return event.key === "ArrowDown" ? 0 : candidates.length - 1;
-                const next = event.key === "ArrowDown" ? prev + 1 : prev - 1;
-                return Math.min(Math.max(next, 0), candidates.length - 1);
-            });
+            if (keyword.trim() !== "")
+                add(keyword);
             return;
         }
-        if (event.key === "Enter") {
-            event.preventDefault();
-            const highlighted = highlight === null ? undefined : candidates[highlight];
-            if (highlighted !== undefined)
-                add(highlighted);
-            else if (keyword.trim() !== "")
-                add(keyword);
-        }
+        navigation.handleKeyDown(event);
     };
 
     return (<div className={className ? `${classNames?.root ?? ""} ${className}` : classNames?.root} style={styles?.root}>

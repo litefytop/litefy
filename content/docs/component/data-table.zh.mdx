@@ -1,6 +1,6 @@
 ---
 title: DataTable 数据表格
-description: 带排序与列显隐的数据表格——列头筛选面板是独立条目，按需挂到 filter 组件位。
+description: 带排序、列顺序与列显隐的数据表格——列头筛选面板是独立条目，按需挂到 filter 组件位。
 ---
 
 ## 安装
@@ -9,29 +9,13 @@ description: 带排序与列显隐的数据表格——列头筛选面板是独�
 
 ## 用法
 
-传 `data` 与 `columns` 渲染。列上 `sortable` 出排序钮；筛选要另外挂面板——这就是"不用筛选面板"的形态：
+传 `data` 与 `columns` 渲染；列上 `sortable` 出排序钮，筛选面板按需另挂。
 
 <ComponentPreview name="data-table-basic" />
 
-## 筛选面板是可选的
-
-表格本身不含筛选 UI。要做列头筛选，从 `@/ui/skins` 导入 [DataTableFilterFull](/zh/docs/component/data-table-filter)，作为 `filter` 传给 `DataTable`：`<DataTable data={rows} columns={columns} filter={DataTableFilterFull} />`。
-
-> 这样分层的理由是体积：筛选面板拖着日期区间选择器、多值检索组合框与浮层定位，不用面板的页面没必要下载这些。不传 `filter` 时列上 `filterable: true` 只登记意图，不渲染漏斗、表头也不发 `data-filterable`；`filters` / `onFiltersChange` 照旧可用，条件条由宿主自己拼。
-
-### 排序
-
-非枚举列（无 `options`）循环 `升 → 降 → 无`，点标题或点钮同链；枚举列开排序面板——正序 / 倒序两枚快捷钮，下方枚举值逐行拖动即落自定义顺序。
-
-`compare` 可接管排序比较，缺省按字段字符串的 `Intl.Collator`（数字感知）比较。
-
-### 列显隐
-
-工具栏「View」逐列勾选显示与否，至少保留一列；渲染、列宽权重与空态列数都只按可见列算。
-
 ### 自组装筛选条
 
-不想用列头筛选时，把列设成 `filterable: false`，在 `toolbarExtra` 里自己拼条件条（搜索输入 + 字段 + 条件 chip）——这是消费方组合，不是组件内置能力。
+列设 `filterable: false`，条件条在 `toolbarExtra` 里自拼。
 
 <ComponentPreview name="data-table-filter-bar" />
 
@@ -52,6 +36,9 @@ description: 带排序与列显隐的数据表格——列头筛选面板是独�
 | `onFiltersChange` | `(rules: FilterRule[]) => void` | 规则变化回调，受控 / 非受控都触发 |
 | `remoteFilters` | `boolean` | 关掉内置过滤执行，规则仍回调；默认 `false` |
 | `filter` | `ComponentType<DataTableFilterProps<T>>` | 列头筛选面板组件位；不传则不出漏斗（见[筛选面板](/zh/docs/component/data-table-filter)） |
+| `columnOrder` | `string[]` | 全部列 key 的排列（含隐藏列）；不传走内部态 |
+| `defaultColumnOrder` | `string[]` | 非受控初始顺序，默认按 `columns` 原序 |
+| `onColumnOrderChange` | `(keys: string[]) => void` | 列顺序变化回调 |
 | `visibleColumns` | `string[]` | 可见列 key；不传走内部态 |
 | `defaultVisibleColumns` | `string[]` | 非受控初始可见列，默认全部 |
 | `onVisibleColumnsChange` | `(keys: string[]) => void` | 可见列变化回调 |
@@ -82,7 +69,7 @@ description: 带排序与列显隐的数据表格——列头筛选面板是独�
 | `sortAscendingText` | `Sort ascending` | 升序快捷钮名称 |
 | `sortDescendingText` | `Sort descending` | 降序快捷钮名称 |
 | `searchValuesText` | `Search values` | 值搜索框占位与名称 |
-| `sequenceHandleText` | `Drag to reorder` | 自定义顺序行的拖动提示 |
+| `sequenceHandleText` | `Drag to reorder` | 拖动提示（自定义顺序行 / 列顺序行共用） |
 | `columnsLabel` | `View` | 列显隐钮文案 |
 | `sortTabText` / `filterTabText` | `Sort` / `Filter` | 保留键位，本版无 tab 面板 |
 
@@ -97,4 +84,7 @@ description: 带排序与列显隐的数据表格——列头筛选面板是独�
 | `[data-filterable]` | 表头——该列有筛选入口（仅传了 `filter` 时） |
 | `[data-filtered]` | 表头——该列已有筛选规则 |
 | `aria-sort` | 表头——`ascending` / `descending`，自定义顺序时不发 |
+| `[data-drag-handle]` | 列顺序 / 枚举序列行——拖柄按钮 |
+| `[data-dragging]` | 行——正在被拖动 |
+| `[data-drop]` | 行——插入位 `before` / `after` |
 | `[data-label]` | 数据格——列的字符串表头，窄屏自建列名用 |

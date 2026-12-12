@@ -35,10 +35,12 @@ export interface PopoverContentProps extends Omit<React.ComponentProps<"div">, "
     };
     placement?: FloatingPlacement;
     autofocus?: boolean;
+    /** 关闭时若焦点困在面板内（或已掉到 body）就还给打开前的元素；缺省与 `autofocus` 同值 */
+    restoreFocus?: boolean;
     className?: string;
     style?: React.CSSProperties;
 }
-export function PopoverContent({ open, onOpenChange, alignX = "center", anchorName, anchorPoint, placement, autofocus = true, className, style, onKeyDown: onKeyDownProp, children, ref, ...props }: PopoverContentProps) {
+export function PopoverContent({ open, onOpenChange, alignX = "center", anchorName, anchorPoint, placement, autofocus = true, restoreFocus = autofocus, className, style, onKeyDown: onKeyDownProp, children, ref, ...props }: PopoverContentProps) {
     const panelRef = React.useRef<HTMLDivElement>(null);
     const handleOpenChange = React.useCallback((next: boolean) => {
         onOpenChange?.(next);
@@ -47,7 +49,7 @@ export function PopoverContent({ open, onOpenChange, alignX = "center", anchorNa
         open,
         panelRef,
         onOpenChange: handleOpenChange,
-        restoreFocus: autofocus,
+        restoreFocus,
         focusOnOpen: autofocus,
     });
     const merged = { ...alignXMap[alignX], ...placement };

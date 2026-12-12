@@ -27,7 +27,7 @@ colors:
   warning-foreground: 'oklch(42.1% 0.095 57.708)'
   warning: 'oklch(90.5% 0.182 98.111)'
   warning-hover: 'oklch(94.5% 0.129 101.54)'
-  dark-background: 'oklch(21.5% 0.04 243)'
+  dark-background: 'oklch(28% 0.04 243)'
   dark-foreground: 'oklch(96% 0.012 236)'
   dark-muted: 'oklch(16.5% 0.03 243)'
   dark-muted-foreground: 'oklch(90.1% 0.058 230.902)'

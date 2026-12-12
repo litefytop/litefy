@@ -6,6 +6,7 @@ import {
   type Oklch,
 } from "./color";
 import {
+  FACTORY_CHART,
   FACTORY_FONT_MONO,
   FACTORY_FONT_SANS,
   FACTORY_RADIUS_BASE,
@@ -35,6 +36,9 @@ export interface CustomStyleSnapshot {
   /* 日档必填；夜档缺省 = `DARK_SHELF` 默认夜档（不做派生，用户定 2026-12-10），
      夜档选过色才落盘。 */
   colors: { light: StyleShelf; dark?: StyleShelf };
+  /* 图表锚定色按档（夜档缺省回退日档）：图表是数据色，只允许彩色，故单独成槽、
+     不进 `colors` 四组；缺省答出厂锚（用户定 2026-12-12）。 */
+  chart?: { light: string; dark?: string };
   /* `--radius-md` as a px literal, e.g. "12px". */
   radius: { base: string };
   /* 阴影色是六套系列（含 halo / glow）在同一档内共用的唯一色源；按档各取一色
@@ -67,6 +71,11 @@ export const DEFAULT_DARK_SHADOW_INK = FACTORY_SHADOW_INK_DARK;
    （用户定 2026-12-10）。 */
 export const DARK_SHELF: StyleShelf = { ...FACTORY_SHELF_DARK };
 
+/* 图表锚定色：图表是数据色，不随品牌换色——品牌可以无彩（出厂就是近黑），
+   图表系列不能落到无彩，所以锚定色独立成槽，每案 :root 规定一枚彩色。
+   自定义车道可在编辑器里按档改它，缺省答出厂锚。 */
+export const CHART_ANCHOR = FACTORY_CHART;
+
 /* 出厂快照 = 编辑器初始值。单一权威律（用户定 2026-12-11）：令牌只写在
    minimal 静态出厂脸 app/ui/schemes/minimal/index.css，本快照及其引用的
    夜档 / 墨色 / 圆角 / 字体全部由 scripts/sync-factory-snapshot.mjs 从该
@@ -80,6 +89,7 @@ export const FACTORY_SNAPSHOT: CustomStyleSnapshot = {
   },
   radius: { base: FACTORY_RADIUS_BASE },
   shadow: { series: FACTORY_SHADOW_SERIES, color: FACTORY_SHADOW_INK_LIGHT, darkColor: FACTORY_SHADOW_INK_DARK },
+  chart: { light: CHART_ANCHOR, dark: CHART_ANCHOR },
   fonts: {
     sans: FACTORY_FONT_SANS,
     mono: FACTORY_FONT_MONO,
@@ -120,6 +130,16 @@ export function isCustomStyleSnapshot(value: unknown): value is CustomStyleSnaps
   ) {
     return false;
   }
+  /* `chart` 是后加的槽：缺省合法（读侧补出厂锚）；给出时两档都必须合法。 */
+  const chart = s.chart as Record<string, unknown> | undefined;
+  if (chart !== undefined) {
+    if (!chart || typeof chart !== "object") return false;
+    for (const key of ["light", "dark"] as const) {
+      const slot = chart[key];
+      if (slot === undefined && key === "dark") continue;
+      if (typeof slot !== "string" || !parseOklch(slot)) return false;
+    }
+  }
   return typeof fonts.sans === "string" && typeof fonts.mono === "string";
 }
 
@@ -154,6 +174,11 @@ export function readSnapshot(): CustomStyleSnapshot | null {
         series: shadow.series,
         color: shadow.color ?? DEFAULT_SHADOW_INK,
         darkColor: shadow.darkColor ?? shadow.color ?? DEFAULT_SHADOW_INK,
+      },
+      /* 图表锚只补缺省：老快照没有该槽 → 日档答出厂锚、夜档跟随日档。 */
+      chart: {
+        light: snapshot.chart?.light ?? CHART_ANCHOR,
+        dark: snapshot.chart?.dark ?? snapshot.chart?.light ?? CHART_ANCHOR,
       },
     };
   } catch {
@@ -341,6 +366,12 @@ export function derive(snapshot: CustomStyleSnapshot, mode: ThemeMode): Record<s
     "--muted-foreground": pickForeground(colors.muted),
     "--accent-foreground": pickForeground(colors.accent),
     "--primary-hover": hoverOf(colors.primary, mode),
+    /* 图表锚定色按档取：夜档读 chart.dark（缺省回退日档），日档读 chart.light，
+       整体缺省答出厂锚；不参与品牌派生（品牌可以无彩，图表不许）。 */
+    "--chart":
+      (mode === "dark"
+        ? (snapshot.chart?.dark ?? snapshot.chart?.light)
+        : snapshot.chart?.light) ?? CHART_ANCHOR,
     "--radius-xs": `${Math.max(0, md - 8)}px`,
     "--radius-sm": `${Math.max(0, md - 4)}px`,
     "--radius-md": `${md}px`,

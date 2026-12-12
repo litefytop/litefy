@@ -17,7 +17,7 @@ description: 支持受控、非受控和 options 驱动模式的单选分段控�
 
 ### 变体
 
-`variant` 切换整体外观——缺省 `bordered` 描边壳（未选中为文字钮、选中转主题色块，外观与动效面板同款），`borderless` 无壳无边框、选中填主题色块。
+`variant` 默认 `bordered` 描边壳；`borderless` 去壳。
 
 <ComponentPreview
   name="segment-variants"
@@ -25,7 +25,7 @@ description: 支持受控、非受控和 options 驱动模式的单选分段控�
 
 ### 禁用
 
-组级与每个选项的 `disabled` 独立配置，按“任一为真”原生禁用按钮；禁用类串为 `text-disabled-foreground` 与 `cursor-not-allowed`。
+组级与选项级 `disabled` 任一为真即原生禁用按钮。
 
 <ComponentPreview name="segment-disabled" />
 
@@ -47,8 +47,6 @@ description: 支持受控、非受控和 options 驱动模式的单选分段控�
 | `disabled`       | `boolean`                     | 禁用所有选项，默认 `false`                                         |
 | `className`      | `string`                      | 自定义类名，应用于容器                                               |
 | `itemClassName`  | `string`                      | 自定义类名，应用于每个分段按钮                                           |
-
-键盘：带 roving tabindex 的单选组 —— 方向键移动并选中下一个 / 上一个可用选项，`Home` / `End` 跳到首尾，`Enter` / `Space` 激活。
 
 ### SegmentOptionConfig
 

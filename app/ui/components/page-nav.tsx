@@ -4,6 +4,8 @@ import * as React from "react";
 import { ArrowLeft } from "./icon-arrow-left";
 import { ArrowRight } from "./icon-arrow-right";
 
+export type PageNavVariant = "button" | "text";
+
 export interface PageNavItem {
   label: React.ReactNode;
   href: string;
@@ -11,8 +13,13 @@ export interface PageNavItem {
 }
 
 export interface PageNavProps extends Omit<React.ComponentProps<"nav">, "className" | "children"> {
+  /* 形态：button 页尾按钮（缺省），text 页内文字链接 */
+  variant?: PageNavVariant;
+  /* 按钮型：两侧相邻页，缺一侧不渲染该侧 */
   previous?: PageNavItem;
   next?: PageNavItem;
+  /* 文字型：顺序链接清单，空清单整块不渲染 */
+  items?: PageNavItem[];
   onNavigate?: (href: string, event: React.MouseEvent<HTMLAnchorElement>) => void;
   previousIcon?: React.ReactNode;
   nextIcon?: React.ReactNode;
@@ -24,16 +31,21 @@ export interface PageNavProps extends Omit<React.ComponentProps<"nav">, "classNa
     label?: string;
     previousIcon?: string;
     nextIcon?: string;
+    /* 文字型的链接锚点 */
+    link?: string;
   };
   styles?: {
     previous?: React.CSSProperties;
     next?: React.CSSProperties;
+    link?: React.CSSProperties;
   };
 }
 
 export function PageNav({
+  variant = "button",
   previous,
   next,
+  items,
   onNavigate,
   previousIcon,
   nextIcon,
@@ -50,6 +62,26 @@ export function PageNav({
     event.preventDefault();
     onNavigate(item.href, event);
   };
+
+  if (variant === "text") {
+    if (!items || items.length === 0) return null;
+    return (
+      <nav {...props} className={className} style={style}>
+        {items.map((item) => (
+          <a
+            key={item.href}
+            href={item.href}
+            aria-label={item.ariaLabel}
+            className={classNames?.link}
+            style={styles?.link}
+            onClick={navigateTo(item)}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    );
+  }
 
   return (
     <nav {...props} className={className} style={style}>

@@ -1,6 +1,6 @@
 ---
 title: use-floating-panel
-description: Native popover lifecycle for anchored panels — show/hide sync, outside-press close with anchor exclusion, and focus save/restore; the source of truth for the `data-float-*` positioning contract
+description: Native popover lifecycle for anchored panels — show/hide sync, outside-press close excluding the anchor, focus save and restore; the source of truth for the data-float-* contract
 ---
 
 ## Installation
@@ -9,23 +9,18 @@ description: Native popover lifecycle for anchored panels — show/hide sync, ou
 
 ## Usage
 
-Native popover lifecycle for anchored panels: sync the panel's visibility with `open`, close on outside press while excluding the anchor, and save/restore focus around open and close.
+Native popover lifecycle for an anchored panel: syncs visibility, closes on outside press (anchor excluded) and saves / restores focus across the toggle.
 
 ```tsx
 import { useFloatingPanel } from "@/ui";
 
-function Popover({ open, onOpenChange }) {
-  const panelRef = useRef<HTMLDivElement>(null);
-  const anchorRef = useRef<HTMLButtonElement>(null);
-  useFloatingPanel({ open, panelRef, anchorRef, onOpenChange });
+const panelRef = useRef<HTMLDivElement>(null);
+const anchorRef = useRef<HTMLButtonElement>(null);
 
-  return (
-    <>
-      <button ref={anchorRef} data-anchor-name="trigger">Trigger</button>
-      <div ref={panelRef} popover="manual" data-float-anchor="trigger" />
-    </>
-  );
-}
+useFloatingPanel({ open, panelRef, anchorRef, onOpenChange });
+
+<button ref={anchorRef} data-anchor-name="trigger" />;
+<div ref={panelRef} popover="manual" data-float-anchor="trigger" />;
 ```
 
 ## API Reference
@@ -34,42 +29,28 @@ function Popover({ open, onOpenChange }) {
 
 #### Options
 
-| Prop           | Type                                    | Description                                                                                      |
-| :------------- | :-------------------------------------- | :----------------------------------------------------------------------------------------------- |
-| `open`         | `boolean`                               | Whether the panel should be shown                                                                 |
-| `panelRef`     | `React.RefObject<HTMLElement \| null>`  | Ref to the panel element (the `popover="manual"` element)                                          |
-| `onOpenChange` | `(open: boolean) => void`               | Called with `false` when an outside press requests a close                                         |
-| `anchorRef`    | `React.RefObject<HTMLElement \| null>`  | Presses inside this element do not count as outside (e.g. the trigger)                             |
-| `restoreFocus` | `boolean`                               | On close, if focus was lost, restore it to the element focused before open, defaults to `false`    |
-| `focusOnOpen`  | `boolean`                               | On open, move focus into the panel's first focusable element (or the panel), defaults to `false`   |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `open` | `boolean` | Whether the panel should show |
+| `panelRef` | `React.RefObject<HTMLElement \| null>` | Ref to the panel element (the `popover="manual"` element) |
+| `onOpenChange` | `(open: boolean) => void` | Called with `false` when an outside press asks to close |
+| `anchorRef` | `React.RefObject<HTMLElement \| null>` | Presses inside this element do not count as outside (the trigger) |
+| `restoreFocus` | `boolean` | On close, restore focus to the previously focused element if focus was lost, defaults to `false` |
+| `focusOnOpen` | `boolean` | On open, move focus to the panel's first focusable element (or the panel), defaults to `false` |
 
-### Float positioning (`data-float-*`)
+### Floating position (`data-float-*`)
 
-`positionFloatingPanel` (publicly exported; `useFloatingPanel` calls it through `showFloatingPanel` on open) positions the panel by reading only the attributes on the panel itself.
+`positionFloatingPanel` reads only the panel's own attributes: the anchor is the element whose `data-anchor-name` equals `data-float-anchor`.
 
-The anchor is the element whose `data-anchor-name` equals the panel's `data-float-anchor` — matched by two attributes in the DOM, no prop, no context, no registry.
+Order: element anchoring flips to the side that fits first, the cross axis follows `align` then clamps into the viewport; point anchoring pins `bottom` / `start`, flips on overflow and does not match width; finally it writes `position: fixed` and rounded `left` / `top`.
 
-Component pages list only the values they each emit; this section is the source of truth for the mechanism.
+`useFloatingPosition` repositions on `scroll` / `resize` (coalesced via `requestAnimationFrame`) and stays idle while closed.
 
 | Attribute | Description |
-| :-------- | :-------- |
-| `data-float-anchor` | The anchor element's `data-anchor-name`; absent, or no element carries that name → the panel is never positioned |
-| `data-float-x` + `data-float-y` | Both present → point anchor: a zero-size rect at that viewport point, taking precedence over `data-float-anchor` |
-| `data-float-gap` | Pixels between the anchor edge and the panel edge, defaults to `4` |
-| `data-float-side` | `top` / `bottom` / `left` / `right`, defaults to `bottom`; any other value falls back to `bottom` |
-| `data-float-align` | `start` / `center` / `end` on the cross axis, defaults to `center`; any other value falls back to `center` |
-| `data-float-match-width` | `"true"` → the anchor's width is written to the panel's inline `width` |
-
-Placement runs in the order below and writes only the panel's own inline style:
-
-1. Element anchor: when the requested side does not fit and the opposite side does, flip to the opposite; when neither fits, the request stands.
-2. Element anchor: place the cross axis by `align` first, then clamp that coordinate into the viewport, so an over-long panel keeps its start edge on screen.
-3. Point anchor: the panel docks at `bottom` / `start` off the point, flips to the other side of the point on overflow, and never matches width.
-4. Writes `position: fixed` and the rounded `left` / `top`.
-5. `showFloatingPanel` parks the panel at `-9999px` first and positions it after calling `showPopover()`, so the panel never paints a frame in the wrong place.
-
-`useFloatingPosition(panelRef, watch)` repositions when the panel `toggle`s to open.
-
-It then follows `scroll` and `resize` — both event types are coalesced through `requestAnimationFrame` before repositioning; nothing runs while the panel is closed.
-
-`watch` carries the panel's own placement values — change them and an open panel is repositioned. The outside-press close reads the same pair of attributes: a press inside the element named by the panel's `data-float-anchor` is not an outside press.
+| :--- | :--- |
+| `data-float-anchor` | The anchor's `data-anchor-name`; missing, or no element carries the name → the panel never positions |
+| `data-float-x` + `data-float-y` | Both present → point anchoring: a zero-size rect in the viewport, outranks `data-float-anchor` |
+| `data-float-gap` | Pixels from the anchor edge to the panel edge, defaults to `4` |
+| `data-float-side` | `top` / `bottom` / `left` / `right`, defaults to `bottom`; other values fall back to `bottom` |
+| `data-float-align` | `start` / `center` / `end` on the cross axis, defaults to `center`; other values fall back to `center` |
+| `data-float-match-width` | `"true"` → writes the anchor width into the panel's inline `width` |

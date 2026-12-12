@@ -1,6 +1,6 @@
 ---
 title: Tabs
-description: An options-driven tabs component with multiple variants and orientation support
+description: Options-driven tabs with several variants and orientations
 ---
 
 ## Installation
@@ -9,39 +9,37 @@ description: An options-driven tabs component with multiple variants and orienta
 
 ## Usage
 
-Uncontrolled tabs driven by `options` (`value` / `label` / `content`).
+Uncontrolled tabs driven by `options` (`value` / `label` / `content`); `variant` defaults to `line`.
 
 <ComponentPreview
   name="tabs-basic"
 />
 
-### Variants
+### Button
 
-`variant` switches the trigger style and defaults to `line` (the basic demo uses this form): unselected items turn hover text and underline to `primary-hover`, selected items get `primary` text and underline.
+`button` renders each tab as a block button.
 
 <ComponentPreview
-  name="tabs-basic"
+  name="tabs-button"
 />
 
-### Browser tabs
+### Card
 
-The `browser` variant merges the tab strip and the content body into one bordered browser-window surface: the strip reads the `muted` toolbar surface, tabs sit inside the strip with their own rounded corners, and the active page meets the content panel seamlessly in the same color (zero gap between the strip bottom and the panel top); in vertical orientation the triggers keep the blocky pill shape (active fills the `primary` pair), resting on the muted strip.
+`card` renders cards, the active tab flush against the content body.
 
 <ComponentPreview
-  name="tabs-browser"
+  name="tabs-card"
 />
 
 ### Orientation
 
-`orientation` switches the tab strip layout and defaults to `horizontal`; `vertical` stacks the triggers and content panels.
+`orientation` switches the tab strip layout, `horizontal` by default; `vertical` stacks triggers and panels.
 
 <ComponentPreview name="tabs-orientation" />
 
 ### Disabled
 
-Each tab's `disabled` independently and natively disables its trigger, and the arrow keys skip it.
-
-The `trigger` uses `text-disabled-foreground` and `cursor-not-allowed`, and the `browser` variant uses `bg-disabled`.
+Each tab's `disabled` natively disables its trigger, and arrow keys skip it.
 
 <ComponentPreview name="tabs-disabled" />
 
@@ -51,34 +49,32 @@ The `trigger` uses `text-disabled-foreground` and `cursor-not-allowed`, and the 
 
 #### Tabs
 
-An options-driven container that manages the active value and passes all state to `TabsList`, `TabsTrigger` and `TabsContent` as parameters — no context.
-
-One shape at every width: when labels do not fit, the bar scrolls horizontally and the prev/next arrows hint that it is draggable — adaptation changes size only, never layout.
+An `options`-driven container passing state to `TabsList` / `TabsTrigger` / `TabsContent` by props, without context; when tabs do not fit they drag horizontally, with arrows hinting the drag.
 
 | Prop | Type | Description |
-| :--- | :--- | :--- |
+| ---------------- | --------------------------------------------------------------- | --------------------------------------------------- |
 | `options` | `TabsOptionConfig[]` | Tab definitions |
-| `defaultValue` | `string` | Initial active tab value (uncontrolled mode); falls back to the first option's value when omitted |
-| `value` | `string` | Active tab value (controlled mode) |
-| `onValueChange` | `(value: string) => void` | Callback when the active tab changes |
-| `variant` | `'line' \| 'browser'` | Trigger style, defaults to `'line'`: unselected items turn hover text and underline to `primary-hover`, selected items get `primary` text and underline; `browser` is the browser-tab form (the strip paints `muted`, and the active page meets the content body in the same color) |
-| `orientation` | `'horizontal' \| 'vertical'` | Layout orientation, defaults to `'horizontal'` |
-| `unmountOnHide` | `boolean` | Unmount the panel while its tab is inactive; `false` keeps it mounted and hides it — use it for panels holding search, pagination or scroll state, defaults to `true` |
-| `panelClassName` | `string` | Class applied to every panel this component renders |
-| `className` | `string` | Custom CSS class, applied to the root; defaults to `w-full min-w-0` |
-| `classNames` | `{ root?: string; list?: string; scroll?: SlotClassName; scroller?: string; trigger?: SlotClassName; content?: string }` | `trigger` / `scroll` accept `({ disabled }) => string`; `scroll.disabled` means the scroll direction has reached a boundary, and `content` applies to every tabpanel |
-| `prevLabel` | `string` | Accessible name of the left scroll arrow this component renders, defaults to `'Scroll tabs left'` |
-| `nextLabel` | `string` | Accessible name of the right scroll arrow this component renders, defaults to `'Scroll tabs right'` |
-| `...props` | `React.ComponentProps<"div">` | Supports all native div props (except `className`) |
+| `variant` | `'line' \| 'button' \| 'card'` | Tab look, defaults to `'line'`: underlined style (secondary text when idle, a gray line on hover, bold primary text with a `primary` indicator when active); `button` a block button (primary pair when active); `card` a tab card (active one joined to the body) |
+| `defaultValue` | `string` | Initial active value (uncontrolled), the first option's value by default |
+| `value` | `string` | Active value (controlled) |
+| `onValueChange` | `(value: string) => void` | Fires when the active tab changes |
+| `orientation` | `'horizontal' \| 'vertical'` | Layout direction, defaults to `'horizontal'` |
+| `unmountOnHide` | `boolean` | Unmounts panels while inactive; `false` keeps them alive but hidden — use it when panels hold search, pagination or scroll state, defaults to `true` |
+| `panelClassName` | `string` | Class added to every panel this component renders |
+| `className` | `string` | Class on the root; defaults to `w-full min-w-0` |
+| `classNames` | `{ root?: string; list?: string; scroll?: SlotClassName; scroller?: string; trigger?: SlotClassName; content?: string }` | `trigger` / `scroll` receive `({ disabled }) => string`; `scroll.disabled` means the scroll direction is at its edge, and `content` lands on every tabpanel |
+| `prevLabel` | `string` | Accessible name of the built-in left scroll button, defaults to `'Scroll tabs left'` |
+| `nextLabel` | `string` | Accessible name of the built-in right scroll button, defaults to `'Scroll tabs right'` |
+| `...props` | `React.ComponentProps<"div">` | All native div props (except `className`) |
 
 #### TabsOptionConfig
 
-| Property | Type | Description |
-| :--- | :--- | :--- |
-| `value` | `string` | Unique identifier for the tab |
-| `label` | `React.ReactNode` | Content of the tab trigger |
-| `content` | `React.ReactNode` | Content of the tab panel |
-| `disabled` | `boolean` | Disable the tab |
+| Prop | Type | Description |
+|----------|------|-------------|
+| `value` | `string` | Unique tab value |
+| `label` | `React.ReactNode` | Trigger content |
+| `content` | `React.ReactNode` | Panel content |
+| `disabled` | `boolean` | Disables the tab |
 
 ---
 
@@ -86,69 +82,63 @@ One shape at every width: when labels do not fit, the bar scrolls horizontally a
 
 #### TabsList
 
-Container for the tab trigger buttons. Communicates only through parameters.
-
-A horizontal list scrolls: its viewport renders prev/next buttons and reports `data-overflow="true"` on the shell when its triggers exceed the box they were given (in vertical orientation, when they exceed its height).
-
-A box hidden to 0 keeps the last reading rather than treating it as "fits". Each trigger carries an inline `flex-shrink: 0` and is never shrunk.
-
-A vertical container is the tablist itself and scrolls along its own axis.
+Container for the triggers, communicating by props only; horizontal is scrollable and the shell reports `data-overflow="true"` when tabs overflow, while vertical makes the container itself the tablist.
 
 | Prop | Type | Description |
-| :--- | :--- | :--- |
-| `orientation` | `'horizontal' \| 'vertical'` | Layout orientation, defaults to `'horizontal'` |
-| `activeValue` | `string` | Currently active value; scrolls the active trigger into view when it changes |
-| `prevLabel` | `string` | Accessible name of the left scroll arrow this component renders, defaults to `'Scroll tabs left'` |
-| `nextLabel` | `string` | Accessible name of the right scroll arrow this component renders, defaults to `'Scroll tabs right'` |
-| `className` | `string` | Custom CSS class |
-| `...props` | `React.ComponentProps<"div">` | Supports all native div props (except `className`); `ref` lands on the element that actually scrolls |
-| `classNames` | `{ scroller?; scroll? }` | Class name slots for the tab scroller and the two scroll buttons |
+| ------------- | ----------------------------- | ------------------------------------------------- |
+| `orientation` | `'horizontal' \| 'vertical'` | Layout direction, defaults to `'horizontal'` |
+| `activeValue` | `string` | Current active value; on change the active trigger scrolls into view |
+| `prevLabel` | `string` | Accessible name of the left scroll button, defaults to `'Scroll tabs left'` |
+| `nextLabel` | `string` | Accessible name of the right scroll button, defaults to `'Scroll tabs right'` |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"div">` | All native div props (except `className`); `ref` lands on the element that actually scrolls |
+| `classNames` | `{ scroller?; scroll? }` | Slots for the scrolling strip and the two scroll buttons |
 
 #### TabsTrigger
 
-Individual tab button. Its active state and callback come in entirely through parameters.
+A single tab button; active state and callbacks arrive entirely through props.
 
 | Prop | Type | Description |
-| :--- | :--- | :--- |
-| `value` | `string` | Unique identifier for the tab |
-| `active` | `boolean` | Whether the tab is active, drives `data-state` and `aria-selected`, defaults to `false` |
-| `uid` | `string` | Scope that derives the trigger id and the panel id it controls |
-| `onValueChange` | `(value: string) => void` | Called with its own `value` on click or Enter/Space |
-| `disabled` | `boolean` | Disable the tab, defaults to `false` |
-| `className` | `string` | Custom CSS class |
-| `...props` | `React.ComponentProps<"button">` | Supports all native button props (except `className`) |
+| --------------- | -------------------------------- | ------------------------------------------------- |
+| `value` | `string` | Unique tab value |
+| `active` | `boolean` | Whether active, driving `data-state` and `aria-selected`, defaults to `false` |
+| `uid` | `string` | Scope deriving the trigger id and the panel id it controls |
+| `onValueChange` | `(value: string) => void` | Called with its own `value` on click or `Enter` / `Space` |
+| `disabled` | `boolean` | Disables the tab, defaults to `false` |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"button">` | All native button props (except `className`) |
 
 #### TabsContent
 
-Panel rendered when `active` is true, otherwise returns `null`. Wrapping content in `React.lazy()` defers loading until the tab is activated.
+The panel rendered when `active` is true, `null` otherwise. Wrap content in `React.lazy()` to defer loading until the tab activates.
 
 | Prop | Type | Description |
-| :--- | :--- | :--- |
-| `value` | `string` | Unique identifier, used to derive the panel id and `aria-labelledby` |
+| --------------- | ----------------------------- | ------------------------------------- |
+| `value` | `string` | Unique value deriving the panel id and `aria-labelledby` |
 | `active` | `boolean` | Whether the panel is visible, defaults to `false` |
-| `uid` | `string` | Scope that derives the panel id and the trigger id that labels it — pass the same value as the trigger |
-| `unmountOnHide` | `boolean` | Returns `null` while inactive; `false` keeps the panel mounted and hides it, defaults to `true` |
-| `className` | `string` | Custom CSS class |
-| `...props` | `React.ComponentProps<"div">` | Supports all native div props (except `className`) |
+| `uid` | `string` | Scope for the panel id and the labelling trigger id — pass the same value as the trigger |
+| `unmountOnHide` | `boolean` | Returns `null` while inactive; `false` keeps it alive but hidden, defaults to `true` |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"div">` | All native div props (except `className`) |
 
 ## Keyboard Interactions
 
 | Key | Description |
-| :--- | :--- |
-| `ArrowRight` | Moves focus to the next enabled tab, wrapping past the end (horizontal orientation) |
-| `ArrowLeft` | Moves focus to the previous enabled tab, wrapping past the start (horizontal orientation) |
-| `ArrowDown` | Same as `ArrowRight` in vertical orientation |
-| `ArrowUp` | Same as `ArrowLeft` in vertical orientation |
-| `Home` | Moves focus to the first enabled tab |
-| `End` | Moves focus to the last enabled tab |
+| --- | --- |
+| `ArrowRight` | Focuses the next available tab, wrapping past the end (horizontal) |
+| `ArrowLeft` | Focuses the previous available tab, wrapping past the start (horizontal) |
+| `ArrowDown` | Same as `ArrowRight` when vertical |
+| `ArrowUp` | Same as `ArrowLeft` when vertical |
+| `Home` | Focuses the first available tab |
+| `End` | Focuses the last available tab |
 | `Enter` / `Space` | Activates the focused tab |
-| `Tab` | Reaches the left and right scroll arrows in turn; buttons hidden (`display: none`) do not enter the tab order |
+| `Tab` | Reaches the scroll buttons in order; hidden (`display: none`) ones stay out of the tab order |
 
 ## Data Attributes
 
 | Attribute | Description |
-| :--- | :--- |
-| `[data-state]` | On each trigger and panel — `"active"` or `"inactive"` |
-| `[data-overflow]` | On the list — `"true"` when its triggers exceed the box they were given (vertical: exceed the height); drives the prev/next arrows' visibility |
-| `[data-direction]` | On the scroll buttons of the horizontal list — `"prev"` or `"next"` |
-| `[data-value]` | On each trigger — that trigger's own `value` |
+| --- | --- |
+| `[data-state]` | On every trigger and panel — `"active"` or `"inactive"` |
+| `[data-overflow]` | On the list — `"true"` when tabs exceed its box (height when vertical), driving the scroll buttons |
+| `[data-direction]` | On the scroll buttons of a horizontal list — `"prev"` or `"next"` |
+| `[data-value]` | On every trigger — that trigger's own `value` |

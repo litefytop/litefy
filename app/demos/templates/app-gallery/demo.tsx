@@ -1,6 +1,5 @@
 "use client";
 
-import { chipBase, chipVariants, cn } from "@/ui/skins";
 import { useDominantColor } from "@/ui/utils";
 
 interface AppEntry {
@@ -65,7 +64,7 @@ const APPS: AppEntry[] = [
    `useDominantColor` hook (@/ui/utils): canvas sampling with a neutral
    fallback for tainted canvases or failed loads. */
 
-const downloadChip = cn(chipBase, chipVariants.outline);
+const downloadChip = "chip bg-transparent text-foreground";
 
 export default function Demo() {
   return (

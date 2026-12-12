@@ -15,7 +15,7 @@ description: 单体折叠面板组件，与披露（Disclosure）二选一——
   name="collapse-basic"
 />
 
-> Disclosure（披露）与 Collapse 二选一：Disclosure 由原生 `<details>` + `<summary>` 实现，开合状态由 DOM 接管、不支持受控，开合为瞬时切换（无动画）；需要受控开合（`open` / `onOpenChange` 驱动状态）或高度动画时使用 Collapse，其面板与状态管理体积稍大。
+> Disclosure 与 Collapse 二选一：前者用原生 `<details>`，开合由 DOM 接管、无动画、不支持受控；需要受控或高度动画时用 Collapse。
 
 ### 禁用
 
@@ -27,7 +27,7 @@ description: 单体折叠面板组件，与披露（Disclosure）二选一——
 
 ### 变体
 
-`variant` 切换外观：`bordered`（默认）保留卡片框、背景与面层阴影；`borderless` 去除框体装饰，仅保留触发行与内容体。
+`variant` 切外观：`bordered`（默认）保留卡片框，`borderless` 只留触发行与内容体。
 
 <ComponentPreview
   name="collapse-borderless"
@@ -49,7 +49,7 @@ description: 单体折叠面板组件，与披露（Disclosure）二选一——
 
 #### Collapse
 
-单体折叠面板，内置触发器与折叠动画面板。`disabled` 保持当前展开状态，只禁止触发器切换，面板内容仍可交互。
+单体折叠面板，内置触发器与折叠动画面板。
 
 | 属性             | 类型                                                                                                                       | 描述                                         |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
@@ -94,9 +94,7 @@ description: 单体折叠面板组件，与披露（Disclosure）二选一——
 
 #### CollapsePanel
 
-折叠面板：外层 `<section>` 是动画网格裁切层，`className` / `style` 落在其上。
-
-`classNames.body` / `styles.body` 指向内层内容容器。
+折叠面板：外层 `<section>` 是动画网格裁切层，`className` / `style` 落在其上，`classNames.body` / `styles.body` 指向内层内容容器。
 
 | 属性           | 类型                                                            | 描述                                    |
 | ------------ | ------------------------------------------------------------- | ------------------------------------- |

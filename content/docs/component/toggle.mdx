@@ -1,6 +1,6 @@
 ---
 title: Toggle
-description: A toggle button component supporting controlled, uncontrolled and group multi-select modes
+description: Toggle button with controlled, uncontrolled and grouped multi-select modes
 ---
 
 ## Installation
@@ -9,17 +9,25 @@ description: A toggle button component supporting controlled, uncontrolled and g
 
 ## Usage
 
-`ToggleGroup` renders a multi-select group strip; a single `Toggle` flips an independent state, controlled or uncontrolled.
+`ToggleGroup` renders a group bar with multi-select; a standalone `Toggle` flips its own state — controlled or not, see API.
 
 <ComponentPreview
   name="toggle-basic"
 />
 
+### Variants
+
+`variant` defaults to the `capsule` bar; `borderless` drops the shell, sizing items to content and allowing wrap.
+
+Use icon buttons: text labels read the bar as a radio / checkbox list, and that semantics belongs to Radio / Checkbox. Pass `aria-label` through `attrs` for icons.
+
+<ComponentPreview
+  name="toggle-variants"
+/>
+
 ### Disabled
 
-Group-level `disabled` and each option's `disabled` are configured independently; the button is natively disabled when either is true.
-
-Uses `text-disabled-foreground` and `cursor-not-allowed`; disabled items inside a group also use `bg-disabled`.
+Either group-level or option-level `disabled` natively disables the button; disabled items inside a group also use `bg-disabled`.
 
 <ComponentPreview name="toggle-disabled" />
 
@@ -28,48 +36,50 @@ Uses `text-disabled-foreground` and `cursor-not-allowed`; disabled items inside 
 ### Toggle
 
 | Prop | Type | Description |
-| :--- | :--- | :--- |
-| `children` | `React.ReactNode` | The toggle content |
+| ----------------- | -------------------------------- | ----------------------------------------------------------------------------------- |
+| `children` | `React.ReactNode` | Toggle content |
 | `checked` | `boolean` | Controlled checked state |
-| `defaultChecked` | `boolean` | Default checked state (uncontrolled), defaults to `false` |
-| `onCheckedChange` | `(checked: boolean) => void` | Callback when the checked state changes |
-| `value` | `string` | Value forwarded to the native button; in `ToggleGroup` it identifies each option |
-| `disabled` | `boolean` | Disable the toggle, defaults to `false` |
-| `className` | `string` | Custom class names |
-| `...props` | `React.ComponentProps<"button">` | Supports all native button props (except `type`, `className`, `aria-checked`), such as `name`, `form`, `autofocus` |
+| `defaultChecked` | `boolean` | Initial checked state when uncontrolled, defaults to `false` |
+| `onCheckedChange` | `(checked: boolean) => void` | Fires on checked change |
+| `value` | `string` | Passed to the native button's value; identifies each option inside `ToggleGroup` |
+| `disabled` | `boolean` | Disables the toggle, defaults to `false` |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"button">` | All native button props (except `type`, `className`, `aria-checked`), such as `name`, `form`, `autofocus` |
 
-A custom `onClick` handler on an enabled toggle runs before the internal toggle logic; call `e.preventDefault()` inside it to prevent the checked state from changing. A natively `disabled` button does not fire clicks.
+A custom `onClick` runs before the internal toggle while enabled; calling `e.preventDefault()` there blocks the state change. Natively `disabled` buttons do not fire clicks.
 
 ### ToggleGroup
 
 | Prop | Type | Description |
-| :--- | :--- | :--- |
-| `options` | `ToggleOptionConfig[]` | Options data array |
-| `value` | `string[]` | Controlled selected values |
-| `defaultValue` | `string[]` | Default selected values (uncontrolled), defaults to `[]` |
-| `onChange` | `(values: string[]) => void` | Callback when values change |
-| `disabled` | `boolean` | Disable all options, defaults to `false` |
-| `className` | `string` | Custom class names, applied to the container |
-| `itemClassName` | `string` | Custom class names, applied to each toggle |
+| ---------------- | ---------------------------- | ------------------------------------------ |
+| `options` | `ToggleOptionConfig[]` | Option data |
+| `value` | `string[]` | Controlled checked values |
+| `defaultValue` | `string[]` | Initial values when uncontrolled, defaults to `[]` |
+| `onChange` | `(values: string[]) => void` | Fires on checked change |
+| `variant` | `"capsule" \| "borderless"` | Group bar look, defaults to `capsule`; `borderless` has no border, items size to content and may wrap |
+| `disabled` | `boolean` | Disables every option, defaults to `false` |
+| `className` | `string` | Class on the container |
+| `itemClassName` | `string` | Class on each toggle button |
 
 ### ToggleOptionConfig
 
 | Field | Type | Description |
-| :--- | :--- | :--- |
-| `label` | `React.ReactNode` | Option content; may carry an icon fragment |
-| `value` | `string` | Unique identifier value |
-| `disabled` | `boolean` | Disable the option, defaults to `false` |
-| `className` | `string` | Custom class names, takes precedence over `itemClassName` |
+| ----------- | ----------------- | ------------------------------------------- |
+| `label` | `React.ReactNode` | Option content, may carry an icon fragment |
+| `value` | `string` | Unique value |
+| `disabled` | `boolean` | Disables the option, defaults to `false` |
+| `className` | `string` | Class taking precedence over `itemClassName` |
+| `attrs` | `Record<string, string>` | Extra attributes on the button; icon buttons use it for `aria-label` |
 
 ## Keyboard Interactions
 
 | Key | Description |
-| :--- | :--- |
-| `Enter` / `Space` | Activates the `<button type="button">`; the browser's own click is what flips the state — the skeleton attaches no key handler |
-| `Tab` | Each enabled toggle is its own button in the tab order; a `disabled` toggle leaves it |
+| --- | --- |
+| `Enter` / `Space` | Activates this `<button type="button">`; the state flip comes from the browser's own click — the skeleton binds no keys |
+| `Tab` | Each enabled toggle is its own stop in the tab order; `disabled` ones are not |
 
-`ToggleGroup` renders plain buttons and adds no arrow-key navigation between them.
+`ToggleGroup` renders plain buttons and provides no arrow-key navigation between them.
 
 ## Data Attributes
 
-The skeleton emits no `data-*` on this component. The pressed state is carried by `aria-pressed` on the button.
+The skeleton emits no `data-*` on this component. Pressed state lives in the button's `aria-pressed`.

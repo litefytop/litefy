@@ -492,7 +492,7 @@ export function ColorToolsView() {
                 <span className="font-mono text-sm font-medium truncate">
                   {computed?.composite ? toHex(computed.composite) : t.invalid}
                 </span>
-                <span className="truncate font-mono text-xs text-muted-foreground">
+                <span className="truncate font-mono text-xs typo-secondary">
                   {computed?.composite ? toRgbString(computed.composite) : "—"}
                 </span>
               </div>

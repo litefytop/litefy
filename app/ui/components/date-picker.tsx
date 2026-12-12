@@ -4,7 +4,8 @@ import { Calendar as CalendarIcon } from "./icon-calendar";
 import { Check } from "./icon-check";
 import { X as CloseIcon } from "./icon-x";
 import { type CalendarClassNames, type CalendarRange, type CalendarView, Calendar } from "./calendar";
-import { PickerContent, PickerRoot } from "./picker";
+import { Field } from "./field";
+import { PickerContent } from "./picker";
 import { usePanelFocus } from "../utils/use-panel-focus";
 import { useFloatingPanel } from "../utils/use-floating-panel";
 import { currentDate, isSameDate, startOfMonth, toISODate } from "../utils/date-math";
@@ -26,8 +27,10 @@ export interface DatePickerClassNames {
     trigger?: string;
     icon?: string;
     text?: string;
+    label?: string;
     trailing?: string;
     trailingClose?: string;
+    suffix?: string;
     presets?: string;
     presetList?: string;
     preset?: string;
@@ -57,7 +60,8 @@ export interface DatePickerProps {
     value?: Date | null | DateRange;
     defaultValue?: Date | null | DateRange;
     onValueChange?: (value: Date | null | DateRange) => void;
-    placeholder?: string;
+    /** 浮动标签：空值未聚焦时停在值线上，是唯一的空态文案（不提供 placeholder）。 */
+    label?: React.ReactNode;
     /** range 模式显示文本的分隔符。 */
     separator?: string;
     /** range 模式内置清除钮的可访问名。 */
@@ -111,7 +115,7 @@ export function DatePicker({
     value: controlledValue,
     defaultValue,
     onValueChange,
-    placeholder,
+    label,
     separator = "–",
     clearText = "Clear",
     invalidText = "Start must not exceed end",
@@ -130,7 +134,6 @@ export function DatePicker({
 }: DatePickerProps) {
     const range = mode === "range";
     const emptyValue: Date | null | DateRange = range ? EMPTY : null;
-    const resolvedPlaceholder = placeholder ?? (range ? "Select a date range" : "Select a date");
 
     const [internal, setInternal] = React.useState<Date | null | DateRange>(() => defaultValue ?? emptyValue);
     const value = controlledValue !== undefined ? controlledValue : internal;
@@ -305,10 +308,12 @@ export function DatePicker({
         displayText = singleValue ? toISODate(singleValue) : null;
     }
 
+    const emptyDescription = range ? "Select a date range" : "Select a date";
+
     return (
         <>
-            <PickerRoot
-                anchorName={anchorName}
+            <Field
+                data-anchor-name={anchorName}
                 style={styles?.root}
                 className={[classNames?.root, className].filter(Boolean).join(" ") || undefined}
                 data-open={open || undefined}
@@ -316,6 +321,34 @@ export function DatePicker({
                 data-incomplete={range && (!rangeValue.start || !rangeValue.end) ? "true" : undefined}
                 data-disabled={disabled || undefined}
                 aria-disabled={disabled || undefined}
+                label={label}
+                filled={Boolean(displayText)}
+                focused={open}
+                disabled={disabled}
+                invalid={invalid}
+                classNames={{ label: classNames?.label }}
+                suffix={
+                    trailing || (range && open) ? (
+                        <span className={classNames?.suffix}>
+                            {trailing ? (
+                                <span className={classNames?.trailing} style={styles?.trailing}>
+                                    {trailing}
+                                </span>
+                            ) : null}
+                            {range && open ? (
+                                <button
+                                    type="button"
+                                    disabled={disabled}
+                                    aria-label={clearText}
+                                    className={classNames?.trailingClose}
+                                    onClick={clearValue}
+                                >
+                                    <CloseIcon aria-hidden />
+                                </button>
+                            ) : null}
+                        </span>
+                    ) : undefined
+                }
             >
                 <button
                     type="button"
@@ -323,35 +356,20 @@ export function DatePicker({
                     aria-haspopup="dialog"
                     aria-expanded={open}
                     aria-controls={panelId}
+                    aria-label={typeof label === "string" ? label : emptyDescription}
                     onClick={() => (open ? handleOpenChange(false) : openPicker())}
                     onKeyDown={handleTriggerKeyDown}
                     className={classNames?.trigger}
                     style={styles?.trigger}
                 >
+                    <span className={classNames?.text} style={styles?.text}>
+                        {displayText ?? ""}
+                    </span>
                     <span className={classNames?.icon} style={styles?.icon} aria-hidden>
                         <CalendarIcon />
                     </span>
-                    <span className={classNames?.text} style={styles?.text}>
-                        {displayText ?? resolvedPlaceholder}
-                    </span>
                 </button>
-                {trailing ? (
-                    <span className={classNames?.trailing} style={styles?.trailing}>
-                        {trailing}
-                    </span>
-                ) : null}
-                {range && open ? (
-                    <button
-                        type="button"
-                        disabled={disabled}
-                        aria-label={clearText}
-                        className={classNames?.trailingClose}
-                        onClick={clearValue}
-                    >
-                        <CloseIcon aria-hidden />
-                    </button>
-                ) : null}
-            </PickerRoot>
+            </Field>
             <PickerContent
                 ref={panelRef}
                 id={panelId}

@@ -1,11 +1,11 @@
 "use client";
 
 import React, { Suspense, lazy, useEffect, useState } from "react";
-import { Link, useLocation } from "react-router";
-import { stripSchemePrefix } from "@/lib/style-templates";
+import { Link, useLocation, useSearchParams } from "react-router";
+import { stripSchemePrefix, toSchemeHref } from "@/lib/style-templates";
 import { copyText } from "@/lib/clipboard";
 import { labelsOf } from "@/lib/shared";
-import { TEMPLATE_COPY } from "@/lib/templates";
+import { TEMPLATE_CATEGORIES, TEMPLATE_COPY } from "@/lib/templates";
 import { Check, Copy } from "@/components/icons";
 import { CodeStage } from "./docs-codeblock";
 import { DemoFitBox } from "./demo-fit-box";
@@ -81,12 +81,18 @@ const LABELS = {
 
 export function TemplatesDetail({ slug }: { slug: string }) {
   const { demos, Tabs, Button } = useSiteSkin();
-  const zh = stripSchemePrefix(useLocation().pathname).startsWith("/zh");
+  const { pathname } = useLocation();
+  const [searchParams] = useSearchParams();
+  const zh = stripSchemePrefix(pathname).startsWith("/zh");
   const lang: "zh" | "en" = zh ? "zh" : "en";
   const [codePicked, setCodePicked] = useState(false);
   const [copied, setCopied] = useState(false);
   const entry = demos[`templates-${slug}-demo`];
   const copy = TEMPLATE_COPY[slug];
+  const picked = searchParams.get("category");
+  const category =
+    picked && TEMPLATE_CATEGORIES.some((item) => item.value === picked) ? picked : "all";
+  const backHref = `${toSchemeHref(pathname, `/${zh ? "zh" : "en"}/docs/templates`)}${category === "all" ? "" : `?category=${category}`}`;
 
   if (!entry || !copy) return null;
 
@@ -102,7 +108,7 @@ export function TemplatesDetail({ slug }: { slug: string }) {
   return (
     <div className="flex w-full flex-col gap-4">
       <Link
-        to={`/${zh ? "zh" : "en"}/docs/templates`}
+        to={backHref}
         className="w-fit text-sm no-underline hover:underline"
       >
         {LABELS[zh ? "zh" : "en"].back}

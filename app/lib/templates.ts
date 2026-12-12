@@ -94,6 +94,50 @@ export const TEMPLATE_COPY: Record<string, TemplateCopy> = {
     thumb: "page",
     parts: [{ en: "List", zh: "List", href: "/docs/component/list" }],
   },
+  "dashboard-analytics": {
+    title: { en: "Analytics Dashboard", zh: "分析看板" },
+    desc: {
+      en: "An acquisition view — a range segmented control over four stat cards with live mini trends, a dual-axis revenue and conversion chart, and a channel treemap beside it.",
+      zh: "获客视角——时间范围分段控件压四张带迷你走势的 stat 卡，主区是双轴收入与转化图，右侧渠道构成矩形树图。",
+    },
+    category: "dashboard",
+    thumb: "page",
+    parts: [
+      { en: "SegmentGroup", zh: "SegmentGroup", href: "/docs/component/segment-group" },
+      { en: "Sparkline", zh: "Sparkline", href: "/docs/component/sparkline" },
+      { en: "DualAxes", zh: "DualAxes", href: "/docs/component/dual-axes" },
+      { en: "Treemap", zh: "Treemap", href: "/docs/component/treemap" },
+    ],
+  },
+  "dashboard-finance": {
+    title: { en: "Finance Dashboard", zh: "财务看板" },
+    desc: {
+      en: "A finance view — three recurring-revenue stats with mini trends, the revenue bridge as a waterfall, and stacked bookings by type underneath.",
+      zh: "财务视角——三项经常性收入 stat 配迷你走势，收入桥用瀑布图展开，下方是分类型堆叠订座。",
+    },
+    category: "dashboard",
+    thumb: "page",
+    parts: [
+      { en: "Sparkline", zh: "Sparkline", href: "/docs/component/sparkline" },
+      { en: "Waterfall", zh: "Waterfall", href: "/docs/component/waterfall" },
+      { en: "Bar", zh: "Bar", href: "/docs/component/bar" },
+    ],
+  },
+  admin: {
+    title: { en: "Admin Console", zh: "后台管理" },
+    desc: {
+      en: "A workspace console — a top bar with search and avatar, a vertical section rail, and a members table with role filter, paging, a roles matrix and an audit log.",
+      zh: "工作区后台——顶栏品牌、搜索与头像，纵向分节栏切换成员表（角色筛选 + 分页）、角色矩阵与审计日志。",
+    },
+    category: "dashboard",
+    thumb: "page",
+    parts: [
+      { en: "Tabs", zh: "Tabs", href: "/docs/component/tabs" },
+      { en: "DataTable", zh: "DataTable", href: "/docs/component/data-table" },
+      { en: "Pagination", zh: "Pagination", href: "/docs/component/pagination" },
+      { en: "List", zh: "List", href: "/docs/component/list" },
+    ],
+  },
   "article-list": {
     title: { en: "Article List", zh: "文章列表" },
     desc: {

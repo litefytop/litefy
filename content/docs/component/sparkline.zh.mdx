@@ -1,6 +1,6 @@
 ---
 title: Sparkline 迷你图
-description: 无轴的 SVG 迷你趋势线 —— 用 currentColor 着色，像普通文本元素一样跟随主题
+description: 无轴的 SVG 迷你趋势线 —— 默认取图表色板与全族同色，也可以切回 currentColor 跟随文字
 ---
 
 ## 安装
@@ -9,10 +9,18 @@ description: 无轴的 SVG 迷你趋势线 —— 用 currentColor 着色，像�
 
 ## 用法
 
-迷你图，描边与填充跟随 `currentColor`，尺寸用 `className` 指定。
+迷你图默认取图表色板，与单系列 Bar / Donut 同档；`tone="current"` 时随宿主文字色，尺寸用 `className` 指定。
 
 <ComponentPreview
   name="sparkline-basic"
+/>
+
+### 涨跌着色
+
+不标文字，只画趋势；`tone="trend"` 按全部点最小二乘斜率判涨跌，柱逐根对比前一柱。
+
+<ComponentPreview
+  name="sparkline-trend"
 />
 
 ## API 参考
@@ -24,8 +32,9 @@ description: 无轴的 SVG 迷你趋势线 —— 用 currentColor 着色，像�
 | `data`       | `number[]`                       | 原始数值，从左到右映射                    |
 | `variant`    | `"line" \| "area" \| "bar"`      | 迷你图形状，默认 `"line"`              |
 | `smooth`     | `boolean`                        | line 与 area 的单调三次平滑，默认 `false` |
+| `tone`       | `"chart" \| "current" \| "trend"` | 取色方式：`chart` 取图表色板（默认），`current` 随宿主文字色，`trend` 按涨跌取语义色 |
 | `className`  | `string`                         | 作用于根 `svg`，用于自行指定尺寸与颜色         |
-| `classNames` | `{ bar?, area?, line?: string }` | 柱子、面积与折线形状的自定义类名               |
+| `classNames` | `{ bar?, area?, line?: string }` | 柱子、面积与折线形状的自定义类名；写 `stroke-*` / `fill-*` 可覆盖色值（如涨跌色） |
 | `...props`   | `React.ComponentProps<"svg">`    | 透传到根 `svg` 元素                  |
 
 ## 键盘交互
@@ -34,4 +43,4 @@ description: 无轴的 SVG 迷你趋势线 —— 用 currentColor 着色，像�
 
 ## 数据属性
 
-骨架不在本组件上发射任何 `data-*`。
+`tone="trend"` 时折线、面积与柱发 `data-tone`（`up` / `down`），其余取色方式不发。

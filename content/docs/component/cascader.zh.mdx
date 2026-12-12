@@ -9,17 +9,17 @@ description: 由树形数据驱动的多级级联选择器，由面包屑样式�
 
 ## 用法
 
-传递树形数据给 `tree`，点击某一级打开对应面板，点击叶子节点完成选择。
+传树形数据给 `tree`，点层级开面板、点叶子完成选择；空态文案由 `label` 承担，不提供 placeholder。
 
 <ComponentPreview
   name="cascader-basic"
 />
 
+> `label` 停在字段框上边线豁口，空值时即唯一文案；`description` / `validate` 任一存在即组装字段。
+
 ### 禁用
 
 `disabled` 原生禁用所有面包屑触发器，根元素标记 `aria-disabled`，选择、展开与键盘处理停止。
-
-外观使用 `bg-disabled`、`text-disabled-foreground` 与 `cursor-not-allowed`。
 
 <ComponentPreview
   name="cascader-disabled"
@@ -33,20 +33,25 @@ description: 由树形数据驱动的多级级联选择器，由面包屑样式�
 
 #### Cascader
 
-树形数据驱动的多级级联选择器。面板宽度由方案提供，可用 `classNames.menu` / `styles.menu` 覆盖；内部管理的定位属性（锚点 + 方位）始终优先于 `styles`。
+树形数据驱动的多级级联选择器；面板宽度由方案提供，`classNames.menu` / `styles.menu` 可覆盖，定位属性优先。
 
 | 属性            | 类型                                                                                          | 描述                                                                                             |
 | :------------ | :------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------- |
 | `tree`        | `CascaderNode[]`                                                                            | 驱动级联选择的树形数据                                                                                    |
 | `disabled`    | `boolean`                                                                                   | 组级禁用：所有触发器原生禁用、根容器标记 `aria-disabled`，面板不可展开，默认 `false`                                        |
-| `placeholder` | `string`                                                                                    | 未选择任何项时触发器显示的占位文本，默认 `"Select your location"`                                                  |
+| `label`       | `React.ReactNode`                                                                           | 浮动标签，渲染在字段框左端，空值时就是唯一文案；面板开合或已有选择时浮进上边线豁口为小字                                                              |
+| `description` | `React.ReactNode`                                                                           | 渲染于字段框下方的辅助文字，校验失败时被错误信息替代                                                                  |
+| `validate`    | `(value: string) => FieldValidateResult`                                                    | 校验函数；传入即进入字段模式，提交时门禁、已有错误时变更即重验                                                              |
+| `validateTrigger` | `"submit" \| "change" \| "blur"`                                                         | 校验时机，默认 `"submit"`                                                                              |
+| `fieldClassNames` | `FieldClassNames`                                                                       | 字段机制各槽位（标签、描述、校验提示）的类名                                                                        |
+| `name`        | `string`                                                                                    | 渲染携带该 name 的隐藏 input，使选中值参与原生表单提交；值变化时在隐藏域上派发 `change` 供字段机制重验                                        |
 | `chevronNode` | `React.ReactNode` | 替换内置箭头图标（触发器与各级选项共用），省略时用方案默认箭头 |
-| `width`       | `string \| number`                                                                          | 可选的显式最大宽度（CSS 值，数字按 px）；省略时字段根节点默认最大宽度 20rem，面板与字段等宽                                  |
-| `className`   | `string`                                                                                    | 根容器自定义类名，与 `classNames.root` 合并；默认 `w-full min-w-0 max-w-[20rem]`                                               |
-| `style`       | `React.CSSProperties`                                                                       | 根容器内联样式，与 `styles.root` 合并                                                                                          |
-| `classNames`  | `{ root?; breadcrumb?; trigger?; chevron?; menu?; option?; list?: ListClassNames }`         | 各部分自定义类名：根容器、面包屑行、各级触发器、箭头图标、级别面板、选项行，以及面板内的 `List`                                            |
+| `width`       | `string \| number`                                                                          | 可选的显式最大宽度（CSS 值，数字按 px）；省略时字段框默认最大宽度 20rem，面板与字段等宽                                  |
+| `className`   | `string`                                                                                    | 字段框自定义类名，与 `classNames.root` 合并；默认 `w-full min-w-0 max-w-[20rem]`                                               |
+| `style`       | `React.CSSProperties`                                                                       | 字段框内联样式，与 `styles.root` 合并                                                                                          |
+| `classNames`  | `{ root?; breadcrumb?; trigger?; chevron?; menu?; option?; list?: ListClassNames }`         | 各部分自定义类名：字段框、面包屑行、各级触发器、箭头图标、级别面板、选项行，以及面板内的 `List`                                            |
 | `styles`      | `{ root?: React.CSSProperties; trigger?: React.CSSProperties; menu?: React.CSSProperties }` | 根容器、触发器与级别面板内联样式；面板默认最大宽度 20rem，并受视口宽度减 1rem 限制                                      |
-| `...props`    | `React.ComponentProps<"div">`                                                               | 支持全部 div 原生属性（除 `children`、`className` 外），展开到根容器                                               |
+| `...props`    | `React.ComponentProps<"div">`                                                               | 支持全部 div 原生属性（除 `children`、`className` 外），展开到字段框                                               |
 
 #### CascaderNode
 
@@ -73,11 +78,16 @@ description: 由树形数据驱动的多级级联选择器，由面包屑样式�
 
 ## 键盘交互
 
+> 焦点始终由面包屑触发器持有：面板打开不抢焦点，切换层级时焦点跟着落到对应面包屑上，焦点环覆盖整条面包屑。
+
 | 按键 | 描述 |
 | --- | --- |
-| `ArrowDown` / `ArrowUp` | 在打开的面板中移动选项高亮 |
-| `Enter` / `Space` | 选中高亮项；位于面包屑触发器上时为原生按钮激活 |
-| `Escape` | 关闭当前打开的面板 |
+| `ArrowDown` / `ArrowUp` | 打开该层面板并把高亮落到首 / 末项；已展开时环绕移动高亮 |
+| `ArrowRight` | 与 `Enter` 同义：有下级进入下一层面板，叶子提交并关闭 |
+| `ArrowLeft` | 回到上一层面板，并放弃本级已选（面包屑与焦点同步退一级） |
+| `Enter` / `Space` | 选中高亮项；未移动过高亮时开合本级面板 |
+| `Escape` | 关闭面板，焦点留在当前面包屑触发器 |
+| `Tab` | 关闭面板并继续按 Tab 顺序移动焦点 |
 
 ## 数据属性
 

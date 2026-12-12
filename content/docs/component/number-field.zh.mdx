@@ -15,7 +15,7 @@ description: 数值输入框——原生 `type=number`（触发器、滚轮与�
 
 ### 字段模式
 
-传入 `label` / `description` / `validate` 任一即组装完整字段，聚焦或已有内容时标签浮起嵌进输入框上边线豁口；带 `prefix` 时标签常浮不沉，前缀沉到值区水平带，两者各占一条带。
+传 `label` / `description` / `validate` 任一即组装完整字段，标签嵌进上边线豁口；带 `prefix` 时标签常浮，前缀沉到值区。
 
 <ComponentPreview name="number-field-field" />
 
@@ -63,9 +63,7 @@ description: 数值输入框——原生 `type=number`（触发器、滚轮与�
 
 #### NumberRoot
 
-裸的内部输入框。需要完全自定义面板时，把 `NumberRoot` 放进普通 `div`（观感由你自己的类或方案皮肤提供），数值归一逻辑参考 `normalizeNumberValue`（`utils/number-value`）。
-
-行内步进器（两侧加减钮的三格壳、键盘 / 滚轮步进与千分位）是独立组件，见 [NumberStepper](/zh/docs/component/number-stepper)。
+裸的内部输入框，自定义面板时放进普通 `div`；数值归一逻辑见 `normalizeNumberValue`（`utils/number-value`），行内步进器见 [NumberStepper](/zh/docs/component/number-stepper)。
 
 ### 宽度
 

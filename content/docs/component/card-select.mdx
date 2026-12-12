@@ -1,6 +1,6 @@
 ---
 title: Card Select
-description: A card selection component — option cards with a title and description, one component covering single-select and multi-select groups via mode.
+description: Card selection with title and description; single and multi groups covered by one mode prop.
 ---
 
 ## Installation
@@ -9,33 +9,31 @@ description: A card selection component — option cards with a title and descri
 
 ## Usage
 
-A selectable card with title and description, rendered by `CardSelect` with controlled / uncontrolled usage.
+A selectable card where `CardSelect` renders title and description; controlled and uncontrolled.
 
 <ComponentPreview name="card-select-basic" />
 
-### Single-select group
+### Single group
 
-`CardSelectGroup` renders a single-select card group with native radio semantics; options share the `name` for arrow-key navigation.
+`CardSelectGroup` renders a single-select card group with native radio semantics; options share a `name` to enable arrow navigation.
 
 <ComponentPreview name="card-select-group" />
 
-### Multiple-select group
+### Multiple group
 
-`mode="multiple"` switches the group to multi-select with checkbox semantics and `string[]` values.
+`mode="multiple"` switches to multi-select with checkbox semantics and `string[]` values.
 
 <ComponentPreview name="card-select-multiple" />
 
 ### Hidden indicator
 
-`indicator={false}` hides the indicator; selection is conveyed by the card highlight alone.
+`indicator={false}` hides the indicator; selection shows only through the card highlight.
 
-<ComponentPreview
-  name="card-select-indicator"
-/>
+<ComponentPreview name="card-select-indicator" />
 
 ### Disabled
 
-Group-level and option-level `disabled` are configured independently; the card is disabled when either is true, and the input is natively disabled.
+Group-level and per-option `disabled` are configured independently and disable the card when either is true; the input is natively disabled.
 
 <ComponentPreview name="card-select-disabled" />
 
@@ -43,69 +41,67 @@ Group-level and option-level `disabled` are configured independently; the card i
 
 ### High-level Components
 
-Ready-to-use finished components.
-
 #### CardSelect
 
-| Prop              | Type                                                                    | Description                                                                                                          |
-| ----------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `label`           | `React.ReactNode`                                                       | Card title, rendered on the title row                                                                                |
-| `description`     | `React.ReactNode`                                                       | Card description, rendered below the title; when omitted only the title is rendered                                  |
-| `checked`         | `boolean`                                                               | Controlled checked state                                                                                             |
-| `defaultChecked`  | `boolean`                                                               | Default checked state (uncontrolled)                                                                                 |
-| `onChange`        | `(e: React.ChangeEvent<HTMLInputElement>) => void`                      | Native change callback                                                                                               |
-| `onCheckedChange` | `(checked: boolean) => void`                                            | Called when the checked state changes                                                                                |
-| `indeterminate`   | `boolean`                                                               | Indeterminate state; the indicator expresses it with a minus icon, defaults to `false`                               |
-| `disabled`        | `boolean`                                                               | Disables the card, defaults to `false`                                                                               |
-| `indicator` | `boolean` | Shows the card's selection indicator, defaults to `true`; `false` hides it |
-| `className`       | `string`                                                                | Custom class name, applied to the card root                                                                          |
-| `style`           | `React.CSSProperties`                                                   | Inline styles, applied to the card root                                                                              |
-| `classNames`      | `{ input?; indicator?; label?; icon?; content?; title?; description? }` | Custom class names for the hidden input, the indicator, the card root, the check icon, the content container, the title and the description |
-| `styles`          | `{ indicator?; label?; content?; title?; description? }`                | Inline styles for the indicator, the card root, the content container, the title and the description                 |
-| `...props`        | `React.ComponentProps<"input">`                                         | Supports all native input props (except `type`, `className` and `value`), such as `name`, `value`, `required`        |
+| Prop | Type | Description |
+| --- | --- | --- |
+| `label` | `React.ReactNode` | Card title, rendered in the title row |
+| `description` | `React.ReactNode` | Card description below the title; omitted renders the title only |
+| `checked` | `boolean` | Controlled checked state |
+| `defaultChecked` | `boolean` | Default checked state (uncontrolled) |
+| `onChange` | `(e: React.ChangeEvent<HTMLInputElement>) => void` | Native change callback |
+| `onCheckedChange` | `(checked: boolean) => void` | Fires when the checked state changes |
+| `indeterminate` | `boolean` | Mixed state shown as a minus icon, defaults to `false` |
+| `disabled` | `boolean` | Disables the card, defaults to `false` |
+| `indicator` | `boolean` | Shows the selection indicator on the right, defaults to `true`; `false` hides it |
+| `className` | `string` | Custom class on the card root |
+| `style` | `React.CSSProperties` | Inline style on the card root |
+| `classNames` | `{ input?; indicator?; label?; icon?; content?; title?; description? }` | Custom classes for the hidden input, indicator, card root, check icon, content, title and description |
+| `styles` | `{ indicator?; label?; content?; title?; description? }` | Inline styles for indicator, card root, content, title and description |
+| `...props` | `React.ComponentProps<"input">` | All native input props (except `type`, `className`, `value`), such as `name`, `value`, `required` |
 
 #### CardSelectGroup
 
-| Prop            | Type                                             | Description                                                                              |
-| --------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| `mode`          | `"single" \| "multiple"`                         | Selection semantics, defaults to `"single"`; multiple switches values to `string[]`      |
-| `options`       | `CardSelectOptionConfig[]`                       | The options data array                                                                   |
-| `value`         | `string \| string[]`                             | Controlled selected value(s) — `string` in single mode, `string[]` in multiple mode      |
-| `defaultValue`  | `string \| string[]`                             | Default selected value(s) in uncontrolled mode                                           |
-| `onValueChange` | `(value: string) => void`                        | Called when the selected value changes — single mode only                                |
-| `onChange`      | `(values: string[]) => void`                     | Called when the values change — multiple mode only                                       |
-| `name`          | `string`                                         | Group name applied to every input — in single mode it also enables native arrow-key navigation; defaults to an auto-generated unique name per group, pass it only for form submission |
-| `indicator`     | `boolean`                                        | Shows the indicator on every card, defaults to `true`; `false` hides it                  |
-| `disabled`      | `boolean`                                        | Disables all cards, defaults to `false`                                                  |
-| `label`         | `React.ReactNode`                                | Group label rendered above the cards, serving as the group's accessible name             |
-| `className`     | `string`                                         | Custom class name, applied to the container                                              |
-| `classNames`    | `{ root?; groupLabel? }`                         | Custom class names for the container and the group label                                 |
-| `aria-label`    | `string`                                         | Accessible label for the group, used when `label` is not set                             |
-| `common`        | `{ classNames?; styles? }`                       | Common configuration applied to every card                                               |
+| Prop | Type | Description |
+| --- | --- | --- |
+| `mode` | `"single" \| "multiple"` | Selection semantics, defaults to `"single"`; multiple takes `string[]` |
+| `options` | `CardSelectOptionConfig[]` | Option data |
+| `value` | `string \| string[]` | Controlled value — `string` in single mode, `string[]` in multiple |
+| `defaultValue` | `string \| string[]` | Default value in uncontrolled mode |
+| `onValueChange` | `(value: string) => void` | Value change callback — single mode only |
+| `onChange` | `(values: string[]) => void` | Value change callback — multiple mode only |
+| `name` | `string` | Group name applied to every input — in single mode it also enables native arrow navigation between cards; omitted auto-generates a unique name per group, pass it only for form submission |
+| `indicator` | `boolean` | Shows each card's indicator, defaults to `true`; `false` hides it |
+| `disabled` | `boolean` | Disables every card, defaults to `false` |
+| `label` | `React.ReactNode` | Group label above the cards, used as the accessible name |
+| `className` | `string` | Custom class on the container |
+| `classNames` | `{ root?; groupLabel? }` | Custom classes for container and group label |
+| `aria-label` | `string` | Accessible group label used when `label` is absent |
+| `common` | `{ classNames?; styles? }` | Config applied to every card |
 
 #### CardSelectOptionConfig
 
-| Field         | Type                    | Description                                              |
-| ------------- | ----------------------- | -------------------------------------------------------- |
-| `label`       | `React.ReactNode`       | Card title                                               |
-| `value`       | `string`                | Unique identifying value                                 |
-| `description` | `React.ReactNode`       | Card description; when omitted only the title is rendered |
-| `disabled`    | `boolean`               | Disables this card, defaults to `false`                  |
-| `classNames`  | `CardSelectClassNames`  | Per-card part class names; take precedence over `common`  |
-| `styles`      | `CardSelectStyles`      | Per-card part styles; take precedence over `common`       |
+| Field | Type | Description |
+| --- | --- | --- |
+| `label` | `React.ReactNode` | Card title |
+| `value` | `string` | Unique value |
+| `description` | `React.ReactNode` | Card description; omitted renders the title only |
+| `disabled` | `boolean` | Disables the card, defaults to `false` |
+| `classNames` | `CardSelectClassNames` | Per-card slots, outranking `common` |
+| `styles` | `CardSelectStyles` | Per-card styles, outranking `common` |
 
 ## Keyboard Interactions
 
 | Key | Description |
 | --- | --- |
-| `Tab` | In single mode, reaches the checked card in the `name` card group, or the first card when nothing is checked — native radio group behavior |
-| `ArrowRight` / `ArrowDown` | In single mode, checks the next card sharing the `name` — native, requires a shared `name`; in multiple mode, moves focus to the next available card, wrapping at the end |
-| `ArrowLeft` / `ArrowUp` | In single mode, checks the previous card sharing the `name` — native, requires a shared `name`; in multiple mode, moves focus to the previous available card, wrapping at the start |
-| `Space` | Toggles or checks the currently focused card — native |
-| `Enter` | In multiple mode, also toggles the currently focused card |
+| `Tab` | Single mode reaches the checked card of the shared `name`, or the first when none — native radio behavior |
+| `ArrowRight` / `ArrowDown` | Single mode checks the next card sharing `name` — native, requires a shared `name`; multiple mode moves focus to the next available card, wrapping at the end |
+| `ArrowLeft` / `ArrowUp` | Single mode checks the previous card sharing `name`; multiple mode moves focus to the previous available card, wrapping at the start |
+| `Space` | Checks or toggles the focused card — native |
+| `Enter` | In multiple mode, also toggles the focused card |
 
 ## Data Attributes
 
-The multiple-mode indicator carries `data-selected` when checked or indeterminate; the single-mode ring reads the input through `:has(:checked)`. The card root's selected ring comes from the skin reading the inner input through `:has(:checked)` in both modes.
+Multiple-mode indicators carry `data-selected` when checked or mixed; single-mode ring and card selection ring read the inner input via `:has(:checked)` in the skin.
 
-The `CardSelectGroup` root element carries `role="radiogroup"` in single mode and `role="group"` in multiple mode; when `label` is passed, the group label is linked via `aria-labelledby`, otherwise the optional `aria-label` is used.
+The `CardSelectGroup` root takes `role="radiogroup"` in single mode and `role="group"` in multiple; passing `label` links it through `aria-labelledby`.

@@ -195,6 +195,13 @@ export default {
       zh: "披露",
     },
   },
+  "diverging-bar": {
+    name: "DivergingBar",
+    displayName: {
+      en: "Diverging Bar",
+      zh: "对称条形图",
+    },
+  },
   donut: {
     name: "Donut",
     displayName: {
@@ -214,6 +221,13 @@ export default {
     displayName: {
       en: "Dropdown Menu",
       zh: "下拉菜单",
+    },
+  },
+  "dual-axes": {
+    name: "DualAxes",
+    displayName: {
+      en: "Dual Axes",
+      zh: "双轴图",
     },
   },
   field: {
@@ -447,13 +461,6 @@ export default {
       zh: "单选框",
     },
   },
-  scatter: {
-    name: "Scatter",
-    displayName: {
-      en: "Scatter",
-      zh: "散点图",
-    },
-  },
   segment: {
     name: "Segment",
     displayName: {
@@ -594,11 +601,25 @@ export default {
       zh: "树形列表",
     },
   },
+  treemap: {
+    name: "Treemap",
+    displayName: {
+      en: "Treemap",
+      zh: "矩形树图",
+    },
+  },
   upload: {
     name: "Upload",
     displayName: {
       en: "Upload",
       zh: "上传",
+    },
+  },
+  waterfall: {
+    name: "Waterfall",
+    displayName: {
+      en: "Waterfall",
+      zh: "瀑布图",
     },
   },
   watermark: {

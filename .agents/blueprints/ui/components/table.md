@@ -3,7 +3,7 @@
 - 职责（用户定 2026-12-08 拆分，同日二次拆分为分文件双成品）：本文件 = 渲染引擎 + Table 成品——
   - **引擎 `TableGrid`**：双层表格渲染（colgroup、头体两表、空态、斑马纹、虚拟切片、折叠列、caption），经 `renderHeadCell(column, index)` / `onRowClick(event, key)` / `onToggleRow(key)` / `toolbar` / `collapsed` / `frameRef` 等回调对数据操作开放挂点；`renderHeadCell` / `toolbar` 现由 DataTable 消费（见 data-table.md），行点击 / 选择挂点待后续重建——Table-only 引入不携带数据操作代码，DatePicker / Popover / filter-query / ButtonRoot 依赖不随 Table 引入
   - **`Table`（普通表格，纯展示）**：按列配置渲染、caption 说明块、空态与加载、斑马纹、虚拟滚动、折叠列单元格、窄屏 `data-label` 数据发布、`headExtra` 附加行；**不带任何数据操作**——无排序、无筛选、无行选择、无列显隐 / 拖动 / 工具栏；列配置里的 `sortable` / `compare` / `filterable` / `filterType` / `options` / `filterFetcher` 六项由 DataTable 消费、Table 忽略；`customSort` 暂无消费方
-  - 原语 `TableRoot`（根 div）/ `TableHead` / `TableBody` / `TableBase`（`tableLayout: fixed`）照旧导出；共享值行原语 `ValueRow` 也在本文件导出——整行 Checkbox 的原生 label（值文案入 children，点文案即切换，选中态由复选框指示器承担、不叠尾部勾，`checked` 支持三态 `indeterminate`），由 DataTable 的筛选值清单消费；共享类型 `TableColumn`、`SortState`（含可选 `sequence?: string[]`）、`SortDirection`、`TableFilterType`、`TableTexts`、`TableControlClassNames`、`TableClassNames`、`TableProps` 都在本文件
+  - 原语 `TableRoot`（根 div）/ `TableHead` / `TableBody` / `TableBase`（`tableLayout: fixed`）照旧导出；共享值行原语 `ValueRow` 也在本文件导出——整行 Checkbox 的原生 label（值文案入 children，点文案即切换，选中态由复选框指示器承担、不叠尾部勾，`checked` 支持三态 `indeterminate`），由 DataTable 的筛选值清单与列顺序行消费；共享类型 `TableColumn`、`SortState`（含可选 `sequence?: string[]`）、`SortDirection`、`TableFilterType`、`TableTexts`、`TableControlClassNames`、`TableClassNames`、`TableProps` 都在本文件
   - Filter 组件删除（用户定 2026-12-08）：不设独立高级筛选组件；`toolbarExtra` 槽由 DataTable 转给消费方自组合（如 FilterCombobox 触发钮）；`FilterRule[]` / `FilterOperator` 契约唯一正本在 `utils/filter-query.ts`。选中数回显与批量操作不归表格——表格不出第二行，消费方经 Pagination 的 `summary` 槽承载
   - 引擎共享常量（数据表格重建时消费）：`SELECTION_KEY`（选择列内部键 `__selection`）、`SELECTION_COLUMN_WIDTH`（44）、`MIN_COLUMN_WIDTH`（64）、`INTERACTIVE_ROW_SELECTOR`（行点击选中的交互元素排除表选择器）；`DEFAULT_ROW_HEIGHT = 45` 模块内私有，Table 缺省 45
 
@@ -29,7 +29,9 @@
 - 表体单元格带 `data-label`（取该列字符串 `header`；非字符串表头不发）——消费方自建窄屏形态时的列名数据来源，皮肤自身不换形
 - 根 div 合并 `styles.wrapper`；`styles.table` 给两个 `table`
 - `headExtra`：thead 尾渲染的额外行节点（消费方自带 `<tr>`）；批量行已废除——表格不出第二行
-- `classNames` / `styles` 槽位：`table / col / caption / frame / head / headContent / headRow / headCell / headLabel / headActions / body / row / cell / cellCollapse / empty` 双方通用（`headActions` 只由 DataTable 的表头操作行消费）；数据操作槽 `filterButton / filterPanel / sortGroup / sequenceList / sequenceRow / panelInput / valueSearch / valueList / valueRow / numberList / numberRow / addCondition / conditionRow / panelFooter / toolbar / columnsButton / columnsPanel / date / checkbox / multiCombobox` 由 DataTable 消费，`sortIcon / dragHandle / panelTabs / panelTab / panelBody` 暂留（行选择 / 列拖动未重建）；`date` / `checkbox` / `multiCombobox` 是控制槽（对象，非字符串），皮肤整包注入嵌套件皮肤，消费方可在其上细调；`styles: wrapper / table`；`caption` 作用于卡片上方说明块、`frame` 作用于卡片容器
+- `classNames` / `styles` 槽位：`table / col / caption / frame / head / headContent / headRow / headCell / headLabel / headActions / body / row / cell / cellCollapse / empty` 双方通用（`headActions` 只由 DataTable 的表头操作行消费）；数据操作槽 `filterButton / filterPanel / sortGroup / sequenceList / sequenceRow / panelInput / valueSearch / valueList / valueRow / numberList / numberRow / addCondition / conditionRow / panelFooter / toolbar / columnsButton / columnsPanel / columnsRow / columnsRowLabel / dragHandle / date / checkbox / multiCombobox` 由 DataTable 消费，`sortIcon / panelTabs / panelTab / panelBody` 暂留（行选择 / 面板分页未重建）；`date` / `checkbox` / `multiCombobox` 是控制槽（对象，非字符串），皮肤整包注入嵌套件皮肤，消费方可在其上细调；`styles: wrapper / table`；`caption` 作用于卡片上方说明块、`frame` 作用于卡片容器
+- `dragHandle`：列顺序行与枚举序列行共用的拖柄槽（`data-drag-handle` 原生 button），指针拖拽内核 `utils/use-drag`，触屏靠 `touch-action: none` 起拖，不依赖 HTML5 拖放
+- 键盘：Table 自身无可聚焦通路；消费方经 `render` / `header` 渲染的可聚焦元素自然进入 Tab 序
 
 ## 行为 / 状态
 
@@ -40,5 +42,4 @@
 - 行 key：行身份单一由 `rowKey?: (row: T) => string` 提供，行 React key 与选择键同源——React key 取 `rowKey?.(row) ?? i`；`getKey` 不再存在（与 ListBox/Masonry 的项级 `getKey` 分域并存）
 - 空态：可见行集为空时渲染单行 `td colSpan={可见列数}`，内容 `empty ?? (loading ? "Loading..." : "No data")`
 - 表头文字：`column.header ?? column.key` 包进 `<span data-head-label className={classNames?.headLabel}>` 直出（单行截断，不折行）；列宽下限自动抬到表头自然宽（见列宽模型）
-- 表头 `th scope="col"`：输出 `data-col`（列 key，测量键）与 `data-align`；Table 头格只出文案 span，不发任何操作属性（`aria-sort` / `data-sortable` / `data-sorted` / `data-filterable` / `data-filtered` / `data-drag-over` 由 DataTable 发出）
-- 键盘：Table 自身无可聚焦通路；消费方经 `render` / `header` 渲染的可聚焦元素自然进入 Tab 序
+- 表头 `th scope="col"`：输出 `data-col`（列 key，测量键）与 `data-align`；Table 头格只出文案 span，不发任何操作属性（`aria-sort` / `data-sortable` / `data-sorted` / `data-filterable` / `data-filtered` 由 DataTable 发出）

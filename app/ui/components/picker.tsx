@@ -2,6 +2,7 @@
 import * as React from "react";
 import { useFloatingPanel } from "../utils/use-floating-panel";
 import { useFloatingPosition, useMergedPanelRef } from "../utils/floating-position";
+import { Field } from "./field";
 export interface PickerRootProps extends Omit<React.ComponentProps<"div">, "className"> {
     className?: string;
     anchorName?: string;
@@ -32,6 +33,7 @@ export interface PickerClassNames {
     input?: string;
     leading?: string;
     trailing?: string;
+    label?: string;
     popover?: string;
 }
 export interface PickerStyles {
@@ -50,13 +52,15 @@ export interface PickerProps extends Omit<PickerInputProps, "value" | "defaultVa
     onOpenChange?: (open: boolean) => void;
     leading?: React.ReactNode;
     trailing?: React.ReactNode;
+    /** 浮动标签：由 Field 外壳绘制，空值未聚焦时停在值线上承担空态文案（不提供 placeholder）。 */
+    label?: React.ReactNode;
     children?: React.ReactNode;
     panelRef?: React.Ref<HTMLDivElement>;
     matchPanelWidth?: boolean;
     classNames?: PickerClassNames;
     styles?: PickerStyles;
 }
-export function Picker({ className, value: controlledValue, defaultValue = "", onValueChange, open: controlledOpen, defaultOpen = false, onOpenChange, disabled, leading, trailing, children, panelRef, matchPanelWidth = true, classNames, styles, style, onClick: onClickProp, onKeyDown: onKeyDownProp, "aria-invalid": ariaInvalid, ...props }: PickerProps) {
+export function Picker({ className, value: controlledValue, defaultValue = "", onValueChange, open: controlledOpen, defaultOpen = false, onOpenChange, disabled, leading, trailing, label, children, panelRef, matchPanelWidth = true, classNames, styles, style, onClick: onClickProp, onKeyDown: onKeyDownProp, "aria-invalid": ariaInvalid, ...props }: PickerProps) {
     const anchorName = `--picker-${React.useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "")}`;
     const panelId = `${anchorName}-panel`;
     const popoverRef = useMergedPanelRef<HTMLDivElement>(panelRef);
@@ -85,9 +89,8 @@ export function Picker({ className, value: controlledValue, defaultValue = "", o
         onValueChange?.(e.target.value);
     };
     return (<>
-      <PickerRoot anchorName={anchorName} style={style} className={className} data-open={open || undefined} data-invalid={ariaInvalid || undefined} data-disabled={disabled || undefined} aria-disabled={disabled || undefined}>
-        {leading ? (<span className={classNames?.leading} style={styles?.leading}>{leading}</span>) : null}
-        <PickerInput {...props} disabled={disabled} aria-invalid={ariaInvalid} style={styles?.input} value={value} aria-expanded={open} aria-controls={panelId} onClick={(e) => {
+      <Field data-anchor-name={anchorName} style={style} className={className} data-open={open || undefined} data-invalid={ariaInvalid || undefined} data-disabled={disabled || undefined} aria-disabled={disabled || undefined} label={label} filled={value.length > 0} disabled={disabled} invalid={ariaInvalid === true || ariaInvalid === "true"} classNames={{ label: classNames?.label }} prefix={leading ? (<span className={classNames?.leading} style={styles?.leading}>{leading}</span>) : undefined} suffix={trailing ? (<span className={classNames?.trailing} style={styles?.trailing}>{trailing}</span>) : undefined}>
+        <PickerInput {...props} disabled={disabled} aria-invalid={ariaInvalid} style={styles?.input} value={value} aria-expanded={open} aria-controls={panelId} aria-label={typeof label === "string" ? label : props["aria-label"]} onClick={(e) => {
             onClickProp?.(e);
             if (!e.defaultPrevented)
                 handleOpenChange(!open);
@@ -104,10 +107,7 @@ export function Picker({ className, value: controlledValue, defaultValue = "", o
                 handleOpenChange(true);
             }
         }} data-trailing={trailing ? "true" : undefined} className={classNames?.input}/>
-        {trailing && (<span style={styles?.trailing} className={classNames?.trailing}>
-            {trailing}
-          </span>)}
-      </PickerRoot>
+      </Field>
       <PickerContent ref={popoverRef} id={panelId} anchorName={anchorName} matchWidth={matchPanelWidth} onKeyDown={(e) => {
             if (e.key === "Escape") {
                 e.preventDefault();

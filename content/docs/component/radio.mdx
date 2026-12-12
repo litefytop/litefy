@@ -1,6 +1,6 @@
 ---
 title: Radio
-description: A parts-based radio component with an options-driven group — arrow-key navigation comes natively from the shared name
+description: Radio built from parts, grouping driven by options — arrow-key navigation comes natively from a shared name
 ---
 
 ## Installation
@@ -9,7 +9,7 @@ description: A parts-based radio component with an options-driven group — arro
 
 ## Usage
 
-A basic radio in standalone and group modes — unchecked shows a hollow ring, checked fills the whole ring solid.
+A basic radio, single or grouped.
 
 <ComponentPreview
   name="radio-basic"
@@ -17,15 +17,13 @@ A basic radio in standalone and group modes — unchecked shows a hollow ring, c
 
 ### Compact
 
-`size="compact"` uses the native radio default look (brand color on `accent-primary`) with 28px rows; the group and the standalone radio take it the same way.
+`size="compact"` uses the native radio look (`accent-primary` in the brand color) on a 28px row; groups and single items tighten together.
 
 <ComponentPreview name="radio-compact" />
 
 ### Disabled
 
-Group-level `disabled` and each option's `disabled` are configured independently; the radio is disabled when either is true.
-
-The native radio is disabled, the ring uses `bg-disabled`, and the label uses `text-disabled-foreground` and `cursor-not-allowed`.
+Either group-level or option-level `disabled` disables the item, natively on the radio.
 
 <ComponentPreview name="radio-disabled" />
 
@@ -33,34 +31,32 @@ The native radio is disabled, the ring uses `bg-disabled`, and the label uses `t
 
 ### High-level Components
 
-Ready-to-use finished components.
-
 #### Radio
 
-| Prop              | Type                             | Description                                                                                         |
-| ----------------- | -------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `size`            | `"regular" \| "compact"`         | Size tier: regular is the 16px ring with a 44px hit row, compact uses the native radio look with 28px rows, defaults to `regular` |
-| `children`        | `React.ReactNode`                | The radio's label content                                                                           |
-| `checked`         | `boolean`                        | Controlled checked state, defaults to `false`                                                       |
-| `defaultChecked`  | `boolean`                        | Default checked state in uncontrolled mode, defaults to `false`                                     |
-| `onCheckedChange` | `(checked: boolean) => void`     | Called when checked                                                                                 |
-| `indicator`       | `React.ReactNode`                | Custom indicator content, appended inside the ring                                                  |
-| `classNames`      | `{ input?; indicator?; label? }` | Custom class names for the input, the ring and the label                                            |
-| `styles`          | `{ indicator?; label? }`         | Inline styles for the indicator and the label                                                       |
-| `className`       | `string`                         | Custom class name, applied to the label                                                             |
-| `...props`        | `React.ComponentProps<"input">`  | Supports all native input props (except `type` and `className`), such as `name`, `value`, `disabled` |
+| Prop | Type | Description |
+| ----------------- | -------------------------------- | ------------------------------------------------------------------- |
+| `size` | `"regular" \| "compact"` | Size tier: regular is a 16px ring on a 44px hit row, compact the native radio look on a 28px row, defaults to `regular` |
+| `children` | `React.ReactNode` | Radio content |
+| `checked` | `boolean` | Controlled checked state, defaults to `false` |
+| `defaultChecked` | `boolean` | Initial checked state when uncontrolled, defaults to `false` |
+| `onCheckedChange` | `(checked: boolean) => void` | Fires when checked |
+| `indicator` | `React.ReactNode` | Custom indicator content appended inside the ring |
+| `classNames` | `{ input?; indicator?; label? }` | Classes for input, ring and label |
+| `styles` | `{ indicator?; label? }` | Inline styles for indicator and label |
+| `className` | `string` | Class on the label |
+| `...props` | `React.ComponentProps<"input">` | All native input props (except `type`, `className`), such as `name`, `value`, `disabled` |
 
 #### RadioOptionConfig
 
-| Field        | Type                                                               | Description                                                |
-| ------------ | ------------------------------------------------------------------ | ---------------------------------------------------------- |
-| `label`      | `string`                                                           | Option display text                                        |
-| `value`      | `string`                                                           | Unique identifying value                                   |
-| `disabled`   | `boolean`                                                          | Disables the option, defaults to `false`                   |
-| `indicator`  | `React.ReactNode`                                                  | Custom indicator; takes precedence over `common.indicator` |
-| `classNames` | `{ input?; indicator?; label? }`                                   | Per-option part class names; take precedence over `common` |
-| `styles`     | `{ indicator?: React.CSSProperties; label?: React.CSSProperties }` | Per-option part styles; take precedence over `common`      |
-| `onCheckedChange` | `(checked: boolean) => void` | Called when this option's checked state changes; takes precedence over the group |
+| Field | Type | Description |
+| ------------ | ------------------------------------------------------------------ | ------------------------------- |
+| `label` | `string` | Option text |
+| `value` | `string` | Unique value |
+| `disabled` | `boolean` | Disables the option, defaults to `false` |
+| `indicator` | `React.ReactNode` | Custom indicator, taking precedence over `common.indicator` |
+| `classNames` | `{ input?; indicator?; label? }` | Per-option part classes, taking precedence over `common` |
+| `styles` | `{ indicator?: React.CSSProperties; label?: React.CSSProperties }` | Per-option part styles, taking precedence over `common` |
+| `onCheckedChange` | `(checked: boolean) => void` | Per-option change callback, taking precedence over the group's |
 
 ---
 
@@ -68,43 +64,39 @@ Ready-to-use finished components.
 
 #### RadioRoot
 
-The bare radio input — the regular-tier skin hides it (via the utility classes in `classNames.input`), and the indicator reads its checked state through `:has(:checked)`; the compact-tier skin no longer hides it and presents it natively.
+Bare radio input: the regular tier hides it (`classNames.input`) and the indicator reads state via `:has(:checked)`; the compact tier shows it natively.
 
 #### RadioIndicator
 
-The indicator part — its state-reading contract: `:has(:checked)` reads the checked state and `:has(:focus-visible)` reads the focus state; the actual presentation is defined by the loaded scheme.
-
-When assembling by hand, nest `RadioRoot` inside `RadioIndicator` and give every assembled root the same `name` — that is what makes them a native radio group.
+Indicator part reading `:has(:checked)` and `:has(:focus-visible)`, its look defined by the scheme; when assembling by hand, nest `RadioRoot` inside it — several roots sharing one `name` form a native radio group.
 
 #### RadioLabel
 
-The label wrapper (clicking it toggles the selection).
+Label wrapper (clicking toggles the selection).
 
 #### RadioGroup
 
-| Prop            | Type                                   | Description                                                                     |
-| --------------- | -------------------------------------- | ------------------------------------------------------------------------------- |
-| `options`       | `RadioOptionConfig[]`                  | The options data array                                                          |
-| `size`          | `"regular" \| "compact"`               | Size tier: regular is the 16px ring with a 44px hit row, compact uses the native radio look with 28px rows, for compact layouts such as table filter panels, defaults to `regular` |
-| `value`         | `string`                               | Controlled selected value                                                       |
-| `defaultValue`  | `string`                               | Default selected value in uncontrolled mode                                     |
-| `onValueChange` | `(value: string) => void`              | Called when the selected value changes                                          |
-| `disabled`      | `boolean`                              | Disables all options, defaults to `false`                                       |
-| `name`          | `string`                               | The group name — also enables native arrow-key navigation between options       |
-| `orientation`   | `"horizontal" \| "vertical"`           | Layout direction of the options, defaults to `"vertical"`                       |
-| `label`         | `React.ReactNode`                      | Group label rendered above the options, serving as the group's accessible name  |
-| `classNames`    | `{ root?; groupLabel? }`               | Custom class names for the container and the group label                        |
-| `className`     | `string`                               | Custom class name, applied to the container                                     |
-| `aria-label`    | `string`                               | Accessible label for the group, used when `label` is not set                    |
-| `common`        | `{ classNames?, styles?, indicator? }` | Common configuration applied to all options                                     |
+| Prop | Type | Description |
+| --------------- | -------------------------------------- | ----------------------- |
+| `options` | `RadioOptionConfig[]` | Option data |
+| `size` | `"regular" \| "compact"` | Size tier: regular is a 16px ring on a 44px hit row, compact the native radio look on a 28px row for dense layouts such as table filter panels, defaults to `regular` |
+| `value` | `string` | Controlled selected value |
+| `defaultValue` | `string` | Initial value when uncontrolled |
+| `onValueChange` | `(value: string) => void` | Fires on selection change |
+| `disabled` | `boolean` | Disables every option, defaults to `false` |
+| `name` | `string` | Group name — also enabling native arrow-key navigation between options |
+| `orientation` | `"horizontal" \| "vertical"` | Layout direction, defaults to `"vertical"` |
+| `label` | `React.ReactNode` | Group label above the options, acting as the accessible name |
+| `classNames` | `{ root?; groupLabel? }` | Classes for container and group label |
+| `className` | `string` | Class on the container |
+| `aria-label` | `string` | Accessible label, used when `label` is absent |
+| `common` | `{ classNames?, styles?, indicator? }` | Shared config applied to every option |
 
 ## Keyboard Interactions
 
 | Key | Description |
 | --- | --- |
-| `Tab` | Reaches the checked item in the `name` radio group, or the first item when nothing is checked — native radio group behavior |
-| `ArrowRight` / `ArrowDown` | Checks the next item sharing the `name` — native, requires a shared `name` |
-| `ArrowLeft` / `ArrowUp` | Checks the previous item sharing the `name` — native, requires a shared `name` |
+| `Tab` | Reaches the checked item of the `name` group, the first when none — native radio group behavior |
+| `ArrowRight` / `ArrowDown` | Selects the next item sharing `name` — native, needs a shared `name` |
+| `ArrowLeft` / `ArrowUp` | Selects the previous item sharing `name` — native, needs a shared `name` |
 | `Space` | Checks the focused radio — native |
-
-The skeleton itself handles no keys.

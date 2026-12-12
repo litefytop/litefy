@@ -9,7 +9,16 @@ description: 本地数据的滚动分页 hook —— 哨兵接近视口时自动
 
 ## 用法
 
-本地数据的滚动分页：从 `@/ui` 导入 `useLoadMore`，`const { visibleCount, hasMore, sentinelRef } = useLoadMore({ total: items.length })`；数据按 `items.slice(0, visibleCount)` 切片渲染，`hasMore` 为真时在列表后方挂哨兵元素 `<div ref={sentinelRef} />`，哨兵接近视口时可见切片自动增长。
+本地数据的滚动分页：哨兵接近视口时自动增长可见切片。
+
+```tsx
+import { useLoadMore } from "@/ui";
+
+const { visibleCount, hasMore, sentinelRef } = useLoadMore({ total: items.length });
+
+items.slice(0, visibleCount).map(renderRow);
+{hasMore && <div ref={sentinelRef} />}
+```
 
 ## API 参考
 

@@ -5,7 +5,7 @@
 ## 行为 / 状态
 
 - 导出 `Heatmap`；`rows: string[]`、`columns: string[]`、`values: number[][]`（`values[row][column]`）、`min?` / `max?`、`levels` 默认 6、`valueFormatter` 默认 `toLocaleString`、`ariaLabel`
-- 颜色：`useSameFamilyShades`（utils/use-chart-palette，`count = max(2, levels)`，与 `mono` 同一阶梯）按强度取同族色阶——低值贴背景（弱）、高值抵 `--primary` 原值（强）；`min` / `max` 缺省取全部有限值极值，低于 `min` 取首档、高于 `max` 取末档，零跨度时全格取中档
+- 颜色：`useSameFamilyShades`（utils/use-chart-palette，`count = max(2, levels)`，与 `mono` 同一阶梯）按强度取同族色阶——低值贴背景（弱）、高值抵 `--chart` 原值（强）；`min` / `max` 缺省取全部有限值极值，低于 `min` 取首档、高于 `max` 取末档，零跨度时全格取中档
 - 自身状态：`hover`（`{ row, column } | null`）
 - 布局：svg 视口 640 × 360；绘图区左 88 / 右 12 / 上 26 / 下 24；单元格均分绘图区，矩形内缩 1 留缝；行标签右对齐贴左缘，列标签居中标上缘
 - 行/列标签抽稀：行按绘图高度 / 28、列按绘图宽度 / 36 取上限，整除步长取整，先保证不重叠

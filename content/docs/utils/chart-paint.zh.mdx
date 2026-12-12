@@ -9,7 +9,15 @@ description: 图表家族的 canvas 绘制层 —— 绘图区矩形、网格、
 
 ## 用法
 
-chart-paint 是图表家族的 canvas 绘制层——给它一个 2D 上下文和一个 `PlotFrame`，它负责绘制绘图区、网格、坐标轴、系列、十字线与框选，全部跟随主题。从 `@/ui` 导入 `computePlotRect`、`drawYAxisGrid` 与 `drawLineSeries`：`const frame = computePlotRect(ctx, yTicks, width, height)` 量出绘图区，`drawYAxisGrid(ctx, frame, yTicks, textColor, gridColor)` 画网格与轴标签，`drawLineSeries(ctx, frame, points, { stroke: color, width: 2, fill: color, fillAlpha: 0.1 })` 画系列。
+图表的 canvas 绘制层：传入 2D 上下文与 `PlotFrame`，画出绘图区、网格、坐标轴、系列、十字线与框选。
+
+```ts
+import { computePlotRect, drawYAxisGrid, drawLineSeries } from "@/ui";
+
+const frame = computePlotRect(ctx, yTicks, width, height);
+drawYAxisGrid(ctx, frame, yTicks, textColor, gridColor);
+drawLineSeries(ctx, frame, points, { stroke: color, width: 2, fill: color, fillAlpha: 0.1 });
+```
 
 ## API 参考
 

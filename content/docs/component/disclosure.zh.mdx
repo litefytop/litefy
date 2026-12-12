@@ -9,17 +9,15 @@ description: 原生 details + summary 轻量披露，与折叠面板（Collapse�
 
 ## 用法
 
-原生 `<details>` + `<summary>` 披露，开合、互斥与键盘激活由浏览器接管，状态在 DOM 中、不支持受控。
+原生 `<details>` 披露，开合与互斥由浏览器接管；需要受控用 [Collapse](/zh/docs/component/collapse)。
 
 <ComponentPreview
   name="disclosure-basic"
 />
 
-> Disclosure 与 Collapse（折叠面板）二选一：Disclosure 由原生元素实现、零 JS 状态，开合为瞬时切换（无动画）；需要受控开合（`open` / `onOpenChange` 驱动状态）或高度动画时选 Collapse，其面板与状态管理体积稍大。
-
 ### 变体
 
-`variant` 切换外观：`bordered`（默认）保留卡片框与内容体分隔；`borderless` 为纯文本触发行，无框体装饰，悬停以下划线反馈。
+`variant` 切外观：`bordered`（默认）带卡片框与内容体分隔，`borderless` 为纯文本触发行。
 
 <ComponentPreview
   name="disclosure-borderless"
@@ -65,7 +63,7 @@ description: 原生 details + summary 轻量披露，与折叠面板（Collapse�
 
 #### Disclosure
 
-原生 `<details>` 披露。开合状态由 DOM 接管，不支持受控 `open`；`onOpenChange` 仅通知，无法反向驱动状态。
+原生 `<details>` 披露：开合由 DOM 接管，`onOpenChange` 仅通知。
 
 | 属性 | 类型 | 描述 |
 | --- | --- | --- |

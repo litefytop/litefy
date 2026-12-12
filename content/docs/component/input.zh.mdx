@@ -17,23 +17,19 @@ description: 支持前后置插槽和验证状态的输入框组件
 
 ### 紧凑档
 
-`size="compact"` 把字段壳压到 28px 高、去掉圆角，与紧凑按钮（`h-7`）齐高——用于表格工具栏、筛选面板这类紧凑行。
+`size="compact"` 压到 28px、无圆角，与紧凑按钮齐高，用于工具栏与筛选面板。
 
 <ComponentPreview name="input-compact" />
 
 ### 字段
 
-传入 `label` / `description` / `validate` 任一即组装字段：标签浮起嵌进输入框上边线豁口并缩小，带前置插槽时标签常浮不落、插件沉到值区同带。
+传 `label` / `description` / `validate` 任一即组装字段，标签嵌进上边线豁口；带前置插槽时标签常浮。
 
 <ComponentPreview name="input-field" />
 
 ### 禁用
 
-`disabled` 原生禁用输入框，点击字段壳不会将焦点传给输入框。
-
-外壳使用 `bg-disabled`、`text-disabled-foreground`、`cursor-not-allowed` 与 `select-none`。
-
-输入区使用 `pointer-events-none` 阻止选中文本。
+`disabled` 原生禁用输入框，点击字段壳不再传焦点，输入区不可选中文本。
 
 <ComponentPreview name="input-disabled" />
 
@@ -100,7 +96,7 @@ description: 支持前后置插槽和验证状态的输入框组件
 
 ## 键盘交互
 
-本组件不接管任何按键。任何零件都不挂 `onKeyDown`——按键全部由原生 `<input>` 处理，`Enter` 也一样（按 HTML 的规则提交外层表单）。
+不接管任何按键，全部由原生 `<input>` 处理（`Enter` 提交外层表单）。
 
 ## 数据属性
 

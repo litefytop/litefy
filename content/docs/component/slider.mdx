@@ -1,6 +1,6 @@
 ---
 title: Slider
-description: A simulated slider with horizontal and vertical orientations, pointer dragging and keyboard support
+description: Simulated slider for horizontal and vertical orientations, with pointer dragging and keyboard control
 ---
 
 ## Installation
@@ -9,15 +9,15 @@ description: A simulated slider with horizontal and vertical orientations, point
 
 ## Usage
 
-A slider simulated with divs: label, track and value on one row, value text always shown and hideable with `hideValue`; horizontal unless `orientation` is passed explicitly.
+A div-based slider with label, track and value on one line; `hideValue` hides the readout, and vertical needs an explicit `orientation`.
 
 <ComponentPreview
   name="slider-basic"
 />
 
-### Variants
+### Variant
 
-`data-variant="cell"` switches to the cell form: a thick track with the label and value embedded, a thin vertical bar at the end of the fill as the indicator, and pressing anywhere on the row starts dragging.
+`data-variant="cell"` switches to the cell form: label and value embedded in a thick track, pressing anywhere on the row drags.
 
 <ComponentPreview
   name="slider-variant"
@@ -25,7 +25,7 @@ A slider simulated with divs: label, track and value on one row, value text alwa
 
 ### Vertical
 
-`orientation="vertical"` switches to vertical: the vertical form does not render `label` and shows only the value; name it with `aria-label` and pair it with an external icon.
+`orientation="vertical"` goes vertical: no `label` is rendered, only the value, so name it with `aria-label` plus an external icon.
 
 <ComponentPreview
   name="slider-orientation"
@@ -33,9 +33,7 @@ A slider simulated with divs: label, track and value on one row, value text alwa
 
 ### Disabled
 
-`disabled` sets `aria-disabled` on the root element and natively disables the slider button, blocking both pointer and keyboard handling.
-
-The appearance uses `bg-disabled`, `text-disabled-foreground` and `cursor-not-allowed`.
+`disabled` marks `aria-disabled` on the root and natively disables the slider button, blocking both pointer and keyboard handling.
 
 <ComponentPreview name="slider-disabled" />
 
@@ -45,38 +43,36 @@ The appearance uses `bg-disabled`, `text-disabled-foreground` and `cursor-not-al
 
 #### Slider
 
-A simulated slider built from the parts below, encapsulating all state and interaction logic. The value is structurally clamped to `min` / `max`, so there is no invalid state to validate.
+The simulated slider composed of the parts below, holding all state and interaction. The value is structurally clamped by `min` / `max`, so there is no invalid state to validate.
 
-| Prop           | Type                                                 | Description                                                                                                                                                               |
-| -------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `value`        | `number`                                             | Current value (controlled)                                                                                                                                                |
-| `defaultValue` | `number`                                             | Initial value (uncontrolled), defaults to `0`                                                                                                                             |
-| `onChange`     | `(val: number) => void`                              | Called when the value changes through dragging, a track click or keyboard interaction                                                                                     |
-| `min`          | `number`                                             | Minimum value, defaults to `0`                                                                                                                                            |
-| `max`          | `number`                                             | Maximum value, defaults to `100`                                                                                                                                          |
-| `step`         | `number`                                             | Step size; decimals are kept to the step's precision, defaults to `1`                                                                                                     |
-| `orientation`  | `'horizontal' \| 'vertical'`                         | Track orientation; always horizontal by default, does not change with the viewport or pointer type; when a narrow screen or touch screen needs vertical, pass `orientation="vertical"` explicitly via a media query or JS condition; with vertical the minimum sits at the bottom, defaults to `'horizontal'` |
-| `disabled`     | `boolean`                                            | Disables pointer and keyboard interaction, defaults to `false`                                                                                                            |
-| `name`         | `string`                                             | Renders a hidden input for form submission                                                                                                                                |
-| `data-variant` | `'default' \| 'cell'`                                | Visual variant; `cell` is the cell form with a full-row (full-column when vertical) track, a transparent thumb with an `::after` thin vertical bar marker, and the label and value embedded bare inline, defaults to `'default'` |
-| `label`        | `React.ReactNode`                                    | Visible label associated with the slider via `aria-labelledby`; the default variant renders it beside the start of the track, the cell variant embeds it at the start of the track; vertical does not render `label`, use `aria-label` for naming instead |
-| `labelPlacement` | `'outside' \| 'inside'` | Label placement — fixed by the skin per form: `outside` for `default`, `inside` for `cell`; no need to pass it yourself |
-| `hideValue`    | `boolean`                                            | Toggle prop, off by default (value text shown); hides the value text when enabled, defaults to `false`                                                                    |
-| `hideIndicator` | `boolean`                                           | Hides the thin bar marker at the end of the fill on the cell variant, only applies with `data-variant="cell"`; position is then judged from the value text while the semantic value stays on `aria-valuenow`, defaults to `false` |
-| `id`           | `string`                                             | The slider's id, the target of the label's `htmlFor`, defaults to auto-generated                                                                                          |
-| `aria-label`   | `string`                                             | Accessible label when there is no visible label; mutually exclusive with `label`                                                                                          |
-| `className`    | `string`                                             | Custom class for the root                                                                                                                                                 |
-| `style`        | `React.CSSProperties`                                | Custom inline style for the root                                                                                                                                          |
-| `classNames`   | `{ track?: SlotClassName; fill?: SlotClassName; thumb?: SlotClassName; label?: SlotClassName; value?: SlotClassName; bubble?: string }` | The first five slots receive `({ disabled }) => string`; `bubble` is a fixed class name for the drag-increment bubble (whether it is enabled is up to the skin) |
-| `styles`       | `{ track?; fill?; thumb?; label?; value?; bubble? }` | Custom inline styles per part                                                                                                                                             |
-
-Keyboard support follows the WAI-ARIA slider pattern: arrow keys, PageUp/PageDown, Home and End.
+| Prop | Type | Description |
+| -------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `value` | `number` | Current value (controlled) |
+| `defaultValue` | `number` | Initial value when uncontrolled, defaults to `0` |
+| `onChange` | `(val: number) => void` | Fires when dragging, clicking the track or keys change the value |
+| `min` | `number` | Minimum, defaults to `0` |
+| `max` | `number` | Maximum, defaults to `100` |
+| `step` | `number` | Step; decimals follow the step precision, defaults to `1` |
+| `orientation` | `'horizontal' \| 'vertical'` | Track direction; horizontal by default regardless of viewport or pointer type — pass `orientation="vertical"` from a media query or JS condition when narrow or touch needs it; vertical puts the minimum at the bottom, defaults to `'horizontal'` |
+| `disabled` | `boolean` | Disables pointer and keyboard interaction, defaults to `false` |
+| `name` | `string` | Renders a hidden input for form submission |
+| `data-variant` | `'default' \| 'cell'` | Look variant; `cell` is the full-row (or full-column) track with a transparent thumb indicated by an `::after` tick, label and value bare inside, defaults to `'default'` |
+| `label` | `React.ReactNode` | Visible label wired via `aria-labelledby`; the default variant renders it at the track start, the cell variant embeds it there; vertical renders no `label`, name it with `aria-label` |
+| `labelPlacement` | `'outside' \| 'inside'` | Label position — the skin fixes it by form: `outside` for `default`, `inside` for `cell`; no need to pass |
+| `hideValue` | `boolean` | Hides the value text when on, defaults to `false` |
+| `hideIndicator` | `boolean` | Hides the fill-end tick in the cell variant (only with `data-variant="cell"`); position then follows the value text while `aria-valuenow` still carries the semantics, defaults to `false` |
+| `id` | `string` | Slider id, the `htmlFor` target of the label, generated by default |
+| `aria-label` | `string` | Accessible label without a visible one; exclusive with `label` |
+| `className` | `string` | Root class |
+| `style` | `React.CSSProperties` | Root inline style |
+| `classNames` | `{ track?: SlotClassName; fill?: SlotClassName; thumb?: SlotClassName; label?: SlotClassName; value?: SlotClassName; bubble?: string }` | The first five slots receive `({ disabled }) => string`; `bubble` is the fixed class of the drag delta bubble (whether it shows is the skin's call) |
+| `styles` | `{ track?; fill?; thumb?; label?; value?; bubble? }` | Inline styles per part |
 
 ---
 
 ### Composable Components
 
-Pure display parts with no built-in state or interaction, for advanced users to assemble freely.
+Display-only parts with no state or interaction, for advanced assembly.
 
 #### SliderRoot
 
@@ -84,41 +80,41 @@ The outermost container.
 
 #### SliderTrack
 
-The sliding track; its size and colors are defined by the loaded scheme.
+The track; its size and color come from the loaded scheme.
 
 #### SliderFill
 
-The progress fill; positioned entirely by the consumer's inline styles.
+The progress fill; its position is entirely up to your inline styles.
 
 #### SliderThumb
 
-The thumb, rendered as a `<button>`; the consumer wires up the events and the `role="slider"` aria attributes.
+The thumb, rendered as a `<button>`; events and `role="slider"` aria attributes are wired by you.
 
 #### SliderLabel
 
-The visible label, rendered as a `<label>`; its `htmlFor` points at the slider.
+The visible label, rendered as a `<label>` with `htmlFor` pointing at the thumb.
 
 #### SliderValue
 
-The current value text, rendered as a `<span aria-hidden>`; the semantic value is carried by `aria-valuenow`.
+Current value text, rendered as `<span aria-hidden>`; the semantic value lives in `aria-valuenow`.
 
 ### Width
 
-The whole horizontal row (label, track and value) flexes with its container, capped at 80 spacing units — 20rem, the same cap as field controls; override the root's `max-w` when you need more width. Vertical fixes a `w-1` thickness with `h-64` and does not flex; values scale with `--spacing`.
+Horizontal stretches with the container up to 20rem (matching field controls); vertical is `w-1` with `h-64` and does not stretch.
 
 ## Data Attributes
 
 | Attribute | Description |
 | --- | --- |
-| `[data-disabled]` | On the root element — present when the slider is disabled |
+| `[data-disabled]` | On the root — present while the slider is disabled |
 
 ## Keyboard Interactions
 
 | Key | Description |
 | --- | --- |
-| `ArrowRight` / `ArrowUp` | Increase by one step |
-| `ArrowLeft` / `ArrowDown` | Decrease by one step |
-| `PageUp` / `PageDown` | Large step — one tenth of the range |
-| `Home` | Jump to `min` |
-| `End` | Jump to `max` |
-| `Escape` | While dragging, cancels the drag and restores the value at drag start |
+| `ArrowRight` / `ArrowUp` | Increases by one step |
+| `ArrowLeft` / `ArrowDown` | Decreases by one step |
+| `PageUp` / `PageDown` | Large step — a tenth of the range |
+| `Home` | Jumps to `min` |
+| `End` | Jumps to `max` |
+| `Escape` | Cancels the current drag during dragging, restoring the drag start value |

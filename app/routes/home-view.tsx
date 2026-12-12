@@ -101,7 +101,7 @@ function LandingHero({ locale, pathname }: { locale: Locale; pathname: string })
           <h1 className="m-0 scroll-mt-20 py-4 mb-4 typo-headline">
             {t.title}
           </h1>
-          <p className="max-w-256 text-sm text-muted-foreground">{t.body}</p>
+          <p className="max-w-256 text-sm typo-secondary">{t.body}</p>
           <div className="flex flex-wrap gap-2">
             <Link to={componentsHref} className={buttonVariants.primary}>
               {t.componentsCta}
@@ -149,7 +149,7 @@ function StepsSection({ locale, pathname }: { locale: Locale; pathname: string }
             {t.eyebrow}
           </p>
           <h2 className="text-2xl font-medium">{t.title}</h2>
-          <p className="max-w-256 text-sm text-foreground">{t.body}</p>
+          <p className="max-w-256 text-sm typo-secondary">{t.body}</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           {steps.map((step) => (

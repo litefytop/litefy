@@ -1,6 +1,6 @@
 ---
 title: Segment
-description: A segmented control component for single-select, supporting controlled, uncontrolled and options-driven modes
+description: Single-select segmented control with controlled, uncontrolled and options-driven modes
 ---
 
 ## Installation
@@ -9,7 +9,7 @@ description: A segmented control component for single-select, supporting control
 
 ## Usage
 
-A data-driven segmented control for single-select, with controlled and uncontrolled modes.
+A data-driven segmented control for single selection, controlled or not.
 
 <ComponentPreview
   name="segment-basic"
@@ -17,7 +17,7 @@ A data-driven segmented control for single-select, with controlled and uncontrol
 
 ### Variants
 
-The `variant` prop switches the overall look — the default `bordered` is an outlined shell (unchecked items are text buttons and checked items become theme-colored blocks, with the same appearance and motion as the panel); `borderless` has no shell or border and fills the checked item with a theme-colored block.
+`variant` defaults to the `bordered` shell; `borderless` drops it.
 
 <ComponentPreview
   name="segment-variants"
@@ -25,7 +25,7 @@ The `variant` prop switches the overall look — the default `bordered` is an ou
 
 ### Disabled
 
-Group-level `disabled` and each option's `disabled` are configured independently; the button is natively disabled when either is true, with the disabled classes `text-disabled-foreground` and `cursor-not-allowed`.
+Either group-level or option-level `disabled` natively disables the button.
 
 <ComponentPreview name="segment-disabled" />
 
@@ -33,32 +33,28 @@ Group-level `disabled` and each option's `disabled` are configured independently
 
 ### High-level Components
 
-Ready-to-use composite components.
-
 #### SegmentGroup
 
-| Prop             | Type                          | Description                                                                                                                                                                                     |
-| ---------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `options`        | `SegmentOptionConfig[]`       | The options data array                                                                                                                                                                          |
-| `value`          | `string`                      | Controlled selected value                                                                                                                                                                       |
-| `defaultValue`   | `string`                      | Default selected value in uncontrolled mode                                                                                                                                                     |
-| `onValueChange`  | `(value: string) => void`     | Called when the selected value changes                                                                                                                                                          |
-| `variant`        | `"borderless" \| "bordered"` | Checked look, defaulting to `bordered`: unchecked items are text buttons and checked items become theme-colored blocks inside an outlined container; `borderless` has no shell or border, fills the checked item with a theme-colored block, and has no hover |
-| `disabled`       | `boolean`                     | Disables all options, defaults to `false`                                                                                                                                                       |
-| `className`      | `string`                      | Custom class name, applied to the container                                                                                                                                                     |
-| `itemClassName`  | `string`                      | Custom class name, applied to each segment button                                                                                                                                               |
-
-Keyboard: a radiogroup with roving tabindex — the arrow keys move to and select the next / previous enabled option, `Home` / `End` jump to the ends, `Enter` / `Space` activate.
+| Prop | Type | Description |
+| ---------------- | ----------------------------- | --------------------------------------------------------- |
+| `options` | `SegmentOptionConfig[]` | Option data |
+| `value` | `string` | Controlled selected value |
+| `defaultValue` | `string` | Initial value when uncontrolled |
+| `onValueChange` | `(value: string) => void` | Fires on selection change |
+| `variant` | `"borderless" \| "bordered"` | Selected look, defaults to `bordered`: unselected items are text buttons inside an outlined container, the selected one turns into a primary block; `borderless` has no shell or border, the selected item fills primary with no hover |
+| `disabled` | `boolean` | Disables every option, defaults to `false` |
+| `className` | `string` | Class on the container |
+| `itemClassName` | `string` | Class on each segment button |
 
 ### SegmentOptionConfig
 
-| Field       | Type              | Description                                              |
-| ----------- | ----------------- | -------------------------------------------------------- |
-| `label`     | `string`          | Option display text                                      |
-| `value`     | `string`          | Unique identifying value                                 |
-| `disabled`  | `boolean`         | Disables the option, defaults to `false`                 |
-| `className` | `string`          | Custom class name; takes precedence over `itemClassName` |
-| `attrs` | `Record<string, string>` | Extra attributes spread onto this option's node (such as `data-*`) |
+| Field | Type | Description |
+| ----------- | ----------------- | ------------------------------------------- |
+| `label` | `string` | Option text |
+| `value` | `string` | Unique value |
+| `disabled` | `boolean` | Disables the option, defaults to `false` |
+| `className` | `string` | Class taking precedence over `itemClassName` |
+| `attrs` | `Record<string, string>` | Extra attributes on the option node (such as `data-*`) |
 
 ---
 
@@ -66,26 +62,26 @@ Keyboard: a radiogroup with roving tabindex — the arrow keys move to and selec
 
 #### Segment
 
-A single segment part with radio semantics; it holds no internal state — `checked` must be provided from outside.
+A single segment with radio semantics and no internal state — `checked` must come from outside.
 
-| Prop        | Type                             | Description                                                                     |
-| ----------- | -------------------------------- | ------------------------------------------------------------------------------- |
-| `children`  | `React.ReactNode`                | The segment button's content                                                    |
-| `checked`   | `boolean`                        | Checked state, drives `aria-checked`, defaults to `false`                       |
-| `className` | `string`                         | Custom class name                                                               |
-| `...props`  | `React.ComponentProps<"button">` | Supports all native button props (except `type`), such as `onClick`, `disabled` |
+| Prop | Type | Description |
+| ----------- | -------------------------------- | ------------------------------------------------------------- |
+| `children` | `React.ReactNode` | Segment button content |
+| `checked` | `boolean` | Checked state driving `aria-checked`, defaults to `false` |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"button">` | All native button props (except `type`), such as `onClick`, `disabled` |
 
 ## Keyboard Interactions
 
 | Key | Description |
 | --- | --- |
-| `ArrowRight` / `ArrowDown` | Focuses and checks the next enabled segment, wrapping at the end |
-| `ArrowLeft` / `ArrowUp` | Focuses and checks the previous enabled segment, wrapping at the start |
-| `Home` | Jumps to the first enabled segment |
-| `End` | Jumps to the last enabled segment |
+| `ArrowRight` / `ArrowDown` | Focuses and selects the next available segment, wrapping at the end |
+| `ArrowLeft` / `ArrowUp` | Focuses and selects the previous available segment, wrapping at the start |
+| `Home` | Jumps to the first available segment |
+| `End` | Jumps to the last available segment |
 | `Enter` / `Space` | Activates the focused segment |
 
-Uses roving tabindex: only the checked segment is reachable by `Tab`.
+Roving tabindex: only the selected segment is reachable by Tab.
 
 ## Data Attributes
 

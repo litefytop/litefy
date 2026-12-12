@@ -8,6 +8,8 @@ import React, { useCallback, useEffect, useState, useSyncExternalStore } from "r
 import { useSpin } from "../utils/use-spin";
 import { getSchemeDurationMs } from "../utils/scheme-duration";
 export type ToastType = "success" | "error" | "warning" | "info";
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
+const EXIT_OFFSET_PX = 6;
 export type CloseEvent = {
     type: "auto" | "manual" | "complete";
     id?: string | number;
@@ -30,18 +32,6 @@ export interface ToastContentProps extends Omit<React.ComponentProps<"div">, "cl
 export function ToastContent(props: ToastContentProps) {
     return <div {...props}/>;
 }
-export interface ToastTitleProps extends Omit<React.ComponentProps<"div">, "className"> {
-    className?: string;
-}
-export function ToastTitle(props: ToastTitleProps) {
-    return <div {...props}/>;
-}
-export interface ToastDescriptionProps extends Omit<React.ComponentProps<"div">, "className"> {
-    className?: string;
-}
-export function ToastDescription(props: ToastDescriptionProps) {
-    return <div {...props}/>;
-}
 export interface ToastCloseProps extends Omit<React.ComponentProps<"button">, "className" | "type"> {
     className?: string;
 }
@@ -50,11 +40,10 @@ export function ToastClose({ className, children, ...props }: ToastCloseProps) {
       {children ?? <X/>}
     </button>);
 }
-export type ToastItemProps = Omit<React.ComponentProps<"div">, "className" | "style" | "title"> & {
+export type ToastItemProps = Omit<React.ComponentProps<"div">, "className" | "style" | "title" | "content"> & {
     id?: string | number;
     type?: ToastType;
-    title?: React.ReactNode;
-    description?: React.ReactNode;
+    content?: React.ReactNode;
     icon?: React.ReactNode;
     duration?: number;
     closable?: boolean;
@@ -66,16 +55,12 @@ export type ToastItemProps = Omit<React.ComponentProps<"div">, "className" | "st
         surface?: string;
         icon?: string;
         content?: string;
-        title?: string;
-        description?: string;
         close?: string;
     };
     styles?: {
         surface?: React.CSSProperties;
         icon?: React.CSSProperties;
         content?: React.CSSProperties;
-        title?: React.CSSProperties;
-        description?: React.CSSProperties;
         close?: React.CSSProperties;
     };
 };
@@ -139,7 +124,10 @@ const toastIcons: Record<ToastType, React.ReactNode> = {
     info: <CircleHelp/>,
 };
 const EXIT_DURATION_HOOK = "--duration-lg";
-function ToastItem({ isExpanded = false, id, type, duration, closable, onClose, icon: customIcon, title, description, classNames, styles, ...restProps }: ToastItemProps) {
+function ToastItem({ isExpanded = false, id, type, duration, closable, onClose, icon: customIcon, content, classNames, styles, stacked = false, depth = 0, ...restProps }: ToastItemProps & {
+    stacked?: boolean;
+    depth?: number;
+}) {
     const [isExiting, setIsExiting] = useState(false);
     const [tapped, setTapped] = useState(false);
     const paused = isExpanded || tapped;
@@ -155,11 +143,9 @@ function ToastItem({ isExpanded = false, id, type, duration, closable, onClose, 
         const el = rootRef.current;
         const exitMs = el ? getSchemeDurationMs(el, EXIT_DURATION_HOOK) : 0;
         if (el && exitMs > 0) {
-            const gap = Number.parseFloat(getComputedStyle(el.parentElement ?? el).rowGap) || 0;
-            el.style.overflow = "hidden";
             el.animate([
-                { height: `${el.offsetHeight}px`, marginBottom: "0px", opacity: "1" },
-                { height: "0px", marginBottom: `${-gap}px`, opacity: "0" },
+                { opacity: "1", transform: "translateY(0px)" },
+                { opacity: "0", transform: `translateY(${-EXIT_OFFSET_PX}px)` },
             ], { duration: exitMs, easing: "ease-out", fill: "forwards" });
         }
         setTimeout(() => {
@@ -168,7 +154,7 @@ function ToastItem({ isExpanded = false, id, type, duration, closable, onClose, 
         }, exitMs);
     }, [id, onClose]);
     useEffect(() => {
-        const d = duration ?? 5000;
+        const d = duration ?? 3000;
         if (d === Infinity || paused) {
             return;
         }
@@ -193,18 +179,13 @@ function ToastItem({ isExpanded = false, id, type, duration, closable, onClose, 
         };
     }, [handleDismiss, id]);
     const icon = customIcon ?? toastIcons[type || "success"];
-    return (<ToastRoot {...restProps} ref={rootRef} role="status" data-type={type} data-expanded={isExpanded} data-tapped={tapped || undefined} data-exiting={isExiting} onClick={() => setTapped((current) => !current)} className={classNames?.root}>
+    return (<ToastRoot {...restProps} ref={rootRef} role="status" data-toast-id={id} data-type={type} data-expanded={isExpanded} data-stacked={stacked || undefined} data-depth={depth || undefined} data-tapped={tapped || undefined} data-exiting={isExiting} onClick={() => setTapped((current) => !current)} className={classNames?.root}>
       <span aria-hidden data-surface="" data-type={type} className={classNames?.surface} style={styles?.surface}/>
       {icon && (<ToastIcon data-type={type} className={classNames?.icon} style={styles?.icon}>
           {icon}
         </ToastIcon>)}
       <ToastContent className={classNames?.content} style={styles?.content}>
-        <ToastTitle className={classNames?.title} style={styles?.title}>
-          {title}
-        </ToastTitle>
-        {description && (<ToastDescription className={classNames?.description} style={styles?.description}>
-            {description}
-          </ToastDescription>)}
+        {content}
       </ToastContent>
       {closable && (<ToastClose className={classNames?.close} style={styles?.close} onClick={(e) => {
                 e.stopPropagation();
@@ -254,7 +235,34 @@ function ToastContainer({ visibleToasts = 3, className, ...props }: ToastContain
     const [expandedTimeout, setExpandedTimeout] = useState<NodeJS.Timeout | null>(null);
     const prevCount = React.useRef(0);
     const viewportRef = React.useRef<HTMLElement>(null);
-    const filteredToasts = toasts.slice(-visibleToasts);
+    const prevRects = React.useRef(new Map<string, number>());
+    const filteredToasts = toasts.slice(-visibleToasts).toReversed();
+    const toastKey = filteredToasts.map((toast) => toast.id).join("|");
+    useIsomorphicLayoutEffect(() => {
+        const viewport = viewportRef.current;
+        if (!viewport)
+            return;
+        const reflowMs = getSchemeDurationMs(viewport, EXIT_DURATION_HOOK);
+        const next = new Map<string, number>();
+        viewport.querySelectorAll<HTMLElement>("[data-toast-id]").forEach((node) => {
+            const key = node.dataset.toastId;
+            if (!key || node.dataset.exiting === "true")
+                return;
+            const top = node.offsetTop;
+            next.set(key, top);
+            const prev = prevRects.current.get(key);
+            if (prev === undefined || reflowMs === 0)
+                return;
+            const dy = prev - top;
+            if (Math.abs(dy) < 0.5)
+                return;
+            node.animate([
+                { transform: `translateY(${dy}px)` },
+                { transform: "translateY(0px)" },
+            ], { duration: reflowMs, easing: "ease-out" });
+        });
+        prevRects.current = next;
+    }, [toastKey, isExpanded]);
     React.useEffect(() => {
         const el = viewportRef.current;
         if (!el || filteredToasts.length === 0)
@@ -309,7 +317,7 @@ function ToastContainer({ visibleToasts = 3, className, ...props }: ToastContain
         return null;
     }
     return (<section aria-label="Notifications" {...props} ref={viewportRef} popover="manual" tabIndex={0} data-expanded={isExpanded} className={className} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} onFocus={handleFocus} onBlur={handleBlur}>
-      {filteredToasts.map((toast) => (<ToastItem key={toast.id} {...toast} isExpanded={isExpanded}/>))}
+      {filteredToasts.map((toast, depth) => (<ToastItem key={toast.id} {...toast} isExpanded={isExpanded} stacked={!isExpanded && depth > 0} depth={depth}/>))}
     </section>);
 }
 type ToastMethod = (options: ToastItemProps) => string | number;
@@ -341,7 +349,7 @@ type PromiseData<T> = {
 };
 function promise<T>(task: () => Promise<T>, data: PromiseData<T>) {
     const id = toastObserver.addToast({
-        title: data.loading,
+        content: data.loading,
         icon: <ToastSpinner/>,
         duration: Infinity,
         classNames: data.classNames,
@@ -349,12 +357,12 @@ function promise<T>(task: () => Promise<T>, data: PromiseData<T>) {
     task()
         .then((response) => {
         const message = typeof data.success === "function" ? data.success(response) : data.success;
-        toastObserver.updateToast(id, { title: message, type: "success", icon: undefined, duration: undefined });
+        toastObserver.updateToast(id, { content: message, type: "success", icon: undefined, duration: undefined });
         return undefined;
     })
         .catch((error) => {
         const message = typeof data.error === "function" ? data.error(error) : data.error;
-        toastObserver.updateToast(id, { title: message, type: "error", icon: undefined, duration: undefined });
+        toastObserver.updateToast(id, { content: message, type: "error", icon: undefined, duration: undefined });
     });
 }
 export { Toaster };

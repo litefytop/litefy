@@ -165,7 +165,7 @@ describe("data-table", () => {
         expect(Array.from(container.querySelectorAll("th")).some((th) => th.textContent?.includes("Owner"))).toBe(true);
     });
 
-    it("enum sort panel sorts by shortcut and drag reorder", () => {
+    it("enum sort panel reorders the sequence from the handle keyboard", () => {
         const container = mount(<FilterDemo />);
         const statusTh = thByText(container, "Status");
         expect(rowTexts(container)[0]).toContain("Design review");
@@ -177,20 +177,31 @@ describe("data-table", () => {
         click(statusTh.querySelector("[aria-label='Sort ascending']")!);
         expect(rowTexts(container)[0]).toContain("Design review");
         click(statusTh.querySelector("[aria-label='Sort Status']")!);
-        const dragRows = Array.from(statusTh.querySelectorAll<HTMLElement>("[draggable='true']"));
-        expect(dragRows.map((row) => row.textContent)).toEqual(["Doing", "Done", "Todo"]);
+        const handles = Array.from(statusTh.querySelectorAll<HTMLElement>("[data-drag-handle]"));
+        expect(handles.map((handle) => handle.getAttribute("aria-label"))).toEqual([
+            "Doing, Drag to reorder",
+            "Done, Drag to reorder",
+            "Todo, Drag to reorder",
+        ]);
         act(() => {
-            dragRows[1].dispatchEvent(new Event("dragstart", { bubbles: true }));
-        });
-        act(() => {
-            dragRows[2].dispatchEvent(new Event("dragover", { bubbles: true, cancelable: true }));
-        });
-        act(() => {
-            dragRows[2].dispatchEvent(new Event("dragend", { bubbles: true }));
+            handles[2].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true, cancelable: true }));
         });
         expect(statusTh.dataset.sorted).toBe("true");
         expect(rowTexts(container)[0]).toContain("Design review");
         expect(rowTexts(container)[9]).toContain("Audit tokens");
+    });
+
+    it("column picker reorders columns from the drag handle keyboard", () => {
+        const container = mount(<FilterDemo />);
+        click(container.querySelector("[aria-label='View']")!);
+        const ownerHandle = Array.from(container.querySelectorAll<HTMLElement>("[data-drag-handle]"))
+            .find((handle) => handle.getAttribute("aria-label")?.startsWith("Owner"));
+        expect(ownerHandle).toBeTruthy();
+        act(() => {
+            ownerHandle!.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true, cancelable: true }));
+        });
+        const keys = Array.from(container.querySelectorAll<HTMLElement>("th[data-col]")).map((th) => th.dataset.col);
+        expect(keys.slice(0, 2)).toEqual(["owner", "title"]);
     });
 
     it("number filter composes a between from greater-than and less-than condition rows", () => {

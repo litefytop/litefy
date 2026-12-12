@@ -10,6 +10,23 @@ export interface DonutSegment {
     ratio: number;
 }
 const round = (v: number) => Number(v.toFixed(4));
+const WIDE_CHAR = /[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6]/u;
+export function estimateTextWidth(text: string, fontSize = 12): number {
+    let units = 0;
+    for (const char of text) {
+        if (WIDE_CHAR.test(char))
+            units += 1;
+        else if (char === " ")
+            units += 0.28;
+        else if (char >= "0" && char <= "9")
+            units += 0.62;
+        else if (char >= "A" && char <= "Z")
+            units += 0.68;
+        else
+            units += 0.55;
+    }
+    return units * fontSize;
+}
 export function polar(cx: number, cy: number, r: number, deg: number): ChartPoint {
     const rad = (deg * Math.PI) / 180;
     return { x: round(cx + r * Math.cos(rad)), y: round(cy + r * Math.sin(rad)) };

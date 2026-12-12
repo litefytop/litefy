@@ -14,5 +14,5 @@ const countries = [
 ];
 
 export default function Demo() {
-  return <Combobox options={countries} defaultValue="China" disabled placeholder="Select a country" />;
+  return <Combobox options={countries} defaultValue="China" disabled label="Country" />;
 }

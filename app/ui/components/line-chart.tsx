@@ -75,7 +75,11 @@ export function LineChart({ data, series: configs, height = 240, time = true, di
     const containerRef = React.useRef<HTMLDivElement>(null);
     const canvasRef = React.useRef<HTMLCanvasElement>(null);
     const tooltipRef = React.useRef<HTMLDivElement>(null);
-    const palette = useChartPalette({ count: Math.max(1, configs.length), probeParentRef: wrapRef });
+    const palette = useChartPalette({
+        count: Math.max(1, configs.length),
+        defaultMode: configs.length <= 2 ? "mono" : "fixed",
+        probeParentRef: wrapRef,
+    });
     const [hidden, setHidden] = React.useState<ReadonlySet<number>>(new Set());
     const [themeTick, setThemeTick] = React.useState(0);
     const dataRef = React.useRef(data);

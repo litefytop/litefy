@@ -13,6 +13,13 @@ export default {
       zh: "卡片",
     },
   },
+  chip: {
+    name: "Chip",
+    displayName: {
+      en: "Chip",
+      zh: "标签",
+    },
+  },
   kbd: {
     name: "Kbd",
     displayName: {
@@ -25,6 +32,13 @@ export default {
     displayName: {
       en: "Paper",
       zh: "纸张",
+    },
+  },
+  texture: {
+    name: "Texture",
+    displayName: {
+      en: "Texture",
+      zh: "纹理",
     },
   },
   typography: {

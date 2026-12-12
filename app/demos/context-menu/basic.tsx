@@ -20,7 +20,7 @@ export default function Demo() {
       <ContextMenuHost />
       <div
         {...trigger}
-        className="card bg-card text-card-foreground flex h-40 flex-col items-center justify-center text-foreground"
+        className="card bg-card text-card-foreground flex h-40 flex-col items-center justify-center p-6 text-center text-foreground"
         style={trigger.style}
       >
         Right-click or long-press anywhere in this area

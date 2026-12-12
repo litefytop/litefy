@@ -1,0 +1,33 @@
+---
+title: Gauge
+description: Zero-dependency SVG half-circle gauge with a track, a value arc and a centered readout
+---
+
+A half-circle gauge that shows progress as a value arc.
+
+## Installation
+
+<Installation name="gauge" />
+
+## Usage
+
+<ComponentPreview
+  name="gauge-basic"
+/>
+
+## API Reference
+
+### Gauge
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `value` | `number` | Current value; outside `min`–`max` the arc length is clamped to the bounds |
+| `min` / `max` | `number` | Domain, default `0` – `100`; when `max <= min` the arc length is 0 |
+| `label` | `string` | Caption under the readout; not rendered when omitted |
+| `valueFormatter` | `(value: number) => string` | Number formatting for the readout, default `toLocaleString` |
+| `thickness` | `number` | Arc width in viewport units, default 16 |
+| `color` | `string` | Value arc color, default the theme accent |
+| `ariaLabel` | `string` | Accessible name for the chart; when omitted the SVG is marked `role="presentation"` |
+| `className` | `string` | Extra class names on the root element; default `w-full min-w-0` |
+| `classNames` | `GaugeClassNames` | Slot overrides: `root` / `svg` / `track` / `arc` / `readout` / `label` |
+| `styles` | `GaugeStyles` | Inline styles matching `classNames` |

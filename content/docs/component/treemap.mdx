@@ -1,0 +1,44 @@
+---
+title: Treemap
+description: A treemap that slices the canvas by share, each tile's area proportional to its value, with labels and values written in place
+---
+
+A treemap whose tiles are proportional to their values, for composition analysis such as storage usage or spend breakdown.
+
+## Installation
+
+<Installation name="treemap" />
+
+## Usage
+
+<ComponentPreview
+  name="treemap-basic"
+/>
+
+## API Reference
+
+### Treemap
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `data` | `TreemapItem[]` | Categories and values, see below; zero and negative values are left out of the layout |
+| `height` | `number` | SVG viewport height (width is fixed at 640 and scales with the container), default 320 |
+| `valueFormatter` | `(value: number) => string` | Formats in-tile values and the hover readout, default `toLocaleString` |
+| `ariaLabel` | `string` | Accessible name for the chart; when omitted the SVG is marked `role="presentation"` |
+| `className` | `string` | Extra class names on the root element; default `w-full min-w-0` |
+| `classNames` | `TreemapClassNames` | Slot overrides: `root` / `svg` / `tile` / `label` / `readout` |
+| `styles` | `TreemapStyles` | Inline styles matching `classNames` |
+
+### TreemapItem
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `label` | `string` | Category name, written in place when the tile fits it |
+| `value` | `number` | Share basis; decides the tile area |
+
+## Data Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `[data-hovered]` | On the tile under the pointer |
+| `[data-dimmed]` | On every other tile |

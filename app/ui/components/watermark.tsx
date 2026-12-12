@@ -28,7 +28,7 @@ export type WatermarkCanvasProps = Omit<React.ComponentProps<"canvas">, "classNa
     opacity?: number;
     className?: string;
 };
-export function WatermarkCanvas({ text, fontSize = 16, color = "muted-foreground", fontFamily = "sans-serif", rotate = -30, gap = 100, padding = 20, opacity = 0.3, className, ...props }: WatermarkCanvasProps) {
+export function WatermarkCanvas({ text, fontSize = 16, color = "foreground", fontFamily = "sans-serif", rotate = -30, gap = 100, padding = 20, opacity = 0.3, className, ...props }: WatermarkCanvasProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const [colorScheme, setColorScheme] = useState<"light" | "dark">(() => {
         if (typeof window === "undefined")

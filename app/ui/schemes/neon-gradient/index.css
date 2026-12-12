@@ -1,8 +1,8 @@
 /*
  * Neon Gradient — the scheme stylesheet.
  *
- * Purple brand, gradient family fills, contrast borders, family-coloured
- * elevation and JetBrains Mono as the terminal face. Two tiers, but only the
+ * Cyan brand (the flow's own blue), gradient family fills, contrast borders,
+ * family-coloured elevation and JetBrains Mono as the terminal face. Two tiers, but only the
  * canvas moves (blueprint `ui/schemes.md` 第 16 条): the day tier is a pale
  * purple canvas with the amber-700 wire and same-family soft shadows, the night
  * tier is a deep blue canvas with the yellow-400 wire and family glows. Brand
@@ -34,6 +34,11 @@
   --muted-foreground: oklch(38% 0.1 325);
   --disabled: oklch(92.2% 0 none); /* 禁用档固定中性灰 200 档，不随 muted 走 */
   --disabled-foreground: oklch(43.9% 0 none);
+  /* Typography lane / secondary ink (blueprint ui/schemes/typography.md 档 16):
+     the canvas's weaker ink — annotations, readings, inactive rows. Not the
+     muted surface's ink: muted-foreground pairs with g-muted only. */
+  --typo-secondary-color: oklch(46% 0.07 325);
+  --typo-secondary-color-dark: #c4b5fd;
   --border: #b45309; /* amber-700 — the contrast wire on a light canvas (4.65:1) */
 
   /* shadcn-aligned alias slots (schemes.md target state 2026-12-04 rule 2) */
@@ -50,8 +55,9 @@
      and the brand text / marker / stroke colour. */
   --accent: #f472b6; /* pink-400 */
   --accent-foreground: #0f0a1e;
-  --primary: #c084fc; /* purple-500 */
-  --primary-hover: #ec4899; /* pink-500 — the hover paint */
+  --primary: #22d3ee; /* cyan-400 — the flow's own blue, lifted out as the brand */
+  --chart: #22d3ee; /* the chart anchor: always chromatic, never the wire colours */
+  --primary-hover: #ec4899; /* pink-500 — the flow's other stop, the hover paint */
   --primary-foreground: #0f0a1e; /* deep ink: white reads only 1.8:1 on the cyan-400 flow stop */
 
   /* Semantic four — the hover step is the same family one shade deeper, and the
@@ -87,8 +93,12 @@
   --focus-glow-inset: inset 0 1px 6px rgba(14, 116, 144, 0.35);
 
   --link: #0e7490;
-  --scrollbar-thumb: linear-gradient(180deg, #0e7490, #be185d);
-  --scrollbar-thumb-hover: linear-gradient(180deg, #be185d, #0e7490);
+  /* Columnar lane: one fill for every vertical line/column piece — scrollbar
+     thumb, toc thumb, tree marker. Symmetric three stops so a short piece reads
+     the same flow as a long one; 700 depth by day so it holds on the pale
+     canvas. */
+  --fill-column: linear-gradient(180deg, #be185d, #0e7490, #be185d);
+  --fill-column-hover: linear-gradient(180deg, #0e7490, #be185d, #0e7490);
 
   /* Fill lane (blueprint rule 4) — values come from design.md `gradients` YAML.
      Brand, hover and the semantic families answer the neon set in both tiers;
@@ -109,8 +119,10 @@
   --fill-info-hover: linear-gradient(135deg, #3b82f6, #22d3ee);
 
   /* Glows have no physical basis on a light canvas — same-family coloured soft
-     shadows instead: pink for controls, purple for cards, both deepen on hover.
-     The press stays an inset activation, never a movement. */
+     shadows instead: pink for controls, cyan for cards, both deepen on hover.
+     A purple card shadow would sink into the purple muted surface the cards sit
+     on, so the card family answers the cyan brand. The press stays an inset
+     activation, never a movement. */
   --text-transform-label: uppercase;
   --transition-frame-properties:
     color, background-color, border-color, background-position, box-shadow;
@@ -118,15 +130,15 @@
   --shadow-frame-hover: 0 2px 10px rgba(190, 24, 93, 0.45);
   --shadow-frame-focus: 0 1px 6px rgba(14, 116, 144, 0.35);
   --shadow-frame-focus-destructive: 0 1px 6px rgba(190, 18, 60, 0.4);
-  --shadow-frame-active: inset 0 0 8px rgba(126, 34, 206, 0.35);
+  --shadow-frame-active: inset 0 0 8px rgba(8, 145, 178, 0.35);
   --shadow-frame-disabled: none;
-  --shadow-block: 0 2px 10px rgba(126, 34, 206, 0.28);
-  --shadow-block-hover: 0 3px 14px rgba(126, 34, 206, 0.38);
+  --shadow-block: 0 2px 10px rgba(8, 145, 178, 0.28);
+  --shadow-block-hover: 0 3px 14px rgba(8, 145, 178, 0.38);
   --shadow-checked:
-    0 0 0 2px var(--background), 0 0 0 4px var(--primary), 0 1px 6px rgba(126, 34, 206, 0.35);
+    0 0 0 2px var(--background), 0 0 0 4px var(--primary), 0 1px 6px rgba(8, 145, 178, 0.35);
   --shadow-unchecked: var(--shadow-frame), 0 0 0 2px var(--background), 0 0 0 4px var(--muted-foreground);
-  --shadow-elevated: 0 3px 14px rgba(126, 34, 206, 0.38);
-  --shadow-hint: 0 1px 6px rgba(126, 34, 206, 0.25);
+  --shadow-elevated: 0 3px 14px rgba(8, 145, 178, 0.38);
+  --shadow-hint: 0 1px 6px rgba(8, 145, 178, 0.25);
   --shadow-surface: var(--shadow-block);
   --radius-field-inner: max(0px, calc(var(--radius-md) - var(--border-width-frame)));
   --stroke-cap: round;
@@ -151,8 +163,8 @@
   --typo-overline-weight: var(--font-weight-medium);
   --typo-quote-border: 4px solid var(--primary);
   --typo-quote-padding: 1rem;
-  --typo-code-border: 1px solid rgba(168, 85, 247, 0.5);
-  --typo-code-bg: rgba(168, 85, 247, 0.08);
+  --typo-code-border: 1px solid rgba(34, 211, 238, 0.5);
+  --typo-code-bg: rgba(34, 211, 238, 0.08);
   --typo-code-foreground: var(--foreground);
   --typo-code-radius: var(--radius-xs);
   --typo-link-color: var(--link);
@@ -164,8 +176,6 @@
     var(--transition-duration-frame), var(--transition-duration-frame),
     var(--transition-duration-frame), 500ms, var(--transition-duration-frame);
   --scrollbar-size: 10px;
-  --scrollbar-thumb-bg: var(--scrollbar-thumb);
-  --scrollbar-thumb-hover-bg: var(--scrollbar-thumb-hover);
   --scrollbar-thumb-border: 1px solid var(--border);
   --scrollbar-color: var(--primary);
 }
@@ -176,17 +186,17 @@
   --ring: #22d3ee;
   color-scheme: dark;
 
-  --background: oklch(25% 0.07 262); /* deep blue canvas */
+  --background: oklch(32% 0.06 262); /* deep blue canvas — L32 keeps the derived track a readable groove (ΔL 0.096, on par with day) */
   --foreground: #fafafa;
   --muted: #a855f7; /* purple-500 — the muted gradient's solid fallback */
-  --muted-foreground: #0f0a1e; /* deep ink: white reads only 3.5-4.0:1 on the 500-depth stops */
+  --muted-foreground: #0f0a1e; /* deep ink on the bright purple chip (4.90:1) — surface text only, never on the canvas */
   --disabled: oklch(43.9% 0 none);
   --disabled-foreground: #e9d5ff;
-  --border: #fbbf24; /* yellow-400 — the contrast wire (9.65:1) */
+  --border: #fbbf24; /* yellow-400 — the contrast wire (7.63:1) */
 
-  /* Night answers the fill lane with a dark purple chip so bright
-     text-primary stays readable on the deep blue canvas; the strong block
-     and strokes are restated above. */
+  /* Night answers the fill lane with a bright purple chip; its ink is deep by
+     definition, so muted-foreground is surface text only — anything on the
+     canvas reads foreground. The strong block and strokes are restated above. */
 
   --text-destructive-independent: var(--destructive);
   --text-info-independent: var(--info);
@@ -199,24 +209,29 @@
   --focus-glow-inset: inset 0 0 10px rgba(34, 211, 238, 0.3);
 
   --link: #22d3ee;
-  --scrollbar-thumb: linear-gradient(180deg, #22d3ee, #ec4899);
-  --scrollbar-thumb-hover: linear-gradient(180deg, #ec4899, #22d3ee);
+  --fill-column: linear-gradient(180deg, #ec4899, #22d3ee, #ec4899);
+  --fill-column-hover: linear-gradient(180deg, #22d3ee, #ec4899, #22d3ee);
+  /* The night wire is yellow-400 (7.63:1) — far too loud as a 1px ring around
+     a 10px thumb, and it made the bar read as a second system next to the
+     canvas-derived rails. The ring follows the canvas by night; the day tier
+     keeps its amber-700 wire, which stays quiet on a pale canvas. */
+  --scrollbar-thumb-border: 1px solid var(--background);
 
   --fill-muted: linear-gradient(135deg, #a855f7, #ec4899, #f43f5e);
 
-  /* Family-coloured elevation: pink for controls, purple for cards, cyan for
-     focus; the press is electric activation — inset white. */
+  /* Family-coloured elevation: pink for controls, cyan for cards (the brand
+     family), cyan for focus; the press is electric activation — inset white. */
   --shadow-frame: 0 0 10px rgba(236, 72, 153, 0.5);
   --shadow-frame-hover: 0 0 14px rgba(236, 72, 153, 0.7);
   --shadow-frame-focus: 0 0 10px rgba(34, 211, 238, 0.3);
   --shadow-frame-focus-destructive: 0 0 10px rgba(244, 63, 94, 0.4);
   --shadow-frame-active: inset 0 0 10px rgba(255, 255, 255, 0.8);
-  --shadow-block: 0 0 14px rgba(168, 85, 247, 0.4);
-  --shadow-block-hover: 0 0 20px rgba(168, 85, 247, 0.6);
+  --shadow-block: 0 0 14px rgba(34, 211, 238, 0.4);
+  --shadow-block-hover: 0 0 20px rgba(34, 211, 238, 0.6);
   --shadow-checked:
-    0 0 0 2px var(--background), 0 0 0 4px var(--primary), 0 0 10px rgba(168, 85, 247, 0.5);
-  --shadow-elevated: 0 0 20px rgba(168, 85, 247, 0.6);
-  --shadow-hint: 0 0 8px rgba(168, 85, 247, 0.3);
+    0 0 0 2px var(--background), 0 0 0 4px var(--primary), 0 0 10px rgba(34, 211, 238, 0.5);
+  --shadow-elevated: 0 0 20px rgba(34, 211, 238, 0.6);
+  --shadow-hint: 0 0 8px rgba(34, 211, 238, 0.3);
 }
 
 /* ② Runtime palette ramps — three tiers, the shared option set. Brand and

@@ -17,7 +17,7 @@ description: 零依赖 SVG 柱状/条形图，类目轴，支持分组、堆叠�
 
 ### 堆叠
 
-`stacked` 把系列按类目累加，正负值分向零轴两侧。
+`stacked` 把系列按类目累加，正负值分向零轴两侧；悬停读数按「类目 + 色标 / 系列名 / 数值」逐项列出，色标与图例同形。
 
 <ComponentPreview
   name="bar-stacked"
@@ -46,7 +46,7 @@ description: 零依赖 SVG 柱状/条形图，类目轴，支持分组、堆叠�
 | `showLegend` | `boolean` | 是否渲染图例，默认 true |
 | `ariaLabel` | `string` | 图表无障碍名；省略时 svg 标记为 `role="presentation"` |
 | `className` | `string` | 追加到根元素的类名；默认 `w-full min-w-0` |
-| `classNames` | `BarClassNames` | 槽位覆盖：`root` / `svg` / `grid` / `axis` / `label` / `bar` / `readout` / `legend` |
+| `classNames` | `BarClassNames` | 槽位覆盖：`root` / `svg` / `grid` / `axis` / `label` / `bar` / `readout` / `readoutCategory` / `readoutItem` / `readoutSwatch` / `readoutValue` / `legend` |
 | `styles` | `BarStyles` | 与 `classNames` 对应的内联样式 |
 
 ## 键盘交互

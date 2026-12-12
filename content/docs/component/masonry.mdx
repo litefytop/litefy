@@ -1,6 +1,6 @@
 ---
 title: Masonry
-description: A masonry layout supporting per-column height balancing and static CSS multi-column, with responsive column counts
+description: Masonry layout that balances column heights or falls back to CSS columns, with responsive column counts
 ---
 
 ## Installation
@@ -9,29 +9,21 @@ description: A masonry layout supporting per-column height balancing and static 
 
 ## Usage
 
-By default, items are balanced across equal-width columns by measured height; `layout="static"` switches to CSS multi-column layout and avoids item height measurement.
+By default items are measured and balanced across equal columns; `layout="static"` uses CSS columns instead and skips measuring.
 
-<ComponentPreview
-  name="masonry-basic"
-/>
+<ComponentPreview name="masonry-basic" />
 
-### Lazy Loading
+### Lazy loading
 
-Scroll loading is data-layer orchestration: a `useLoadMore` sentinel advances `items` when the bottom is hit (see the utils docs).
+Scroll loading is data-layer orchestration: a `useLoadMore` sentinel grows `items` at the bottom (see [useLoadMore](/en/docs/utils/use-load-more)).
 
-Item sizes are reserved from the image aspect ratio; skeletons and progressive loading are handled by Image's default skeleton plus a `previewSrc` low-res image.
+<ComponentPreview name="masonry-load-more" />
 
-<ComponentPreview
-  name="masonry-load-more"
-/>
+### Lightbox
 
-### Click to Zoom
+Items hand a full-size URL to Image's `fullSrc`, making the whole image clickable into a full-screen viewer; Esc, the backdrop or the top-right button closes.
 
-Items hand the full-size URL to Image's `fullSrc`, turning the whole image clickable and opening a fullscreen viewer; close via Esc, backdrop click, or the top-right button.
-
-<ComponentPreview
-  name="masonry-lightbox"
-/>
+<ComponentPreview name="masonry-lightbox" />
 
 ## API Reference
 
@@ -39,22 +31,18 @@ Items hand the full-size URL to Image's `fullSrc`, turning the whole image click
 
 #### Masonry
 
-A data-driven masonry layout:
+`balanced` measures first and assigns to the shortest column; appending only keeps existing items in place, while removal, reordering or a column change triggers a full re-layout. `static` leaves layout to the browser and measures nothing.
 
-- In balanced mode, all items are first rendered into a hidden measure layer to measure their real heights, then assigned to equal-width columns by shortest column; the assignment stays stable under scroll-loading appends: when `items` is only appended to, existing items keep their column and only new items take part in assignment and balancing, while an item height change only refreshes column heights without re-flowing.
-- A full re-assignment happens only when `items` are removed or reordered or the column count changes.
-- In static mode the browser does the layout and item heights are not measured.
-
-| Prop         | Type                                              | Description                                                                                                                                                              |
-| ------------ | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `items`      | `T[]`                                             | The data list                                                                                                                                                            |
-| `renderItem` | `(item: T, index: number) => React.ReactNode`     | Renders a single cell                                                                                                                                                    |
-| `getKey`     | `(item: T, index: number) => React.Key`           | Stable key per item, defaults to index                                                                                                                                   |
-| `columns`    | `number \| { base?; sm?; md?; lg?; xl?; 2xl? }`   | Fixed column count, or breakpoint columns resolved from container width (sm 640 / md 768 / lg 1024 / xl 1280 / 2xl 1536), defaults to `{ base: 1, sm: 2, lg: 3, xl: 4 }` |
-| `layout`     | `"balanced" \| "static"`                          | `balanced` balances columns one by one by measured height; `static` uses CSS multi-column without measuring heights, defaults to `balanced`                              |
-| `className`  | `string`                                          | Custom class name for the root element; change spacing for a single instance via `styles.column` / `styles.item`                                                         |
-| `classNames` | `{ column?; item? }` — each `string`              | Custom class names for each part                                                                                                                                         |
-| `styles`     | `{ column?; item? }` — each `React.CSSProperties` | Inline styles for each part                                                                                                                                              |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `items` | `T[]` | Data list |
+| `renderItem` | `(item: T, index: number) => React.ReactNode` | Renders one cell |
+| `getKey` | `(item: T, index: number) => React.Key` | Stable key per item, defaults to index |
+| `columns` | `number \| { base?; sm?; md?; lg?; xl?; 2xl? }` | Fixed column count, or breakpoint counts against the container width (sm 640 / md 768 / lg 1024 / xl 1280 / 2xl 1536), defaults to `{ base: 1, sm: 2, lg: 3, xl: 4 }` |
+| `layout` | `"balanced" \| "static"` | `balanced` evens by measured height; `static` uses CSS columns without measuring, defaults to `balanced` |
+| `className` | `string` | Root custom class; adjust gaps per instance via `styles.column` / `styles.item` |
+| `classNames` | `{ column?; item? }` — all `string` | Custom classes per part |
+| `styles` | `{ column?; item? }` — all `React.CSSProperties` | Inline styles per part |
 
 ---
 
@@ -62,36 +50,32 @@ A data-driven masonry layout:
 
 #### MasonryColumn
 
-The equal-width column container — the skeleton gives it inline `display: flex; flex-direction: column; flex: 1 1 0%; min-width: 0`.
+An equal-width column: the skeleton inlines `flex: 1 1 0%`, `min-width: 0` and `gap: var(--litefy-masonry-gap, 1rem)`, so a missing scheme rule cannot break the column layout.
 
-The spacing is inline as well: `gap: var(--litefy-masonry-gap, 1rem)`, so the column layout holds even when the scheme misses its styles.
-
-| Prop       | Type                          | Description                   |
-| ---------- | ----------------------------- | ----------------------------- |
-| `className`| `string`                      | Custom class name             |
-| `...props` | `React.ComponentProps<"div">` | Supports all native div props |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"div">` | All native div props |
 
 #### MasonryItem
 
-The cell wrapper each item renders into; the skeleton gives it inline `min-width: 0`, and static and nested lanes also add `margin-bottom: 1rem` and `break-inside: avoid`.
+The cell wrapper each item renders into; the skeleton inlines `min-width: 0`, and static or nested lanes add `margin-bottom` and `break-inside: avoid`.
 
-| Prop       | Type                          | Description                   |
-| ---------- | ----------------------------- | ----------------------------- |
-| `className`| `string`                      | Custom class name             |
-| `...props` | `React.ComponentProps<"div">` | Supports all native div props |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"div">` | All native div props |
 
 ## Keyboard Interactions
 
-This component takes over no keys — no part attaches key handlers; focus and keys belong to whatever `renderItem` puts inside the cells.
+Takes no keys — no part carries a key handler; focus and keys belong to whatever `renderItem` puts in the cell.
 
 ## Data Attributes
 
-| Attribute                    | Description                                                                                                                      |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `[data-masonry-key]`         | On each item wrapper in the regular columns of the balanced lane — the item's key, i.e. the string result of `getKey(item, index)` or the index itself |
-| `[data-masonry-index]`       | On the same wrapper in the regular columns of the balanced lane — the item's index in `items`                                    |
-| `[data-masonry-measure-index]` | On the item wrapper in the hidden measure layer — the item's index in `items`; its `offsetHeight` is recorded into the height cache for column assignment |
+| Attribute | Description |
+| --- | --- |
+| `[data-masonry-key]` | On each item wrapper in a real balanced column — the item key, i.e. the string form of `getKey(item, index)` or the index |
+| `[data-masonry-index]` | On the same wrapper — the item's index in `items` |
+| `[data-masonry-measure-index]` | On wrappers in the hidden measuring layer — the item index, whose `offsetHeight` fills the height cache used for assignment |
 
-The balanced lane consists of two renders — the regular columns and a hidden measure layer: the measure layer is always one column wide, also receives `classNames.item` / `styles.item`, and height balancing reads only the measure layer.
-
-Static and nested lanes do no height balancing and emit none of these attributes; static fills one column in document order before moving to the next.
+The measuring layer is always one column wide and balancing reads only that; `static` and nested lanes emit none of these and fill column by column in document order.

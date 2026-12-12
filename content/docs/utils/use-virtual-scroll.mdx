@@ -1,6 +1,6 @@
 ---
 title: use-virtual-scroll
-description: Fixed-height list virtualization hook returning container props, the render window and scroll commands
+description: Fixed-row-height virtual scrolling hook returning container props, the render window and scroll commands
 ---
 
 ## Installation
@@ -9,29 +9,22 @@ description: Fixed-height list virtualization hook returning container props, th
 
 ## Usage
 
-A headless hook: spread `containerProps` onto the scroll container, size the spacer with `totalHeight`, and absolutely position the `visibleItems` rows — only window rows (plus overscan) render.
+Virtual scrolling for fixed-height rows: spread `containerProps` on the scroll container, size a spacer with `totalHeight`, render only the window plus overscan.
 
 ```tsx
 import { useVirtualScroll } from "@/ui";
 
-function List({ rows }: { rows: string[] }) {
-  const virtual = useVirtualScroll({ itemCount: rows.length, itemHeight: 40, visibleCount: 8 });
+const virtual = useVirtualScroll({ itemCount: rows.length, itemHeight: 40, visibleCount: 8 });
 
-  return (
-    <div {...virtual.containerProps} className="overflow-auto">
-      <div className="relative" style={{ height: virtual.totalHeight }}>
-        {virtual.visibleItems.map(({ index, top }) => (
-          <div
-            key={index}
-            style={{ position: "absolute", top: 0, width: "100%", height: 40, transform: `translateY(${top}px)` }}
-          >
-            {rows[index]}
-          </div>
-        ))}
+<div {...virtual.containerProps} className="overflow-auto">
+  <div className="relative" style={{ height: virtual.totalHeight }}>
+    {virtual.visibleItems.map(({ index, top }) => (
+      <div key={index} style={{ position: "absolute", top: 0, width: "100%", height: 40, transform: `translateY(${top}px)` }}>
+        {rows[index]}
       </div>
-    </div>
-  );
-}
+    ))}
+  </div>
+</div>;
 ```
 
 ## API Reference
@@ -41,22 +34,22 @@ function List({ rows }: { rows: string[] }) {
 #### Options
 
 | Prop | Type | Description |
-| --- | --- | --- |
-| `itemCount` | `number` | Total number of items |
-| `itemHeight` | `number` | Fixed row height in pixels |
-| `visibleCount` | `number` | Rows visible at once; the container height is `visibleCount * itemHeight`, defaults to `5` |
-| `overscan` | `number` | Extra rows rendered above and below the window, defaults to `5` |
+| :--- | :--- | :--- |
+| `itemCount` | `number` | Total rows |
+| `itemHeight` | `number` | Fixed row height in px |
+| `visibleCount` | `number` | Rows visible at once; container height is `visibleCount * itemHeight`, defaults to `5` |
+| `overscan` | `number` | Extra rows rendered above and below, defaults to `5` |
 | `onScroll` | `(scrollTop: number) => void` | Scroll callback |
 
 #### Returns
 
 | Prop | Type | Description |
-| --- | --- | --- |
-| `containerProps` | `{ ref, style, onScroll }` | Spread onto the scroll container; `style` sets the fixed height |
+| :--- | :--- | :--- |
+| `containerProps` | `{ ref, style, onScroll }` | Spread on the scroll container; `style` fixes the height |
 | `totalHeight` | `number` | Spacer height, `itemCount * itemHeight` |
-| `visibleItems` | `{ index: number; top: number }[]` | Rows in the render window with their Y offsets |
-| `scrollToIndex` | `(index: number, align?: 'start' \| 'center' \| 'end') => void` | Scroll a row into view |
-| `scrollToTop` | `() => void` | Scroll to the first row |
-| `scrollToBottom` | `() => void` | Scroll to the last row |
+| `visibleItems` | `{ index: number; top: number }[]` | Window rows with their Y offset |
+| `scrollToIndex` | `(index: number, align?: 'start' \| 'center' \| 'end') => void` | Scrolls a row into view |
+| `scrollToTop` | `() => void` | Scrolls to the first row |
+| `scrollToBottom` | `() => void` | Scrolls to the last row |
 
-Fixed row heights only — dynamically measured heights are not supported; to control the container height yourself, spread `containerProps` and override `style.height`.
+Fixed row height only; for a custom container height, spread `containerProps` then override `style.height`.

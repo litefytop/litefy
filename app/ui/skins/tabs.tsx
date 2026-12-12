@@ -40,12 +40,6 @@ const listCardVerticalClasses = /* @__PURE__ */ cn(
   "before:absolute before:inset-y-0 before:end-0 before:w-px before:bg-border before:content-['']",
 );
 
-/* slash：斜线分隔，仅横向（Semi 口径） */
-const listSlashClasses = /* @__PURE__ */ cn(
-  listLayoutHorizontalClasses,
-  "gap-x-6",
-);
-
 const scrollerClasses =
   "flex min-w-0 flex-1 items-center gap-x-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 /* card 横向滚动轨：条目撑满条高 + 1px 底部内距容纳 -mb-px 探出，避免被裁切 */
@@ -74,14 +68,14 @@ const triggerLineLayoutVerticalClasses =
 const triggerLineHorizontalClasses = /* @__PURE__ */ cn(
   triggerLineLayoutHorizontalClasses,
   "cursor-pointer",
-  "text-sm control-label text-nowrap text-muted-foreground",
+  "text-sm control-label text-nowrap typo-secondary",
   "data-[state=inactive]:hover:border-border data-[state=inactive]:hover:text-foreground",
   "data-[state=active]:border-b-primary data-[state=active]:text-foreground data-[state=active]:font-strong",
 );
 const triggerLineVerticalClasses = /* @__PURE__ */ cn(
   triggerLineLayoutVerticalClasses,
   "cursor-pointer",
-  "text-sm control-label text-nowrap text-muted-foreground",
+  "text-sm control-label text-nowrap typo-secondary",
   "data-[state=inactive]:hover:border-border data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-foreground",
   "data-[state=active]:border-s-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:font-strong",
 );
@@ -92,7 +86,7 @@ const triggerButtonLayoutClasses =
 const triggerButtonClasses = /* @__PURE__ */ cn(
   triggerButtonLayoutClasses,
   "cursor-pointer",
-  "text-sm control-label text-nowrap text-muted-foreground",
+  "text-sm control-label text-nowrap typo-secondary",
   "data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-foreground",
   "data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:font-strong",
 );
@@ -105,29 +99,16 @@ const triggerCardLayoutVerticalClasses =
 const triggerCardHorizontalClasses = /* @__PURE__ */ cn(
   triggerCardLayoutHorizontalClasses,
   "cursor-pointer",
-  "text-sm control-label text-nowrap text-muted-foreground",
+  "text-sm control-label text-nowrap typo-secondary",
   "data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-foreground",
   "data-[state=active]:border-border data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:font-strong",
 );
 const triggerCardVerticalClasses = /* @__PURE__ */ cn(
   triggerCardLayoutVerticalClasses,
   "cursor-pointer",
-  "text-sm control-label text-nowrap text-muted-foreground",
+  "text-sm control-label text-nowrap typo-secondary",
   "data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-foreground",
   "data-[state=active]:border-border data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:font-strong",
-);
-
-/* slash 触发件：斜线分隔——after 落在条目间隙，末项隐藏 */
-const triggerSlashLayoutClasses =
-  "relative flex min-h-control items-center px-4 py-2 " +
-  "after:absolute after:end-[-0.75rem] after:top-1/2 after:h-3.5 after:w-px after:-translate-y-1/2 after:rotate-[30deg] after:bg-border after:content-[''] " +
-  "last:after:hidden";
-const triggerSlashClasses = /* @__PURE__ */ cn(
-  triggerSlashLayoutClasses,
-  "cursor-pointer",
-  "text-sm control-label text-nowrap text-muted-foreground",
-  "data-[state=inactive]:hover:text-foreground",
-  "data-[state=active]:text-foreground data-[state=active]:font-strong",
 );
 
 const triggerLineDisabledClasses = /* @__PURE__ */ cn(
@@ -150,14 +131,9 @@ const triggerCardVerticalDisabledClasses = /* @__PURE__ */ cn(
   triggerCardLayoutVerticalClasses,
   "cursor-not-allowed bg-disabled text-disabled-foreground",
 );
-const triggerSlashDisabledClasses = /* @__PURE__ */ cn(
-  triggerSlashLayoutClasses,
-  "cursor-not-allowed text-disabled-foreground",
-);
-
 const contentClasses = "w-full p-4 text-base leading-body";
 
-type TabsVariant = "line" | "button" | "card" | "slash";
+type TabsVariant = "line" | "button" | "card";
 
 const tabsClassesByState = (
   variant: TabsVariant,
@@ -168,12 +144,10 @@ const tabsClassesByState = (
   if (disabled) {
     if (variant === "line") return vertical ? triggerLineVerticalDisabledClasses : triggerLineDisabledClasses;
     if (variant === "card") return vertical ? triggerCardVerticalDisabledClasses : triggerCardHorizontalDisabledClasses;
-    if (variant === "slash") return triggerSlashDisabledClasses;
     return triggerBlockDisabledClasses;
   }
   if (variant === "line") return vertical ? triggerLineVerticalClasses : triggerLineHorizontalClasses;
   if (variant === "card") return vertical ? triggerCardVerticalClasses : triggerCardHorizontalClasses;
-  if (variant === "slash") return triggerSlashClasses;
   return triggerButtonClasses;
 };
 
@@ -185,9 +159,8 @@ const tabsSlots = (variant: TabsVariant, orientation: TabsOrientation) => {
   const vertical = orientation === "vertical";
   const listClasses = (() => {
     if (variant === "line") return vertical ? listLineVerticalClasses : listLineHorizontalClasses;
-    if (variant === "button") return vertical ? listButtonVerticalClasses : listButtonHorizontalClasses;
     if (variant === "card") return vertical ? listCardVerticalClasses : listCardHorizontalClasses;
-    return listSlashClasses;
+    return vertical ? listButtonVerticalClasses : listButtonHorizontalClasses;
   })();
   const scroller = (() => {
     if (variant === "card" && !vertical) return scrollerCardHorizontalClasses;

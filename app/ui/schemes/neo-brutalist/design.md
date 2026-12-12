@@ -27,7 +27,7 @@ colors:
   warning-foreground: 'oklch(42.1% 0.095 57.708)'
   warning: 'oklch(90.5% 0.182 98.111)'
   warning-hover: 'oklch(94.5% 0.129 101.54)'
-  dark-background: 'oklch(21.6% 0.006 56.043)'
+  dark-background: 'oklch(28% 0.006 56.043)'
   dark-foreground: '#fafafa'
   dark-muted: 'oklch(26.8% 0.007 34.298)'
   dark-muted-foreground: '#fafafa'
@@ -172,7 +172,7 @@ spacing:
 1. 本文件是 **neo-brutalist 这套风格唯一的规则正本**，描述设计语言，不是 Litefy UI 总说明书——库内组件清单、装配方式、逐属性 API 与可运行示例归组件文档。往本文件加内容前先问：这是 neo-brutalist 的设计约束，还是与风格无关的用法说明？后者外链组件文档，不抄进来。
 2. 权威分工：文件头 YAML 块是 token **数值的唯一权威**；本方案 `index.css` 的 `@theme` 是其实现，两边逐档对齐，不一致以 YAML 为准并报告冲突。组件槽位与角色档位归 `.agents/blueprints/ui/skins/<name>.md`；通用外观律归 delivery 技能；无障碍下限归 ui-rules 技能——本文件只答方案数值与方案语言边界。
 3. 外观通道：本方案把 Tailwind utility 类名当自己的词汇表，组件外观住共用皮肤层 `app/ui/skins/*.tsx` 的 utility 串里；`index.css` 只放 utility 串表达不了的东西——令牌阶梯、`@custom-variant`（把消费者声明的档位接进 utility）、`@layer base` 全局行为、无对应命名空间的 `@utility` 角色类、全案同构的 `bg-*` 填充家族（蓝图 rule 4，本方案 `--fill-*` 全答 `none`，渲染与核心生成的纯色一致）。包内没有第二份 CSS。`@theme` 里 `--color-*` 与 `--shadow-*` **整命名空间删除**，`bg-blue-500` / `shadow-lg` 根本不生成；`--radius-*` 不删除而是**每一档答成 0px**——共享代码写来的 `rounded-lg` 在本车道得到直角，而不是什么都得不到。
-4. 皮肤导出的 utility 串：走不到组件入口的宿主（渲染不出 `<button>` 的 `<Link>`、自己组合外框的字段壳）组合皮肤导出的串过本方案的 `cn` 合并（`buttonBase` / `buttonFrame` / `cardClasses` / `chipClasses` 等，正本 `app/ui/skins/index.ts` 与各皮肤文件）。这条道没有 `data-variant` 接线——要哪个角色就把对应的串传进 `cn`；两套方案经各自 `index.css` 回答同一份串。
+4. 皮肤导出的 utility 串：走不到组件入口的宿主（渲染不出 `<button>` 的 `<Link>`、自己组合外框的字段壳）组合皮肤导出的串过本方案的 `cn` 合并（`buttonBase` / `buttonFrame` / `cardClasses` 等，正本 `app/ui/skins/index.ts` 与各皮肤文件；共享样式类 `chip` 住 `app/ui/schemes/base.css`，不随皮肤导出）。这条道没有 `data-variant` 接线——要哪个角色就把对应的串传进 `cn`；两套方案经各自 `index.css` 回答同一份串。
 5. 三条契约：**令牌是唯一数值来源**（皮肤串禁 `shadow-[4px_4px_0_0_#000]` 字面量，档位名才跟两档阶梯走）；**皮肤层是唯一外观通道**（骨架零 class 只发逻辑态；档位 `data-variant` 由 `@custom-variant` 接进 utility——`quiet` / `plain` / `borderless` / `bordered`，档位值住皮肤）；**交互态归方案层**（五态业务不手写）。
 6. 整体观感：中性白画布上的近墨粗描边、零模糊实体偏移阴影、全直角、高对比平涂色块；日间画布 `oklch(98.5% 0 none)` ≈ `#fafafa`（实测值：墨字 ≈19.0:1；用户定 2026-12-07：暖纸 96% 整页偏暗，改中性白提亮），卡面与浮层读 `popover`（shadcn 别名槽，与画布同值，靠描边与硬阴影分离，见 `ui/schemes/elevation.md`「两层底色」）；夜档画布与前景反转（stone-900 暖近黑 `oklch(21.6% 0.006 56.043)` ≈ 参考 `#1a1815`、`#fafafa` 文字、描边与硬阴影随反转——用户定 2026-12-04 避免纯黑纯白，此前 2026-12-03 由纯黑提亮；2026-12-07 按夜间参考 rCmm 从 neutral-950 换成暖石档，纯黑灰冷面冲击感弱）。身份色逐档字面、不做夜间对调（用户定 2026-12-07）：**大面积面夜间保持深色**——夜 `muted` 答 stone-800 深暖面 `oklch(26.8% 0.007 34.298)` 配纸白 `muted-foreground`（夜间参考 neobrutalism.com 主题 rCmm 的深面结构，亮面放大面积吃掉白字），亮色只上品牌块与 hover 车道；日 `muted` lime-300 ≈ `#ccff00`、`primary` rose-500 ≈ `#ff006e`、hover yellow-300 亮黄；夜 `primary` red-500 ≈ `#ff4c34`、hover lime-400 酸绿（rCmm 家族夜间预设同以亮 accent 配墨字，如 purple 预设 `accent #fed13b`）；强色块前景一律墨字，hover 档同族亮一档保墨字过 AA。识别点：**黑白承重、粗边框、硬阴影、全直角、指定填色、方格纹理、硬切不淡出**。签名清单（`ui/schemes.md`「逐案签名」第 1 条）：**硬偏移纯色阴影（静置 4px / hover 6px 档）、2px 实线边框、零圆角、双色 hover 车道（日亮黄 / 夜酸绿）、夜间画布反转与深面身份、方格底纹**——签名之外的排版节奏类参数（间距基数、行高、默认字体、标签大小写）全案同构，不承载风格。
 7. 设计意图：新野兽派源于建筑领域的野兽派运动——原始、未经修饰、功能先行，反对一切柔化：不圆角、不渐变、不发光、不淡出。层级由描边重量、字号与位移建立，禁止透明度或灰字；颜色不是装饰，说不出某块色标的是哪个动作或状态，它就不该出现。

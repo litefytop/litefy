@@ -1,6 +1,6 @@
 ---
 title: Chip Group
-description: A primitive component that automatically collapses overflowing chips, exposing the hidden set via renderMore / onOverflowChange for consumer-side composition
+description: Native chip group that folds overflow; the hidden set comes out through renderMore / onOverflowChange and the display is yours to compose
 ---
 
 ## Installation
@@ -9,51 +9,37 @@ description: A primitive component that automatically collapses overflowing chip
 
 ## Usage
 
-Renders the chip row and collapses overflowing chips; the hidden set is yours to compose through `renderMore(hidden)`.
+Renders a chip group and folds overflow items; the hidden set is composed by you through `renderMore(hidden)`.
 
-<ComponentPreview
-  name="chip-group-basic"
-/>
+<ComponentPreview name="chip-group-basic" />
 
-### Variants
-
-- Variants are pure skin states selected by skin-layer JavaScript, not part of the skeleton API: `ChipGroup` reads the group-level `data-variant` (`surface` / `primary` / `outline` / `success` / `warning` / `destructive` / `info`, defaulting to `surface`) and picks one color treatment to hand to all chips
-- When composing directly on any element, merge the skin's exported `chipBase` (layout and typography) with `chipVariants.<variant>` (colors) through `cn`, as in `cn(chipBase, chipVariants.outline)`
-- The default chip class string `chipClasses` is equivalent to `cn(chipBase, chipVariants.surface)`
-
-Chips carry their own typography (`text-xs`, one step smaller than the `text-sm` table body) and are not part of the label system; external code must not override the font size (off-scale overrides such as `text-label` are forbidden).
-
-For a clickable chip, use the "text button wrapped around a chip" composition:
-
-`<Button data-variant="text"><span className={chipClasses}>…</span></Button>`
-
-The button frame owns the height and the interaction, and the chip keeps its own size.
+> Chip shape and colors belong to the shared `chip` class (see [Chip](/en/docs/utility/chip)): the group defaults to surface, recolor the whole group with a matching pair passed as `classNames.chip`; `chip` carries `text-xs`, so clickable chips wrap a text button in `chip`.
 
 ## API Reference
 
 ### ChipGroup
 
-| Prop               | Type                                          | Description                                                                                                                                                                     |
-| :----------------- | :-------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `items`            | `ChipItem[]`                                  | All chip items                                                                                                                                                                  |
-| `onOverflowChange` | `(hidden: ChipItem[]) => void`                | Fired when the hidden set changes, carrying the hidden items                                                                                                                    |
-| `renderMore`       | `(hidden: ChipItem[]) => React.ReactNode`     | Renders a custom trigger inline; `hidden` is the collapsed items                                                                                                                |
-| `className`        | `string`                                      | Custom class names, applied to the outer container (set `max-width` here)                                                                                                       |
-| `style`            | `React.CSSProperties`                         | Inline styles on the outer container                                                                                                                                             |
-| `classNames`       | `row` / `chip` / `more` / `measure`           | Custom class names per slot (`row` chip row / `chip` one chip / `more` overflow trigger / `measure` hidden measure row); `chip` lands on both the chips in the visible row and the off-screen measurement copy |
-| `styles` | `row` / `chip` / `more` / `measure` | Inline styles matching the `classNames` slots one to one |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `items` | `ChipItem[]` | All chip items |
+| `onOverflowChange` | `(hidden: ChipItem[]) => void` | Fires when the folded set changes with the hidden items |
+| `renderMore` | `(hidden: ChipItem[]) => React.ReactNode` | Renders a custom inline trigger; `hidden` holds the folded items |
+| `className` | `string` | Custom class on the outer container (set `max-width` here) |
+| `style` | `React.CSSProperties` | Inline style on the outer container |
+| `classNames` | `row` / `chip` / `more` / `measure` | Per-slot classes (`row` chip row / `chip` single chip / `more` overflow trigger / `measure` hidden measuring row); `chip` lands on both visible chips and the off-screen measure copies |
+| `styles` | `row` / `chip` / `more` / `measure` | Inline styles matching the `classNames` slots |
 
 ### ChipItem
 
-| Field   | Type              | Description       |
-| :------ | :---------------- | :---------------- |
-| `value` | `string`          | Unique identifier |
-| `label` | `React.ReactNode` | The chip's text   |
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `value` | `string` | Unique id |
+| `label` | `React.ReactNode` | Chip text |
 
 ## Keyboard Interactions
 
-The skeleton takes over no keys. Each chip is a non-focusable `<span>`, so only the content you pass to `renderMore` joins the tab order.
+Takes no keys. Every chip is a non-focusable `<span>`, so only what `renderMore` renders enters the Tab order.
 
 ## Data Attributes
 
-The skeleton emits no `data-*` on this component. The off-screen measurement row carries `aria-hidden`. The skin layer reads the group-level `data-variant` as a JavaScript lookup key; it does not gate styles on data attributes.
+The skeleton emits no `data-*`. The off-screen measuring row carries `aria-hidden`. Skins read no group-level `data-variant` and gate no data-attribute styling.

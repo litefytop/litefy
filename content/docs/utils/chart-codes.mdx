@@ -1,0 +1,81 @@
+---
+title: chart-codes
+description: Fixed color-code pool for chart coloring — the Tailwind 22-family × 11-shade value table, anchor snapping and contrast-checked series building, zero dependencies
+---
+
+## Installation
+
+<Installation name="chart-codes" />
+
+## Usage
+
+The fixed color-code pool shared by the chart palette (`useChartPalette`): any anchor value first snaps to a Tailwind color code, then shades come out as contrast-checked ladders — no OKLCH interpolation.
+
+### Snapping and neighbor families
+
+`nearestCode` maps an anchor to the closest code (hue distance outweighs lightness, so blue never maps to cyan) and `neighborFamilies` ranks families by hue distance around the anchor family, skipping grays.
+
+```tsx
+import { nearestCode, neighborFamilies, parseOklch } from "@/ui";
+
+const anchor = parseOklch("oklch(54.6% 0.245 262.881)");
+// anchor => { l: 0.546, c: 0.245, h: 262.881 }
+
+nearestCode(anchor); // => { family: "blue", shade: 600, value: "oklch(54.6% 0.245 262.881)", oklch: {...} }
+neighborFamilies("blue"); // => ["indigo", "sky"]
+```
+
+### Series
+
+`buildSeries` builds a background-safe series — the anchor first, then same-hue lightness ladders in groups of 5, borrowing neighboring hues only when a family runs out; `fixedCodes` and `anchoredSeries` are the two categorical shortcuts.
+
+```tsx
+import { anchoredSeries, buildSeries, fixedCodes, parseOklch } from "@/ui";
+
+const background = parseOklch("oklch(98.5% 0 0)");
+const anchor = parseOklch("oklch(54.6% 0.245 262.881)");
+
+buildSeries(anchor, background, 8); // ≥ 1.5:1 on light, 2–8:1 on dark, first entry is the anchor itself
+fixedCodes(anchor, 8); // => the eight 400-shade codes of red / green / blue / orange / cyan / violet / amber / pink
+anchoredSeries(anchor, 4); // anchor first, then 400-shade codes ranked by hue distance
+```
+
+## API Reference
+
+Colorimetry speaks `Oklch` triples (lightness l / chroma c / hue h, degrees); `oklchToSrgb` returns linear sRGB (no gamma re-encode) — gamut checks and luminance both build on it.
+
+### Colorimetry
+
+| Name | Signature | Description |
+| ---- | ---- | ---- |
+| `parseOklch` | `(value: string): Oklch \| null` | Parses an `oklch()` string; lightness accepts `%`, alpha is ignored; returns `null` on malformed input. |
+| `srgbToOklch` | `(r: number, g: number, b: number): Oklch` | Converts sRGB (0–1) to OKLCH. |
+| `oklchToSrgb` | `(color: Oklch): [number, number, number]` | Converts OKLCH to linear sRGB, unclamped — gamut handling lives in `clampChroma`. |
+| `clampChroma` | `(color: Oklch): Oklch` | Binary-searches chroma down (16 iterations) when sRGB cannot hold the color; returns the input unchanged when in gamut. |
+| `relativeLuminance` | `(color: Oklch): number` | WCAG relative luminance: linear sRGB weighted by 0.2126 / 0.7152 / 0.0722. |
+| `contrastRatio` | `(a: Oklch, b: Oklch): number` | WCAG contrast `(L bright + 0.05) / (L dark + 0.05)`. |
+
+### Code table
+
+| Name | Signature | Description |
+| ---- | ---- | ---- |
+| `CHART_CODES` | `ChartCode[]` | The full 22 × 11 = 242-entry code table, flattened from `TAILWIND_FAMILIES` at module load. |
+| `codesOfFamily` | `(family: string): ChartCode[]` | One family's codes sorted by shade. |
+| `codeAt` | `(family: string, shade: PaletteShade): ChartCode \| null` | A single code, or `null` when the cell does not exist. |
+| `nearestCode` | `(color: Oklch): ChartCode` | Snaps an anchor to a code by the cost `hue gap × 0.03 × colorful-weight + \|ΔL\| + \|ΔC\| × 0.5`; anchors with chroma ≤ 0.02 count as gray and ignore hue. The code's literal value always wins over the original. |
+| `neighborFamilies` | `(family: string, count?: number): string[]` | Neighboring hue families ranked by the ring distance of each family's 600-shade hue, 2 by default; colorful anchors (family chroma ≥ 0.05) skip gray families. |
+
+### Series
+
+| Name | Signature | Description |
+| ---- | ---- | ---- |
+| `buildSeries` | `(anchorOklch: Oklch, background: Oklch, count: number): string[]` | Background-safe series: anchor first, same-hue lightness ladders in groups of 5, group entries kept at least 0.025 lightness apart; neighboring hues join only when a family runs out, exhausted hues cycle. Light backgrounds gate at `≥ 1.5:1`, dark at `[2, 8]:1`; the anchor checks the floor only. |
+| `fixedCodes` | `(anchor: Oklch, count: number): string[]` | Categorical palette: the eight 400-shade codes of red / green / blue / orange / cyan / violet / amber / pink, topped up from the table's 400 shades by hue distance to the anchor. |
+| `anchoredSeries` | `(anchorOklch: Oklch, count: number): string[]` | Anchor first, then 400-shade codes ranked by hue distance; entries ≥ 40° away come first, same hue is excluded. |
+
+### Types
+
+| Name | Structure |
+| ---- | ---- |
+| `Oklch` | `{ l: number; c: number; h: number }` |
+| `ChartCode` | `{ family: string; shade: PaletteShade; value: string; oklch: Oklch }` |

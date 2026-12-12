@@ -9,17 +9,17 @@ description: 所有字段控件背后的 fieldset 式字段框——描边外壳
 
 ## 用法
 
-Field 是各字段控件背后的字段框：fieldset 式描边外壳，浮动标签嵌进上边线，前 / 后缀插槽环抱值区。
+各字段控件背后的共享字段框，标签与前后缀插槽环抱值区。
 
 <ComponentPreview
   name="field-basic"
 />
 
-没有前缀时标签沉在值线上充当空态文案，聚焦或已有内容时浮进边线豁口。Input、Textarea、Password、NumberField、Select、MultiSelect 装配的都是这同一个外壳——框是共享的，只有值区不同。
+没有前缀时标签沉在值线上充当空态文案，聚焦或有值浮进豁口；各字段控件共用这个外壳，只有值区不同。
 
 ### 前缀
 
-前缀在场时标签立即浮进边线豁口（`data-float="up"`）：Input 把自己的 `leading` / `trailing` 插槽接到 Field 的 `prefix` / `suffix` 槽，插槽与文字同住值区文字带、不把标签挤开。
+前缀在场时标签立即浮进边线豁口（`data-float="up"`），插槽与文字同住值区文字带。
 
 <ComponentPreview
   name="field-prefix"

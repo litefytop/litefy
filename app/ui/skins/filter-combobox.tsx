@@ -5,7 +5,7 @@ import {
   buttonTextIconFaceClasses,
 } from "./button";
 import { dialogPartClasses } from "./dialog";
-import { listBoxOptionHoverClasses } from "./listbox";
+import { listBoxOptionActiveClasses } from "./listbox";
 import { hintFooterClasses, hintKeyClasses, hintRowClasses } from "./hint";
 import type { FilterComboboxProps, FilterOptionRenderArgs } from "../components/filter-combobox";
 import { cn, mergeSlots } from "../utils/cn";
@@ -127,7 +127,7 @@ export const filterComboboxClasses = {
   list: "min-h-0 flex-1 min-w-0 overflow-y-auto p-1",
   option: /* @__PURE__ */ cn(
     "flex min-h-control cursor-pointer select-none items-center gap-x-2 px-2 py-1.5 text-sm text-foreground",
-    listBoxOptionHoverClasses,
+    listBoxOptionActiveClasses,
   ),
   optionLabel: "min-w-0 flex-1 truncate",
   optionDetail: "shrink-0 text-xs text-inherit",

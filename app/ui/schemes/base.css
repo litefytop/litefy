@@ -32,6 +32,7 @@
 
   --color-background: var(--background);
   --color-track: var(--track);
+  --color-track-line: var(--track-line);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
@@ -49,6 +50,7 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--primary-hover);
+  --color-column: var(--primary);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-destructive-hover: var(--destructive-hover);
@@ -320,6 +322,18 @@
   padding-inline: var(--typo-quote-padding, 0 1rem);
 }
 
+/* 次要文字档：画布上的次级墨（说明、读数、未选中、注记）。
+   与 muted-foreground 分工明确——后者是「次要背景上的墨」，只在铺了
+   bg-muted 系的面上用；本档答的是「画布上的弱化文字」，随日 / 夜换值。
+   值走 --typo-secondary-color / -dark 两槽（机制值通道，同 --link 先例，
+   不是色板槽位，不进色板门禁）。 */
+@utility typo-secondary {
+  color: var(--typo-secondary-color, var(--foreground));
+  &:where(.dark, .dark *) {
+    color: var(--typo-secondary-color-dark, var(--typo-secondary-color, var(--foreground)));
+  }
+}
+
 @utility typo-list {
   line-height: var(--leading-body);
   padding-inline-start: 1.5rem;
@@ -356,8 +370,8 @@
      静置无下划线、hover 下划线；行尾 ArrowUpRight 箭头——mask 内联 SVG，
      ::after 是 atomic inline，不吃文字下划线。链接整体不内折行：
      white-space: nowrap 让文本与箭头同生共死，折行时整枚链接换行。
-     React 侧站点件的导航链接经 DocLink 单挂；toc / 侧栏等壳层导航在
-     .typography 作用域之外，不受影响。 */
+     React 侧站点件的文字导航经 PageNav text 变体的 link 槽单挂；toc / 侧栏等
+     壳层导航在 .typography 作用域之外，不受影响。 */
   text-decoration-line: none;
   &:hover {
     text-decoration-line: underline;
@@ -410,6 +424,23 @@
   line-height: calc(var(--spacing) * 4);
   letter-spacing: var(--tracking-label);
   box-shadow: var(--shadow-subtle);
+}
+
+/* Chip is an inline label shell: geometry, hairline and typography only.
+   Colors (bg-background text-foreground, bg-primary text-primary-foreground, ...)
+   stay in the consumer's class string, same as kbd and card. */
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+  min-height: calc(var(--spacing) * 5);
+  padding-inline: calc(var(--spacing) * 2);
+  border: var(--border-width-control) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  line-height: calc(var(--spacing) * 4);
+  white-space: nowrap;
+  text-decoration-line: none;
 }
 
 /* Card is a static card surface: structure, radius, hairline border and block
@@ -607,6 +638,55 @@
   }
 }
 
+/* Texture family: opt-in surface patterns. Painted on ::before so the element
+   keeps the bg-* family's own background-image channel (--fill-*), and the
+   layer inherits the host radius — a card cut, an ellipse corner, a clip. Ink,
+   pitch and stroke weights are mechanism values answered in :root below: no
+   utility carries a literal colour or size. Decorative only — no semantics,
+   no interaction (see delivery references/decoration.md). */
+@utility texture-dots {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: radial-gradient(
+      circle,
+      var(--texture-ink) var(--texture-dot),
+      transparent var(--texture-dot)
+    );
+    background-size: var(--texture-pitch) var(--texture-pitch);
+  }
+}
+
+@utility texture-grid {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image:
+      linear-gradient(
+        var(--texture-ink) var(--texture-line),
+        transparent var(--texture-line)
+      ),
+      linear-gradient(
+        90deg,
+        var(--texture-ink) var(--texture-line),
+        transparent var(--texture-line)
+      );
+    background-size: var(--texture-pitch) var(--texture-pitch);
+  }
+}
+
 @property --litefy-percent {
   syntax: "<number>";
   inherits: true;
@@ -647,6 +727,11 @@
   background-image: var(--fill-primary-hover, none);
   background-size: var(--bg-primary-hover-size, var(--bg-primary-size, auto));
   background-position: var(--bg-primary-hover-position, center);
+}
+
+@utility bg-column {
+  background-color: var(--color-column);
+  background-image: var(--fill-column, none);
 }
 
 @utility bg-accent {
@@ -698,15 +783,42 @@
 
 @layer base {
   /* 轨道凹槽色：从阅读画布派生固定暗端，与可自选的 muted 解耦（用户定 2026-12-10 方案 B）。
-     夜画布本就深，混更多深墨补偿 L* 暗端压缩；随 --background / .dark 自动重算。
+     台阶固定：凹槽恒取画布 L − 0.09（用户定 2026-12-12），两档同一条定义 ——
+     按比例混深墨的旧写法在深画布上会塌陷（夜档 ΔL = 0.55 ×（画布 L − 0.145），
+     画布 L21% 时只剩 0.04，轨道与画布掉进同一档、细线轨道与 FloatingToc 横条隐形），
+     所以画布再深也恒有一个台阶；画布色仍由各方案自答，轨道跟着 --background 重算。
+     相对色不被支持时退回 color-mix 的旧答案（不会更差）。
      --track-inset 是面状轨道的上缘暗影，随阴影色槽走，与六套 elevation 同源。 */
   :root {
     --track: color-mix(in oklab, var(--background) 88%, oklch(14.5% 0 none));
+    /* 线状轨道色：细线没有面积，凹槽在近黑画布上无论多深都读不出来，
+       所以线状轨道改「亮暗都要有台阶」——日档走画布之下的暗线（凹痕），
+       夜档走画布之上的亮线（发丝光带），日档 0.16、夜档 0.18，两档都离开画布一档（用户定 2026-12-12）。
+       面状轨道继续读 --track 的凹槽语义（进度 / 滑轨 / 开关，有面积才吃得下内阴影）。 */
+    --track-line: color-mix(in oklab, var(--background) 80%, oklch(14.5% 0 none));
     --track-inset: inset 0 1px 2px 0 color-mix(in oklab, var(--shadow-ink, oklch(14.5% 0 none)) 30%, transparent);
+    /* 纹理层机制值：墨色从前景派生（8% 微扰，夜档随前景自动翻白），与色板槽解耦、
+       不逐案定值；刻度四案同源，消费方可按实例内联覆盖 --texture-pitch 调密度。 */
+    --texture-ink: color-mix(in oklab, var(--foreground) 8%, transparent);
+    --texture-pitch: 12px;
+    --texture-dot: 1px;
+    --texture-line: 1px;
   }
 
   .dark {
-    --track: color-mix(in oklab, var(--background) 45%, oklch(14.5% 0 none));
+    --track-line: color-mix(in oklab, var(--background) 76%, oklch(98.5% 0 none));
+  }
+
+  @supports (color: oklch(from #000 calc(l - 0.09) c h)) {
+    :root {
+      --track: oklch(from var(--background) calc(l - 0.09) c h);
+    }
+    :root:not(.dark) {
+      --track-line: oklch(from var(--background) calc(l - 0.16) c h);
+    }
+    .dark {
+      --track-line: oklch(from var(--background) calc(l + 0.18) c h);
+    }
   }
 
   *,
@@ -734,12 +846,12 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--scrollbar-thumb-bg, var(--scrollbar-thumb, var(--border)));
+    background: var(--fill-column, var(--border));
     border: var(--scrollbar-thumb-border, 0);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--scrollbar-thumb-hover-bg, var(--scrollbar-thumb-hover, var(--muted-foreground)));
+    background: var(--fill-column-hover, var(--muted-foreground));
   }
 
   ::-webkit-scrollbar-button {

@@ -108,7 +108,7 @@ export function SidebarPanel({
           to={toSchemeHref(pathname, `/${locale}`)}
           className="flex items-center gap-2 font-medium"
         >
-          <span dangerouslySetInnerHTML={{ __html: logoRaw }} className="size-8 fill-muted-foreground" />
+          <span dangerouslySetInnerHTML={{ __html: logoRaw }} className="size-8 text-muted-foreground fill-current" />
           {appName}
         </Link>
         {onCollapse && (

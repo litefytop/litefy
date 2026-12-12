@@ -9,7 +9,7 @@ description: 参照 PrimeVue MeterGroup 的只读分组量表——`muted` 轨�
 
 ## 用法
 
-分组量表——多项共享一条轨道按占比相连成段；段色来自色板 hook（同族明暗阶梯，单段即主题色），也可逐项显式指定 `color`；图例逐项列出色点、名称与占比。
+多项共享一条轨道按占比相连成段，段色取自色板 hook 或逐项 `color`；图例列色点、名称与占比。
 
 <ComponentPreview name="metergroup-basic" />
 
@@ -25,17 +25,9 @@ description: 参照 PrimeVue MeterGroup 的只读分组量表——`muted` 轨�
 | `className` | `string`                                             | 根元素自定义类；默认 `w-full min-w-0`                                             |
 | `classNames` | `{ track?: string; segment?: string; tip?: string; legend?: string; legendItem?: string; swatch?: string; label?: string; percent?: string }` | 自有元素槽，逐槽并入对应节点（轨道 / 段 / 提示 / 图例 / 图例项 / 色点 / 名称 / 占比）      |
 
-其余原生 `<div>` 属性（`aria-label`、`id`、内联 `style` 等）透传到根元素，可访问名由 `aria-label` 提供。
+其余原生属性透传到根元素；根为 `role="meter"`，携带 `aria-valuemin` / `aria-valuemax` / `aria-valuenow`（钳后各项和），可访问名由 `aria-label` 提供。
 
-根元素为 `role="meter"`，携带 `aria-valuemin` / `aria-valuemax` / `aria-valuenow`（钳后各项和）。
-
-轨道与图例 `aria-hidden`。
-
-段按 `value / (max − min)` 依序铺开，零值项不渲染段，超宽由轨道裁剪。
-
-图例恒列出全部项与取整占比，悬停段浮现 `label · 占比` 提示条——信息与图例恒同源，不依赖 hover。
-
-轨道色 `muted`，与全库轨道族同源。
+段按 `value / (max − min)` 依序铺开，零值项不渲染段，超宽由轨道裁剪；图例恒列全部项与取整占比，悬停段浮现 `label · 占比`。轨道与图例 `aria-hidden`，轨道色 `muted`。
 
 ### 原子组件
 

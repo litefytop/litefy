@@ -10,6 +10,7 @@
 - 触发钮为 `ButtonRoot`（原子按钮根，骨架 `Button` 会覆盖显式钩子故不取）：`aria-haspopup` 缺省 "menu"（可覆盖）、`aria-expanded`、`data-anchor-name`；`trigger` 内容作 children 渲染，纯图标触发件由消费方显式传 `data-pure-icon`（button 蓝图允许显式传入覆盖钩子）唤起按钮皮肤的方型形态；内容悬停取消关闭计时，离开重新计时
 - 内容 `PopoverContent`：`popover="manual"`、`role="dialog"`（非模态，无焦点陷阱）、`tabIndex=-1`，输出 `data-float-anchor`/`data-float-x`/`data-float-y`/`data-float-side`/`data-float-align`/`data-float-gap`/`data-float-match-width`；`anchorPoint` 走坐标锚定并实际按 bottom/start 摆放
 - `PopoverContent` 的 Escape 先交给外部 `onKeyDown`，未被 `preventDefault` 才 `onOpenChange(false)`；`autofocus` 默认 true，开启时经 `useFloatingPanel` 聚焦面板内首个可聚焦元素并在关闭时恢复焦点；hover 模式传 false
+- `restoreFocus` 与 `autofocus` 分成两件事（用户定 2026-12-12）：`autofocus` 只管开面板抢不抢焦点，`restoreFocus` 只管关闭时焦点困在面板内（或已掉到 body）要不要还给打开前的元素，缺省取 `autofocus` 同值；宿主自己持有焦点（Cascader 触发钮）时传 `autofocus={false} restoreFocus`
 - 外部点击由 `useFloatingPanel` 关闭，`useFloatingPosition` 在滚动/尺寸变化时重排；无焦点陷阱，Tab 可离开面板
 - 定位由 `floating-position` 全权负责：写内联 `position/left/top/width` 并置 `margin: 0`——原生 popover 的 UA `inset: 0` 叠上祖先的 margin 策略（如预览舞台 `[&>*]:m-auto`）会过约束自动居中，`margin: 0` 把面板与页面层的盒模型策略隔离
 - 槽位：`classNames.trigger/content`；`styles.trigger/content`

@@ -1,6 +1,6 @@
 ---
 title: chart-kit
-description: Pure-function math layer for SVG charts — polar paths, donut layout, linear scales and monotone-smoothed line/area paths, zero dependencies
+description: Zero-dependency math layer for SVG charts — polar paths, donut layout, linear scales and monotone line / area paths
 ---
 
 ## Installation
@@ -9,11 +9,11 @@ description: Pure-function math layer for SVG charts — polar paths, donut layo
 
 ## Usage
 
-chart-kit is the shared math layer behind the SVG chart components (Donut, Radar, Sparkline) — a set of zero-dependency pure functions for path strings, angle layouts and coordinate mapping when you draw your own SVG.
+The zero-dependency math layer shared by the SVG chart components (Donut, Radar, Sparkline, Bar, Heatmap): path strings, angle layout and coordinate scales.
 
 ### Donut
 
-Value array in, angular segments out; feed a segment to `arcPath` and the ring is drawn.
+`donutLayout` turns values into angle segments and `arcPath` draws each segment.
 
 ```tsx
 import { arcPath, donutLayout } from "@/ui";
@@ -21,129 +21,125 @@ import { arcPath, donutLayout } from "@/ui";
 const segments = donutLayout([3, 2, 1], -90, 2);
 // segments[0] => { index: 0, start: -88, end: 88, mid: 0, ratio: 0.5 }
 
-<path d={arcPath(100, 100, 62, 96, segments[0].start, segments[0].end)} />;
+<path d={arcPath(100, 100, 62, 96, segments[0].start, segments[0].end)} />
 ```
 
 ### Radar
 
-Rings and spokes come pre-computed around the origin; `polygonPoints` turns the data polygon into an SVG `points` string.
+Rings and spokes are precomputed around the origin; `polygonPoints` joins them into an SVG `points` string.
 
 ```tsx
 import { polygonPoints, radarPolygon, radarRings, radarSpokes } from "@/ui";
 
 const rings = radarRings(4, 100, 3).map(polygonPoints);
 const spokes = radarSpokes(4, 100);
-const shape = polygonPoints(radarPolygon([5, 2, 8, 6], 10, 100));
-// shape => "0,-50 20,0 0,80 -60,0"
+const shape = polygonPoints(radarPolygon([5, 2, 8, 6], 10, 100)); // "0,-50 20,0 0,80 -60,0"
 ```
 
-### Line & area
+### Line and area
 
-`scaleLinear` maps data into your viewport; `linePath` / `areaPath` turn the mapped points into paths.
+`scaleLinear` maps data into the viewport; `linePath` / `areaPath` turn mapped points into paths.
 
 ```tsx
 import { areaPath, linePath, scaleLinear } from "@/ui";
 
-const y = scaleLinear([0, 100], [29, 3]);
-// y(10) => 26.4, y(50) => 16
+const y = scaleLinear([0, 100], [29, 3]); // y(10) => 26.4, y(50) => 16
+const points = [{ x: 0, y: y(10) }, { x: 50, y: y(50) }];
 
-const points = [
-  { x: 0, y: y(10) },
-  { x: 50, y: y(50) },
-];
-
-<path d={linePath(points, true)} />;
-<path d={areaPath(points, 30)} />;
+<path d={linePath(points, true)} />
+<path d={areaPath(points, 30)} />
 ```
 
 ### Axis ticks
 
-Both helpers pick human-friendly ticks; `niceTimeTicks` also returns a formatter that labels clock, day, month or year depending on the span.
+`niceTicks` rounds a numeric axis; `niceTimeTicks` ticks a time axis and returns a formatter.
 
-```ts
+```tsx
 import { niceTicks, niceTimeTicks } from "@/ui";
 
-niceTicks(0, 100); // => [0, 50, 100]
+niceTicks(0, 100); // [0, 50, 100]
 
 const { ticks, format } = niceTimeTicks(dayStart, dayStart + 7200);
-// format(ticks[0]) => "09:00" — sub-day spans get clock labels,
-// multi-day spans get "12/3", multi-month spans get "2026/12"
+format(ticks[0]); // "09:00"
 ```
 
 ### Zoom window
 
-For pan/zoom charts: locate the visible slice with `dataWindow`, derive its y domain, then rebuild points only for that slice.
+`dataWindow` locates the visible slice, `computeYDomain` finds its y domain, `seriesPoints` rebuilds the points.
 
 ```tsx
-import { computeYDomain, dataWindow, scaleLinear, seriesPoints } from "@/ui";
+import { computeYDomain, dataWindow, seriesPoints } from "@/ui";
 
 const { i0, i1 } = dataWindow(xs, viewMin, viewMax); // { i0: 1, i1: 4 }
-const [yMin, yMax] = computeYDomain(series, i0, i1); // => [1, 9]
+const [yMin, yMax] = computeYDomain(series, i0, i1); // [1, 9]
 const points = seriesPoints(series[0], xs, i0, i1, toX, toY);
 ```
 
 ## API Reference
 
-All angles are degrees in SVG screen coordinates (y points down): `0°` points right, `-90°` points up. Radar helpers are origin-centered — wrap them in a translated `<g>` and place labels yourself.
+Angles are degrees in the SVG screen system (y down, `0°` right, `-90°` up); radar helpers centre on the origin and place no labels.
 
-### Geometry & donut
-
-| Name | Signature | Description |
-| ---- | --------- | ----------- |
-| `polar` | `(cx: number, cy: number, r: number, deg: number): ChartPoint` | Converts a polar coordinate to a cartesian point. |
-| `arcPath` | `(cx: number, cy: number, r0: number, r1: number, a0: number, a1: number): string` | Annular sector path from `a0` to `a1`; `r0 = 0` collapses to a pie wedge, a sweep of 360° or more produces a full ring, a non-positive sweep returns `""`. |
-| `donutLayout` | `(values: number[], startAngle?: number, gap?: number): DonutSegment[]` | Turns values into angular segments starting at `startAngle` (defaults to `-90`); each segment carries `index`, `start`, `end`, `mid` and `ratio`. Negative values clamp to zero and `gap` auto-shrinks on thin slices so `end` never crosses `start`. |
-
-### Mapping
+### Geometry and donut
 
 | Name | Signature | Description |
-| ---- | --------- | ----------- |
-| `scaleLinear` | `(domain: [number, number], range: [number, number]): (value: number) => number` | Maps a value from domain to range; a flat domain maps everything to the range midpoint. |
-| `polygonPoints` | `(points: ChartPoint[]): string` | Joins points into an SVG `points` attribute string for `<polygon>`. |
+| ---- | ---- | ---- |
+| `polar` | `(cx: number, cy: number, r: number, deg: number): ChartPoint` | Converts polar coordinates to a cartesian point. |
+| `arcPath` | `(cx: number, cy: number, r0: number, r1: number, a0: number, a1: number): string` | Ring sector from `a0` to `a1`; `r0 = 0` degenerates to a pie slice, a sweep of 360° or more emits a full ring, a non-positive sweep returns `""`. |
+| `donutLayout` | `(values: number[], startAngle?: number, gap?: number): DonutSegment[]` | Turns values into angle segments from `startAngle` (`-90` by default); each carries `index`, `start`, `end`, `mid` and `ratio`. Negative values clamp to zero and `gap` shrinks on thin slices so `end` never crosses `start`. |
+
+### Scales
+
+| Name | Signature | Description |
+| ---- | ---- | ---- |
+| `scaleLinear` | `(domain: [number, number], range: [number, number]): (value: number) => number` | Maps values from domain to range; equal domain ends map everything to the range midpoint. |
+| `bandScale` | `(count: number, start: number, end: number, padding?: number): BandScale` | Splits a pixel span into `count` equal bands, returning `step`, `band` and `at` for band centres; `padding` (`0.2` by default) is the band-to-step gap ratio, and `count` of 0 counts as 1. |
+| `polygonPoints` | `(points: ChartPoint[]): string` | Joins points into the SVG `points` string for `<polygon>`. |
 
 ### Radar
 
 | Name | Signature | Description |
-| ---- | --------- | ----------- |
-| `radarRings` | `(count: number, radius: number, levels: number): ChartPoint[][]` | `levels` concentric regular polygons with `count` vertices each, radii evenly scaled up to `radius`. |
-| `radarSpokes` | `(count: number, radius: number): ChartPoint[]` | The `count` outer vertices — draw one line each from the origin for the spokes. |
-| `radarPolygon` | `(values: number[], max: number, radius: number): ChartPoint[]` | Maps values onto radar vertices; each value is clamped to `[0, max]`. |
+| ---- | ---- | ---- |
+| `radarRings` | `(count: number, radius: number, levels: number): ChartPoint[][]` | `levels` concentric regular polygons, `count` vertices each, radii scaled evenly up to `radius`. |
+| `radarSpokes` | `(count: number, radius: number): ChartPoint[]` | The `count` outer vertices — draw a line from the origin to each for spokes. |
+| `radarPolygon` | `(values: number[], max: number, radius: number): ChartPoint[]` | Maps values onto radar vertices; each clamps to `[0, max]`. |
 
-### Lines & areas
+### Line and area
 
 | Name | Signature | Description |
-| ---- | --------- | ----------- |
-| `linePath` | `(points: ChartPoint[], smooth?: boolean): string` | Polyline SVG path; with `smooth` it uses monotone-cubic interpolation (Fritsch–Carlson) so the curve never overshoots the data. |
-| `areaPath` | `(points: ChartPoint[], baseline: number, smooth?: boolean): string` | `linePath` closed down to `baseline`, ready for a fill. |
+| ---- | ---- | ---- |
+| `linePath` | `(points: ChartPoint[], smooth?: boolean): string` | SVG path for a line; `smooth` uses monotone cubic interpolation (Fritsch–Carlson), which never overshoots the data. |
+| `areaPath` | `(points: ChartPoint[], baseline: number, smooth?: boolean): string` | `linePath` closed down to `baseline`, ready to fill. |
 
 ### Ticks
 
 | Name | Signature | Description |
-| ---- | --------- | ----------- |
-| `niceTicks` | `(min: number, max: number, count?: number): number[]` | Rounds a numeric axis to readable ticks: the raw step (span ÷ `count`, defaults to 5) snaps upward to 2 / 5 / 10 × 10ⁿ and values are rounded to 10 decimals so `-0` never appears; an empty or non-finite domain falls back to three ticks around `min`. |
-| `niceTimeTicks` | `(min: number, max: number, count?: number): TimeTicks` | Time-axis ticks for epoch-second timestamps: 1/2/5/10/15/30-minute steps under a day, 1/2/7/14-day steps up to a month, 1/2/3/6-month steps up to a year, then year steps; returns `ticks` plus a `format` function (clock / day / month / year). |
+| ---- | ---- | ---- |
+| `niceTicks` | `(min: number, max: number, count?: number): number[]` | Rounds a numeric axis into readable ticks: the raw step (span ÷ `count`, default 5) snaps up to 2 / 5 / 10 × 10ⁿ, values round to 10 decimals so `-0` never appears; an empty or non-finite domain returns three fallback ticks around `min`. |
+| `niceTimeTicks` | `(min: number, max: number, count?: number): TimeTicks` | Epoch-second ticks: within a day steps of 1/2/5/10/15/30 minutes, within a month 1/2/7/14 days, within a year 1/2/3/6 months, beyond that years; returns `ticks` and a `format` function (clock / day / month / year). |
+| `estimateTextWidth` | `(text: string, fontSize?: number) => number` | Estimates text width from character classes (full-width 1em, digits 0.62em, uppercase 0.68em, rest 0.55em; base size 12px). Used for tick column width and label truncation, identical on server and client — no canvas measuring, so hydration never jumps. |
 
 ### Downsampling
 
 | Name | Signature | Description |
-| ---- | --------- | ----------- |
-| `lttb` | `(points: ChartPoint[], targetCount: number): ChartPoint[]` | Largest-Triangle-Three-Buckets downsampling: the first and last points always survive and each bucket keeps the point that best preserves the curve's visual shape; points are returned untouched when `targetCount` reaches `points.length` or is below 3. |
-| `decimate` | `(points: ChartPoint[], targetCount: number): ChartPoint[]` | `lttb` behind a threshold: at or below `LTTB_THRESHOLD` (2000) the input is returned as it is, above it it is downsampled to `Math.max(3, targetCount)`. |
+| ---- | ---- | ---- |
+| `lttb` | `(points: ChartPoint[], targetCount: number): ChartPoint[]` | LTTB (largest-triangle-three-buckets) downsampling: first and last points always stay, each bucket keeps the point that best preserves the visual shape; returns as-is when `targetCount` reaches `points.length` or is below 3. |
+| `decimate` | `(points: ChartPoint[], targetCount: number): ChartPoint[]` | Thresholded `lttb`: unchanged up to `LTTB_THRESHOLD` (2000) points, otherwise downsample to `Math.max(3, targetCount)`. |
 
 ### Zoom window
 
 | Name | Signature | Description |
-| ---- | --------- | ----------- |
-| `nearestIndex` | `(xs: number[], target: number): number` | Index of the value closest to `target` in a sorted ascending array; `-1` when empty. |
-| `dataWindow` | `(xs: number[], xMin: number, xMax: number): { i0: number; i1: number }` | Index window covering `[xMin, xMax]`, starting one point before `xMin` and ending at the first point at or after `xMax`, so curves stay continuous across the visible edges. |
-| `computeYDomain` | `(series: number[][], i0: number, i1: number): [number, number] \| null` | Min and max across all series within the window; returns `null` when nothing is finite and `[min - 1, max + 1]` for a flat window. |
-| `seriesPoints` | `(values: number[], xs: number[], i0: number, i1: number, toX: (value: number) => number, toY: (value: number) => number): ChartPoint[]` | Maps the windowed slice into `ChartPoint`s through the given mappers. |
-| `minPositiveDelta` | `(xs: number[], i0: number, i1: number): number` | Smallest positive gap between adjacent values in the window; `Infinity` when none. |
+| ---- | ---- | ---- |
+| `nearestIndex` | `(xs: number[], target: number): number` | Index of the value closest to `target` in an ascending array; `-1` for empty. |
+| `dataWindow` | `(xs: number[], xMin: number, xMax: number): { i0: number; i1: number }` | Index window covering `[xMin, xMax]`: one extra point to the left, and the first point not below `xMax`, so the curve stays continuous at the edges. |
+| `computeYDomain` | `(series: number[][], i0: number, i1: number): [number, number] \| null` | Min and max across series inside the window; `null` when nothing is finite, `[min - 1, max + 1]` when all values are equal. |
+| `seriesPoints` | `(values: number[], xs: number[], i0: number, i1: number, toX: (value: number) => number, toY: (value: number) => number): ChartPoint[]` | Maps the window slice through the given scales into `ChartPoint`s. |
+| `minPositiveDelta` | `(xs: number[], i0: number, i1: number): number` | Smallest positive gap between neighbours inside the window; `Infinity` when none. |
 
 ### Types
 
 | Name | Shape |
-| ---- | ----- |
+| ---- | ---- |
 | `ChartPoint` | `{ x: number; y: number }` |
+| `BandScale` | `{ step: number; band: number; at: (index: number) => number }` |
 | `DonutSegment` | `{ index: number; start: number; end: number; mid: number; ratio: number }` |
 | `TimeTicks` | `{ ticks: number[]; format: (value: number) => string }` |

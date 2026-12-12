@@ -1,6 +1,6 @@
 ---
 title: Checkbox
-description: A checkbox component with controlled, uncontrolled, group and custom indicator support.
+description: Checkbox with controlled, uncontrolled, grouped and custom indicator support.
 ---
 
 ## Installation
@@ -9,23 +9,25 @@ description: A checkbox component with controlled, uncontrolled, group and custo
 
 ## Usage
 
-`CheckboxGroup` renders a group of checkboxes, configuring each item through `options`; a single `Checkbox` stands alone, with controlled / uncontrolled and indeterminate support in the API.
+`CheckboxGroup` renders grouped checkboxes from `options`; a standalone `Checkbox` handles single checks — controlled / uncontrolled and mixed states are in the API.
 
-<ComponentPreview
-  name="checkbox-basic"
-/>
+<ComponentPreview name="checkbox-basic" />
 
-### Line-through label
+### Compact
 
-With `lineThrough` on, checking an item draws a line through its label text; check-off-to-complete lists turn it on uniformly through `CheckboxGroup`'s `common.lineThrough`.
+`size="compact"` is a 14px square with a 28px row and no halo, applied to both group and standalone, for dense lists such as filter panels.
+
+<ComponentPreview name="checkbox-compact" />
+
+### Strikethrough label
+
+With `lineThrough`, a checked box strikes through the label; turn it on for a whole check-off list via `CheckboxGroup`'s `common.lineThrough`.
 
 <ComponentPreview name="checkbox-line-through" />
 
 ### Disabled
 
-Group-level `disabled` and each option's `disabled` are configured independently; the checkbox is disabled when either is true, and the native input is disabled.
-
-The box uses `bg-disabled` / `text-disabled-foreground`, and the label uses `text-disabled-foreground` with `cursor-not-allowed`.
+Group-level or option-level `disabled` disables the checkbox when either is true; the input is natively disabled.
 
 <ComponentPreview name="checkbox-disabled" />
 
@@ -33,64 +35,64 @@ The box uses `bg-disabled` / `text-disabled-foreground`, and the label uses `tex
 
 ### High-level Components
 
-Ready-to-use finished components.
-
 #### Checkbox
 
 | Prop | Type | Description |
 | :--- | :--- | :--- |
-| `children` | `React.ReactNode` | The checkbox's label text |
+| `size` | `"regular" \| "compact"` | Size tier: regular is a 16px rounded square with a 44 hit row, compact a 14px square with no halo on a 28px row, defaults to `regular` |
+| `children` | `React.ReactNode` | Label text |
 | `checked` | `boolean` | Controlled checked state |
 | `defaultChecked` | `boolean` | Default checked state (uncontrolled) |
 | `onChange` | `(e: React.ChangeEvent<HTMLInputElement>) => void` | Native change callback |
-| `onCheckedChange` | `(checked: boolean) => void` | Called when the checked state changes |
-| `lineThrough` | `boolean` | Draws a line through the label text when checked and not indeterminate; when off the DOM is identical to not having the prop, defaults to `false` |
-| `indeterminate` | `boolean` | Indeterminate state: written to the native `indeterminate` and expressed by the scheme as a minus icon; independent of `checked`, defaults to `false` |
-| `indicator` | `React.ReactNode` | Custom indicator content, appended inside the box |
-| `className` | `string` | Custom class name, applied to the checkbox box |
-| `style` | `React.CSSProperties` | Inline styles, applied to the checkbox box |
-| `classNames` | `{ input?: string; indicator?: string; label?: string; icon?: string; text?: string }` | Custom class names for the hidden input, the box, the label, the state icon and the line-through text layer (`text` exists only while `lineThrough` is on) |
-| `styles` | `{ indicator?: React.CSSProperties; label?: React.CSSProperties }` | Inline styles for the indicator and the label |
+| `onCheckedChange` | `(checked: boolean) => void` | Fires when the checked state changes |
+| `lineThrough` | `boolean` | Strikes the label when checked and not mixed; off leaves the DOM identical to having no attribute, defaults to `false` |
+| `indeterminate` | `boolean` | Mixed state: sets native `indeterminate`, drawn as a minus icon; independent of `checked`, defaults to `false` |
+| `indicator` | `React.ReactNode` | Custom indicator content appended inside the box |
+| `className` | `string` | Custom class on the checkbox box |
+| `style` | `React.CSSProperties` | Inline style on the box |
+| `classNames` | `{ input?: string; indicator?: string; label?: string; icon?: string; text?: string }` | Classes for the hidden input, box, label, status icon and strikethrough text layer (`text` exists only with `lineThrough`) |
+| `styles` | `{ indicator?: React.CSSProperties; label?: React.CSSProperties }` | Inline styles for indicator and label |
 | `disabled` | `boolean` | Disables the checkbox, defaults to `false` |
-| `...props` | `React.ComponentProps<"input">` | Supports all native input props (except `type`, `className`, `value`), such as `name`, `value`, `required` |
+| `...props` | `React.ComponentProps<"input">` | All native input props (except `type`, `className`, `value`), such as `name`, `value`, `required` |
 
 #### CheckboxGroup
 
 | Prop | Type | Description |
 | :--- | :--- | :--- |
-| `options` | `(CheckboxOptionConfig \| CheckboxOptionGroup)[]` | The options data array, flat or grouped |
-| `value` | `string[]` | Controlled selected values |
-| `defaultValue` | `string[]` | Default selected values (uncontrolled), defaults to `[]` |
-| `onChange` | `(values: string[]) => void` | Called when the values change |
-| `name` | `string` | The group name, applied to every input |
-| `disabled` | `boolean` | Disables all options, defaults to `false` |
-| `label` | `React.ReactNode` | Group label rendered above the options, serving as the group's accessible name |
-| `classNames` | `{ root?; groupLabel?; section?; label? }` | Custom class names for the container, the group label, the section and its heading |
-| `className` | `string` | Custom class name, applied to the container |
-| `common` | `{ lineThrough?: boolean; classNames?: { input?: string; indicator?: string; label?: string; icon?: string; text?: string }; styles?: { indicator?: React.CSSProperties; label?: React.CSSProperties }; indicator?: React.ReactNode }` | Configuration applied to every option uniformly (per-item `lineThrough` wins) |
+| `options` | `(CheckboxOptionConfig \| CheckboxOptionGroup)[]` | Option data, flat or grouped |
+| `size` | `"regular" \| "compact"` | Size tier, same as `Checkbox`'s `size`, applied to every option, defaults to `regular` |
+| `value` | `string[]` | Controlled value |
+| `defaultValue` | `string[]` | Default value (uncontrolled), defaults to `[]` |
+| `onChange` | `(values: string[]) => void` | Value change callback |
+| `name` | `string` | Group name applied to every input |
+| `disabled` | `boolean` | Disables every option, defaults to `false` |
+| `label` | `React.ReactNode` | Group label above the options, used as the accessible name |
+| `classNames` | `{ root?; groupLabel?; section?; label? }` | Classes for container, group label, section and section title |
+| `className` | `string` | Custom class on the container |
+| `common` | `{ lineThrough?: boolean; classNames?: { input?: string; indicator?: string; label?: string; icon?: string; text?: string }; styles?: { indicator?: React.CSSProperties; label?: React.CSSProperties }; indicator?: React.ReactNode }` | Applied to every option (option-level `lineThrough` wins) |
 
 #### CheckboxOptionConfig
 
-Inherits all `Checkbox` props except `children`.
+Inherits every `Checkbox` prop except `children`.
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
-| `label` | `string` | Option display text |
-| `value` | `string` | Unique identifying value |
-| `indicator` | `React.ReactNode` | Per-item custom indicator |
-| `lineThrough` | `boolean` | Same as `Checkbox`'s `lineThrough`, falling back to `common.lineThrough`, defaults to `false` |
-| `onCheckedChange` | `(checked: boolean) => void` | Called when the checked state changes; takes precedence over `common` |
-| `classNames` | `CheckboxClassNames` | Per-option part class names; take precedence over `common.classNames` |
-| `styles` | `{ indicator?: React.CSSProperties; label?: React.CSSProperties }` | Inline styles for the indicator and label text; take precedence over `common.styles` |
+| `label` | `string` | Option text |
+| `value` | `string` | Unique value |
+| `indicator` | `React.ReactNode` | Per-option custom indicator |
+| `lineThrough` | `boolean` | Same as `Checkbox`'s `lineThrough`, `common.lineThrough` as fallback, defaults to `false` |
+| `onCheckedChange` | `(checked: boolean) => void` | Per-option change callback, outranking `common` |
+| `classNames` | `CheckboxClassNames` | Per-option slots, outranking `common.classNames` |
+| `styles` | `{ indicator?: React.CSSProperties; label?: React.CSSProperties }` | Per-option styles, outranking `common.styles` |
 
 #### CheckboxOptionGroup
 
-Grouped options, rendered as a group with a heading.
+A titled group of options.
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
-| `group` | `string` | The group heading |
-| `options` | `CheckboxOptionConfig[]` | The options in the group |
+| `group` | `string` | Group title |
+| `options` | `CheckboxOptionConfig[]` | Options in the group |
 
 ---
 
@@ -98,49 +100,47 @@ Grouped options, rendered as a group with a heading.
 
 #### CheckboxRoot
 
-The visually hidden native input (`sr-only`) that carries state, focus and form semantics.
+The visually hidden native input (`sr-only`) carrying state, focus and form semantics.
 
 | Prop | Type | Description |
 | :--- | :--- | :--- |
-| `className` | `string` | Custom CSS class |
-| `...props` | `React.ComponentProps<"input">` | Supports all native input props (except `type`, `className`, `value`) |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"input">` | All native input props (except `type`, `className`, `value`) |
 
 #### CheckboxIndicator
 
-The visual indicator, rendered as a purely presentational `span`; the scheme reads the checked state of the inner `CheckboxRoot` through `:has(:checked)` to switch the background color.
+The visual indicator (a display-only `span`): the scheme reads the inner input through `:has(:checked)`; the default check mark is the input's next sibling, shown via `peer-checked:`.
 
-The default check mark is the input's next sibling, shown and hidden via `peer-checked:`, and the checkbox semantics are carried by the input itself.
-
-When assembling, nest `CheckboxRoot` inside `CheckboxIndicator` — the indicator also responds to `Enter` to toggle, so groups inside popovers are fully keyboard operable.
+Nest `CheckboxRoot` inside when composing, so the indicator also answers `Enter` and popup groups stay fully keyboard-operable.
 
 | Prop | Type | Description |
 | :--- | :--- | :--- |
-| `className` | `string` | Custom CSS class |
-| `children` | `React.ReactNode` | The indicator content; empty by default in composable use, the checked look is expressed by the scheme as a solid fill |
-| `...props` | `React.ComponentProps<"span">` | Supports all native span props |
+| `className` | `string` | Custom class |
+| `children` | `React.ReactNode` | Indicator content; the composite defaults to empty and the scheme draws the checked state as a fill |
+| `...props` | `React.ComponentProps<"span">` | All native span props |
 
 #### CheckboxLabel
 
-A label wrapper that associates the input with the indicator and the text.
+The label wrapper associating input, indicator and text.
 
 | Prop | Type | Description |
 | :--- | :--- | :--- |
-| `className` | `string` | Custom CSS class |
-| `...props` | `React.ComponentProps<"label">` | Supports all native label props |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"label">` | All native label props |
 
 ## Keyboard Interactions
 
 | Key | Description |
 | --- | --- |
-| `Space` | Toggles the focused checkbox natively |
+| `Space` | Natively toggles the focused checkbox |
 | `Enter` | Also toggles the focused checkbox |
-| `ArrowDown` / `ArrowRight` | In a `CheckboxGroup`, moves focus to the next enabled checkbox, wrapping at the end |
-| `ArrowUp` / `ArrowLeft` | In a `CheckboxGroup`, moves focus to the previous enabled checkbox, wrapping at the start |
+| `ArrowDown` / `ArrowRight` | In `CheckboxGroup`, moves focus to the next available checkbox, wrapping at the end |
+| `ArrowUp` / `ArrowLeft` | In `CheckboxGroup`, moves focus to the previous available checkbox, wrapping at the start |
 
 ## Data Attributes
 
-The indicator carries `data-selected` while checked or indeterminate, so the skin can apply its filled state.
+| Attribute | Description |
+| --- | --- |
+| `[data-selected]` | On the indicator box — present when checked or mixed, letting the skin fill it |
 
-Checked and disabled states are still read from the native `<input type="checkbox">` (`:checked`, `disabled`).
-
-The `CheckboxGroup` root element carries `role="group"`, linked to the group label via `aria-labelledby` when `label` is passed, otherwise using the optional `aria-label`.
+Checked and disabled states still read from the native `<input type="checkbox">` (`:checked`, `disabled`). The `CheckboxGroup` root carries `role="group"`, linked via `aria-labelledby` when `label` is passed.

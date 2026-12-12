@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   apply,
+  CHART_ANCHOR,
   CUSTOM_STYLE_KEY,
   clear,
   DARK_SHELF,
@@ -23,6 +24,8 @@ export interface ThemeTintApi {
   setRadius: (base: string) => void;
   setShadowSeries: (series: CustomStyleSnapshot["shadow"]["series"]) => void;
   setShadowColor: (mode: ThemeMode, value: string) => void;
+  /* 图表锚定色按档落盘；只允许彩色（编辑器不给中性家族）。 */
+  setChartColor: (mode: ThemeMode, value: string) => void;
   setFonts: (sans: string, mono: string) => void;
   reset: () => void;
   exportCss: () => string;
@@ -108,6 +111,15 @@ export function useThemeTint(): ThemeTintApi {
         shadow: { ...base.shadow, [mode === "dark" ? "darkColor" : "color"]: color },
       })),
     setFonts: (sans, mono) => edit((base) => ({ ...base, fonts: { sans, mono } })),
+    /* 图表锚按档落盘：只写被编辑的那一档，另一档缺省跟随它。 */
+    setChartColor: (mode, color) =>
+      edit((base) => {
+        const chart = base.chart ?? { light: CHART_ANCHOR };
+        return {
+          ...base,
+          chart: mode === "dark" ? { ...chart, dark: color } : { light: color, ...(chart.dark ? { dark: chart.dark } : {}) },
+        };
+      }),
     reset: () => {
       window.clearTimeout(timer.current);
       timer.current = undefined;

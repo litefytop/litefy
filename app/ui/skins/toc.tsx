@@ -16,7 +16,7 @@ const railClasses =
 const titleClasses = "mb-3";
 
 const scrollClasses =
-  "relative max-h-[calc(100vh-8rem)] overflow-y-auto border-l-frame border-l-track";
+  "relative max-h-[calc(100vh-8rem)] overflow-y-auto border-l-frame border-l-track-line";
 
 const listClasses = "flex flex-col text-inherit";
 
@@ -27,7 +27,7 @@ const itemClasses =
   "data-[depth=3]:ps-6 data-[depth=4]:ps-9 data-[depth=5]:ps-12 data-[depth=6]:ps-15";
 
 const thumbClasses =
-  "absolute -left-px top-0 h-full w-0.5 rounded-sm bg-primary " +
+  "absolute -left-px top-0 h-full w-0.5 rounded-sm bg-column " +
   "origin-top transition-transform duration-sm ease-frame";
 
 const statusFixedClasses =
@@ -54,7 +54,7 @@ const ringClasses = "size-5 shrink-0";
 
 /* The ring's contract: the track is the quiet surface, the arc is the brand — the
    lightness step between them is the reading, in both schemes. */
-const ringTrackClasses = "fill-none stroke-track stroke-1.5";
+const ringTrackClasses = "fill-none stroke-track-line stroke-1.5";
 
 const ringProgressClasses =
   "fill-none stroke-primary stroke-1.5 " +

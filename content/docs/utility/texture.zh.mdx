@@ -1,0 +1,29 @@
+---
+title: Texture 纹理
+description: 纯样式纹理类——点阵与方格网格两个类名，挂在任意 bg-* 卡面上，随圆角与裁切走。
+---
+
+## 用法
+
+在面内平铺图案的纯样式类：异形与裁切归几何，类随方案样式层自带，无需安装。
+
+<ComponentPreview name="texture-basic" />
+
+### 方格网格
+
+同一套刻度答线条版网格。
+
+<ComponentPreview name="texture-grid" />
+
+## 类名参考
+
+| 类名 | 答什么 |
+| --- | --- |
+| `texture-dots` | 点阵：`--texture-pitch` 方格里一枚半径 `--texture-dot` 的点 |
+| `texture-grid` | 方格网格：两轴各一条 `--texture-line` 线的方格 |
+
+深浅读 `--texture-ink`、密度读 `--texture-pitch`，可按实例内联覆盖。纹理画在 `::before` 覆盖层，可与任意 `bg-*` 叠加并随 `border-radius` 裁切；目标已有 `::before` 时不可叠，需压过卡外浮层时把纹理容器移出。
+
+## 键盘交互
+
+`texture-*` 不接管任何按键、不可聚焦，也不进入无障碍树。

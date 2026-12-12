@@ -15,19 +15,7 @@ description: 自动折叠溢出标签的原生组件，隐藏集合通过 render
   name="chip-group-basic"
 />
 
-### 变体
-
-- 变体是纯皮肤态，由皮肤层 JS 选择，不进骨架接口：`ChipGroup` 读组级 `data-variant`（`surface` / `primary` / `outline` / `success` / `warning` / `destructive` / `info`，默认 `surface`）选一条配色发给所有标签
-- 直接在任意元素上组合时，用皮肤导出的 `chipBase`（布局排版）配 `chipVariants.<变体>`（配色）经 `cn` 合并，如 `cn(chipBase, chipVariants.outline)`
-- 默认标签串 `chipClasses` 等价 `cn(chipBase, chipVariants.surface)`
-
-chip 自带排版（`text-xs`，比表格 `text-sm` 正文小一档），不属 label 体系，外部不得覆写字号（禁 `text-label` 类档外覆写）。
-
-可点击标签用「text 按钮套 chip」组合：
-
-`<Button data-variant="text"><span className={chipClasses}>…</span></Button>`
-
-按钮帧管高度与交互，chip 保持自身尺寸。
+> 标签形体与配色归共享 `chip` 类（见[标签](/zh/docs/utility/chip)）：组级默认 surface，整组换色传 `classNames.chip` 的配对串；`chip` 自带 `text-xs`，可点标签用 text 按钮套 chip。
 
 ## API 参考
 
@@ -56,4 +44,4 @@ chip 自带排版（`text-xs`，比表格 `text-sm` 正文小一档），不属 
 
 ## 数据属性
 
-骨架不在本组件上发射任何 `data-*`。离屏的测量行携带 `aria-hidden`。皮肤层读组级 `data-variant` 作 JS 选键，不做 data 属性样式门控。
+骨架不在本组件上发射任何 `data-*`。离屏的测量行携带 `aria-hidden`。皮肤不读组级 `data-variant`、不做 data 属性样式门控。

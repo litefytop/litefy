@@ -100,6 +100,8 @@ export interface TableClassNames {
     toolbar?: string;
     columnsButton?: string;
     columnsPanel?: string;
+    columnsRow?: string;
+    columnsRowLabel?: string;
 }
 export interface TableProps<T> extends Omit<React.ComponentProps<"div">, "className" | "ref"> {
     data: T[];
@@ -185,7 +187,6 @@ export interface TableHeadAttrs extends React.ComponentProps<"th"> {
     "data-sorted"?: boolean;
     "data-filterable"?: boolean;
     "data-filtered"?: boolean;
-    "data-drag-over"?: boolean;
 }
 export interface TableHeadCell {
     content: React.ReactNode;

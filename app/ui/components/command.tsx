@@ -229,10 +229,7 @@ export function CommandList({ empty, renderItem, className, classNames, styles, 
       <ListBox id={listId} items={rows} getKey={(row, index) => row.item.value ?? index} getGroup={hasGroups ? (row) => row.group ?? "" : undefined} renderGroupHeader={hasGroups ? (group) => group : undefined} renderItem={(row, index) => render(row.item, {
             highlighted: highlightIndex === index,
             disabled: Boolean(row.item.disabled),
-        })} isItemDisabled={(row) => Boolean(row.item.disabled)} empty={empty ?? "No results"} highlightIndex={highlightIndex} onHighlightChange={setHighlightIndex} onSelect={selectRow} onItemMouseMove={(_, index) => {
-            if (highlightIndex !== index)
-                setHighlightIndex(index);
-        }} className={className} classNames={{ root: classNames?.rows, item: classNames?.item, groupHeader: classNames?.label, empty: classNames?.empty }} styles={{ item: styles?.item, groupHeader: styles?.label }}/>
+        })} isItemDisabled={(row) => Boolean(row.item.disabled)} empty={empty ?? "No results"} highlightIndex={highlightIndex} onHighlightChange={setHighlightIndex} onSelect={selectRow} className={className} classNames={{ root: classNames?.rows, item: classNames?.item, groupHeader: classNames?.label, empty: classNames?.empty }} styles={{ item: styles?.item, groupHeader: styles?.label }}/>
     </div>);
 }
 export interface CommandProps extends Omit<React.ComponentProps<"button">, "children" | "className" | "style" | "type" | "onSelect"> {

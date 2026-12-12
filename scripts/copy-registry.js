@@ -162,7 +162,7 @@ async function generateRegistry() {
   const compExportMap = buildExportMap(compDir, compIncluded);
   const utilExportMap = buildExportMap(utilDir, utilIncluded);
   const barrelExportMap = new Map([...compExportMap, ...utilExportMap]);
-  /* Templates import composed names (Card, chipBase …) that only the skins
+  /* Templates import composed names (Card, buttonVariants …) that only the skins
      barrel exposes, so their scan resolves through the skins map too. */
   const skinExportMap = buildExportMap(skinDir, reexportedBases(skinDir));
   const templateExportMap = new Map([...barrelExportMap, ...skinExportMap]);

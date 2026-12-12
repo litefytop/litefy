@@ -24,7 +24,7 @@ description: 悬浮于视口侧缘的目录指示器——横条组悬停或点�
 | 属性             | 类型                        | 描述                                 |
 | -------------- | ------------------------- | ---------------------------------- |
 | `placement`    | `"left" \| "right"`       | 触发器贴附的视口侧缘；面板从触发器内侧展开，默认 `"right"` |
-| `triggerMode`  | `"hover" \| "press"`      | 面板展开方式：悬停（带延迟）或点击，默认 `"hover"`     |
+| `triggerMode`  | `"hover" \| "press"`      | 面板展开方式：悬停（带延迟）或点击；缺省随指针能力——支持悬停的细指针取 `hover`，触屏取 `press`（点开并在面板外点击时收起） |
 | `open`         | `boolean`                 | 受控展开状态                             |
 | `defaultOpen`  | `boolean`                 | 非受控初始展开状态，默认 `false`               |
 | `onOpenChange` | `(open: boolean) => void` | 展开状态变化回调                           |

@@ -1,0 +1,57 @@
+---
+title: DivergingBar 对称条形图
+description: 两侧从同一零基线向外长的镜像条形，类目居中，共用一条绝对值刻度
+---
+
+类目居中、两侧各自向外长的对称条形图，适合两组人群或两个阵营的对照。
+
+## 安装
+
+<Installation name="diverging-bar" />
+
+## 用法
+
+<ComponentPreview
+  name="diverging-bar-basic"
+/>
+
+## API 参考
+
+### DivergingBar
+
+| 属性 | 类型 | 描述 |
+| --- | --- | --- |
+| `categories` | `string[]` | 类目标签，居中排在两半之间 |
+| `series` | `DivergingBarSeries[]` | 系列，见下表；每侧只取第一个同侧系列 |
+| `height` | `number` | svg 视口高（宽固定 640，随容器等比缩放），默认按类目数撑开、下限 180 |
+| `valueFormatter` | `(value: number) => string` | 悬停读数的数值格式化，默认取绝对值后 `toLocaleString` |
+| `showLegend` | `boolean` | 是否渲染图例，默认 true |
+| `ariaLabel` | `string` | 图表无障碍名；省略时 svg 标记为 `role="presentation"` |
+| `className` | `string` | 追加到根元素的类名；默认 `w-full min-w-0` |
+| `classNames` | `DivergingBarClassNames` | 槽位覆盖：`root` / `svg` / `grid` / `axis` / `label` / `bar` / `hit` / `readout` / `legend` |
+| `styles` | `DivergingBarStyles` | 与 `classNames` 对应的内联样式 |
+
+### DivergingBarSeries
+
+| 属性 | 类型 | 描述 |
+| --- | --- | --- |
+| `label` | `string` | 系列名，用于图例与悬停读数 |
+| `values` | `number[]` | 数值，与 `categories` 对齐；取绝对值，侧别决定方向 |
+| `side` | `"left" \| "right"` | 条形朝哪一侧长，默认 `"left"` |
+| `color` | `string` | 覆盖该系列的取色；省略时按声明顺序从色板取 |
+
+## 键盘交互
+
+| 按键 | 描述 |
+| --- | --- |
+| `Enter` / `Space` | 图例项上按下——切换该系列的可见性 |
+
+条形与读数仅跟随指针悬停——没有键盘等价操作。
+
+## 数据属性
+
+| 属性 | 描述 |
+| --- | --- |
+| `[data-hovered]` | 位于命中类目的条形上 |
+| `[data-dimmed]` | 位于非命中类目或非命中系列的条形上 |
+| `[data-hidden]` | 位于图例项按钮上——该系列被切换为隐藏时存在 |

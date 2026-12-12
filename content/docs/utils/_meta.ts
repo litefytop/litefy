@@ -6,6 +6,13 @@ export default {
       zh: "提取剪贴板图片",
     },
   },
+  "chart-codes": {
+    name: "Chart Codes",
+    displayName: {
+      en: "chart-codes",
+      zh: "图表色码池",
+    },
+  },
   "chart-kit": {
     name: "Chart Kit",
     displayName: {
@@ -18,6 +25,13 @@ export default {
     displayName: {
       en: "chart-paint",
       zh: "图表绘制层",
+    },
+  },
+  "tailwind-palette": {
+    name: "Tailwind Palette",
+    displayName: {
+      en: "tailwind-palette",
+      zh: "Tailwind 色板",
     },
   },
   "use-theme": {

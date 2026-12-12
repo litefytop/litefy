@@ -1,5 +1,6 @@
 export {
   apply,
+  CHART_ANCHOR,
   clear,
   CUSTOM_STYLE_KEY,
   CUSTOM_STYLE_LAYER_ID,

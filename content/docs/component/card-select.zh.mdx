@@ -106,6 +106,6 @@ description: 卡片选择组件，标题与描述的选项卡片，单选与多�
 
 ## 数据属性
 
-multiple 模式的指示器在选中或半选时携带 `data-selected`；single 模式的圆环经 `:has(:checked)` 从 input 取态。两种模式下卡片根的选中环均由皮肤经 `:has(:checked)` 读取内部 input。
+multiple 模式的指示器在选中或半选时带 `data-selected`；single 模式的圆环与卡片选择环由皮肤经 `:has(:checked)` 读内部 input。
 
-`CardSelectGroup` 根元素在 single 模式携带 `role="radiogroup"`，multiple 模式携带 `role="group"`；传 `label` 时经 `aria-labelledby` 关联组标签，否则用可选 `aria-label`。
+`CardSelectGroup` 根单选取 `role="radiogroup"`、多选取 `role="group"`；传 `label` 时经 `aria-labelledby` 关联。

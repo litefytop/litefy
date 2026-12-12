@@ -15,7 +15,7 @@ const filterPanelClasses = /* @__PURE__ */ `${popoverClasses.content} w-72 space
 
 const panelInputClasses =
   "h-7 w-full min-w-0 rounded-none border-hair border-border bg-background px-2 text-sm text-foreground shadow-frame " +
-  "motion-frame placeholder:text-muted-foreground focus-visible:focus-ring";
+  "motion-frame placeholder:text-inherit focus-visible:focus-ring";
 
 const valueSearchClasses = "border-b-hair border-border pb-2";
 
@@ -28,7 +28,7 @@ const numberRowClasses = "flex items-center gap-x-1.5 [&>*:not(button)]:min-w-0 
 
 const addConditionClasses =
   "inline-flex h-7 cursor-pointer items-center justify-center gap-x-1 rounded-sm border-0 bg-transparent " +
-  "px-1 text-sm text-muted-foreground motion-frame hover:text-foreground focus-visible:focus-ring [&_svg]:size-3.5";
+  "px-1 text-sm typo-secondary motion-frame focus-visible:focus-ring [&_svg]:size-3.5";
 
 const conditionRowClasses = "border-b-hair border-border pb-2";
 
@@ -38,8 +38,8 @@ const panelFooterClasses =
   "[&>button]:rounded-sm [&>button]:border-hair [&>button]:border-border [&>button]:bg-background [&>button]:px-2 " +
   "[&>button]:text-sm [&>button]:text-foreground [&>button]:shadow-frame [&>button]:hover:bg-accent [&>button]:hover:text-accent-foreground " +
   "[&>button]:focus-visible:focus-ring " +
-  "[&>button[data-variant=text]]:border-0 [&>button[data-variant=text]]:bg-transparent [&>button[data-variant=text]]:text-muted-foreground " +
-  "[&>button[data-variant=text]]:shadow-none [&>button[data-variant=text]]:hover:text-foreground";
+  "[&>button[data-variant=text]]:border-0 [&>button[data-variant=text]]:bg-transparent [&>button[data-variant=text]]:typo-secondary " +
+  "[&>button[data-variant=text]]:shadow-none";
 
 const filterClasses: DataTableFilterClassNames = {
   trigger: dataTableHeadButtonClasses,

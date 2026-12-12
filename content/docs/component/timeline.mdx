@@ -1,6 +1,6 @@
 ---
 title: Timeline
-description: A vertical timeline — a display-only component of markers, connector lines, times, headings and descriptions
+description: Vertical timeline display of markers, connectors, time, headings and descriptions
 ---
 
 ## Installation
@@ -9,15 +9,15 @@ description: A vertical timeline — a display-only component of markers, connec
 
 ## Usage
 
-A display-only component with no controlled state — entries are defined through `items`, and the connector line automatically ends at the last entry.
+Display-only with no controlled state — define entries through `items`, and the connector stops at the last one.
 
 <ComponentPreview
   name="timeline-basic"
 />
 
-### Custom Marker
+### Custom marker
 
-Pass `marker` on an entry (commonly an icon) to replace the default marker; `orientation="horizontal"` switches to a horizontal layout.
+Pass `marker` on an entry (usually an icon) to replace the default marker; `orientation="horizontal"` lays it along the horizontal axis.
 
 <ComponentPreview
   name="timeline-marker"
@@ -27,61 +27,57 @@ Pass `marker` on an entry (commonly an icon) to replace the default marker; `ori
 
 ### High-level Components
 
-Ready-to-use composite components.
-
 #### Timeline
 
-| Prop         | Type                                                                                       | Description                                 |
-| :----------- | :----------------------------------------------------------------------------------------- | :------------------------------------------ |
-| `items`      | `TimelineItemConfig[]`                                                                     | Timeline entry definitions                  |
-| `className`  | `string`                                                                                   | Custom classes, applied to the root element; defaults to `w-full min-w-0` |
-| `classNames` | `item` / `spine` / `marker` / `connector` / `content` / `time` / `heading` / `description` | Custom classes per slot                     |
-| `styles`     | Same slots as above, values `React.CSSProperties`                                          | Custom inline styles per slot               |
-| `orientation` | `"vertical" \| "horizontal"` | Axis direction: `horizontal` lays the items along a horizontal axis, defaults to `"vertical"` |
+| Prop | Type | Description |
+| :----------- | ------------------------------------------------------------------------------------------ | ------------------------ |
+| `items` | `TimelineItemConfig[]` | Entry definitions |
+| `className` | `string` | Class on the root; defaults to `w-full min-w-0` |
+| `classNames` | `item` / `spine` / `marker` / `connector` / `content` / `time` / `heading` / `description` | Per-slot classes |
+| `styles` | the same slots as `React.CSSProperties` | Per-slot inline styles |
+| `orientation` | `"vertical" \| "horizontal"` | Timeline direction; `horizontal` lays along the horizontal axis, defaults to `"vertical"` |
 
 #### TimelineItemConfig
 
-| Field         | Type              | Description                                                                                       |
-| :------------ | :---------------- | :------------------------------------------------------------------------------------------------ |
-| `marker`      | `React.ReactNode` | Optional custom marker content (e.g. an icon); when absent the scheme supplies the default marker |
-| `time`        | `React.ReactNode` | Optional time text                                                                                |
-| `heading`     | `React.ReactNode` | The heading                                                                                       |
-| `description` | `React.ReactNode` | Optional description text                                                                         |
+| Field | Type | Description |
+| :------------ | :---------------- | :----------------------------------------------- |
+| `marker` | `React.ReactNode` | Optional custom marker content (an icon); omitted, the scheme supplies the default |
+| `time` | `React.ReactNode` | Optional time text |
+| `heading` | `React.ReactNode` | Heading |
+| `description` | `React.ReactNode` | Optional description |
 
 ### Composable Components
 
-The parts inherit native DOM props; each slot's `classNames` override merges with the `className` you pass, so passing `className` extends the defaults rather than replacing them.
+Parts inherit native DOM props; slot `classNames` merge with your `className`, so passing it extends the defaults rather than replacing them.
 
 #### TimelineRoot
 
-The outer `<ol>` flex container (list semantics come from the native element).
+The outer `<ol>` flex container (list semantics from the native element).
 
-| Prop        | Type                         | Description                      |
-| :---------- | :--------------------------- | :------------------------------- |
-| `className` | `string`                     | Custom classes                   |
-| `...props`  | `React.ComponentProps<"ol">` | Native ol props                  |
+| Prop | Type | Description |
+| :---------- | ---------------------------- | ------------ |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"ol">` | Native ol props |
 
 #### TimelineItem
 
-A single entry: marker, connector line (controlled by `connector`), time, heading and optional description.
+A single entry: marker, connector (`connector` controlled), time, heading and optional description.
 
-| Prop          | Type                                                                                       | Description                                                                        |
-| :------------ | :----------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------- |
-| `connector`   | `boolean`                                                                                  | Whether to render the connector below the marker, defaults to `true`               |
-| `marker`      | `React.ReactNode`                                                                          | Optional custom marker content; when absent the scheme supplies the default marker |
-| `time`        | `React.ReactNode`                                                                          | Optional time text                                                                 |
-| `heading`     | `React.ReactNode`                                                                          | The heading                                                                        |
-| `description` | `React.ReactNode`                                                                          | Optional description text                                                          |
-| `className`   | `string`                                                                                   | Custom classes, applied to the item                                                |
-| `classNames`  | `item` / `spine` / `marker` / `connector` / `content` / `time` / `heading` / `description` | Custom classes per slot                                                            |
-| `styles`      | Same slots as above, values `React.CSSProperties`                                          | Custom inline styles per slot                                                      |
-| `...props`    | `React.ComponentProps<"li">`                                                               | Native li props                                                                    |
+| Prop | Type | Description |
+| :------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------ |
+| `connector` | `boolean` | Whether to render the connector below the marker, defaults to `true` |
+| `marker` | `React.ReactNode` | Optional custom marker content; omitted, the scheme supplies the default |
+| `time` | `React.ReactNode` | Optional time text |
+| `heading` | `React.ReactNode` | Heading |
+| `description` | `React.ReactNode` | Optional description |
+| `className` | `string` | Class on the entry |
+| `classNames` | `item` / `spine` / `marker` / `connector` / `content` / `time` / `heading` / `description` | Per-slot classes |
+| `styles` | the same slots as `React.CSSProperties` | Per-slot inline styles |
+| `...props` | `React.ComponentProps<"li">` | Native li props |
 
 ## Keyboard Interactions
 
-This component takes over no keys. It attaches no key handlers and renders no focusable elements — the root `<ol>`, each entry and every slot are plain containers.
-
-Keys landing on a `marker`, `time`, `heading` or `description` node belong to the content you put there.
+Takes no keys and renders no focusable element; keys on slot nodes belong to whatever you put there.
 
 ## Data Attributes
 

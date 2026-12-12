@@ -1,6 +1,6 @@
 ---
 title: trap-tab-key
-description: Focus trap for modal containers — call it from onKeyDown and Tab cycles inside the container instead of escaping to the page
+description: Focus trap for modal containers — call it in onKeyDown and Tab cycles inside instead of escaping
 ---
 
 ## Installation
@@ -9,35 +9,25 @@ description: Focus trap for modal containers — call it from onKeyDown and Tab 
 
 ## Usage
 
-Focus trap for modal containers — call it from `onKeyDown` and `Tab` cycles inside the container instead of escaping to the page.
+Focus trap for a modal container: call it in `onKeyDown` and `Tab` cycles inside.
 
 ```tsx
 import { trapTabKey } from "@/ui";
 
-function Modal() {
-  const containerRef = useRef<HTMLDivElement>(null);
+const containerRef = useRef<HTMLDivElement>(null);
 
-  return (
-    <div
-      ref={containerRef}
-      role="dialog"
-      onKeyDown={(e) => trapTabKey(e, containerRef.current)}
-    >
-      {/* focusable controls */}
-    </div>
-  );
-}
+<div ref={containerRef} role="dialog" onKeyDown={(e) => trapTabKey(e, containerRef.current)} />;
 ```
 
 ## API Reference
 
 ### trapTabKey
 
-Handles only `Tab`; every other key is ignored.
+Handles `Tab` only and ignores every other key.
 
 #### Parameters
 
-| Parameter   | Type                  | Description                                                             |
-| :---------- | :-------------------- | :---------------------------------------------------------------------- |
-| `e`         | `React.KeyboardEvent` | The keyboard event to intercept                                          |
-| `container` | `HTMLElement \| null` | The modal container to trap focus within; passing `null` is a safe no-op |
+| Parameter | Type | Description |
+| :--- | :--- | :--- |
+| `e` | `React.KeyboardEvent` | The keyboard event to intercept |
+| `container` | `HTMLElement \| null` | The modal container to trap focus in; `null` is a safe no-op |

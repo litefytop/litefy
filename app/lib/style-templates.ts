@@ -70,14 +70,14 @@ export const STYLE_TEMPLATES: StyleTemplate[] = [
     slug: "neon-gradient",
     name: { zh: "霓虹渐变", en: "Neon Gradient" },
     desc: {
-      zh: "背景分档 + 单一霓虹语义组：浅紫 / 深蓝两档画布，青粉色流按钮、紫粉渐变表面、对比黄边框（日 amber-700、夜 yellow-400）。站内日/夜开关只动背景三档。",
-      en: "A canvas-tiered gradient scheme with one neon brand and semantic set: pale-purple / deep-blue canvases, cyan→pink flowing buttons, purple→pink→rose surfaces and a contrast border (amber-700 by day, yellow-400 by night). The day/night toggle moves only the three background tiers.",
+      zh: "背景分档 + 单一霓虹语义组：浅紫 / 深蓝两档画布，青蓝品牌配青粉色流按钮、紫粉渐变表面、对比黄边框（日 amber-700、夜 yellow-400）。站内日/夜开关只动背景三档。",
+      en: "A canvas-tiered gradient scheme with one neon brand and semantic set: pale-purple / deep-blue canvases, a cyan brand over cyan→pink flowing buttons, purple→pink→rose surfaces and a contrast border (amber-700 by day, yellow-400 by night). The day/night toggle moves only the three background tiers.",
     },
     tags: { zh: ["背景分档", "霓虹渐变"], en: ["Tiered canvas", "Neon gradient"] },
     pathPrefix: "/neon",
     editable: false,
     identity: {
-      primary: "#c084fc",
+      primary: "#22d3ee",
       accent: "#f472b6",
       background: "oklch(97.5% 0.015 325)",
       muted: "#e9d5ff",

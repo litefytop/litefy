@@ -5,7 +5,7 @@ import { fieldChromeClasses, fieldFloatingLabelClasses } from "./field";
 import {
   fieldClassesByState,
 } from "./field";
-import { listBoxOptionHoverClasses } from "./listbox";
+import { listBoxOptionActiveClasses } from "./listbox";
 import { hintFooterClasses, hintKeyClasses, hintRowClasses } from "./hint";
 
 const triggerClasses =
@@ -20,7 +20,7 @@ const optionLayoutClasses =
 const optionClasses = /* @__PURE__ */ cn(
   optionLayoutClasses,
   "cursor-pointer text-foreground",
-  listBoxOptionHoverClasses,
+  listBoxOptionActiveClasses,
   "data-[selected]:font-strong",
 );
 const optionDisabledClasses = /* @__PURE__ */ cn(

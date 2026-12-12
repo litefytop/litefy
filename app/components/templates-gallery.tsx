@@ -1,8 +1,8 @@
 "use client";
 
-import React, { Suspense, lazy, useState } from "react";
-import { Link, useLocation } from "react-router";
-import { stripSchemePrefix } from "@/lib/style-templates";
+import React, { Suspense, lazy } from "react";
+import { Link, useLocation, useSearchParams } from "react-router";
+import { stripSchemePrefix, toSchemeHref } from "@/lib/style-templates";
 import {
   TEMPLATE_CATEGORIES,
   TEMPLATE_ORDER,
@@ -47,11 +47,13 @@ function TemplateCard({
   entry,
   zh,
   visible,
+  href,
 }: {
   slug: string;
   entry: { load: () => Promise<React.ComponentType> };
   zh: boolean;
   visible: boolean;
+  href: string;
 }) {
   const copy = TEMPLATE_COPY[slug];
   const lang: "zh" | "en" = zh ? "zh" : "en";
@@ -59,7 +61,7 @@ function TemplateCard({
 
   return (
     <Link
-      to={`/${lang}/docs/templates/${slug}`}
+      to={href}
       aria-label={copy.title[lang]}
       className={`group relative h-56 overflow-hidden rounded-xl border border-border motion-frame hover:lift focus-visible:focus-ring ${visible ? "flex" : "hidden"}`}
     >
@@ -101,11 +103,23 @@ const LABELS = {
 
 export function TemplatesGallery() {
   const { demos, SegmentGroup } = useSiteSkin();
-  const zh = stripSchemePrefix(useLocation().pathname).startsWith("/zh");
+  const { pathname } = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const zh = stripSchemePrefix(pathname).startsWith("/zh");
   const lang: "zh" | "en" = zh ? "zh" : "en";
-  const [category, setCategory] = useState("all");
+  const picked = searchParams.get("category");
+  const category =
+    picked && TEMPLATE_CATEGORIES.some((item) => item.value === picked) ? picked : "all";
+
+  const selectCategory = (value: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (value === "all") next.delete("category");
+    else next.set("category", value);
+    setSearchParams(next, { replace: true, preventScrollReset: true });
+  };
 
   const slugs = TEMPLATE_ORDER.filter((slug) => demos[`templates-${slug}-demo`]);
+  const categorySuffix = category === "all" ? "" : `?category=${category}`;
 
   return (
     <div className="flex w-full flex-col gap-6">
@@ -119,7 +133,7 @@ export function TemplatesGallery() {
       <SegmentGroup
         aria-label={LABELS[lang].categories}
         value={category}
-        onValueChange={setCategory}
+        onValueChange={selectCategory}
         options={TEMPLATE_CATEGORIES.map((item) => ({
           value: item.value,
           label: item[lang],
@@ -134,6 +148,7 @@ export function TemplatesGallery() {
             entry={demos[`templates-${slug}-demo`]}
             zh={zh}
             visible={category === "all" || TEMPLATE_COPY[slug].category === category}
+            href={`${toSchemeHref(pathname, `/${lang}/docs/templates/${slug}`)}${categorySuffix}`}
           />
         ))}
       </div>

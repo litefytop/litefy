@@ -92,8 +92,13 @@ export default function Demo() {
       data={rows}
       columns={barColumns}
       rowKey={(row) => row.title}
+      /* 窄屏：工具栏换行、条件条整行落到 View 下方并左对齐；宽屏保持外挂条右贴 */
+      classNames={{
+        toolbar:
+          "max-sm:flex-wrap max-sm:items-start max-sm:[&>[data-toolbar-extra]]:ms-0 max-sm:[&>[data-toolbar-extra]]:w-full",
+      }}
       toolbarExtra={
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2 max-sm:w-full">
           <Input
             type="search"
             value={search}
@@ -101,7 +106,7 @@ export default function Demo() {
             placeholder="Filter tasks..."
             aria-label="Filter tasks"
             size="compact"
-            className="w-48 shrink-0"
+            className="w-48 shrink-0 max-sm:w-full"
           />
           {taskColumns.filter((column) => column.filterType === "enum").map((column) => (
             <FacetButton

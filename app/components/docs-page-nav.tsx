@@ -35,6 +35,7 @@ export function DocsPageNav({ tree }: { tree: Root }) {
 
   return (
     <PageNav
+      variant="button"
       aria-label={t.nav}
       className="not-typography mt-8 sm:mt-12"
       previous={previous ? toItem(previous, pathname, t.prev) : undefined}

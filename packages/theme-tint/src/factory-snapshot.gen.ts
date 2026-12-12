@@ -5,10 +5,10 @@
 
 /* eslint-disable */
 export const FACTORY_SHELF_LIGHT = {
-  "primary": "oklch(20.5% 0 none)",
-  "muted": "oklch(97% 0 none)",
-  "accent": "oklch(87% 0 none)",
-  "background": "oklch(98.5% 0 none)"
+  "primary": "oklch(20.8% 0.042 265.755)",
+  "muted": "oklch(96.8% 0.007 247.896)",
+  "accent": "oklch(86.9% 0.022 252.894)",
+  "background": "oklch(98.4% 0.003 247.858)"
 } as const;
 
 export const FACTORY_SHELF_DARK = {
@@ -19,6 +19,8 @@ export const FACTORY_SHELF_DARK = {
 } as const;
 
 export const FACTORY_SHADOW_SERIES = "soft" as const;
+
+export const FACTORY_CHART = "oklch(54.6% 0.245 262.881)";
 
 export const FACTORY_SHADOW_INK_LIGHT = "oklch(20.8% 0.042 265.755)";
 

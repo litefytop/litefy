@@ -130,6 +130,28 @@ describe("custom-style boot script", () => {
     expect(/--shadow-ink: oklch\(55% 0\.18 260\);/u.test(dark ?? "")).toBe(true);
   });
 
+  it("reads the chart anchor per shelf", () => {
+    const DUAL: CustomStyleSnapshot = {
+      ...CUSTOMISED,
+      chart: { light: "oklch(60% 0.15 200)", dark: "oklch(80% 0.12 200)" },
+    };
+    const text = runBoot(DUAL, "/zh") ?? "";
+    const [root, dark] = text.split("\n\n");
+    const chart = (block: string) => /--chart: ([^;]+);/u.exec(block)?.[1];
+    expect(chart(root ?? "")).toBe("oklch(60% 0.15 200)");
+    expect(chart(dark ?? "")).toBe("oklch(80% 0.12 200)");
+    expect(text).toBe(layerCss(DUAL));
+  });
+
+  it("answers the factory chart anchor when the snapshot predates the slot", () => {
+    const text = runBoot(CUSTOMISED, "/zh") ?? "";
+    const [root, dark] = text.split("\n\n");
+    const chart = (block: string) => /--chart: ([^;]+);/u.exec(block)?.[1];
+    /* 两档同答出厂锚（蓝 600），老快照不因缺槽掉色。 */
+    expect(chart(root ?? "")).toBe("oklch(54.6% 0.245 262.881)");
+    expect(chart(dark ?? "")).toBe("oklch(54.6% 0.245 262.881)");
+  });
+
   it("keeps ink shadows ink and boosts them at night (方案2: no inversion)", () => {
     const text = runBoot(CUSTOMISED, "/zh") ?? "";
     const [root, dark] = text.split("\n\n");

@@ -1,6 +1,6 @@
 /* 出厂令牌同步脚本（用户定 2026-12-11 单一权威律）：
    app/ui/schemes/minimal/index.css 是出厂脸令牌的唯一权威——编辑器出厂快照、
-   默认夜档、阴影墨色、圆角基准、字体全部由本脚本从该 CSS 解析生成
+   默认夜档、阴影墨色、圆角基准、字体、图表锚定色全部由本脚本从该 CSS 解析生成
    packages/theme-tint/src/factory-snapshot.gen.ts；引擎（FACTORY_SNAPSHOT /
    DARK_SHELF）、首帧 boot 脚本、外观面板四格色板都消费生成物。更新令牌只改
    index.css 一处：predev / prebuild 会自动重跑本脚本，tests/factory-face-sync
@@ -75,6 +75,10 @@ export function parseFactoryFace(css) {
     throw new Error("factory-face-sync: :root --shadow-ink missing or not oklch()");
   }
   const inkDark = darkVars["shadow-ink"] || inkLight;
+  const chart = rootVars["chart"];
+  if (!chart?.startsWith("oklch(") && !/^#[0-9a-f]{6}$/iu.test(chart ?? "")) {
+    throw new Error("factory-face-sync: :root --chart missing or not an oklch() / hex literal");
+  }
   const radiusBase = themeVars["radius-md"];
   if (!radiusBase || !/^\d+(\.\d+)?px$/u.test(radiusBase)) {
     throw new Error("factory-face-sync: @theme --radius-md must be a px literal");
@@ -85,6 +89,7 @@ export function parseFactoryFace(css) {
     dark: readShelf(darkVars, ".dark"),
     inkLight,
     inkDark,
+    chart,
     radiusBase,
     fontSans: themeVars["font-sans"],
     fontMono: themeVars["font-mono"],
@@ -104,6 +109,8 @@ function render(face) {
     `export const FACTORY_SHELF_DARK = ${JSON.stringify(face.dark, null, 2)} as const;`,
     "",
     `export const FACTORY_SHADOW_SERIES = ${JSON.stringify(face.series)} as const;`,
+    "",
+    `export const FACTORY_CHART = ${JSON.stringify(face.chart)};`,
     "",
     `export const FACTORY_SHADOW_INK_LIGHT = ${JSON.stringify(face.inkLight)};`,
     "",

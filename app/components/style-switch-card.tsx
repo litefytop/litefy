@@ -100,7 +100,7 @@ export function StyleSwitchCard({ lang = "en" }: { lang?: "zh" | "en" }) {
         >
           <ArrowLeft aria-hidden />
         </Button>
-        <span className="text-xs tabular-nums text-muted-foreground" aria-live="polite">
+        <span className="text-xs tabular-nums typo-secondary" aria-live="polite">
           {index + 1} / {presets.length}
         </span>
         <Button

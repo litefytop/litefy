@@ -9,24 +9,36 @@ description: A block for callout semantics — info by default, with success / w
 
 ## Usage
 
-A block-level callout container; `data-variant` switches the `success` / `warning` / `destructive` semantic colors.
+A block-level semantic callout; `data-variant` picks the semantic color, `info` by default.
 
 <ComponentPreview
   name="callout-basic"
+/>
+
+### Custom
+
+`label` replaces the title text (pass `null` to drop the title row), `iconNode` swaps the icon in place.
+
+<ComponentPreview
+  name="callout-custom"
 />
 
 ## API Reference
 
 ### Callout
 
-A pure-style component — no skeleton, no interactive states; content renders directly inside the block.
+The skeleton carries its own head — type icon plus type title — and renders the body through `children`.
 
-| Prop        | Type                          | Description                                                                                            |
-| ----------- | ----------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `role`      | `string`                      | ARIA role of the block; switch to `alert` / `status` etc. to match the semantics, defaults to `"note"` |
-| `children`  | `React.ReactNode`             | Callout content                                                                                        |
-| `className` | `string`                      | Custom class names of the block; defaults to `w-full min-w-0`                                                                        |
-| `...props`  | `React.ComponentProps<"div">` | Supports all native div props                                                                          |
+| Prop           | Type                                                            | Description                                                                                                     |
+| -------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `data-variant` | `"info" \| "success" \| "warning" \| "destructive"`             | Semantic variant, default `info`; out-of-range values are normalized to `info` first                             |
+| `label`        | `React.ReactNode`                                               | Type title; when omitted it follows the variant (Info / Success / Warning / Destructive), pass `null` to drop the row |
+| `iconNode`     | `React.ReactNode`                                               | Icon content, replacing the built-in glyph in place                                                              |
+| `role`         | `string`                                                        | ARIA role of the block, switch to `alert` / `status` etc. to match the semantics, defaults to `"note"`           |
+| `className`    | `string`                                                        | Custom class names of the block; defaults to `w-full min-w-0`                                                    |
+| `classNames`   | `{ icon?; content?; label?; body? }` with `string` values       | Custom class names for the icon box, text column, label and body                                                 |
+| `styles`       | `{ icon?; content?; label?; body? }` with `React.CSSProperties` | Inline styles for the same slots                                                                                 |
+| `...props`     | `React.ComponentProps<"div">`                                   | Supports all native div props                                                                                    |
 
 ## Keyboard Interactions
 
@@ -34,6 +46,6 @@ The component handles no keys and is not focusable — a pure display block; int
 
 ## Data Attributes
 
-| Attribute        | Description                                                            |
-| ---------------- | ---------------------------------------------------------------------- |
-| `[data-variant]` | Semantic variant: `success` / `warning` / `destructive`; unset means `info`; lays the matching semantic resting background tier (the same value in light and dark) as the background, a dark vertical line on the start side, and the icon and title take the paired `*-fg` |
+| Attribute        | Description                                                                                                                                                              |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `[data-variant]` | Semantic variant: `success` / `warning` / `destructive`; unset means `info` (the skeleton always emits the normalized value); lays the matching semantic resting background tier (same value in light and dark), a dark vertical line on the start side, with icon and title taking the paired `*-foreground` |

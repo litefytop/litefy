@@ -1,9 +1,10 @@
 import { Picker as PickerHeadless } from "../components/picker";
 import type { PickerProps } from "../components/picker";
 import { cn, mergeSlots } from "../utils/cn";
+import { fieldFloatingLabelClasses } from "./field";
 
 
-const rootClasses = "relative w-full min-w-0 max-w-[20rem] text-foreground";
+const rootClasses = "group relative w-full min-w-0 max-w-[20rem] text-foreground";
 
 const inputBaseClasses =
   "w-full min-h-field px-control-x py-2 leading-5 font-field outline-none";
@@ -48,6 +49,7 @@ export const pickerClasses = {
   root: rootClasses,
   input: inputClasses,
   trailing: trailingClasses,
+  label: /* @__PURE__ */ cn("block select-none text-sm control-label", fieldFloatingLabelClasses),
   content: contentClasses,
 };
 

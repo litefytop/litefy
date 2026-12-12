@@ -4,12 +4,12 @@
 
 1. 定位：排版域只答「字符」——字号 / 行高 / 字距 / 字重 / 文字色，外加 code 与 link 的完整观感、list 的列表呈现（缩进与 `&:is(ul)` disc / `&:is(ol)` decimal 嵌套符号，preflight 清空后必须自带）、quote 的左边线与内边距。间距（块间margin）、边框线、表格、分隔线、行宽一律不属于排版域。
 2. 两种用法、一套视觉——
-   - 单挂：`typo-h1` ~ `typo-h6`、`typo-headline`、`typo-kicker`、`typo-body`、`typo-quote`、`typo-list`、`typo-code`、`typo-link`、`typo-inline-link`、`typo-overline` 十五枚 `@utility`，任意元素单独挂即得该角色完整观感。
+   - 单挂：`typo-h1` ~ `typo-h6`、`typo-headline`、`typo-kicker`、`typo-body`、`typo-quote`、`typo-list`、`typo-code`、`typo-link`、`typo-inline-link`、`typo-overline`、`typo-secondary` 十六枚 `@utility`，任意元素单独挂即得该角色完整观感。
    - 区域：`typography` 类挂容器，由 `@layer base` 的 `@scope (.typography) to (.not-typography)` 把同一批 `@apply typo-*` 套到子孙的 h1–h6、p、ul/ol、blockquote、code、a 上；域内不含任何 margin 与结构样式，`.not-typography` 为逃生口；`pre code` 复位保留（pre 内 code 不吃芯片观感，属纠错非节奏）。
 3. 链接档观感（用户定 2026-12-11 三定、四定）：按落点分两档，不共用一套——
-   1. 导航档 `typo-link`：主色文字、静置无下划线、hover 下划线（offset 一格）；行尾 ArrowUpRight 导航箭头——`::after` 内联块 + mask 内联 SVG（lucide arrow-up-right 正本字形），尺寸 `--spacing`×3.5、箭头色 `muted-foreground`、与文字间距一格、`vertical-align` -0.125em 随行对齐；箭头是 atomic inline，不吃文字下划线。链接整体不内折行：`white-space: nowrap`，文本与箭头不分离，折行时整枚链接换行。用于站点件的导航链接清单，统一经业务组件 `DocLink`（`app/components/doc-link.tsx`，蓝图 `site/widgets/doc-link.md`）单挂。
+   1. 导航档 `typo-link`：主色文字、静置无下划线、hover 下划线（offset 一格）；行尾 ArrowUpRight 导航箭头——`::after` 内联块 + mask 内联 SVG（lucide arrow-up-right 正本字形），尺寸 `--spacing`×3.5、箭头色 `muted-foreground`、与文字间距一格、`vertical-align` -0.125em 随行对齐；箭头是 atomic inline，不吃文字下划线。链接整体不内折行：`white-space: nowrap`，文本与箭头不分离，折行时整枚链接换行。用于站点件的文字链接清单，统一经导航构件 `PageNav` 的 `text` 变体（`link` 槽，`ui/skins/page-nav.md`）单挂。
    2. 正文档 `typo-inline-link`：在导航档全部观感之上常显下划线（offset 一格），hover 把下划线抬高一档（`--spacing`×2）。下划线是长文里链接唯一的非颜色识别符号——minimal 默认档主色 `oklch(20.5%)` 与正文 `oklch(14.5%)` 只有 1.19:1，flat-minimal 浅色 17.5% / 39.1% 是 2.14:1，均低于 WCAG 1.4.1 判「靠颜色可辨」所需的 3:1，箭头只标终点、不标起点，颜色与箭头都不足以替代下划线（实测值，2026-12-11 量）。
-   3. 落点：`typography` 作用域内的 `a` 挂正文档——mdx 正文链接渲染为纯 `<a>`，自动获得，不经组件；导航位（页尾跳转、相关组件、侧栏、toc）不吃正文档，它们的位置与形状已经承担识别。
+   3. 落点：`typography` 作用域内的 `a` 挂正文档——mdx 正文链接渲染为纯 `<a>`，自动获得，不经组件；站内导航按形态分档（用户定 2026-12-12）——页内文字型导航（`PageNav` 的 `text` 变体、相关组件清单）挂 `typo-inline-link`，常驻下划线承担识别，且常态取文本色、悬停才换色，行尾箭头由消费方改随字色（`[&::after]:bg-current`，排版档默认 `muted-foreground` 在夜间与悬停时不跟文字）；页尾按钮型导航（`PageNav` 的 `button` 变体）、侧栏与 toc 不吃链接档，位置与按钮表面承担识别。
    4. 单源：正文档以 `@apply typo-link` 起头，只追加下划线相关声明，不复制导航档本体；两档共用同一份箭头与不折行规则。
 4. 标题阶梯律（用户定则）：长文阅读层级的 h1–h6 字号逐级递减，下限为正文——任何标题档都不小于正文（h6 ≥ 1rem），深层级标题靠字重与字号双通道分层；headline / kicker / overline 是展示与标注角色，不在标题阶梯内（overline 保持「标注小于标题」）。
 5. headline 展示档：落地页与展示页首屏的唯一大标题（首页 hero、404 大字、方案 showcase 首屏题），每屏至多一个。与相邻档的分界——h1 是长文阅读层级的顶格档（文档页标题），headline 是首屏展示级大字、不是阅读角色：只单挂、不进长文作用域，区域映射不含它。字号读 `--text-headline`（流动值 `clamp(2.25rem, 1.5rem + 3vw, 3.75rem)`，示例值：小屏约 2.25rem、768px 约 2.9rem、1200px 起顶到 3.75rem，四案同答），行高读 `--leading-headline`、字距读 `--tracking-headline`（字号越大行高越小、字距越紧，字距用 em），三令牌与字重每案必答；headline 靠 clamp 连续自适应视口，文字档不随视口或指针变动（文字档不动律照旧，几何 ramp 已废，第 12 条）。
@@ -23,6 +23,7 @@
 13. 无组件、无导出、无安装：类名即约定，直接写在标记上；文档只说明用法，不放安装模块。
 14. 正文字色：`typo-body` / `typo-quote` 落在文档画布，文字色读 `foreground`；`muted-foreground` 只配实际表面背景，不承担长文正文或引文色。
 15. `typo-code` 专属答值槽族：`--typo-code-border / -radius / -bg / -foreground` 四槽是 code 名下的机制值通道（同 `--link` / `--focus-*` 先例，不是色板槽位），兜底 `1px solid var(--border)` / 各案 `@theme` 的 `--radius-xs`（minimal 0.25rem、flat-minimal / neo-brutalist 0、neon-gradient 0.375rem）/ `muted` / `muted-foreground`——code 芯片按表面配对律是 muted 小面用法（muted-foreground 配表面墨色，非次级文字弱化，用户定 2026-12-04）。radius 槽值走令牌不写字面量（用户定 2026-12-04：方案圆角是 0 就处处 0，代码块不得自带圆角）；各案可整族答值覆盖，neon-gradient 先例四槽全答（bg / border 答带 alpha 紫调机制值字面，foreground / radius 走令牌引用）。
+16. 次要文字档 `typo-secondary`（用户定 2026-12-12）：只答文字色，不答字号 / 行高 / 字重——几何随所挂角色类的既有档。值走 `--typo-secondary-color` / `--typo-secondary-color-dark` 两槽（机制值通道，同 `--link` / `--typo-code-*` 先例，不是色板槽位，不进 `check-color-pairs` 字面色板门禁），四案 `:root` 必答、对各自画布实测：minimal 日 `oklch(45% 0 none)` 7.13:1 / 夜 `oklch(78% 0 none)` 5.17:1；flat-minimal 日 `oklch(45% 0.045 243)` 6.92:1 / 夜 `oklch(76% 0.035 236)` 6.82:1；neo-brutalist 日 `#525252` 7.48:1 / 夜 `#d4d4d4` 9.86:1；neon-gradient 日 `oklch(46% 0.07 325)` 6.84:1 / 夜 `#c4b5fd` 6.90:1。用途是画布上的次级墨：图表读数、页签未选中、面板与卡片里的说明和文字钮、空态、注记、页脚。与 `muted-foreground` 的分工是硬边界——后者是「次要背景上的墨」，只在铺了 `bg-muted` 系面（斑马行、表头、键帽、气泡、轨道格、muted 横幅）时用；画布上没有次要面却读 `muted-foreground` 即违规（夜间亮面配深墨落到深画布上就是黑字，这正是 tabs / 读数夜间看不见的成因）。SVG `<text>` 同挂 `fill-current` 才取得到本档颜色。执行门禁 `scripts/check-muted-ink.mjs`。
 
 ## 待定项
 

@@ -1,0 +1,50 @@
+---
+title: Waterfall
+description: Floating bars that grow from the previous landing point, totals growing from zero, with connectors marking the running level
+---
+
+A waterfall accumulating in order: deltas grow from the previous landing point, totals return to the zero axis, and a connector between adjacent bars marks the level.
+
+## Installation
+
+<Installation name="waterfall" />
+
+## Usage
+
+Rises and falls use `success` / `destructive`, and the last segment is colored by its change against the first.
+
+<ComponentPreview
+  name="waterfall-basic"
+/>
+
+> Only delta segments label the signed change above the bar; totals do not. A number too long to fit is dropped entirely, and hovering reads out the current value.
+
+## API Reference
+
+### Waterfall
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `items` | `WaterfallItem[]` | Segment data, see below; order is the accumulation order |
+| `height` | `number` | svg viewport height (width fixed at 640, scaled with the container), defaults to 260 |
+| `valueFormatter` | `(value: number) => string` | Number formatting for bar labels and the hover readout, `toLocaleString` by default; a positive delta gets a `+` on the bar label only, the readout prints the current value as is |
+| `ariaLabel` | `string` | Accessible chart name; omitted, the svg is marked `role="presentation"` |
+| `className` | `string` | Class appended to the root; defaults to `w-full min-w-0` |
+| `classNames` | `WaterfallClassNames` | Slot overrides: `root` / `svg` / `grid` / `axis` / `label` / `bar` / `value` / `connector` / `hit` / `readout` |
+| `styles` | `WaterfallStyles` | Inline styles matching `classNames` |
+
+### WaterfallItem
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `label` | `string` | Category label |
+| `value` | `number` | Segment value; `delta` is the change from the previous segment, `total` an absolute amount |
+| `type` | `"delta" \| "total"` | Segment type, defaults to `"delta"`; `total` grows from zero to `value` and resets the level to it |
+
+## Data Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `[data-tone]` | On bars — `up` for the first segment, positive deltas and totals above it; `down` for negative deltas and totals below it |
+| `[data-hovered]` | On the bar of the hovered category |
+| `[data-dimmed]` | On bars and value labels of non-hovered categories |

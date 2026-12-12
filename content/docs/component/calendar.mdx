@@ -1,6 +1,6 @@
 ---
 title: Calendar
-description: A calendar panel component built on native JavaScript Date, with controlled selection, disabled dates, and parts-based assembly
+description: Native JavaScript Date calendar panel with controlled selection, disabled dates and composable parts
 ---
 
 ## Installation
@@ -9,17 +9,13 @@ description: A calendar panel component built on native JavaScript Date, with co
 
 ## Usage
 
-Restrict selectable dates with `isDateDisabled`; dates outside the allowed range remain visible and disabled at the same cell size as normal dates.
+`isDateDisabled` restricts selectable dates; blocked dates still render, disabled, at the same cell size.
 
-<ComponentPreview
-  name="calendar-basic"
-/>
+<ComponentPreview name="calendar-basic" />
 
-### Restricted Dates
+### Disabled dates
 
-- Dates outside the visible month use the `bg-muted` background and `text-muted-foreground` text color; selected dates and dates in a range consistently use `bg-primary` and `text-primary-foreground` when active
-- All date cells have no rounded corners; only the outer calendar container has rounded corners
-- Disabled dates exclusively use `rounded-none`, `bg-disabled`, `text-disabled-foreground`, and `cursor-not-allowed`, without hover, active, or outside-month styles, and cannot be focused or selected
+Disabled cells cannot be focused or selected and take no hover or active styling.
 
 <ComponentPreview name="calendar-disabled" />
 
@@ -27,46 +23,36 @@ Restrict selectable dates with `isDateDisabled`; dates outside the allowed range
 
 ### High-level Components
 
-Ready-to-use composite component.
+Ready-to-use composite.
 
 #### Calendar
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `visibleMonth` | `Date` | Required. The month panel currently displayed |
+| `visibleMonth` | `Date` | Required. The month panel on screen |
 | `value` | `Date \| null` | Controlled selected date |
-| `defaultValue` | `Date \| null` | Default selected date (uncontrolled) |
-| `range` | `{ start: Date \| null; end: Date \| null }` | Date range that drives the highlight of the start / end cells and the cells between them (`data-range` / `data-in-range`); independent of `value` |
-| `view` | `"days" \| "months" \| "years"` | Controlled active panel |
-| `defaultView` | `"days" \| "months" \| "years"` | Initial panel (uncontrolled), defaults to `"days"` |
-| `onChange` | `(date: Date) => void` | Fired when clicking a valid date inside the visible month |
-| `onVisibleMonthChange` | `(month: Date) => void` | Fired when the visible month changes (previous / next, panel pick, keyboard navigation) |
-| `onViewChange` | `(view: "days" \| "months" \| "years") => void` | Fired when the active panel changes |
-| `onMonthSelect` | `(month: Date) => void` | Fired when a month is picked in the month panel, with the first day of that month |
-| `onYearSelect` | `(year: Date) => void` | Fired when a year is picked in the year panel, with January 1st of that year |
-| `onHoverDateChange` | `(date: Date \| null) => void` | Fired when the hovered date changes; `null` when the pointer leaves the grid, used for range preview |
-| `isDateDisabled` | `(date: Date) => boolean` | Return `true` to disable the date |
-| `disabled` | `boolean` | Disables interaction for the entire calendar, defaults to `false` |
-| `firstDayOfWeek` | `0 \| 1` | `0` starts the week on Sunday, `1` starts it on Monday, defaults to `0` |
-| `weekdayLabels` | `string[]` | Weekday header labels, 7 entries required; any other length falls back to the default English abbreviations |
-| `monthLabels` | `string[]` | Month labels, 12 entries required; takes precedence over the global `Calendar.calendarMonthLabels` and is shared by the title and the month panel |
-| `className` | `string` | Custom class names on the root element; defaults to `w-full min-w-0`, with a maximum width of `7 × --width-control + 6 × --spacing` that follows the theme |
-| `style` | `React.CSSProperties` | Inline styles on the root element; can override the width |
-| `classNames` | `CalendarClassNames` | Class names for the calendar header, navigation, grids, weekdays, and date cells; no root slot is provided |
+| `defaultValue` | `Date \| null` | Default selection in uncontrolled mode |
+| `range` | `{ start: Date \| null; end: Date \| null }` | Date range driving end cells and in-range highlight (`data-range` / `data-in-range`), parallel to `value` |
+| `view` | `"days" \| "months" \| "years"` | Controlled current panel |
+| `defaultView` | `"days" \| "months" \| "years"` | Initial panel in uncontrolled mode, defaults to `"days"` |
+| `onChange` | `(date: Date) => void` | Fires when a valid date in the visible month is clicked |
+| `onVisibleMonthChange` | `(month: Date) => void` | Fires on month change (paging, panel pick, keyboard) |
+| `onViewChange` | `(view: "days" \| "months" \| "years") => void` | Fires when the current panel changes |
+| `onMonthSelect` | `(month: Date) => void` | Fires when the month panel picks a month, carrying its first day |
+| `onYearSelect` | `(year: Date) => void` | Fires when the year panel picks a year, carrying January 1 |
+| `onHoverDateChange` | `(date: Date \| null) => void` | Fires on hovered date change, `null` when the pointer leaves the grid, for range preview |
+| `isDateDisabled` | `(date: Date) => boolean` | Returning `true` disables the date |
+| `disabled` | `boolean` | Disables all calendar interaction, defaults to `false` |
+| `firstDayOfWeek` | `0 \| 1` | `0` Sunday-first, `1` Monday-first, defaults to `0` |
+| `weekdayLabels` | `string[]` | Weekday headers, 7 items; other lengths fall back to English abbreviations |
+| `monthLabels` | `string[]` | Month labels, 12 items; outranks the global `Calendar.calendarMonthLabels`, shared by title and month panel |
+| `className` | `string` | Root custom class; defaults to `w-full min-w-0`, max width `7 × --width-control + 6 × --spacing`, follows the theme |
+| `style` | `React.CSSProperties` | Root inline style; can override width |
+| `classNames` | `CalendarClassNames` | Header, nav, grid, weekday and day cell classes; no root slot |
 
-Dates are native JavaScript `Date` values, handled as pure calendar dates and treated as immutable objects.
+Dates are native `Date`, treated as calendar dates and immutable; callbacks emit a new `Date` anchored to local noon, with month arithmetic clamped to the month end.
 
-`onVisibleMonthChange` / `onChange` emit brand-new `Date` objects (anchored at local noon to avoid DST).
-
-Month arithmetic clamps to the last day of the target month: January 31 + 1 month yields February 28/29.
-
-`Calendar.calendarMonthLabels` is process-global; set it once at your app entry.
-
-It also affects [DatePicker](/en/docs/component/date-picker); day-grid weekday abbreviations are fixed English.
-
-```tsx
-Calendar.calendarMonthLabels = ["January", "February", /* ... */];
-```
+`Calendar.calendarMonthLabels` is process-global — set once at the app entry and it also affects [DatePicker](/en/docs/component/date-picker); day-grid weekday abbreviations are fixed English.
 
 ---
 
@@ -74,146 +60,146 @@ Calendar.calendarMonthLabels = ["January", "February", /* ... */];
 
 #### CalendarRoot
 
-The panel shell; its look is defined by the loaded scheme.
+The panel shell; looks come from the loaded scheme.
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `className` | `string` | Custom class names |
+| `className` | `string` | Custom class |
 | `...props` | `React.ComponentProps<"div">` | Native div props |
 
 #### CalendarHeader
 
-Header shell (a `<header>`) holding the navigation buttons and the title buttons.
+The `<header>` shell holding nav and title buttons.
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `className` | `string` | Custom class names |
+| `className` | `string` | Custom class |
 | `...props` | `React.ComponentProps<"header">` | Native header props |
 
 #### CalendarNavButton
 
-Chevron navigation button for the header.
+The chevron nav button in the header.
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `direction` | `"previous" \| "next"` | Which chevron icon to render |
-| `className` | `string` | Custom class names |
-| `classNames` | `{ icon?: string }` | Class names for the default chevron (ignored when `children` replaces the icon) |
-| `...props` | `React.ComponentProps<"button">` | Native button props (except `type`); your own `aria-label` replaces the `"Previous"` / `"Next"` default |
+| `direction` | `"previous" \| "next"` | Which chevron to render |
+| `className` | `string` | Custom class |
+| `classNames` | `{ icon?: string }` | Class for the default chevron (ignored when `children` replaces it) |
+| `...props` | `React.ComponentProps<"button">` | Native button props (except `type`); your `aria-label` replaces the `"Previous"` / `"Next"` default |
 
 #### CalendarTitleButton
 
-Text button for the header title area — typically rendered twice, as the year and the month.
+The text button in the header title area — usually rendered twice, for year and month.
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `className` | `string` | Custom class names |
+| `className` | `string` | Custom class |
 | `...props` | `React.ComponentProps<"button">` | Native button props (except `type`), such as `onClick` |
 
 #### CalendarMonthGrid
 
-A 3 × 4 month panel listing the 12 months of the visible year.
+A 3 × 4 month panel listing the 12 months of the current year.
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `visibleMonth` | `Date` | Source of the shown year; its month is the fallback tab stop |
-| `value` | `Date \| null` | Selected date, highlights the cell of the same month |
-| `isMonthDisabled` | `(month: Date) => boolean` | Receives the first day of each month; return `true` to disable it |
-| `onSelect` | `(month: Date) => void` | Fired with the first day of the picked month |
-| `onNavigate` | `(month: Date) => void` | Fired when arrowing out of the shown year, with the target month |
-| `className` | `string` | Custom class names |
-| `classNames` | `Pick<CalendarClassNames, "grid" \| "week" \| "day">` | Class name slots for the grid, rows and cells |
+| `visibleMonth` | `Date` | Supplies the year; its month is the fallback tab stop |
+| `value` | `Date \| null` | Selected date, highlighting the same month |
+| `isMonthDisabled` | `(month: Date) => boolean` | Receives each first day; `true` disables the month |
+| `onSelect` | `(month: Date) => void` | Fires with the chosen month's first day |
+| `onNavigate` | `(month: Date) => void` | Fires with the target month when arrows leave the year |
+| `className` | `string` | Custom class |
+| `classNames` | `Pick<CalendarClassNames, "grid" \| "week" \| "day">` | Grid, row and cell slots |
 | `...props` | `React.ComponentProps<"div">` | Native div props |
 
 #### CalendarYearGrid
 
-A 3 × 4 year panel showing a 12-year window centered on the visible year.
+A 3 × 4 year panel showing a 12-year window around the current year.
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `visibleMonth` | `Date` | Centers the 12-year window; its year is the fallback tab stop |
-| `value` | `Date \| null` | Selected date, highlights the cell of the same year |
-| `isYearDisabled` | `(year: Date) => boolean` | Receives January 1st of each year; return `true` to disable it |
-| `onSelect` | `(year: Date) => void` | Fired with January 1st of the picked year |
-| `onNavigate` | `(year: Date) => void` | Fired when arrowing out of the window, with the target year |
-| `className` | `string` | Custom class names |
-| `classNames` | `Pick<CalendarClassNames, "grid" \| "week" \| "day">` | Class name slots for the grid, rows and cells |
+| `visibleMonth` | `Date` | Centres the 12-year window; its year is the fallback tab stop |
+| `value` | `Date \| null` | Selected date, highlighting the same year |
+| `isYearDisabled` | `(year: Date) => boolean` | Receives each January 1; `true` disables the year |
+| `onSelect` | `(year: Date) => void` | Fires with the chosen year's January 1 |
+| `onNavigate` | `(year: Date) => void` | Fires with the target year when arrows leave the window |
+| `className` | `string` | Custom class |
+| `classNames` | `Pick<CalendarClassNames, "grid" \| "week" \| "day">` | Grid, row and cell slots |
 | `...props` | `React.ComponentProps<"div">` | Native div props |
 
 #### CalendarGrid
 
-Weekday header row plus the weeks body — pass a two-dimensional `weeks` array including previous/next-month padding dates.
+Weekday header row plus the week body — pass a 2D `weeks` array including adjacent-month filler dates.
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `weeks` | `Date[][]` | Two-dimensional weeks array, 7 dates per row |
-| `visibleMonth` | `Date` | Used to detect out-of-month cells |
-| `value` | `Date \| null` | Selected date, drives the highlighted cell |
-| `range` | `{ start: Date \| null; end: Date \| null }` | Date range that drives the start / end and in-range highlights, independent of `value` |
-| `isDateDisabled` | `(date: Date) => boolean` | Return `true` to disable the date |
-| `disabled` | `boolean` | Disables date cells for the entire week, defaults to `false` |
-| `onSelect` | `(date: Date) => void` | Fired on cell click; the composite filters out-of-month dates |
-| `onNavigate` | `(date: Date) => void` | Fired when arrowing to a date not present in the grid |
-| `onHoverDateChange` | `(date: Date \| null) => void` | Fired when the hovered date changes; `null` when the pointer leaves the grid, used for range preview |
+| `weeks` | `Date[][]` | 2D weeks, 7 dates per row |
+| `visibleMonth` | `Date` | Detects outside-month cells |
+| `value` | `Date \| null` | Selected date driving the highlight |
+| `range` | `{ start: Date \| null; end: Date \| null }` | Date range driving end and in-range highlights, parallel to `value` |
+| `isDateDisabled` | `(date: Date) => boolean` | Returning `true` disables the date |
+| `disabled` | `boolean` | Disables all day cells, defaults to `false` |
+| `onSelect` | `(date: Date) => void` | Fires on cell click; the composite filters outside-month dates |
+| `onNavigate` | `(date: Date) => void` | Fires when arrows move to a date outside the grid |
+| `onHoverDateChange` | `(date: Date \| null) => void` | Fires on hovered date change, `null` when leaving the grid |
 | `firstDayOfWeek` | `0 \| 1` | Weekday header order, defaults to `0` |
-| `weekdayLabels` | `string[]` | Weekday header labels, 7 entries required; any other length falls back to the default English abbreviations |
-| `className` | `string` | Custom class names |
-| `classNames` | `Pick<CalendarClassNames, "grid" \| "week" \| "weekday" \| "day">` | Class name slots for the grid, rows, weekday header and cells |
+| `weekdayLabels` | `string[]` | Weekday headers, 7 items; other lengths fall back to English abbreviations |
+| `className` | `string` | Custom class |
+| `classNames` | `Pick<CalendarClassNames, "grid" \| "week" \| "weekday" \| "day">` | Grid, row, weekday and cell slots |
 | `...props` | `React.ComponentProps<"div">` | Native div props |
 
 #### CalendarGridRow
 
-A single week row part, usually rendered by `CalendarGrid`.
+One week row, usually rendered by `CalendarGrid`.
 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `week` | `Date[]` | The 7 dates of this week |
-| `visibleMonth` | `Date` | Used to detect out-of-month cells |
+| `visibleMonth` | `Date` | Detects outside-month cells |
 | `value` | `Date \| null` | Selected date |
-| `range` | `{ start: Date \| null; end: Date \| null }` | Date range that drives this row's start / end and in-range highlights |
-| `isDateDisabled` | `(date: Date) => boolean` | Return `true` to disable the date |
-| `disabled` | `boolean` | Disables date cells for the entire row, defaults to `false` |
-| `onSelect` | `(date: Date) => void` | Fired on cell click |
-| `onNavigate` | `(date: Date) => void` | Fired when arrowing to a date not present in the grid |
-| `onHoverDateChange` | `(date: Date \| null) => void` | Fired when the hovered date changes; `null` when the pointer leaves this row, used for range preview |
-| `tabStopDate` | `string` | ISO date string of the single tab stop in the grid; omit to keep all cells natively tabbable |
-| `className` | `string` | Custom class names |
-| `classNames` | `Pick<CalendarClassNames, "week" \| "day">` | Class name slots for the row and its cells |
+| `range` | `{ start: Date \| null; end: Date \| null }` | Date range driving this row's ends and in-range highlight |
+| `isDateDisabled` | `(date: Date) => boolean` | Returning `true` disables the date |
+| `disabled` | `boolean` | Disables the row's cells, defaults to `false` |
+| `onSelect` | `(date: Date) => void` | Fires on cell click |
+| `onNavigate` | `(date: Date) => void` | Fires when arrows move to a date outside the grid |
+| `onHoverDateChange` | `(date: Date \| null) => void` | Fires on hovered date change, `null` when leaving the row |
+| `tabStopDate` | `string` | ISO date of the grid's single tab stop; omitted keeps native Tab behavior on every cell |
+| `className` | `string` | Custom class |
+| `classNames` | `Pick<CalendarClassNames, "week" \| "day">` | Row and cell slots |
 | `...props` | `React.ComponentProps<"div">` | Native div props |
 
 #### CalendarGridCell
 
-A single date cell rendered as a button.
+A single day cell, rendered as a button.
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `date` | `Date` | The date this cell renders (shows `date.getDate()`) |
-| `outsideMonth` | `boolean` | Mutes cells outside the visible month with the `bg-muted` background and `text-muted-foreground` text color, defaults to `false` |
-| `selected` | `boolean` | Highlights the cell as selected, defaults to `false` |
-| `tabStop` | `boolean` | Roving tabindex: `true` makes the cell the only tab stop; omit to keep native tab behavior |
-| `rangeRole` | `"start" \| "end" \| "between"` | Range role, emits `data-range` and joins `aria-selected`; omit to be outside any range |
-| `onNavigate` | `(date: Date) => void` | Fired when arrowing to a date not present in the grid |
-| `onSelect` | `(date: Date) => void` | Fired on cell click, composed with native `onClick` |
-| `onHover` | `(date: Date) => void` | Fired when the pointer enters the cell |
-| `className` | `string` | Custom class names |
+| `date` | `Date` | Date this cell renders (shows `date.getDate()`) |
+| `outsideMonth` | `boolean` | Fades the cell with `bg-muted` and `text-muted-foreground`, defaults to `false` |
+| `selected` | `boolean` | Highlights the cell as active, defaults to `false` |
+| `tabStop` | `boolean` | Roving tabindex: `true` makes this the only tab stop; omitted keeps native Tab behavior |
+| `rangeRole` | `"start" \| "end" \| "between"` | Range role, emitting `data-range` and feeding `aria-selected`; omitted means outside the range |
+| `onNavigate` | `(date: Date) => void` | Fires when arrows move to a date outside the grid |
+| `onSelect` | `(date: Date) => void` | Fires on click, composed with native `onClick` |
+| `onHover` | `(date: Date) => void` | Fires when the pointer enters the cell |
+| `className` | `string` | Custom class |
 | `...props` | `React.ComponentProps<"button">` | Native button props (except `type` / `onSelect`), such as `disabled` |
 
 ## Keyboard Interactions
 
 | Key | Description |
 | --- | --- |
-| `ArrowRight` / `ArrowLeft` | Day grid — moves ±1 day; month grid — ±1 month; year grid — ±1 year |
-| `ArrowDown` / `ArrowUp` | Day grid — moves ±7 days; month / year grid — ±3 cells (one row) |
+| `ArrowRight` / `ArrowLeft` | Day grid — ±1 day; month grid — ±1 month; year grid — ±1 year |
+| `ArrowDown` / `ArrowUp` | Day grid — ±7 days; month / year grids — ±3 cells (one row) |
 | `Enter` / `Space` | Selects the focused cell (native button activation) |
 | `ArrowDown` | In the header — moves focus into the grid's tab stop |
 
-Crossing the visible range pages the view and restores focus; each grid is a single tab stop (roving tabindex).
+Arrows past the visible range page and restore focus; each grid has exactly one tab stop (roving tabindex).
 
 ## Data Attributes
 
 | Attribute | Description |
 | --- | --- |
-| `[data-outside-month]` | On a day cell — present when the day belongs to the adjacent month; uses `bg-muted` and `text-muted-foreground`, has no rounded corners, and retains selection and focus behavior |
-| `[data-disabled]` | On the root element — present when the entire calendar is disabled |
+| `[data-outside-month]` | On a day cell — present for adjacent-month dates, using `bg-muted` and `text-muted-foreground`, no radius, selection and focus intact |
+| `[data-disabled]` | On the root — present while the whole calendar is disabled |
 | `[data-view]` | On the month / year grids — `"month"` or `"year"`; absent on the day grid |
-| `[data-active]` | On the title buttons — present on the one whose view is current |
+| `[data-active]` | On a title button — present for the button matching the current view |

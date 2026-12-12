@@ -1,6 +1,6 @@
 ---
 title: Image
-description: An image component with loading state, loading placeholder, and error handling
+description: Image component with load state, loading placeholder and error handling
 ---
 
 ## Installation
@@ -9,34 +9,30 @@ description: An image component with loading state, loading placeholder, and err
 
 ## Usage
 
-Preloads the image and manages the loading state: skeleton by default, optional low-res preview, optional click-to-zoom full image. The root container needs explicit dimensions.
+Preloads and manages load state: skeleton by default, optional blurred preview and full-size zoom; the root needs an explicit size.
 
-<ComponentPreview
-  name="image-basic"
-/>
+<ComponentPreview name="image-basic" />
 
 ## API Reference
 
 ### High-level Components
 
-Ready-to-use composite components.
-
 #### Image
 
-An image component with preload management; its look arrives through `classNames`, which the loaded scheme's skin fills (the same strings are also exported as `imagePartClasses`).
+Preload-managed image; looks arrive through `classNames` and are filled by the loaded scheme's skin (the same strings are exported as `imagePartClasses`).
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `src` | `string` | Image source URL |
-| `alt` | `string` | Alternative text for the image |
-| `fallback` | `React.ReactNode` | Custom fallback element shown when the image fails to load |
-| `loadingNode` | `React.ReactNode` | Loading placeholder element; when omitted, a skeleton screen renders by default. Pass a node to replace the whole layer. It only exists while loading and is swapped out on success or failure |
-| `previewSrc` | `string` | Low-res preview image URL; optional — shown in place of the skeleton while loading (the skeleton renders only when no preview is given), then swapped out by the full image on success (never kept mounted) — this gives blurred-thumbnail progressive loading |
-| `fullSrc` | `string` | Full-size image URL; once loaded successfully, the whole image becomes clickable and opens a fullscreen viewer — the viewer first underlays the already-loaded image, then covers it with the full image once loaded (reusing progressive loading). Close via Esc, backdrop click, or the top-right button |
-| `className` | `string` | Custom class names, applied to the root container |
-| `style` | `React.CSSProperties` | Inline styles, applied to the root container |
-| `classNames` | `{ view?: string; preview?: string }` | Custom classes for the main image and the low-res preview |
-| `styles` | `{ view?: React.CSSProperties }` | Inline styles for the main image |
+| `src` | `string` | Image URL |
+| `alt` | `string` | Alternative text |
+| `fallback` | `React.ReactNode` | Custom fallback on load failure |
+| `loadingNode` | `React.ReactNode` | Loading placeholder; omitted renders the skeleton, a node replaces the whole layer; exists only while loading and unmounts on success or failure |
+| `previewSrc` | `string` | Low-res preview URL; optional — shown during loading (skeleton without it) and swapped out on success (not persistent), for blur-up loading |
+| `fullSrc` | `string` | Full-size URL; once loaded the whole image zooms on click into a full-screen viewer — the viewer starts from the loaded image and covers it when the full one arrives (reusing progressive loading); Esc, backdrop or the top-right button closes |
+| `className` | `string` | Custom class on the root |
+| `style` | `React.CSSProperties` | Inline style on the root |
+| `classNames` | `{ view?: string; preview?: string }` | Classes for the main image and the preview |
+| `styles` | `{ view?: React.CSSProperties }` | Inline style for the main image |
 
 ---
 
@@ -44,44 +40,40 @@ An image component with preload management; its look arrives through `classNames
 
 #### ImageRoot
 
-Outer container; how it clips and positions is entirely up to its `className` — the composite supplies it from `classNames.root`, and the scheme's skin exports the same strings as `imagePartClasses`.
+The outer container: clipping and positioning come from `className` (the composite feeds `classNames.root`; the scheme skin exports `imagePartClasses`).
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `className` | `string` | Custom class name |
-| `...props` | `React.ComponentProps<"div">` | Supports all native div props |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"div">` | All native div props |
 
 #### ImageView
 
-The main image element; the skeleton forces `loading="lazy"` and `decoding="async"`.
-
-Its size and fill are decided by `className` (the composite supplies `classNames.view`).
+The main image: the skeleton forces `loading="lazy"` and `decoding="async"`; size and fill come from `className`.
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `className` | `string` | Custom class name |
-| `...props` | `React.ComponentProps<"img">` | Supports all native img props |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"img">` | All native img props |
 
 #### ImagePreview
 
-The low-res preview image element (rendered when `previewSrc` is set); it is forced to `alt=""`, `aria-hidden`, `loading="lazy"`, and `decoding="async"` — not focusable and hidden from assistive technology.
-
-Its size and fill are decided by `className` (the composite supplies `classNames.preview`).
+The low-res preview (rendered when `previewSrc` is set): fixed `alt=""`, `aria-hidden`, `loading="lazy"`, hidden from assistive tech.
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `className` | `string` | Custom class name |
-| `src` | `string` | Low-res preview image URL |
-| `...props` | `React.ComponentProps<"img">` | Supports all native img props (except `alt`) |
+| `className` | `string` | Custom class |
+| `src` | `string` | Preview URL |
+| `...props` | `React.ComponentProps<"img">` | All native img props (except `alt`) |
 
 ## Keyboard Interactions
 
-Without `fullSrc`, this component takes over no keys and the rendered `img` is not focusable.
+Without `fullSrc` the component takes no keys and the rendered `img` is not focusable.
 
-With `fullSrc`, the root node becomes a focusable button (Tab to focus, Enter/Space to open the viewer); the viewer is a native `dialog` — `showModal` manages focus, Esc closes, and the close button is Tab-focusable.
+With `fullSrc` the root becomes a focusable button (Tab focuses, Enter / Space opens the viewer); the viewer is a native `dialog` where `showModal` owns focus, Esc closes and the close button is tabbable.
 
 ## Data Attributes
 
-The skeleton emits no `data-*` on this component. The load state is not expressed as an attribute — it is decided by which child the composite mounts: the `previewSrc` preview while loading (or the skeleton when no preview is given), `fallback` on failure, and the `img` on success — waiting-period elements are swapped out on success, never kept mounted.
+The skeleton emits no `data-*`: load state shows through which child is mounted — `previewSrc` (or the skeleton) while loading, `fallback` on failure, `img` on success.
 
-Zoom is a success-period capability: after a successful load, the root node emits `data-zoom="true"` (the skin applies `cursor-zoom-in` from it), and the viewer `dialog` carries `data-zoom-viewer="true"`.
+Once loaded, zoom is available: the root carries `data-zoom="true"` and the viewer `dialog` carries `data-zoom-viewer="true"`.

@@ -9,7 +9,15 @@ description: 模态容器的焦点圈定 —— 在 onKeyDown 里调用它，Tab
 
 ## 用法
 
-模态容器的焦点圈定——在 `onKeyDown` 里调用它，`Tab` 将在容器内循环而不会逃逸到页面。从 `@/ui` 导入 `trapTabKey`：容器挂 `ref`（`const containerRef = useRef<HTMLDivElement>(null)`），再绑 `<div ref={containerRef} role="dialog" onKeyDown={(e) => trapTabKey(e, containerRef.current)} />`。
+模态容器的焦点圈定：在 `onKeyDown` 里调用，`Tab` 在容器内循环。
+
+```tsx
+import { trapTabKey } from "@/ui";
+
+const containerRef = useRef<HTMLDivElement>(null);
+
+<div ref={containerRef} role="dialog" onKeyDown={(e) => trapTabKey(e, containerRef.current)} />;
+```
 
 ## API 参考
 

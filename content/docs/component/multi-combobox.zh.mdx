@@ -13,17 +13,9 @@ description: 输入检索候选、选中落到列表的多值组合框——输�
 
 <ComponentPreview name="multi-combobox-basic" />
 
-### 候选来源
+> 候选：`options` 静态候选做本地包含匹配；服务端传 `fetcher({ keyword, page, size })`，防抖 300ms、滚动翻页，值仍以字符串落库。
 
-`options` 静态候选做本地包含匹配；候选在服务端时传 `fetcher({ keyword, page, size })` 走远程检索（防抖 300ms、滚动到底翻页），值仍以字符串落库。
-
-### 自由值
-
-输入没命中候选时回车，输入原文直接成为已选值——姓名全称这类“用户知道、字典没有”的值也能筛。
-
-### 键盘
-
-↑ / ↓ 移高亮，Enter 选高亮项，输入为空时 Backspace 删末尾已选。
+> 自由值：输入未命中候选时回车，原文直接成为已选值。键盘 ↑ / ↓ 移高亮，Enter 选高亮，输入为空时 Backspace 删末尾。
 
 ## API 参考
 

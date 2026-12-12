@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { SwipeActions } from "@/ui/skins";
+import { useState } from "react";
+import { Button, SwipeActions } from "@/ui/skins";
 
 const ROWS = [
   { id: "notes", title: "Design review notes", subtitle: "Edited 2 min ago", meta: "9:41" },
@@ -14,25 +14,16 @@ const ACTIONS = {
   primary: { label: "Archive", dismiss: true },
 };
 
-const RETURN_MS = 1200;
 const ROW_HEIGHT = 64;
 
 export default function Demo() {
-  const [rows, setRows] = useState(() => ROWS.map((row) => ({ ...row, returning: false })));
-  const timers = useRef<number[]>([]);
-  useEffect(() => () => timers.current.forEach((t) => clearTimeout(t)), []);
+  const [rows, setRows] = useState(ROWS);
+  const [returning, setReturning] = useState<string[]>([]);
 
-  const remove = (id: string) => {
-    const index = rows.findIndex((row) => row.id === id);
-    setRows((current) => current.filter((row) => row.id !== id));
-    timers.current.push(window.setTimeout(() => {
-      setRows((current) => {
-        const next = current.filter((row) => row.id !== id);
-        const at = Math.min(Math.max(0, index), next.length);
-        next.splice(at, 0, { ...ROWS.find((row) => row.id === id)!, returning: true });
-        return next;
-      });
-    }, RETURN_MS));
+  const remove = (id: string) => setRows((current) => current.filter((row) => row.id !== id));
+  const reset = () => {
+    setRows(ROWS);
+    setReturning(ROWS.map((row) => row.id));
   };
 
   return (
@@ -40,7 +31,7 @@ export default function Demo() {
       {rows.map((row) => (
         <SwipeActions
           key={row.id}
-          enter={row.returning}
+          enter={returning.includes(row.id)}
           destructive={ACTIONS.destructive}
           primary={ACTIONS.primary}
           label={row.title}
@@ -57,6 +48,15 @@ export default function Demo() {
           </div>
         </SwipeActions>
       ))}
+      <Button
+        data-variant="outline"
+        size="compact"
+        className="mt-4"
+        onClick={reset}
+        disabled={rows.length === ROWS.length}
+      >
+        Reset
+      </Button>
     </div>
   );
 }

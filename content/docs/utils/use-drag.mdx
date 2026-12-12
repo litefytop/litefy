@@ -1,6 +1,6 @@
 ---
 title: use-drag
-description: Pointer-based drag hook with pointer capture, drag info callbacks and an isDragging flag
+description: Pointer-event drag hook with pointer capture, drag info callbacks and an isDragging flag
 ---
 
 ## Installation
@@ -9,23 +9,14 @@ description: Pointer-based drag hook with pointer capture, drag info callbacks a
 
 ## Usage
 
-Pointer drag hook: captures the pointer and tracks its movement, reporting offsets through callbacks.
+Pointer drag hook: captures the pointer, tracks movement and reports the offset.
 
 ```tsx
-import { useState } from "react";
 import { useDrag } from "@/ui";
 
-function DraggableBox() {
-  const [pos, setPos] = useState({ x: 0, y: 0 });
-  const drag = useDrag({ onDragMove: ({ dx, dy }) => setPos({ x: dx, y: dy }) });
+const drag = useDrag({ onDragMove: ({ dx, dy }) => setPos({ x: dx, y: dy }) });
 
-  return (
-    <div
-      onPointerDown={drag.handlePointerDown}
-      style={{ transform: `translate(${pos.x}px, ${pos.y}px)` }}
-    />
-  );
-}
+<div onPointerDown={drag.handlePointerDown} style={{ transform: `translate(${pos.x}px, ${pos.y}px)` }} />;
 ```
 
 ## API Reference
@@ -34,20 +25,18 @@ function DraggableBox() {
 
 #### Options
 
-| Option        | Type                                           | Description                                                                     |
-| ------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `disabled`    | `boolean`                                      | Ignore pointer down events when true, defaults to `false`                            |
-| `onDragStart` | `(e: React.PointerEvent<HTMLElement>) => void` | Called when the drag gesture starts                                                  |
-| `onDragMove`  | `(info: DragInfo) => void`                     | Called on every pointer move while dragging                                          |
-| `onDragEnd`   | `(info: DragInfo) => void`                     | Called when the pointer is released; `pointercancel` follows the same path           |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `disabled` | `boolean` | Ignores pointer down when true, defaults to `false` |
+| `onDragStart` | `(e: React.PointerEvent<HTMLElement>) => void` | Fires when the drag gesture starts |
+| `onDragMove` | `(info: DragInfo) => void` | Fires on every pointer move during the drag |
+| `onDragEnd` | `(info: DragInfo) => void` | Fires on pointer release; `pointercancel` takes the same path |
 
 #### Returns
 
-| Member               | Type                                                | Description                                      |
-| -------------------- | --------------------------------------------------- | --------------------------------------------------- |
-| `isDragging`         | `boolean`                                           | Whether a drag gesture is currently active           |
-| `handlePointerDown`  | `(e: React.PointerEvent<HTMLElement>) => void`      | Bind to the drag handle's `onPointerDown`            |
+| Member | Type | Description |
+| :--- | :--- | :--- |
+| `isDragging` | `boolean` | Whether a drag gesture is in progress |
+| `handlePointerDown` | `(e: React.PointerEvent<HTMLElement>) => void` | Bind to the handle's `onPointerDown` |
 
-`DragInfo` carries `dx` / `dy` (offsets relative to the pointer's start position — how to accumulate them is up to the caller) plus `clientX` / `clientY`.
-
-Pointer capture is used, so the drag keeps tracking after the pointer leaves the handle; on unmount the document-level listeners are detached and `isDragging` is reset automatically.
+`DragInfo` carries `dx` / `dy` and `clientX` / `clientY`; pointer capture keeps the drag alive outside the handle, and unmount unbinds and resets `isDragging`.

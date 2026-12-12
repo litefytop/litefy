@@ -1,0 +1,47 @@
+---
+title: Funnel
+description: Zero-dependency SVG funnel narrowing through stage values, labels and values listed to the right, hover highlight
+---
+
+A funnel that narrows stage by stage according to each stage value.
+
+## Installation
+
+<Installation name="funnel" />
+
+## Usage
+
+<ComponentPreview
+  name="funnel-basic"
+/>
+
+## API Reference
+
+### Funnel
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `data` | `FunnelStage[]` | Stages: `{ label, value, color? }`, top to bottom |
+| `gap` | `number` | Vertical space between bands, default 4 |
+| `valueFormatter` | `(value: number) => string` | Formats stage values, default `toLocaleString` |
+| `showLegend` | `boolean` | Whether to render the legend, default false (labels already sit to the right of each band) |
+| `ariaLabel` | `string` | Accessible name for the chart; when omitted the SVG is marked `role="presentation"` |
+| `className` | `string` | Extra class names on the root element; default `w-full min-w-0` |
+| `classNames` | `FunnelClassNames` | Slot overrides: `root` / `svg` / `band` / `label` / `value` / `legend` |
+| `styles` | `FunnelStyles` | Inline styles matching `classNames` |
+
+## Keyboard Interactions
+
+| Key | Description |
+| --- | --- |
+| `Enter` / `Space` | On a legend item — toggles that stage's visibility (with `showLegend` on) |
+
+Band highlight follows pointer hover only — there is no keyboard equivalent.
+
+## Data Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `[data-hovered]` | On the currently hovered band |
+| `[data-dimmed]` | On every other band |
+| `[data-hidden]` | On a legend item button while that stage is toggled hidden |

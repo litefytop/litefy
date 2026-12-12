@@ -9,31 +9,75 @@ description: SVG 图表的纯函数数学层 —— 极坐标路径、环形布�
 
 ## 用法
 
-chart-kit 是 SVG 图表组件（Donut、Radar、Sparkline、Bar、Heatmap）背后的共享数学层——一组零依赖纯函数，在自绘 SVG、只缺几何计算（路径字符串、角度布局、坐标映射）时使用。
+SVG 图表组件（Donut、Radar、Sparkline、Bar、Heatmap）共用的零依赖数学层：路径字符串、角度布局与坐标映射。
 
 ### 环形图
 
-从 `@/ui` 导入 `arcPath` 与 `donutLayout`：`const segments = donutLayout([3, 2, 1], -90, 2)`（`segments[0]` 得 `{ index: 0, start: -88, end: 88, mid: 0, ratio: 0.5 }`）；把角度段交给 `arcPath`，圆环就画出来了——`<path d={arcPath(100, 100, 62, 96, segments[0].start, segments[0].end)} />`。
+`donutLayout` 把数值转成角度段，`arcPath` 把角度段画成路径。
+
+```tsx
+import { arcPath, donutLayout } from "@/ui";
+
+const segments = donutLayout([3, 2, 1], -90, 2);
+// segments[0] => { index: 0, start: -88, end: 88, mid: 0, ratio: 0.5 }
+
+<path d={arcPath(100, 100, 62, 96, segments[0].start, segments[0].end)} />
+```
 
 ### 雷达图
 
-从 `@/ui` 导入 `polygonPoints`、`radarPolygon`、`radarRings` 与 `radarSpokes`。同心环与辐条已按原点预计算好：`const rings = radarRings(4, 100, 3).map(polygonPoints)`、`const spokes = radarSpokes(4, 100)`；`polygonPoints` 把数据多边形拼成 SVG `points` 字符串——`const shape = polygonPoints(radarPolygon([5, 2, 8, 6], 10, 100))`，得 `"0,-50 20,0 0,80 -60,0"`。
+同心环与辐条按原点预计算，`polygonPoints` 拼成 SVG `points` 字符串。
+
+```tsx
+import { polygonPoints, radarPolygon, radarRings, radarSpokes } from "@/ui";
+
+const rings = radarRings(4, 100, 3).map(polygonPoints);
+const spokes = radarSpokes(4, 100);
+const shape = polygonPoints(radarPolygon([5, 2, 8, 6], 10, 100)); // "0,-50 20,0 0,80 -60,0"
+```
 
 ### 折线与面积
 
-从 `@/ui` 导入 `areaPath`、`linePath` 与 `scaleLinear`。`scaleLinear` 把数据映射进视口——`const y = scaleLinear([0, 100], [29, 3])`（`y(10)` 得 `26.4`，`y(50)` 得 `16`）；`linePath` / `areaPath` 把映射后的点变成路径——`const points = [{ x: 0, y: y(10) }, { x: 50, y: y(50) }]`，渲染 `<path d={linePath(points, true)} />` 与 `<path d={areaPath(points, 30)} />`。
+`scaleLinear` 把数据映射进视口，`linePath` / `areaPath` 把映射后的点变成路径。
+
+```tsx
+import { areaPath, linePath, scaleLinear } from "@/ui";
+
+const y = scaleLinear([0, 100], [29, 3]); // y(10) => 26.4，y(50) => 16
+const points = [{ x: 0, y: y(10) }, { x: 50, y: y(50) }];
+
+<path d={linePath(points, true)} />
+<path d={areaPath(points, 30)} />
+```
 
 ### 坐标轴刻度
 
-从 `@/ui` 导入 `niceTicks` 与 `niceTimeTicks`，两个辅助函数都能给出人类可读的刻度：`niceTicks(0, 100)` 得 `[0, 50, 100]`；`const { ticks, format } = niceTimeTicks(dayStart, dayStart + 7200)`，`format(ticks[0])` 得 `"09:00"`——`niceTimeTicks` 还会返回格式化函数，按跨度自动标注时钟、日、月或年（跨天用 `"12/3"`，跨月用 `"2026/12"`）。
+`niceTicks` 给数值轴取整刻度，`niceTimeTicks` 给时间轴刻度并附格式化函数。
+
+```tsx
+import { niceTicks, niceTimeTicks } from "@/ui";
+
+niceTicks(0, 100); // [0, 50, 100]
+
+const { ticks, format } = niceTimeTicks(dayStart, dayStart + 7200);
+format(ticks[0]); // "09:00"
+```
 
 ### 缩放窗口
 
-用于平移/缩放图表，从 `@/ui` 导入 `computeYDomain`、`dataWindow`、`scaleLinear` 与 `seriesPoints`：先用 `const { i0, i1 } = dataWindow(xs, viewMin, viewMax)` 定位可见切片（得 `{ i0: 1, i1: 4 }`），`const [yMin, yMax] = computeYDomain(series, i0, i1)` 求出它的 y 轴定义域（得 `[1, 9]`），再只为该切片重建点集——`const points = seriesPoints(series[0], xs, i0, i1, toX, toY)`。
+`dataWindow` 定位可见切片，`computeYDomain` 求该切片的 y 定义域，`seriesPoints` 重建点集。
+
+```tsx
+import { computeYDomain, dataWindow, seriesPoints } from "@/ui";
+
+const { i0, i1 } = dataWindow(xs, viewMin, viewMax); // { i0: 1, i1: 4 }
+const [yMin, yMax] = computeYDomain(series, i0, i1); // [1, 9]
+const points = seriesPoints(series[0], xs, i0, i1, toX, toY);
+```
 
 ## API 参考
 
-角度单位均为度，采用 SVG 屏幕坐标系（y 轴向下）：`0°` 指向右，`-90°` 指向上。雷达图辅助函数以原点为中心——请自行包一层带位移的 `<g>` 并自行放置标签。
+角度单位为度，SVG 屏幕坐标系（y 轴向下，`0°` 向右、`-90°` 向上）；雷达图辅助函数以原点为中心，标签自放。
 
 ### 几何与环形图
 
@@ -72,6 +116,7 @@ chart-kit 是 SVG 图表组件（Donut、Radar、Sparkline、Bar、Heatmap）背
 | ---- | ---- | ---- |
 | `niceTicks` | `(min: number, max: number, count?: number): number[]` | 把数值轴取整成人类可读的刻度：原始步长（跨度 ÷ `count`，默认 5）向上吸附到 2 / 5 / 10 × 10ⁿ，值四舍五入到 10 位小数因此不会出现 `-0`；定义域为空或非有限值时返回围绕 `min` 的三个兜底刻度。 |
 | `niceTimeTicks` | `(min: number, max: number, count?: number): TimeTicks` | 面向 epoch 秒时间戳的时间轴刻度：一天以内取 1/2/5/10/15/30 分钟步长，一个月以内取 1/2/7/14 天，一年以内取 1/2/3/6 个月，再往上按年；返回 `ticks` 与 `format` 函数（时钟 / 日 / 月 / 年）。 |
+| `estimateTextWidth` | `(text: string, fontSize?: number) => number` | 按字符类别估算文本像素宽（全角 1em、数字 0.62em、大写 0.68em、其余 0.55em，基准字号默认 12px）。刻度列宽与标签截断用它，服务端与客户端算同一值——不用 canvas 实测，免得水合时留白跳动。 |
 
 ### 降采样
 

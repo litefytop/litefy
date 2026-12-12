@@ -9,7 +9,15 @@ description: 基于指针事件的拖拽 hook，带指针捕获、拖拽信息�
 
 ## 用法
 
-指针拖拽 hook：捕获指针并追踪移动，回调上报偏移量。从 `@/ui` 导入 `useDrag`——`const drag = useDrag({ onDragMove: ({ dx, dy }) => setPos({ x: dx, y: dy }) })`，把 `drag.handlePointerDown` 绑到拖拽手柄的 `onPointerDown`，回调里拿偏移量更新位置（如 `style={{ transform: \`translate(\${pos.x}px, \${pos.y}px)\` }}`）。
+指针拖拽 hook：捕获指针、追踪移动并上报偏移量。
+
+```tsx
+import { useDrag } from "@/ui";
+
+const drag = useDrag({ onDragMove: ({ dx, dy }) => setPos({ x: dx, y: dy }) });
+
+<div onPointerDown={drag.handlePointerDown} style={{ transform: `translate(${pos.x}px, ${pos.y}px)` }} />;
+```
 
 ## API 参考
 
@@ -31,6 +39,4 @@ description: 基于指针事件的拖拽 hook，带指针捕获、拖拽信息�
 | `isDragging`        | `boolean`                                           | 当前是否有拖拽手势进行中        |
 | `handlePointerDown` | `(e: React.PointerEvent<HTMLElement>) => void`      | 绑定到拖拽手柄的 `onPointerDown` |
 
-`DragInfo` 携带 `dx` / `dy`（相对指针起点的偏移，如何累积由调用方决定）与 `clientX` / `clientY`。
-
-使用指针捕获，指针移出手柄后拖拽仍然持续追踪；组件卸载时自动解绑文档级监听并复位 `isDragging`。
+`DragInfo` 携带 `dx` / `dy` 与 `clientX` / `clientY`；指针捕获让拖拽移出手柄后继续，卸载时自动解绑并复位 `isDragging`。

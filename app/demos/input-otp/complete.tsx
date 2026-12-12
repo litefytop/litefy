@@ -37,7 +37,7 @@ export default function InputOtpCompleteDemo() {
             ? "text-sm text-success-foreground"
             : status === "error"
               ? "text-sm text-destructive-foreground"
-              : "text-sm text-muted-foreground"
+              : "text-sm typo-secondary"
         }
       >
         {status === "ok"

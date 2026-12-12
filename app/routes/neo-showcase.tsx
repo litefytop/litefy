@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { AppearancePanel } from "../components/appearance-panel";
 import { CopyStyleCss } from "../components/copy-style-css";
 import { CopySwatch } from "../components/copy-swatch";
+import { ShowcaseBackToTop } from "../components/showcase-back-to-top";
 import { SiteSkinProvider, useSiteSkin } from "@/components/site-skin";
 import { siteSkin } from "@/components/site-skin-bundle";
 import neoShowcaseHref from "./neo-showcase.css?url";
@@ -13,11 +14,9 @@ import {
   FileCode,
   Globe,
   Hash,
-  House,
   Languages,
   Letters,
   PanelLeft,
-  Palette,
   Settings,
   Star,
   SwatchBook,
@@ -81,7 +80,7 @@ const COPY: Record<
     type: { eyebrow: string; title: string; lead: string; ladder: string; groupDisplay: string; groupReading: string; groupMechanism: string; prose: string; essayTitle: string; p1: string; p2: string; h3: string; p3a: string; p3b: string; listA: string; listB: string; listC: string; quote: string };
     rules: { eyebrow: string; title: string; lead: string; principles: { n: string; title: string; body: string }[]; do: string[]; dont: string[]; doTitle: string; dontTitle: string };
     closing: { eyebrow: string; title: string; lead: string; cards: { title: string; body: string }[] };
-    footer: { desc: string; docs: string; colors: string; rights: string };
+    footer: { desc: string; rights: string };
   }
 > = {
   en: {
@@ -240,8 +239,6 @@ const COPY: Record<
     },
     footer: {
       desc: "Raw, unapologetic design. Black borders, hard shadows, zero radius. Inspired by architectural brutalism.",
-      docs: "Docs",
-      colors: "Color tools",
       rights: "Litefy UI — neo-brutalist showcase, replicated from the style's design language.",
     },
   },
@@ -401,8 +398,6 @@ const COPY: Record<
     },
     footer: {
       desc: "原始、毫不掩饰的设计。黑描边、硬阴影、零圆角。灵感来自建筑粗野主义。",
-      docs: "文档",
-      colors: "颜色工具",
       rights: "Litefy UI — neo-brutalist showcase，按该风格设计语言复刻。",
     },
   },
@@ -422,7 +417,8 @@ export default function NeoShowcasePage() {
           <RulesSection t={t} />
           <ClosingSection t={t} />
         </main>
-        <SiteFooter t={t} lang={lang === "zh" ? "zh" : "en"} />
+        <SiteFooter t={t} />
+        <ShowcaseBackToTop lang={lang === "zh" ? "zh" : "en"} />
       </div>
     </SiteSkinProvider>
   );
@@ -506,7 +502,7 @@ function Hero({ t, lang }: { t: T; lang: Lang }) {
           <SwatchBook className="size-4" />
           {t.hero.badge}
         </span>
-        <h1 className="mb-3 typo-headline uppercase text-muted-foreground">
+        <h1 className="mb-3 typo-headline uppercase typo-secondary">
           {t.hero.title[0]}
           <br />
           {t.hero.title[1]}
@@ -515,7 +511,7 @@ function Hero({ t, lang }: { t: T; lang: Lang }) {
             {t.hero.title[2]}
           </span>
         </h1>
-        <p className={`mb-4 max-w-168 ${LEAD} text-muted-foreground`}>{t.hero.lead}</p>
+        <p className={`mb-4 max-w-168 ${LEAD} typo-secondary`}>{t.hero.lead}</p>
         <div className="mb-6 flex flex-col gap-2 sm:flex-row">
           <Link to={`/neo/${lang}/docs/overview`} className={buttonVariants.primary}>
             {t.hero.cta1}
@@ -531,10 +527,10 @@ function Hero({ t, lang }: { t: T; lang: Lang }) {
               key={label}
               className={`border-foreground p-2.5 md:p-4 ${i < 2 ? "border-r-4 max-md:border-b-4" : ""} ${i === 2 ? "max-md:col-span-2" : ""}`}
             >
-              <div className="mb-0.5 text-3xl font-black text-muted-foreground md:text-4xl">
+              <div className="mb-0.5 text-3xl font-black typo-secondary md:text-4xl">
                 {value}
               </div>
-              <div className="text-xs font-black tracking-widest text-muted-foreground uppercase">
+              <div className="text-xs font-black tracking-widest typo-secondary uppercase">
                 {label}
               </div>
             </div>
@@ -873,57 +869,38 @@ function ClosingSection({ t }: { t: T }) {
     </section>
   );
 }
-function SiteFooter({ t, lang }: { t: T; lang: Lang }) {
+function SiteFooter({ t }: { t: T }) {
   return (
-    <footer className="border-t-0 text-foreground">
+    <footer className="text-foreground">
       <div className="flex h-3">
         <div className="flex-1" style={{ backgroundColor: "var(--primary)" }} />
         <div className="flex-1" style={{ backgroundColor: "var(--muted)" }} />
         <div className="flex-1" style={{ backgroundColor: "var(--accent)" }} />
       </div>
-      <div className="mx-auto max-w-288 px-2 pt-12 pb-10 md:px-4 md:pt-16 md:pb-14">
-        <div className="flex flex-col items-start justify-between gap-6 border-b-4 border-border pb-10 md:flex-row md:gap-12 md:pb-12">
-          <div className="flex max-w-96 flex-col gap-4">
-            <div className="flex items-center gap-0 self-start border-2 border-background">
-              <div className="bg-background px-1.5 py-1 text-base font-black tracking-widest text-foreground uppercase">
-                {t.brand[0]}
-              </div>
-              <div className="bg-primary px-1.5 py-1 text-base font-black tracking-widest text-primary-foreground uppercase">
-                {t.brand[1]}
-              </div>
+      <div className="mx-auto max-w-288 px-2 pt-12 pb-24 md:px-4 md:pt-16 md:pb-24">
+        <div className="mx-auto flex max-w-96 flex-col items-center gap-4 text-center">
+          <div className="flex items-center gap-0 border-2 border-background">
+            <div className="bg-background px-1.5 py-1 text-base font-black tracking-widest text-foreground uppercase">
+              {t.brand[0]}
             </div>
-            <p className="font-mono text-sm leading-relaxed text-muted-foreground">{t.footer.desc}</p>
-            <div className="flex gap-1">
-              {["--primary", "--muted", "--accent"].map((token) => (
-                <div
-                  key={token}
-                  className="size-5 border-2 border-border"
-                  style={{ backgroundColor: `var(${token})` }}
-                />
-              ))}
+            <div className="bg-primary px-1.5 py-1 text-base font-black tracking-widest text-primary-foreground uppercase">
+              {t.brand[1]}
             </div>
           </div>
-          <NavBar
-            orientation="vertical"
-            className="w-auto"
-            items={[
-              { id: "home", to: `/neo/${lang}`, label: t.home, Icon: House },
-              { id: "docs", to: `/neo/${lang}/docs`, label: t.footer.docs, Icon: FileCode },
-              { id: "colors", to: `/neo/${lang}/tools/color`, label: t.footer.colors, Icon: Palette },
-            ]}
-            getKey={(item) => item.id}
-            renderItem={(item) => (
-              <Link
-                to={item.to}
-                className="gap-1 px-1 text-xs font-black tracking-widest text-muted-foreground uppercase transition-colors duration-150 hover:text-foreground"
-              >
-                <item.Icon className="size-4" aria-hidden />
-                {item.label}
-              </Link>
-            )}
-          />
+          <p className="font-mono text-sm leading-relaxed typo-secondary">{t.footer.desc}</p>
+          <div className="flex justify-center gap-1">
+            {["--primary", "--muted", "--accent"].map((token) => (
+              <div
+                key={token}
+                className="size-5 border-2 border-border"
+                style={{ backgroundColor: `var(${token})` }}
+              />
+            ))}
+          </div>
         </div>
-        <p className="mt-8 text-center font-mono text-xs text-muted-foreground md:mt-10">{t.footer.rights}</p>
+        <p className="mt-8 border-t-4 border-border pt-8 text-center font-mono text-xs typo-secondary md:mt-10 md:pt-10">
+          {t.footer.rights}
+        </p>
       </div>
     </footer>
   );

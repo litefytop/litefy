@@ -9,27 +9,23 @@ description: 拖拽上传区域组件，支持本地校验、拖拽上传，并�
 
 ## 用法
 
-拖拽上传区使用实线边框，只做选择与本地校验，不发起网络请求。
+只做选择与本地校验，不发起网络请求。
 
 <ComponentPreview
   name="upload-basic"
 />
 
-### 单选
-
-`multiple` 缺省为 `false`，容量是总量 1：再次传入合法文件时直接替换旧文件，旧文件中止 controller 并由 `onFileRemove` 给出旧 uid，替换本身不提示；一次选中或拖入多个文件只保留第一个，其余整批丢弃并提示一次 `Only one file allowed, extra files were discarded`（不列文件名）。只有数量超限（多选超过 `maxCount`）或校验失败才出现提示。
+> `multiple` 默认 `false`，总量 1：合法文件替换旧文件（旧 uid 经 `onFileRemove` 给出），一次拖入多个只留第一个。
 
 ### 多选
 
-`multiple` 打开多选：一次选中或拖入的文件全部收下，`maxCount` 限制累计条目数，超出才提示；每条文件各自上传进度与移除，互不影响。
+`multiple` 收下全部文件，`maxCount` 限累计条目。
 
 <ComponentPreview name="upload-multiple" />
 
 ### 禁用
 
-`disabled` 原生禁用隐藏 file input；投放区标记 `aria-disabled` 并移出 Tab 序，点击、键盘、拖拽与文件选择由 JavaScript 阻断。
-
-外观使用 `bg-disabled`、`text-disabled-foreground` 与 `cursor-not-allowed`。
+`disabled` 原生禁用 input，投放区 `aria-disabled` 并移出 Tab 序，点击、键盘、拖拽与文件选择全部阻断。
 
 <ComponentPreview name="upload-disabled" />
 

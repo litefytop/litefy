@@ -3,5 +3,5 @@
 import { DatePicker } from "@/ui/skins";
 
 export default function DatePickerRangeDemo() {
-  return <DatePicker mode="range" />;
+  return <DatePicker mode="range" label="Date range" />;
 }

@@ -20,14 +20,22 @@
   --fill-warning: none;
   --fill-warning-hover: none;
   --swipe-action-w: 4rem;
-  --background: oklch(98.5% 0 none);
+  /* 日档四槽取 slate 梯（用户定 2026-12-12：浅色档与夜档同族）——画布
+     slate-50 / 次要背景 slate-100 / 强调 slate-300 / 品牌 slate-900。壳层根与
+     侧栏铺 muted、main 铺 background，侧栏与幕布靠色族冷调分开。 */
+  --background: oklch(98.4% 0.003 247.858);
   --foreground: oklch(14.5% 0 none);
-  --muted: oklch(97% 0 none);
+  --muted: oklch(96.8% 0.007 247.896);
   --muted-foreground: oklch(14.5% 0 none);
   --disabled: oklch(87% 0 none); /* 禁用档固定中性灰 300 档，与悬停档 400 档错开一阶 */
   --disabled-foreground: oklch(43.9% 0 none);
-  --accent: oklch(87% 0 none);
+  --accent: oklch(86.9% 0.022 252.894);
   --accent-foreground: oklch(14.5% 0 none);
+  /* Typography lane / secondary ink (blueprint ui/schemes/typography.md 档 16):
+     the canvas's weaker ink — annotations, readings, inactive rows. Not the
+     muted surface's ink: muted-foreground pairs with g-muted only. */
+  --typo-secondary-color: oklch(45% 0 none);
+  --typo-secondary-color-dark: oklch(78% 0 none);
   --border: color-mix(in oklab, var(--accent) 50%, transparent);
 
   /* shadcn-aligned alias slots (schemes.md target state 2026-12-04 rule 2) */
@@ -41,9 +49,16 @@
      strong variant — the solid lane (bg-primary + text-primary-foreground)
      and the brand text / marker / stroke colour; the foreground pairs with
      the strong block. */
-  --primary: oklch(20.5% 0 none);
+  --primary: oklch(20.8% 0.042 265.755);
   --primary-foreground: oklch(98.5% 0 none);
-  --primary-hover: oklch(42.5% 0 none);
+  /* 派生律宽步：基色 L<30% 时日档 +0.22（同 hue / chroma）→ 42.8%，出厂快照
+     派生输出与静态 CSS 逐槽一致，由 tests/factory-face-sync.test.ts 锁定。
+     色相写 265.75 是 formatOklch 两位小数的落点（265.755 → 265.75）。 */
+  --primary-hover: oklch(42.8% 0.042 265.75);
+  /* Chart anchor (schemes.md rule 7): the shelf's chart colour is always
+     chromatic — a neutral brand answers blue-600 (user-set 2026-12-12: the
+     default style's chart anchor is fixed at blue-600, day and night). */
+  --chart: oklch(54.6% 0.245 262.881);
   --ring: color-mix(in oklab, var(--primary) 50%, transparent);
   --focus-outline: 1px solid var(--primary);
   --focus-offset: 2px;

@@ -4,6 +4,9 @@
 // 无法在打印机里改。纸张类自带物理尺寸（如 A5 横向 210×148mm），对话框
 // 默认 A4 纵向时检验单占上半张，装了 A5 纸在对话框改成 A5 横向即铺满，
 // 缩放保持 100% 不放大。
+// 只在桌面用：iOS / iPadOS 的 iframe 打印会把父页面送进打印面板，Android
+// Chrome 的 afterprint 在面板还开着时就触发，清理逻辑会提前拆掉 iframe。
+// 演示件的按钮按 pointer-coarse 隐藏，这里不做 UA 嗅探。
 export function printSheet(node: HTMLElement | null) {
   if (!node) return;
 

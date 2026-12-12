@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useState } from "react";
-import { ChipGroup, chipClasses, Popover, Slider } from "@/ui/skins";
+import { ChipGroup, Popover, Slider } from "@/ui/skins";
 import type { ChipItem } from "@/ui";
 
 const tags: ChipItem[] = [
@@ -30,13 +30,13 @@ export default function ChipGroupBasicDemo() {
             aria-haspopup="false"
             data-variant="text"
             mode="hover"
-            trigger={<span className={chipClasses}>+{hidden.length}</span>}
+            trigger={<span className="chip bg-background text-foreground">+{hidden.length}</span>}
           >
             <ul aria-label="Hidden tags" className="flex flex-col items-start gap-1 p-2">
               {hidden.map((item) => (
                 <li
                   key={item.value}
-                  className="inline-flex h-5 items-center gap-1 rounded-sm bg-primary/12 px-2 text-xs leading-4 text-primary whitespace-nowrap"
+                  className="chip bg-primary/12 text-primary"
                 >
                   {item.label}
                 </li>

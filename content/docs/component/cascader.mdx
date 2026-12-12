@@ -1,6 +1,6 @@
 ---
 title: Cascader
-description: A multi-level cascading selector driven by tree data, made up of a breadcrumb-style trigger and popup panels positioned by a built-in JS positioning engine
+description: Tree-driven multi-level cascader with a breadcrumb trigger and a panel placed by the built-in JS positioning engine
 ---
 
 ## Installation
@@ -9,54 +9,53 @@ description: A multi-level cascading selector driven by tree data, made up of a 
 
 ## Usage
 
-Pass tree data to `tree`; clicking a level opens its panel, clicking a leaf completes the selection.
+Pass tree data as `tree`; clicking a level opens its panel and clicking a leaf selects. The empty-state label is `label` — there is no placeholder.
 
-<ComponentPreview
-  name="cascader-basic"
-/>
+<ComponentPreview name="cascader-basic" />
+
+> `label` sits in the field notch and is the only copy when empty; `description` / `validate` either one assembles the field.
 
 ### Disabled
 
-`disabled` natively disables all breadcrumb triggers and marks the root element with `aria-disabled`; selection, expansion, and keyboard handling stop.
+`disabled` natively disables every breadcrumb trigger, marks the root `aria-disabled` and stops selection, expansion and keyboard handling.
 
-The appearance uses `bg-disabled`, `text-disabled-foreground`, and `cursor-not-allowed`.
-
-<ComponentPreview
-  name="cascader-disabled"
-/>
+<ComponentPreview name="cascader-disabled" />
 
 ## API Reference
 
 ### High-level Components
 
-Ready-to-use composite components.
-
 #### Cascader
 
-A multi-level cascading selector driven by tree data; panel width comes from the loaded scheme and is overridable via `classNames.menu` / `styles.menu`; the internally managed positioning props (anchor + placement) always take precedence over `styles`.
+Tree-driven multi-level cascader; panel width comes from the scheme and can be overridden via `classNames.menu` / `styles.menu`, positioning attributes take priority.
 
-| Prop          | Type                                                                                        | Description                                                                                                                                                |
-| :------------ | :------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tree`        | `CascaderNode[]`                                                                            | Tree data driving the cascading selection                                                                                                                  |
-| `disabled`    | `boolean`                                                                                   | Group-level disable: all triggers are natively disabled, the root container is marked `aria-disabled`, and panels cannot expand, defaults to `false`                                       |
-| `placeholder` | `string`                                                                                    | Placeholder text shown on the trigger when nothing is selected, defaults to `"Select your location"`                                                       |
-| `chevronNode` | `React.ReactNode` | Replaces the built-in chevron icon (shared by the trigger and level options); the scheme default is used when omitted |
-| `width`       | `string \| number`                                                                          | Optional explicit maximum width (CSS value; numbers are pixels); when omitted, the field root defaults to a 20rem maximum width and the panel matches the field width |
-| `className`   | `string`                                                                                    | Custom class name for the root container, merged with `classNames.root`; defaults to `w-full min-w-0 max-w-[20rem]`                                               |
-| `style`       | `React.CSSProperties`                                                                       | Inline styles for the root container, merged with `styles.root`                                                                                          |
-| `classNames`  | `{ root?; breadcrumb?; trigger?; chevron?; menu?; option?; list?: ListClassNames }`         | Custom class names per part: root container, breadcrumb row, per-level triggers, chevron icons, level panels, option rows, and the `List` inside the panel |
-| `styles`      | `{ root?: React.CSSProperties; trigger?: React.CSSProperties; menu?: React.CSSProperties }` | Inline styles for the root container, triggers, and level panels; panels default to a 20rem maximum width and are limited by the viewport width minus 1rem               |
-| `...props`    | `React.ComponentProps<"div">`                                                               | Supports all native div props (except `children`, `className`), spread onto the root container                                                             |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `tree` | `CascaderNode[]` | Tree data driving the cascade |
+| `disabled` | `boolean` | Group-level disable: triggers natively disabled, root marked `aria-disabled`, panels cannot open, defaults to `false` |
+| `label` | `React.ReactNode` | Floating label at the field's left edge, the only copy when empty; floats into the notch as small type once open or selected |
+| `description` | `React.ReactNode` | Helper text below the field, replaced by the error message when validation fails |
+| `validate` | `(value: string) => FieldValidateResult` | Validation; supplying it enters field mode, gating on submit and re-validating on change once an error exists |
+| `validateTrigger` | `"submit" \| "change" \| "blur"` | When to validate, defaults to `"submit"` |
+| `fieldClassNames` | `FieldClassNames` | Classes for the field mechanism slots (label, description, validation message) |
+| `name` | `string` | Renders a hidden input carrying this name so the value joins native form submission; value changes dispatch `change` on the hidden field for re-validation |
+| `chevronNode` | `React.ReactNode` | Replaces the built-in chevron (trigger and options share it); omitted uses the scheme arrow |
+| `width` | `string \| number` | Optional explicit max width (CSS value, numbers in px); omitted defaults the field to 20rem max and the panel matches the field width |
+| `className` | `string` | Field custom class merged with `classNames.root`; defaults to `w-full min-w-0 max-w-[20rem]` |
+| `style` | `React.CSSProperties` | Field inline style merged with `styles.root` |
+| `classNames` | `{ root?; breadcrumb?; trigger?; chevron?; menu?; option?; list?: ListClassNames }` | Per-part classes: field, breadcrumb row, level triggers, chevron, level panel, option rows and the panel's `List` |
+| `styles` | `{ root?: React.CSSProperties; trigger?: React.CSSProperties; menu?: React.CSSProperties }` | Inline styles for root, trigger and level panel; the panel defaults to 20rem max, capped at viewport width minus 1rem |
+| `...props` | `React.ComponentProps<"div">` | All native div props (except `children`, `className`), spread on the field |
 
 #### CascaderNode
 
-Data structure of a cascader tree node.
+Tree node shape for the cascader.
 
-| Field      | Type              | Description                      |
-| :--------- | :---------------- | :------------------------------- |
-| `value`    | `string`          | Unique value of the node         |
-| `label`    | `string`          | Display text of the node         |
-| `children` | `CascaderNode[]`  | Child nodes for the next level   |
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `value` | `string` | Unique node value |
+| `label` | `string` | Display text |
+| `children` | `CascaderNode[]` | Child nodes for the next level |
 
 ---
 
@@ -64,25 +63,30 @@ Data structure of a cascader tree node.
 
 #### CascaderTrigger
 
-A breadcrumb-style trigger button; the composite renders one per level.
+The breadcrumb-style trigger button; the composite renders one per level.
 
-| Prop        | Type                             | Description                       |
-| :---------- | :------------------------------- | :-------------------------------- |
-| `className` | `string`                         | Custom CSS class                  |
-| `...props`  | `React.ComponentProps<"button">` | Supports all native button props  |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"button">` | All native button props |
 
 ## Keyboard Interactions
 
-| Key                | Description                                                                                |
-| ------------------ | ------------------------------------------------------------------------------------------ |
-| `ArrowDown` / `ArrowUp` | Moves the option highlight in the open panel                                          |
-| `Enter` / `Space`  | Selects the highlighted option; on a breadcrumb trigger it is native button activation     |
-| `Escape`           | Closes the currently open panel                                                            |
+> Focus always stays on the breadcrumb triggers: opening does not steal focus, changing level moves focus to the matching breadcrumb, and the focus ring spans the whole breadcrumb.
+
+| Key | Description |
+| --- | --- |
+| `ArrowDown` / `ArrowUp` | Opens the level panel with the highlight on the first / last item; when open, moves the highlight with wrap |
+| `ArrowRight` | Same as `Enter`: descends when children exist, submits and closes on a leaf |
+| `ArrowLeft` | Returns to the previous level and drops this level's choice (breadcrumb and focus step back together) |
+| `Enter` / `Space` | Selects the highlighted item; before the highlight moves, toggles the level panel |
+| `Escape` | Closes the panel, focus stays on the current breadcrumb trigger |
+| `Tab` | Closes the panel and moves focus on in Tab order |
 
 ## Data Attributes
 
-| Attribute                | Description                                                              |
-| ------------------------ | ------------------------------------------------------------------------ |
-| `[aria-expanded]`        | On a trigger button — `true` while that level's panel is open            |
-| `[aria-current="step"]`  | On the trigger button that shows the selected leaf                       |
-| `[data-disabled]`        | On the root element — present when the entire cascader is disabled          |
+| Attribute | Description |
+| --- | --- |
+| `[aria-expanded]` | On the trigger button — `true` while its level panel is open |
+| `[aria-current="step"]` | On the trigger showing the selected leaf |
+| `[data-disabled]` | On the root — present while the whole cascader is disabled |

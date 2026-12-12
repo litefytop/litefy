@@ -1,6 +1,6 @@
 ---
 title: use-image-status
-description: Image loading state machine shared by Avatar and Image — preloads via `new Image()`, resolves to loading, success or failure, with safe cleanup
+description: Shared image load state machine for Avatar and Image — preloads via new Image(), resolves to loading, success or failure, cleans up safely
 ---
 
 ## Installation
@@ -9,18 +9,14 @@ description: Image loading state machine shared by Avatar and Image — preloads
 
 ## Usage
 
-Image loading state machine shared by Avatar and Image: preloads the URL via `new Image()` and resolves to `loading`, `success` or `failure`.
+Shared image load state machine for Avatar and Image: preloads with `new Image()` and resolves to `loading`, `success` or `failure`.
 
 ```tsx
 import { useImageStatus } from "@/ui";
 
-function Preview({ src }: { src: string }) {
-  const { status } = useImageStatus(src);
+const { status } = useImageStatus(src);
 
-  if (status === "loading") return <Skeleton />;
-  if (status === "failure") return <Fallback />;
-  return <img src={src} />;
-}
+status === "loading" ? <Skeleton /> : status === "failure" ? <Fallback /> : <img src={src} />;
 ```
 
 ## API Reference
@@ -29,12 +25,12 @@ function Preview({ src }: { src: string }) {
 
 #### Parameters
 
-| Parameter | Type     | Description                                                     |
-| :-------- | :------- | :--------------------------------------------------------------- |
-| `src`     | `string` | Image URL to preload; an empty value or `undefined` → `failure`  |
+| Parameter | Type | Description |
+| :--- | :--- | :--- |
+| `src` | `string` | Image URL to preload; empty or `undefined` → `failure` |
 
 #### Returns
 
-| Member   | Type                                  | Description                                                   |
-| :------- | :------------------------------------ | :------------------------------------------------------------- |
-| `status` | `"loading" \| "success" \| "failure"` | Current loading state; resets to `loading` when `src` changes  |
+| Member | Type | Description |
+| :--- | :--- | :--- |
+| `status` | `"loading" \| "success" \| "failure"` | Current load state; resets to `loading` when `src` changes |

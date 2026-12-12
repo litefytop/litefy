@@ -1,6 +1,6 @@
 ---
 title: Popover
-description: A button-triggered floating panel built on the native Popover API and a built-in JS positioning engine — the base for dropdown-menu compositions
+description: Triggered floating panel on the native Popover API with a built-in JS positioning engine — the base of dropdown-menu
 ---
 
 ## Installation
@@ -9,7 +9,7 @@ description: A button-triggered floating panel built on the native Popover API a
 
 ## Usage
 
-A basic part: the `trigger` opens the panel and the content is fully custom; not a menu.
+A base part: `trigger` opens the panel and the content is entirely yours; not a menu.
 
 <ComponentPreview
   name="popover-basic"
@@ -21,30 +21,22 @@ A basic part: the `trigger` opens the panel and the content is fully custom; not
 
 #### Popover
 
-Renders a native trigger button (`type="button"`, `aria-expanded`, `aria-haspopup`) plus the floating panel, positioned by the built-in JS positioning engine.
+Renders a native trigger button (`type="button"`, `aria-expanded`, `aria-haspopup`) plus a floating panel positioned by the built-in JS engine; `aria-haspopup` and the `aria-label` of an icon-only `trigger` are plain native attributes.
 
-`aria-haspopup` defaults to `menu`; it is not a prop — put the native attribute directly on `Popover` to declare the panel's real kind.
-
-For example `aria-haspopup="dialog"`, or `"false"` for a read-only panel; your value wins.
-
-An icon-only `trigger` (a single element) is auto-detected: the trigger renders through `Button`, so it emits `data-pure-icon`.
-
-Pass the icon node directly and give it an `aria-label` — do not wrap it in another element.
-
-| Prop           | Type                                                               | Description                                                                                                                                                                   |
-| :------------- | :----------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `trigger`      | `React.ReactNode`                                                  | Content of the trigger button                                                                                                                                                 |
-| `children`     | `React.ReactNode`                                                  | Panel content                                                                                                                                                                 |
-| `open`         | `boolean`                                                          | Controlled panel state                                                                                                                                                        |
-| `defaultOpen`  | `boolean`                                                          | Initial panel state (uncontrolled), defaults to `false`                                                                                                                       |
-| `onOpenChange` | `(open: boolean) => void`                                          | Fired when the panel opens or closes                                                                                                                                          |
-| `alignX`       | `"start" \| "end" \| "center"`                                     | Horizontal alignment of the panel relative to the trigger, defaults to `center`                                                                                               |
-| `placement`    | `{ side?; align?; gap?; matchWidth? }`                             | Overrides the docking derived from `alignX` (built-in JS positioning)                                                                                                         |
-| `mode`         | `"click" \| "hover"`                                               | Trigger interaction mode; `hover` opens on pointer enter / trigger focus and closes after a delayed pointer leave, defaults to `click`                                        |
-| `contentKeyDown` | `React.KeyboardEventHandler<HTMLDivElement>` | Key handler for the panel content, composed with the built-in `Escape` handling |
-| `disabled`     | `boolean`                                                          | Disables the native trigger button and prevents the panel from opening; the trigger uses `text-disabled-foreground` and `cursor-not-allowed`, with `bg-disabled` additionally on non-text variants, defaults to `false` |
-| `classNames`   | `{ trigger?: string; content?: string }`                           | Custom class names per slot; `content` controls the panel, defaulting to `w-fit min-w-0`, with a maximum width of the smaller of 20rem and the viewport width minus 1rem      |
-| `styles`       | `{ trigger?: React.CSSProperties; content?: React.CSSProperties }` | Inline styles per slot; `content` can override the panel width, while positioning itself is managed internally                                                                |
+| Prop | Type | Description |
+| :------------- | :-------------------------------------------------------------------------------- | :------------------------------------------------------------------------- |
+| `trigger` | `React.ReactNode` | Trigger button content |
+| `children` | `React.ReactNode` | Panel content |
+| `open` | `boolean` | Controlled panel state |
+| `defaultOpen` | `boolean` | Initial state when uncontrolled, defaults to `false` |
+| `onOpenChange` | `(open: boolean) => void` | Fires when the panel opens or closes |
+| `alignX` | `"start" \| "end" \| "center"` | Horizontal alignment to the trigger, defaults to `center` |
+| `placement` | `{ side?; align?; gap?; matchWidth? }` | Overrides the alignment derived from `alignX` (built-in JS positioning) |
+| `mode` | `"click" \| "hover"` | Interaction mode; `hover` opens on pointer enter or trigger focus and closes after the pointer leaves, defaults to `click` |
+| `contentKeyDown` | `React.KeyboardEventHandler<HTMLDivElement>` | Key handler on the panel content, composed with the built-in `Escape` handling |
+| `disabled` | `boolean` | Natively disables the trigger so the panel cannot open; the trigger uses `text-disabled-foreground` and `cursor-not-allowed`, non-text variants also `bg-disabled`, defaults to `false` |
+| `classNames` | `{ trigger?: string; content?: string }` | Per-slot classes; `content` styles the panel, defaulting to `w-fit min-w-0` capped at the smaller of 20rem and viewport width minus 1rem |
+| `styles` | `{ trigger?: React.CSSProperties; content?: React.CSSProperties }` | Per-slot inline styles; `content` may override panel width, positioning stays internal |
 
 ---
 
@@ -52,30 +44,28 @@ Pass the icon node directly and give it an `aria-label` — do not wrap it in an
 
 #### usePopoverTrigger
 
-Wires a custom trigger element and a panel into the popover state: spread `triggerProps` onto the trigger element (it carries the `data-anchor-name` attribute).
-
-Then pass the returned `anchorName` to `PopoverContent`'s `anchorName` prop to align the panel.
+Spread `triggerProps` onto a custom trigger element and pass the returned `anchorName` to `PopoverContent` for alignment.
 
 Options (`UsePopoverTriggerOptions`):
 
-| Option            | Type                   | Description                                                          |
-| :---------------- | :--------------------- | :------------------------------------------------------------------- |
-| `open`            | `boolean`              | Current panel state                                                  |
-| `onOpenChange`    | `(v: boolean) => void` | State updater the hook calls to open or close                        |
-| `mode`            | `"click" \| "hover"`   | Interaction mode, defaults to `click`                                |
-| `hoverDelayOpen`  | `number`               | Delay in ms from pointer enter to open (hover mode), defaults to `0` |
-| `hoverDelayClose` | `number`               | Delay in ms from pointer leave to close, defaults to `200`           |
+| Option | Type | Description |
+| :---------------- | :--------------------- | :------------------------------------------------------ |
+| `open` | `boolean` | Current panel state |
+| `onOpenChange` | `(v: boolean) => void` | State updater called when the hook requests a change |
+| `mode` | `"click" \| "hover"` | Interaction mode, defaults to `click` |
+| `hoverDelayOpen` | `number` | Delay from pointer enter to open in hover mode, in ms, defaults to `0` |
+| `hoverDelayClose` | `number` | Delay from pointer leave to close, in ms, defaults to `200` |
 
 Returns:
 
-| Member          | Type         | Description                                                                                                                                                        |
-| :-------------- | :----------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `triggerProps`  | `object`     | Props to spread on the trigger element: `aria-haspopup` (default `menu`), `aria-expanded`, the `data-anchor-name` attribute, and click / hover / focus / keyboard handlers |
-| `contentProps`  | `object`     | Props to spread on the panel: in hover mode, pointer enter cancels the pending close timer and pointer leave schedules it again                                    |
-| `clearTimer`    | `() => void` | Cancels any pending hover open/close timer                                                                                                                         |
-| `scheduleOpen`  | `() => void` | Opens the panel, honoring the `hoverDelayOpen` delay                                                                                                               |
-| `scheduleClose` | `() => void` | Closes the panel after `hoverDelayClose` ms                                                                                                                        |
-| `anchorName`    | `string`     | The generated anchor name (e.g. `--popover-trigger-abc123`); pass it to the panel's `anchorName` prop                                                              |
+| Member | Type | Description |
+| :-------------- | :----------- | :--------------------------------------------------------------------------------------- |
+| `triggerProps` | `object` | Spread onto the trigger: `aria-haspopup` (default `menu`), `aria-expanded`, `data-anchor-name`, and the click / hover / focus / keyboard handlers |
+| `contentProps` | `object` | Spread onto the panel: in hover mode a pointer enter cancels the pending close, a leave reschedules it |
+| `clearTimer` | `() => void` | Cancels a pending hover open / close timer |
+| `scheduleOpen` | `() => void` | Opens the panel honoring `hoverDelayOpen` |
+| `scheduleClose` | `() => void` | Closes the panel after `hoverDelayClose` ms |
+| `anchorName` | `string` | Generated anchor name (such as `--popover-trigger-abc123`) for the panel's `anchorName` |
 
 ---
 
@@ -83,39 +73,36 @@ Returns:
 
 #### PopoverContent
 
-The floating panel: a `popover="manual"` div that writes the positioning result as `data-float-*`.
+The floating panel (a `popover="manual"` div) publishing the positioning result as `data-float-*`: `anchor`, `x`, `y`, `side`, `align`, `gap`, `match-width`.
 
-Values: `anchor`, `x`, `y`, `side`, `align`, `gap`, `match-width`.
-
-A consumer `onKeyDown` composes with the built-in `Escape` handling — call `preventDefault()` to skip the built-in behavior.
-
-| Prop           | Type                                   | Description                                                                                                                                |
-| :------------- | :------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
-| `open`         | `boolean`                              | Controls the panel; `true` calls `showPopover()`, `false` calls `hidePopover()`                                                            |
-| `onOpenChange` | `(open: boolean) => void`              | Called on `Escape` inside the panel or a `mousedown` outside it                                                                            |
-| `alignX`       | `"start" \| "end" \| "center"`         | Docking preset: always opens downward, with `start`/`center`/`end` aligning left, center, or right under the trigger, defaults to `center` |
-| `anchorName`   | `string`                               | Name of the element to anchor positioning to (its `data-anchor-name` attribute)                                                            |
-| `anchorPoint`  | `{ x: number; y: number }`             | Anchor by viewport coordinates (e.g. mouse position); takes precedence over `anchorName`                                                   |
-| `autofocus` | `boolean` | Focuses the panel on open and hands focus back on close, defaults to `true` |
-| `placement`    | `{ side?; align?; gap?; matchWidth? }` | Overrides the docking derived from `alignX`                                                                                                |
-| `className`    | `string`                               | Custom class name for the panel; when used standalone, the width is provided by the caller                                                 |
-| `style`        | `React.CSSProperties`                  | Custom inline styles for the panel; positioning itself is managed by the built-in JS engine ([Float positioning](/en/docs/utils/use-floating-panel)) |
-| `ref`          | `React.Ref<HTMLDivElement>`            | Forwards to the panel div                                                                                                                  |
-| `...props`     | `React.ComponentProps<"div">`          | Supports all native div props (except `className`), such as `role`, `id`, `onKeyDown`                                                      |
+| Prop | Type | Description |
+| :------------- | :------------------------------------- | :-------------------------------------------------------------------------- |
+| `open` | `boolean` | Controls the panel; `true` calls `showPopover()`, `false` `hidePopover()` |
+| `onOpenChange` | `(open: boolean) => void` | Fires on `Escape` inside or `mousedown` outside |
+| `alignX` | `"start" \| "end" \| "center"` | Snap preset: always opens downward, left-aligned / centered / right-aligned to the trigger, defaults to `center` |
+| `anchorName` | `string` | Name of the anchored element (its `data-anchor-name`) |
+| `anchorPoint` | `{ x: number; y: number }` | Viewport-coordinate anchor (such as the pointer), taking precedence over `anchorName` |
+| `autofocus` | `boolean` | Focuses the first focusable element in the panel on open, defaults to `true`; pass `false` when the host holds focus itself |
+| `restoreFocus` | `boolean` | Returns focus to the opener when it was trapped in the panel on close, defaults to `autofocus` |
+| `placement` | `{ side?; align?; gap?; matchWidth? }` | Overrides the alignment derived from `alignX` |
+| `className` | `string` | Panel class; standalone use takes its width from the caller |
+| `style` | `React.CSSProperties` | Panel inline style; positioning itself is managed by the built-in JS engine ([useFloatingPanel](/en/docs/utils/use-floating-panel)) |
+| `ref` | `React.Ref<HTMLDivElement>` | Forwarded to the panel div |
+| `...props` | `React.ComponentProps<"div">` | All native div props (except `className`), such as `role`, `id`, `onKeyDown` |
 
 ## Keyboard Interactions
 
 | Key | Description |
 | --- | --- |
-| `Escape` | Closes the panel; a consumer `onKeyDown` on the content can skip the built-in behavior via `preventDefault()` |
+| `Escape` | Closes the panel; a consumer `onKeyDown` on the content can skip the built-in behavior with `preventDefault()` |
 | `ArrowDown` / `Space` | Opens the panel from the trigger (click mode) |
-| `Focus` | In hover mode, focusing the trigger opens the panel without a key press |
+| `Focus` | In hover mode, focusing the trigger opens the panel with no key needed |
 
 ## Data Attributes
 
 | Attribute | Description |
 | --- | --- |
-| `[data-float-side]` | On the content panel — the requested side, `"top"`, `"bottom"`, `"left"` or `"right"`; the engine may flip sides without rewriting this attribute ([Float positioning](/en/docs/utils/use-floating-panel)) |
+| `[data-float-side]` | On the content panel — the requested side, `"top"`, `"bottom"`, `"left"` or `"right"`; the engine may flip without writing it back ([useFloatingPanel](/en/docs/utils/use-floating-panel)) |
 | `[data-float-align]` | On the content panel — the requested alignment, `"start"`, `"center"` or `"end"` |
 
 Open state is exposed by the native popover (`:popover-open`), not a data attribute.

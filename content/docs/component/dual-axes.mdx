@@ -1,0 +1,60 @@
+---
+title: DualAxes
+description: Two-value-axis chart sharing one category axis — bars and a line in one frame, each value axis with its own domain and ticks
+---
+
+A combined chart on a category axis where bars and lines each hang off their own value axis, with a legend that toggles series.
+
+## Installation
+
+<Installation name="dual-axes" />
+
+## Usage
+
+<ComponentPreview
+  name="dual-axes-basic"
+/>
+
+## API Reference
+
+### DualAxes
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `categories` | `string[]` | Category labels, shared by bars and lines |
+| `series` | `DualAxesSeries[]` | Series, see below; bars form the base, lines and areas are drawn on top, ordered among themselves by array order |
+| `height` | `number` | SVG viewport height (width is fixed at 640 and scales with the container), default 300 |
+| `stacked` | `boolean` | Accumulates bar series within a category, default false; affects bars only, not lines or areas |
+| `showLegend` | `boolean` | Whether to render the legend, default true |
+| `ariaLabel` | `string` | Accessible name for the chart; when omitted the SVG is marked `role="presentation"` |
+| `className` | `string` | Extra class names on the root element; default `w-full min-w-0` |
+| `classNames` | `DualAxesClassNames` | Slot overrides: `root` / `svg` / `grid` / `axis` / `leftAxis` / `rightAxis` / `label` / `bar` / `line` / `area` / `hit` / `readout` / `legend` |
+| `styles` | `DualAxesStyles` | Inline styles matching `classNames` |
+
+### DualAxesSeries
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `label` | `string` | Series name, used by the legend and the hover readout |
+| `type` | `"bar" \| "line" \| "area"` | Mark type |
+| `values` | `number[]` | Numbers aligned to `categories` |
+| `axis` | `"left" \| "right"` | Value axis to attach to, default `"left"`; applies to lines and areas only, bars always sit on the left axis |
+| `color` | `string` | Overrides the series color; when omitted the palette hands colors out in declaration order |
+| `smooth` | `boolean` | Monotone cubic smoothing for lines and areas, default false |
+| `valueFormatter` | `(value: number) => string` | Number format for this series, used by both the readout and that axis' ticks |
+
+## Keyboard Interactions
+
+| Key | Description |
+| --- | --- |
+| `Enter` / `Space` | On a legend item — toggles that series' visibility |
+
+Bars, lines and the readout follow pointer hover only — there is no keyboard equivalent.
+
+## Data Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `[data-hovered]` | On the bars of the hovered category; lines and areas raise on any category hover |
+| `[data-dimmed]` | On bars of other categories, or on bars, lines and areas of other series |
+| `[data-hidden]` | On a legend item button while that series is toggled hidden |

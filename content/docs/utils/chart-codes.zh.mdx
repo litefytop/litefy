@@ -1,0 +1,81 @@
+---
+title: chart-codes 图表色码池
+description: 图表取色的固定色码池 —— Tailwind 22 族 × 11 档真值码表，锚值落码与对底过闸的档序列生成，零依赖
+---
+
+## 安装
+
+<Installation name="chart-codes" />
+
+## 用法
+
+图表色板（useChartPalette）共用的固定色码池：任意锚值先落成 Tailwind 色码，再按对比度与明度阶梯取档，不做 OKLCH 插值。
+
+### 落码与相邻族
+
+`nearestCode` 把锚值映射到最近色码（色相角距压过明度差，避免把蓝映射到青），`neighborFamilies` 按族 600 档色相的环形角距给出相邻族，灰族剔除。
+
+```tsx
+import { nearestCode, neighborFamilies, parseOklch } from "@/ui";
+
+const anchor = parseOklch("oklch(54.6% 0.245 262.881)");
+// anchor => { l: 0.546, c: 0.245, h: 262.881 }
+
+nearestCode(anchor); // => { family: "blue", shade: 600, value: "oklch(54.6% 0.245 262.881)", oklch: {...} }
+neighborFamilies("blue"); // => ["indigo", "sky"]
+```
+
+### 档序列
+
+`buildSeries` 生成对底过闸的系列色——锚码起步、同色相明度阶梯 5 个一组，同族可辨档不够才借相邻色相；`fixedCodes` 与 `anchoredSeries` 是两个分类色板快捷档。
+
+```tsx
+import { anchoredSeries, buildSeries, fixedCodes, parseOklch } from "@/ui";
+
+const background = parseOklch("oklch(98.5% 0 0)");
+const anchor = parseOklch("oklch(54.6% 0.245 262.881)");
+
+buildSeries(anchor, background, 8); // 亮底 ≥ 1.5:1、暗底 2–8:1，首档即锚码原值
+fixedCodes(anchor, 8); // => red / green / blue / orange / cyan / violet / amber / pink 八族 400 档
+anchoredSeries(anchor, 4); // 首档锚码，其余全表 400 档按色相角距由近到远
+```
+
+## API 参考
+
+色彩度量以 `Oklch` 三分量（明度 l / 彩度 c / 色相 h，度）为通用表示；`oklchToSrgb` 输出线性 sRGB（未做伽马校正），色域裁剪与亮度计算共用。
+
+### 色彩度量
+
+| 名称 | 签名 | 描述 |
+| ---- | ---- | ---- |
+| `parseOklch` | `(value: string): Oklch \| null` | 解析 `oklch()` 字符串，明度支持 `%`，忽略 alpha；非法格式返回 `null`。 |
+| `srgbToOklch` | `(r: number, g: number, b: number): Oklch` | sRGB（0–1）转 OKLCH。 |
+| `oklchToSrgb` | `(color: Oklch): [number, number, number]` | OKLCH 转线性 sRGB，分量不钳制——色域判定由 `clampChroma` 完成。 |
+| `clampChroma` | `(color: Oklch): Oklch` | sRGB 色域装不下时二分压低彩度（16 次迭代），装得下原样返回。 |
+| `relativeLuminance` | `(color: Oklch): number` | WCAG 相对亮度：线性 sRGB 三分量按 0.2126 / 0.7152 / 0.0722 加权。 |
+| `contrastRatio` | `(a: Oklch, b: Oklch): number` | WCAG 对比度 `(L亮 + 0.05) / (L暗 + 0.05)`。 |
+
+### 码表
+
+| 名称 | 签名 | 描述 |
+| ---- | ---- | ---- |
+| `CHART_CODES` | `ChartCode[]` | 22 族 × 11 档共 242 格的全量码表，模块加载时从 `TAILWIND_FAMILIES` 摊平生成。 |
+| `codesOfFamily` | `(family: string): ChartCode[]` | 单族码表，按档位升序排列。 |
+| `codeAt` | `(family: string, shade: PaletteShade): ChartCode \| null` | 取单个色码，查无此格返回 `null`。 |
+| `nearestCode` | `(color: Oklch): ChartCode` | 锚值落码：代价 `色相角距 × 0.03 × 有彩权重 + \|ΔL\| + \|ΔC\| × 0.5` 取最小；锚彩度 ≤ 0.02 视为灰、不计色相。命中后一律用色码字面，不用原值。 |
+| `neighborFamilies` | `(family: string, count?: number): string[]` | 相邻色相族：按族 600 档色相的环形角距升序，默认 2 个；有彩锚（族彩度 ≥ 0.05）跳过灰族。 |
+
+### 档序列
+
+| 名称 | 签名 | 描述 |
+| ---- | ---- | ---- |
+| `buildSeries` | `(anchorOklch: Oklch, background: Oklch, count: number): string[]` | 对底过闸的系列色：锚码起步、同色相明度阶梯 5 个一组，组内明度差 < 0.025 剔除；同族可辨档不足借相邻族，色相用尽后按已用序列循环。亮底闸 `≥ 1.5:1`，暗底 `[2, 8]:1`，锚档只核下限。 |
+| `fixedCodes` | `(anchor: Oklch, count: number): string[]` | 分类色板：red / green / blue / orange / cyan / violet / amber / pink 八族 400 档打底，超出按锚族角距从族表 400 档续接。 |
+| `anchoredSeries` | `(anchorOklch: Oklch, count: number): string[]` | 首档锚码，其余取全表 400 档按色相角距由近到远；角距 ≥ 40° 的先排，同色相剔除。 |
+
+### 类型
+
+| 名称 | 结构 |
+| ---- | ---- |
+| `Oklch` | `{ l: number; c: number; h: number }` |
+| `ChartCode` | `{ family: string; shade: PaletteShade; value: string; oklch: Oklch }` |

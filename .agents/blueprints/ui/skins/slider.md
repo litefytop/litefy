@@ -27,12 +27,12 @@
 - 形态：厚轨道 + 透明拇指（`::after` 细竖条指示）；标签与值裸排文字绝对定位在轨道内部，横向分列两端；纵向无标签，value 顶部居中横排；填充为 `primary` 弱色调，文字直接叠在轨道面与弱填充上，`*-foreground` 配对令牌保证对比度，不垫底景补丁。
 
 1. 根：横向 `w-full min-w-0 max-w-80`（上限 20rem，与 default 变体及字段控件同上限），纵向 `w-fit min-w-0 max-w-full`；轨道自身承担 cell 外观，根不再额外制造 gap。
-2. 轨道：横向 `h-control w-full min-w-0` 厚轨（随根伸缩，封顶由根承担，见第 1 条）、纵向 `w-control h-64 shrink-0` 厚列；`rounded-sm` + `border-frame border-border` + `bg-track text-muted-foreground`（用户定 2026-12-10 方案 B：底色从 `bg-muted` 改读 `--track`；文字槽 `text-muted-foreground` 不变，配对门禁不纳入 `track`）+ `shadow-frame` + `overflow-hidden` 裁切填充（方形端头在圆角壳内收边，任意进度不出壳）；cell 轨已有 `shadow-frame` 承载壳层阴影，不另叠 `shadow-track`（避免两套阴影打架，见 `ui/schemes/elevation.md`「轨道车道」）；`touch-none select-none` 交由拖拽；焦点由 `focus-within:focus-ring` 在轨道壳上显示，thumb 本体仍保持零颜色。
+2. 轨道：横向 `h-control w-full min-w-0` 厚轨（随根伸缩，封顶由根承担，见第 1 条）、纵向 `w-control h-64 shrink-0` 厚列；`rounded-sm` + `border-frame border-border` + `bg-track typo-secondary`（用户定 2026-12-10 方案 B：底色从 `bg-muted` 改读 `--track`；轨道上不铺次要背景，文字槽统一读画布次级墨 `typo-secondary`，配对门禁不纳入 `track`）+ `shadow-frame` + `overflow-hidden` 裁切填充（方形端头在圆角壳内收边，任意进度不出壳）；cell 轨已有 `shadow-frame` 承载壳层阴影，不另叠 `shadow-track`（避免两套阴影打架，见 `ui/schemes/elevation.md`「轨道车道」）；`touch-none select-none` 交由拖拽；焦点由 `focus-within:focus-ring` 在轨道壳上显示，thumb 本体仍保持零颜色。
 3. 填充：`primary` 弱色调 `bg-primary/15`（示例值，弱到文字可直接叠读；primary 深色档的透明派生，solid 方案，用户定 2026-12-05），方形端头不设圆角——填充末端边缘即进度扫掠线；位置与尺寸由骨架内联（运行期值）；禁用改 `bg-disabled`。
 4. 拇指：本体纯透明（见硬约束第 1 条）——无底色、无描边、无阴影、不挂 `focus-visible` 焦点环，`outline-none` 压掉浏览器默认聚焦描边（不得按无障碍车道恢复）；唯一可见形态为 `::after` 细竖条：横向 `after:h-5 after:w-[3px]` 竖条、纵向 `after:h-[3px] after:w-5` 横条（示例值），`after:rounded-pill` + `after:bg-primary`（solid 方案），禁用 `after:bg-disabled-foreground`，`after:content-['']` 锚定拇指中心；横向盒 `h-control × w-6` 全轨厚命中列、纵向盒 `w-control × h-6` 全轨宽命中带；拖拽反馈由常显值文本与填充末端承担；键盘焦点由轨道 `focus-within` 环表达；`cursor-grab` / 按下 `cursor-grabbing`。
 5. `hideIndicator` 布尔开关（用户定 2026-11-30）：细竖条默认恒显——它同时服务低视力用户定位填充末端；`hideIndicator` 显式隐藏时皮肤在 thumb 正常与禁用两串都拼 `after:hidden`，是硬约束第 1 条「唯一可见形态」的消费方退出通道——隐藏后位置判断退回值文本与填充末端色块，语义值仍由骨架 `aria-valuenow` 承担，读屏不受影响。prop 由皮肤解构消费、不透传骨架（与 `data-variant` 同车道），仅 `cell` 变体生效，`default` 变体拇指本体可见、无此概念。
-6. 标签：仅横向——轨道内部绝对定位 `start-0`；`px-3 py-1 text-xs text-muted-foreground` 裸排（无底景补丁），禁用改 `text-disabled-foreground`；保留 label 点击聚焦，`pointerdown` 由骨架阻止轨道映射；纵向骨架不渲染 label 节点。
-7. 值：轨道内部绝对定位——横向 `end-0`，纵向 `top-0 inset-x-0 text-center` 横排（不设竖排书写，数字不旋转）；`px-3 py-1 text-xs tabular-nums text-muted-foreground` 裸排（无底景补丁），禁用改 `text-disabled-foreground`；`aria-hidden` 不进无障碍树，`pointer-events-none`。
+6. 标签：仅横向——轨道内部绝对定位 `start-0`；`px-3 py-1 text-xs typo-secondary` 裸排（无底景补丁），禁用改 `text-disabled-foreground`；保留 label 点击聚焦，`pointerdown` 由骨架阻止轨道映射；纵向骨架不渲染 label 节点。
+7. 值：轨道内部绝对定位——横向 `end-0`，纵向 `top-0 inset-x-0 text-center` 横排（不设竖排书写，数字不旋转）；`px-3 py-1 text-xs tabular-nums typo-secondary` 裸排（无底景补丁），禁用改 `text-disabled-foreground`；`aria-hidden` 不进无障碍树，`pointer-events-none`。
 8. 增量气泡：本变体不启用——常显值文本与细竖条已承担位置与变化反馈，`hidden` 恒隐（骨架仍渲染空槽，槽位由各变体自定启用）。
 
 专属令牌：无。

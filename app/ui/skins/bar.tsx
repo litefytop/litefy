@@ -16,7 +16,15 @@ const labelClasses = "fill-foreground text-xs control-label";
 const barClasses = "transition-opacity duration-sm data-[dimmed=true]:opacity-35";
 
 const readoutClasses =
-  "mt-2 h-5 truncate text-xs leading-body control-label text-muted-foreground tabular-nums";
+  "mt-2 flex h-5 items-center gap-x-3 overflow-hidden text-xs leading-body control-label typo-secondary tabular-nums";
+
+const readoutCategoryClasses = "shrink-0 typo-secondary";
+
+const readoutItemClasses = "flex shrink-0 items-center gap-x-1.5";
+
+const readoutSwatchClasses = "size-2.5 shrink-0 rounded-sm";
+
+const readoutValueClasses = "tabular-nums";
 
 const legendClasses = {
   root: chartLegendClasses,
@@ -38,6 +46,10 @@ export function Bar({ className, classNames, ...props }: BarProps) {
             label: labelClasses,
             bar: barClasses,
             readout: readoutClasses,
+            readoutCategory: readoutCategoryClasses,
+            readoutItem: readoutItemClasses,
+            readoutSwatch: readoutSwatchClasses,
+            readoutValue: readoutValueClasses,
           },
           slots,
         ),

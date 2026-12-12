@@ -24,10 +24,22 @@ const sortGroupClasses = "flex items-center justify-end gap-x-1 border-b-hair bo
 
 const sequenceListClasses = "flex max-h-52 flex-col overflow-y-auto p-1";
 
-const sequenceRowClasses =
-  "flex h-7 w-full min-w-0 cursor-grab select-none items-center gap-x-1.5 rounded-sm px-2 text-sm text-foreground " +
-  "hover:bg-accent hover:text-accent-foreground active:cursor-grabbing " +
-  "[&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted-foreground";
+/* 拖拽行共用状态：拖动中整行点亮，插入位用内阴影画线（不挪版） */
+const dragRowStateClasses =
+  "data-[dragging]:bg-accent data-[dragging]:text-accent-foreground " +
+  "data-[drop=before]:shadow-[inset_0_2px_var(--color-primary)] " +
+  "data-[drop=after]:shadow-[inset_0_-2px_var(--color-primary)]";
+
+const dragHandleClasses =
+  "inline-flex size-6 shrink-0 cursor-grab touch-none items-center justify-center rounded-sm typo-secondary " +
+  "motion-frame hover:text-foreground active:cursor-grabbing focus-visible:focus-ring " +
+  "max-sm:size-11 [&_svg]:size-3.5 [&_svg]:shrink-0";
+
+const sequenceRowClasses = /* @__PURE__ */ cn(
+  "flex min-h-7 items-center gap-x-1.5 rounded-sm px-2 text-sm text-foreground",
+  "hover:bg-accent max-sm:min-h-11",
+  dragRowStateClasses,
+);
 
 const valueRowClasses = dataTableValueRowClasses;
 
@@ -35,7 +47,19 @@ const toolbarClasses = "flex items-center gap-2 pb-2 [&>[data-toolbar-extra]]:ms
 
 const columnsButtonClasses = buttonCompactVariants.outline;
 
-const columnsPanelClasses = /* @__PURE__ */ cn(popoverClasses.content, "w-44 p-1");
+const columnsPanelClasses = /* @__PURE__ */ cn(
+  popoverClasses.content,
+  "max-h-72 w-44 overflow-y-auto overscroll-contain p-1 max-sm:w-60",
+);
+
+const columnsRowClasses = /* @__PURE__ */ cn(
+  "flex min-h-7 items-center gap-x-0.5 rounded-sm pe-1 hover:bg-accent max-sm:min-h-11",
+  dragRowStateClasses,
+);
+
+const columnsRowLabelClasses =
+  "flex min-h-0 min-w-0 flex-1 cursor-pointer items-center gap-x-2 rounded-sm px-2 py-1 text-sm text-foreground " +
+  "motion-frame has-[:checked]:font-strong";
 
 /* 核心表只有排序与列显隐两套浮层；筛选面板是独立条目（skins/data-table-filter.tsx），
    这里不再引 date-picker / multi-combobox / checkbox 紧凑槽，按需闭包因此砍掉一截。 */
@@ -48,10 +72,13 @@ const dataTableClasses: TableClassNames = {
   sortGroup: sortGroupClasses,
   sequenceList: sequenceListClasses,
   sequenceRow: sequenceRowClasses,
+  dragHandle: dragHandleClasses,
   valueRow: valueRowClasses,
   toolbar: toolbarClasses,
   columnsButton: columnsButtonClasses,
   columnsPanel: columnsPanelClasses,
+  columnsRow: columnsRowClasses,
+  columnsRowLabel: columnsRowLabelClasses,
 };
 
 function dataTableSkinClassNames(classNames?: TableClassNames): TableClassNames {

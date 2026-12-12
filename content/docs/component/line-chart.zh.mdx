@@ -3,19 +3,11 @@ title: LineChart 折线图
 description: 自研 canvas 时序图引擎，共享 chart-kit 数学层 —— 自动画布渲染、自适应宽度、可交互图例与悬浮提示
 ---
 
-面向大数据量的 canvas 时序图。
-
 ## 安装
 
 <Installation name="line-chart" />
 
-LineChart 依赖 `chart-legend`、`useChartPalette` hook、`chart-kit`/`chart-paint`，`litefy add line-chart` 一并安装。
-
-观感来自方案自带的 `chart` 与 `chart-legend` CSS。
-
-`useChartPalette` 也可独立用于自定义可视化，调用 `useChartPalette({ mode: "fixed" | "mono" })` 返回 8 个颜色值。
-
-详见 [use-chart-palette](/zh/docs/utils/use-chart-palette)。
+额外依赖 `chart-legend`、`useChartPalette` 与 `chart-kit` / `chart-paint`，`add line-chart` 一并安装；观感来自方案的 `chart` CSS。
 
 ## 用法
 
@@ -64,7 +56,7 @@ LineChart 依赖 `chart-legend`、`useChartPalette` hook、`chart-kit`/`chart-pa
 | --- | --- | --- |
 | `label` | `string` | 系列名称，显示在图例与悬浮提示中 |
 | `type` | `"line" \| "area"` | 系列的绘制方式，默认 `"line"` |
-| `stroke` | `string` | 线条颜色，任意合法 CSS 颜色，默认按系列数取色——单系列为主题色，多系列为分类色板 |
+| `stroke` | `string` | 线条颜色，任意合法 CSS 颜色，默认按系列数取色——2 个系列以内为图表色同族阶梯（5 个一组，单系列即图表色落码后的色值），3 个系列起为分类色板 |
 | `width` | `number` | 线宽（像素），仅折线与面积生效，默认 1.5 |
 | `fill` | `string \| boolean` | 面积填充；true 时取线条色并加 18% 透明度，传字符串则为自定义填充色 |
 | `value` | `(v: number) => string` | 悬浮提示中的数值格式化函数 |
@@ -72,13 +64,7 @@ LineChart 依赖 `chart-legend`、`useChartPalette` hook、`chart-kit`/`chart-pa
 
 ## 指针交互
 
-画布上方工具栏提供四个图标按钮：
-
-- 放大 / 缩小：一次性点击，以当前视窗中心为锚收放跨度，缩小不超过全范围
-- 平移：持续状态切换，激活后拖拽画布改为左右平移视窗（钳制在数据范围内），关闭后恢复框选缩放
-- 还原：一键清除缩放视窗，回到全范围
-
-zoom 模式下拖拽框选缩放、双击（触屏双击 tap）还原——均为纯指针交互，没有键盘等价操作。
+工具栏四钮：放大 / 缩小以视窗中心收放，缩小不超过全范围；平移切换后拖拽画布改为平移（钳制在数据范围内），关闭恢复框选；还原清空视窗。zoom 下拖拽框选、双击（触屏 tap）还原，均为纯指针交互。
 
 ## 数据属性
 

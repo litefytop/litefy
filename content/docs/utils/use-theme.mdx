@@ -1,6 +1,6 @@
 ---
 title: use-theme
-description: A color-mode hook persisting light / dark / system to localStorage, provided by the default style scheme
+description: Color-mode hook persisting light / dark / system to localStorage, provided by the default style scheme
 ---
 
 ## Installation
@@ -9,16 +9,14 @@ description: A color-mode hook persisting light / dark / system to localStorage,
 
 ## Usage
 
-Global theme state: reads and writes localStorage and applies it, with support for following the system.
+Global color-mode state: reads and writes localStorage and applies it, with system-follow support.
 
 ```tsx
 import { useTheme } from "@/ui";
 
-function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme();
+const { theme, toggleTheme } = useTheme();
 
-  return <button onClick={toggleTheme}>{theme === "dark" ? "Light" : "Dark"}</button>;
-}
+<button onClick={toggleTheme}>{theme === "dark" ? "Light" : "Dark"}</button>;
 ```
 
 ## API Reference
@@ -27,12 +25,10 @@ function ThemeToggle() {
 
 #### Returns
 
-| Member        | Type                                | Description                                                                             |
-| ------------- | ----------------------------------- | ---------------------------------------------------------------------------------------- |
-| `theme`       | `'light' \| 'dark' \| 'system'`     | The current color mode                                                                    |
-| `setTheme`    | `(mode: ThemeMode) => void`         | Sets the color mode, persists and applies it                                              |
-| `toggleTheme` | `() => void`                        | Switches between light and dark (when `system`, resolves the system's actual mode first)   |
+| Member | Type | Description |
+| :--- | :--- | :--- |
+| `theme` | `'light' \| 'dark' \| 'system'` | Current color mode |
+| `setTheme` | `(mode: ThemeMode) => void` | Sets, persists and applies the mode |
+| `toggleTheme` | `() => void` | Flips light / dark (resolves the system mode first when `system`) |
 
-All state lives outside React, so multiple components calling `useTheme` share the same store and re-render together; it persists under the `theme-storage` localStorage key.
-
-When `theme` is `"system"`, the stored value is kept and the applied mode follows `prefers-color-scheme` changes live.
+State lives outside React, so callers share one store, persisted under `theme-storage`; `"system"` follows `prefers-color-scheme` live.

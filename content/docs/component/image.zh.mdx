@@ -9,7 +9,7 @@ description: 支持加载状态、加载占位与错误处理的图片组件
 
 ## 用法
 
-预加载图片并管理加载状态：默认自带骨架屏，可选低清图渐进加载，可选大图点击放大，加载完成直接显示；根容器需显式尺寸。
+预加载并管理加载状态：默认骨架屏，可选低清渐进与大图放大；根容器需显式尺寸。
 
 <ComponentPreview 
   name="image-basic"
@@ -44,7 +44,7 @@ description: 支持加载状态、加载占位与错误处理的图片组件
 
 #### ImageRoot
 
-外层容器；如何裁切与定位完全取决于它的 `className`——复合组件从 `classNames.root` 供给它，方案皮肤把同一批字符串导出为 `imagePartClasses`。
+外层容器：裁切与定位由 `className` 决定（复合组件供 `classNames.root`，方案皮肤导出为 `imagePartClasses`）。
 
 | 属性        | 类型                          | 描述            |
 | ----------- | ----------------------------- | ---------------------- |
@@ -53,9 +53,7 @@ description: 支持加载状态、加载占位与错误处理的图片组件
 
 #### ImageView
 
-主图元素；骨架强制 `loading="lazy"` 与 `decoding="async"`。
-
-尺寸与填充方式由 `className` 决定（复合组件供给 `classNames.view`）。
+主图元素：骨架强制 `loading="lazy"` 与 `decoding="async"`，尺寸与填充由 `className` 决定。
 
 | 属性        | 类型                          | 描述            |
 | ----------- | ----------------------------- | ---------------------- |
@@ -64,9 +62,7 @@ description: 支持加载状态、加载占位与错误处理的图片组件
 
 #### ImagePreview
 
-低清预览图元素（`previewSrc` 非空时渲染）；固定 `alt=""`、`aria-hidden`、`loading="lazy"` 与 `decoding="async"`，不可聚焦、对辅助技术隐藏。
-
-尺寸与填充方式由 `className` 决定（复合组件供给 `classNames.preview`）。
+低清预览图元素（`previewSrc` 非空时渲染）：固定 `alt=""`、`aria-hidden`、`loading="lazy"`，对辅助技术隐藏。
 
 | 属性        | 类型                          | 描述            |
 | ----------- | ----------------------------- | ---------------------- |
@@ -82,6 +78,6 @@ description: 支持加载状态、加载占位与错误处理的图片组件
 
 ## 数据属性
 
-骨架不在本组件上发射任何 `data-*`。加载状态不体现为属性，而由复合组件挂载哪个子节点决定：加载中挂 `previewSrc` 预览图（无则骨架屏），失败挂 `fallback`，成功挂 `img`——等待期元素在成功后即被替换卸载，无跨周期残留。
+骨架不发射 `data-*`：加载状态由挂载哪个子节点表达——加载中挂 `previewSrc`（无则骨架屏），失败挂 `fallback`，成功挂 `img`。
 
-加载成功后才可点击放大：根节点发射 `data-zoom="true"`（皮肤据此给 `cursor-zoom-in`），查看层 `dialog` 带 `data-zoom-viewer="true"`。
+加载成功后可放大：根节点带 `data-zoom="true"`，查看层 `dialog` 带 `data-zoom-viewer="true"`。

@@ -1,6 +1,6 @@
 ---
 title: Pagination
-description: "A controlled page navigator — it switches forms automatically by available width: a page input plus navigation buttons form the baseline tier, replaced by a page-number list only when wide enough; the summary is never clipped. A pure view component; state belongs to usePagination."
+description: Controlled page navigation that switches form by available width — a page input plus paging buttons is the baseline, the page list only when wide enough, and the summary is never clipped. A pure view, state lives in usePagination.
 ---
 
 ## Installation
@@ -9,7 +9,7 @@ description: "A controlled page navigator — it switches forms automatically by
 
 ## Usage
 
-A fully controlled view component, paired with `usePagination`.
+A fully controlled view component, used with `usePagination`.
 
 <ComponentPreview name="pagination-basic" />
 
@@ -17,77 +17,67 @@ A fully controlled view component, paired with `usePagination`.
 
 ### High-level Components
 
-Ready-to-use composite components.
-
 #### Pagination
 
-| Prop           | Type                                                      | Description                                                                                                                                   |
-| -------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `page`         | `number`                                                  | Current page (1-based). **Required**                                                                                                          |
-| `totalPages`   | `number`                                                  | Total number of pages. **Required**                                                                                                           |
-| `onPageChange` | `(page: number) => void`                                  | Fired when any button is clicked                                                                                                              |
-| `onPageSizeChange` | `(size: number) => void`                              | Fired when the page size changes; resetting the page and data is the consumer's call                                                          |
-| `pageSize`         | `number`                                              | Current page size, used together with `pageSizeOptions`                                                                                       |
-| `pageSizeOptions`  | `number[]`                                            | Page-size candidates (an AG-Grid-style selector); rendered only when non-empty, placed at the far left of the controls cluster                |
-| `siblingCount` | `number`                                                  | Number of page numbers shown on each side of the current page; the rest collapse into ellipsis, defaults to `1`                                 |
-| `statusBar`    | `React.ReactNode`                                         | Status bar slot (AG-Grid-style): rendered as its own row above the controls cluster; table-level stats such as total rows / selected counts are assembled by the consumer, and the row container carries `role="status"`; unrendered when omitted |
-| `summary`      | `React.ReactNode`                                         | Pagination summary text slot; omit it to leave this row unrendered                                                                            |
-| `className`    | `string`                                                  | Custom class name, applied to the root `nav`                                                                                                 |
-| `classNames`   | `{ statusBar?, pageSize?, controls?, nav?, boundary?, pages?, page?, ellipsis?, summary?, pageInput?, pageTotal? }` | Custom class name per part: `statusBar` styles the status bar row, `pageSize` the page-size selector, `nav` applies to previous / next, `boundary` to first / last, `pageInput` to the page input and `pageTotal` to the total page count; `nav` and `boundary` receive `({ disabled }) => string`, which is `true` at the first/last boundaries, while the remaining slots take fixed class names |
-| `styles`       | The same eleven keys as `classNames`                      | Custom inline styles for the same parts                                                                                                       |
+| Prop | Type | Description |
+| -------------- | --------------------------------------------------------- | --------------------------------------- |
+| `page` | `number` | Current page (1-based) — **required** |
+| `totalPages` | `number` | Total pages — **required** |
+| `onPageChange` | `(page: number) => void` | Fires on any button click |
+| `onPageSizeChange` | `(size: number) => void` | Fires on page-size change; resetting page and data is the consumer's call |
+| `pageSize` | `number` | Current page size, used with `pageSizeOptions` |
+| `pageSizeOptions` | `number[]` | Page-size candidates (AG Grid style selector); rendered when non-empty, leftmost in the cluster |
+| `siblingCount` | `number` | Page numbers shown each side of the current page, the rest collapsing to an ellipsis, defaults to `1` |
+| `statusBar` | `React.ReactNode` | Status bar slot (AG Grid style): its own row above the cluster, with table-level stats (total rows, selected) composed by the consumer and the row `role="status"`; omitted renders nothing |
+| `summary` | `React.ReactNode` | Summary text slot; omitted renders nothing |
+| `className` | `string` | Class on the root `nav` |
+| `classNames` | `{ statusBar?, pageSize?, controls?, nav?, boundary?, pages?, page?, ellipsis?, summary?, pageInput?, pageTotal? }` | Per-part classes: `statusBar` the status row, `pageSize` the size selector, `nav` previous / next, `boundary` first / last, `pageInput` the jump input, `pageTotal` the page count; `nav` and `boundary` receive `({ disabled }) => string`, `true` at the ends, the rest are fixed classes |
+| `styles` | the same eleven keys | Inline styles for the same parts |
 
-The form switches between two variants based on the pagination bar's own available width, decided by a container query with no form prop; whether it stays on one line or wraps to two depends on actual flex-wrap fit, not the variant width:
+The form switches in two tiers by the bar's own available width via container queries — there is no form prop; one row or two is decided by real flex wrapping, not the tier:
 
-| Available width | Content shown |
+| Available width | What appears |
 | ------------- | --------------------------------------------------------------------- |
-| `< 48rem`     | First, previous, page input, total page count, next, last |
-| `≥ 48rem`     | Previous, page numbers (with ellipsis), next; first and last are covered by the page list's endpoints, while the page input and total page count leave |
+| `< 48rem` | First, previous, page input, page total, next, last |
+| `≥ 48rem` | Previous, page numbers (with ellipsis), next; first / last are carried by the list ends, the input and total drop out |
 
-- Width is based on the pagination bar's container, not the viewport: place it in a 40rem card and it selects that variant.
-- The `statusBar` is its own row (`w-full`, AG-Grid-style footer): status bar → summary → controls stack top to bottom; table-level stats such as selected counts go here instead of squeezing into the summary. Content changes are announced via `role="status"`.
-- The pagination bar is a left-aligned compact bar (serving table footers, user-decided 2026-12-10): the summary sits next to the controls cluster instead of spreading across the host row; the control squares use the 28px compact tier (achieved by locally overriding the `--height-control` token on the root — the same law as the data-table filter panel, not a size ladder).
-- When `pageSizeOptions` is non-empty, a page-size `<select>` appears at the far left of the controls cluster (always visible, never hidden by the container query); its width is left to the content and the native arrow (`w-auto`), visually matching the page input; changing it only calls `onPageSizeChange` — page jumps and data resets are the consumer's call; the range summary (e.g. "1 to 25 of 500") goes through `summary`.
-- When the summary and controls cannot fit on one line, the summary moves as a whole block to the first line and the controls occupy the second; a summary longer than its container wraps so it can be read in full. Neither path clips text, so neither uses `title` — `title` is unavailable to touch and keyboard channels and cannot be a fallback for clipped text.
-- When the container is narrower than the controls, the navigation buttons wrap inside the cluster; the 28px compact hit areas do not shrink, and nothing overflows horizontally.
-- Controls in the hidden variant are absent from the focus order and accessibility tree, so only one set of controls is interactive at a time.
-- Each +1 to `siblingCount` widens the page-number list by two page slots plus spacing: the `48rem` tier only guarantees that `siblingCount = 1` shares a line with the summary; using `2` on the same line needs a wider container, otherwise the summary takes the second wrapping path.
-- The documentation site's content column measures 590px and always selects the page-input variant; to see page numbers, place the pagination bar in a container at least 48rem wide (such as a full-width table).
+- Width is measured on the bar's container, not the viewport.
+- The page tier uses `grow justify-between`: first hugs the list start, last the list end, numbers and ellipsis spread between.
+- `statusBar` is its own row (announced via `role="status"`); when the summary does not fit, it moves whole to the first row — neither is ever clipped.
+- A non-empty `pageSizeOptions` adds a native `<select>` at the far left; switching only fires `onPageSizeChange`.
+- Cells are 28px compact, and paging buttons wrap instead of overflowing in narrow containers.
 
 ### Composable Components
 
 | Part | Element | Emitted attributes | Description |
 |------|------|--------|------|
 | `PaginationRoot` | `<nav>` | `aria-label="pagination"` | Row container |
-| `PaginationFirst` | `Button` | `aria-label="First page"` | Jump to the first page (`ChevronsLeft`) |
-| `PaginationPrev` | `Button` | `aria-label="Previous page"` | Previous page (`ChevronLeft`) |
-| `PaginationPages` | `<div>` | - | Page-number buttons + ellipsis |
-| `PaginationNext` | `Button` | `aria-label="Next page"` | Next page (`ChevronRight`) |
-| `PaginationLast` | `Button` | `aria-label="Last page"` | Jump to the last page (`ChevronsRight`) |
-| `PaginationEllipsis` | `<span>` | - | Collapsed pages marker (`MoreHorizontal`) |
+| `PaginationFirst` | `Button` | `aria-label="First page"` | Jump to first (`ChevronsLeft`) |
+| `PaginationPrev` | `Button` | `aria-label="Previous page"` | Previous (`ChevronLeft`) |
+| `PaginationPages` | `<div>` | - | Page buttons + ellipsis |
+| `PaginationNext` | `Button` | `aria-label="Next page"` | Next (`ChevronRight`) |
+| `PaginationLast` | `Button` | `aria-label="Last page"` | Jump to last (`ChevronsRight`) |
+| `PaginationEllipsis` | `<span>` | - | Collapsed-pages marker (`MoreHorizontal`) |
 | `PaginationSummary` | `<span>` | - | Summary text slot |
 
-The total page count (`/ 12`) is a `<span>` rendered internally by the composite through the `classNames.pageTotal` slot, not `PaginationSummary`.
+Page total and jump input go through `classNames.pageTotal` / `pageInput`, and the current page carries `aria-current="page"`.
 
-The page input likewise uses `classNames.pageInput`.
-
-The current page number carries `aria-current="page"`.
-
-Navigation buttons at the first/last boundaries are natively `disabled`, use `text-disabled-foreground` and `cursor-not-allowed`, and no longer respond to clicks or enter the tab order.
+Boundary buttons are natively `disabled`: no clicks, out of the tab order.
 
 ## Keyboard Interactions
 
-The skeleton attaches no key handlers except on the page input. Every button is a native `<button type="button">`; key behavior belongs to HTML itself.
+No key handlers except on the jump input; every button is a native `<button type="button">` and behaves as HTML does.
 
 | Key | Description |
 | --- | --- |
-| `Tab` | Reaches visible controls in DOM order: first, previous, page-number buttons (`≥ 48rem`) or the page input (`< 48rem`), next, last. Pages collapsed into ellipsis, controls hidden by the active variant, and buttons at the first/last boundaries are not in the tab order |
-| `Enter` / `Space` | Natively activates the focused button; every button fires `onPageChange` once |
-| `Enter` | Submits the page in the page input; out-of-range or non-numeric input falls back to the current page, and blur also submits |
+| `Tab` | Reaches visible controls in DOM order: first, previous, page buttons (`≥ 48rem`) or the jump input (`< 48rem`), next, last. Collapsed pages, controls hidden in the current tier and boundary buttons at the ends stay out |
+| `Enter` / `Space` | Natively activates the focused button, each firing one `onPageChange` |
+| `Enter` | Submits the page in the jump input; out-of-range or non-numeric falls back to the current page, and blur submits too |
 
 ## Data Attributes
 
 | Attribute | Description |
 | --- | --- |
-| `[data-pure-icon]` | On the first, previous, next and last buttons — their content is a single icon without text (from [Button](/en/docs/component/button)) |
+| `[data-pure-icon]` | On the first, previous, next and last buttons — their children are a single icon with no text (from [Button](/en/docs/component/button)) |
 
-The `nav`, `boundary`, pages container, ellipsis, page input and pagination text carry no `data-*`; the current page is marked by `aria-current="page"`, not by a data attribute.
+`nav`, `boundary`, the page container, ellipsis, jump input and summary carry no `data-*`; the current page is marked by `aria-current="page"`, not a data attribute.

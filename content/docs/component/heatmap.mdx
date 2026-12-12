@@ -1,0 +1,42 @@
+---
+title: Heatmap
+description: Zero-dependency SVG heatmap with row and column categories, a same-family ramp and per-cell hover readout
+---
+
+An intensity heatmap across row and column categories.
+
+## Installation
+
+<Installation name="heatmap" />
+
+## Usage
+
+<ComponentPreview
+  name="heatmap-basic"
+/>
+
+## API Reference
+
+### Heatmap
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `rows` | `string[]` | Row labels, top to bottom |
+| `columns` | `string[]` | Column labels, left to right |
+| `values` | `number[][]` | Row-major value matrix, `values[row][column]` |
+| `min` / `max` | `number` | Bounds of the ramp mapping; when omitted the extremes of all finite values are used |
+| `levels` | `number` | Steps in the same-family ramp, default 6 (never fewer than 2) |
+| `valueFormatter` | `(value: number) => string` | Number formatting for the readout, default `toLocaleString` |
+| `ariaLabel` | `string` | Accessible name for the chart; when omitted the SVG is marked `role="presentation"` |
+| `className` | `string` | Extra class names on the root element; default `w-full min-w-0` |
+| `classNames` | `HeatmapClassNames` | Slot overrides: `root` / `svg` / `cell` / `rowLabel` / `columnLabel` / `readout` |
+| `styles` | `HeatmapStyles` | Inline styles matching `classNames` |
+
+## Data Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `[data-value]` | On a cell — that cell's raw value |
+| `[data-hovered]` | On the currently hovered cell |
+
+Cells have no keyboard path; the readout follows pointer hover only.

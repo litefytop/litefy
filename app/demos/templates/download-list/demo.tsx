@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Disclosure, List, chipClasses } from "@/ui/skins";
+import { Button, Disclosure, List } from "@/ui/skins";
 import { Copy, FileText, Package } from "@/components/icons";
 
 interface Download {
@@ -86,9 +86,9 @@ function renderName(row: Download) {
   return (
     <span className="inline-flex min-w-0 items-center gap-2">
       {row.sha256 ? (
-        <Package className="size-4 shrink-0 text-muted-foreground" />
+        <Package className="size-4 shrink-0 typo-secondary" />
       ) : (
-        <FileText className="size-4 shrink-0 text-muted-foreground" />
+        <FileText className="size-4 shrink-0 typo-secondary" />
       )}
       <a href={row.url} className="min-w-0 truncate font-strong text-primary">
         {row.name}
@@ -102,7 +102,7 @@ function renderChecksum(row: Download) {
   if (!hash) return null;
   return (
     <span className="inline-flex min-w-0 items-center gap-1">
-      <span className="min-w-0 max-w-[250px] truncate font-mono text-xs text-muted-foreground">
+      <span className="min-w-0 max-w-[250px] truncate font-mono text-xs typo-secondary">
         sha256:{hash}
       </span>
       <Button
@@ -118,7 +118,7 @@ function renderChecksum(row: Download) {
 
 function renderSize(row: Download) {
   if (!row.size) return null;
-  return <span className="shrink-0 text-muted-foreground">{row.size}</span>;
+  return <span className="shrink-0 typo-secondary">{row.size}</span>;
 }
 
 export default function Demo() {
@@ -190,7 +190,7 @@ export default function Demo() {
                   {
                     key: "updated",
                     header: "",
-                    className: "shrink-0 text-muted-foreground",
+                    className: "shrink-0 typo-secondary",
                   },
                 ]}
               />
@@ -200,7 +200,7 @@ export default function Demo() {
               {REACTIONS.map((reaction) => (
                 <span
                   key={reaction.emoji}
-                  className={chipClasses}
+                  className="chip bg-background text-foreground"
                   title={`${reaction.count} ${reaction.label} reactions`}
                 >
                   <span aria-hidden>{reaction.emoji}</span>

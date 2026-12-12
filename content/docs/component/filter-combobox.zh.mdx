@@ -9,19 +9,17 @@ description: 收合式组合筛选器——trigger 只显示条件数，点开�
 
 ## 用法
 
-收起时只有一个紧凑 trigger 按钮（h-7 outline，与列选择器同款同高）：没有条件时显示占位文案，已有条件时显示「N 个条件」；点开面板才看到明细并编辑，不再受行内宽度限制。
+收起时只显示条件数，点开面板后在同一条 token 输入流里输入列名、选操作符、填值。
 
 <ComponentPreview name="filter-combobox-basic" />
 
-运行时切换语言只需替换 `texts` 对象——组件不内置 i18n 运行时与语言包：
+运行时切换语言只替换 `texts` 对象，组件不内置 i18n 运行时。
 
 <ComponentPreview name="filter-combobox-i18n" />
 
 ### 禁用
 
-`disabled` 原生禁用 trigger 与所有操作按钮，根元素标记 `aria-disabled`，面板不再打开，规则编辑、候选列表和输入处理均停止。
-
-禁用外观使用 `bg-disabled`、`text-disabled-foreground` 与 `cursor-not-allowed`。
+`disabled` 原生禁用 trigger 与所有操作按钮，根元素标记 `aria-disabled`，面板不打开、规则编辑停止。
 
 <ComponentPreview name="filter-combobox-disabled" />
 
@@ -74,7 +72,7 @@ description: 收合式组合筛选器——trigger 只显示条件数，点开�
 
 ### FilterComboboxTexts
 
-全部用户可见文案集中在 `texts`，每项可选、有英文默认值；运行时切换语言就是换一个 `texts` 对象——字典放在宿主侧，组件体积零增量。
+全部文案集中在 `texts`，每项可选、有英文默认值，字典放在宿主侧。
 
 | 字段 | 默认值 | 描述 |
 | --- | --- | --- |

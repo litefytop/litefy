@@ -19,5 +19,5 @@ const fetchAsyncOptions: ComboboxFetcher = async ({ page, size, keyword }) => {
 };
 
 export default function Demo() {
-  return <Combobox fetcher={fetchAsyncOptions} placeholder="Search items" />;
+  return <Combobox fetcher={fetchAsyncOptions} label="Item" />;
 }

@@ -16,5 +16,5 @@ const countries = [
 ];
 
 export default function Demo() {
-  return <Combobox options={countries} placeholder="Select a country" />;
+  return <Combobox options={countries} label="Country" />;
 }

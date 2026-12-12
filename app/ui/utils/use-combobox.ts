@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import { useListBoxNavigation } from "../components/listbox";
 export interface UseComboboxOptions<T> {
     open: boolean;
     items: T[];
@@ -12,42 +13,23 @@ export interface UseComboboxReturn {
     handleKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => void;
     reset: () => void;
 }
+/* 输入框驱动的列表导航（用户定 2026-12-12：全库一套内核）：
+   ↑↓ / Enter 全交给 useListBoxNavigation，本层只做输入框特有的取舍——
+   面板未开或列表为空不处理，空格放行给输入法。 */
 export function useCombobox<T>({ open, items, isItemDisabled, onSelect, }: UseComboboxOptions<T>): UseComboboxReturn {
-    const [highlightIndex, setHighlightIndex] = React.useState<number | null>(null);
-    const move = (delta: 1 | -1) => {
-        const enabled = items
-            .map((item, index) => ({ item, index }))
-            .filter(({ item }) => !isItemDisabled?.(item));
-        if (enabled.length === 0)
-            return;
-        if (highlightIndex === null) {
-            setHighlightIndex(enabled[0].index);
-            return;
-        }
-        const pos = enabled.findIndex((entry) => entry.index === highlightIndex);
-        const next = delta === 1
-            ? (enabled[pos + 1] ?? enabled[0])
-            : (enabled[pos - 1] ?? enabled.at(-1));
-        setHighlightIndex(next.index);
-    };
+    const navigation = useListBoxNavigation<T>({
+        items,
+        isItemDisabled: isItemDisabled === undefined ? undefined : (item) => isItemDisabled(item),
+        onSelect: (item, index) => onSelect?.(item, index),
+    });
+    const { setHighlightIndex } = navigation;
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
         if (!open || items.length === 0)
             return;
-        if (e.key === "ArrowDown") {
-            e.preventDefault();
-            move(1);
-        }
-        else if (e.key === "ArrowUp") {
-            e.preventDefault();
-            move(-1);
-        }
-        else if (e.key === "Enter" && highlightIndex !== null) {
-            e.preventDefault();
-            const item = items[highlightIndex];
-            if (!isItemDisabled?.(item))
-                onSelect?.(item, highlightIndex);
-        }
+        if (e.key === " ")
+            return;
+        navigation.handleKeyDown(e);
     };
-    const reset = React.useCallback(() => setHighlightIndex(null), []);
-    return { highlightIndex, setHighlightIndex, handleKeyDown, reset };
+    const reset = React.useCallback(() => setHighlightIndex(null), [setHighlightIndex]);
+    return { highlightIndex: navigation.highlightIndex, setHighlightIndex, handleKeyDown, reset };
 }

@@ -1,6 +1,6 @@
 ---
 title: Combobox
-description: An input with a filterable dropdown list — local options filtered client-side, or async remote search (debounced requests + scroll to load more)
+description: Input with a filterable dropdown — local options filtered client-side, or async remote search with debounced requests and load-more
 ---
 
 ## Installation
@@ -9,93 +9,88 @@ description: An input with a filterable dropdown list — local options filtered
 
 ## Usage
 
-Typing filters the local options; matching ignores case and spaces, and focus stays in the input.
+Typing filters local options (case- and space-insensitive) and focus stays in the input; `label` carries the empty-state copy — no placeholder passes through.
 
-<ComponentPreview
-  name="combobox-basic"
-/>
+<ComponentPreview name="combobox-basic" />
 
 ### Async search
 
-Pass `fetcher` instead of `options` for large datasets or remote APIs; when both are provided, `fetcher` wins.
+For large or remote data, pass `fetcher` instead of `options`; when both are given `fetcher` wins.
 
-<ComponentPreview
-  name="combobox-async"
-/>
+<ComponentPreview name="combobox-async" />
 
 ### Disabled
 
-`disabled` natively disables the input and marks the root with `aria-disabled`; opening, typing and selection handling stop.
+`disabled` natively disables the input, marks the root `aria-disabled` and stops opening, typing and selection.
 
-The disabled appearance uses `bg-disabled`, `text-disabled-foreground` and `cursor-not-allowed`.
-
-<ComponentPreview
-  name="combobox-disabled"
-/>
+<ComponentPreview name="combobox-disabled" />
 
 ## API Reference
 
 ### Combobox
 
-| Prop             | Type                                                                                          | Description                                                                                                                                                                                     |
-| :--------------- | :-------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `options`        | `string[]`                                                                                    | Local options, filtered client-side                                                                                                                                                             |
-| `fetcher`        | `({ page, size, keyword }) => Promise<{ list: string[]; total: number }>`                     | Remote request function for async mode                                                                                                                                                          |
-| `defaultValue`   | `string`                                                                                      | Initial input text (uncontrolled), defaults to `""`                                                                                                                                             |
-| `value`          | `string`                                                                                      | Controlled input text                                                                                                                                                                           |
-| `onValueChange`  | `(value: string) => void`                                                                     | Fires on typing and on selection                                                                                                                                                                |
-| `onCommit` | `(value: string) => void` | Fired when the highlighted option is committed, with that option's value |
-| `invalid`        | `boolean`                                                                                     | Invalid state of the input, defaults to `false`                                                                                                                                                 |
-| `disabled`       | `boolean`                                                                                     | Disables the group: the input is natively disabled, the root is marked `aria-disabled`, and the candidate panel cannot open; defaults to `false`                                                |
-| `empty`          | `React.ReactNode`                                                                             | Node for the list's empty state, defaults to `"No data"` / `"Loading..."`                                                                                                                       |
-| `pageSize`       | `number`                                                                                      | Page size for async pagination, defaults to `20`                                                                                                                                                |
-| `debounceMs`     | `number`                                                                                      | Debounce delay for async search, defaults to `300`                                                                                                                                              |
-| `leading`        | `React.ReactNode`                                                                             | Leading node inside the field group, defaults to a search icon; pass `null` to remove                                                                                                           |
-| `trailing` | `React.ReactNode` | Trailing node inside the field, such as a clear button or status icon; empty by default |
-| `className`      | `string`                                                                                      | Custom class name on the field root container; defaults to `w-full min-w-0 max-w-[20rem]` (maximum width 20rem)                                                                                 |
-| `style`          | `React.CSSProperties`                                                                         | Inline styles on the field root container                                                                                                                                                       |
-| `classNames`     | `{ panel?; item?; input?; leading?; trailing?; list?: ListClassNames }`                       | `input` controls the inner input, `panel` the candidate panel, and `list` the internal list and its slots                                                                                        |
-| `styles`         | `{ panel?: React.CSSProperties; item?: React.CSSProperties; leading?: React.CSSProperties }`  | Inline styles for the panel, list items, and leading slot; there are no root or input style slots. The panel defaults to a maximum width of 20rem and is constrained by the viewport width minus 1rem |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `options` | `string[]` | Local options, filtered client-side |
+| `fetcher` | `({ page, size, keyword }) => Promise<{ list: string[]; total: number }>` | Remote request function for async mode |
+| `defaultValue` | `string` | Initial input text (uncontrolled), defaults to `""` |
+| `value` | `string` | Controlled input text |
+| `onValueChange` | `(value: string) => void` | Fires on typing and selection |
+| `onCommit` | `(value: string) => void` | Fires when a highlighted option is committed, carrying its value |
+| `invalid` | `boolean` | Invalid field state, defaults to `false` |
+| `disabled` | `boolean` | Group disable: input natively disabled, root marked `aria-disabled`, panel cannot open, defaults to `false` |
+| `empty` | `React.ReactNode` | Empty-state node, defaults to `"No data"` / `"Loading..."` |
+| `pageSize` | `number` | Async page size, defaults to `20` |
+| `debounceMs` | `number` | Async search debounce, defaults to `300` |
+| `leading` | `React.ReactNode` | Prefix node inside the field, unrendered by default; with a prefix the floating label stays floated, so empty-state copy belongs to `label` |
+| `label` | `React.ReactNode` | Floating label; with no value and no focus it sits on the value line as the empty-state copy — no placeholder |
+| `trailing` | `React.ReactNode` | Field trailing node, such as a clear button or status icon; none by default |
+| `className` | `string` | Field root class; defaults to `w-full min-w-0 max-w-[20rem]` |
+| `style` | `React.CSSProperties` | Field root inline style |
+| `classNames` | `{ panel?; item?; input?; leading?; trailing?; label?; list?: ListClassNames }` | `input` for the inner input, `panel` for the candidate panel, `list` for the inner list and its slots |
+| `styles` | `{ panel?: React.CSSProperties; item?: React.CSSProperties; leading?: React.CSSProperties }` | Panel, item and prefix styles; no root or input slot. The panel defaults to 20rem max, capped at viewport width minus 1rem |
 
-### Atomic Components
+### Composable Components
 
 #### Picker
 
-The foundation of Combobox: a generic input + popover container for assembling custom picker scenarios (the CLI installs it along with `litefy add combobox`).
+The base under Combobox: a generic input + popover container for custom pickers (installed alongside `litefy add combobox`).
 
-| Prop                     | Type                                | Description                                                                                    |
-| :----------------------- | :---------------------------------- | :--------------------------------------------------------------------------------------------- |
-| `value` / `defaultValue` | `string`                            | Input value (controlled / uncontrolled), defaults to `""`                                      |
-| `onValueChange`          | `(value: string) => void`           | Fires when the input value changes                                                             |
-| `open` / `defaultOpen`   | `boolean`                           | Panel open state (controlled / uncontrolled), defaults to `false`                              |
-| `onOpenChange`           | `(open: boolean) => void`           | Fires when the panel opens or closes (click, outside click, Escape)                            |
-| `leading` | `React.ReactNode` | Leading node of the input |
-| `trailing`               | `React.ReactNode`                   | Trailing icon of the input                                                                     |
-| `matchPanelWidth` | `boolean` | Makes the panel as wide as the input, defaults to `true` |
-| `disabled`               | `boolean`                           | Natively disables the input and closes the panel, defaults to `false`                          |
-| `children`               | `React.ReactNode`                   | Popover panel content                                                                          |
-| `panelRef`               | `React.Ref<HTMLDivElement>`         | Receives the panel element; use together with [usePanelFocus](/en/docs/utils/use-panel-focus)  |
-| `className` / `style`    | -                                   | Applied to the root container                                                                  |
-| `classNames` / `styles`  | `{ input? / trailing? / popover? }` | Per-part overrides                                                                             |
-| `...props`               | `React.ComponentProps<"input">`     | Remaining native input props                                                                   |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `value` / `defaultValue` | `string` | Input value (controlled / uncontrolled), defaults to `""` |
+| `onValueChange` | `(value: string) => void` | Fires when the input value changes |
+| `open` / `defaultOpen` | `boolean` | Panel open state (controlled / uncontrolled), defaults to `false` |
+| `onOpenChange` | `(open: boolean) => void` | Fires on open change (click, outside click, Escape) |
+| `leading` | `React.ReactNode` | Input prefix node (keeps the floating label floated) |
+| `label` | `React.ReactNode` | Floating label drawn by the field shell; it owns the empty-state copy — no placeholder |
+| `trailing` | `React.ReactNode` | Input trailing icon |
+| `matchPanelWidth` | `boolean` | Panel matches the input width, defaults to `true` |
+| `disabled` | `boolean` | Natively disables the input and closes the panel, defaults to `false` |
+| `children` | `React.ReactNode` | Panel content |
+| `panelRef` | `React.Ref<HTMLDivElement>` | Receives the panel element, for [usePanelFocus](/en/docs/utils/use-panel-focus) |
+| `className` / `style` | - | Applied to the root container |
+| `classNames` / `styles` | `{ input? / trailing? / label? / popover? }` | Per-part overrides |
+| `...props` | `React.ComponentProps<"input">` | Remaining native input props |
 
-Panel keyboard behavior is wired up with hooks: use [useCombobox](/en/docs/utils/use-combobox) for highlight lists (the input keeps focus while the panel is open).
-
-Use [usePanelFocus](/en/docs/utils/use-panel-focus) with `panelRef` for panels made of focusable controls; when the panel closes and focus is about to be lost, it is handed back to the input automatically.
+Panel keyboard wiring goes through hooks: [useCombobox](/en/docs/utils/use-combobox) for a highlighted list, [usePanelFocus](/en/docs/utils/use-panel-focus) with `panelRef` for real focusable controls (focus returns to the input on close).
 
 ## Keyboard Interactions
 
 | Key | Description |
 | --- | --- |
-| `ArrowDown` / `ArrowUp` | Moves the highlight while the panel is open; when the panel is closed, `ArrowDown` opens it |
-| `Enter` | Commits the currently highlighted option |
+| `ArrowDown` / `ArrowUp` | Moves the highlight while open; `ArrowDown` opens the panel while closed |
+| `Enter` | Commits the highlighted option |
 | `Escape` | Closes the panel |
 
-During IME composition, `onValueChange` and the remote search are suspended and only fire after the composition ends.
+Moving the pointer onto a row moves the highlight there — hover and keyboard share one highlight, one row lit at a time.
+
+During IME composition, `onValueChange` and remote search are suspended until composition ends.
 
 ## Data Attributes
 
 | Attribute | Description |
 | --- | --- |
-| `[data-open]` | On the root element — present while the panel is open (from the underlying Picker) |
-| `[data-disabled]` | On the root element — present when the entire combobox is disabled |
+| `[data-open]` | On the root — present while the panel is open (from the underlying Picker) |
+| `[data-disabled]` | On the root — present while the whole combobox is disabled |
+| `[data-highlighted]` | On the highlighted row — pointer hover and keyboard write the same highlight |

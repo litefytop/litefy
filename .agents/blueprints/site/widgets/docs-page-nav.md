@@ -1,7 +1,7 @@
 # 文档页底部跳转块（app/components/docs-page-nav.tsx）
 
 - 层：界面域·交互件——文档正文列末尾的上一页 / 下一页跳转块。壳与滚动模型归 `site/shell/navigation.md`，正文归 `content/guide.md`，示例墙页归 `site/pages/overview.md`。
-- 结构、点击拦截、图标与槽位全归库件 `PageNav`（`ui/components/page-nav.md`），观感全归皮肤（`ui/skins/page-nav.md`）；本件只做四件事：取邻页、拼车道内 href、给双语可访问名、交出跳转回调。
+- 结构、点击拦截、图标与槽位全归库件 `PageNav`（`ui/components/page-nav.md`），本件取 `variant="button"`（页尾按钮型），观感全归皮肤（`ui/skins/page-nav.md`）；本件只做四件事：取邻页、拼车道内 href、给双语可访问名、交出跳转回调。
 - 数据：只读 `pageTrees` 与 `findNeighbour(tree, url)`，`url` 取 `stripSchemePrefix(pathname)` 去尾斜杠；不复制标题、不另建顺序表。两侧都缺时整块不渲染。
 - 车道：两侧 href 一律经 `toSchemeHref(pathname, item.url)`，留在当前方案车道，不回落到默认方案。
 - 双语（`site/shell/i18n.md` 第 8 条）：方向词住文件开头 `labels` 字典（`nav` / `prev` / `next`），语言由 `current.startsWith("/zh")` 归一成键后索引 `labels[lang]`，不写 `labels.zh : labels.en` 三元。

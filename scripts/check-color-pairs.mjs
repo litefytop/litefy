@@ -12,6 +12,8 @@
 //         规则 4 禁用档：disabled 始终保持中性灰（彩度 C ≤0.02，不随表面档走）；禁用填充沉向静态背景是
 //         预期语义，对两层底色与交互态都不设门禁阈值（用户定 2026-11-26），错开一阶由
 //         elevation.md 禁用档判据与各案 design.md 实测记录约束；
+// 规则 5 图表锚定色（用户定 2026-12-12）：--chart 每案每档必须彩色（C ≥0.02），:root 缺令牌即报错——
+//         品牌可以无彩，图表系列不许落成灰；该令牌不设 -foreground、不入成对与 AA 核。
 // 机制值（focus、elevation、shadow、text-<status>-independent 别名）不参与本门禁。
 // 未迁移方案的违规按 EXEMPT 名单逐条登记并带原因。
 
@@ -93,6 +95,7 @@ const FAMILY_DE = 0.06;
 const NEUTRAL_L_POINTS = 5;
 const CHROMA_FLOOR = 0.08;
 const DISABLED_CHROMA = 0.02;
+const CHART_CHROMA = 0.02;
 
 function srgbToLinear(c) {
   return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
@@ -314,6 +317,23 @@ for (const scheme of schemes) {
         }
       }
     }
+    // 规则 5：图表锚定色必须彩色（用户定 2026-12-12）——品牌可以无彩，图表系列不许落成灰；
+    //         每档各核：:root 必须有 --chart，.dark 若重述也必须彩色（未重述则沿用日档）
+    if (!vars.has("chart")) {
+      if (tier[0] === "day") {
+        problems.push(`${scheme}/index.css [day] 规则5 图表锚定色：:root 缺 --chart（图表系列不许无彩，每案必须规定一枚彩色）`);
+      }
+    } else {
+      const chartRgb = rgbOf(vars, "chart");
+      if (!chartRgb) {
+        problems.push(`${scheme}/index.css [${tier[0]}] 规则5 图表锚定色 --chart 取值不可解析（须字面 hex / oklch）`);
+      } else {
+        const c = chroma(chartRgb);
+        if (c < CHART_CHROMA) {
+          problems.push(`${scheme}/index.css [${tier[0]}] 规则5 图表锚定色 --chart 彩度 C ${c}，低于 ${CHART_CHROMA}（图表系列不许无彩）`);
+        }
+      }
+    }
     for (const role of ROLES) {
       if (!vars.has(role) || !vars.has(`${role}-hover`)) continue;
       const key = `${role}×${role}-hover`;
@@ -335,4 +355,4 @@ if (problems.length) {
   console.error("  成套律、补全律、禁衍生、车道可辨见 .agents/blueprints/ui/schemes.md 第 24 条；禁用档中性与可辨见 .agents/blueprints/ui/schemes/elevation.md 禁用档；未迁移方案登记进 EXEMPT 名单并带原因");
   process.exit(1);
 }
-console.log(`✓ 色板成对门禁：${schemes.length} 套方案色板字面、成对达标、悬停车道可辨（AA ${FLOOR}:1 硬下限，禁用档核中性彩度，含 ${EXEMPT.size} 案带原因豁免）`);
+console.log(`✓ 色板成对门禁：${schemes.length} 套方案色板字面、成对达标、悬停车道可辨、图表锚定色彩色（AA ${FLOOR}:1 硬下限，禁用档核中性彩度，含 ${EXEMPT.size} 案带原因豁免）`);

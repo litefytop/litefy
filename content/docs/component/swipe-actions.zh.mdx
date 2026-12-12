@@ -1,6 +1,6 @@
 ---
 title: Swipe Actions 滑动操作
-description: 物理滑动行——拖动行露出动作抽屉，快滑按速度定向，拖越提交点全滑提交，主动作块跃迁铺满后行体折叠
+description: 拖动行露出动作抽屉，快滑按速度定向，拖越提交点全滑提交并折叠行
 ---
 
 ## 安装
@@ -9,33 +9,13 @@ description: 物理滑动行——拖动行露出动作抽屉，快滑按速度�
 
 ## 用法
 
-行内操作滑动件：所有指针（触屏与鼠标）统一物理滑动——拖动行露出动作抽屉，拖越提交点全滑提交——主动作块跃迁铺满整行、行体折叠收起，行在 `onCommit` 里由消费方移除。
+行内操作滑动件：指针手势统一物理滑动，拖越提交点全滑提交，行由 `onCommit` 移除。
 
 <ComponentPreview name="swipe-actions-basic" />
 
-动作按五个语义槽声明（`primary` / `info` / `success` / `warning` / `destructive`），每色至多一次，由 props 结构锁死。
-
-轨道按意图成本排布，浅 → 深 = primary → info → success → warning → destructive。
-
-内容层表面读 `background` 配 `foreground`，行体与动作轨读 `muted` 配 `muted-foreground`。
-
-全滑提交固定 destructive 槽——跃迁铺满 + `onCommit` 只属于 destructive，未填 destructive 则无全滑。
-
-次级槽按下走 `onSelect`（`dismiss` 声明时折叠行）。
-
-`surface` 不设槽，中性动作落 `info` 或 `primary`。
-
-内容层动作侧端点带一枚滑动提示箭头（`direction=left` 为左箭头、镜像方向为右箭头），开态与拖拽中隐藏。
-
-无位移点按行体即可开合抽屉（落点在链接、按钮等可交互子件上时不劫持）——先看见滑出，再学会拖动。
-
-动作收起时动作轨 `inert`，键盘与读屏走行上的切换钮开合。动作按槽位语义自动派色。
-
-重新插入的行传 `enter` 即从折叠态长出，时长与缓动同折叠（`--swipe-collapse` + `ease-frame`，随方案与减动效自答）。
-
 ### 禁用
 
-`disabled` 使用 `bg-disabled`、`text-disabled-foreground` 与 `cursor-not-allowed`，动作钮与切换钮原生禁用，滑动、键盘、动作和提交输入均被阻断。
+`disabled` 断掉滑动、键盘与提交。
 
 <ComponentPreview name="swipe-actions-disabled" />
 
@@ -59,7 +39,7 @@ description: 物理滑动行——拖动行露出动作抽屉，快滑按速度�
 | `commitAt`      | `number`                                                                                    | 提交点占行宽比例（不小于抽屉宽加半动作宽），默认 `0.6`             |
 | `fullSwipe`     | `boolean`                                                                                   | 关闭后抽屉即尽头：无跃迁、无全滑提交，默认 `true`               |
 | `disabled`      | `boolean`                                                                                   | 使用禁用颜色与光标并阻断输入，默认 `false`           |
-| `enter`         | `boolean`                                                                                   | 挂载首帧停在折叠态再长出（重新插入行的进场动画），默认 `false`        |
+| `enter`         | `boolean`                                                                                   | 挂载首帧停在折叠态再长出，默认 `false`             |
 | `open`          | `boolean`                                                                                   | 受控开合，外部变更回弹归位                              |
 | `onOpenChange`  | `(open: boolean) => void`                                                                   | 手势或键盘开合抽屉时回调                               |
 | `onAction`      | `(action: SwipeActionConfig) => void`                                                       | 任意动作按下即回调                                  |
@@ -88,7 +68,7 @@ description: 物理滑动行——拖动行露出动作抽屉，快滑按速度�
 
 | 按键 | 描述 |
 | --- | --- |
-| `Tab` | 聚焦行上的隐藏切换钮（聚焦即显形为胶囊） |
+| `Tab` | 聚焦行上的切换钮 |
 | `Enter` / `Space` | 开合抽屉 |
 | `ArrowLeft` / `ArrowRight` | 开 / 关抽屉（随 `direction` 镜像） |
 | `Escape` | 关闭抽屉 |
@@ -106,4 +86,4 @@ description: 物理滑动行——拖动行露出动作抽屉，快滑按速度�
 | `[data-phase]` | 位于根元素——`"idle"`、`"entering"`（长出中）、`"committing"`（跃迁中）或 `"collapsing"`（折叠中） |
 | `[data-dragging]` | 位于根元素——拖拽进行中 |
 | `[data-disabled]` | 位于根元素——禁用 |
-| `--swipe-h` / `--swipe-a` / `--swipe-collapse` | 位于根元素——内联几何变量，皮肤消费；行体为方角轨道面（同 Banner），不用圆角，不随组件实例内联 |
+| `--swipe-h` / `--swipe-a` / `--swipe-collapse` | 位于根元素——内联几何变量，皮肤消费 |

@@ -23,13 +23,11 @@ description: 由字段、提交、校验和命令式 ref 控制组成的完整�
 
 ### 多列
 
-`columns` 让字段网格多列排布，每列宽度与字段车道同值（20rem），窄容器自动收缩；标题说明放 `header`、按钮放 `footer`，不与字段争列，两个槽位默认居中。
+`columns` 让字段网格多列排布，列宽与字段车道同值（20rem），窄容器自动收缩；`header` / `footer` 在网格之外，默认居中。
 
 <ComponentPreview name="form-columns" />
 
-### 宽度
-
-字段控件与按钮自带 20rem 宽度上限（字段车道），Form 内的字段行与控件同上限：字段行、控件与按钮等宽对齐。`<form>` 元素本身 `w-full` 不设上限（结构车道），宽度由字段网格的列轨决定——列轨与字段车道同值（20rem），列组在表单内居中。
+> 字段行、控件与按钮同守 20rem 车道并等宽对齐；`<form>` 自身 `w-full`，宽度由列轨决定。
 
 ## API 参考
 
@@ -72,9 +70,7 @@ description: 由字段、提交、校验和命令式 ref 控制组成的完整�
 
 #### FormSubmit
 
-自动反映表单提交状态的提交按钮：提交中或显式 `disabled` 时用 Button 禁用变体。
-
-呈现 `bg-disabled`、`text-disabled-foreground` 与 `cursor-not-allowed`；提交中默认原生禁用并标记 `aria-busy`。
+自动反映提交状态的提交按钮：提交中或显式 `disabled` 时用 Button 禁用变体，并标记 `aria-busy`。
 
 | 属性            | 类型                | 描述                                                 |
 | ------------- | ----------------- | -------------------------------------------------- |
@@ -82,11 +78,7 @@ description: 由字段、提交、校验和命令式 ref 控制组成的完整�
 | `className`   | `string`          | 自定义 CSS 类，作用于提交按钮                                  |
 | `children`    | `React.ReactNode` | 按钮文案                                               |
 
-支持其余所有原生 `<button>` 属性，`type` 强制为 `submit`。
-
-内部渲染一个 [Button](/zh/docs/component/button)——从方案包引入时，方案皮肤把自身按钮外观经 `className` 复合上去。
-
-无头版本不发出外观钩子。
+内部渲染 [Button](/zh/docs/component/button)，`type` 强制为 `submit`；无头版本不发出外观钩子。
 
 ## 键盘交互
 

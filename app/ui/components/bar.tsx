@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { bandScale, niceTicks, scaleLinear } from "../utils/chart-kit";
+import { bandScale, estimateTextWidth, niceTicks, scaleLinear } from "../utils/chart-kit";
 import { useChartPalette } from "../utils/use-chart-palette";
 import { ChartLegend, type ChartLegendClassNames } from "./chart-legend";
 export interface BarSeries {
@@ -16,6 +16,10 @@ export interface BarClassNames {
     label?: string;
     bar?: string;
     readout?: string;
+    readoutCategory?: string;
+    readoutItem?: string;
+    readoutSwatch?: string;
+    readoutValue?: string;
     legend?: ChartLegendClassNames;
 }
 export interface BarStyles {
@@ -40,23 +44,6 @@ export interface BarProps extends Omit<React.ComponentProps<"div">, "className">
 const VIEW_WIDTH = 640;
 const LABEL_FONT_SIZE = 12;
 const LABEL_COLUMN_MAX = VIEW_WIDTH * 0.4;
-const WIDE_CHAR = /[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6]/u;
-function labelWidth(text: string): number {
-    let units = 0;
-    for (const char of text) {
-        if (WIDE_CHAR.test(char))
-            units += 1;
-        else if (char === " ")
-            units += 0.28;
-        else if (char >= "0" && char <= "9")
-            units += 0.62;
-        else if (char >= "A" && char <= "Z")
-            units += 0.68;
-        else
-            units += 0.55;
-    }
-    return units * LABEL_FONT_SIZE;
-}
 export function Bar({ categories, series, orientation = "vertical", stacked = false, height, valueFormatter, showLegend = true, ariaLabel, className, classNames, styles, ...props }: BarProps) {
     const rootRef = React.useRef<HTMLDivElement>(null);
     const palette = useChartPalette({ count: Math.max(1, series.length), defaultMode: "mono", probeParentRef: rootRef });
@@ -66,7 +53,7 @@ export function Bar({ categories, series, orientation = "vertical", stacked = fa
     const format = valueFormatter ?? ((value: number) => value.toLocaleString());
     const horizontal = orientation === "horizontal";
     const viewHeight = height ?? (horizontal ? Math.max(180, categories.length * 36 + 32) : 240);
-    const labelColumn = Math.min(LABEL_COLUMN_MAX, Math.max(56, Math.ceil(categories.reduce((wide, category) => Math.max(wide, labelWidth(category)), 0)) + 16));
+    const labelColumn = Math.min(LABEL_COLUMN_MAX, Math.max(56, Math.ceil(categories.reduce((wide, category) => Math.max(wide, estimateTextWidth(category, LABEL_FONT_SIZE)), 0)) + 16));
     const margin = horizontal
         ? { left: labelColumn, right: 16, top: 12, bottom: 26 }
         : { left: 44, right: 12, top: 12, bottom: 30 };
@@ -207,11 +194,20 @@ export function Bar({ categories, series, orientation = "vertical", stacked = fa
         })}/>) : null;
     const hovered = hover !== null ? categories[hover] : undefined;
     const readout = hover === null || hovered === undefined
-        ? ""
-        : [hovered, ...visible.map((item) => {
+        ? null
+        : [
+            <span key="category" className={classNames?.readoutCategory}>{hovered}</span>,
+            ...visible.map((item) => {
                 const value = item.values[hover];
-                return `${item.label} ${value === undefined || !Number.isFinite(value) ? "-" : format(value)}`;
-            })].join(" · ");
+                return (<span key={item.index} className={classNames?.readoutItem}>
+            <span className={classNames?.readoutSwatch} style={{ background: item.color }}/>
+            <span>{item.label}</span>
+            <span className={classNames?.readoutValue}>
+              {value === undefined || !Number.isFinite(value) ? "-" : format(value)}
+            </span>
+          </span>);
+            }),
+        ];
     return (<div ref={rootRef} className={[classNames?.root, className].filter(Boolean).join(" ") || undefined} style={styles?.root} {...props}>
       {legend}
       <div className={classNames?.readout}>{readout}</div>

@@ -9,10 +9,18 @@ description: 路由无关的相邻页导航——上一页 / 下一页，目标�
 
 ## 用法
 
-两条相邻页跳转：目标与顺序由 `previous` / `next` 给定，跳转经 `onNavigate` 回交，组件本身不认识路由。
+`PageNav` 两种形态：页尾 `previous` / `next` 按钮型，页内 `items` 文字型；跳转经 `onNavigate` 回交。
 
 <ComponentPreview
   name="page-nav-basic"
+/>
+
+### 文字型
+
+文字型用于页内跳转，按钮型用于页尾。
+
+<ComponentPreview
+  name="page-nav-inline"
 />
 
 ## API 参考
@@ -21,15 +29,17 @@ description: 路由无关的相邻页导航——上一页 / 下一页，目标�
 
 | 属性             | 类型                                                                              | 描述                                                        |
 | :------------- | :------------------------------------------------------------------------------ | :-------------------------------------------------------- |
-| `previous`     | `PageNavItem`                                                                   | 上一页条目，渲染在首端；缺省时该侧不渲染                                     |
-| `next`         | `PageNavItem`                                                                   | 下一页条目，渲染在尾端；缺省时该侧不渲染                                     |
+| `variant`      | `"button" \| "text"`                                                            | 形态：`button` 页尾按钮（缺省）、`text` 页内文字链接                  |
+| `previous`     | `PageNavItem`                                                                   | 按钮型上一页条目，渲染在首端；缺省时该侧不渲染                                  |
+| `next`         | `PageNavItem`                                                                   | 按钮型下一页条目，渲染在尾端；缺省时该侧不渲染                                  |
+| `items`        | `PageNavItem[]`                                                                 | 文字型的链接清单，按序渲染；空清单整块不渲染                                   |
 | `onNavigate`   | `(href: string, event: React.MouseEvent<HTMLAnchorElement>) => void`            | 普通左键点击拦截默认跳转并把目标地址回交；带修饰键与非主键放行原生，缺省时不拦截                 |
-| `previousIcon` | `React.ReactNode`                                                               | 上一页图标，缺省渲染内置 `ArrowLeft`                                  |
-| `nextIcon`     | `React.ReactNode`                                                               | 下一页图标，缺省渲染内置 `ArrowRight`                                 |
+| `previousIcon` | `React.ReactNode`                                                               | 按钮型上一页图标，缺省渲染内置 `ArrowLeft`                              |
+| `nextIcon`     | `React.ReactNode`                                                               | 按钮型下一页图标，缺省渲染内置 `ArrowRight`                             |
 | `className`    | `string`                                                                        | 自定义类名，作用于根 `<nav>`                                        |
 | `style`        | `React.CSSProperties`                                                           | 内联样式，作用于根 `<nav>`                                         |
-| `classNames`   | `previous` / `next` / `label` / `previousIcon` / `nextIcon`                     | 按插槽自定义类名                                                  |
-| `styles`       | `previous` / `next`                                                             | 两侧链接的内联样式                                                 |
+| `classNames`   | `previous` / `next` / `label` / `previousIcon` / `nextIcon` / `link`            | 按插槽自定义类名；`link` 管文字型的链接锚点                                |
+| `styles`       | `previous` / `next` / `link`                                                    | 按插槽给内联样式                                                 |
 | `...props`     | `React.ComponentProps<"nav">`                                                   | 原生 nav 属性，展开到根元素                                         |
 
 #### PageNavItem

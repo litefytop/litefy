@@ -1,6 +1,6 @@
 ---
 title: Upload
-description: A drag-and-drop upload area with local validation and drag-and-drop upload, paired with a fully decoupled upload monitor hook
+description: Drag-and-drop upload area with local validation, plus a fully decoupled upload monitor hook
 ---
 
 ## Installation
@@ -9,27 +9,24 @@ description: A drag-and-drop upload area with local validation and drag-and-drop
 
 ## Usage
 
-A drag-and-drop upload area with a solid border: it only selects and validates locally, never sending network requests.
+Selects and validates locally, never making a network request.
 
 <ComponentPreview
   name="upload-basic"
 />
 
-### Single File
+> `multiple` defaults to `false` with a total of 1: a valid file replaces the old one (the old uid arrives via `onFileRemove`), and dropping several keeps only the first.
 
-`multiple` defaults to `false` and the capacity is one item in total: picking another valid file replaces the held one, aborting its controller and firing `onFileRemove` with the old uid, with no message for a plain replacement; when several files are picked or dropped at once only the first is kept and the rest are discarded with one `Only one file allowed, extra files were discarded` message that names no files. Messages appear only for count overflow (`maxCount` in multiple mode) or failed validation.
+### Multiple
 
-### Multiple Files
+`multiple` takes every file, and `maxCount` caps the total entries.
 
-`multiple` enables multi-select: every selected or dropped file is accepted, `maxCount` caps the total number of held items and only overflow is reported; each file uploads and is removed independently.
-
-<ComponentPreview name="upload-multiple" />
+<ComponentPreview
+  name="upload-multiple" />
 
 ### Disabled
 
-`disabled` natively disables the hidden file input; the dropzone is marked `aria-disabled` and removed from the tab order, with clicks, keyboard input, dragging and file selection blocked by JavaScript.
-
-Its appearance uses `bg-disabled`, `text-disabled-foreground` and `cursor-not-allowed`.
+`disabled` natively disables the input, sets `aria-disabled` on the dropzone and takes it out of the tab order, blocking click, keyboard, drag and file selection alike.
 
 <ComponentPreview name="upload-disabled" />
 
@@ -39,32 +36,32 @@ Its appearance uses `bg-disabled`, `text-disabled-foreground` and `cursor-not-al
 
 #### Upload
 
-A drag-and-drop upload area composed of the parts below, encapsulating validation and the file item lifecycle.
+The drag-and-drop area composed of the parts below, owning validation and the file entry lifecycle.
 
-| Prop              | Type                                | Description                                                                                                                  |
-| ----------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `accept`          | `string`                            | Accepted file types (MIME types, `image/*` or extensions like `.pdf`)                                                        |
-| `multiple`        | `boolean`                           | Allow selecting multiple files, defaults to `false`; when `false` the total cap is one item and a new file replaces the held one |
-| `maxCount`        | `number`                            | Maximum number of items held overall; the remaining slots are computed from the items already held |
-| `maxSize`         | `number`                            | Maximum size of a single file in bytes                                                                                       |
-| `disabled`        | `boolean`                           | Disables click, keyboard and drag interactions, defaults to `false`                                                          |
-| `children`        | `React.ReactNode`                   | Custom dropzone content; defaults to hint text                                                                               |
-| `onFilesAccepted` | `(items: UploadItem[]) => void`     | Fired when validation passes; each item carries `{ uid, file, signal }`                                                      |
-| `onFilesRejected` | `(rejects: UploadReject[]) => void` | Fired on failed validation, on single-mode whole-batch discard and on count overflow, with the rejection reasons (`accept` / `maxSize` / `maxCount`) |
-| `onFileRemove`    | `(uid: string) => void`             | Fired after `actionsRef.current.remove(uid)` aborts the matching controller; also fired with the old uid when single mode replaces a file |
-| `onDragEnter`     | `(e: React.DragEvent) => void`      | Fired when files are dragged into the dropzone                                                                               |
-| `onDragLeave`     | `(e: React.DragEvent) => void`      | Fired when files are dragged out of the dropzone                                                                             |
-| `actionsRef`      | `React.Ref<UploadActions>`          | Imperative handle exposing `remove(uid)` and `clear()`; `remove` aborts the matching controller before firing `onFileRemove` |
-| `className`       | `string`                            | Custom class for the root; defaults to `w-full min-w-0 max-w-[20rem]` (maximum 20rem)          |
-| `style`           | `React.CSSProperties`               | Custom inline style for the root                                                                                             |
-| `classNames`      | `{ dropzone?; hiddenInput?; label?; hint?; reject? }` | `dropzone` controls the drag area; the others target the hidden input, label, hint text and rejection line; there is no `root` slot |
-| `styles`          | `{ dropzone?; hiddenInput? }`       | Inline styles for the drag area and hidden input; there is no `root` slot                                                                  |
+| Prop | Type | Description |
+| ----------------- | ----------------------------------- | -------------------------------------------------------------------------------- |
+| `accept` | `string` | Accepted file types (MIME types, `image/*` or extensions like `.pdf`) |
+| `multiple` | `boolean` | Allows several files, defaults to `false`; when `false` the total is 1 and new files replace old ones |
+| `maxCount` | `number` | Maximum entries held, the remaining quota computed from what is held |
+| `maxSize` | `number` | Per-file size limit in bytes |
+| `disabled` | `boolean` | Disables click, keyboard and drag interaction, defaults to `false` |
+| `children` | `React.ReactNode` | Custom dropzone content; hint text by default |
+| `onFilesAccepted` | `(items: UploadItem[]) => void` | Fires when validation passes, each item carrying `{ uid, file, signal }` |
+| `onFilesRejected` | `(rejects: UploadReject[]) => void` | Fires on validation failure, a batch dropped in single mode or over the count limit, with the reason (`accept` / `maxSize` / `maxCount`) |
+| `onFileRemove` | `(uid: string) => void` | Fires after `actionsRef.current.remove(uid)` aborts the matching controller, and with the old uid when a single-mode replacement occurs |
+| `onDragEnter` | `(e: React.DragEvent) => void` | Fires when files enter the dropzone |
+| `onDragLeave` | `(e: React.DragEvent) => void` | Fires when files leave the dropzone |
+| `actionsRef` | `React.Ref<UploadActions>` | Imperative handle exposing `remove(uid)` and `clear()`; `remove` aborts the controller first, then fires `onFileRemove` |
+| `className` | `string` | Root class; defaults to `w-full min-w-0 max-w-[20rem]` |
+| `style` | `React.CSSProperties` | Root inline style |
+| `classNames` | `{ dropzone?; hiddenInput?; label?; hint?; reject? }` | `dropzone` styles the drop area; the rest are the hidden input, label, hint text and rejection line; there is no `root` slot |
+| `styles` | `{ dropzone?; hiddenInput? }` | Inline styles for the drop area and hidden input; there is no `root` slot |
 
 ---
 
 ### Composable Components
 
-Pure display parts with no built-in state or interaction, for advanced users to assemble freely.
+Display-only parts with no state or interaction, for advanced assembly.
 
 #### UploadRoot
 
@@ -72,22 +69,22 @@ The outermost container.
 
 #### UploadDropzone
 
-The dropzone surface; renders as a div with `role="button"` — events and styles are wired by the consumer.
+The drop area surface; a `role="button"` div whose events and styles you wire.
 
 #### UploadHiddenInput
 
-The hidden native `input[type=file]`; the consumer wires `onChange` and triggers `click()` externally.
+The hidden native `input[type=file]`; you wire `onChange` and the external `click()`.
 
 ## Keyboard Interactions
 
 | Key | Description |
 | --- | --- |
-| `Enter` / `Space` | On the dropzone — opens the file picker dialog |
+| `Enter` / `Space` | On the dropzone — opens the file picker |
 | `Tab` | The dropzone is the only tab stop — the hidden input is not focusable |
 
 ## Data Attributes
 
 | Attribute | Description |
 | --- | --- |
-| `[data-dragging]` | On the dropzone — present while files are dragged over it |
+| `[data-dragging]` | On the dropzone — present while files hover over it |
 | `[data-disabled]` | On the dropzone — present when disabled |

@@ -1,6 +1,6 @@
 ---
-title: Number Field
-description: A numeric input — native `type=number` (spinner, wheel and arrow keys belong to the browser) with field assembly and prefix / suffix addon slots; for the inline stepper see NumberStepper.
+title: NumberField
+description: Number input on native `type=number` (triggers, wheel and arrow keys belong to the browser), with field capabilities and prefix / suffix slots; for an inline stepper see NumberStepper.
 ---
 
 ## Installation
@@ -9,13 +9,13 @@ description: A numeric input — native `type=number` (spinner, wheel and arrow 
 
 ## Usage
 
-Bare usage is a plain numeric input that defaults to the native `type=number` — the spinner, wheel and arrow keys belong to the browser; `prefix` / `suffix` addon slots work the same as Input.
+Bare use is a plain number input on native `type=number` — triggers, wheel and arrow keys belong to the browser; `prefix` / `suffix` slots work as in Input.
 
 <ComponentPreview name="number-field-basic" />
 
 ### Field mode
 
-Passing any of `label` / `description` / `validate` assembles the full field; the floating label notches into the top border on focus or when a value exists. With a `prefix` the label stays floated, the prefix sinks into the value band, each occupying its own band.
+Any of `label` / `description` / `validate` assembles the full field with the label set into the notch; with a `prefix` the label stays floated and the prefix sinks into the value area.
 
 <ComponentPreview name="number-field-field" />
 
@@ -27,61 +27,57 @@ Passing any of `label` / `description` / `validate` assembles the full field; th
 
 ## API Reference
 
-### High-level components
-
-Ready-made composite components.
+### High-level Components
 
 #### NumberField
 
 | Prop | Type | Description |
-| --- | --- | --- |
+| ----------------- | ------------------------------------------------------ | ------------------------------------------------------------------ |
 | `defaultValue` | `number \| string` | Initial value (uncontrolled) |
 | `value` | `number \| string \| undefined` | Current value (controlled) |
-| `onValueChange` | `(value?: number) => void \| (value?: string) => void` | Change callback. `number \| undefined` when `positiveInteger=true`, otherwise `string` |
+| `onValueChange` | `(value?: number) => void \| (value?: string) => void` | Fires on value change: `number \| undefined` when `positiveInteger=true`, otherwise `string` |
 | `invalid` | `boolean` | Marks the field invalid (failed validation) |
-| `min` | `number` | Minimum allowed value — passed through to the native attribute; pass explicitly for a negative bound, defaults to `0` |
-| `max` | `number` | Maximum allowed value — passed through to the native attribute; confirm the value area fits when raising it, defaults to `999` |
-| `step` | `number` | Step, passed through to the native attribute, defaults to `1` |
-| `positiveInteger` | `boolean` | Integers only. Value type becomes `number \| undefined`, defaults to `false` (applied on blur normalization) |
-| `prefix` | `React.ReactNode` | Leading addon slot content (e.g. currency symbol) — renders the slot when set; `null` / empty string renders nothing |
-| `suffix` | `React.ReactNode` | Trailing addon slot content — renders the slot when set; `null` / empty string renders nothing |
-| `label` | `React.ReactNode` | Floating label, notches into the top border when floated; stays floated with a `prefix` (the prefix counts as active); floats on focus or content; passing it enters field mode |
-| `fieldClassNames` | `FieldClassNames` | Class names for each field slot (label, description, validation message) |
+| `min` | `number` | Minimum allowed, passed straight to the native constraint; pass it explicitly for a negative bound, defaults to `0` |
+| `max` | `number` | Maximum allowed, passed straight to the native attribute; confirm the value area fits a larger bound, defaults to `999` |
+| `step` | `number` | Step, passed straight through, defaults to `1` |
+| `positiveInteger` | `boolean` | Only positive integers; the value type becomes `number \| undefined`, defaults to `false` (applied on blur normalization) |
+| `prefix` | `React.ReactNode` | Left slot content (currency symbol) — content renders the slot, `null` / empty string renders nothing on that side |
+| `suffix` | `React.ReactNode` | Right slot content — same rule |
+| `label` | `React.ReactNode` | Floating label set into the notch when floated; with a `prefix` it never sinks (the prefix counts as active), floating on focus or content; supplying it enters field mode |
+| `fieldClassNames` | `FieldClassNames` | Classes for field mechanism slots (label, description, validation message) |
 | `description` | `React.ReactNode` | Field description, wired to the input via `aria-describedby` |
-| `validate` | `(value: string) => FieldValidateResult \| Promise<FieldValidateResult>` | Field validation function; timing controlled by `validateTrigger` |
-| `validateTrigger` | `'submit' \| 'change' \| 'blur'` | Validation trigger, defaults to `'submit'` |
-| `className` | `string` | Custom class on the shell (field lane, see width below) |
+| `validate` | `(value: string) => FieldValidateResult \| Promise<FieldValidateResult>` | Field validation, timed by `validateTrigger` |
+| `validateTrigger` | `'submit' \| 'change' \| 'blur'` | When to validate, defaults to `'submit'` |
+| `className` | `string` | Class on the shell (the field lane, see Width) |
 | `style` | `React.CSSProperties` | Inline style on the shell |
-| `classNames` | `{ leading?: string; trailing?: string; root?: SlotClassName }` | `root` receives `({ disabled }) => string`; `leading` / `trailing` are addon slot classes |
-| `styles` | `{ leading?; trailing?; root? }` — all `React.CSSProperties` | Custom inline styles for the parts above |
+| `classNames` | `{ leading?: string; trailing?: string; root?: SlotClassName }` | `root` receives `({ disabled }) => string`; `leading` / `trailing` are the slot classes |
+| `styles` | `{ leading?; trailing?; root? }` — all `React.CSSProperties` | Inline styles for those parts |
 | `disabled` | `boolean` | Disables the input, defaults to `false` |
-| `...props` | `React.ComponentProps<"input">` | All native input props (except `type`), e.g. `onBlur` |
+| `...props` | `React.ComponentProps<"input">` | All native input props (except `type`), such as `onBlur` |
 
 ---
 
-### Composable components
+### Composable Components
 
 #### NumberRoot
 
-The bare inner input. For a fully custom panel, place `NumberRoot` inside a plain `div` (looks come from your own classes or a scheme skin); value normalization follows `normalizeNumberValue` (`utils/number-value`).
-
-The inline stepper (three-cell shell with Minus / Plus buttons, keyboard / wheel stepping and thousands grouping) is a separate component — see [NumberStepper](/en/docs/component/number-stepper).
+The bare internal input, to place inside a plain `div` when building a custom panel; number normalization is `normalizeNumberValue` (`utils/number-value`), and the inline stepper is [NumberStepper](/en/docs/component/number-stepper).
 
 ### Width
 
-- The shell uses the field lane (`w-full min-w-0 max-w-[20rem]`), value area stretches left-aligned.
-- Overflowing content scrolls horizontally inside the value area; widen it yourself via `classNames.root` (e.g. `w-22`) when needed.
+- The shell follows the field lane (`w-full min-w-0 max-w-[20rem]`), the value area stretched left-aligned.
+- Overflow scrolls horizontally inside the value area; widen it yourself via `classNames.root` (such as `w-22`).
 
-## Keyboard
+## Keyboard Interactions
 
 | Key | Description |
 | --- | --- |
-| `ArrowUp` / `ArrowDown` | Step by `step`, clamped to `min` / `max` — native browser behavior |
+| `ArrowUp` / `ArrowDown` | Steps the value by `step`, clamped to `min` / `max` — native browser behavior |
 | `Wheel` (focused) | Wheel stepping, handled natively by the browser |
-| `Blur` | Normalizes the edited value on blur (non-numbers clear, positive integers floor, clamped to `min` / `max`) |
+| `Blur` | Normalizes the edited value (non-numbers cleared, positive integers rounded, clamped to `min` / `max`) |
 
-## Data attributes
+## Data Attributes
 
 | Attribute | Description |
 | --- | --- |
-| `[data-invalid]` | On the root node — present when `invalid` is true |
+| `[data-invalid]` | On the root — present while `invalid` is true |

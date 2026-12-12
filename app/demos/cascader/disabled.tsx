@@ -21,5 +21,5 @@ const tree: CascaderNode[] = [
 ];
 
 export default function Demo() {
-  return <Cascader tree={tree} disabled />;
+  return <Cascader tree={tree} label="Location" disabled />;
 }

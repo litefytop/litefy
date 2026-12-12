@@ -105,7 +105,7 @@ export function ShellHeader({
           to={toSchemeHref(pathname, `/${locale}`)}
           className="flex min-w-0 items-center gap-2 font-medium"
         >
-          <span dangerouslySetInnerHTML={{ __html: logoRaw }} className="size-8 shrink-0 fill-muted-foreground" />
+          <span dangerouslySetInnerHTML={{ __html: logoRaw }} className="size-8 shrink-0 text-muted-foreground fill-current" />
           <span className="min-w-0 truncate">{appName}</span>
         </Link>
         <div className="flex ms-auto items-center gap-3">

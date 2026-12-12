@@ -1,6 +1,6 @@
 ---
 title: Watermark
-description: A canvas-based watermark component that tiles text over content, with a composable two-part API
+description: Canvas watermark tiling text over content, with a composable two-part API
 ---
 
 ## Installation
@@ -9,7 +9,7 @@ description: A canvas-based watermark component that tiles text over content, wi
 
 ## Usage
 
-Wrap any content with `Watermark`; the tiled text watermark is drawn over it.
+Wrap any content in `Watermark` and the tiled text draws above it.
 
 <ComponentPreview 
   name="watermark-basic"
@@ -19,38 +19,28 @@ Wrap any content with `Watermark`; the tiled text watermark is drawn over it.
 
 ### High-level Components
 
-Ready-to-use finished components.
-
 #### Watermark
 
-The composite watermark: a root container (styled through `classNames.root`), a tiled canvas overlay and your content.
+Composite watermark: root container (looks via `classNames.root`), the tiled canvas overlay, and your content.
 
-| Prop         | Type                                                       | Description                                                                     |
-| :----------- | :--------------------------------------------------------- | :------------------------------------------------------------------------------ |
-| `text`       | `string`                                                   | Watermark text content                                                          |
-| `fontSize`   | `number`                                                   | Watermark text font size (px), defaults to `16`                                 |
-| `color`      | `WatermarkColor`                                           | Watermark text color, defaults to `"muted-foreground"`                                |
-| `fontFamily` | `string`                                                   | Watermark text font family, defaults to `"sans-serif"`                          |
-| `rotate`     | `number`                                                   | Rotation angle (degrees), defaults to `-30`                                     |
-| `gap`        | `number`                                                   | Minimum spacing (px) between adjacent watermark tiles, defaults to `100`        |
-| `padding`    | `number`                                                   | Extra padding (px) around each watermark tile, defaults to `20`                 |
-| `opacity`    | `number`                                                   | Watermark opacity (0–1), defaults to `0.3`                                      |
-| `children`   | `React.ReactNode`                                          | The content covered by the watermark                                            |
-| `className`  | `string`                                                   | Custom class name, applied to the root                                          |
-| `style`      | `React.CSSProperties`                                      | Inline style, applied to the root                                               |
-| `classNames` | `{ canvas?: string }`                                      | Custom class name for the canvas                                                |
-| `styles`     | `{ canvas?: React.CSSProperties }`                         | Inline styles for the canvas                                                    |
-| `...props`   | `React.ComponentProps<"div">`                              | Supports all native div props (except `className`, `style`), passed to the root |
+| Prop | Type | Description |
+| :----------- | :--------------------------------------------------------- | :--------------------------------------------------------- |
+| `text` | `string` | Watermark text |
+| `fontSize` | `number` | Text size in px, defaults to `16` |
+| `color` | `WatermarkColor` | Text color, defaults to `"foreground"` |
+| `fontFamily` | `string` | Text font family, defaults to `"sans-serif"` |
+| `rotate` | `number` | Rotation in degrees, defaults to `-30` |
+| `gap` | `number` | Minimum gap between watermark blocks in px, defaults to `100` |
+| `padding` | `number` | Extra padding around each block in px, defaults to `20` |
+| `opacity` | `number` | Opacity (0–1), defaults to `0.3` |
+| `children` | `React.ReactNode` | Content under the watermark |
+| `className` | `string` | Class on the root |
+| `style` | `React.CSSProperties` | Inline style on the root |
+| `classNames` | `{ canvas?: string }` | Custom class for the canvas |
+| `styles` | `{ canvas?: React.CSSProperties }` | Inline style for the canvas |
+| `...props` | `React.ComponentProps<"div">` | All native div props (except `className`, `style`) passed to the root |
 
-`WatermarkColor` accepts semantic tokens or any custom CSS color string:
-
-- `"muted"`
-- `"muted-foreground"`
-- `"primary"`
-- `"primary-foreground"`
-- `"secondary"`
-- `"secondary-foreground"`
-- `"hover"`
+`WatermarkColor` takes a semantic token (`foreground` by default, `muted`, `muted-foreground`, `primary`, `primary-foreground`, `secondary`, `secondary-foreground`, `hover`) or any CSS color string.
 
 ---
 
@@ -58,33 +48,33 @@ The composite watermark: a root container (styled through `classNames.root`), a 
 
 #### WatermarkRoot
 
-The watermark container; it provides the positioning context the canvas needs to fill.
+The watermark container, giving the canvas the positioning context it needs to fill.
 
-| Prop        | Type                          | Description                      |
-| :---------- | :---------------------------- | :------------------------------- |
-| `className` | `string`                      | Custom CSS class                 |
-| `...props`  | `React.ComponentProps<"div">` | Supports all native div props    |
+| Prop | Type | Description |
+| :---------- | :---------------------------- | :--------------------- |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"div">` | All native div props |
 
 #### WatermarkCanvas
 
-The `canvas` that draws the tiled watermark text; its parent should be a positioned element, such as `WatermarkRoot`.
+The `canvas` drawing tiled watermark text; its parent should be positioned, such as `WatermarkRoot`.
 
-| Prop         | Type                                             | Description                                                                                                                             |
-| :----------- | :----------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| `text`       | `string`                                         | Watermark text content                                                                                                                  |
-| `fontSize`   | `number`                                         | Watermark text font size (px), defaults to `16`                                                                                         |
-| `color`      | `WatermarkColor`                                 | Watermark text color, defaults to `"muted-foreground"`                                                                                        |
-| `fontFamily` | `string`                                         | Watermark text font family, defaults to `"sans-serif"`                                                                                  |
-| `rotate`     | `number`                                         | Rotation angle (degrees), defaults to `-30`                                                                                             |
-| `gap`        | `number`                                         | Minimum spacing (px) between adjacent watermark tiles, defaults to `100`                                                                |
-| `padding`    | `number`                                         | Extra padding (px) around each watermark tile, defaults to `20`                                                                         |
-| `opacity`    | `number`                                         | Watermark opacity (0–1), defaults to `0.3`                                                                                              |
-| `className`  | `string`                                         | Custom CSS class; the canvas is built in to fill its parent, let pointer input through, stay unselectable and resize with the container |
-| `...props`   | `React.ComponentProps<"canvas">`                 | Supports all native canvas props (except `className`, `ref`)                                                                            |
+| Prop | Type | Description |
+| :----------- | :------------------------------------------------ | :--------------------------------------------------------- |
+| `text` | `string` | Watermark text |
+| `fontSize` | `number` | Text size in px, defaults to `16` |
+| `color` | `WatermarkColor` | Text color, defaults to `"foreground"` |
+| `fontFamily` | `string` | Text font family, defaults to `"sans-serif"` |
+| `rotate` | `number` | Rotation in degrees, defaults to `-30` |
+| `gap` | `number` | Minimum gap between blocks in px, defaults to `100` |
+| `padding` | `number` | Extra padding around each block in px, defaults to `20` |
+| `opacity` | `number` | Opacity (0–1), defaults to `0.3` |
+| `className` | `string` | Custom class; the canvas fills its parent, ignores pointer events and is unselectable, resizing with the container |
+| `...props` | `React.ComponentProps<"canvas">` | All native canvas props (except `className`, `ref`) |
 
 ## Keyboard Interactions
 
-This component takes over no keys. The canvas is not focusable and carries `pointer-events: none`, receiving neither keyboard nor pointer input; every key belongs to the content under the watermark.
+Takes no keys: the canvas is not focusable and is `pointer-events: none`, so keys go to the content beneath.
 
 ## Data Attributes
 

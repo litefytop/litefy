@@ -1,0 +1,60 @@
+---
+title: DualAxes 双轴图
+description: 共享类目轴的双值轴组合图——柱与折线同图，左右各一套值域与刻度
+---
+
+类目轴上的双值轴组合图，柱与折线各挂一轴，图例可切换系列。
+
+## 安装
+
+<Installation name="dual-axes" />
+
+## 用法
+
+<ComponentPreview
+  name="dual-axes-basic"
+/>
+
+## API 参考
+
+### DualAxes
+
+| 属性 | 类型 | 描述 |
+| --- | --- | --- |
+| `categories` | `string[]` | 类目标签，柱与折线共用 |
+| `series` | `DualAxesSeries[]` | 系列，见下表；柱作底、线与面积画在其上，线与面积之间按数组顺序 |
+| `height` | `number` | svg 视口高（宽固定 640，随容器等比缩放），默认 300 |
+| `stacked` | `boolean` | 柱系列按类目累加，默认 false；只作用于柱，不影响折线与面积 |
+| `showLegend` | `boolean` | 是否渲染图例，默认 true |
+| `ariaLabel` | `string` | 图表无障碍名；省略时 svg 标记为 `role="presentation"` |
+| `className` | `string` | 追加到根元素的类名；默认 `w-full min-w-0` |
+| `classNames` | `DualAxesClassNames` | 槽位覆盖：`root` / `svg` / `grid` / `axis` / `leftAxis` / `rightAxis` / `label` / `bar` / `line` / `area` / `hit` / `readout` / `legend` |
+| `styles` | `DualAxesStyles` | 与 `classNames` 对应的内联样式 |
+
+### DualAxesSeries
+
+| 属性 | 类型 | 描述 |
+| --- | --- | --- |
+| `label` | `string` | 系列名，用于图例与悬停读数 |
+| `type` | `"bar" \| "line" \| "area"` | 标记形态 |
+| `values` | `number[]` | 数值，与 `categories` 对齐 |
+| `axis` | `"left" \| "right"` | 归属的值轴，默认 `"left"`；只对折线与面积生效，柱恒在左轴 |
+| `color` | `string` | 覆盖该系列的取色；省略时自动分配——折线取图表锚码（深），柱取同族更亮一档，两色深浅分开 |
+| `smooth` | `boolean` | 折线与面积走单调三次平滑，默认 false |
+| `valueFormatter` | `(value: number) => string` | 该系列的数值格式，同时用于悬停读数与该轴刻度 |
+
+## 键盘交互
+
+| 按键 | 描述 |
+| --- | --- |
+| `Enter` / `Space` | 图例项上按下——切换该系列的可见性 |
+
+柱、折线与读数仅跟随指针悬停——没有键盘等价操作。
+
+## 数据属性
+
+| 属性 | 描述 |
+| --- | --- |
+| `[data-hovered]` | 位于命中类目的柱上；折线与面积在任一类目悬停时带起 |
+| `[data-dimmed]` | 位于非命中类目的柱上，或非命中系列的柱、折线、面积上 |
+| `[data-hidden]` | 位于图例项按钮上——该系列被切换为隐藏时存在 |

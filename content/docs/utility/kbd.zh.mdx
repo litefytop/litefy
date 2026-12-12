@@ -17,7 +17,7 @@ description: 键盘按键名的行内键帽——纯样式类，写在原生 kbd
 | --- | --- |
 | `kbd` | 键帽形体：行内贴排、`--spacing` 定档（h-5 min-w-5）、border-frame 描边、固定小圆角、mono 小字排版、subtle 投影 |
 
-配色由消费方类串给出——静置一档 `bg-muted text-muted-foreground`，禁用态按 `disabled` / `disabled-foreground` 配对；静态件不带 hover 动效。提示性键帽在移动端（粗指针或窄于 40rem）不显形，显隐由消费方壳控或键帽双隐藏（`pointer-coarse:hidden max-sm:hidden`）。Command / Dialog / FilterCombobox / Password 与 DocsSearchTrigger 的键帽同源引用 `kbd` 类。
+配色由消费方给：静置 `bg-muted text-muted-foreground`，禁用按 `disabled` / `disabled-foreground` 配对；提示性键帽在粗指针或窄于 40rem 时隐藏（`pointer-coarse:hidden max-sm:hidden`），Command / Dialog / Password 同源引用。
 
 ## 键盘交互
 

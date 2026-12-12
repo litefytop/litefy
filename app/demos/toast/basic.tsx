@@ -16,57 +16,31 @@ export default function Demo() {
       <div className="flex flex-wrap gap-3">
         <Button
           data-variant="outline"
-          onClick={() =>
-            Toaster.success({
-              title: "Changes saved",
-              description: "Your profile has been updated.",
-            })
-          }
+          onClick={() => Toaster.success({ content: "Changes saved" })}
         >
           Success
         </Button>
         <Button
           data-variant="outline"
-          onClick={() =>
-            Toaster.error({
-              title: "Upload failed",
-              description: "The file exceeds the 10 MB limit.",
-            })
-          }
+          onClick={() => Toaster.error({ content: "Upload failed: file exceeds the 10 MB limit" })}
         >
           Error
         </Button>
         <Button
           data-variant="outline"
-          onClick={() =>
-            Toaster.warning({
-              title: "Storage almost full",
-              description: "9.2 GB of 10 GB used.",
-            })
-          }
+          onClick={() => Toaster.warning({ content: "Storage almost full" })}
         >
           Warning
         </Button>
         <Button
           data-variant="outline"
-          onClick={() =>
-            Toaster.info({
-              title: "New version available",
-              description: "Reload to update to v2.4.0.",
-            })
-          }
+          onClick={() => Toaster.info({ content: "New version available" })}
         >
           Info
         </Button>
         <Button
           data-variant="outline"
-          onClick={() =>
-            Toaster.info({
-              title: "New version available",
-              description: "Reload to update to v2.4.0.",
-              closable: true,
-            })
-          }
+          onClick={() => Toaster.info({ content: "New version available", closable: true })}
         >
           Closable
         </Button>

@@ -27,9 +27,6 @@ import {
   Toc,
   Tree,
   buttonVariants,
-  chipBase,
-  chipClasses,
-  chipVariants,
   cn,
 } from "@/ui/skins";
 import { buildDemoTable } from "@/lib/demo-table";
@@ -70,9 +67,6 @@ export const siteSkin = {
   Toc,
   Tree,
   buttonVariants,
-  chipBase,
-  chipClasses,
-  chipVariants,
   cn,
   demoModules,
   demos,

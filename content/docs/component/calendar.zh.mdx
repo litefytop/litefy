@@ -17,9 +17,7 @@ description: 基于原生 JavaScript Date 的日历面板组件，支持受控�
 
 ### 限制日期
 
-- 非当月日期使用 `bg-muted` 背景色与 `text-muted-foreground` 文字色；选中或处于日期区间时统一使用 `bg-primary` 与 `text-primary-foreground` 激活
-- 所有日期格均无圆角，圆角只由日历外容器承担
-- 禁用日期独占 `rounded-none`、`bg-disabled`、`text-disabled-foreground` 与 `cursor-not-allowed`，不叠加悬停、激活或月外样式，不可聚焦、不可选择
+禁用格不可聚焦、不可选择，也不叠加悬停或激活样式。
 
 <ComponentPreview name="calendar-disabled" />
 
@@ -54,15 +52,9 @@ description: 基于原生 JavaScript Date 的日历面板组件，支持受控�
 | `style`                | `React.CSSProperties`                           | 根元素内联样式，可覆盖宽度                                                                                |
 | `classNames`           | `CalendarClassNames`                            | 日历头部、导航、网格、星期与日期格类名；不提供根节点槽位                                                      |
 
-日期为原生 JavaScript `Date` 值，按纯日历日期处理且视为不可变对象。
+日期为原生 `Date`，按日历日期处理且视为不可变；回调抛出锚定本地正午的新 `Date`，跨月运算钳制到月末。
 
-`onVisibleMonthChange` / `onChange` 抛出全新 `Date` 对象（锚定本地正午规避 DST）。
-
-跨月运算钳制到目标月最后一天：1 月 31 日 +1 月得到 2 月 28/29 日。
-
-`Calendar.calendarMonthLabels` 为进程级全局，在应用入口设置一次。
-
-同样影响 [DatePicker](/zh/docs/component/date-picker)；日网格星期缩写固定为英文。设置示例：`Calendar.calendarMonthLabels = ["一月", "二月", /* ... */]`。
+`Calendar.calendarMonthLabels` 为进程级全局，应用入口设一次，同时影响 [DatePicker](/zh/docs/component/date-picker)；日网格星期缩写固定英文。
 
 ---
 

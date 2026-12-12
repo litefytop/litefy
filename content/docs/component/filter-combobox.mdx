@@ -1,6 +1,6 @@
 ---
 title: Filter Combobox
-description: A collapsible filter combobox — the trigger shows only the rule count; open the panel and type a column, pick an operator and enter a value in one continuous token flow
+description: Collapsible compound filter — the trigger shows only the condition count; inside the panel you type a column, pick an operator and enter a value in one token flow
 ---
 
 ## Installation
@@ -9,19 +9,17 @@ description: A collapsible filter combobox — the trigger shows only the rule c
 
 ## Usage
 
-Collapsed, it is a single compact trigger button (h-7 outline, same height as the column picker): placeholder text when empty, "N conditions" once set; details and editing appear only in the panel.
+Collapsed it shows only the condition count; opening the panel lets you type a column, pick an operator and enter a value in one token flow.
 
 <ComponentPreview name="filter-combobox-basic" />
 
-Switching languages at runtime only requires swapping the `texts` object — the component ships no i18n runtime or language packs:
+Switching language at runtime replaces the `texts` object; the component ships no i18n runtime.
 
 <ComponentPreview name="filter-combobox-i18n" />
 
 ### Disabled
 
-`disabled` natively disables the trigger and every action button, marks the root element with `aria-disabled`, keeps the panel from opening, and stops rule editing, the suggestion list and input handling.
-
-The disabled appearance uses `bg-disabled`, `text-disabled-foreground` and `cursor-not-allowed`.
+`disabled` natively disables the trigger and every action button, marks the root `aria-disabled` and stops opening and rule editing.
 
 <ComponentPreview name="filter-combobox-disabled" />
 
@@ -31,33 +29,33 @@ The disabled appearance uses `bg-disabled`, `text-disabled-foreground` and `curs
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `fields` | `FilterComboboxField[]` **required** | Fields, aliases and the operators allowed for that column |
+| `fields` | `FilterComboboxField[]` **Required** | Fields, aliases and the operators each column allows |
 | `value` / `defaultValue` | `FilterRule[]` | Controlled / uncontrolled rule array, defaults to `[]` |
-| `onChange` | `(rules: FilterRule[]) => void` | Fires when the rules change |
-| `texts` | `FilterComboboxTexts` | Every replaceable string; each item is optional with an English default, see the table below |
-| `separators` | `string[]` | Range-value separators, defaults to `[",", "/", " ", "，", "～", "~", "–"]` |
-| `fetcher` | `(params, signal) => Promise<unknown>` | Optional; queries automatically when rules change, `AbortController` cancels in-flight requests |
+| `onChange` | `(rules: FilterRule[]) => void` | Rule change callback |
+| `texts` | `FilterComboboxTexts` | Every overridable string, each optional with an English default (see below) |
+| `separators` | `string[]` | Range separators, defaults to `[",", "/", " ", "，", "～", "~", "–"]` |
+| `fetcher` | `(params, signal) => Promise<unknown>` | Optional; queries automatically on rule change, cancelling in-flight requests via `AbortController` |
 | `onResult` / `onError` | callbacks | Query callbacks; cancelled requests never call back |
-| `resultCount` | `number` | Result count, announced to screen readers only through `role="status"` |
-| `renderOption` | `FilterOptionRender` | Suggestion-row render channel; skins use it to inject row appearance, otherwise the unstyled default implementation applies |
-| `disabled` | `boolean` | Group-level disable: the trigger and action buttons are natively disabled, the panel does not open, the root element is marked `aria-disabled`; defaults to `false` |
-| `dialogClassNames` / `dialogStyles` | `FilterComboboxDialogClassNames` / `FilterComboboxDialogStyles` | Passed straight to the internal Dialog (the same one as `command`); `content` is concatenated with `classNames.panel` |
-| `className` | `string` | Custom class for the field root, merged with `classNames.root`; defaults to `min-w-0 shrink-0` (content width) so it sits beside the column picker in a toolbar |
-| `style` | `React.CSSProperties` | Inline styles for the field root, merged with `styles.root` |
-| `classNames` | `FilterComboboxClassNames` | Slot classes: `root` / `trigger` / `triggerLabel` / `panel` / `list` plus the input-area and suggestion-row slots |
-| `styles` | `FilterComboboxStyles` | Inline style slots named like `classNames`; the panel inherits the Dialog content wholesale — width and appearance match the Dialog |
-| `ref` | `FilterComboboxRef` | Command handle, see the table below |
+| `resultCount` | `number` | Result count, announced to screen readers via `role="status"` |
+| `renderOption` | `FilterOptionRender` | Suggestion row renderer, used by the skin to inject row looks; default unstyled |
+| `disabled` | `boolean` | Group disable: trigger and action buttons natively disabled, panel cannot open, root marked `aria-disabled`, defaults to `false` |
+| `dialogClassNames` / `dialogStyles` | `FilterComboboxDialogClassNames` / `FilterComboboxDialogStyles` | Pass through to the inner Dialog (same as `command`); `content` is concatenated with `classNames.panel` |
+| `className` | `string` | Field root class merged with `classNames.root`; defaults to `min-w-0 shrink-0` sized to content for toolbars and column pickers |
+| `style` | `React.CSSProperties` | Field root inline style merged with `styles.root` |
+| `classNames` | `FilterComboboxClassNames` | Slots: `root` / `trigger` / `triggerLabel` / `panel` / `list` plus input-area and suggestion-row slots |
+| `styles` | `FilterComboboxStyles` | Inline styles named like `classNames`; the panel reuses the Dialog content wholesale — width and look match Dialog |
+| `ref` | `FilterComboboxRef` | Command handle, see below |
 
 ### FilterComboboxField
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `name` | `string` | Field name; suggestions filter on it |
+| `name` | `string` | Field name, used to filter suggestions |
 | `label` | `string` | Display label, also matched by suggestion filtering |
-| `type` | `"text" \| "number" \| "date" \| "enum"` | Decides the value-stage input form and validation rules |
-| `aliases?` | `string[]` | Aliases, also matched by suggestion filtering |
-| `operators` | `FilterOperator[]` | Operators allowed for that column, maintained per column by the developer — the component never fills them in |
-| `options?` | `{ label, value }[]` | `enum` field suggestions; values validate against them |
+| `type` | `"text" \| "number" \| "date" \| "enum"` | Decides the value-stage input and validation |
+| `aliases?` | `string[]` | Aliases, matched by suggestion filtering |
+| `operators` | `FilterOperator[]` | Operators allowed on this column, maintained per column by you — never filled in |
+| `options?` | `{ label, value }[]` | Candidates for `enum` fields; values are validated against them |
 
 `FilterOperator` values: `is` `isNot` `contains` `notContains` `gt` `gte` `lt` `lte` `between` `notBetween` `before` `after` `isEmpty` `isNotEmpty`.
 
@@ -65,62 +63,62 @@ The disabled appearance uses `bg-disabled`, `text-disabled-foreground` and `curs
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `id` | `string` | Rule identity |
-| `field` | `string` | Field name, matching a `name` in `fields` |
+| `id` | `string` | Rule id |
+| `field` | `string` | Field name matching `fields`' `name` |
 | `operator` | `FilterOperator` | Operator |
-| `value` | `string \| string[] \| null` | One value, two values for a range (`between` / `notBetween`), or `null` for no-value operators |
+| `value` | `string \| string[] \| null` | One value, two for ranges (`between` / `notBetween`), `null` for valueless operators |
 
-The rule array is the component's `value` / `onChange` contract; pass it straight to `toFilterParams(rules)` to flatten it before requesting the backend.
+The rule array is the `value` / `onChange` contract; flatten it with `toFilterParams(rules)` before hitting the backend.
 
 ### FilterComboboxTexts
 
-Every user-visible string lives in `texts`, each optional with an English default; switching languages at runtime is just swapping in another `texts` object — dictionaries live on the host side, so the component adds zero size.
+All copy lives in `texts`, each optional with an English default; keep dictionaries on the host side.
 
 | Field | Default | Description |
 | --- | --- | --- |
-| `triggerText` | `Filter` | Trigger copy; with rules the component appends a parenthesized count suffix, so there is no separate count field |
+| `triggerText` | `Filter` | Trigger copy; with rules the component appends a parenthesised count — there is no separate count field |
 | `placeholder` | `Add a filter` | Input placeholder in the `field` stage with no rules |
-| `fieldPlaceholder` / `operatorPlaceholder` / `valuePlaceholder` | `Column name` / `Operator` / `Value` | The three stage placeholders |
-| `emptyFieldsText` / `emptyOperatorsText` / `emptyValuesText` | `No matching columns` and so on | Empty-suggestion copy for the three stages |
-| `invalidValueText` / `invalidRangeText` / `invertedRangeText` | `Enter a value` and so on | Validation-failure announcements |
-| `enterSelectText` / `escHintText` | `Select` / `Cancel` | Hint-row copy for the `field` / `operator` stages |
-| `enterEditText` / `deleteHintText` / `spaceSearchText` | `Edit` / `Delete` / `Search fields` | Hint-row copy in the rule-list state |
-| `dateValueHint` | `Format YYYY-MM-DD` | Date-field format hint |
-| `separatorLabel` | `Separate with` | Explanatory text for the separator key caps |
-| `separatorKeys` | `["␣", ",", "/"]` | Key caps for number ranges |
-| `dateSeparatorKeys` | `["␣", ",", "/", "-"]` | Key caps for date ranges |
-| `cancelDraftText` / `submitText` / `clearText` | `Cancel draft` / `Apply` / `Clear all` | Accessible names for discard / confirm / clear |
-| `removeLabel` | `Remove filter` | Accessible name for the rule-row remove button |
-| `loadingText` / `errorText` | `Loading` / `""` | Status-area copy |
-| `resultCountText` | `{count} results` | Result-count announcement, with a `{count}` placeholder |
-| `operatorLabels` | Full-word operator names | Renames each `FilterOperator` one by one |
+| `fieldPlaceholder` / `operatorPlaceholder` / `valuePlaceholder` | `Column name` / `Operator` / `Value` | Placeholders for the three stages |
+| `emptyFieldsText` / `emptyOperatorsText` / `emptyValuesText` | `No matching columns` etc. | Empty-suggestion copy per stage |
+| `invalidValueText` / `invalidRangeText` / `invertedRangeText` | `Enter a value` etc. | Validation announcements |
+| `enterSelectText` / `escHintText` | `Select` / `Cancel` | Hint row in the `field` / `operator` stages |
+| `enterEditText` / `deleteHintText` / `spaceSearchText` | `Edit` / `Delete` / `Search fields` | Hint row in the rule-list state |
+| `dateValueHint` | `Format YYYY-MM-DD` | Date format hint |
+| `separatorLabel` | `Separate with` | Explanation beside the separator key caps |
+| `separatorKeys` | `["␣", ",", "/"]` | Numeric range key caps |
+| `dateSeparatorKeys` | `["␣", ",", "/", "-"]` | Date range key caps |
+| `cancelDraftText` / `submitText` / `clearText` | `Cancel draft` / `Apply` / `Clear all` | Accessible names for discard / apply / clear |
+| `removeLabel` | `Remove filter` | Accessible name for the row remove button |
+| `loadingText` / `errorText` | `Loading` / `""` | Status area copy |
+| `resultCountText` | `{count} results` | Result announcement with the `{count}` placeholder |
+| `operatorLabels` | English operator names | Replaces names per `FilterOperator` |
 
 ### FilterComboboxRef
 
 | Method | Description |
 | --- | --- |
-| `reset()` | Clears the rules and returns to the `field` stage; has no effect while `disabled` |
-| `submit()` | Runs one query manually; has no effect while `disabled` |
+| `reset()` | Clears rules and returns to the `field` stage; no-op while `disabled` |
+| `submit()` | Runs one query manually; no-op while `disabled` |
 | `getRules()` | Reads the current rules |
-| `focusInput()` | Opens the panel first when it is closed and focuses the input; does not focus while `disabled` |
+| `focusInput()` | Opens the panel if closed and focuses the input; no focus while `disabled` |
 
 ## Keyboard Interactions
 
 | Key | Description |
 | --- | --- |
-| `↑` / `↓` | Cycle through the suggestion list; in the rule-list state, move the highlighted rule |
-| `Space` / `→` | In the `field` stage with empty input, switch from the rule list to the field-name suggestions (Space never enters the draft) |
-| `Enter` | In the suggestion state, select the active item (in the `value` stage picks the suggestion when present, otherwise commits the draft); in the rule-list state, edit the highlighted rule |
-| `Del` | In the rule-list state, delete the highlighted rule |
-| `Esc` | Steps back one level at a time through `value → operator → field`; in the `field` stage closes the panel directly |
-| `Backspace` | In the `field` stage with empty input, deletes the last rule; in the field-suggestion state, returns to the rule list (without deleting rules) |
+| `↑` / `↓` | Cycles the suggestion list; in the rule-list state moves the highlighted rule |
+| `Space` / `→` | In the `field` stage with empty input, switches from the rule list to field suggestions (the space is not committed) |
+| `Enter` | In suggestion state picks the current item (value stage takes a suggestion when present, otherwise applies the draft); in the rule list edits the highlighted rule |
+| `Del` | In the rule list deletes the highlighted rule |
+| `Esc` | Steps back `value → operator → field`; in the `field` stage closes the panel |
+| `Backspace` | In the `field` stage with empty input removes the last rule; in field suggestions returns to the rule list (deleting nothing) |
 
 ## Data Attributes
 
 | Attribute | Description |
 | --- | --- |
-| `data-slot="filter-combobox"` | Root element; the other slots are `trigger` / `panel` / `bar` / `prefix` / `draft` / `rules-list` |
+| `data-slot="filter-combobox"` | On the root; other slots are `trigger` / `panel` / `bar` / `prefix` / `draft` / `rules-list` |
 | Other `data-slot` values | `rule-row` / `list` / `suggestion-list` / `footer` / `hint-arrows` / `hint` / `hint-keys` |
 | `[data-open]` | On the trigger — present while the panel is open |
-| `[data-highlighted]` | On suggestion rows and rule rows — the keyboard-active item |
-| `[data-loading]` / `[data-error]` | On the status container — the matching loading / error state |
+| `[data-highlighted]` | On suggestion rows and rule rows — the current keyboard item |
+| `[data-loading]` / `[data-error]` | On the status container — loading / error state |

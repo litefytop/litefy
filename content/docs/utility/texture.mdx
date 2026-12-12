@@ -1,0 +1,29 @@
+---
+title: Texture
+description: Pure styling texture classes — dot and grid patterns on any bg-* surface, following radius and clipping.
+---
+
+## Usage
+
+Pure styling classes that tile a pattern inside a surface: shape and clipping belong to geometry, classes ship with the scheme stylesheet.
+
+<ComponentPreview name="texture-basic" />
+
+### Grid
+
+The same scale answers a line grid.
+
+<ComponentPreview name="texture-grid" />
+
+## Class Reference
+
+| Class | What it sets |
+| --- | --- |
+| `texture-dots` | Dots: one dot of radius `--texture-dot` per `--texture-pitch` square |
+| `texture-grid` | Grid: one `--texture-line` line per axis per square |
+
+Depth reads `--texture-ink`, density reads `--texture-pitch`, both overridable inline per instance. Textures paint on a `::before` layer, stack over any `bg-*` and clip to `border-radius`; do not stack where the target already uses `::before`, and move the texture container out when it must clear a floating layer.
+
+## Keyboard Interactions
+
+`texture-*` takes no keys, is not focusable and stays out of the accessibility tree.

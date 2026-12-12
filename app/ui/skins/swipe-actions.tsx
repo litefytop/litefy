@@ -68,7 +68,7 @@ const surfaceClasses = /* @__PURE__ */ cn(surfaceLayoutClasses, "bg-background t
 const surfaceDisabledClasses = /* @__PURE__ */ cn(surfaceLayoutClasses, "bg-disabled text-disabled-foreground");
 
 const hintClasses =
-  "flex size-4 shrink-0 items-center text-muted-foreground [&_svg]:size-full " +
+  "flex size-4 shrink-0 items-center typo-secondary [&_svg]:size-full " +
   "motion-safe:animate-swipe-hint [--hint-nudge-x:-4px] group-data-[direction=right]/swipe:[--hint-nudge-x:4px] " +
   "group-data-[direction=right]/swipe:order-first group-data-[dragging]/swipe:hidden data-hidden:hidden";
 

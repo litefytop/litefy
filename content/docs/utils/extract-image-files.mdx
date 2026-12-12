@@ -1,6 +1,6 @@
 ---
 title: extract-image-files
-description: Pull image files out of a clipboard event as previewable attachments — pairs with Prompt Bar's onPaste
+description: Pull previewable image files out of a clipboard event — pairs with Prompt Bar's onPaste
 ---
 
 ## Installation
@@ -9,27 +9,25 @@ description: Pull image files out of a clipboard event as previewable attachment
 
 ## Usage
 
-Pulls image files out of a clipboard event as previewable attachments — pairs with Prompt Bar's `onPaste`; each item carries the file, its name and a session preview URL the consumer must revoke.
+Extracts previewable image files from a clipboard event, paired with Prompt Bar's `onPaste`; the caller revokes preview URLs when done.
 
 ```tsx
 import { extractImageFiles } from "@/ui";
 
-function onPaste(e: React.ClipboardEvent) {
-  const images = extractImageFiles(e.clipboardData);
-  images.forEach(({ name, url, file }) => addAttachment({ name, previewUrl: url, file }));
-}
+const images = extractImageFiles(e.clipboardData);
+images.forEach(({ name, url, file }) => addAttachment({ name, previewUrl: url, file }));
 ```
 
 ## API Reference
 
 ### extractImageFiles
 
-Accepts a `DataTransfer` (or `null`, which is a safe no-op returning `[]`) and returns one `ExtractedImageFile` per image found.
+Takes a `DataTransfer` (`null` is a safe no-op returning `[]`) and returns one `ExtractedImageFile` per image.
 
 #### Returns
 
-| Property | Type | Description |
-|------|------|-------------|
-| `name` | `string` | File name, falling back to `pasted-image` for unnamed bitmaps |
-| `url` | `string` | `URL.createObjectURL(file)` — a session preview URL the consumer must revoke |
-| `file` | `File` | The raw image file, ready for upload |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `name` | `string` | File name; nameless pasted bitmaps fall back to `pasted-image` |
+| `url` | `string` | `URL.createObjectURL(file)` — session preview URL, revoke when done |
+| `file` | `File` | The original image file, ready to upload |

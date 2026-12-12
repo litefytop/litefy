@@ -1,6 +1,6 @@
 ---
 title: Disclosure
-description: A lightweight disclosure over native details + summary — open state managed by the browser with no controlled API, with accordion grouping, a borderless variant and upward expansion
+description: Lightweight native details + summary disclosure, one of two with Collapse — open state owned by the browser, uncontrolled, with accordion grouping, borderless variant and upward direction
 ---
 
 ## Installation
@@ -9,129 +9,113 @@ description: A lightweight disclosure over native details + summary — open sta
 
 ## Usage
 
-A native `<details>` + `<summary>` disclosure — expanding, exclusivity and keyboard activation come from the browser, the state lives in the DOM and there is no controlled API.
+Native `<details>` disclosure; opening and exclusivity belong to the browser; use [Collapse](/en/docs/component/collapse) when you need control.
 
-<ComponentPreview
-  name="disclosure-basic"
-/>
-
-> Disclosure and Collapse are an either-or pair: Disclosure is implemented over native elements with zero JS state and toggles instantly (no animation); pick Collapse when you need controlled open state (`open` / `onOpenChange` driving the state) or a height animation — its panel and state handling are slightly heavier.
+<ComponentPreview name="disclosure-basic" />
 
 ### Variants
 
-`variant` switches the look: `bordered` (default) keeps the card frame with the body separator; `borderless` is a plain text trigger without any frame, giving hover feedback through an underline.
+`variant` switches the look: `bordered` (default) frames the card with a divider above the body, `borderless` is a plain text trigger row.
 
-<ComponentPreview
-  name="disclosure-borderless"
-/>
+<ComponentPreview name="disclosure-borderless" />
 
-### Expand direction
+### Direction
 
-`direction="up"` expands the content above the trigger; the trigger stays at the bottom edge.
+`direction="up"` expands the content above the trigger, which stays at the bottom.
 
-<ComponentPreview
-  name="disclosure-direction"
-/>
+<ComponentPreview name="disclosure-direction" />
 
 ### Disabled
 
-`disabled` cancels trigger activation and preserves the current open state; the content area remains interactive.
+`disabled` cancels trigger activation and keeps current state; content stays interactive.
 
-<ComponentPreview
-  name="disclosure-disabled"
-/>
+<ComponentPreview name="disclosure-disabled" />
 
 ### Disclosure group
 
-`DisclosureGroup` renders a group of disclosures data-driven through `items`; every item expands independently by default.
+`DisclosureGroup` renders a group from `items`, each independent by default.
 
-<ComponentPreview
-  name="disclosure-group"
-/>
+<ComponentPreview name="disclosure-group" />
 
-### Accordion grouping
+### Accordion group
 
-The group-level `accordion` enables exclusivity: every item gets the same native `name`, opening one closes the others, and everything may be closed. Minimum versions: Chrome 126+, Safari 17.2+, Firefox 130+; older browsers fall back to independent panels.
+Group-level `accordion` turns on exclusivity: every item shares the same native `name`, opening one closes the rest, and all may close. Requires Chrome 126+, Safari 17.2+, Firefox 130+; older browsers fall back to independent panels.
 
-<ComponentPreview
-  name="disclosure-group-accordion"
-/>
+<ComponentPreview name="disclosure-group-accordion" />
 
 ## API Reference
 
 ### High-level Components
 
-Ready-to-use composite components.
-
 #### Disclosure
 
-A native `<details>` disclosure. The open state is managed by the DOM and cannot be controlled; `onOpenChange` only notifies and never drives the state.
+Native `<details>` disclosure: the DOM owns open state, `onOpenChange` only notifies.
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `label` | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | Trigger label; accepts a function receiving the open state (mirrored from the native toggle event) |
-| `icon` | `React.ReactNode \| ((open: boolean) => React.ReactNode) \| null` | Expand/collapse icon, defaults to `ChevronDown` rotating with the native open state; pass `null` to render no icon |
-| `variant` | `"bordered" \| "borderless"` | Look variant: `bordered` keeps the card frame and body separator; `borderless` is a plain text trigger, defaults to `"bordered"` |
-| `direction` | `"down" \| "up"` | Expand direction: `down` expands below the trigger; `up` above it, defaults to `"down"` |
-| `defaultOpen` | `boolean` | Initial open state mapped to the native `open` attribute, defaults to `false` |
-| `onOpenChange` | `(open: boolean) => void` | Open-state notification callback (listen-only) |
+| `label` | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | Trigger content, may take the open state (mirrored from the native toggle event) |
+| `icon` | `React.ReactNode \| ((open: boolean) => React.ReactNode) \| null` | Expand icon, defaults to `ChevronDown` rotating with the native open state; `null` renders none |
+| `variant` | `"bordered" \| "borderless"` | Look: `bordered` frames the card with a body divider; `borderless` is a plain text row, defaults to `"bordered"` |
+| `direction` | `"down" \| "up"` | Expansion direction, defaults to `"down"` |
+| `defaultOpen` | `boolean` | Initial open state, mapped to the native `open` attribute, defaults to `false` |
+| `onOpenChange` | `(open: boolean) => void` | Open change notification; listens only, never controls |
 | `onToggle` | `React.ReactEventHandler<HTMLDetailsElement>` | Listens to the native toggle event |
-| `name` | `string` | Native exclusive group name; disclosures sharing a name form an accordion group (Chrome 126+ / Safari 17.2+ / Firefox 130+) |
-| `disabled` | `boolean` | Cancels trigger activation and preserves the current open state; the content area stays interactive, defaults to `false` |
-| `itemKey` | `string` | Suffix for the trigger and panel ids, used for accessibility association |
-| `className` | `string` | Custom classes, applied to the root `<details>` element |
-| `style` | `React.CSSProperties` | Inline styles, applied to the root element |
-| `classNames` | `{ trigger?: string; icon?: string; panel?: string; body?: string }` | Custom classes for the four slots: trigger (`<summary>`), icon, panel container, body |
+| `name` | `string` | Native exclusivity group name; same-name disclosures form an accordion (Chrome 126+ / Safari 17.2+ / Firefox 130+) |
+| `disabled` | `boolean` | Cancels trigger activation and keeps current state; content stays interactive, defaults to `false` |
+| `itemKey` | `string` | Suffix for trigger and panel ids used in aria wiring |
+| `className` | `string` | Custom class on the root `<details>` |
+| `style` | `React.CSSProperties` | Inline style on the root |
+| `classNames` | `{ trigger?: string; icon?: string; panel?: string; body?: string }` | Slots for trigger (`<summary>`), icon, panel container and body |
 | `styles` | `{ trigger?: React.CSSProperties; icon?: React.CSSProperties; panel?: React.CSSProperties; body?: React.CSSProperties }` | Inline styles for the same four slots |
 | `children` | `React.ReactNode` | Disclosure content |
-| `...props` | `React.ComponentProps<"details">` | Supports all native details props (except `open` — the state is managed by the DOM) |
+| `...props` | `React.ComponentProps<"details">` | All native details props (except `open` — the DOM owns it) |
 
 #### DisclosureGroup
 
-A disclosure group rendered into a plain `<div>` container; every item expands independently by default.
+A disclosure group in a plain `<div>`, items independent by default.
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `items` | `DisclosureItemConfig[]` | Array of disclosure config items **Required** |
-| `accordion` | `boolean` | Enables exclusive accordion mode (native `name` grouping) with at most one item open, defaults to `false` |
-| `variant` | `"bordered" \| "borderless"` | Look variant: `bordered` keeps the card frame on the group root with separators between items; `borderless` drops the frame, defaults to `"bordered"` |
-| `direction` | `"down" \| "up"` | Group-level expand direction: `down` expands below the trigger; `up` above it, defaults to `"down"`, item-level takes precedence |
-| `disabled` | `boolean` | Disables toggling for the entire group and preserves the current expanded state, defaults to `false` |
-| `defaultActiveKeys` | `string[]` | Initially open items (uncontrolled); item-level `defaultOpen` takes precedence |
-| `common` | `{ className?: string; classNames?: { trigger?: string; icon?: string; panel?: string; body?: string }; styles?: { trigger?: React.CSSProperties; icon?: React.CSSProperties; panel?: React.CSSProperties; body?: React.CSSProperties }; icon?: React.ReactNode \| ((open: boolean) => React.ReactNode) }` | Uniform configuration applied to every item; the item's own configuration takes precedence |
-| `className` | `string` | Custom styles for the container; defaults to `w-full min-w-0` |
-| `...props` | `React.ComponentProps<"div">` | Supports all native div props |
+| `items` | `DisclosureItemConfig[]` | Item configs. **Required** |
+| `accordion` | `boolean` | Accordion exclusivity via the native `name` group, one open at a time, defaults to `false` |
+| `variant` | `"bordered" \| "borderless"` | Look: `bordered` frames the root with dividers, `borderless` drops the frame, defaults to `"bordered"` |
+| `direction` | `"down" \| "up"` | Group expansion direction, defaults to `"down"`; item-level overrides |
+| `disabled` | `boolean` | Disables toggling and keeps current state, defaults to `false` |
+| `defaultActiveKeys` | `string[]` | Initially open items (uncontrolled); item-level `defaultOpen` wins |
+| `common` | `{ className?: string; classNames?: { trigger?: string; icon?: string; panel?: string; body?: string }; styles?: {...}; icon?: React.ReactNode \| ((open: boolean) => React.ReactNode) }` | Applied to every item; per-item config wins |
+| `className` | `string` | Container custom class; defaults to `w-full min-w-0` |
+| `...props` | `React.ComponentProps<"div">` | All native div props |
 
 #### DisclosureItemConfig
 
-Extends all `Disclosure` props except `children`, `itemKey`, and `name`.
+Inherits every `Disclosure` prop except `children`, `itemKey`, `name`.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `itemKey` | `string` | Unique identifier of the item **Required** |
-| `panel` | `React.ReactNode` | Content shown in the panel **Required** |
-| `label` | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | Trigger label; accepts a function receiving the open state |
-| `icon` | `React.ReactNode \| ((open: boolean) => React.ReactNode) \| null` | Expand/collapse icon, defaults to `ChevronDown`; pass `null` to render no icon |
-| `disabled` | `boolean` | Prevents toggling for this item and preserves its current expanded state; also applies when the entire group is disabled |
-| `defaultOpen` | `boolean` | Initial open state of this item, takes precedence over the group-level `defaultActiveKeys` |
-| `direction` | `"down" \| "up"` | Expand direction of this item, overrides the group-level `direction` |
-| `onOpenChange` | `(open: boolean) => void` | Fired when this item opens or closes |
-| `onToggle` | `React.EventHandler<HTMLDetailsElement>` | Native `toggle` event handler; coexists with `onOpenChange` |
-| `classNames` | `DisclosureClassNames` | Per-item part class names; take precedence over the group's `common` |
-| `styles` | `DisclosureStyles` | Per-item part inline styles; take precedence over the group's `common` |
+| `itemKey` | `string` | Unique item id. **Required** |
+| `panel` | `React.ReactNode` | Panel content. **Required** |
+| `label` | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | Trigger content, may take the open state |
+| `icon` | `React.ReactNode \| ((open: boolean) => React.ReactNode) \| null` | Expand icon, defaults to `ChevronDown`; `null` renders none |
+| `disabled` | `boolean` | Blocks toggling this item and keeps its state; also applies when the group is disabled |
+| `defaultOpen` | `boolean` | Opens this item initially, outranking the group's `defaultActiveKeys` |
+| `direction` | `"down" \| "up"` | Item expansion direction, overriding the group `direction` |
+| `onOpenChange` | `(open: boolean) => void` | Fires when this item opens or closes |
+| `onToggle` | `React.EventHandler<HTMLDetailsElement>` | Native `toggle` callback, alongside `onOpenChange` |
+| `classNames` | `DisclosureClassNames` | Per-item slots, outranking group `common` |
+| `styles` | `DisclosureStyles` | Per-item inline styles, outranking group `common` |
 
 ## Keyboard Interactions
 
 | Key | Description |
 | --- | --- |
-| `Enter` / `Space` | The native `<summary>` expands or collapses the disclosure; activation is cancelled when disabled, and disabled items stay focusable while announcing `aria-disabled` |
-| `Tab` | Reaches the trigger rows, including disabled items; the content of a collapsed disclosure is hidden by the browser, so its focusable elements leave the tab order and accessibility tree and are restored once expanded |
+| `Enter` / `Space` | Expanded or collapsed by the native `<summary>`; disabled items cancel activation but stay focusable and announce `aria-disabled` |
+| `Tab` | Reaches the trigger row (including disabled ones); collapsed content is hidden by the browser, so its focusables leave the Tab order and accessibility tree until expanded |
 
 ## Data Attributes
 
 | Attribute | Description |
 | --- | --- |
-| `[open]` | Native attribute — present on the root `<details>` element while expanded; the skin uses it to drive icon rotation and hover tinting |
-| `[data-open]` | On the root element — mirrors the native open state, updated with the toggle event |
-| `[data-direction]` | On the root element — `"down"` or `"up"`, marks the expand direction |
-| `[data-disabled]` | On the root element — present when `disabled` is `true` |
+| `[open]` | Native attribute — present on the root `<details>` while open; the skin drives icon rotation and hover tint from it |
+| `[data-open]` | On the root — mirrors the native state, updated on toggle |
+| `[data-direction]` | On the root — `"down"` or `"up"` |
+| `[data-disabled]` | On the root — present when `disabled` is `true` |

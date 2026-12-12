@@ -1,6 +1,6 @@
 ---
 title: Input
-description: An input component with leading/trailing slots and validation states
+description: Input with leading and trailing slots and validation state
 ---
 
 ## Installation
@@ -9,25 +9,25 @@ description: An input component with leading/trailing slots and validation state
 
 ## Usage
 
-An input with leading/trailing slots.
+An input with leading and trailing slots.
 
-<ComponentPreview
-  name="input-basic"
-/>
+<ComponentPreview name="input-basic" />
+
+### Compact
+
+`size="compact"` drops to 28px with no radius, level with compact buttons, for toolbars and filter panels.
+
+<ComponentPreview name="input-compact" />
 
 ### Field
 
-Passing any of `label` / `description` / `validate` assembles a field: the label floats into the notch in the input's top border and shrinks as it lands; a leading slot keeps it floated — the slot drops into the value's band instead of pushing the label aside.
+Any of `label` / `description` / `validate` assembles the field, with the label set into the notch; a leading slot keeps the label floated.
 
 <ComponentPreview name="input-field" />
 
 ### Disabled
 
-`disabled` natively disables the input, and clicking the field shell does not pass focus to the input.
-
-The shell uses `bg-disabled`, `text-disabled-foreground`, `cursor-not-allowed` and `select-none`.
-
-The input area uses `pointer-events-none` to prevent text selection.
+`disabled` natively disables the input; clicking the shell passes no focus and the value cannot be selected.
 
 <ComponentPreview name="input-disabled" />
 
@@ -35,68 +35,67 @@ The input area uses `pointer-events-none` to prevent text selection.
 
 ### High-level Components
 
-Ready-to-use composite components.
-
 #### Input
 
-The input component with slots and validation support.
+Input with slots and validation support.
 
-| Prop              | Type                                                                                            | Description                                                                                                                                                   |
-| ----------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `type`            | `'text' \| 'email' \| 'url' \| 'tel' \| 'search'`                                               | Input type; the list deliberately omits `password` — use Password for password input (with a visibility toggle) and InputOtp for one-time codes               |
-| `leading`         | `ReactNode`                                                                                     | Leading slot content (e.g., icons)                                                                                                                            |
-| `trailing`        | `ReactNode`                                                                                     | Trailing slot content (e.g., buttons, icons)                                                                                                                  |
-| `invalid`         | `boolean`                                                                                       | Whether the input is in an invalid state                                                                                                                      |
-| `label`           | `React.ReactNode`                                                                               | Floating label, notched into the top border when floated (on focus, content or a leading slot); it also serves as the input's accessible name                     |
-| `description`     | `React.ReactNode`                                                                               | Helper text rendered below the input; replaced by the error message when validation fails                                                                     |
-| `validate`        | `(value: string) => FieldValidateResult`                                                        | Validation function; a string is the error message, `false` marks invalid with no message, `null`/`true` passes; passing it switches the input into field mode |
-| `validateTrigger` | `'submit' \| 'change' \| 'blur'`                                                                | When validation runs; on submit all fields gate together, and a field with an existing error revalidates on change, defaults to `'submit'`                    |
-| `fieldClassNames` | `FieldClassNames` | Class name slots of the field mechanism (label, description, validation hint) |
-| `className`       | `string`                                                                                        | Custom class for the field shell; defaults to `w-full min-w-0 max-w-[20rem]` (20rem maximum)                                                                  |
-| `style`           | `React.CSSProperties`                                                                           | Inline style for the field shell                                                                                                                              |
-| `classNames`      | `{ field?: string; leading?: string; trailing?: string; root?: string }`                        | Custom class names for the field frame (`field`), the leading/trailing slots and the inner input (`root`)                                                     |
-| `styles`          | `{ leading?: React.CSSProperties; trailing?: React.CSSProperties; root?: React.CSSProperties }` | Inline styles for the leading/trailing slots and the inner input (`root`)                                                                                     |
-| `...props`        | `React.ComponentProps<"input">`                                                                 | Supports all native input props (except `type`, `className`)                                                                                                  |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `type` | `'text' \| 'email' \| 'url' \| 'tel' \| 'search'` | Input type; the allowlist deliberately omits password — use Password (with a reveal toggle) for passwords and InputOtp for one-time codes |
+| `leading` | `ReactNode` | Leading slot content (such as an icon) |
+| `trailing` | `ReactNode` | Trailing slot content (button, icon) |
+| `invalid` | `boolean` | Whether the input is invalid |
+| `size` | `'regular' \| 'compact'` | Size tier: `compact` is 28px high with no radius, level with compact buttons; defaults to `regular` |
+| `label` | `React.ReactNode` | Floating label set into the notch when floated (focus, value or leading slot); also the accessible name |
+| `description` | `React.ReactNode` | Helper text below the input, replaced by the error message on failure |
+| `validate` | `(value: string) => FieldValidateResult` | Validation; a string is the error copy, `false` marks invalid without copy, `null` / `true` passes; supplying it enters field mode |
+| `validateTrigger` | `'submit' \| 'change' \| 'blur'` | When to validate; submit gates all fields together and an existing error re-validates on change, defaults to `'submit'` |
+| `fieldClassNames` | `FieldClassNames` | Classes for field mechanism slots (label, description, validation message) |
+| `className` | `string` | Field shell class; defaults to `w-full min-w-0 max-w-[20rem]` |
+| `style` | `React.CSSProperties` | Field shell inline style |
+| `classNames` | `{ field?: string; leading?: string; trailing?: string; root?: string }` | Classes for the frame (`field`), leading / trailing slots and the inner input (`root`) |
+| `styles` | `{ leading?: React.CSSProperties; trailing?: React.CSSProperties; root?: React.CSSProperties }` | Inline styles for leading / trailing slots and the inner input (`root`) |
+| `...props` | `React.ComponentProps<"input">` | All native input props (except `type`, `className`) |
 
 ---
 
 ### Composable Components
 
-The three parts assembled inside the composite, for building your own input; each takes `className` and spreads native props onto its element.
+The three parts the composite assembles, for building an input yourself; each takes `className` and passes native props to its element.
 
 #### InputRoot
 
-The native input. Generates its own `id` when none is passed, so a label can point at it.
+The native input; generates an `id` when none is passed so a label can point at it.
 
-| Prop        | Type                            | Description                                          |
-| ----------- | ------------------------------- | ---------------------------------------------------- |
-| `className` | `string`                        | Custom CSS class                                     |
-| `...props`  | `React.ComponentProps<"input">` | Supports all native input props (except `className`) |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"input">` | All native input props (except `className`) |
 
 #### InputLeading
 
-The slot before the input, for icons and other cues.
+The slot before the input, for icons and hints.
 
-| Prop        | Type                           | Description                    |
-| ----------- | ------------------------------ | ------------------------------ |
-| `className` | `string`                       | Custom CSS class               |
-| `...props`  | `React.ComponentProps<"span">` | Supports all native span props |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"span">` | All native span props |
 
 #### InputTrailing
 
-The slot after the input, for buttons, icons and other cues.
+The slot after the input, for buttons and icons.
 
-| Prop        | Type                           | Description                    |
-| ----------- | ------------------------------ | ------------------------------ |
-| `className` | `string`                       | Custom CSS class               |
-| `...props`  | `React.ComponentProps<"span">` | Supports all native span props |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"span">` | All native span props |
 
 ## Keyboard Interactions
 
-The component handles no keys. No part attaches `onKeyDown` — every key is handled by the native `<input>`, `Enter` included (which submits the wrapping form the way HTML prescribes).
+Takes no keys — the native `<input>` handles everything (`Enter` submits the outer form).
 
 ## Data Attributes
 
 | Attribute | Description |
 | --- | --- |
-| `[data-invalid]` | On the shell — present when the field is invalid |
+| `[data-invalid]` | On the shell — present while the field is invalid |

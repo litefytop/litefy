@@ -52,8 +52,7 @@ export type {
   CardSelectClassNames,
   CardSelectStyles,
 } from "@/ui";
-export { ChipGroup, chipBase, chipClasses, chipVariants } from "./chip-group";
-export type { ChipVariant } from "./chip-group";
+export { ChipGroup } from "./chip-group";
 export type { ChipGroupProps } from "@/ui";
 export type { SliderVariant } from "./slider";
 export {
@@ -88,10 +87,27 @@ export type { DatePickerProps } from "@/ui";
 export { Dialog, dialog } from "./dialog";
 export { Donut } from "./donut";
 export type { DonutProps } from "@/ui";
+export { DivergingBar } from "./diverging-bar";
+export type {
+  DivergingBarProps,
+  DivergingBarSeries,
+  DivergingBarSide,
+  DivergingBarClassNames,
+  DivergingBarStyles,
+} from "@/ui";
 export { Drawer } from "./drawer";
 export type { DrawerProps } from "@/ui";
 export { DropdownMenu } from "./dropdown-menu";
 export type { DropdownMenuProps } from "@/ui";
+export { DualAxes } from "./dual-axes";
+export type {
+  DualAxesProps,
+  DualAxesSeries,
+  DualAxesSeriesType,
+  DualAxesAxis,
+  DualAxesClassNames,
+  DualAxesStyles,
+} from "@/ui";
 export {
   FloatingToc,
   FloatingTocTrigger,
@@ -180,7 +196,7 @@ export type {
   OrderedListBoxProps,
   ListBoxClassNames,
   ListBoxStyles,
-  ListBoxControllerProps,
+  ListBoxNavigationProps,
 } from "@/ui";
 export type { ListBoxDensity } from "./listbox";
 export { Meter } from "./meter";
@@ -213,8 +229,6 @@ export { Progress } from "./progress";
 export type { ProgressProps } from "@/ui";
 export { Radar } from "./radar";
 export type { RadarProps } from "@/ui";
-export { Scatter } from "./scatter";
-export type { ScatterProps } from "@/ui";
 export { Radio, RadioGroup } from "./radio";
 export type { RadioProps, RadioGroupProps } from "@/ui";
 export type { RadioSize } from "./radio";
@@ -269,6 +283,7 @@ export type { TimelineProps } from "@/ui";
 export { ThoughtLine } from "./thought-line";
 export type { ThoughtLineProps } from "@/ui";
 export { Toaster } from "./toast";
+export type { ToastItemProps } from "../components/toast";
 export { Toc } from "./toc";
 export type { TocProps } from "@/ui";
 export { Toggle, ToggleGroup, type ToggleGroupVariant } from "./toggle";
@@ -279,8 +294,18 @@ export { Transfer } from "./transfer";
 export type { TransferProps } from "@/ui";
 export { Tree } from "./tree";
 export type { TreeProps } from "@/ui";
+export { Treemap } from "./treemap";
+export type { TreemapProps, TreemapItem, TreemapClassNames, TreemapStyles } from "@/ui";
 export { Upload } from "./upload";
 export type { UploadProps } from "@/ui";
+export { Waterfall } from "./waterfall";
+export type {
+  WaterfallProps,
+  WaterfallItem,
+  WaterfallItemType,
+  WaterfallClassNames,
+  WaterfallStyles,
+} from "@/ui";
 export { Watermark } from "./watermark";
 export type { WatermarkProps } from "@/ui";
 export { useTheme } from "../utils/use-theme";

@@ -3,6 +3,18 @@ import * as React from "react";
 import { PopoverContent, usePopoverTrigger } from "./popover";
 import type { FloatingPlacement } from "../utils/floating-position";
 type FloatingTocPlacement = "left" | "right";
+const HOVER_POINTER_QUERY = "(hover: hover) and (pointer: fine)";
+function subscribeHoverPointer(onStoreChange: () => void) {
+    const media = window.matchMedia(HOVER_POINTER_QUERY);
+    media.addEventListener("change", onStoreChange);
+    return () => media.removeEventListener("change", onStoreChange);
+}
+function getHoverPointerSnapshot() {
+    return window.matchMedia(HOVER_POINTER_QUERY).matches;
+}
+function getHoverPointerServerSnapshot() {
+    return true;
+}
 interface FloatingTocContextValue {
     placement: FloatingTocPlacement;
     open: boolean;
@@ -30,7 +42,8 @@ export interface FloatingTocProps {
     closeDelay?: number;
     children?: React.ReactNode;
 }
-export function FloatingToc({ placement = "right", triggerMode = "hover", open, defaultOpen = false, onOpenChange, openDelay = 200, closeDelay = 300, children }: FloatingTocProps) {
+export function FloatingToc({ placement = "right", triggerMode, open, defaultOpen = false, onOpenChange, openDelay = 200, closeDelay = 300, children }: FloatingTocProps) {
+    const hoverPointer = React.useSyncExternalStore(subscribeHoverPointer, getHoverPointerSnapshot, getHoverPointerServerSnapshot);
     const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen);
     const isControlled = open !== undefined;
     const innerOpen = isControlled ? open : uncontrolledOpen;
@@ -39,7 +52,7 @@ export function FloatingToc({ placement = "right", triggerMode = "hover", open, 
             setUncontrolledOpen(next);
         onOpenChange?.(next);
     }, [isControlled, onOpenChange]);
-    const mode = triggerMode === "hover" ? "hover" : "click";
+    const mode = (triggerMode ?? (hoverPointer ? "hover" : "press")) === "hover" ? "hover" : "click";
     const { triggerProps, contentProps, anchorName } = usePopoverTrigger({ open: innerOpen, onOpenChange: handleOpenChange, mode, hoverDelayOpen: openDelay, hoverDelayClose: closeDelay });
     const panelId = `floating-toc-${React.useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "")}`;
     const value = React.useMemo<FloatingTocContextValue>(() => ({ placement, open: innerOpen, onOpenChange: handleOpenChange, triggerProps, contentProps, anchorName, panelId, mode }), [placement, innerOpen, handleOpenChange, triggerProps, contentProps, anchorName, panelId, mode]);

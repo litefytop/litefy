@@ -2,20 +2,19 @@ import type { LinksFunction, MetaFunction } from "react-router";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import flatShowcaseHref from "./flat-showcase.css?url";
 import { AnimatedContent, Button, NavBar } from "@/ui/skins";
-import { buttonVariants, chipBase, chipVariants, cn } from "@/ui/skins";
+import { buttonVariants, cn } from "@/ui/skins";
 import { AppearancePanel } from "../components/appearance-panel";
 import { CopyStyleCss } from "../components/copy-style-css";
 import { BareNotFound } from "../components/bare-not-found";
+import { ShowcaseBackToTop } from "../components/showcase-back-to-top";
 import { CopySwatch } from "../components/copy-swatch";
 import { SiteSkinProvider } from "@/components/site-skin";
 import { siteSkin } from "@/components/site-skin-bundle";
 import { findStyleTemplate } from "../lib/style-templates";
 import {
-  ArrowLeft,
   ArrowRight,
   Check,
   CircleCheck,
-  House,
   Keyboard,
   Languages,
   Letters,
@@ -138,7 +137,7 @@ const COPY: Record<
       lead: string;
       cards: { title: string; body: string }[];
     };
-    footer: { tagline: string; docs: string; styles: string; install: string; rights: string };
+    footer: { tagline: string; rights: string };
   }
 > = {
   zh: {
@@ -276,9 +275,6 @@ const COPY: Record<
     },
     footer: {
       tagline: "风格方案是一份 CSS 包，不是一个配置文件。",
-      docs: "介绍",
-      styles: "样式",
-      install: "安装",
       rights: "Litefy UI — 本页观感全部由 flat-minimal 方案自身令牌渲染。",
     },
   },
@@ -417,9 +413,6 @@ const COPY: Record<
     },
     footer: {
       tagline: "A style scheme is a CSS package, not a config file.",
-      docs: "Introduction",
-      styles: "Styles",
-      install: "Installation",
       rights: "Litefy UI — this page is rendered entirely from the flat-minimal scheme's own tokens.",
     },
   },
@@ -453,7 +446,8 @@ function FlatShowcasePage() {
         <RulesBlock t={t} />
         <ClosingBlock t={t} />
       </main>
-      <SiteFooter t={t} lang={normalized} />
+      <SiteFooter t={t} />
+      <ShowcaseBackToTop lang={normalized} />
     </div>
   );
 }
@@ -567,7 +561,7 @@ function SectionHead({
   lead: string;
   onSurface?: boolean;
 }) {
-  const sub = onSurface ? "text-muted-foreground" : "text-foreground";
+  const sub = onSurface ? "typo-secondary" : "text-foreground";
   return (
     <div className="flex flex-col gap-2">
       <p className={cn(EYEBROW, sub)}>{eyebrow}</p>
@@ -636,7 +630,7 @@ function LawsBlock({ t }: { t: T }) {
           {l.items.map((item, i) => (
             <div key={item.tag} className="card bg-card text-card-foreground h-full max-w-none flex flex-col gap-4 p-6">
               <div className="flex items-center gap-2">
-                <span className={cn(chipBase, "bg-transparent text-muted-foreground")}>
+                <span className="chip bg-transparent typo-secondary">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="text-sm font-semibold">{item.tag}</h3>
@@ -807,7 +801,7 @@ function RulesBlock({ t }: { t: T }) {
           {r.principles.map((p) => (
             <div key={p.n} className="card bg-card text-card-foreground h-full max-w-none flex flex-col gap-4 p-6">
               <div className="flex items-center gap-2">
-                <span className={cn(chipBase, chipVariants.outline)}>
+                <span className="chip bg-transparent text-foreground">
                   {p.n}
                 </span>
                 <h3 className="text-sm font-semibold">{p.title}</h3>
@@ -887,45 +881,18 @@ function ClosingBlock({ t }: { t: T }) {
   );
 }
 
-function SiteFooter({ t, lang }: { t: T; lang: Lang }) {
-  const otherLang = lang === "zh" ? "en" : "zh";
+function SiteFooter({ t }: { t: T }) {
   return (
-    <footer className="border-t border-border px-4 py-8 md:px-6 lg:px-8 text-muted-foreground">
-      <div className={cn(CONTAINER, "flex flex-col gap-4")}>
-        <div className="flex flex-wrap items-center gap-4">
-          <span className="flex items-center gap-2 text-sm font-bold">
-            <span className="flex size-6 items-center justify-center bg-primary text-[10px] font-bold text-primary-foreground">
-              flat
-            </span>
-            Litefy
-            <span className="text-xs font-normal">{t.footer.tagline}</span>
+    <footer className="border-t border-border px-4 pt-8 pb-24 md:px-6 lg:px-8 typo-secondary">
+      <div className={cn(CONTAINER, "flex flex-col items-center gap-4 text-center")}>
+        <span className="flex flex-wrap items-center justify-center gap-2 text-sm font-bold">
+          <span className="flex size-6 items-center justify-center bg-primary text-[10px] font-bold text-primary-foreground">
+            flat
           </span>
-          <nav className="ms-auto flex flex-wrap gap-3">
-            <Link className="text-sm hover:underline" to={`/flat/${lang}/docs`}>
-              {t.footer.docs}
-            </Link>
-            <Link className="text-sm hover:underline" to={`/flat/${lang}/docs/styles`}>
-              {t.footer.styles}
-            </Link>
-            <Link className="text-sm hover:underline" to={`/flat/${lang}/docs/installation`}>
-              {t.footer.install}
-            </Link>
-          </nav>
-        </div>
-        <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
-          <span className="text-xs">{t.footer.rights}</span>
-          <Link to={`/flat/${lang}`} aria-label={t.home} title={t.home} className={cn(textLinkClass, "ms-auto")}>
-            <House className="size-4" aria-hidden />
-            {t.home}
-          </Link>
-          <Link
-            to={`/flat/${otherLang}/showcase/flat-minimal`}
-            className={textLinkClass}
-          >
-            <ArrowLeft className="size-4" aria-hidden />
-            {otherLang === "en" ? "English" : "中文"}
-          </Link>
-        </div>
+          Litefy
+          <span className="text-xs font-normal">{t.footer.tagline}</span>
+        </span>
+        <span className="w-full border-t border-border pt-4 text-xs">{t.footer.rights}</span>
       </div>
     </footer>
   );

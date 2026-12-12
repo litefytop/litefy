@@ -72,5 +72,5 @@ const tree: CascaderNode[] = [
 ];
 
 export default function CascaderBasicDemo() {
-  return <Cascader tree={tree} />;
+  return <Cascader tree={tree} label="Location" />;
 }

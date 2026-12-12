@@ -2,7 +2,6 @@
 import * as React from "react";
 import { ListBox, type ListBoxClassNames } from "./listbox";
 import { Picker } from "./picker";
-import { Search } from "./icon-search";
 import { useCombobox } from "../utils/use-combobox";
 import { useRemotePagination } from "../utils/use-remote-pagination";
 export type ComboboxFetcher = (params: {
@@ -26,6 +25,8 @@ export interface ComboboxProps extends Omit<React.ComponentProps<"input">, "valu
     debounceMs?: number;
     leading?: React.ReactNode;
     trailing?: React.ReactNode;
+    /** 浮动标签：空值时的唯一文案（不提供 placeholder，与字段控件同律）。 */
+    label?: React.ReactNode;
     className?: string;
     classNames?: {
         panel?: string;
@@ -33,6 +34,7 @@ export interface ComboboxProps extends Omit<React.ComponentProps<"input">, "valu
         input?: string;
         leading?: string;
         trailing?: string;
+        label?: string;
         list?: ListBoxClassNames;
         footer?: string;
         hint?: string;
@@ -44,8 +46,7 @@ export interface ComboboxProps extends Omit<React.ComponentProps<"input">, "valu
         leading?: React.CSSProperties;
     };
 }
-export function Combobox({ options, fetcher, value: controlledValue, defaultValue = "", onValueChange, onCommit, invalid, empty, pageSize = 20, debounceMs = 300, leading, trailing, onCompositionStart: onCompositionStartProp, onCompositionEnd: onCompositionEndProp, onKeyDown: onKeyDownProp, className, classNames, styles, ...props }: ComboboxProps) {
-    const defaultLeading = leading === undefined ? <Search aria-hidden="true" /> : leading;
+export function Combobox({ options, fetcher, value: controlledValue, defaultValue = "", onValueChange, onCommit, invalid, empty, pageSize = 20, debounceMs = 300, leading, trailing, label, onCompositionStart: onCompositionStartProp, onCompositionEnd: onCompositionEndProp, onKeyDown: onKeyDownProp, className, classNames, styles, ...props }: ComboboxProps) {
     const isControlled = controlledValue !== undefined;
     const [uncontrolledValue, setValue] = React.useState(defaultValue);
     const [open, setOpen] = React.useState(false);
@@ -103,7 +104,7 @@ export function Combobox({ options, fetcher, value: controlledValue, defaultValu
             reset();
     };
     const emptyNode = empty ?? (fetcher && remote.loading ? "Loading..." : "No data");
-    return (<Picker {...props} open={open} onOpenChange={handleOpenChange} value={value} onValueChange={(next) => {
+    return (<Picker {...props} label={label} open={open} onOpenChange={handleOpenChange} value={value} onValueChange={(next) => {
             latestRef.current = next;
             if (!isControlled)
                 setValue(next);
@@ -128,15 +129,12 @@ export function Combobox({ options, fetcher, value: controlledValue, defaultValu
                 onValueChange?.(finalText);
             }
             onCompositionEndProp?.(e);
-        }} aria-invalid={invalid || undefined} leading={defaultLeading} trailing={trailing} onKeyDown={(e) => {
+        }} aria-invalid={invalid || undefined} leading={leading} trailing={trailing} onKeyDown={(e) => {
             onKeyDownProp?.(e);
             if (!e.defaultPrevented)
                 handleKeyDown(e);
-        }} className={className} classNames={{ leading: classNames?.leading, input: classNames?.input, trailing: classNames?.trailing, popover: classNames?.panel }} styles={{ leading: styles?.leading, popover: styles?.panel }}>
-      <ListBox highlightIndex={highlightIndex} onHighlightChange={setHighlightIndex} items={items} renderItem={(item) => item} getKey={(item, index) => `${item}-${index}`} empty={emptyNode} onSelect={commit} onItemMouseMove={(_, index) => {
-        if (highlightIndex !== index)
-            setHighlightIndex(index);
-    }} onScrollBottom={fetcher
+        }} className={className} classNames={{ leading: classNames?.leading, input: classNames?.input, trailing: classNames?.trailing, label: classNames?.label, popover: classNames?.panel }} styles={{ leading: styles?.leading, popover: styles?.panel }}>
+      <ListBox highlightIndex={highlightIndex} onHighlightChange={setHighlightIndex} items={items} renderItem={(item) => item} getKey={(item, index) => `${item}-${index}`} empty={emptyNode} onSelect={commit} onScrollBottom={fetcher
             ? () => {
                 if (remote.hasMore && !remote.loading)
                     remote.loadMore();

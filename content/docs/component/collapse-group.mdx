@@ -1,6 +1,6 @@
 ---
 title: Collapse Group
-description: A data-driven group of collapsible panels — items expand independently by default, add accordion for exclusive mode
+description: Data-driven collapse group that expands items independently by default; accordion mode makes them mutually exclusive
 ---
 
 ## Installation
@@ -9,82 +9,71 @@ description: A data-driven group of collapsible panels — items expand independ
 
 ## Usage
 
-A data-driven group of collapsible panels; every item expands independently by default, add the `accordion` prop to keep at most one panel open at a time.
+Data-driven collapse group; items expand independently by default, and `accordion` allows one open item at a time.
 
-<ComponentPreview
-  name="collapse-group-basic"
-/>
+<ComponentPreview name="collapse-group-basic" />
 
 ### Accordion
 
-`accordion` switches to exclusive mode: clicking an expanded panel collapses it, so the group may end up with everything closed; the `activeKeys` type becomes `string`.
+`accordion` turns on exclusivity: clicking an open item closes it, so everything may close; `activeKeys` becomes `string`.
 
-<ComponentPreview
-  name="collapse-group-accordion"
-/>
+<ComponentPreview name="collapse-group-accordion" />
 
 ### Disabled
 
-`disabled` disables the entire group while preserving the current expanded state; panel content remains interactive.
+`disabled` disables the whole group while keeping current state; panel content stays interactive.
 
-<ComponentPreview
-  name="collapse-group-disabled"
-/>
+<ComponentPreview name="collapse-group-disabled" />
 
 ## API Reference
 
 ### High-level Components
 
-Ready-to-use composite components.
-
 #### CollapseGroup
 
-A group of collapsible panels. Items expand independently by default (`activeKeys` is `string[]`); adding the `accordion` prop switches to exclusive mode with at most one panel open (`activeKeys` is `string`).
+Collapse group: independent items by default (`activeKeys` is `string[]`), `accordion` switches to one-at-a-time (`activeKeys` is `string`).
 
-- `disabled` disables the entire group and item-level `disabled` disables a single item; disabled keeps the current expanded state and only prevents toggling.
-- `direction` sets the group-level expand direction, item-level `direction` takes precedence; `variant` switches between the `bordered` / `borderless` looks.
-
-| Prop                | Type                                                                                                                                                                                                                                                                                                       | Description                                                                                                 |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| `items`             | `CollapseItemConfig[]`                                                                                                                                                                                                                                                                                     | Array of collapse panel config items **Required**                                                          |
-| `accordion`         | `boolean`                                                                                                                                                                                                                                                                                                  | Enables exclusive accordion mode with at most one panel open, defaults to `false`                           |
-| `variant`           | `"bordered" \| "borderless"`                                                                                                                                                                                                                                                                                | Look variant: `bordered` keeps the card frame on the group root with separators between items; `borderless` drops the frame, defaults to `"bordered"`                |
-| `direction`         | `"down" \| "up"`                                                                                                                                                                                                                                                                                            | Group-level expand direction: `down` renders the panel below the trigger; `up` above it, defaults to `"down"`, item-level takes precedence |
-| `disabled`          | `boolean`                                                                                                                                                                                                                                                                                                  | Disables toggling for the entire group and preserves the current expanded state, defaults to `false`               |
-| `defaultActiveKeys` | `string` \| `string[]`                                                                                                                                                                                                                                                                                     | Initially open items (uncontrolled). Accordion: `string`; multiple: `string[]`                              |
-| `activeKeys`        | `string` \| `string[]`                                                                                                                                                                                                                                                                                     | Currently open items (controlled). Accordion: `string`; multiple: `string[]`                                |
-| `onKeyChange`       | `(key: string \| undefined) => void` \| `(keys: string[]) => void`                                                                                                                                                                                                                                     | Called when the open items change; receives `undefined` when every panel is closed in accordion mode        |
-| `common`            | `{ className?: string; classNames?: { trigger?: string; icon?: string; panel?: string; body?: string }; styles?: { trigger?: React.CSSProperties; icon?: React.CSSProperties; panel?: React.CSSProperties; body?: React.CSSProperties }; icon?: React.ReactNode \| ((open: boolean) => React.ReactNode) }` | Uniform configuration applied to every item; the item's own `className`/`classNames`/`icon` take precedence |
-| `className`         | `string`                                                                                                                                                                                                                                                                                                   | Custom styles for the container; defaults to `w-full min-w-0`                                                                             |
-| `...props`          | `React.ComponentProps<"div">`                                                                                                                                                                                                                                                                              | Supports all native div props                                                                               |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `items` | `CollapseItemConfig[]` | Item configs. **Required** |
+| `accordion` | `boolean` | One open item at a time, defaults to `false` |
+| `variant` | `"bordered" \| "borderless"` | Look: `bordered` frames the root with dividers between items; `borderless` drops the frame, defaults to `"bordered"` |
+| `direction` | `"down" \| "up"` | Group-level expansion direction: `down` below the trigger, `up` above, defaults to `"down"`; item-level overrides |
+| `disabled` | `boolean` | Disables toggling and keeps current state, defaults to `false` |
+| `defaultActiveKeys` | `string` \| `string[]` | Default open items (uncontrolled). Accordion: `string`; multiple: `string[]` |
+| `activeKeys` | `string` \| `string[]` | Open items (controlled). Accordion: `string`; multiple: `string[]` |
+| `onKeyChange` | `(key: string \| undefined) => void` \| `(keys: string[]) => void` | Open-item change callback; accordion with everything closed gets `undefined` |
+| `common` | `{ className?: string; classNames?: { trigger?: string; icon?: string; panel?: string; body?: string }; styles?: {...}; icon?: React.ReactNode \| ((open: boolean) => React.ReactNode) }` | Applied to every item; per-item `className` / `classNames` / `icon` win |
+| `className` | `string` | Container custom class; defaults to `w-full min-w-0` |
+| `...props` | `React.ComponentProps<"div">` | All native div props |
 
 #### CollapseItemConfig
 
-Extends all `Collapse` props except `children`, `open`, `onOpenChange`, and `itemKey`.
+Inherits every `Collapse` prop except `children`, `open`, `onOpenChange`, `itemKey`.
 
-| Field      | Type                                                      | Description                                                                                  |
-| ---------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `itemKey`  | `string`                                                  | Unique identifier of the item **Required**                                                  |
-| `panel`    | `React.ReactNode`                                         | Content shown in the panel **Required**                                                     |
-| `label`    | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | Content shown on the header trigger; accepts a function receiving the open state             |
-| `icon`     | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | Expand/collapse icon; accepts a function receiving the open state, defaults to `ChevronDown` |
-| `disabled` | `boolean`                                                 | Prevents toggling for this item and preserves its current expanded state; also applies when the entire group is disabled |
-| `direction` | `"down" \| "up"`                                          | Expand direction of this item, overrides the group-level `direction`                        |
-| `defaultOpen` | `boolean` | Initial expanded state (uncontrolled); the controlled `open` is owned by the group |
-| `classNames` | `{ trigger?; icon?; panel?; body? }` | Class name slots for the trigger, icon, panel and body |
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `itemKey` | `string` | Unique item id. **Required** |
+| `panel` | `React.ReactNode` | Panel content. **Required** |
+| `label` | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | Trigger content, may take the open state |
+| `icon` | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | Expand icon, may take the open state, defaults to `ChevronDown` |
+| `disabled` | `boolean` | Blocks toggling this item and keeps its state; also applies when the group is disabled |
+| `direction` | `"down" \| "up"` | Item expansion direction, overriding the group `direction` |
+| `defaultOpen` | `boolean` | Initial open state (uncontrolled); controlled `open` comes from the group |
+| `classNames` | `{ trigger?; icon?; panel?; body? }` | Slots for trigger, icon, panel and body |
 | `styles` | `{ trigger?; icon?; panel?; body? }` | Inline styles for the same four slots |
 
 ## Keyboard Interactions
 
 | Key | Description |
 | --- | --- |
-| `Enter` / `Space` | Activates the currently focused available trigger through the native `<button>`; disabled items do not respond |
-| `Tab` | Reaches available triggers and panel content in DOM order; disabled triggers are skipped. A collapsed panel stays mounted — the `<section>` only clips height — so its focusable elements remain in the tab order; whether to drop them is decided by the loaded scheme |
+| `Enter` / `Space` | Activated by the native `<button>` on the focused enabled trigger; disabled items ignore it |
+| `Tab` | Reaches enabled triggers and panel content in DOM order; disabled triggers leave the Tab order. Collapsed panels stay mounted — the `<section>` only clips height — so their focusables stay tabbable; the loaded scheme decides whether they leave |
 
 ## Data Attributes
 
 | Attribute | Description |
 | --- | --- |
-| `[data-open]` | On the panel — `"true"` or `"false"`, drives the open/close animation; also carried by the default collapse icon |
-| `[data-direction]` | On each item root — `"down"` or `"up"`, marks the expand direction |
-| `[data-disabled]` | On the root node or a disabled item — the root carries it when the entire group is disabled, and the corresponding item carries it when a single item is disabled |
+| `[data-open]` | On the panel — `"true"` or `"false"`, drives the expand / collapse animation; also on the icon by default |
+| `[data-direction]` | On each item root — `"down"` or `"up"` |
+| `[data-disabled]` | On the root for a disabled group, or on the disabled item |

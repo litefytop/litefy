@@ -18,7 +18,7 @@ export function ShowcaseCard({
   lang?: "zh" | "en";
   template: StyleTemplate;
 }) {
-  const { Image, chipClasses } = useSiteSkin();
+  const { Image } = useSiteSkin();
   const t = content[lang] ?? content.en;
   const tpl = template;
 
@@ -34,19 +34,19 @@ export function ShowcaseCard({
       />
       <span className="flex items-baseline gap-2">
         <span className="text-base font-medium">{tpl.name[lang]}</span>
-        {lang === "zh" && <span className="text-sm text-muted-foreground">{tpl.name.en}</span>}
+        {lang === "zh" && <span className="text-sm typo-secondary">{tpl.name.en}</span>}
       </span>
-      <span className="line-clamp-3 min-h-[3lh] text-sm text-muted-foreground">
+      <span className="line-clamp-3 min-h-[3lh] text-sm typo-secondary">
         {tpl.desc[lang]}
       </span>
       <span className="flex gap-2">
         {tpl.tags[lang].map((tag) => (
-          <span key={tag} className={chipClasses}>
+          <span key={tag} className="chip bg-background text-foreground">
             {tag}
           </span>
         ))}
       </span>
-      <span className="flex items-center gap-1 text-sm font-medium text-muted-foreground">
+      <span className="flex items-center gap-1 text-sm font-medium typo-secondary">
         {t.open}
         <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </span>

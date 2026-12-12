@@ -9,8 +9,10 @@ export const hintKeyClasses = "kbd bg-muted text-muted-foreground";
 export const hintRowClasses =
   "flex items-center gap-x-2 text-xs text-foreground";
 
+/* 面板 footer 车道（用户定 2026-12-12：允许换行）：提示组多到一行放不下时折行，
+   不用横向滚动——面板宽度有限，横滚会把末尾的 Esc 提示推出可视区。 */
 export const hintFooterClasses = /* @__PURE__ */ cn(
-  "flex items-center gap-x-3 border-t border-border pt-1",
+  "flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-1",
   "pointer-coarse:hidden max-sm:hidden",
 );
 

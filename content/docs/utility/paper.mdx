@@ -1,30 +1,46 @@
 ---
 title: Paper
-description: Pure style classes for a print sheet at real paper sizes — always white with black text on screen and in print; put `paper-a4` on a native element and compose the content yourself.
+description: Print surfaces at real paper sizes — white on black on screen and in print; paper-a4 on a native element gives one A4 sheet.
 ---
 
 ## Usage
 
-Pure style classes for a real paper sheet, written on native elements — `paper-a4` gives one A4 sheet: physical size, always white with black ink, screen shadow dropped in print. Prose typography comes from the [typography classes](/en/docs/utility/typography).
+Pure paper classes on native elements — `paper-a4` gives an A4 sheet: physical size, constant white on black, screen shadow dropped when printing. Body typography comes from [Typography](/en/docs/utility/typography).
 
-<ComponentPreview
-  name="paper-basic"
-/>
+<ComponentPreview name="paper-basic" />
 
-A paper is a closed set of physical boxes: to print on another paper, switch the class — never narrow a sheet with `w-full`. `min-height` lets the content grow, and the browser never breaks the page by itself, so give each page its own element and hang `break-after: page` on all but the last. Declare the paper itself at the app layer with `@page { size: A4; margin: 0 }`; drop `size` when the user may pick the paper, and keep the print dialog at 100% scale or a half-sheet slip gets blown up to fill the page.
+Paper is a closed physical box: switch paper by class, never narrow it with `w-full`; `min-height` grows with content, one element per page, and every page but the last carries `break-after: page`.
 
-## Class reference
+Print styles only declare `@page { margin: 0 }` and never `@page size` — Chromium would lock the print dialog's paper and orientation. The Print button shows on fine pointers only.
+
+## Class Reference
 
 | Class | Paper |
 | --- | --- |
+| `paper-a3` | A3 portrait — 297mm × 420mm |
+| `paper-a3-landscape` | A3 landscape — 420mm × 297mm |
 | `paper-a4` | A4 portrait — 210mm × 297mm |
 | `paper-a4-landscape` | A4 landscape — 297mm × 210mm |
 | `paper-a5` | A5 portrait — 148mm × 210mm |
 | `paper-a5-landscape` | A5 landscape — 210mm × 148mm |
-| `paper` | The sheet look and padding alone — no size, for custom boxes |
+| `paper-b4` | B4 portrait — 250mm × 353mm |
+| `paper-b4-landscape` | B4 landscape — 353mm × 250mm |
+| `paper-b5` | B5 portrait — 176mm × 250mm |
+| `paper-b5-landscape` | B5 landscape — 250mm × 176mm |
+| `paper-jis-b4` | JIS-B4 portrait — 257mm × 364mm |
+| `paper-jis-b4-landscape` | JIS-B4 landscape — 364mm × 257mm |
+| `paper-jis-b5` | JIS-B5 portrait — 182mm × 257mm |
+| `paper-jis-b5-landscape` | JIS-B5 landscape — 257mm × 182mm |
+| `paper-letter` | Letter portrait — 215.9mm × 279.4mm |
+| `paper-letter-landscape` | Letter landscape — 279.4mm × 215.9mm |
+| `paper-legal` | Legal portrait — 215.9mm × 355.6mm |
+| `paper-legal-landscape` | Legal landscape — 355.6mm × 215.9mm |
+| `paper-tabloid` | Tabloid portrait — 279.4mm × 431.8mm |
+| `paper-tabloid-landscape` | Tabloid landscape — 431.8mm × 279.4mm (the spec's ledger) |
+| `paper` | Paper look and padding only, no size, for custom boxes |
 
-No size suffix means portrait, the same reading as `@page { size: A4 }`. The classes ship with the scheme style layer, nothing to install; `paper` merges through `cn`, so two sizes never survive together.
+The set is the full CSS named paper list; no suffix means portrait, read like `@page { size: A4 }`. Classes ship with the scheme stylesheet; `paper` merges via `cn`, so two tiers never survive together.
 
-## Keyboard interactions
+## Keyboard Interactions
 
-`paper` is not a control and handles no keys — anything focusable inside belongs to the content.
+`paper` is not a control and takes no keys — focusable content belongs to its own children.

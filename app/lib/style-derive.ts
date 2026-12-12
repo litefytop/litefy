@@ -3,6 +3,7 @@
    and the CSS export all read the law from here. */
 export {
   apply,
+  CHART_ANCHOR,
   clear,
   CUSTOM_STYLE_KEY,
   CUSTOM_STYLE_VERSION,

@@ -9,19 +9,15 @@ description: 基于 options 驱动、支持多种变体和方向设置的标签�
 
 ## 用法
 
-非受控标签页，`options` 驱动（`value` / `label` / `content`）。
+非受控标签页，`options` 驱动（`value` / `label` / `content`）；`variant` 默认 `line`。
 
 <ComponentPreview
   name="tabs-basic"
 />
 
-### 变体
-
-`variant` 切换页签形态（Semi Design 四形态口径），默认 `line`（基础 demo 即该形态）：线条式——未选中次要文字，hover 转主文字并现形灰色标示线，激活主文字加粗、`primary` 标示线；纵向排布时激活铺 `primary` 对。
-
 ### 按钮式
 
-`button` 变体把每个页签渲染为块状按钮：未选中次要文字，hover 铺 `accent` 对，激活铺 `primary` 对并加粗。
+`button` 把每个页签渲染为块状按钮。
 
 <ComponentPreview
   name="tabs-button"
@@ -29,18 +25,10 @@ description: 基于 options 驱动、支持多种变体和方向设置的标签�
 
 ### 卡片式
 
-`card` 变体的页签是一张张卡片：条内发丝线为轨，未选中 hover 铺 `accent` 对，激活页自铺画布底、描边加粗并盖住相连段，与内容体零缝相接。
+`card` 渲染为卡片，激活页与内容体零缝相接。
 
 <ComponentPreview
   name="tabs-card"
-/>
-
-### 斜线式
-
-`slash` 变体以斜线分隔页签（仅横向），无标示线：未选中次要文字，hover 转主文字，激活主文字加粗。
-
-<ComponentPreview
-  name="tabs-slash"
 />
 
 ### 方向
@@ -53,8 +41,6 @@ description: 基于 options 驱动、支持多种变体和方向设置的标签�
 
 每个选项卡的 `disabled` 独立原生禁用触发器，方向键跳过。
 
-`line` / `slash` 换 `text-disabled-foreground`，`button` / `card` 另铺 `bg-disabled`，均不挂 hover。
-
 <ComponentPreview name="tabs-disabled" />
 
 ## API 参考
@@ -63,14 +49,12 @@ description: 基于 options 驱动、支持多种变体和方向设置的标签�
 
 #### Tabs
 
-options 驱动的容器组件，管理活动值并以参数形式向 `TabsList`、`TabsTrigger` 和 `TabsContent` 传递全部状态，不使用 context。
-
-所有宽度同一形态：标签放不下时横向拖动，左右箭头提示可拖——适配只改大小，不改布局。
+`options` 驱动的容器组件，以参数向 `TabsList` / `TabsTrigger` / `TabsContent` 传状态，不用 context；标签放不下时横向拖动，左右箭头提示可拖。
 
 | 属性             | 类型                                                            | 描述                                         |
 | ---------------- | --------------------------------------------------------------- | --------------------------------------------------- |
 | `options`        | `TabsOptionConfig[]`                                            | 标签定义                                                |
-| `variant`        | `'line' \| 'button' \| 'card' \| 'slash'`                       | 页签形态，默认 `'line'`：线条式（未选中次要文字、hover 现形灰线、激活主文字加粗 + `primary` 标示线）；`button` 块状按钮（激活铺 `primary` 对）；`card` 页签卡（激活与内容体同色相连）；`slash` 斜线分隔（仅横向） |
+| `variant`        | `'line' \| 'button' \| 'card'`                                 | 页签形态，默认 `'line'`：线条式（未选中次要文字、hover 现形灰线、激活主文字加粗 + `primary` 标示线）；`button` 块状按钮（激活铺 `primary` 对）；`card` 页签卡（激活与内容体同色相连） |
 | `defaultValue`   | `string`                                                        | 初始活动标签值（非受控模式），缺省时取第一个选项的值                          |
 | `value`          | `string`                                                        | 活动标签值（受控模式）                                         |
 | `onValueChange`  | `(value: string) => void`                                       | 活动标签变化时的回调                                          |
@@ -98,13 +82,7 @@ options 驱动的容器组件，管理活动值并以参数形式向 `TabsList`�
 
 #### TabsList
 
-标签触发按钮的容器，仅通过参数通信。
-
-水平方向的列表可滚动：滚动视口渲染左右按钮，标签超出所得盒子时（垂直方向是超出高度）在外壳上报 `data-overflow="true"`。
-
-盒子被隐藏成 0 时保留上一次读数，不会当成"放得下"。每个触发器带内联 `flex-shrink: 0`，不会被压缩。
-
-垂直方向的容器自身就是 tablist，沿自己的轴滚动。
+标签触发按钮的容器，仅通过参数通信；水平方向可滚动，标签超出时外壳报 `data-overflow="true"`，垂直方向容器自身即 tablist。
 
 | 属性          | 类型                          | 描述                                       |
 | ------------- | ----------------------------- | ------------------------------------------------- |

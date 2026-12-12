@@ -1,12 +1,24 @@
 ---
 title: Kbd
-description: An inline keycap mark for keyboard key names — a pure styling class on the native kbd element, handling no interaction
+description: Inline key caps for keyboard key names — a pure class on a native kbd element, no interaction taken over
 ---
 
 ## Usage
 
-An inline keycap mark for keyboard key names; a pure styling class — write a native `kbd` element with the `kbd` class for the keycap form and key-name semantics, handling no interaction.
+Inline key-cap markup for key names, common in shortcut hints; pure styling — put the `kbd` class on a native `kbd` element and the semantics stay with the element, no interaction is hijacked.
 
 <ComponentPreview name="kbd-basic" />
 
-The class ships with every scheme's style layer, no installation needed; the keycap aligns inline, ready for shortcut notes, tables and hints.
+Classes ship with the scheme stylesheet, no install needed; caps sit inline and work in shortcut hints, tables and prompts.
+
+## Class Reference
+
+| Class | What it sets |
+| --- | --- |
+| `kbd` | Key-cap form: inline, `--spacing` sizing (h-5 min-w-5), border-frame stroke, fixed small radius, mono small type, subtle shadow |
+
+Colors are yours: resting `bg-muted text-muted-foreground`, disabled via the `disabled` / `disabled-foreground` pair; hint caps hide on coarse pointers and below 40rem (`pointer-coarse:hidden max-sm:hidden`), and Command / Dialog / Password reference the same class.
+
+## Keyboard Interactions
+
+`kbd` is not a control and takes no keys — key semantics belong to the native `kbd` element.

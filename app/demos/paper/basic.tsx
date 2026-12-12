@@ -17,7 +17,11 @@ export default function Demo() {
             slip.
           </p>
         </div>
-        <Button className="mt-6 print:hidden" data-variant="outline" onClick={() => printSheet(slip.current)}>
+        <Button
+          className="mt-6 pointer-coarse:hidden print:hidden"
+          data-variant="outline"
+          onClick={() => printSheet(slip.current)}
+        >
           Print
         </Button>
       </div>

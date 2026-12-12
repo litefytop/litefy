@@ -1,17 +1,21 @@
 # Toaster 皮肤（app/ui/skins/toast.tsx）
 
-1. 视口：顶部居中固定（`top-4`、`max-w-112` 定档、`px-4` 边沟），`z-100`，平铺纵列 `gap-1` + `items-center`——无收起堆叠、无悬停展开（触屏没有 hover，hover-only 展开违 a11y 车道 17）；`pointer-events-none` 视口 + 卡 `pointer-events-auto`，不挡页面点击；视口背景透明（`bg-transparent`）；原生 popover 的 UA 样式显式中和——`overflow-visible` + `m-0` + `bg-transparent` + `border-0`（UA 默认 `Canvas` 底与 `solid` 边会白块显形）。
-2. 卡（提示卡）：`w-fit` 宽随内容 + `max-w-full` 移动端收窄 + `px-4 py-3` + `items-start`（图标贴首行）+ `rounded-md` + `border-frame` + `shadow-hint`（轻提示层——minimal 答 elevated 档、neo 答 `none`）+ `pointer-events-auto`；`cursor-pointer`——点击暂停倒计时（骨架发 `data-tapped`）。
-   - 圆角取 `md`：卡是带标题与描述的提示卡，`md` 档半径远低于卡高，形状随方案阶梯可辨；容器级 `xl` 档在矮卡上会被浏览器钳成半圆胶囊，提示卡不用。
-   - 双行常显：标题 `truncate` 一行放不下即省略；描述常驻可见并按 `line-clamp-2` 折行——提示卡自带完整消息，不靠点击展形（单行 chip 在矮卡上读成胶囊，用户定 2026-12-10）。
-   - 语义色（与 callout 同法）：卡底常铺语义背景色档配 `*-foreground` 文字色——缺省 info 对（`bg-info`/`text-info-foreground`，无 type 的 promise pending 同随缺省），`data-type=success` / `error→destructive` / `warning` 切对应配对（`bg-success`/`text-success-foreground` 一族）；图标与描述继承卡的文字色。
-   - 背景层：卡 `isolate` 保留裁切，独立语义背景层（`absolute inset-0 -z-10 pointer-events-none isolate`）承载语义背景色；不再叠加不透明 `background` 伪元素，避免画布色盖住状态渐变后让 `<status>-foreground` 文字失去对比。
-   - 悬停不换色：卡面配色恒定——语义浅底与配对文字色常驻（与 callout 一致，语义消息面不因交互换色）；可点击示能由 `cursor-pointer` 与关闭钮的悬停显现承担。
-   - 无倒计时条：卡内不承载任何动态进度内容——自动消失时长由 `duration` 控制、悬停 / 点击暂停计时（行为不随视觉删除），显眼动效会捕捉注意力（1.4.11 不适用于非必需图形）；`duration: Infinity`（promise pending）无自动关闭。
-   - 关闭钮：默认 `opacity-0`，hover 卡（`group-hover/toast`）、展开（`group-data-[tapped]/toast`）或自身键盘聚焦（`focus-visible`）时浮现为 `opacity-100`，右侧与首行对齐，文字色继承卡、无 hover 换色（text 钮——透明底不换面）。
+1. 视口：顶部居中（Semi stack 口径）——`fixed top-8 left-1/2 -translate-x-1/2 z-100` + `w-full max-w-112 px-4` + 纵列 `gap-2` + `items-center` + `pointer-events-none` + 背景透明。原生 popover 的 UA 样式必须**四边显式中和**：`m-0` + `right-auto bottom-auto` + `bg-transparent` + `border-0` + `overflow-visible`——UA 的 `inset: 0` 会让容器撑满视口、卡片贴到视口顶端并盖住整页（2026-12-12 踩坑）。
+2. 折叠堆叠（`data-stacked` + `data-depth`，骨架自答）：
+   - 旧卡 `absolute top-0 left-0 right-0 mx-auto` + `origin-top` + `pointer-events-none` + `z-0`，脱离流后容器高度只等于最前一张卡，遮挡面最小；最前一条（DOM 首位、`relative z-10`）压在旧卡之上。
+   - 探出量按层级：`depth=1` 上移 6px（`-translate-y-1.5`）+ `scale-[0.97]`，`depth=2` 上移 12px + `scale-[0.94]`；旧卡只露出上方一条边，读成一摞。
+   - `translate` / `scale` 走 `transition-[translate,scale] duration-md`：悬停展开时旧卡归位到纵列（`data-stacked` 消失），滑出成完整卡片。
+   - 视口 `top-8` 给二级探出留出余量（12px 探出后最深一条距视口仍有 20px），不贴顶。
+3. 卡（提示卡）：单行轻条——`w-fit min-w-0` + `max-w-[min(22rem,calc(100vw_-_2rem))]` + `px-3 py-2` + `text-sm` + `items-center` + `gap-2` + `rounded-md` + `border-frame border-border` + `bg-background text-foreground` + `shadow-hint`（轻提示层——minimal 答 elevated 档、neo 答 `none`）+ `pointer-events-auto`；`cursor-pointer`——点击暂停倒计时（骨架发 `data-tapped`）。
+   - 配色（用户定 2026-12-12）：**卡面常规配色**，不铺语义底——`bg-background` / `text-foreground` / `border-border`，语义色只上图标（第 4 条）；`surface` 槽位保留但只答 `bg-background`，语义背景层整体退场。
+   - 一句话口径（用户定 2026-12-13）：只渲染 `content` 一行 `truncate`，卡高约 36px；不设标题、不折行、不靠展开看全文——要完整信息换 dialog。
+   - 悬停不换色：卡面配色恒定；可点击示能由 `cursor-pointer` 与关闭钮的悬停显现承担。
+   - 无倒计时条：卡内不承载任何动态进度内容——自动消失时长由 `duration` 控制、悬停 / 点击暂停计时（行为不随视觉删除）；`duration: Infinity`（promise pending）无自动关闭。
+   - 关闭钮：默认 `opacity-0`，hover 卡（`group-hover/toast`）、展开（`group-data-[tapped]/toast`）或自身键盘聚焦（`focus-visible`）时浮现为 `opacity-100`，贴右上角（`top-1.5 end-1.5`），文字色继承卡、无 hover 换色（text 钮——透明底不换面）。
    - 计时暂停：视口 hover（骨架 `data-expanded`）或卡被点击（`data-tapped`）任一即暂停倒计时。
-3. 图标：`shrink-0` + `mt-0.5`（与标题首行对齐）+ `me-3`；按 `data-type` 取语义文字色——success / error / warning 各配 `*-foreground`；info 不另染。
-4. 内容列：纵列 `min-w-0`；标题 `font-medium`；描述 `mt-1` + `text-sm leading-5` + `line-clamp-2`，文字色继承卡（与第 2 条一致）；卡内有动作按钮时内容右侧让位（`group-has-[button]/toast:pr-5`）。
-5. 关闭钮：右上角 `p-1` 小钮 + `rounded-sm`，文字色继承卡、无 hover 换色（同第 2 条）；`::after` 外扩 44 命中。
-6. 装配：`Toaster.success / error / warning / info / promise` 命令入口整包递入同一 `skinClassNames`；`root` 承载布局、边框、阴影与语义文字色，`surface` 承载语义背景色；退场时长随 `--duration-lg`（方案自答）。
-7. 专属令牌：无。
+4. 图标：`shrink-0` + `cursor-pointer`（行内交叉轴由根的 `items-center` 居中）；语义色只在这一层——缺省 `text-info-independent`，`data-type=success / error / warning` 切 `text-success-independent` / `text-destructive-independent` / `text-warning-independent`（`-independent` 档专供普通底上的语义字形，与 callout 底上语义色分家）。
+5. 内容：单行 `min-w-0 truncate`，文字色继承卡（`text-foreground`）；卡内有动作按钮时右侧让位（`group-has-[button]/toast:pr-5`）。
+6. 关闭钮：`p-1` 小钮 + `rounded-sm`，文字色 `text-foreground`、无 hover 换色；`::after` 外扩 44 命中。
+7. 装配：`Toaster` 皮肤把 `skinClassNames` 整包递给命令入口（`root` 布局/边框/阴影/常规配色，`surface` 常规底，`icon` 语义色）；`visibleToasts` 缺省 3 归骨架；退场与 FLIP 时长随 `--duration-lg`（方案自答），入场无动画。
+8. 队列可见数与堆叠层级由骨架自答；横向走马灯 / 弹幕形态不采纳——移动文本必须可暂停、单轨并发互相压字，且系统反馈不借娱乐动效语汇（用户定 2026-12-12）。
+9. 专属令牌：无。

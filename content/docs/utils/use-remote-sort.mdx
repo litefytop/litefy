@@ -1,6 +1,6 @@
 ---
 title: use-remote-sort
-description: Sort-state manager for database-backed tables — cycles asc / desc / cleared, carries the custom-order sequence, builds the query string and debounces the refetch callback.
+description: Sort state for database tables — asc / desc / clear cycling, custom sequences, query string and debounced refetch
 ---
 
 ## Installation
@@ -9,29 +9,14 @@ description: Sort-state manager for database-backed tables — cycles asc / desc
 
 ## Usage
 
-Manages the sort state for a database-backed table; pair it with [Table](/en/docs/component/table) in remote mode. A custom order arrives as an extra `sequence` on the same state, which the rebuilt data table will read straight off it.
-
-Wire up `toggleSort` (or the Table's own `onSortChange`), and refetch inside `onSortChange` using `queryString`.
+Manages sort state for database tables, paired with [Table](/en/docs/component/table) in remote mode; custom order rides on the same state as `sequence`.
 
 ```tsx
 import { useRemoteSort } from "@/ui";
-import { Table } from "@/ui/skins";
 
-function Demo({ rows }) {
-  const remote = useRemoteSort({
-    sortableKeys: ["name", "price", "stock"],
-    onSortChange: () => refetch(),
-  });
+const remote = useRemoteSort({ sortableKeys: ["name", "price", "stock"], onSortChange: () => refetch() });
 
-  return (
-    <Table
-      data={rows}
-      sort={remote.sort}
-      onSortChange={remote.setSort}
-      columns={[{ key: "name", header: "Name", sortable: true }]}
-    />
-  );
-}
+<Table sort={remote.sort} onSortChange={remote.setSort} />;
 ```
 
 ## API Reference
@@ -41,20 +26,20 @@ function Demo({ rows }) {
 #### Options
 
 | Prop | Type | Description |
-| --- | --- | --- |
-| `sortableKeys` | `readonly K[]` | Column keys the database may sort by. **Required** |
+| :--- | :--- | :--- |
+| `sortableKeys` | `readonly K[]` | Column keys allowed to sort server-side. **Required** |
 | `onSortChange` | `(sort: { key: K; direction; sequence? }) => void` | Refetch callback, debounced by `debounceMs` |
-| `debounceMs` | `number` | Debounce in milliseconds for `onSortChange`, defaults to `0` |
-| `cycle` | `"asc-desc" \| "asc-only"` | Click cycle: asc → desc → cleared, or asc → cleared, defaults to `"asc-desc"` |
+| `debounceMs` | `number` | Debounce for `onSortChange` in ms, defaults to `0` |
+| `cycle` | `"asc-desc" \| "asc-only"` | Click cycle: asc → desc → clear, or asc → clear, defaults to `"asc-desc"` |
 | `initialSort` | `RemoteSortState<K>` | Initial sort state, defaults to `null` |
 
 #### Returns
 
 | Member | Type | Description |
-| --- | --- | --- |
-| `sort` | `RemoteSortState<K>` | Current sort state (`null` when unsorted); carries `sequence` for a custom order |
+| :--- | :--- | :--- |
+| `sort` | `RemoteSortState<K>` | Current sort (`null` when unsorted); carries `sequence` for custom order |
 | `toggleSort` | `(key: K) => void` | Header click handler; keys outside `sortableKeys` are ignored |
-| `setSort` | `(sort: RemoteSortState<K>) => void` | Set the state directly |
-| `clearSort` | `() => void` | Clear sorting |
-| `queryParams` | `{ sortKey?, sortOrder?, sortSequence? }` | Ready-to-spread query params |
-| `queryString` | `string` | `"sortKey=...&sortOrder=..."` plus `"&sortSequence=..."` while a custom order is active (empty when unsorted) |
+| `setSort` | `(sort: RemoteSortState<K>) => void` | Sets the state directly |
+| `clearSort` | `() => void` | Clears the sort |
+| `queryParams` | `{ sortKey?, sortOrder?, sortSequence? }` | Query params ready to spread |
+| `queryString` | `string` | `"sortKey=...&sortOrder=..."`, plus `"&sortSequence=..."` for custom order (empty when unsorted) |

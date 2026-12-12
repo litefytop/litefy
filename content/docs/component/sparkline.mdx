@@ -1,6 +1,6 @@
 ---
 title: Sparkline
-description: Tiny axis-free trend line rendered in SVG — colored via currentColor so it themes like any text element
+description: Tiny axis-free SVG trend line — paints from the chart palette by default, and can follow currentColor instead
 ---
 
 ## Installation
@@ -9,24 +9,33 @@ description: Tiny axis-free trend line rendered in SVG — colored via currentCo
 
 ## Usage
 
-A tiny trend line whose stroke and fill follow `currentColor`; set the size with `className`.
+The sparkline takes the chart palette by default, the same step as a single-series Bar or Donut; with `tone="current"` it follows the host text color instead. Set the size with `className`.
 
 <ComponentPreview
   name="sparkline-basic"
+/>
+
+### Trend colors
+
+The sparkline carries no text—only the trend. With `tone="trend"` the line follows the least-squares slope over all points (negative is down), area and bars take the semantic background colors, and each bar is compared with the one before it.
+
+<ComponentPreview
+  name="sparkline-trend"
 />
 
 ## API Reference
 
 ### Sparkline
 
-| Prop         | Type                             | Description                                                     |
-| :----------- | :------------------------------- | :-------------------------------------------------------------- |
-| `data`       | `number[]`                       | Raw values, mapped left to right                                |
-| `variant`    | `"line" \| "area" \| "bar"`      | Shape of the sparkline, defaults to `"line"`                    |
-| `smooth`     | `boolean`                        | Monotone-cubic smoothing for line and area, defaults to `false` |
-| `className`  | `string`                         | Applied to the root `svg`; use it for your own size and colour  |
-| `classNames` | `{ bar?, area?, line?: string }` | Custom classes on the bar, area and line shapes                 |
-| `...props`   | `React.ComponentProps<"svg">`    | Spread onto the root `svg` element                              |
+| Prop         | Type                             | Description                                                                              |
+| :----------- | :------------------------------- | :--------------------------------------------------------------------------------------- |
+| `data`       | `number[]`                       | Raw values, mapped left to right                                                          |
+| `variant`    | `"line" \| "area" \| "bar"`      | Shape of the sparkline, defaults to `"line"`                                             |
+| `smooth`     | `boolean`                        | Monotone-cubic smoothing for line and area, defaults to `false`                          |
+| `tone`       | `"chart" \| "current" \| "trend"` | Coloring: `chart` takes the chart palette (default), `current` follows the host text color, `trend` colors by direction |
+| `className`  | `string`                         | Applied to the root `svg`; use it for your own size and colour                            |
+| `classNames` | `{ bar?, area?, line?: string }` | Custom classes on the bar, area and line shapes; `stroke-*` / `fill-*` override the color |
+| `...props`   | `React.ComponentProps<"svg">`    | Spread onto the root `svg` element                                                        |
 
 ## Keyboard Interactions
 
@@ -34,4 +43,4 @@ This component takes over no keys.
 
 ## Data Attributes
 
-The skeleton emits no `data-*` on this component.
+With `tone="trend"` the line, area and bars emit `data-tone` (`up` / `down`); the other tones emit none.

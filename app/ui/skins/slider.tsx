@@ -40,10 +40,10 @@ const textClassesByState = (normal: string, disabledClasses: string) =>
     ({ disabled }: SlotState) => disabled ? disabledClasses : normal;
 
 const cellLabelHorizontalClasses = /* @__PURE__ */ textClassesByState(
-    "z-10 absolute whitespace-nowrap px-3 py-1 text-xs text-muted-foreground start-0",
+    "z-10 absolute whitespace-nowrap px-3 py-1 text-xs typo-secondary start-0",
     "z-10 absolute whitespace-nowrap px-3 py-1 text-xs text-disabled-foreground start-0",
 );
-const cellValueNormalClasses = "z-10 absolute pointer-events-none whitespace-nowrap px-3 py-1 text-xs tabular-nums text-muted-foreground";
+const cellValueNormalClasses = "z-10 absolute pointer-events-none whitespace-nowrap px-3 py-1 text-xs tabular-nums typo-secondary";
 const cellValueDisabledClasses = "z-10 absolute pointer-events-none whitespace-nowrap px-3 py-1 text-xs tabular-nums text-disabled-foreground";
 const cellValueHorizontalClasses = /* @__PURE__ */ textClassesByState(/* @__PURE__ */ cn(cellValueNormalClasses, "end-0"), /* @__PURE__ */ cn(cellValueDisabledClasses, "end-0"));
 const cellValueVerticalClasses = /* @__PURE__ */ textClassesByState(/* @__PURE__ */ cn(cellValueNormalClasses, "top-0 inset-x-0 text-center"), /* @__PURE__ */ cn(cellValueDisabledClasses, "top-0 inset-x-0 text-center"));
@@ -60,9 +60,9 @@ const trackDefaultHorizontalDisabledClasses = /* @__PURE__ */ cn(trackBaseClasse
 const trackDefaultVerticalClasses = /* @__PURE__ */ cn(trackBaseClasses, "rounded-pill bg-track shadow-track w-1 h-64 shrink-0");
 const trackDefaultVerticalDisabledClasses = /* @__PURE__ */ cn(trackBaseClasses, "rounded-pill bg-disabled w-1 h-64 shrink-0");
 const trackCellFaceClasses = "rounded-sm border-frame border-border shadow-frame overflow-hidden";
-const trackCellHorizontalClasses = /* @__PURE__ */ cn(trackBaseClasses, trackCellFaceClasses, "focus-within:focus-ring bg-track text-muted-foreground h-control w-full min-w-0");
+const trackCellHorizontalClasses = /* @__PURE__ */ cn(trackBaseClasses, trackCellFaceClasses, "focus-within:focus-ring bg-track typo-secondary h-control w-full min-w-0");
 const trackCellHorizontalDisabledClasses = /* @__PURE__ */ cn(trackBaseClasses, trackCellFaceClasses, "bg-disabled text-disabled-foreground h-control w-full min-w-0");
-const trackCellVerticalClasses = /* @__PURE__ */ cn(trackBaseClasses, trackCellFaceClasses, "focus-within:focus-ring bg-track text-muted-foreground w-control h-64 shrink-0");
+const trackCellVerticalClasses = /* @__PURE__ */ cn(trackBaseClasses, trackCellFaceClasses, "focus-within:focus-ring bg-track typo-secondary w-control h-64 shrink-0");
 const trackCellVerticalDisabledClasses = /* @__PURE__ */ cn(trackBaseClasses, trackCellFaceClasses, "bg-disabled text-disabled-foreground w-control h-64 shrink-0");
 
 const defaultThumbLayoutClasses =

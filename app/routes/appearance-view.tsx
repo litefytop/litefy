@@ -7,8 +7,9 @@ import { copyText } from "@/lib/clipboard";
 import { siteUrl } from "@/lib/shared";
 import { Dialog } from "@/ui/skins";
 import { useTheme } from "@/ui/utils/use-theme";
-import { TAILWIND_FAMILIES, TAILWIND_SHADES } from "@/lib/tailwind-palette";
+import { TAILWIND_FAMILIES, TAILWIND_SHADES } from "@/ui/utils/tailwind-palette";
 import {
+  CHART_ANCHOR,
   DARK_SHELF,
   DEFAULT_SHADOW_INK,
   FACTORY_SNAPSHOT,
@@ -62,6 +63,11 @@ const LABELS = {
     shadowInk: "Shadow colour",
     wall: "Palette",
     custom: "Custom",
+    reserved: "Reserved for semantic colours",
+    wallNote:
+      "Danger, info, success and warning keep their status colours. The theme colour does not repeat them — an identical value would make statuses stop reading as statuses.",
+    chartColor: "Chart colour",
+    chartNote: "Chart colour takes chromatic families only — series never read as grey.",
     radius: "Corner radius",
     shadow: "Shadow",
     series: {
@@ -125,6 +131,11 @@ const LABELS = {
     shadowInk: "阴影色",
     wall: "色板",
     custom: "自定义",
+    reserved: "语义色保留",
+    wallNote:
+      "危险 / 信息 / 成功 / 警告四色留给状态色，主题色不再重复取它们——同值会让状态失去辨识。",
+    chartColor: "图表色",
+    chartNote: "图表色只给彩色家族——图表系列不能落成灰。",
     radius: "圆角",
     shadow: "阴影",
     series: {
@@ -175,9 +186,21 @@ const LABELS = {
 } as const;
 
 const CHIPS = [
-  { key: "primary", label: { zh: "进行中", en: "In progress" } },
-  { key: "success", label: { zh: "已完成", en: "Completed" } },
-  { key: "destructive", label: { zh: "已取消", en: "Cancelled" } },
+  {
+    key: "primary",
+    label: { zh: "进行中", en: "In progress" },
+    classes: "bg-primary text-primary-foreground",
+  },
+  {
+    key: "success",
+    label: { zh: "已完成", en: "Completed" },
+    classes: "bg-success text-success-foreground",
+  },
+  {
+    key: "destructive",
+    label: { zh: "已取消", en: "Cancelled" },
+    classes: "bg-destructive text-destructive-foreground",
+  },
 ] as const;
 
 const SANS_OPTIONS = [
@@ -260,7 +283,7 @@ function PreviewCard({
       <div className="flex flex-col gap-4 p-4">
         <div className="flex flex-col gap-1">
           <h3 className="text-base font-semibold">{title}</h3>
-          <span className="text-xs text-muted-foreground">{note}</span>
+          <span className="text-xs typo-secondary">{note}</span>
         </div>
         {children}
       </div>
@@ -272,7 +295,8 @@ function PreviewCard({
    （22 个色相家族 × 11 档明度），点任一格即写入快照并收起，不需要手调。 */
 
 /* 色板字面量与快照值格式不同（多一位小数、色相两位），按解析后的分量比较；
-   归一化后多个家族可能撞车（中性灰与锌灰的 100 只差 0.001），取分量距离最近的那个。 */
+   色板 242 格两两唯一（见 tailwind-palette.ts 的 zinc-50 微调），最近的一档
+   就是唯一解，不需要同距平手序。 */
 function colorDistance(a: string, b: string) {
   const x = parseOklch(a);
   const y = parseOklch(b);
@@ -285,32 +309,29 @@ function colorDistance(a: string, b: string) {
   return dl + dc + (x.c >= 0.002 && y.c >= 0.002 ? dh / 360 : 0);
 }
 
-/* 无彩度家族的同距撞车序：zinc-50 与 neutral-50 都是 oklch(98.5% 0 none)，
-   分量距离同为 0。此时按此序取「更纯的中性」——选中性灰 50 回显中性灰而非锌灰。 */
-const NEUTRAL_TIE_ORDER = ["neutral", "gray", "zinc", "slate"];
-
 function resolveColor(value: string, lang: "zh" | "en") {
   let best: { family: string; shade: number; name: string; distance: number } | null = null;
   for (const family of TAILWIND_FAMILIES) {
     for (const shade of TAILWIND_SHADES) {
       const distance = colorDistance(family.shades[shade], value);
       if (distance === null) continue;
-      if (best) {
-        if (best.distance < distance) continue;
-        if (best.distance === distance) {
-          const a = NEUTRAL_TIE_ORDER.indexOf(best.family);
-          const b = NEUTRAL_TIE_ORDER.indexOf(family.key);
-          /* 两边都在中性序里时取更靠前者；都不在或同序则保留先命中者。 */
-          if (a < 0 || b < 0 || b >= a) continue;
-        }
-      }
+      if (best && best.distance <= distance) continue;
       best = { family: family.key, shade, name: `${family.label[lang]} ${shade}`, distance };
     }
   }
   return best;
 }
 
-type Slot = "primary" | "muted" | "accent" | "background" | "shadowColor";
+type Slot = "primary" | "muted" | "accent" | "background" | "shadowColor" | "chart";
+
+/* 中性家族（无彩度）：图表色槽的色墙不出它们——图表系列不许落成灰（用户定 2026-12-12）。 */
+const NEUTRAL_FAMILIES = new Set(["slate", "gray", "zinc", "neutral", "stone"]);
+
+/* 主题色与强调色两槽不吃语义四色：状态色要能被读成状态，主题色若与
+   危险 / 信息 / 成功 / 警告同值，状态就失去专属感（用户定 2026-12-12）。
+   画布 / 次要背景 / 阴影色不受限——它们不与状态色竞争语义。 */
+const SEMANTIC_SLOTS = ["destructive", "info", "success", "warning"] as const;
+const SEMANTIC_BLOCKED_SLOTS = new Set<Slot>(["primary", "accent"]);
 
 /* 槽位收起时只有一行（当前色点 + 槽名 + 命中档位 + 右箭头）；点开才挂出弹窗，
    弹窗里是整面 Tailwind 色墙：22 个色相家族分段、每段 11 档宽度适配网格，点格即应用并关窗。
@@ -331,16 +352,16 @@ function ColorRow({
       type="button"
       aria-haspopup="dialog"
       onClick={onOpen}
-      className="flex w-full items-center gap-2 rounded-sm border-hair border-border px-2 py-1.5 text-left hover:bg-muted"
+      className="flex w-full items-center gap-2 rounded-sm border-hair border-border px-2 py-1.5 text-left text-foreground hover:bg-accent hover:text-accent-foreground"
     >
       <span
         aria-hidden="true"
         className="size-4 shrink-0 rounded-xs border-hair border-border"
         style={{ backgroundColor: value }}
       />
-      <span className="text-sm font-medium text-foreground">{label}</span>
-      <span className="ms-auto truncate text-xs text-muted-foreground">{name}</span>
-      <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+      <span className="text-sm font-medium">{label}</span>
+      <span className="ms-auto truncate text-xs">{name}</span>
+      <ChevronRight aria-hidden="true" className="size-4 shrink-0" />
     </button>
   );
 }
@@ -349,41 +370,71 @@ function ColorWall({
   label,
   value,
   lang,
+  blockSemantic = false,
+  chromaticOnly = false,
   onPick,
 }: {
   label: string;
   value: string;
   lang: "zh" | "en";
+  blockSemantic?: boolean;
+  chromaticOnly?: boolean;
   onPick: (value: string) => void;
 }) {
   const t = LABELS[lang];
   const current = resolveColor(value, lang);
+  const families = chromaticOnly
+    ? TAILWIND_FAMILIES.filter((family) => !NEUTRAL_FAMILIES.has(family.key))
+    : TAILWIND_FAMILIES;
+  /* 语义四色的当前实值（读运行期令牌，不写死档位）：只有需要排除的槽才读，
+     读不到就不排——色墙不能因为令牌缺失而少格。编辑器只在客户端挂载（SPA
+     回退、弹窗打开后才渲染），渲染期读计算值即可，无需订阅主题变化。 */
+  const semantic =
+    blockSemantic && typeof document !== "undefined"
+      ? SEMANTIC_SLOTS.map((slot) =>
+          getComputedStyle(document.documentElement).getPropertyValue(`--${slot}`).trim(),
+        ).filter(Boolean)
+      : [];
+  const reservedBy = (cellValue: string) =>
+    semantic.find((token) => colorDistance(token, cellValue) !== null);
 
   return (
     <div role="group" aria-label={`${label} ${t.wall}`} className="max-h-[62vh] overflow-auto">
-      {TAILWIND_FAMILIES.map((family, index) => (
+      {blockSemantic && (
+        <p className="mb-2 text-xs typo-secondary">{t.wallNote}</p>
+      )}
+      {chromaticOnly && (
+        <p className="mb-2 text-xs typo-secondary">{t.chartNote}</p>
+      )}
+      {families.map((family, index) => (
         <div
           key={family.key}
-          className={index < TAILWIND_FAMILIES.length - 1 ? "border-b border-border pb-3" : ""}
+          className={index < families.length - 1 ? "border-b border-border pb-3" : ""}
         >
-          <span className="mb-1.5 block text-sm text-muted-foreground">{family.label[lang]}</span>
+          <span className="mb-1.5 block text-sm typo-secondary">{family.label[lang]}</span>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(2.75rem,1fr))] gap-2">
             {TAILWIND_SHADES.map((shade) => {
               const cellValue = family.shades[shade];
               const selected = current?.family === family.key && current.shade === shade;
               const name = `${family.label[lang]} ${shade}`;
+              const reserved = reservedBy(cellValue);
               return (
                 <button
                   key={shade}
                   type="button"
-                  aria-label={name}
+                  aria-label={reserved ? `${name} · ${t.reserved}` : name}
                   aria-pressed={selected}
-                  title={name}
+                  disabled={Boolean(reserved)}
+                  title={reserved ? `${name} · ${t.reserved}` : name}
                   onClick={() => {
                     const parsed = parseOklch(cellValue);
                     if (parsed) onPick(formatOklch(parsed));
                   }}
-                  className="flex flex-col items-center gap-1"
+                  className={
+                    reserved
+                      ? "flex cursor-not-allowed flex-col items-center gap-1 opacity-35"
+                      : "flex flex-col items-center gap-1"
+                  }
                 >
                   <span
                     className="block aspect-square w-full rounded-xs border-hair border-border focus-visible:focus-ring"
@@ -393,7 +444,7 @@ function ColorWall({
                     className={
                       selected
                         ? "rounded-full border border-foreground px-1.5 text-[11px] font-medium tabular-nums text-foreground"
-                        : "px-1.5 text-[11px] tabular-nums text-muted-foreground"
+                        : "px-1.5 text-[11px] tabular-nums typo-secondary"
                     }
                   >
                     {shade}
@@ -422,8 +473,6 @@ export function AppearanceView() {
     SegmentGroup,
     Select,
     Switch,
-    chipBase,
-    chipVariants,
     cn,
   } = useSiteSkin();
   const tint = useThemeTint();
@@ -443,8 +492,14 @@ export function AppearanceView() {
     shelf === "dark"
       ? value.shadow.darkColor || value.shadow.color || DEFAULT_SHADOW_INK
       : value.shadow.color || DEFAULT_SHADOW_INK;
+  /* 图表锚按档读（夜档缺省跟随日档），缺省答出厂锚。 */
+  const chartColor =
+    shelf === "dark"
+      ? (value.chart?.dark ?? value.chart?.light ?? CHART_ANCHOR)
+      : (value.chart?.light ?? CHART_ANCHOR);
   const colorSlots: { key: Slot; label: string; value: string }[] = [
     { key: "primary", label: t.brand, value: shelfColors.primary },
+    { key: "chart", label: t.chartColor, value: chartColor },
     { key: "muted", label: t.muted, value: shelfColors.muted },
     { key: "accent", label: t.accent, value: shelfColors.accent },
     { key: "background", label: t.canvas, value: shelfColors.background },
@@ -555,7 +610,7 @@ export function AppearanceView() {
                         <span
                           className={cn(
                             "text-[11px]",
-                            active ? "text-primary-foreground" : "text-muted-foreground",
+                            active ? "text-primary-foreground" : "text-inherit",
                           )}
                         >
                           {preset[lang]}
@@ -585,7 +640,7 @@ export function AppearanceView() {
                           "flex h-9 items-center justify-center rounded-xs border-hair bg-background text-[11px] motion-frame focus-visible:focus-ring",
                           active
                             ? "border-primary font-medium text-primary"
-                            : "border-border text-muted-foreground hover:border-foreground hover:text-foreground",
+                            : "border-border typo-secondary hover:border-foreground hover:text-foreground",
                         )}
                         style={{ boxShadow: shadowSeriesCss(series, shelf) }}
                       >
@@ -594,7 +649,7 @@ export function AppearanceView() {
                     );
                   })}
                 </div>
-                <span className="text-xs text-muted-foreground">
+                <span className="text-xs typo-secondary">
                   {value.shadow.series === "soft" ||
                   value.shadow.series === "halo" ||
                   value.shadow.series === "glow"
@@ -659,7 +714,7 @@ export function AppearanceView() {
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   {CHIPS.map((chip) => (
-                    <span key={chip.key} className={cn(chipBase, chipVariants[chip.key])}>
+                    <span key={chip.key} className={cn("chip", chip.classes)}>
                       {chip.label[lang]}
                     </span>
                   ))}
@@ -697,7 +752,7 @@ export function AppearanceView() {
                   title={t.motion.tags[demo.key]}
                   note={t.motion.notes[demo.key]}
                 >
-                  <code className="font-mono text-xs text-muted-foreground">{demo.code}</code>
+                  <code className="font-mono text-xs typo-secondary">{demo.code}</code>
                   <div className="flex justify-center rounded-sm bg-muted px-4 py-4">
                     <button
                       type="button"
@@ -710,7 +765,7 @@ export function AppearanceView() {
                     </button>
                   </div>
                   {demo.key === "focus" && (
-                    <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                    <span className="font-mono text-xs tabular-nums typo-secondary">
                       {timingLine}
                     </span>
                   )}
@@ -739,10 +794,13 @@ export function AppearanceView() {
         >
           <ColorWall
             label={editingSlot.label}
-            value={editingSlot.key === "shadowColor" ? shadowColor : shelfColors[editingSlot.key]}
+            value={editingSlot.value}
             lang={lang}
+            blockSemantic={SEMANTIC_BLOCKED_SLOTS.has(editingSlot.key)}
+            chromaticOnly={editingSlot.key === "chart"}
             onPick={(next) => {
-              if (editingSlot.key === "shadowColor") tint.setShadowColor(shelf, next);
+              if (editingSlot.key === "chart") tint.setChartColor(shelf, next);
+              else if (editingSlot.key === "shadowColor") tint.setShadowColor(shelf, next);
               else tint.setColor(shelf, editingSlot.key, next);
               setEditingColor(null);
             }}

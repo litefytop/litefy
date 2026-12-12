@@ -1,6 +1,6 @@
 ---
 title: use-pagination
-description: A headless pagination state hook with looping, dynamic totals and change callbacks
+description: Headless pagination state hook with looping, dynamic totals and change callbacks
 ---
 
 ## Installation
@@ -9,24 +9,14 @@ description: A headless pagination state hook with looping, dynamic totals and c
 
 ## Usage
 
-A headless pagination state hook: pair it with the [Pagination](/en/docs/component/pagination) component or with your own navigation controls.
+Headless pagination state hook, paired with [Pagination](/en/docs/component/pagination) or custom controls.
 
 ```tsx
 import { usePagination } from "@/ui";
-import { Pagination } from "@/ui/skins";
 
-function Demo() {
-  const pagination = usePagination({ base: 1, total: 12 });
+const pagination = usePagination({ base: 1, total: 12 });
 
-  return (
-    <Pagination
-      page={pagination.index}
-      totalPages={12}
-      onPageChange={pagination.goTo}
-      summary={`Showing ${(pagination.index - 1) * 10 + 1}–${pagination.index * 10} items`}
-    />
-  );
-}
+<Pagination page={pagination.index} onPageChange={pagination.goTo} />;
 ```
 
 ## API Reference
@@ -35,24 +25,24 @@ function Demo() {
 
 #### Parameters
 
-| Prop       | Type                       | Description                                                                                                                                                                                  |
-| ---------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `base`     | `number`                   | First page number; `index` is offset by this value. The [Pagination](/en/docs/component/pagination) component's `page` starts at 1, so pass `base: 1` when pairing the two, defaults to `0` |
-| `total`    | `number \| (() => number)` | Total page count, or a function returning it (for dynamic totals). **Required**                                                                                                              |
-| `loop`     | `boolean`                  | Wraps to the other end when navigating past the first or last page, defaults to `false`                                                                                                      |
-| `onChange` | `(page: number) => void`   | Fired when the page changes, carrying the new page                                                                                                                                           |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `base` | `number` | Starting page; `index` is offset by it. [Pagination](/en/docs/component/pagination) counts from 1, so pass `base: 1` when pairing, defaults to `0` |
+| `total` | `number \| (() => number)` | Total pages, or a function returning it (dynamic totals). **Required** |
+| `loop` | `boolean` | Wrap around past the first or last page, defaults to `false` |
+| `onChange` | `(page: number) => void` | Fires on page change with the new page |
 
 #### Returns
 
-| Member     | Type                                           | Description                                                                       |
-| ---------- | ---------------------------------------------- | --------------------------------------------------------------------------------- |
-| `index`    | `number`                                       | Current page number (starts at `base`)                                             |
-| `total`    | `number`                                       | Current total page count                                                           |
-| `setIndex` | `(page: number \| (prevPage: number) => number) => void` | Set the page directly or with an updater; normalized into the valid range |
-| `goTo`     | `(page: number) => void`                       | Go to a specific page                                                              |
-| `next`     | `() => void`                                   | Next page                                                                          |
-| `previous` | `() => void`                                   | Previous page                                                                      |
-| `toFirst`  | `() => void`                                   | Back to the first page (`base`)                                                    |
-| `toEnd`    | `() => void`                                   | Jump to the last page                                                              |
-| `isFirst`  | `boolean`                                      | `true` when on the first page (always `false` when `loop` is enabled)              |
-| `isEnd`    | `boolean`                                      | `true` when on the last page (always `false` when `loop` is enabled)               |
+| Member | Type | Description |
+| :--- | :--- | :--- |
+| `index` | `number` | Current page (starting at `base`) |
+| `total` | `number` | Current total pages |
+| `setIndex` | `(page: number \| (prevPage: number) => number) => void` | Sets the page or takes an updater; normalized into range |
+| `goTo` | `(page: number) => void` | Jumps to a page |
+| `next` | `() => void` | Next page |
+| `previous` | `() => void` | Previous page |
+| `toFirst` | `() => void` | Back to the first page (`base`) |
+| `toEnd` | `() => void` | Jump to the last page |
+| `isFirst` | `boolean` | `true` on the first page (always `false` with `loop`) |
+| `isEnd` | `boolean` | `true` on the last page (always `false` with `loop`) |

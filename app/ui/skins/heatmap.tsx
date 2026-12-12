@@ -13,7 +13,7 @@ const rowLabelClasses = "fill-foreground text-xs control-label";
 const columnLabelClasses = "fill-foreground text-xs control-label";
 
 const readoutClasses =
-  "mt-2 h-5 truncate text-xs leading-body control-label text-muted-foreground tabular-nums";
+  "mt-2 h-5 truncate text-xs leading-body control-label typo-secondary tabular-nums";
 
 export function Heatmap({ className, classNames, ...props }: HeatmapProps) {
   const { root: rootOverride, ...slots } = classNames ?? {};

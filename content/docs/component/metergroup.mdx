@@ -1,6 +1,6 @@
 ---
 title: MeterGroup
-description: A read-only grouped gauge modeled on PrimeVue's MeterGroup — proportional segments on a `muted` track, segment colors from pastel tiers (400 in light mode, 300 in dark), with a color-dot legend
+description: Read-only grouped meter after PrimeVue MeterGroup — proportional segments on a `muted` track, colors from the pastel tier (400 light / 300 dark), with a swatch legend
 ---
 
 ## Installation
@@ -9,7 +9,7 @@ description: A read-only grouped gauge modeled on PrimeVue's MeterGroup — prop
 
 ## Usage
 
-A grouped gauge — items form proportional connected segments on one track; colors come from the palette hook (light 400 / dark 300) or per-item `color`; the legend lists dot, name and share.
+Values share one track as proportional segments, colored from the palette hook or per-item `color`; the legend lists swatch, label and share.
 
 <ComponentPreview name="metergroup-basic" />
 
@@ -17,56 +17,48 @@ A grouped gauge — items form proportional connected segments on one track; col
 
 ### MeterGroup
 
-| Prop         | Type                                                 | Description                                                                                                      |
-| :----------- | :--------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------- |
-| `value`      | `{ label: string; value: number; color?: string }[]` | Items rendered as connected segments in order; `color` overrides the palette color for that segment               |
-| `min`        | `number`                                             | Lower bound of the range, defaults to `0`                                                                         |
-| `max`        | `number`                                             | Upper bound of the range; when provided explicitly, segments are sized against a fixed scale, defaults to the sum of all items' `value` |
-| `className`  | `string`                                             | Custom class for the root; defaults to `w-full min-w-0`                                                           |
-| `classNames` | `{ track?: string; segment?: string; tip?: string; legend?: string; legendItem?: string; swatch?: string; label?: string; percent?: string }` | Classes for owned element slots, merged into the corresponding nodes (track / segment / tip / legend / legend item / swatch / label / share) |
+| Prop | Type | Description |
+| :---------- | :--------------------------------------------------- | :-------------------------------------------------- |
+| `value` | `{ label: string; value: number; color?: string }[]` | Rendered in order as connected segments; `color` overrides the palette color |
+| `min` | `number` | Range lower bound, defaults to `0` |
+| `max` | `number` | Range upper bound; when passed, segment widths use the fixed scale, otherwise the sum of `value`s |
+| `className` | `string` | Root class; defaults to `w-full min-w-0` |
+| `classNames` | `{ track?: string; segment?: string; tip?: string; legend?: string; legendItem?: string; swatch?: string; label?: string; percent?: string }` | Own element slots, each merged onto its node (track / segment / tip / legend / legend item / swatch / label / percent) |
 
-The remaining native `<div>` attributes (`aria-label`, `id`, inline `style`, …) are accepted and land on the root; the accessible name comes from `aria-label`.
+Other native props pass through to the root; it is `role="meter"` with `aria-valuemin` / `aria-valuemax` / `aria-valuenow` (clamped sum), its accessible name from `aria-label`.
 
-The root has `role="meter"` with `aria-valuemin` / `aria-valuemax` / `aria-valuenow` (the clamped item sum).
-
-The track and legend are `aria-hidden`.
-
-Segments are laid out in order as `value / (max − min)`; zero-value items render no segment, and excess width is clipped by the track.
-
-The legend always lists every item with its rounded share; hovering a segment also reveals a `label · share` tip — the information always matches the legend and does not depend on hover.
-
-The track color is `muted`, from the same source as the library-wide track family.
+Segments lay out by `value / (max − min)`; zero values render none and overflow is clipped by the track. The legend always lists every item with its rounded share, and hovering a segment shows `label · share`. Track and legend are `aria-hidden` and the track color is `muted`.
 
 ### Atomic Components
 
-Atomic components are the smallest units used to build more complex components. All three are unstyled, pass `className` through, and need their own appearance when used independently.
+The smallest units for building more complex components. All three are style-free, passing `className` through, so add looks when using them standalone.
 
 #### MeterTrack
 
-The track container: `data-track` and `aria-hidden` are built in, and children are the segments.
+Track container: carries `data-track` and `aria-hidden`; its children are the segments.
 
 #### MeterSegment
 
-A single segment div: `percent` (a number from 0–100) publishes inline `width`, and `color?` publishes an inline background (a runtime value).
+Single segment div: `percent` (0–100) publishes inline `width`, `color?` publishes the inline background (a runtime value).
 
-When `tip?` is provided it retains `data-tip` and renders an `aria-hidden` tip span (`data-tip-content`); the tip's class name goes through `tipClassName`.
+`tip?` keeps `data-tip` and renders an `aria-hidden` tip span (`data-tip-content`), its class going through `tipClassName`.
 
-| Prop           | Type        | Description                                                  |
-| :------------- | :---------- | :----------------------------------------------------------- |
-| `percent`      | `number`    | Segment width percentage, published as inline width          |
-| `color`        | `string`    | Segment color, published as an inline background             |
-| `tip`          | `string`    | Segment tip text, published to `data-tip` and the tip span   |
-| `tipClassName` | `string`    | Custom class name for the tip span                           |
+| Prop | Type | Description |
+| :-------- | :-------- | :-------------------- |
+| `percent` | `number` | Segment width percentage, published as inline width |
+| `color` | `string` | Segment color, published as inline background |
+| `tip` | `string` | Segment tooltip copy, published to `data-tip` and the tip span |
+| `tipClassName` | `string` | Custom class of the tip span |
 
 #### MeterLegend
 
-The legend block: `items` renders a color dot + name + rounded share for each item.
+Legend block: `items` render swatch + label + rounded share each.
 
-The `classNames` slots `item` / `swatch` / `label` / `percent` correspond to the legend item, swatch, name and percentage.
+`classNames` slots `item` / `swatch` / `label` / `percent` map to the legend item, swatch, label and percentage.
 
-| Prop         | Type                                                                  | Description                                              |
-| :----------- | :-------------------------------------------------------------------- | :------------------------------------------------------- |
-| `items`      | `{ label: string; percent: number; color?: string }[]`                | Legend items; `percent` is the unrounded value           |
-| `classNames` | `{ item?: string; swatch?: string; label?: string; percent?: string }` | Class slots for legend items / swatches / names / shares |
+| Prop | Type | Description |
+| :----------- | :---------------------------------------------------------------- | :--------------------- |
+| `items` | `{ label: string; percent: number; color?: string }[]` | Legend entries, `percent` unrounded |
+| `classNames` | `{ item?: string; swatch?: string; label?: string; percent?: string }` | Slots for item / swatch / label / share |
 
-Vertical layout, label orientation / position and per-item icons are not included in this version.
+Vertical layout, label direction / position and per-item icons are not part of this version.

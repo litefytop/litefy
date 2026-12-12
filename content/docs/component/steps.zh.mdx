@@ -21,9 +21,7 @@ description: 受控步骤条，区分已完成、当前与未到达状态，已�
 
 <ComponentPreview name="steps-vertical" />
 
-### 与 Pager 组合
-
-横向分页的向导场景用 Steps + Pager 组合：Steps 做步骤指示，Pager 承载每步页面的滑动切换，已访步锁定与页脚按钮由使用方的状态串起。
+> 横向分页向导用 Steps + [Pager](/zh/docs/component/pager)：Steps 做指示，Pager 承载滑动切换，已访步锁定与页脚按钮由宿主状态串起。
 
 ## API 参考
 
@@ -52,9 +50,7 @@ description: 受控步骤条，区分已完成、当前与未到达状态，已�
 | `description` | `React.ReactNode` | 可选的次级文本          |
 | `content`     | `React.ReactNode` | 步骤内容，仅在当前步渲染     |
 
-每个步骤独立判断是否可点击：`maxIndex` 之外的未来步骤禁用，禁用标记原生 `disabled`、标题改为纯文本。
-
-禁用外观使用 `bg-disabled`、`text-disabled-foreground` 与 `cursor-not-allowed`。
+`maxIndex` 之外的未来步骤禁用：标记原生 `disabled`，标题改为纯文本。
 
 ### 可组合组件
 

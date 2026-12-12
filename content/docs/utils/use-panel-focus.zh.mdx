@@ -9,7 +9,17 @@ description: Picker 面板的真实焦点键盘接线 —— ArrowDown / ArrowUp
 
 ## 用法
 
-Picker 面板的真实焦点键盘接线：从 `@/ui` 导入 `usePanelFocus`——`const panelRef = useRef<HTMLDivElement>(null)`，`const { handleKeyDown } = usePanelFocus({ open, panelRef })`；把 `handleKeyDown` 接到 Picker 的 `onKeyDown` 上（`<input onKeyDown={handleKeyDown} />`），面板元素绑 `panelRef` 并放入真实可聚焦控件。`ArrowDown` / `ArrowUp` 会将焦点移入面板的第一个或最后一个可聚焦元素。
+Picker 面板的真实焦点键盘接线：`ArrowDown` / `ArrowUp` 把焦点移入面板第一个 / 最后一个可聚焦元素。
+
+```tsx
+import { usePanelFocus } from "@/ui";
+
+const panelRef = useRef<HTMLDivElement>(null);
+const { handleKeyDown } = usePanelFocus({ open, panelRef });
+
+<input onKeyDown={handleKeyDown} />;
+<div ref={panelRef}>…</div>;
+```
 
 ## API 参考
 

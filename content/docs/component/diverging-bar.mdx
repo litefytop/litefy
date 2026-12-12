@@ -1,0 +1,57 @@
+---
+title: DivergingBar
+description: Mirror bars growing outward from one shared zero baseline, categories centered, one absolute-value scale for both sides
+---
+
+Categories sit in the middle and bars grow outward on each side, for comparing two populations or two camps.
+
+## Installation
+
+<Installation name="diverging-bar" />
+
+## Usage
+
+<ComponentPreview
+  name="diverging-bar-basic"
+/>
+
+## API Reference
+
+### DivergingBar
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `categories` | `string[]` | Category labels, centered between the two halves |
+| `series` | `DivergingBarSeries[]` | Series, see below; only the first series on each side is drawn |
+| `height` | `number` | SVG viewport height (width is fixed at 640 and scales with the container), default grows with the category count, floor 180 |
+| `valueFormatter` | `(value: number) => string` | Number formatting for the hover readout, default takes the absolute value then `toLocaleString` |
+| `showLegend` | `boolean` | Whether to render the legend, default true |
+| `ariaLabel` | `string` | Accessible name for the chart; when omitted the SVG is marked `role="presentation"` |
+| `className` | `string` | Extra class names on the root element; default `w-full min-w-0` |
+| `classNames` | `DivergingBarClassNames` | Slot overrides: `root` / `svg` / `grid` / `axis` / `label` / `bar` / `hit` / `readout` / `legend` |
+| `styles` | `DivergingBarStyles` | Inline styles matching `classNames` |
+
+### DivergingBarSeries
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `label` | `string` | Series name, used by the legend and the hover readout |
+| `values` | `number[]` | Numbers aligned to `categories`; the absolute value is used and the side decides the direction |
+| `side` | `"left" \| "right"` | Which side the bars grow to, default `"left"` |
+| `color` | `string` | Overrides the series color; when omitted colors follow declaration order |
+
+## Keyboard Interactions
+
+| Key | Description |
+| --- | --- |
+| `Enter` / `Space` | On a legend item — toggles that series' visibility |
+
+Bars and the readout follow pointer hover only — there is no keyboard equivalent.
+
+## Data Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `[data-hovered]` | On the bars of the hovered category |
+| `[data-dimmed]` | On bars of other categories or other series |
+| `[data-hidden]` | On a legend item button while that series is toggled hidden |

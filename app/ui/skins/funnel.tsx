@@ -11,7 +11,7 @@ const bandClasses = "transition-opacity duration-sm data-[dimmed=true]:opacity-3
 
 const labelClasses = "fill-foreground text-xs control-label";
 
-const valueClasses = "fill-muted-foreground text-xs tabular-nums";
+const valueClasses = "typo-secondary fill-current text-xs tabular-nums";
 
 const legendClasses = {
   root: chartLegendClasses,

@@ -98,6 +98,8 @@
       "icon-chevron-right",
       "listbox",
       "popover",
+      "field",
+      "form-field",
       "hint",
       "cn"
     ]
@@ -167,7 +169,6 @@
     "dependence": [
       "listbox",
       "picker",
-      "icon-search",
       "use-combobox",
       "use-remote-pagination",
       "field",
@@ -259,6 +260,7 @@
       "button",
       "popover",
       "filter-query",
+      "use-drag",
       "table",
       "checkbox",
       "data-table-chrome",
@@ -274,12 +276,12 @@
       "icon-check",
       "icon-x",
       "calendar",
+      "field",
       "picker",
       "use-panel-focus",
       "use-floating-panel",
       "date-math",
       "button",
-      "field",
       "cn"
     ]
   },
@@ -306,6 +308,17 @@
       "icon-chevron-down",
       "collapse",
       "button",
+      "cn"
+    ]
+  },
+  "diverging-bar": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/diverging-bar.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/diverging-bar.tsx",
+    "dependence": [
+      "chart-kit",
+      "use-chart-palette",
+      "chart-legend",
       "cn"
     ]
   },
@@ -338,6 +351,18 @@
     "dependence": [
       "menu",
       "popover",
+      "cn"
+    ]
+  },
+  "dual-axes": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/dual-axes.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/dual-axes.tsx",
+    "dependence": [
+      "chart-kit",
+      "chart-codes",
+      "use-chart-palette",
+      "chart-legend",
       "cn"
     ]
   },
@@ -899,7 +924,6 @@
     "dependence": [
       "icon-arrow-left",
       "icon-arrow-right",
-      "chip-group",
       "cn"
     ]
   },
@@ -944,6 +968,7 @@
     "dependence": [
       "use-floating-panel",
       "floating-position",
+      "field",
       "cn"
     ]
   },
@@ -993,17 +1018,6 @@
     "skin": "https://litefy.top/r/app/ui/skins/radio.tsx",
     "dependence": [
       "form-context",
-      "cn"
-    ]
-  },
-  "scatter": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/scatter.tsx",
-    "skin": "https://litefy.top/r/app/ui/skins/scatter.tsx",
-    "dependence": [
-      "chart-kit",
-      "use-chart-palette",
-      "chart-legend",
       "cn"
     ]
   },
@@ -1061,6 +1075,7 @@
     "url": "https://litefy.top/r/app/ui/components/sparkline.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/sparkline.tsx",
     "dependence": [
+      "use-chart-palette",
       "chart-kit",
       "cn"
     ]
@@ -1208,11 +1223,30 @@
       "cn"
     ]
   },
+  "treemap": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/treemap.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/treemap.tsx",
+    "dependence": [
+      "chart-kit",
+      "use-chart-palette",
+      "cn"
+    ]
+  },
   "upload": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/upload.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/upload.tsx",
     "dependence": [
+      "cn"
+    ]
+  },
+  "waterfall": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/waterfall.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/waterfall.tsx",
+    "dependence": [
+      "chart-kit",
       "cn"
     ]
   },
@@ -1222,6 +1256,13 @@
     "skin": "https://litefy.top/r/app/ui/skins/watermark.tsx",
     "dependence": [
       "cn"
+    ]
+  },
+  "chart-codes": {
+    "type": "util",
+    "url": "https://litefy.top/r/app/ui/utils/chart-codes.ts",
+    "dependence": [
+      "tailwind-palette"
     ]
   },
   "chart-kit": {
@@ -1277,17 +1318,27 @@
     "type": "util",
     "url": "https://litefy.top/r/app/ui/utils/scheme-duration.ts"
   },
+  "tailwind-palette": {
+    "type": "util",
+    "url": "https://litefy.top/r/app/ui/utils/tailwind-palette.ts"
+  },
   "trap-tab-key": {
     "type": "util",
     "url": "https://litefy.top/r/app/ui/utils/trap-tab-key.ts"
   },
   "use-chart-palette": {
     "type": "hook",
-    "url": "https://litefy.top/r/app/ui/utils/use-chart-palette.ts"
+    "url": "https://litefy.top/r/app/ui/utils/use-chart-palette.ts",
+    "dependence": [
+      "chart-codes"
+    ]
   },
   "use-combobox": {
     "type": "hook",
-    "url": "https://litefy.top/r/app/ui/utils/use-combobox.ts"
+    "url": "https://litefy.top/r/app/ui/utils/use-combobox.ts",
+    "dependence": [
+      "listbox"
+    ]
   },
   "use-dominant-color": {
     "type": "hook",
@@ -1541,13 +1592,27 @@
     "type": "asset",
     "url": "https://litefy.top/r/packages/cli/CHANGELOG.md"
   },
+  "templates/admin": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/admin/demo.tsx",
+    "installAs": "admin.tsx",
+    "dependence": [
+      "avatar",
+      "button",
+      "data-table",
+      "input",
+      "list",
+      "pagination",
+      "select",
+      "tabs",
+      "use-pagination"
+    ]
+  },
   "templates/app-gallery": {
     "type": "template",
     "url": "https://litefy.top/r/app/demos/templates/app-gallery/demo.tsx",
     "installAs": "app-gallery.tsx",
     "dependence": [
-      "chip-group",
-      "cn",
       "use-dominant-color"
     ]
   },
@@ -1580,6 +1645,28 @@
       "list"
     ]
   },
+  "templates/dashboard-analytics": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/dashboard-analytics/demo.tsx",
+    "installAs": "dashboard-analytics.tsx",
+    "dependence": [
+      "dual-axes",
+      "segment",
+      "sparkline",
+      "treemap"
+    ]
+  },
+  "templates/dashboard-finance": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/dashboard-finance/demo.tsx",
+    "installAs": "dashboard-finance.tsx",
+    "dependence": [
+      "bar",
+      "segment",
+      "sparkline",
+      "waterfall"
+    ]
+  },
   "templates/download-list": {
     "type": "template",
     "url": "https://litefy.top/r/app/demos/templates/download-list/demo.tsx",
@@ -1588,7 +1675,6 @@
       "button",
       "disclosure",
       "list",
-      "chip-group",
       "icons"
     ]
   },

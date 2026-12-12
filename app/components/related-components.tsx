@@ -1,15 +1,16 @@
 "use client";
 
-import { useLocation } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import type { Root } from "fumadocs-core/page-tree";
-import { DocLink } from "@/components/doc-link";
 import { componentRelations } from "@/generated/component-relations";
 import { pageTrees } from "@/generated/page-trees";
 import { toSchemeHref } from "@/lib/style-templates";
+import { useSiteSkin } from "./site-skin";
 
 /* 文档「相关组件」模块：每页底部以文字导航列出与本条目有依赖关系的其他组件——
    两个方向的组件合并去重，数据源是 registry 生成的正反依赖表；只链有文档页的条目，
-   按当前语言取显示名。链接统一经 DocLink 装配（typo-link 观感）。 */
+   按当前语言取显示名。链接清单交给 PageNav 的 text 变体渲染（常驻下划线、行尾箭头），
+   全站导航统一收口 PageNav，不在模块里手写链接观感。 */
 
 const LABELS = {
   en: { related: "Related components" },
@@ -56,7 +57,9 @@ export function relatedComponentNames(slug: string | undefined, locale: string):
 }
 
 export function RelatedComponents({ slug, locale }: { slug?: string; locale: string }) {
+  const { PageNav } = useSiteSkin();
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const lang: "en" | "zh" = locale === "zh" ? "zh" : "en";
   const names = relatedComponentNames(slug, locale);
   if (names.length === 0) return null;
@@ -69,23 +72,16 @@ export function RelatedComponents({ slug, locale }: { slug?: string; locale: str
       <h2 id="related-components" className="m-0 typo-h2">
         {heading}
       </h2>
-      <nav aria-label={heading} className="mt-3">
-        <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0">
-          {names.map((name) => {
-            const page = pages.get(`/${lang}/docs/component/${name}`);
-            return (
-              <li key={name}>
-                <DocLink
-                  to={toSchemeHref(pathname, `/${lang}/docs/component/${name}`)}
-                  className="text-sm"
-                >
-                  {page?.name ?? name}
-                </DocLink>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
+      <PageNav
+        variant="text"
+        aria-label={heading}
+        className="mt-3 text-sm"
+        items={names.map((name) => ({
+          label: pages.get(`/${lang}/docs/component/${name}`)?.name ?? name,
+          href: toSchemeHref(pathname, `/${lang}/docs/component/${name}`),
+        }))}
+        onNavigate={(href) => navigate(href)}
+      />
     </section>
   );
 }

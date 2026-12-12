@@ -1,6 +1,6 @@
 ---
 title: use-chart-palette
-description: Chart series color hook — picks from the fixed Tailwind palette (unified 400-step tones day and night); mono mode locks the theme hue and steps through lightness
+description: Series color hook for charts — categorical palette, anchored variant and same-family steps, picked automatically by series count
 ---
 
 ## Installation
@@ -9,18 +9,14 @@ description: Chart series color hook — picks from the fixed Tailwind palette (
 
 ## Usage
 
-Chart series color hook: returns `count` (default 8) colors as CSS color strings in the `oklch(L C H)` form, ready to index by series.
+Series color hook: returns a CSS color array of `count` entries (default 8), indexed by series.
 
 ```tsx
 import { useChartPalette } from "@/ui";
 
-function TrendChart({ series }: { series: number[][] }) {
-  const palette = useChartPalette({ mode: "mono" });
+const palette = useChartPalette({ count: series.length });
 
-  return series.map((data, i) => (
-    <path key={i} stroke={palette[i % palette.length]} d={data} />
-  ));
-}
+<path key={i} stroke={palette[i % palette.length]} d={d} />;
 ```
 
 ## API Reference
@@ -29,13 +25,32 @@ function TrendChart({ series }: { series: number[][] }) {
 
 #### Options
 
-| Property | Type                | Description                               |
-| -------- | -------------------- | ------------------------------------------ |
-| `mode`   | `"fixed" \| "mono"` | Color picking mode, defaults to `"fixed"`  |
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `mode` | `"fixed" \| "anchored" \| "mono"` | Forces a mode; unset follows the resolution order |
+| `defaultMode` | `"fixed" \| "anchored" \| "mono"` | Component default, `"fixed"`; only applies when neither `mode` nor `--chart-palette-mode` is set and there is more than one series |
+| `count` | `number` | Palette length, defaults to 8 |
+| `probeParentRef` | `RefObject<HTMLElement>` | Token probe parent, defaults to the document root |
 
-#### Picking modes
+#### Mode resolution
 
-| Mode      | Behavior                                                                                                                                                                                                                          |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"fixed"` | The first 8 colors are picked in order from a fixed Tailwind palette interleaved by hue (red/green/blue/orange/cyan/violet/amber/pink, adjacent picks differing by 80°+ in hue) — unified 400-step tones in both light and dark; beyond 8 series, the extra colors are generated starting from the hue parsed from `--primary` and continuing along the golden angle; the shade is the color, with no contrast check against the muted tier |
-| `"mono"`  | Locks the hue parsed from `--primary` and tells series apart through lightness steps and two saturation tiers, suited to bar/area charts that stay in step with the theme                                                                                                                           |
+1. The `mode` option
+2. The probe parent's computed `--chart-palette-mode` (`fixed` / `anchored` / `mono`)
+3. One series → `mono` (the nearest chart color step)
+4. `defaultMode`, `fixed` by default
+
+Picking a mode by series count is the consumer's job via `defaultMode` (a line chart uses `count <= 2 ? "mono" : "fixed"`); the hook never decides for the component.
+
+#### Color modes
+
+| Mode | Behavior |
+| :--- | :--- |
+| `"fixed"` | Fixed Tailwind steps interleaved (400), first 8 hues at least 80° apart, overflow filled from 22 families by hue distance; suits line charts with 3+ series |
+| `"anchored"` | First step is the nearest `--chart` match, the rest take 400 steps by hue proximity (drop within 1°, defer within 40°); suits radar |
+| `"mono"` | Same-family lightness ladder, 5 per group, first step is the chart anchor; borrows neighbouring hues only when discernible steps run short, and passes the contrast gate (dark 2:1–8:1, light ≥1.5:1); suits donuts, bars, meters |
+
+> `--chart` is separate from brand color: brands may be achromatic, chart series may not. The default scheme answers blue 600; the theme editor's chart slot can replace it per light / dark.
+
+### useSameFamilyShades
+
+Same ladder as `mono` (fixed steps, 5 per group); takes a step count and returns that many colors, for intensity-only cases such as Heatmap low-to-high scales.

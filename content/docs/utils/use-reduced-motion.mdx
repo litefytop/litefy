@@ -1,6 +1,6 @@
 ---
 title: use-reduced-motion
-description: Reads and subscribes to the system's reduced motion preference; it does not change user settings or control animations
+description: Reads and subscribes to the OS reduced-motion preference without changing settings or driving animation
 ---
 
 ## Installation
@@ -9,28 +9,22 @@ description: Reads and subscribes to the system's reduced motion preference; it 
 
 ## Usage
 
-Returns the raw system `prefers-reduced-motion` value, updating automatically on change — for state display, diagnostics, or deciding your own pause strategy.
+Returns the raw `prefers-reduced-motion` value and updates on change.
 
 ```tsx
 import { useReducedMotion } from "@/ui";
 
-function Pulse() {
-  const reduced = useReducedMotion();
+const reduced = useReducedMotion();
 
-  return <div className={reduced ? "animate-none" : "motion-safe:animate-pulse"} />;
-}
+<div className={reduced ? "animate-none" : "motion-safe:animate-pulse"} />;
 ```
 
 ## API Reference
 
 ### useReducedMotion
 
-Takes no arguments, reads no in-app setting, and offers no override option; apps that need to override the system preference should do it through an in-app motion setting.
+Takes no arguments and ignores in-app settings; to override the OS preference use [useMotionPreference](/en/docs/utils/use-motion-preference).
 
-See [useMotionPreference](/en/docs/utils/use-motion-preference).
-
-#### Returns
-
-| Member  | Type      | Description                                                                                                                                                              |
-| ------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Return  | `boolean` | `true`: the user prefers reduced motion; callers can pause non-essential animations, reduce movement, or show an explanation. `false`: no reduced-motion request; it does not mean an animation is currently playing. On the server and during the first hydration it returns `true`; after mounting it uses the browser's actual preference. Subscribes to the media query's `change` event via `useSyncExternalStore` and cleans up the listener on unmount |
+| Member | Type | Description |
+| :--- | :--- | :--- |
+| Return | `boolean` | `true` when the user asks for reduced motion; `true` during SSR and first hydration |

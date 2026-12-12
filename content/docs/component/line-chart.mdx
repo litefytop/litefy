@@ -1,25 +1,17 @@
 ---
 title: LineChart
-description: A self-built canvas time-series engine sharing the chart-kit math layer — automatic canvas rendering, responsive width, interactive legend and hover tooltip
+description: Canvas time-series engine on the shared chart-kit math layer — auto canvas rendering, fluid width, interactive legend and tooltip
 ---
-
-A canvas time-series chart for large datasets.
 
 ## Installation
 
 <Installation name="line-chart" />
 
-LineChart depends on `chart-legend`, the `useChartPalette` hook, and `chart-kit`/`chart-paint` — `litefy add line-chart` installs them all.
-
-The look comes from the scheme's own `chart` and `chart-legend` CSS.
-
-`useChartPalette` also works standalone for custom visualizations — call `useChartPalette({ mode: "fixed" | "mono" })` to get 8 color values.
-
-See [use-chart-palette](/en/docs/utils/use-chart-palette) for details.
+Also depends on `chart-legend`, `useChartPalette`, `chart-kit` and `chart-paint`; `add line-chart` installs them together. Looks come from the scheme's `chart` CSS.
 
 ## Usage
 
-A basic line chart over a time axis.
+A basic line chart on a time axis.
 
 <ComponentPreview
   name="line-chart-basic"
@@ -27,7 +19,7 @@ A basic line chart over a time axis.
 
 ### Area
 
-Set `type="area"` to fill each series down to the baseline, for cumulative volume.
+`type="area"` fills a series to the baseline, for cumulative and volume views.
 
 <ComponentPreview
   name="line-chart-area"
@@ -35,7 +27,7 @@ Set `type="area"` to fill each series down to the baseline, for cumulative volum
 
 ### Card
 
-The card face is not a variant: stack `card`, `bg-card text-card-foreground` and `p-4` on `className`; skip it inside an existing card.
+Card is not a variant: add `card`, `bg-card text-card-foreground` and `p-4` through `className`; skip it when already inside a card.
 
 <ComponentPreview
   name="line-chart-card"
@@ -47,45 +39,39 @@ The card face is not a variant: stack `card`, `bg-card text-card-foreground` and
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `data` | `LineChartData` (`[number[], ...number[][]]`) | Aligned chart data; the first array holds the x values |
-| `series` | `LineChartSeriesConfig[]` | Series configs, one per y array in `data`, in the same order |
-| `height` | `number` | Chart height in pixels; width always adapts to the container, defaults to 240 |
-| `time` | `boolean` | Whether the x axis is a time scale; when false the values are treated as plain numbers, defaults to true |
-| `label` | `string` | The chart's accessible name, applied to the canvas's `role="img"` + `aria-label`; unset it joins each series `label` with `, `, falling back to `"LineChart"` when all are empty |
-| `disableToolbar` | `boolean` | Hides the toolbar above the canvas (zoom in / zoom out / pan / reset icon buttons), defaults to false |
-| `legendPlacement` | `"top" \| "bottom"` | Legend position: below the canvas (default) or above, defaults to `"bottom"` |
-| `className` | `string` | Classes appended to the root element; defaults to `w-full min-w-0` |
-| `classNames` | `LineChartClassNames` | Classes for the internal slots: `legend`, `toolbar`, `toolbarButton`, `body`, `canvasWrap`, `canvas`, `tooltip`, `tooltipHeader`, `tooltipRow`, `tooltipSwatch`, `tooltipValue` |
-| `onReady` | `() => void` | Called once after the first render completes |
+| `data` | `LineChartData` (`[number[], ...number[][]]`) | Aligned chart data; the first array holds x values |
+| `series` | `LineChartSeriesConfig[]` | Series config, matching the `data` y arrays in order |
+| `height` | `number` | Chart height in pixels; width always fills the container, defaults to 240 |
+| `time` | `boolean` | Whether the x axis is a time scale; `false` treats it as numbers, defaults to `true` |
+| `label` | `string` | Accessible name, landing on the canvas `role="img"` + `aria-label`; defaults to the series `label`s joined with `, `, falling back to `"LineChart"` |
+| `disableToolbar` | `boolean` | Hides the toolbar above the canvas (zoom in / out / pan / reset), defaults to `false` |
+| `legendPlacement` | `"top" \| "bottom"` | Legend position, below the canvas by default, defaults to `"bottom"` |
+| `className` | `string` | Class appended to the root; defaults to `w-full min-w-0` |
+| `classNames` | `LineChartClassNames` | Classes for internal slots: `legend`, `toolbar`, `toolbarButton`, `body`, `canvasWrap`, `canvas`, `tooltip`, `tooltipHeader`, `tooltipRow`, `tooltipSwatch`, `tooltipValue` |
+| `onReady` | `() => void` | Fires once after the first render |
 
 ### LineChartSeriesConfig
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `label` | `string` | Series name, shown in the legend and the tooltip |
-| `type` | `"line" \| "area"` | How the series is drawn, defaults to `"line"` |
-| `stroke` | `string` | Line color, any valid CSS color, defaults to automatic palette colors |
-| `width` | `number` | Line width in pixels; applies to line / area only, defaults to 1.5 |
-| `fill` | `string \| boolean` | Area fill; `true` takes the line color at 18% opacity, a string is a custom fill color |
-| `value` | `(v: number) => string` | Value formatter used in the tooltip |
-| `show` | `boolean` | Whether the series is initially shown, defaults to true |
+| `label` | `string` | Series name shown in the legend and tooltip |
+| `type` | `"line" \| "area"` | Drawing mode, defaults to `"line"` |
+| `stroke` | `string` | Line color, any valid CSS color; defaults to a pick — up to 2 series take a 5-step ramp of the chart color (one series is the chart color itself), 3 and more take the categorical palette |
+| `width` | `number` | Line width in pixels, line and area only, defaults to 1.5 |
+| `fill` | `string \| boolean` | Area fill; `true` takes the line color at 18% opacity, a string is a custom fill |
+| `value` | `(v: number) => string` | Number formatter for the tooltip |
+| `show` | `boolean` | Whether the series starts visible, defaults to `true` |
 
 ## Pointer Interactions
 
-The toolbar above the canvas offers four icon buttons:
-
-- Zoom in / Zoom out: one-shot clicks anchored at the center of the current view; zoom out never exceeds the full range
-- Pan: a persistent mode toggle; when active, dragging the canvas pans the view window horizontally (clamped to the data range), and switching back restores box zoom
-- Reset: clears the zoom view in one click and returns to the full range
-
-In zoom mode, dragging draws a box zoom and double-click (double tap on touch) resets — these are pointer-only interactions with no keyboard equivalents.
+Four toolbar buttons: zoom in / out around the viewport center without exceeding the full range; pan makes dragging move the viewport (clamped to the data range) and turning it off restores box selection; reset clears the viewport. Under zoom, drag to box-select and double-click (tap on touch) to reset — all plain pointer interaction.
 
 ## Data Attributes
 
 | Attribute | Description |
 | --- | --- |
-| `[data-hidden]` | On each legend item button — present when that series is toggled to hidden |
+| `[data-hidden]` | On each legend item button — present while the series is toggled hidden |
 | `[data-shape]` | On each legend swatch — `"line"` or `"square"`, mirroring `ChartLegend`'s `swatch` prop |
 | `[data-mode]` | On the `<canvas>` — `"zoom"` or `"pan"`, mirroring the current interaction mode |
 
-Toolbar buttons carry the `aria-label`s `Zoom in` / `Zoom out` / `Pan` / `Reset zoom`; the pan button reflects its active state via `aria-pressed`.
+Toolbar buttons carry `aria-label` `Zoom in` / `Zoom out` / `Pan` / `Reset zoom`, and the pan button reflects its state in `aria-pressed`.

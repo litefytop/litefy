@@ -1,24 +1,22 @@
 ---
 title: Capsules
-description: Pure style class for segmented clusters — zero gaps, the middle items lose their corners, the first and last keep one rounded side each; write it on a native container and compose the children yourself.
+description: Pure capsule classes — zero gaps, inner joints lose their corners, first and last keep one side; native containers, children composed by you.
 ---
 
 ## Usage
 
-A horizontal joining shell for any sibling elements — `capsules` tames corner radii, overlaps a single seam per junction, and keeps the group shadow on the outer container; `role="group"` and the accessible name are written by you on the native element.
+A horizontal shell that fuses any siblings: `capsules` takes over the radii (inner pieces squared, first and last keep one side each), overlaps one seam per joint and moves the group shadow to the container — you write `role="group"` and the accessible name yourself on native elements.
 
-<ComponentPreview
-  name="capsules-basic"
-/>
+<ComponentPreview name="capsules-basic" />
 
-## Class reference
+## Class Reference
 
-| Class      | What it answers                                                                                                                                                |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `capsules` | Cluster shell: zero-gap horizontal grid, `rounded-md` shell radius, group shadow on the container; middle children lose all corners, first and last keep one rounded side each; children lose their own shadow and hover lift |
+| Class | Description |
+| --- | --- |
+| `capsules` | Capsule shell: zero-gap horizontal grid, shell `rounded-md`, group shadow on the container; inner children squared, first and last keep one side; children's own shadow and hover lift are hard-disabled |
 
-Colors and child faces stay in the consumer's class string (the demo composes outline buttons); for icon-only children that would butt against the end caps, skip the class and join small radii at the call site instead. The class ships with the scheme style layer, nothing to install.
+Colors and child surfaces are yours (the demo uses outline buttons); icon children break the end-cap arc, so compose a small radius at the call site. Classes ship with the scheme stylesheet, no install needed.
 
-## Keyboard interactions
+## Keyboard Interactions
 
-Takes over no keys — children keep their own keyboard behavior and focus rings.
+Takes no keys — children keep their own keyboard behavior and focus rings.
