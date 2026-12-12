@@ -7,7 +7,7 @@ Newest first. Each release adds a `## x.y.z` section at the top; `litefy update`
 - Breaking: `chipBase`, `chipVariants`, `chipClasses` and the `ChipVariant` type are no longer exported from `@/ui/skins`, and the chip group no longer reads a group-level `data-variant`. The chip body now ships as the shared `chip` style class — replace `cn(chipBase, chipVariants.<tier>)` with `chip` plus that tier's color pair (surface `bg-background text-foreground`, outline `bg-transparent text-foreground`, and so on, see the Chip utility doc) and re-color a whole group through `classNames.chip`; run the migration checklist after `npx litefy update`.
 - Add the `chip` shared style class: label geometry, hairline border and typography in one class that every scheme ships, with colors paired by the consumer.
 - Add the `dual-axes`, `treemap`, `waterfall` and `diverging-bar` chart components.
-- Add the `chart-codes` utility: OKLCH chart codes with contrast checks and series building (`buildSeries`, `nearestCode`, `neighborFamilies`).
+- Add the `chart-codes` utility — OKLCH colorimetry, the 22-family × 11-shade code table and contrast-checked series building (`buildSeries`, `nearestCode`, `neighborFamilies`) — plus the `tailwind-palette` value table it reads.
 - Add scene templates: `npx litefy add templates/admin`, `templates/dashboard-analytics` and `templates/dashboard-finance`.
 
 ## 0.3.0
