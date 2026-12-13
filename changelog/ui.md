@@ -1,6 +1,6 @@
-# Litefy Changelog
+# Litefy component changelog
 
-Newest first. Each release adds a `## x.y.z` section at the top; `litefy update` reads the first heading as the latest version and prints every section newer than the installed one. Components ship as source code through the registry (`npx litefy add` / `npx litefy update`) — the npm package carries only the CLI tool and is not republished for component-only changes.
+Components, skins and schemes — the source consumers pull through the registry (`npx litefy add` / `npx litefy update`). This version is the `version` field in `litefy.json` and what `litefy update` compares against; it is separate from the npm package version, which belongs to the CLI track (`changelog/cli.md`). Newest first: each release adds a `## x.y.z` section at the top, and `litefy update` reads the first heading as the latest version.
 
 ## 0.4.0
 
@@ -25,12 +25,6 @@ Newest first. Each release adds a `## x.y.z` section at the top; `litefy update`
 
 - Add scene templates: `npx litefy add templates/<slug>` installs ready-made compositions (confirm-delete, data-table, login, settings, settings-dialog, settings-panels) into a `templates/` directory.
 - Support vertical sliders.
-
-## 0.2.0
-
-- Add `litefy update`: compares the installed version with the registry and re-pulls every installed asset, then asks your AI to run the migration checklist.
-- Install an AI integration skill (`SKILL.md` + `usage.md`) into `.agents/skills/litefy/` on init and install; recorded in `litefy.json`, restored by `repair`, removed by `uninstall`.
-- Record the shared component version in a root `version` field of `litefy.json`.
 
 ## 0.1.5
 

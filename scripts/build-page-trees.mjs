@@ -17,6 +17,11 @@ const FRONTMATTER_RE = /^---\r?\n([\s\S]*?)\r?\n---/u;
 const META_DISPLAY_RE =
   /displayName:\s*\{\s*en:\s*"([^"]+)"(?:\s*,\s*zh:\s*"([^"]+)")?\s*,?\s*\}/u;
 const META_NAME_RE = /name:\s*"([^"]+)"/u;
+const META_ADDED_RE = /addedAt:\s*"(\d{4}-\d{2}-\d{2})"/u;
+/** 「新」标记有效期与同屏上限（经验规则，见 content/component-nav.md） */
+const NEW_WINDOW_DAYS = 14;
+const NEW_LIMIT = 5;
+const DAY_MS = 86_400_000;
 
 function parseFrontmatter(content) {
   const match = content.match(FRONTMATTER_RE);
@@ -48,6 +53,8 @@ function parseMetaFile(path) {
       const zh = displayMatch[2];
       currentEntry.displayName = { en, ...(zh ? { zh } : {}) };
     }
+    const addedMatch = slice.match(META_ADDED_RE);
+    if (addedMatch) currentEntry.addedAt = addedMatch[1];
     result[currentKey] = currentEntry;
   };
 
@@ -68,10 +75,8 @@ function parseMetaFile(path) {
       const nameMatch = line.match(META_NAME_RE);
       if (nameMatch) currentEntry.name = nameMatch[1];
 
-      if (
-        (line.includes("},") || (line.includes("}") && line.trim() === "},")) &&
-        !/^\s{4}["']?[\w-]+["']?:\s*\{/u.test(line)
-      ) {
+      // 条目的收尾只看两格缩进的 `},`：四格收尾属于 displayName 一类嵌套对象
+      if (/^ {2}\},?\s*$/u.test(line)) {
         finalizeCurrent(i);
         currentKey = null;
         currentEntry = {};
@@ -174,6 +179,7 @@ function buildTree(locale) {
           name,
           url: buildPageUrl(join(dir, key).replaceAll('\\', "/"), locale),
         };
+        if (entry?.addedAt) node.addedAt = entry.addedAt;
         if (page.description || entry?.description) {
           node.description = page.description || entry.description;
         }
@@ -189,6 +195,7 @@ function buildTree(locale) {
             name: localizeName(entry, locale) || key,
             url: children[0].url,
             ...(children[0].description ? { description: children[0].description } : {}),
+            ...(children[0].addedAt ? { addedAt: children[0].addedAt } : {}),
           });
           continue;
         }
@@ -209,15 +216,49 @@ function buildTree(locale) {
   };
 }
 
+function collectPages(nodes, out = []) {
+  for (const node of nodes) {
+    if (node.type === "page") out.push(node);
+    else if (node.type === "folder") collectPages(node.children ?? [], out);
+  }
+  return out;
+}
+
+function pageSlugKey(url) {
+  return url.replace(/^\/[a-z]{2}\/docs\//u, "");
+}
+
+/** 派生「新」标记：只读 `_meta.ts` 的 addedAt，过期自动失效，同屏封顶 NEW_LIMIT */
+function markNewPages(tree, now) {
+  const pages = collectPages(tree.data.children);
+  const fresh = pages.filter((node) => {
+    const added = Date.parse(`${node.addedAt}T00:00:00Z`);
+    return Number.isFinite(added) && (now - added) / DAY_MS <= NEW_WINDOW_DAYS;
+  });
+  fresh.sort((a, b) => (a.addedAt === b.addedAt ? 0 : a.addedAt < b.addedAt ? 1 : -1));
+  const slugs = {};
+  for (const node of fresh.slice(0, NEW_LIMIT)) {
+    node.isNew = true;
+    slugs[pageSlugKey(node.url)] = true;
+  }
+  for (const node of pages) delete node.addedAt;
+  return slugs;
+}
+
+const now = Date.now();
 const trees = {};
+const newSlugs = {};
 for (const locale of LANGUAGES) {
   trees[locale] = {
     $fumadocs_loader: "page-tree",
     data: buildTree(locale),
   };
+  newSlugs[locale] = markNewPages(trees[locale], now);
 }
 
-const code = `\nexport const pageTrees = ${JSON.stringify(trees)} as const;\n`;
+const code =
+  `\nexport const pageTrees = ${JSON.stringify(trees)} as const;\n` +
+  `\nexport const newSlugs = ${JSON.stringify(newSlugs)} as const;\n`;
 
 mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
 writeFileSync(OUTPUT_PATH, code);

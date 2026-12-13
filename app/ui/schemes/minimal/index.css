@@ -671,12 +671,12 @@
   --shadow-elevated: var(--elevation-elevated);
   --shadow-hint: var(--elevation-elevated);
   --radius-*: initial;
-  --radius-xs: 10px;
+  --radius-xs: 4px;
   --radius-check: min(var(--radius-xs), var(--spacing));
-  --radius-sm: 14px;
-  --radius-md: 18px;
-  --radius-lg: 22px;
-  --radius-xl: 30px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
   --radius-pill: 9999px;
   --font-sans: "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
   --font-mono:

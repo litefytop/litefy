@@ -1,15 +1,22 @@
 ---
 name: docs-writing
-description: 写或改 content/docs/ 正文（组件与 utils 的 API 文档、指南页正文）前调用——文档模板、章节纪律、相关组件块与双语攒批；demo 格式归 delivery 技能，页面结构与篇目归 content 蓝图。
+description: 写或改任何文档、日志、项目说明前调用——判类落位、正文格式、页目规范与新项目文档骨架
 ---
 
-# 文档正文（content/docs/**）
+# 文档与日志
 
-1. 模板正本：动笔前读本技能 `references/doc-format.md`——章节骨架、写法与示范全在里面（含键盘交互之后的相关组件模块），按模板写防错。
-2. 输出压缩律（全站文档，用户定 2026-12-11，shadcn 同款）：代码块为主、文字辅助——每条命令、每个 demo、每个文件只配一句话，不解释原理、不复述代码、不写收尾总结段；组件文档禁 codeblock，一律 demo 展示；utils 与安装、骨架、皮肤等非组件文档以代码块为主（CLI 帮助文本样式，范本 shadcn CLI 文档）。
-3. 相关组件是独立模块，固定在键盘交互之后、页面底部（heroui 同款）：由 docs-shell 自动渲染，mdx 正文禁止手写；数据来自 `app/generated/component-relations.ts`（`scripts/copy-registry.js` 生成，勿手改），新增依赖关系回 `copy-registry.js` 改扫描口径，详见 references/doc-format.md「相关组件模块」。
-4. 用法节纪律：首个 demo 前一行概括（一句话单段落），utils 文档三节缺一不可——细则与门禁口径见蓝图第 1、4 条；门禁 `node scripts/check-doc-format.mjs` 挂 `types:check` 与 prebuild，违规当场修。
-5. 双语攒批：只改中文正本 `*.zh.mdx`，改完把 slug 移出 `content/docs/sync.json` 白名单；英文发版前一次性补齐；双语门禁 `node scripts/check-i18n-sync.mjs`，细则见 delivery 技能 `references/i18n-gate.md`。
-6. demo 不归本技能：demo 文件格式与维护链见 delivery 技能 `references/demo-format.md` 与 `references/ui-docs.md`；文档页只经 `<ComponentPreview>` / `<Installation>` 引用，不复写代码。
-7. 正文链接观感零手写（用户定 2026-12-11 三定，2026-12-12 二次收口）：mdx 里一律写普通 markdown 链接，静置无下划线、hover 下划线、行尾导航箭头与不内折行由 `typo-link` 的 typography 作用域自动承担——禁止手写图标组件、箭头字符或折行处理类串；站点件（`app/components/`）的导航链接清单一律经 `PageNav` 的 `text` 变体装配（`ui/components/page-nav.md`），不得自拼 `<a>` 或手写链接观感类串。
-8. 指南页（content/docs 根目录六篇）正文：域规则见 `.agents/blueprints/content/guide.md`，文风与双语纪律同本技能第 2、5 条。
+1. 落位按根 `AGENTS.md`「文档与日志」节的五类产物落位；判不清先问一句「这是将来应该怎样，还是已经怎样」——前者进蓝图，后者进文档或日志。
+2. 一类只一处正本：其他文件用路径引用；发现两处同义条文，删一处留指针。
+3. 文档按读者三处，不互抄：开发者总览 `README.md`；外部使用说明 `content/docs/`（双语，中文正本）；设计语言 `app/ui/schemes/<slug>/design.md`。
+4. 文档写现状、就地改；蓝图写目标态、施工中只读；日志写历史、只追加；技能写步骤、不抄目标态细节。
+5. 日志按发布单元一文件，同住 `changelog/`，文件名即单元名；新增单元 = 新增文件 + 同批改根 `AGENTS.md`「文档与日志」节的日志轨清单与 file-map；日志必须入库。文件头写三句：收什么、不收什么、怎么归档。
+6. 正文模板：动笔前读 `references/doc-format.md`——章节骨架、相关组件模块与组件页示范都在里面。
+7. 输出压缩律（用户定 2026-12-11，shadcn 同款）：代码块为主、文字辅助——每条命令、每个 demo、每个文件只配一句话，不解释原理、不复述代码、不写收尾总结；组件文档禁 codeblock，一律 demo 展示；utils 与安装、骨架、皮肤等非组件文档以代码块为主。
+8. 用法节纪律与 utils 三节：细则见 `references/doc-format.md` 第 2、4 条；门禁 `node scripts/check-doc-format.mjs` 挂 `types:check` 与 prebuild，违规当场修。
+9. 相关组件模块由 docs-shell 自动渲染，mdx 正文禁手写；数据来自 `app/generated/component-relations.ts`（`copy-registry.js` 生成，勿手改），新增依赖关系改扫描口径。
+10. 双语攒批：只改中文正本 `*.zh.mdx`，改完把 slug 移出 `content/docs/sync.json` 白名单，英文发版前一次性补齐；门禁 `node scripts/check-i18n-sync.mjs`，细则见 delivery 技能 `references/i18n-gate.md`。
+11. 页目规范：指南页 `references/pages/guide.md`、组件导航 `references/pages/component-nav.md`、模板章节 `references/pages/templates.md`、utility 页 `references/pages/utility.md`——写对应页面前先读。
+12. 正文链接观感零手写（用户定 2026-12-11，2026-12-12 收口）：mdx 一律写普通 markdown 链接，静置无下划线、hover 下划线、行尾箭头与不折行由 `typo-link` 承担；站点件导航链接经 `PageNav` 的 `text` 变体装配，不自拼 `<a>`。
+13. 新项目按 `references/new-project.md` 一次建好骨架，缺项不开工；根 `AGENTS.md` 的起手模板见 `references/agents-template.md`。
+14. 路径搬迁或改名：脚本、生成物、registry 条目、文档直链、技能引用同批改；改完全局搜旧名，残留为零才收工。
+15. demo 不归本技能：文件格式与维护链见 delivery 技能 `references/demo-format.md` 与 `references/ui-docs.md`；文档页只经 `<ComponentPreview>` / `<Installation>` 引用，不复写代码。

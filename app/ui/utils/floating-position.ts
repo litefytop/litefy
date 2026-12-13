@@ -69,10 +69,15 @@ export function positionFloatingPanel(panel: HTMLElement): void {
         height = resized.height;
     }
     else if (matchMinWidth) {
-        /* 只加宽不减窄：锚宽于内容取锚宽，否则恢复内容自适应宽 */
-        const target = rect.width > box.width ? `${rect.width}px` : "";
-        if (panel.style.width !== target) {
-            panel.style.width = target;
+        /* 只抬下限、不写宽度（用户定 2026-12-13）：把 min-width 抬到锚宽，内容更宽时仍自适应。
+           旧写法在“写 width = 锚宽 / 清掉 width”之间来回，与面板自身的 ResizeObserver 形成
+           每帧翻转——紧凑档面板因此卡死。上限仍由面板的 max-width 管，这里按计算值封顶。 */
+        const view = panel.ownerDocument.defaultView;
+        const maxWidth = view ? Number.parseFloat(view.getComputedStyle(panel).maxWidth) : Number.NaN;
+        const cap = Number.isFinite(maxWidth) && maxWidth > 0 ? maxWidth : rect.width;
+        const target = `${Math.round(Math.min(rect.width, cap))}px`;
+        if (panel.style.minWidth !== target) {
+            panel.style.minWidth = target;
             const resized = panel.getBoundingClientRect();
             width = resized.width;
             height = resized.height;

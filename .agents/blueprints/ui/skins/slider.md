@@ -1,6 +1,7 @@
 # Slider 皮肤（app/ui/skins/slider.tsx）
 
 - 定位：单皮肤双变体，`data-variant` 切换（Button 同款车道：显式声明 + 透传根节点 + 皮肤读取）——`default` 细轨 + 球形拇指、一行结构（标签 / 轨道 / 值同轴流内排布）；`cell` 整行/整列即轨道 + 透明拇指带 `::after` 细竖条指示、`primary` 弱色调填充、标签与值裸排挂轨道内部两端。文本仅横向承载：纵向两变体均无标签，value 独占读数（default 悬于列上方、cell 顶部居中横排）。两变体共享骨架行为（绝对映射、键盘、整行按下即拖、Esc 撤回）；增量气泡槽位两变体均不启用。
+- 面拆分（用户定 2026-12-13 收冲突域）：`sliderFaces` 以变体为键，每面自带 `root(vertical)`、`slots({ vertical, hideIndicator })` 与骨架行为参数 `labelPlacement`（default `outside` / cell `inside`）。槽位不再按 `variant` 逐槽三元选择——加第三套外观只加一个面，既有面不动；皮肤替骨架定的唯一行为参数就是 `labelPlacement`，集中在这一处声明。
 - 定向：皮肤不设方向默认——`orientation` 未传时原样透传，由骨架默认横向渲染；纵向必须显式传 `orientation="vertical"`；方向类由 wrapper 读 `orientation` 解析成两套类串选取（未传按横向，与骨架默认一致），不发方向标记；皮肤不做任何视口宽度或指针类型自适应（触屏需要纵向由消费者按媒体查询或 JS 显式设置）；两变体一致。
 - 值显示默认：值文本默认显示，`hideValue` 显式隐藏（数值已由相邻控件展示时避免重复）——两变体一致，无兜底分支。
 - 禁用观感：根与滑块按 `disabled` 选择独立禁用类串，使用禁用色与 `cursor-not-allowed`，两变体共享；动作由原生 disabled 阻断，不使用 inert。

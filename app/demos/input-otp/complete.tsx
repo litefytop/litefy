@@ -34,9 +34,9 @@ export default function InputOtpCompleteDemo() {
         role="status"
         className={
           status === "ok"
-            ? "text-sm text-success-foreground"
+            ? "text-sm text-success-independent"
             : status === "error"
-              ? "text-sm text-destructive-foreground"
+              ? "text-sm text-destructive-independent"
               : "text-sm typo-secondary"
         }
       >

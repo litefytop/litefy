@@ -31,7 +31,7 @@
 
 四层各自记 `path` 与 `installed`，导出文件由 CLI 整份重写。默认父目录 `./src`，即 `./src/ui/litefy/components`、`…/skins`、`…/utils`、`…/styles`；样式表按别名 `@/ui/litefy/styles/index.css` 接进你的 Tailwind 入口，皮肤从 `@/ui/litefy/skins` 引用（与骨架分桶，避免成品名互相遮蔽）。
 
-根 `scheme` 是项目选定的风格方案：只在 `litefy init` 交互选定（或选「暂不」= 纯 headless）时写入，add 不能改；每次 `add` 按它自动整包同步该方案样式表。根 `iconLibrary` 是项目选定的图标库（lucide / tabler / phosphor），同样只在 init 选定，add 照它解析 `icons` 依赖；旧配置缺少 `iconLibrary` 时按 lucide 继续可用。根 `version` 是项目共享的 Litefy 版本，与 CHANGELOG 最新小节一致（组件版本；npm 包版本是 CLI 本体版本，两轨分开）：`init` 创建配置时写入；`add` 成功安装或覆盖资源、`repair` 成功恢复文件时更新。`rm` 与 `clean` 不改变该版本，旧配置缺少任一字段时仍可继续使用，后续写入配置时补齐。根 `skill` 记录 AI 技能的落盘路径，由 `init` / `install` 写入、`update` / `repair` 刷新，`uninstall` 连同技能目录一并删除。
+根 `scheme` 是项目选定的风格方案：只在 `litefy init` 交互选定（或选「暂不」= 纯 headless）时写入，add 不能改；每次 `add` 按它自动整包同步该方案样式表。根 `iconLibrary` 是项目选定的图标库（lucide / tabler / phosphor），同样只在 init 选定，add 照它解析 `icons` 依赖；旧配置缺少 `iconLibrary` 时按 lucide 继续可用。根 `version` 是项目共享的 Litefy 版本，与 `changelog/ui.md` 最新小节一致（组件版本；npm 包版本是 CLI 本体版本，两轨分开）：`init` 创建配置时写入；`add` 成功安装或覆盖资源、`repair` 成功恢复文件时更新。`rm` 与 `clean` 不改变该版本，旧配置缺少任一字段时仍可继续使用，后续写入配置时补齐。根 `skill` 记录 AI 技能的落盘路径，由 `init` / `install` 写入、`update` / `repair` 刷新，`uninstall` 连同技能目录一并删除。
 
 ## AI 技能
 

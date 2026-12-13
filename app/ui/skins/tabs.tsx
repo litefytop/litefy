@@ -134,42 +134,51 @@ const triggerCardVerticalDisabledClasses = /* @__PURE__ */ cn(
 const contentClasses = "w-full p-4 text-base leading-body";
 
 type TabsVariant = "line" | "button" | "card";
+type TabsAxis = "horizontal" | "vertical";
 
-const tabsClassesByState = (
-  variant: TabsVariant,
-  orientation: TabsOrientation,
-  { disabled }: SlotState,
-) => {
-  const vertical = orientation === "vertical";
-  if (disabled) {
-    if (variant === "line") return vertical ? triggerLineVerticalDisabledClasses : triggerLineDisabledClasses;
-    if (variant === "card") return vertical ? triggerCardVerticalDisabledClasses : triggerCardHorizontalDisabledClasses;
-    return triggerBlockDisabledClasses;
-  }
-  if (variant === "line") return vertical ? triggerLineVerticalClasses : triggerLineHorizontalClasses;
-  if (variant === "card") return vertical ? triggerCardVerticalClasses : triggerCardHorizontalClasses;
-  return triggerButtonClasses;
+/* 变体 × 方向拍成查表（用户定 2026-12-13）：每格各就各位，槽位只做一次索引，
+   不再靠嵌套三元逐层选串；将来加变体只加一行，六个分支不会指数膨胀 */
+const triggerClassesByVariant: Record<TabsVariant, Record<TabsAxis, string>> = {
+  line: { horizontal: triggerLineHorizontalClasses, vertical: triggerLineVerticalClasses },
+  card: { horizontal: triggerCardHorizontalClasses, vertical: triggerCardVerticalClasses },
+  button: { horizontal: triggerButtonClasses, vertical: triggerButtonClasses },
 };
+const triggerDisabledClassesByVariant: Record<TabsVariant, Record<TabsAxis, string>> = {
+  line: { horizontal: triggerLineDisabledClasses, vertical: triggerLineVerticalDisabledClasses },
+  card: { horizontal: triggerCardHorizontalDisabledClasses, vertical: triggerCardVerticalDisabledClasses },
+  button: { horizontal: triggerBlockDisabledClasses, vertical: triggerBlockDisabledClasses },
+};
+const listClassesByVariant: Record<TabsVariant, Record<TabsAxis, string>> = {
+  line: { horizontal: listLineHorizontalClasses, vertical: listLineVerticalClasses },
+  card: { horizontal: listCardHorizontalClasses, vertical: listCardVerticalClasses },
+  button: { horizontal: listButtonHorizontalClasses, vertical: listButtonVerticalClasses },
+};
+const scrollerClassesByVariant: Record<TabsVariant, Record<TabsAxis, string>> = {
+  line: { horizontal: scrollerClasses, vertical: scrollerClasses },
+  card: { horizontal: scrollerCardHorizontalClasses, vertical: scrollerClasses },
+  button: { horizontal: scrollerClasses, vertical: scrollerClasses },
+};
+const rootClassesByAxis: Record<TabsAxis, string> = {
+  horizontal: rootHorizontalClasses,
+  vertical: rootVerticalClasses,
+};
+
+const axisOf = (orientation: TabsOrientation): TabsAxis =>
+  orientation === "vertical" ? "vertical" : "horizontal";
+
+const tabsClassesByState = (variant: TabsVariant, orientation: TabsOrientation, { disabled }: SlotState) =>
+  (disabled ? triggerDisabledClassesByVariant : triggerClassesByVariant)[variant][axisOf(orientation)];
 
 export interface TabsSkinProps extends TabsProps {
   variant?: TabsVariant;
 }
 
 const tabsSlots = (variant: TabsVariant, orientation: TabsOrientation) => {
-  const vertical = orientation === "vertical";
-  const listClasses = (() => {
-    if (variant === "line") return vertical ? listLineVerticalClasses : listLineHorizontalClasses;
-    if (variant === "card") return vertical ? listCardVerticalClasses : listCardHorizontalClasses;
-    return vertical ? listButtonVerticalClasses : listButtonHorizontalClasses;
-  })();
-  const scroller = (() => {
-    if (variant === "card" && !vertical) return scrollerCardHorizontalClasses;
-    return scrollerClasses;
-  })();
+  const axis = axisOf(orientation);
   return {
-    root: vertical ? rootVerticalClasses : rootHorizontalClasses,
-    list: listClasses,
-    scroller,
+    root: rootClassesByAxis[axis],
+    list: listClassesByVariant[variant][axis],
+    scroller: scrollerClassesByVariant[variant][axis],
     scroll: scrollClassesByState,
     trigger: (state: SlotState) => tabsClassesByState(variant, orientation, state),
     content: contentClasses,

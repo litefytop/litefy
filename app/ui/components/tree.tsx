@@ -8,6 +8,7 @@ export interface TreeItemConfig {
     value?: string;
     href?: string;
     icon?: React.ReactNode | ((open: boolean) => React.ReactNode);
+    badge?: React.ReactNode;
     disabled?: boolean;
     defaultOpen?: boolean;
     children?: TreeItemConfig[];
@@ -223,6 +224,7 @@ export function Tree({ items, value, onValueChange, navigate, openKeys, defaultO
           <TreeTrigger open={open} aria-level={depth + 1} data-value={nodeKey} disabled={node.disabled} onClick={() => toggleOpen(nodeKey)} style={{ ...depthStyle(depth), ...styles?.trigger }} className={resolveSlotClassName(classNames?.trigger, { disabled: Boolean(node.disabled) })}>
             {iconNode ? <span className={classNames?.icon} aria-hidden>{iconNode}</span> : null}
             <span className={classNames?.labelText}>{node.label}</span>
+            {node.badge}
             <ChevronRight className={classNames?.icon} data-open={open} aria-hidden/>
           </TreeTrigger>
           <section data-open={open} className={classNames?.branch} style={{
@@ -266,9 +268,11 @@ export function Tree({ items, value, onValueChange, navigate, openKeys, defaultO
                 : undefined}>
             {leafIcon ? <span className={classNames?.icon} aria-hidden>{leafIcon}</span> : null}
             <span className={classNames?.labelText}>{node.label}</span>
+            {node.badge}
           </TreeItem>) : (<button type="button" role="treeitem" disabled={node.disabled} onClick={() => onValueChange?.(itemValue)} {...rowProps}>
             {leafIcon ? <span className={classNames?.icon} aria-hidden>{leafIcon}</span> : null}
             <span className={classNames?.labelText}>{node.label}</span>
+            {node.badge}
           </button>)}
       </li>);
     });

@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "@/components/icons";
+import { newSlugs } from "@/generated/page-trees";
 import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { toSchemeHref } from "@/lib/style-templates";
@@ -9,13 +10,16 @@ import { DemoFitBox } from "./demo-fit-box";
 import { useSiteSkin } from "./site-skin";
 
 const LABELS = {
-  en: { loadFailed: "Failed to load this example" },
-  zh: { loadFailed: "该示例加载失败" },
+  en: { loadFailed: "Failed to load this example", new: "New" },
+  zh: { loadFailed: "该示例加载失败", new: "新增" },
 } as const;
 
 type MetaEntry = { name?: string; displayName?: { en: string; zh: string } };
 type DemoLoaders = ReturnType<typeof useSiteSkin>["demoModules"];
 type DemoLoader = DemoLoaders[string];
+
+/** 生成数据的「新件」集合，键 `section/slug`（派生规则见 content/component-nav.md） */
+const newSlugSet = newSlugs as Record<string, Record<string, true | undefined> | undefined>;
 
 const docByLooseName = new Map<string, { section: string; slug: string }>();
 for (const path of Object.keys(import.meta.glob("../../content/docs/**/*.mdx"))) {
@@ -57,6 +61,7 @@ interface WallItem {
   loader: DemoLoader;
   title: (locale: "en" | "zh") => string;
   href: (locale: "en" | "zh") => string;
+  isNew: (locale: "en" | "zh") => boolean;
 }
 
 interface WallGroup {
@@ -91,6 +96,7 @@ function buildWallItems(demoModules: DemoLoaders): WallItem[] {
           return meta?.displayName?.[locale] ?? meta?.name ?? titleize(folder);
         },
         href: (locale: "en" | "zh") => `/${locale}/docs/${section}/${slug}`,
+        isNew: (locale: "en" | "zh") => Boolean(newSlugSet[locale]?.[`${section}/${slug}`]),
       };
     });
 }
@@ -213,7 +219,14 @@ function WallCard({
         to={toSchemeHref(pathname, item.href(locale))}
         className="flex items-center justify-between rounded-t-[inherit] px-4 py-2 border-b text-sm font-medium after:absolute after:inset-0"
       >
-        <span>{item.title(locale)}</span>
+        <span className="flex min-w-0 items-center gap-2">
+          <span className="truncate">{item.title(locale)}</span>
+          {item.isNew(locale) && (
+            <span className="chip border border-border bg-background text-foreground shrink-0">
+              {LABELS[locale].new}
+            </span>
+          )}
+        </span>
         <ArrowUpRight className="opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 size-3.5 text-foreground" />
       </Link>
       <div className="relative h-64 overflow-hidden rounded-b-[inherit] p-6" inert>

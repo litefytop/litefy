@@ -402,10 +402,11 @@ async function generateRegistry() {
   }
 
   /* AI-facing distribution assets (distribution/cli.md): the skill files are
-     static — no version line inside; the version track lives in the CHANGELOG
-     top section and litefy.json root version, which the SKILL.md body points
-     at. */
-  const changelogPath = path.resolve(__dirname, "../packages/cli/CHANGELOG.md");
+     static — no version line inside; the version track lives in the component
+     changelog top section and litefy.json root version, which the SKILL.md body
+     points at. `ai/changelog` serves the component track only; the CLI track
+     (`changelog/cli.md`) is not distributed. */
+  const changelogPath = path.resolve(__dirname, "../changelog/ui.md");
   const changelogSource = existsSync(changelogPath) ? readFileSync(changelogPath, "utf8") : "";
   const skillPath = path.resolve(__dirname, "../packages/cli/skill/SKILL.md");
   if (existsSync(skillPath)) {
@@ -428,7 +429,7 @@ async function generateRegistry() {
   if (changelogSource) {
     registry["ai/changelog"] = {
       type: "asset",
-      url: repoUrl("packages/cli/CHANGELOG.md"),
+      url: repoUrl("changelog/ui.md"),
     };
     counts.asset += 1;
   }

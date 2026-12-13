@@ -26,7 +26,7 @@ export const FACTORY_SHADOW_INK_LIGHT = "oklch(20.8% 0.042 265.755)";
 
 export const FACTORY_SHADOW_INK_DARK = "oklch(20.8% 0.042 265.755)";
 
-export const FACTORY_RADIUS_BASE = "18px";
+export const FACTORY_RADIUS_BASE = "12px";
 
 export const FACTORY_FONT_SANS = "\"Gill Sans\", \"Gill Sans MT\", Calibri, sans-serif";
 

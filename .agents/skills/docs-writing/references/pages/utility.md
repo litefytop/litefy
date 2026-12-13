@@ -1,9 +1,9 @@
 # Utility 样式类文档（content/docs/utility/ 七篇）
 
-- 本蓝图约束 `content/docs/utility/` 七篇正文（中文正本 `*.zh.mdx`）与 `utility/_meta.ts` 篇目；样式类源码正本归 `ui/schemes/` 各蓝图（kbd、capsules、paper、texture、chip 见对应蓝图，card、typography 尚无独立蓝图）。
+- 本规范约束 `content/docs/utility/` 七篇正文（中文正本 `*.zh.mdx`）与 `utility/_meta.ts` 篇目；样式类源码正本归 `ui/schemes/` 各蓝图（kbd、capsules、paper、texture、chip 见对应蓝图，card、typography 尚无独立蓝图）。
 - 篇目按 `_meta.ts`：capsules / card / chip / kbd / paper / texture / typography；纯样式件无安装节——「类随方案样式层自带，无需安装」写进正文，不设 `<Installation>`。
 - 章节结构统一四段：frontmatter（title / description）→ `## 用法`（一段概括 + `<ComponentPreview>` demo + 必要补充）→ `## 类名参考`（类名表，单类名件也列表，表后一段消费方组合说明）→ `## 键盘交互`（纯样式件一律写明不接管按键）。
-- 文风与双语纪律归 docs-writing 技能第 2、5 条；demo 归 `demo/demos.md`。
+- 文风与双语纪律归技能 `SKILL.md` 第 7、10 条；demo 归 `demo/demos.md`。
 
 ## 篇目
 

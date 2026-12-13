@@ -1,13 +1,65 @@
-1. 仅读取项目内规则文件，防止规则冲突。
-2. 规则与技能言简意赅；已定义的规则只引用不重复；优先列表，列表项按优先级从高到低排列；不用表格，避免复杂格式。
-3. 蓝图带示例，技能带规则与导航：SKILL.md 只写规则条目与导航，不写示例——技能自带的示范与模板（代码、结构、标记、文档格式样例）一律写进同技能 `references/`，示范即标准的正本，不在 SKILL.md 里复制或节选；蓝图约束源码正本，源码目标态的示范仍随蓝图走。
-4. 代码、文档与技能均模块化：一个文件只负责一个功能，不同用途不混合。
-5. 小改动在原模块上修补；功能重构则整模块删除重写，并同步重写该模块的文档和技能。
-6. 每次行动先写计划、先写蓝图再动手：开工前查 `.agents/blueprints/`，有对应蓝图按蓝图执行，无蓝图先按 delivery 技能 blueprint 参考的域判定与命名规则补入；涉及源码或文档改动，先把对应蓝图按目标态整文件重写（Write 覆盖，不做片段修补）并经用户同意，之后才施工；施工中蓝图只读，实现以蓝图为目标态，蓝图只写当前态、不写历史。施工进度默认不记录，只有用户明确要求保留时才按 delivery 技能 blueprint 参考执行。删除了某机制时，全局搜索其旧名（prop、data-*、类名）确认所有蓝图与文档无残留。
-7. 复用优先：新增任何 UI 前先查 `app/ui/skins/` 与既有组件槽位是否已有对应成品或零件，有就直接复用，不得直接写原生控件、按钮或仿造类串与 hover 状态；复用受阻先补既有组件的槽位，禁止以「现有组件不合适」为由新建仿件。按钮等具体变体与外观约束见对应组件蓝图。
-8. 生成任何新文件前，先按 file-map 技能定落位；AI 生成的临时文件一律放 `temp/`（放 temp 即标记可删），删除由用户执行，AI 不主动删。
-9. 检查工具的警告不能忽略：lint、类型检查、门禁报的警告当场修掉，不带警告交付。
-10. 攒批原则：双语文档只改中文正本 `*.zh.mdx`，改完把 slug 移出 `content/docs/sync.json` 白名单，英文发版前一次性补齐再登记；mdx codeblock 分域（用户定 2026-12-11，shadcn 同款）：组件文档禁 codeblock、一律 demo 展示；utils 与安装、骨架、皮肤等非组件文档以代码块为主，文字只做辅助不解释；说明与理由走引用块，正文段落只写用法与 API；其余 lint、类型、门禁、构建问题当场修。**发现违规（含 AI 自己违规被叫停）时只停手报告，禁止回退或删除已写好的文档与代码**——回退是二次浪费（写一遍、删一遍、攒批再写第三遍）；欠账留到发布批一并修正。翻译攒批会被 `check-i18n-sync` 拦住 build，所以日常交付以 dev 自测为准，不跑 build。
-11. 文档、蓝图与说明禁止自创词汇：用直白的标准词（背景色、文字色、边框、阴影），不得用「面」「墨」这类生造简称；颜色一律按令牌名说明。
-12. 回复只给结果与结论；过程、计划、客套确认不输出，追问时才展开细节。
-13. 动作将违反既有规则时，先询问该规则是否已取消，不擅自假设规则失效、不默默绕过；规则与蓝图冲突时停下裁决，再施工。
+# 项目简介
+
+Litefy 是源码本地化的 React 组件库（shadcn 模型：组件按文件复制进用户项目，不发 npm 运行时包），同一仓库里还有文档站与分发 CLI。项目背景、三个项目清单与资料目录见 `README.md`。
+
+技术栈：React 19、React Router 7、Vite、Tailwind CSS v4、TypeScript、pnpm workspace、vitest。架构与数据流见 `docs/architecture.md`，从克隆到跑起来见 `docs/development.md`。
+
+# 命令
+
+正本是 `package.json` 的 scripts，常用：
+
+- `pnpm dev`、`pnpm build`、`pnpm preview`
+- `pnpm types:check`：类型检查加全部门禁（tsc、blueprint-sync、doc-format、ui-css、color、lane-routes、native-interactive 等）
+- `pnpm test`、`pnpm lint`；只跑一个文件 `pnpm vitest run tests/factory-face-sync.test.ts`，只跑一个用例加 `-t "<用例名>"`
+- `pnpm audit:check`：发布前安全审计
+- `pnpm cli:build`、`pnpm cli:release <x.y.z>`、`pnpm cli:publish`
+- 日常交付不跑 build：翻译攒批会被 `check-i18n-sync` 拦住，以 dev 自测为准
+
+# 测试
+
+- 改完代码必须跑 `pnpm types:check` 与 `pnpm lint`，警告当场修掉，不带警告交付。
+- 单测与冒烟测试住 `tests/`；`tests/class-length.baseline.json` 是超长类串基线，超限先报告，不擅自改基线。
+
+# 代码规范
+
+适用：任何代码与技能、文档的写法。
+
+1. 复用优先：新增任何 UI 前先查 `app/ui/skins/` 与既有组件槽位是否已有对应成品或零件，有就直接复用，不得直接写原生控件、按钮或仿造类串与 hover 状态；复用受阻先补既有组件的槽位，禁止以「现有组件不合适」为由新建仿件。具体变体与外观约束见对应组件蓝图。
+2. 外观只由方案令牌作答：颜色、圆角、间距、时长不在骨架里写字面值；具体取值看各方案包内的 design.md（如 `app/ui/schemes/minimal/design.md`），皮肤只组装类串。
+3. 骨架与皮肤分界照旧：结构、状态、无障碍在 `components/`，外观全在 `skins/`；纯样式组件不设骨架。
+4. 代码、文档与技能均模块化：一个文件只负责一个功能，不同用途不混合；小改动在原模块上修补，功能重构则整模块删除重写，并同步重写该模块的文档和技能。
+5. 规则与技能言简意赅：已定义的规则只引用不重复；优先列表，按优先级从高到低；不用表格，避免复杂格式。
+6. UI 约束法则（间距层级、宽度车道、光学修正、排版、动效、装饰）的正本在 delivery 技能的 `references/`，改动对应领域前先读。
+
+# 目录结构
+
+- 目录职责表、三项目边界与文件落位规则的正本是 file-map 技能（`.agents/skills/file-map/SKILL.md`），生成任何新文件前先按它定落位。
+- 生成物目录不手改：`build/`、`.source/`、`.react-router/`、`app/generated/`、`public/r/`。
+- AI 生成的临时文件一律放 `temp/`（按技能或主题建子目录，放 temp 即标记可删），删除由用户执行，AI 不主动删；`temp/` 永不提交。
+
+# 安全与边界
+
+- 发布前必跑 `pnpm audit:check`；npm 发布只走 `pnpm cli:publish`，不手工 publish。
+- 只读项目内规则文件，防止外部规则冲突。
+- 动作将违反既有规则时，先询问该规则是否已取消，不擅自假设规则失效、不默默绕过；规则与蓝图冲突时停下裁决，再施工。
+- 日志只追加不改旧条；`.github/` 的 workflow 不设蓝图，改动先经用户确认。
+
+# 工作流
+
+适用：任何代码、文档、技能的改动。
+
+1. 动手前先有蓝图，不依赖技能触发：改动前先查 `.agents/blueprints/`——有则照蓝图施工、施工中只读；无则先补蓝图、经用户同意后才动源码。域划分与蓝图写法见 delivery 技能的 `.agents/skills/delivery/references/blueprint.md`。
+2. 写法分工归技能：SKILL.md 只写规则与导航，示范（代码、结构、标记、格式样例）一律进同技能 `references/`，示范即正本；写技能前读 skill-authoring，写文档前读 docs-writing。
+3. 回复只给结果与结论；过程、计划、客套确认不输出，追问时才展开细节。
+
+# 文档与日志
+
+适用：写或改 `content/docs/`、`README.md`、各方案包内的 design.md 与任何说明文字。
+
+1. 文档按读者三处，不互抄：开发者总览 `README.md`；外部使用说明 `content/docs/`（双语，中文正本）；设计语言各方案包内的 design.md（如 `app/ui/schemes/minimal/design.md`）。文档只写现状，不记历史；变更归 `changelog/`。
+2. 攒批原则：双语文档只改中文正本 `*.zh.mdx`，改完把 slug 移出 `content/docs/sync.json` 白名单，英文发版前一次性补齐再登记。
+3. mdx codeblock 分域：组件文档禁 codeblock、一律 demo 展示；utils 与安装、骨架、皮肤等非组件文档以代码块为主，文字只做辅助不解释；说明与理由走引用块，正文段落只写用法与 API。
+4. 禁止自创词汇：用直白的标准词（背景色、文字色、边框、阴影），不得用「面」「墨」这类生造简称；颜色一律按令牌名说明。
+5. 不回退：发现违规（含 AI 自己违规被叫停）时只停手报告，禁止回退或删除已写好的文档与代码——回退是二次浪费；欠账留到发布批一并修正。
+6. 五类产物只有一处落位，别处只引用不复制：规则 = 本文；技能 = `.agents/skills/`（怎么做）；蓝图 = `.agents/blueprints/`（施工前目标态）；文档 = 根 `README.md`、`content/docs/` 与各方案包内 design.md（写现状，就地更新）；日志 = `changelog/`（写历史，按时间追加）。判类与新建骨架见 docs-writing 技能。
+7. 日志四条轨，同住 `changelog/`：组件 `changelog/ui.md`（英文，`ai/changelog` 同源，`litefy update` 的版本口径）；CLI `changelog/cli.md`（英文，npm 版本）；换色包 `changelog/theme-tint.md`（英文，npm 版本）；站点 `changelog/site.md`（中文，内部回顾）。四轨互不搬条目；站点日志按年归档到 `changelog/site/<year>.md`（只迁不删），前三轨永不截断。

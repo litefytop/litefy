@@ -37,7 +37,7 @@
 5. `primary-hover` 是 `primary` 的同源深化档，配 `primary-foreground`，不算「重复选择同一颜色」；语义 `-hover` 同理共用本族 `-foreground`。
 6. 状态语义：悬浮用 `accent`，激活与选中用 `primary`，禁用用 `disabled`，状态提示用语义四族。底层画布用 `muted`，其余承载阅读的容器用 `background`，轨道读 `--track`（派生凹槽色，不跟随 `muted`）。导航树与目录（Tree / TOC）与独立列表（ListBox）的激活 / 选中行按本条走品牌字落法：`text-primary`、不铺包裹底，激活指示交给 marker（Tree 的 `::before` 竖条、TOC 左缘滑标骑轨），未加新令牌（用户定 2026-12-05）；Tree 的激活行 marker 点亮品牌竖条，且 marker 骑在分枝容器的子树轨道线上——轨道只画在分枝容器、顶层无枝线（用户定 2026-12-10，子树轨道恢复；2026-12-07 撤的全量枝线针对顶层满高线），轨道色读线状车道 `--track`（见「轨道车道」第 2 条）。
 7. 配色写在组件皮肤 class 串与业务层 class 串里，不藏进 `@utility`；utility 只负责结构、几何、动效与机制值。看类名即可读出背景与文字的配对。
-8. **次要文本跟随次要背景**（用户定 2026-12-12）：`muted-foreground` 只准出现在实际铺了 `muted` 系面（`bg-muted` / 斑马行 / 表头 / 键帽 / 气泡 / muted 横幅 / 轨道格）或方案明文认可的既有文字槽上，是「配着那块面的墨」，不是通用的「次级灰字」。画布上的次级文字另有专档 `typo-secondary`（`ui/schemes/typography.md` 第 16 条，随日 / 夜换值）——画布、浮层、面板、卡片、图表读数、页签未选中、注脚一律读它，不是 `foreground`、更不是 `muted-foreground`；裸输入占位符走 `placeholder:text-inherit`（`skins/field.md` 惯例）。起因：夜间方案把 `muted-foreground` 答成亮面上的墨（霓虹亮紫面配深墨、新粗野亮柠檬面配黑墨），一旦脱离那块面落到深画布上就成黑字或糊字——tabs 未选中与图表读数夜间不可见即此违规。门禁 `scripts/check-muted-ink.mjs`：`app/` 内没有 `bg-muted` 面（同串或近处表面容器）却读 `muted-foreground` 直接报错。
+8. **配对前景跟随配对背景**（用户定 2026-12-12，2026-12-13 扩到全角色）：`<角色>-foreground` 是「配着那块面的文字色」，只准出现在实际铺了同角色背景（`bg-<角色>`，`-hover` 档共用本族前景）的面上——同串或近处表面容器。没有背景色的地方各走专档：画布文字读 `foreground`，画布上的次要文字读 `typo-secondary`（`ui/schemes/typography.md` 第 16 条，随日 / 夜换值），语义状态文字读 `<语义>-independent`，禁用文字色 `disabled-foreground` 是弱化色、可单独压任何面；裸输入占位符走 `placeholder:text-inherit`（`skins/field.md` 惯例）。起因：夜间方案把 `muted-foreground` 答成亮面上的文字色（霓虹亮紫面配深字、新粗野亮柠檬面配黑字），一旦脱离那块面落到深画布上就成黑字或糊字——tabs 未选中与图表读数夜间不可见即此违规；`muted-foreground` 尤其不是通用的「次级灰字」。门禁 `scripts/check-text-background.mjs`：`app/` 内写了 `text-<角色>-foreground`（`primary` / `muted` / `accent` / `card` / `popover` / `destructive` / `info` / `success` / `warning`）而同串与近处表面容器都没有 `bg-<角色>` 直接报错；`fill-` / `stroke-` 属图形填充（图表按色板填色），角色配对不成立，不在本门禁范围。
 
 ## 轨道车道
 
@@ -71,7 +71,7 @@
 2. minimal 亮档 `muted` 200 档 92.2 / `background` 100 档 97.0 / `accent` 300 档 87（用户定 2026-12-05 从 400 档 70.8 提一档；对 muted 明度步 5.2 点，按新门槛 ≥5 过门禁；与 `disabled` 87 同值属预期，二者不同时出现）；暗档 `muted` 900 档 20.5 / `background` 800 档 26.9 / `accent` 700 档 37.1。此段是 default 档的 `:root` / `.dark` 基答，不随运行期梯变。
 3. flat-minimal、neo-brutalist、neon-gradient 的 `accent` / `accent-foreground` 取各自交互值，画布与品牌身份保持现案形态；neo-brutalist 的 `primary` 走玫红 / 红强色块身份（日 rose-500 / 夜 red-500，墨字前景），flat 的品牌块另答 `--accent` 随色相派生。
 4. 色梯块（历史兼容，站点不写这些属性；运行期换色已改走快照派生）：`[data-muted]` 四案全开，每档只重指向 `muted` / `muted-foreground`——中性族 `muted` 取族 Tailwind 200 档（暗 900 档）、前景取族 800 档（暗 200 档）；彩色命名档（品牌 13 色）同构取值，muted 由此可中性可彩色；不再重指向 `background`（背景族由 `data-background` 独立承担）。minimal 的 muted 块另答该族 `--accent`，其它三案的 `accent` 保持方案身份不动；`card` / `popover` 不随 muted 梯变。default 档并入各案 `:root` / `.dark` 基答，不单独出块。`data-background` 梯四案全开：8 个近中性族 + default，每族块只重指向 `background`——亮档答族 Tailwind 100 档、暗档答族 800 档；块序排在 `data-muted` 之后，`card` / `popover` 自动跟随，`muted` 与 `accent` 不动。neon 的品牌与 muted 档同时重指向对应 `--fill-*`（实心令牌与渐变同步，不另设令牌）。圆角是方案签名、不设运行期梯（`ui/schemes.md`「圆角」第 3 条），形态签名不随运行期梯变。
-5. 墨色与描边禁纯黑纯白（用户定 2026-12-04）：neo 日夜的 `foreground` / `border` / `muted-foreground` 与各配对前景答 `#0a0a0a` / `#fafafa` 近档（neutral-950 / neutral-50），夜画布同答 neutral-950；`--paper-*` 纸白墨黑同答近档。
+5. 文字色与描边禁纯黑纯白（用户定 2026-12-04）：neo 日夜的 `foreground` / `border` / `muted-foreground` 与各配对前景答 `#0a0a0a` / `#fafafa` 近档（neutral-950 / neutral-50），夜画布同答 neutral-950；`--paper-*` 纸白墨黑同答近档。
 6. 轨道色 `--track` 四案统一由 base.css 派生、各案 `index.css` 不单独答值（用户定 2026-12-10 方案 B）：日 / 夜同一条定义 `oklch(from var(--background) calc(l - 0.09) c h)`——凹槽恒取画布 L − 0.09，**画布不掉到轨道一档**（用户定 2026-12-12）；相对色不被支持时退回 `日 88% 画布 + 12% 深墨 / 夜 45% + 55%` 的旧按比混色。此公式是跨案机制值，不是方案身份，不进 design.md 的 YAML 逐案表。
 
 ## 验收
@@ -79,4 +79,4 @@
 1. 令牌层：shadcn v4 词表 + 扩展族落位，旧 `hover` / `hover-fg` / `-fg` 后缀 / `danger` / `primary-light` 全库零残留。
 2. 对比：四案 × 亮暗两档的 `muted` 对 `background` 可辨；`accent` 交互车道可辨；正文 4.5:1；门禁零警告。轨道可辨：面状轨道（`--track`）与画布恒差 0.09 OKLab L（固定台阶，不随画布变深而塌）；线状轨道（`--track-line`）日档低于画布 0.16、夜档高于画布 0.18（夜档实测 2.02–2.10:1、日档 1.65:1，细线两档都不与画布同档）；自定义槽把 `muted` 选成≈`background` 时两种轨道仍可见（与 `muted` 解耦）；面状轨道 inset 上缘暗影可见。
 3. 观感：dev 站四案 × 亮暗 × 首页 / 文档页 / 示例墙逐页核对——两层底色一眼可分、控件靠描边分离、轨道凹槽可辨、浮层与画布同色但能读出浮起。
-4. 次要墨：画布级次级文字（图表读数、页签未选中、卡片说明、页脚、空态）四案 × 亮暗均 ≥4.5:1，且明显弱于 `foreground`（`typo-secondary` 实测 5.17–9.86:1）；`muted-foreground` 只出现在 `bg-muted` 面上（`check-muted-ink.mjs` 零违规）；夜间画布不低于 L28%（近黑带之外），面状轨道恒差 0.09、线状轨道夜档不低于画布 0.18 OKLab L。
+4. 配对前景：画布级次级文字（图表读数、页签未选中、卡片说明、页脚、空态）四案 × 亮暗均 ≥4.5:1，且明显弱于 `foreground`（`typo-secondary` 实测 5.17–9.86:1）；所有 `*-foreground` 都落在同角色背景色上（`check-text-background.mjs` 零违规）；夜间画布不低于 L28%（近黑带之外），面状轨道恒差 0.09、线状轨道夜档不低于画布 0.18 OKLab L。

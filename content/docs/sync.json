@@ -68,7 +68,6 @@
     "component/radar",
     "component/radio",
     "component/segment",
-    "component/select",
     "component/separator",
     "component/sidebar",
     "component/slider",

@@ -5,29 +5,13 @@ import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
 
 export type SliderVariant = "default" | "cell";
 
-const rootVariantClasses: Record<SliderVariant, Record<"horizontal" | "vertical", string>> = {
-    default: {
-        horizontal: "flex items-center gap-3",
-        vertical: "flex flex-col-reverse items-center gap-3",
-    },
-    cell: {
-        horizontal: "flex w-full min-w-0 max-w-80",
-        vertical: "flex w-fit min-w-0 max-w-full",
-    },
-};
-
-const sliderRootClasses = (variant: SliderVariant, vertical: boolean) =>
-    /* @__PURE__ */ cn(
-        "relative min-w-0 max-w-full",
-        !vertical && variant === "default" && "w-full max-w-80",
-        rootVariantClasses[variant][vertical ? "vertical" : "horizontal"],
-    );
-const sliderRootDisabledClasses = (variant: SliderVariant, vertical: boolean) =>
-    /* @__PURE__ */ cn(sliderRootClasses(variant, vertical), "cursor-not-allowed");
+/* 两套外观各自成面（用户定 2026-12-13 拆冲突域）：default（裸轨）与 cell（单元格轨）
+   各写各的槽位与根布局，不在槽里按 variant 三元选择——加第三套外观时只加一个面，不改既有面 */
+type SliderFaceArgs = { vertical: boolean; hideIndicator: boolean };
 
 const cellThumbLayoutClasses =
-    "z-20 absolute block touch-none rounded-pill outline-none " +
-    "after:content-[''] after:absolute after:left-1/2 after:top-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:rounded-pill";
+  "z-20 absolute block touch-none rounded-pill outline-none " +
+  "after:content-[''] after:absolute after:left-1/2 after:top-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:rounded-pill";
 const cellThumbHorizontalLayoutClasses = /* @__PURE__ */ cn(cellThumbLayoutClasses, "h-control w-6 after:h-5 after:w-[3px]");
 const cellThumbVerticalLayoutClasses = /* @__PURE__ */ cn(cellThumbLayoutClasses, "w-control h-6 after:h-[3px] after:w-5");
 const cellThumbHorizontalClasses = /* @__PURE__ */ cn(cellThumbHorizontalLayoutClasses, "after:bg-primary cursor-grab active:cursor-grabbing");
@@ -37,11 +21,11 @@ const cellThumbVerticalDisabledClasses = /* @__PURE__ */ cn(cellThumbVerticalLay
 const hideIndicatorClasses = "after:hidden";
 
 const textClassesByState = (normal: string, disabledClasses: string) =>
-    ({ disabled }: SlotState) => disabled ? disabledClasses : normal;
+  ({ disabled }: SlotState) => (disabled ? disabledClasses : normal);
 
-const cellLabelHorizontalClasses = /* @__PURE__ */ textClassesByState(
-    "z-10 absolute whitespace-nowrap px-3 py-1 text-xs typo-secondary start-0",
-    "z-10 absolute whitespace-nowrap px-3 py-1 text-xs text-disabled-foreground start-0",
+const cellLabelClasses = /* @__PURE__ */ textClassesByState(
+  "z-10 absolute whitespace-nowrap px-3 py-1 text-xs typo-secondary start-0",
+  "z-10 absolute whitespace-nowrap px-3 py-1 text-xs text-disabled-foreground start-0",
 );
 const cellValueNormalClasses = "z-10 absolute pointer-events-none whitespace-nowrap px-3 py-1 text-xs tabular-nums typo-secondary";
 const cellValueDisabledClasses = "z-10 absolute pointer-events-none whitespace-nowrap px-3 py-1 text-xs tabular-nums text-disabled-foreground";
@@ -66,66 +50,90 @@ const trackCellVerticalClasses = /* @__PURE__ */ cn(trackBaseClasses, trackCellF
 const trackCellVerticalDisabledClasses = /* @__PURE__ */ cn(trackBaseClasses, trackCellFaceClasses, "bg-disabled text-disabled-foreground w-control h-64 shrink-0");
 
 const defaultThumbLayoutClasses =
-    "absolute block size-6 rounded-pill touch-none " +
-    "border-frame border-border shadow-base motion-frame";
+  "absolute block size-6 rounded-pill touch-none " +
+  "border-frame border-border shadow-base motion-frame";
 const defaultThumbClasses = /* @__PURE__ */ cn(
-    defaultThumbLayoutClasses,
-    "cursor-grab active:cursor-grabbing bg-background",
-    "active:bg-accent focus-visible:focus-ring thumb-hit",
+  defaultThumbLayoutClasses,
+  "cursor-grab active:cursor-grabbing bg-background",
+  "active:bg-accent focus-visible:focus-ring thumb-hit",
 );
 const defaultThumbDisabledClasses = /* @__PURE__ */ cn(
-    defaultThumbLayoutClasses,
-    "cursor-not-allowed bg-disabled",
+  defaultThumbLayoutClasses,
+  "cursor-not-allowed bg-disabled",
 );
 
 const trackClassesByState = (normal: string, disabledClasses: string) =>
-    ({ disabled }: SlotState) => disabled ? disabledClasses : normal;
+  ({ disabled }: SlotState) => (disabled ? disabledClasses : normal);
 const fillClassesByState = (normal: string, disabledClasses: string) =>
-    ({ disabled }: SlotState) => disabled ? disabledClasses : normal;
+  ({ disabled }: SlotState) => (disabled ? disabledClasses : normal);
 const thumbClassesByState = (normal: string, disabledClasses: string) =>
-    ({ disabled }: SlotState) => disabled ? disabledClasses : normal;
+  ({ disabled }: SlotState) => (disabled ? disabledClasses : normal);
 
-const sliderSlots = (variant: SliderVariant, vertical: boolean, hideIndicator: boolean) => {
-    const cellThumbNormal = vertical ? cellThumbVerticalClasses : cellThumbHorizontalClasses;
-    const cellThumbDisabled = vertical ? cellThumbVerticalDisabledClasses : cellThumbHorizontalDisabledClasses;
-    return {
-    label: variant === "cell"
-        ? cellLabelHorizontalClasses
-        : textClassesByState(labelClasses, labelDisabledClasses),
-    value: variant === "cell"
-        ? (vertical ? cellValueVerticalClasses : cellValueHorizontalClasses)
-        : textClassesByState(valueClasses, valueDisabledClasses),
-    bubble: "hidden",
-    track: trackClassesByState(
-        variant === "cell"
-            ? (vertical ? trackCellVerticalClasses : trackCellHorizontalClasses)
-            : (vertical ? trackDefaultVerticalClasses : trackDefaultHorizontalClasses),
-        variant === "cell"
-            ? (vertical ? trackCellVerticalDisabledClasses : trackCellHorizontalDisabledClasses)
-            : (vertical ? trackDefaultVerticalDisabledClasses : trackDefaultHorizontalDisabledClasses),
-    ),
-    fill: fillClassesByState(
-        variant === "cell" ? "absolute bg-primary/15" : "absolute rounded-pill bg-primary",
-        variant === "cell" ? "absolute bg-disabled" : "absolute rounded-pill bg-disabled",
-    ),
-    thumb: thumbClassesByState(
-        variant === "cell" ? /* @__PURE__ */ cn(cellThumbNormal, hideIndicator && hideIndicatorClasses) : defaultThumbClasses,
-        variant === "cell" ? /* @__PURE__ */ cn(cellThumbDisabled, hideIndicator && hideIndicatorClasses) : defaultThumbDisabledClasses,
-    ),
-    };
+/* 面 = 根布局 + 槽位 + 骨架行为参数（labelPlacement）。皮肤不再在槽里猜 variant */
+const sliderFaces: Record<
+  SliderVariant,
+  {
+    labelPlacement: "inside" | "outside";
+    root: (vertical: boolean) => string;
+    slots: (args: SliderFaceArgs) => Record<string, string | ((state: SlotState) => string)>;
+  }
+> = {
+  default: {
+    labelPlacement: "outside",
+    root: (vertical) =>
+      /* @__PURE__ */ cn(
+        "relative min-w-0 max-w-full",
+        !vertical && "w-full max-w-80",
+        vertical ? "flex flex-col-reverse items-center gap-3" : "flex items-center gap-3",
+      ),
+    slots: ({ vertical }) => ({
+      label: textClassesByState(labelClasses, labelDisabledClasses),
+      value: textClassesByState(valueClasses, valueDisabledClasses),
+      bubble: "hidden",
+      track: trackClassesByState(
+        vertical ? trackDefaultVerticalClasses : trackDefaultHorizontalClasses,
+        vertical ? trackDefaultVerticalDisabledClasses : trackDefaultHorizontalDisabledClasses,
+      ),
+      fill: fillClassesByState("absolute rounded-pill bg-primary", "absolute rounded-pill bg-disabled"),
+      thumb: thumbClassesByState(defaultThumbClasses, defaultThumbDisabledClasses),
+    }),
+  },
+  cell: {
+    labelPlacement: "inside",
+    root: (vertical) =>
+      /* @__PURE__ */ cn(
+        "relative min-w-0 max-w-full",
+        vertical ? "flex w-fit min-w-0 max-w-full" : "flex w-full min-w-0 max-w-80",
+      ),
+    slots: ({ vertical, hideIndicator }) => ({
+      label: cellLabelClasses,
+      value: vertical ? cellValueVerticalClasses : cellValueHorizontalClasses,
+      bubble: "hidden",
+      track: trackClassesByState(
+        vertical ? trackCellVerticalClasses : trackCellHorizontalClasses,
+        vertical ? trackCellVerticalDisabledClasses : trackCellHorizontalDisabledClasses,
+      ),
+      fill: fillClassesByState("absolute bg-primary/15", "absolute bg-disabled"),
+      thumb: thumbClassesByState(
+        /* @__PURE__ */ cn(vertical ? cellThumbVerticalClasses : cellThumbHorizontalClasses, hideIndicator && hideIndicatorClasses),
+        /* @__PURE__ */ cn(vertical ? cellThumbVerticalDisabledClasses : cellThumbHorizontalDisabledClasses, hideIndicator && hideIndicatorClasses),
+      ),
+    }),
+  },
 };
 
 export function Slider({ orientation, className, classNames, disabled, hideIndicator = false, ...props }: SliderProps & { "data-variant"?: SliderVariant; hideIndicator?: boolean }) {
-    const variant: SliderVariant = props["data-variant"] === "cell" ? "cell" : "default";
-    const vertical = orientation === "vertical";
-    return (
-        <SliderHeadless
-            {...props}
-            orientation={orientation}
-            labelPlacement={variant === "cell" ? "inside" : "outside"}
-            disabled={disabled}
-            className={/* @__PURE__ */ cn(disabled ? sliderRootDisabledClasses(variant, vertical) : sliderRootClasses(variant, vertical), className)}
-            classNames={mergeStateSlots(sliderSlots(variant, vertical, hideIndicator), classNames)}
-        />
-    );
+  const variant: SliderVariant = props["data-variant"] === "cell" ? "cell" : "default";
+  const vertical = orientation === "vertical";
+  const face = sliderFaces[variant];
+  return (
+    <SliderHeadless
+      {...props}
+      orientation={orientation}
+      labelPlacement={face.labelPlacement}
+      disabled={disabled}
+      className={/* @__PURE__ */ cn(face.root(vertical), disabled && "cursor-not-allowed", className)}
+      classNames={mergeStateSlots(face.slots({ vertical, hideIndicator }), classNames)}
+    />
+  );
 }

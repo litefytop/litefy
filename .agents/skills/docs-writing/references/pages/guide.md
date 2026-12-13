@@ -1,18 +1,18 @@
-# 指南页正文（内容域 · content/docs/ 根目录六篇）
+# 指南页正文规范（content/docs/ 根目录六篇）
 
-- 本蓝图只负责指示性正文：介绍、安装、骨架、皮肤、AI 接入、动画与系统设置；总览归 `site/pages/overview.md`（主体是示例墙，不是文档），组件与 utils API 的骨架与外观分别归 `ui/components/`、`ui/skins/`、`ui/utils/` 蓝图。
-- 导航外壳（侧栏面板、顶栏、页脚工具区、目录）归 `site/shell/navigation.md`；外观与动效面板归 `site/shell/appearance-panel.md`；应用内动效偏好归 `ui/utils/use-motion-preference.md`；顶部横幅归 `site/shell/motion-preference-notice.md`。本蓝图只维护篇目与正文。
+- 本规范只负责指示性正文：介绍、安装、骨架、皮肤、AI 接入、动画与系统设置；总览归 `site/pages/overview.md`（主体是示例墙，不是文档），组件与 utils API 的骨架与外观分别归 `ui/components/`、`ui/skins/`、`ui/utils/` 蓝图。
+- 导航外壳（侧栏面板、顶栏、页脚工具区、目录）归 `site/shell/navigation.md`；外观与动效面板归 `site/shell/appearance-panel.md`；应用内动效偏好归 `ui/utils/use-motion-preference.md`；顶部横幅归 `site/shell/motion-preference-notice.md`。本规范只维护篇目与正文。
 - 侧栏由界面域渲染，本域只提供它消费的导航数据；一级、二级只表示显示层级，领域不随侧栏层级变化。
 - 指南页不使用组件 demo；正文里必要的文档站业务交互（icon 网格、实时偏好状态）放 `app/components/`，按 `site/widgets/` 蓝图维护。
-- 文风律（用户定 2026-12-11，shadcn 同款）：代码块为主、文字辅助——每条命令、每个文件只配一句话，不做解释、不复述代码、不写收尾总结、不做括号解释；组件文档禁 codeblock、一律 demo 展示，安装、骨架、皮肤等非组件指南页以代码块为主。规范正本在 docs-writing 技能。
+- 文风律（用户定 2026-12-11，shadcn 同款）：代码块为主、文字辅助——每条命令、每个文件只配一句话，不做解释、不复述代码、不写收尾总结、不做括号解释；组件文档禁 codeblock、一律 demo 展示，安装、骨架、皮肤等非组件指南页以代码块为主。规范正本见技能 `SKILL.md` 第 7 条。
 - 正文与文档站交互组件按 delivery 的 guide 参考维护；引用的 UI 库能力按对应源码蓝图交付。
 - 中文为正本；日常修改完成局部验证；英文同步与完整构建属于发版流程。
 - 篇目按导航顺序：介绍 → 安装 → 骨架 → 皮肤 → AI 接入 → 动画与系统设置；slug 与中英标题以 `content/docs/_meta.ts` 为准。
 
 ## 导航与领域边界
 
-- 文档导航正本为各目录 `_meta.ts`；指南页由本蓝图维护，组件与 utils 各按自己的领域蓝图维护。
-- 内容篇目分四目录：`component/` 组件（可安装件）、`utils/` 工具函数、`utility/` 样式类——kbd、typo-* 等纯样式件（无组件封装、无导出、无安装，随皮肤样式层自带）归样式类，文档只写用法；`templates/` 模板（常见场景的成品组合）归 `content/templates.md`。
+- 文档导航正本为各目录 `_meta.ts`；指南页由本规范维护，组件与 utils 各按自己的领域蓝图维护。
+- 内容篇目分四目录：`component/` 组件（可安装件）、`utils/` 工具函数、`utility/` 样式类——kbd、typo-* 等纯样式件（无组件封装、无导出、无安装，随皮肤样式层自带）归样式类，文档只写用法；`templates/` 模板（常见场景的成品组合）归同目录 `templates.md`。
 - 侧栏里的界面入口（非正文页，如颜色工具）由壳层追加，见 `site/shell/navigation.md`；入口指向的页面本身归 `site/pages/`，本域只写指向它的正文句子。
 
 ## 1. 介绍（index → content/docs/index.zh.mdx）
@@ -43,7 +43,7 @@ shadcn CLI 文档同款结构，每条命令一节 = 一句话说明 + Tabs 四�
 主旨：提示可以切换风格，然后根据当前路由，展示不同皮肤。
 
 - 正文不硬编码任何风格事实（用户定 2026-12-11）：方案名、方案数量、样式表路径、命名空间维度等随版本随时改变，一律不进正文文本；方案信息只由组件按当前路由动态渲染（StyleStylesheets / DesignDocs）。
-- 风格模型一句话：一槽三车道——默认槽「自定义」，可在主题编辑器改配色 / 圆角 / 阴影 / 字体并存为本地快照；预设车道整页换脸、不可局部改，随版本继续增加与升级。默认车道样式表的出厂身份是 `app/ui/schemes/minimal`（此路径只归蓝图与本域源码，正文不写）。
+- 风格模型一句话：一槽三车道——默认槽「自定义」，可在主题编辑器改配色 / 圆角 / 阴影 / 字体并存为本地快照；预设车道整页换脸、不可局部改，随版本继续增加与升级。默认车道样式表的出厂身份是 `app/ui/schemes/minimal`（此路径只归蓝图与源码，正文不写）。
 - 样式只给出代码块直出（用户定 2026-12-11）：StyleStylesheets 直出 base.css 与当前车道 index.css 两块 CodeSource，DesignDocs 直出当前车道 design.md；无列表无切换，其他什么都不解释，正文不写跨页提及（安装、首页入口）。
 - 尺寸与留白、宽度车道不设跨方案章节：各方案规则归各自 showcase 与 design.md；宽度正本在 delivery `references/skin-rules.md` 第 16 条。
 - 未成文条目（蓝图保留意图、正文尚未写，补写时另立任务）：禁用色（`disabled` / `disabled-foreground` 独立令牌对与禁用变体纪律）、明度分层（画布 / 内容容器 / 强调的面积预算与「更亮一档」消费方说法）
@@ -75,7 +75,7 @@ shadcn CLI 文档同款结构，每条命令一节 = 一句话说明 + Tabs 四�
 - 文件清单表：名称、URL、语言、用途、适用范围（headless/皮肤）；URL 一律取最新（`@main`），不固定提交——样式变更不动 API，消费方随时可升级（用户定 2026-11-27）
 - 消费规则含「默认用法」条目：开发者未指定时，让助手按技能内 `usage.md` 生成（跨组件默认用法），开发者自己的想法永远优先（用户定 2026-11-29：表述为默认用法，不构成对人的强制约束）
 - 技能内容展示：文件清单里 SKILL.md 与 usage.md 条目用 `/r/` 原文直链（`https://litefy.top/r/packages/cli/skill/SKILL.md` 与 `.../usage.md`），人点开即读技能内容，页面不嵌入技能全文——原文唯一真相源，页面不复制（用户定 2026-11-29：用法参考页删除，内容由技能 usage.md 承载，人在本页经直链查看）
-- 更新感知：更新闭环三步（update 重拉重写技能 → stdout 打印变更小节 → 助手按迁移清单检查）；变更小节真相源是 `packages/cli/CHANGELOG.md`（registry 条目 `ai/changelog`），页面放直链 `https://litefy.top/r/packages/cli/CHANGELOG.md` 供人查阅，不在页面复述小节
+- 更新感知：更新闭环三步（update 重拉重写技能 → stdout 打印变更小节 → 助手按迁移清单检查）；变更小节真相源是 `changelog/ui.md`（registry 条目 `ai/changelog`），页面放直链 `https://litefy.top/r/changelog/ui.md` 供人查阅，不在页面复述小节
 - 接入方式：在线读取 URL / 复制全文
 
 ## 交付状态

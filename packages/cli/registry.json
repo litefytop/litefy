@@ -1040,6 +1040,7 @@
       "floating-position",
       "form-field",
       "field",
+      "button",
       "select-shell",
       "listbox",
       "hint",
@@ -1590,7 +1591,7 @@
   },
   "ai/changelog": {
     "type": "asset",
-    "url": "https://litefy.top/r/packages/cli/CHANGELOG.md"
+    "url": "https://litefy.top/r/changelog/ui.md"
   },
   "templates/admin": {
     "type": "template",

@@ -5,10 +5,10 @@ import { fileURLToPath } from "node:url";
 
 /* Release orchestration for the CLI package (distribution/cli.md). Component
    updates do NOT flow through here — they ship by editing app/ui, adding a
-   CHANGELOG section and pushing (the site build mirrors them into public/r/).
-   This script is for CLI-body changes only: bump the npm version, optionally
-   open a CHANGELOG section, regenerate the registry. npm publish and git
-   pushes stay manual. */
+   section to changelog/ui.md and pushing (the site build mirrors them into
+   public/r/). This script is for CLI-body changes only: bump the npm version,
+   optionally open a section in changelog/cli.md, regenerate the registry. npm
+   publish and git pushes stay manual. */
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
@@ -21,7 +21,7 @@ if (!version || !/^\d+\.\d+\.\d+$/u.test(version)) {
 }
 
 const pkgPath = path.join(repoRoot, "packages", "cli", "package.json");
-const changelogPath = path.join(repoRoot, "packages", "cli", "CHANGELOG.md");
+const changelogPath = path.join(repoRoot, "changelog", "cli.md");
 const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
 
 if (pkg.version === version) {
@@ -37,13 +37,13 @@ if (flags.includes("--changelog")) {
   const source = fs.readFileSync(changelogPath, "utf8");
   const firstSection = /^## \d+\.\d+\.\d+\s*$/mu.exec(source);
   if (new RegExp(`^## ${version.replaceAll(".", "\\.")}\\s*$`, "mu").test(source)) {
-    console.error(`release: CHANGELOG already has a ${version} section`);
+    console.error(`release: changelog/cli.md already has a ${version} section`);
     process.exit(1);
   }
   const head = firstSection ? source.slice(0, firstSection.index) : source;
   const tail = firstSection ? source.slice(firstSection.index) : "";
   fs.writeFileSync(changelogPath, `${head}## ${version}\n\n${tail}`);
-  console.log(`release: opened CHANGELOG section ## ${version} — write the notes before publishing`);
+  console.log(`release: opened changelog/cli.md section ## ${version} — write the notes before publishing`);
 }
 
 execFileSync(process.execPath, [path.join(repoRoot, "scripts", "copy-registry.js")], { stdio: "inherit" });

@@ -14,7 +14,7 @@ description: 任何代码或文档改动前调用——蓝图先行，按域分�
    5. 新增风格（schemes 第三套起）→ 转 new-scheme 技能
 3. 门禁：源码 `pnpm types:check` 零警告（内含 tsc 与 check-blueprint-sync / check-doc-format / check-icon-adapters / check-ui-css / check-color-pairs / check-lane-routes / check-native-interactive 七道脚本门禁）+ lint 零警告；双语 `node scripts/check-i18n-sync.mjs`；交付不跑 build（翻译攒批会拦 build）。每次改动完成后必须跑门禁，报错当场清零，不许带违规交付。
 4. 源码门禁通过后必须走 `references/ui-docs.md` 交付 demo/文档，禁止跳过或绕开手写。
-5. 攒批与不回退纪律：正本在 AGENTS.md 第 10 条（改中文移出白名单、英文发版前一次性补齐；发现违规只停手报告，禁止回退已写好的文档）。
+5. 攒批与不回退纪律：正本在根 `AGENTS.md`「文档与日志」节（改中文移出白名单、英文发版前一次性补齐；发现违规只停手报告，禁止回退已写好的文档）。
 
 # 参考文件（按触发条件读，不凭记忆）
 

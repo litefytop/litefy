@@ -16,8 +16,8 @@ import { LangSwitch } from "./shell-header";
 type TreeNode = Folder | Item | Separator;
 
 const LABELS = {
-  en: { collapseSidebar: "Collapse sidebar", menu: "Menu", docs: "Docs" },
-  zh: { collapseSidebar: "收起侧栏", menu: "菜单", docs: "文档" },
+  en: { collapseSidebar: "Collapse sidebar", menu: "Menu", docs: "Docs", new: "New" },
+  zh: { collapseSidebar: "收起侧栏", menu: "菜单", docs: "文档", new: "新增" },
 } as const;
 const labelsOf = (locale: string) => LABELS[locale === "zh" ? "zh" : "en"];
 
@@ -45,7 +45,7 @@ function toTreeItems(nodes: TreeNode[], pathname: string, locale: string): TreeN
         children: toTreeItems(folder.children ?? [], pathname, locale),
       };
     }
-    const page = node as Item;
+    const page = node as Item & { isNew?: boolean };
     const href = toSchemeHref(
       pathname,
       page.url?.startsWith("/") ? page.url : `/${locale}${page.url ?? ""}`,
@@ -54,6 +54,11 @@ function toTreeItems(nodes: TreeNode[], pathname: string, locale: string): TreeN
       label: typeof page.name === "string" ? page.name : "",
       value: href,
       href,
+      badge: page.isNew ? (
+        <span className="chip bg-background text-foreground shrink-0">
+          {labelsOf(locale).new}
+        </span>
+      ) : undefined,
     };
   });
 }

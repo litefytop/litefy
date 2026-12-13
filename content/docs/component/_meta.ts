@@ -33,6 +33,7 @@ export default {
       en: "Bar",
       zh: "柱状图",
     },
+    addedAt: "2026-12-13",
   },
   breadcrumb: {
     name: "Breadcrumb",
@@ -96,6 +97,7 @@ export default {
       en: "CheckListBox",
       zh: "勾选清单",
     },
+    addedAt: "2026-12-10",
   },
   checkbox: {
     name: "Checkbox",
@@ -166,6 +168,7 @@ export default {
       en: "DataTable",
       zh: "数据表格",
     },
+    addedAt: "2026-12-10",
   },
   "data-table-filter": {
     name: "DataTableFilter",
@@ -173,6 +176,7 @@ export default {
       en: "DataTable Filter",
       zh: "表格筛选面板",
     },
+    addedAt: "2026-12-11",
   },
   "date-picker": {
     name: "Date Picker",
@@ -201,6 +205,7 @@ export default {
       en: "Diverging Bar",
       zh: "对称条形图",
     },
+    addedAt: "2026-12-13",
   },
   donut: {
     name: "Donut",
@@ -229,6 +234,7 @@ export default {
       en: "Dual Axes",
       zh: "双轴图",
     },
+    addedAt: "2026-12-13",
   },
   field: {
     name: "Field",
@@ -236,6 +242,7 @@ export default {
       en: "Field",
       zh: "字段框",
     },
+    addedAt: "2026-12-10",
   },
   "filter-combobox": {
     name: "Filter Combobox",
@@ -264,6 +271,7 @@ export default {
       en: "Funnel",
       zh: "漏斗图",
     },
+    addedAt: "2026-12-13",
   },
   gauge: {
     name: "Gauge",
@@ -271,6 +279,7 @@ export default {
       en: "Gauge",
       zh: "仪表盘",
     },
+    addedAt: "2026-12-13",
   },
   heatmap: {
     name: "Heatmap",
@@ -278,6 +287,7 @@ export default {
       en: "Heatmap",
       zh: "热力图",
     },
+    addedAt: "2026-12-13",
   },
   image: {
     name: "Image",
@@ -362,6 +372,7 @@ export default {
       en: "Multi Combobox",
       zh: "多选组合框",
     },
+    addedAt: "2026-12-10",
   },
   "multi-select": {
     name: "Multi Select",
@@ -376,6 +387,7 @@ export default {
       en: "Native Select",
       zh: "原生选择器",
     },
+    addedAt: "2026-12-11",
   },
   "nav-bar": {
     name: "Nav Bar",
@@ -397,6 +409,7 @@ export default {
       en: "Number Stepper",
       zh: "数字步进器",
     },
+    addedAt: "2026-12-11",
   },
   pager: {
     name: "Pager",
@@ -411,6 +424,7 @@ export default {
       en: "Page Nav",
       zh: "页间导航",
     },
+    addedAt: "2026-12-11",
   },
   pagination: {
     name: "Pagination",
@@ -607,6 +621,7 @@ export default {
       en: "Treemap",
       zh: "矩形树图",
     },
+    addedAt: "2026-12-13",
   },
   upload: {
     name: "Upload",
@@ -621,6 +636,7 @@ export default {
       en: "Waterfall",
       zh: "瀑布图",
     },
+    addedAt: "2026-12-13",
   },
   watermark: {
     name: "Watermark",

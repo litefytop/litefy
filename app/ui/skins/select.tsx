@@ -1,5 +1,6 @@
 import { Select as SelectHeadless } from "../components/select";
 import type { SelectClassNames, SelectProps } from "../components/select";
+import { buttonCompactVariants, buttonVariants } from "./button";
 import { cn, mergeSlots } from "../utils/cn";
 import { fieldChromeClasses, fieldFloatingLabelClasses } from "./field";
 import {
@@ -14,9 +15,11 @@ export type { SelectProps } from "../components/select";
 export type { SelectSize } from "./select-shell";
 
 /* 触发钮横贯整壳，右端 pe 补偿让值文字止步于箭头覆层盒（combobox 同款穿透机制） */
-const triggerClasses =
-  "flex h-control w-full min-w-0 items-center border-0 bg-transparent ps-3 pe-[var(--height-field)] text-left " +
+const triggerLayoutClasses =
+  "flex h-control w-full min-w-0 items-center border-0 bg-transparent text-left " +
   "font-field text-sm leading-5 outline-none";
+const triggerClasses = /* @__PURE__ */ cn(triggerLayoutClasses, "ps-3 pe-[var(--height-field)]");
+const triggerCompactClasses = /* @__PURE__ */ cn(triggerLayoutClasses, "ps-2 pe-7");
 
 const valueClasses = "min-w-0 flex-1 truncate";
 const floatValueClasses = /* @__PURE__ */ cn(
@@ -37,7 +40,6 @@ const optionClasses = /* @__PURE__ */ cn(
   "data-[selected=true]:font-strong",
 );
 
-const triggerCompactClasses = /* @__PURE__ */ cn(triggerClasses, "ps-2 pe-7");
 /* 无圆角即免圆角补偿内边距，p-1 直接贴；去宽度锁改 matchMinWidth——不小于触发器、随内容自适应 */
 const panelCompactClasses = /* @__PURE__ */ cn(panelClasses, "w-auto rounded-none p-1");
 const optionCompactClasses = /* @__PURE__ */ cn(optionClasses, "h-7");
@@ -131,6 +133,61 @@ export function Select({ className, classNames, label, disabled, fieldClassNames
         {
           ...selectSlots(disabled, compact),
           value: hasLabel ? floatValueClasses : valueClasses,
+        },
+        classNames,
+      )}
+    />
+  );
+}
+
+/* 按钮触发的外形（用户定 2026-12-13）：值常驻触发钮、面板随内容变宽，供顶栏 / 侧栏的切换器。
+   骨架、面板宽度策略、选项行与键盘全复用 Select——只换触发件与面板对齐，不新开骨架 */
+const bareFieldClasses = "relative inline-flex min-w-0 items-center";
+const bareValueClasses = "max-w-[10rem] truncate";
+/* 箭头仍走 Field 后缀覆层：穿透到触发钮，右侧 pe-7 让位（与字段形态同一套穿透机制） */
+const bareSuffixClasses = "pointer-events-none absolute inset-y-0 end-2 inline-flex items-center";
+const bareChevronClasses =
+  "size-3.5 shrink-0 text-muted-foreground transition-transform duration-sm data-[open=true]:rotate-180";
+const bareTriggerClasses = /* @__PURE__ */ cn(buttonVariants.text, "ps-2 pe-7 hover:no-underline");
+const bareTriggerCompactClasses = /* @__PURE__ */ cn(buttonCompactVariants.text, "ps-2 pe-7 hover:no-underline");
+const bareTriggerDisabledClasses = /* @__PURE__ */ cn(buttonVariants.disabledText, "ps-2 pe-7");
+const bareTriggerDisabledCompactClasses = /* @__PURE__ */ cn(buttonCompactVariants.disabledText, "ps-2 pe-7");
+const barePanelClasses = /* @__PURE__ */ cn(panelClasses, "w-auto");
+
+export type DropdownSelectProps = Omit<
+  SelectProps,
+  "label" | "description" | "validate" | "validateTrigger" | "fieldClassNames"
+> & { size?: SelectSize };
+
+export function DropdownSelect({ className, classNames, disabled, size, align = "end", ...props }: DropdownSelectProps) {
+  const compact = size === "compact";
+  const face = disabled
+    ? compact
+      ? bareTriggerDisabledCompactClasses
+      : bareTriggerDisabledClasses
+    : compact
+      ? bareTriggerCompactClasses
+      : bareTriggerClasses;
+  return (
+    <SelectHeadless
+      {...props}
+      disabled={disabled}
+      align={align}
+      matchMinWidth
+      className={/* @__PURE__ */ cn(face, className)}
+      classNames={mergeSlots(
+        {
+          field: bareFieldClasses,
+          value: bareValueClasses,
+          suffix: bareSuffixClasses,
+          chevron: bareChevronClasses,
+          panel: compact ? panelCompactClasses : barePanelClasses,
+          label: compact ? labelCompactClasses : labelClasses,
+          option: compact ? optionCompactClasses : optionClasses,
+          empty: emptyClasses,
+          footer: hintFooterClasses,
+          hint: hintRowClasses,
+          hintKey: hintKeyClasses,
         },
         classNames,
       )}

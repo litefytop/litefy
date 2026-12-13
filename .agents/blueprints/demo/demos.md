@@ -96,7 +96,7 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - progress：basic 根带 `w-full` 通栏承载——示例墙缩放内层列向 `items-center` 只居中不撑宽，无定宽根缩成 fit-content，根内 `w-full` 子件循环解析塌缩成内容宽（轨道空盒贡献 0）；按钮按阶段出：idle 只 `Start`；running 出 `Pause` / `Abort` / `Reset`；paused 首钮换 `Resume`、`Abort` / `Reset` 留守；complete / aborted 只余 `Reset`——终止后 Pause / Abort 无意义，回 idle 须经 Reset。
 - radar：`basic` 双系列（Litefy / Baseline）不传 `color`——首档吃 `anchored` 的 `--chart` 图表锚定色（各案彩色，不随品牌），次档吃首档邻域（40° 外最近的分类色），与图例、悬停高亮同源。
 - radio：`basic` 用 `RadioGroup`（单件不可独立使用，basic 即本体排列）、`disabled` 整组禁用、`compact` 组形态紧凑档（`size="compact"`，14px 圆环、28px 行、无外环光环）。
-- select / multi-select 三件：`basic`（未选中态，默认形态）、`field`（单实例带 label，已选值让标签上浮）、`disabled`；field 只演示标签与触发器同体，不配回显段落。
+- select / multi-select：`basic`（未选中态，默认形态）、`field`（单实例带 label，已选值让标签上浮）、`disabled`；field 只演示标签与触发器同体，不配回显段落。select 另配 `dropdown`（用户定 2026-12-13）——`DropdownSelect` 按钮触发形态：单实例紧凑档（值常驻钮上，选项 English / Chinese / Japanese），顶栏 / 侧栏切换器的最小场景；窄格同走这一支，旧的 `narrow` demo 随无后缀变体一起撤。只进文档页。
 - slider：`variant.tsx` 单实例 cell、`orientation.tsx` 单实例纵向，以属性命名；文档 zh 变体节挂 `slider-variant`、垂直方向节挂 `slider-orientation`，只进文档页。
 - sparkline：`basic` 三张 stat 卡（area / line / bar）走默认 `tone="chart"` 图表色板；`trend` 同结构、`tone="trend"` 演示涨跌语义色——折线用语义前景档、面积与柱用语义背景档、变动文字用语义前景档；`tone="current"` 归 API 表。
 - steps：额外配 `vertical.tsx`——纵向步骤内联每步 `content`，页脚导航按钮由使用方组合，终结态同 basic（走完 Next 隐去、Back 留守）；向导场景归 Steps 自答，不设独立向导组件。
