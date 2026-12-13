@@ -14,6 +14,7 @@
 - `ListBox` / `OrderedListBox` 都输出 `data-ordered`（有序才为真）；`OrderedListBox` 不接受 `getGroup` / `renderGroupHeader`，故不分组
 - 结构：viewport `div`（`tabIndex=0`，`role="listbox"`，`aria-activedescendant` 指向高亮项 id）> `ul` / `ol`（`role="presentation"`）> `li`（`role="option"` + 稳定 id，`aria-selected` 同步高亮）；`li` 输出 `data-highlighted`，点击即 `onSelect(item, index)`
 - 禁用行：`isItemDisabled?: (item, index) => boolean`；判定禁用的 `li` 输出 `aria-disabled` / `data-disabled`，不挂 `onClick` / `onMouseMove`，不挂 inert；键盘移动跳过 disabled 行，Enter/Space 选择前再次检查，`activeDescendant` 永不对应 disabled 行
+- 高亮越界（用户定 2026-12-13）：高亮索引可能来自上一批 `items`（结果集变短 / 清空、受控方 state 尚未回收），渲染期先按 `0 ≤ index < items.length` 归一到「有效高亮索引」，无效即按无高亮处理——`aria-activedescendant` 为空、无行输出 `data-highlighted` / `aria-selected`；**不得把 `undefined` 当行传给 `isItemDisabled`**（宿主实现直读行字段，如 Command 的 `item.disabled`），越界读取是渲染期抛错、整棵壳层挂掉的根因。高亮 state 的实际回收仍由宿主在 `rows` 变化后自行完成
 - 高亮双模：`highlightIndex` 非 `undefined` 即受控；变更始终回调 `onHighlightChange`；`setHighlightIndex` 支持函数式更新（受控方拿到的仍是 `Dispatch<SetStateAction<number | null>>` 形状）；高亮项用 `scrollIntoView({ block: "nearest", behavior: "instant" })` 保持可见
 - 键盘（唯一实现，`useListBoxNavigation`）：ArrowDown / ArrowUp 在过滤 disabled 项后的索引中环绕移动，从 `null` 起落到首 / 末个 enabled 项；Enter / Space 在有 enabled 高亮项时阻止默认并 `onSelect`；`items` 为空直接返回；`handleKeyDown` 收 `KeyboardEvent<HTMLElement>`（输入框宿主可直接挂在 `input` 上），对待空格有歧义的输入场景由宿主在转发前自行放行
 - 指针接管（用户定 2026-12-12，高亮单源）：行 `onMouseMove` 由骨架自己把同一个 `highlightIndex` 挪到指针所在行——值相同不写、禁用行不接管；`onItemMouseMove` 退化为观测旁路（照常逐行回调），宿主不得再自己写 `setHighlightIndex`

@@ -161,9 +161,14 @@ function ListBoxView<T>({ ordered = false, size = "lg", id, items, getKey, getGr
     const Tag = ordered ? "ol" : "ul";
     const generatedId = React.useId();
     const listBaseId = id ?? generatedId;
-    const activeDescendant = controller.highlightIndex === null || isItemDisabled?.(items[controller.highlightIndex], controller.highlightIndex)
+    /* 高亮索引可能来自上一批 items（结果集变短 / 清空后受控方 state 尚未回收）：越界按无高亮处理，
+       不得把 undefined 当行交给 isItemDisabled —— 宿主直读行字段，越界读取会在渲染期抛错。 */
+    const activeIndex = controller.highlightIndex !== null && controller.highlightIndex >= 0 && controller.highlightIndex < items.length
+        ? controller.highlightIndex
+        : null;
+    const activeDescendant = activeIndex === null || isItemDisabled?.(items[activeIndex], activeIndex)
         ? undefined
-        : `${listBaseId}-${controller.highlightIndex}`;
+        : `${listBaseId}-${activeIndex}`;
     const viewport = (content: React.ReactNode) => (<div ref={controller.rootRef} id={listBaseId} data-size={size} role="listbox" aria-activedescendant={activeDescendant} tabIndex={0} onKeyDown={controller.handleKeyDown} onScroll={controller.handleScroll} className={[classNames.viewport, className].filter(Boolean).join(" ") || undefined} style={style}>
       {content}
     </div>);
