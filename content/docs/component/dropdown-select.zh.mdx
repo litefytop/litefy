@@ -1,0 +1,95 @@
+---
+title: DropdownSelect 下拉选择
+description: 按钮触发的选择器 —— 值常驻触发钮、面板随内容变宽，顶栏与侧栏切换器与窄格的形态
+---
+
+## 安装
+
+<Installation name="dropdown-select" />
+
+## 用法
+
+`DropdownSelect` 把触发件换成不带箭头的纯文字按钮，选中值常驻钮上，面板不锁触发器宽度。
+
+<ComponentPreview name="dropdown-select-basic" />
+
+### 紧凑档
+
+`size="compact"` 走 28px 无圆角档，触发钮与选项行同步收紧。
+
+<ComponentPreview name="dropdown-select-compact" />
+
+### 窄格
+
+外壳在 `classNames.field` 上给定宽即可收窄，值照常截断读全，右侧不做后缀预留；值要读全但容不下后缀时用这一形态，字段形态的右侧预留恒为后缀让位。
+
+<ComponentPreview name="dropdown-select-narrow" />
+
+### 禁用
+
+`disabled` 原生禁用触发钮，受控 `open` 也被强制关闭，打开、选择与键盘处理全部阻断。
+
+<ComponentPreview name="dropdown-select-disabled" />
+
+## API 参考
+
+### DropdownSelect
+
+复用 `Select` 骨架的按钮触发形态：面板、选项与键盘处理与 `Select` 同源，只换触发件与面板对齐。
+
+| 属性            | 类型                                            | 描述                                                                                                              |
+| --------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `options`       | `(SelectOption \| SelectOptionGroup)[]`         | 要展示的选项或选项分组数组                                                                                        |
+| `size`          | `"regular" \| "compact"`                        | 尺寸档位：regular 44px 档（默认），compact 28px 无圆角档（面板免圆角补偿）                                         |
+| `value`         | `string`                                        | 受控的选中值                                                                                                      |
+| `defaultValue`  | `string`                                        | 非受控模式的默认选中值，默认 `""`                                                                                  |
+| `onValueChange` | `(value: string) => void`                       | 选中选项时触发                                                                                                    |
+| `open`          | `boolean`                                       | 从外部受控面板开关                                                                                                |
+| `onOpenChange`  | `(open: boolean) => void`                       | 面板每次开合都会触发，含选中项、`Escape` 与点击外部关闭                                                            |
+| `align`         | `"start" \| "center" \| "end"`                  | 面板相对触发器的对齐端，默认 `"end"`                                                                              |
+| `name`          | `string`                                        | 渲染携带该 name 的隐藏 input，使值参与原生表单提交                                                                 |
+| `disabled`      | `boolean`                                       | 原生禁用触发钮并强制关闭面板，默认 `false`                                                                         |
+| `className`     | `string`                                        | 触发钮自定义类名；缺省随内容宽                                                                                    |
+| `style`         | `React.CSSProperties`                           | 内联样式，作用于触发钮                                                                                            |
+| `classNames`    | `{ panel?; label?; option?; value?; empty?; field?; footer?; hint?; hintKey? }` | 各槽位自定义类名，值均为 `string`                                                              |
+| `styles`        | `{ panel? }` —— 值均为 `React.CSSProperties`     | 面板内联样式                                                                                                      |
+| `...props`      | `React.ComponentProps<"button">`                | 其余原生 button 属性透传到触发钮；`ref` 指向触发钮，`onKeyDown` 先于组件的列表键执行                                |
+
+字段机制不在本组件：`label` / `description` / `validate` 属 `Select`。
+
+### SelectOption
+
+| 属性       | 类型      | 描述                                            |
+| ---------- | --------- | ----------------------------------------------- |
+| `label`    | `string`  | 选项的显示文本                                  |
+| `value`    | `string`  | 选项关联的值                                    |
+| `disabled` | `boolean` | 禁用该选项——不可点选、键盘提交阻断，默认 `false` |
+
+### SelectOptionGroup
+
+| 属性      | 类型             | 描述             |
+| --------- | ---------------- | ---------------- |
+| `group`   | `string`         | 分组标签文本      |
+| `options` | `SelectOption[]` | 分组内的选项数组  |
+
+## 键盘交互
+
+与 `Select` 同源。
+
+| 按键 | 描述 |
+| --- | --- |
+| `ArrowDown` / `ArrowUp` | 面板关闭时打开面板；面板打开时移动高亮（首尾环绕） |
+| `Enter` / `Space` | 位于触发钮上——切换面板开关；面板打开时——提交高亮项并关闭面板 |
+| `Escape` | 关闭面板，不做选择 |
+| `Home` / `End` | 高亮第一个 / 最后一个选项 |
+| `Tab` | 关闭面板并继续移动焦点 |
+
+## 数据属性
+
+| 属性 | 描述 |
+| --- | --- |
+| `[data-open]` | 位于触发钮上——面板打开期间存在 |
+| `[data-float-align]` | 位于面板上——当前对齐端（`start` / `center` / `end`） |
+| `[data-highlighted]` | 位于当前高亮所在的选项上——指针悬停与键盘移动写同一个高亮 |
+| `[data-selected]` | 位于当前选中的选项上 |
+| `[data-disabled]` | 位于禁用选项上 |

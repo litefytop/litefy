@@ -1,0 +1,95 @@
+---
+title: DropdownSelect
+description: A button-triggered selector — the value stays on the trigger and the panel widens with content, for topbars, sidebars and narrow cells
+---
+
+## Installation
+
+<Installation name="dropdown-select" />
+
+## Usage
+
+`DropdownSelect` swaps the trigger for a plain text button with no suffix chevron: the value stays on the trigger, and the panel is not locked to the trigger width.
+
+<ComponentPreview name="dropdown-select-basic" />
+
+### Compact
+
+`size="compact"` uses the 28px no-radius row; the trigger and option rows tighten together.
+
+<ComponentPreview name="dropdown-select-compact" />
+
+### Narrow cell
+
+Give the shell a width on `classNames.field` to squeeze it — the value truncates but still reads, and nothing is reserved on the right. Use this form when the value must be readable but the suffix no longer fits; the field form always reserves room for its suffix.
+
+<ComponentPreview name="dropdown-select-narrow" />
+
+### Disabled
+
+`disabled` natively disables the trigger, force-closes the controlled panel, and blocks opening, selecting and keyboard handling.
+
+<ComponentPreview name="dropdown-select-disabled" />
+
+## API Reference
+
+### DropdownSelect
+
+The button-triggered form built on the `Select` headless core: panel, options and keyboard handling are shared, only the trigger and panel alignment differ.
+
+| Prop            | Type                                            | Description                                                                                        |
+| --------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `options`       | `(SelectOption \| SelectOptionGroup)[]`         | Options or option groups to render                                                                 |
+| `size`          | `"regular" \| "compact"`                        | Size tier: regular 44px (default), compact 28px no-radius (panel drops the radius inset)            |
+| `value`         | `string`                                        | Controlled selected value                                                                          |
+| `defaultValue`  | `string`                                        | Default value in uncontrolled mode, `""` by default                                                |
+| `onValueChange` | `(value: string) => void`                       | Fires when an option is selected                                                                   |
+| `open`          | `boolean`                                       | Externally controlled panel state                                                                  |
+| `onOpenChange`  | `(open: boolean) => void`                       | Fires on every panel open/close, including selection, `Escape` and outside clicks                   |
+| `align`         | `"start" \| "center" \| "end"`                  | Panel alignment against the trigger, defaults to `"end"`                                            |
+| `name`          | `string`                                        | Renders a hidden input with this name so the value joins native form submission                    |
+| `disabled`      | `boolean`                                       | Natively disables the trigger and forces the panel closed, defaults to `false`                      |
+| `className`     | `string`                                        | Trigger class; defaults to fitting its content                                                       |
+| `style`         | `React.CSSProperties`                           | Inline style on the trigger                                                                        |
+| `classNames`    | `{ panel?; label?; option?; value?; empty?; field?; footer?; hint?; hintKey? }` | Custom class per slot, each a `string`                                        |
+| `styles`        | `{ panel? }` — each `React.CSSProperties`       | Inline style on the panel                                                                          |
+| `...props`      | `React.ComponentProps<"button">`                | Other native button props pass to the trigger; `ref` points at the trigger and `onKeyDown` runs before the list keys |
+
+The field mechanism is not part of this component: `label` / `description` / `validate` belong to `Select`.
+
+### SelectOption
+
+| Prop       | Type      | Description                                                        |
+| ---------- | --------- | ------------------------------------------------------------------ |
+| `label`    | `string`  | Option text shown in the panel                                     |
+| `value`    | `string`  | Value bound to the option                                          |
+| `disabled` | `boolean` | Disables the option — not selectable, keyboard submit blocked; `false` by default |
+
+### SelectOptionGroup
+
+| Prop      | Type             | Description              |
+| --------- | ---------------- | ------------------------ |
+| `group`   | `string`         | Group label text         |
+| `options` | `SelectOption[]` | Options inside the group |
+
+## Keyboard
+
+Shared with `Select`.
+
+| Key | Description |
+| --- | --- |
+| `ArrowDown` / `ArrowUp` | Opens the panel while closed; moves the highlight (wraps at both ends) while open |
+| `Enter` / `Space` | On the trigger — toggles the panel; while open — commits the highlighted option and closes |
+| `Escape` | Closes the panel without selecting |
+| `Home` / `End` | Highlights the first / last option |
+| `Tab` | Closes the panel and moves focus on |
+
+## Data Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `[data-open]` | On the trigger — present while the panel is open |
+| `[data-float-align]` | On the panel — the current alignment (`start` / `center` / `end`) |
+| `[data-highlighted]` | On the currently highlighted option — pointer hover and keyboard share one highlight |
+| `[data-selected]` | On the selected option |
+| `[data-disabled]` | On disabled options |

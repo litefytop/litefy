@@ -13,7 +13,7 @@
     blueprints/<domain>/<module>.md
 ```
 
-`AGENTS.md` 按社区规范（README for agents）分节写：项目简介、命令、测试、代码规范、目录结构、安全与边界、工作流、文档与日志——常驻规则直接写进对应章节，不上传 200 行；更长的细节进 `docs/`。起手直接抄 `references/agents-template.md`，不要自由发挥。
+`AGENTS.md` 按社区规范（README for agents）分节写：项目简介、命令、测试、代码规范、目录结构、安全与边界、工作流、文档与日志——常驻规则直接写进对应章节，不上传 200 行；更长的细节进 `.agents/docs/`。起手直接抄 `references/agents-template.md`，不要自由发挥。
 
 发布单元按「独立发版的东西」划，不按代码目录划：源码复制分发算一个单元，npm 包各算一个，站点算一个。
 
@@ -41,4 +41,4 @@
 - 日志文件头是否写了收什么、不收什么、怎么归档
 - `README.md` 是否只做导航，命令是否可复制执行
 - `.agents/skills/` 是否只有步骤，示例是否都在 `references/`
-- `.agents/blueprints/` 是否只有目标态，没有「从 X 改到 Y」；文档页规范是否已移出蓝图
+- `.agents/docs/blueprints/` 是否只有目标态，没有「从 X 改到 Y」；文档页规范是否已移出蓝图

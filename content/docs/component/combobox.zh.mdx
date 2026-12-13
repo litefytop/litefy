@@ -9,23 +9,17 @@ description: 带可过滤下拉列表的输入框 —— 本地选项客户端�
 
 ## 用法
 
-键入即过滤本地选项（忽略大小写与空格），焦点留在输入框；`label` 承担空态文案，输入框不透传 placeholder。
-
 <ComponentPreview
   name="combobox-basic"
 />
 
 ### 异步搜索
 
-数据量大或来源为远程接口时传 `fetcher` 代替 `options`，两者同时提供时 `fetcher` 优先。
-
 <ComponentPreview
   name="combobox-async"
 />
 
 ### 禁用
-
-`disabled` 原生禁用输入框，根元素标记 `aria-disabled`，打开、输入与选择处理停止。
 
 <ComponentPreview
   name="combobox-disabled"
@@ -100,4 +94,3 @@ Combobox 的底座：通用 input + popover 容器，用于拼装自定义拾取
 | `[data-open]` | 位于根元素——面板打开期间存在（来自底层 Picker） |
 | `[data-disabled]` | 位于根元素——整个组合框禁用时存在 |
 | `[data-highlighted]` | 位于当前高亮所在的行上——指针悬停与键盘移动写同一个高亮 |
-

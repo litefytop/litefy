@@ -9,27 +9,17 @@ description: Display-only table on the shared render engine — column rendering
 
 ## Usage
 
-A display-only table with no sorting, header filtering, toolbar or selection column — use [DataTable](/en/docs/component/data-table) for those.
-
 <ComponentPreview name="table-basic" />
 
-> `caption` belongs to display-only tables: add one when the table is entirely non-interactive and must read on its own out of context, as its title and accessible name; interactive data tables do not pass it.
-
 ### Zebra
-
-`zebra` keeps stripes correct under virtual scrolling.
 
 <ComponentPreview name="table-zebra" />
 
 ### Virtual scrolling
 
-`virtual` renders only the visible window; `rowHeight` must match the real row pitch (default `45`: a 44px row plus a 1px divider), and row content stays on one line — wrapping offsets the window.
-
 <ComponentPreview name="table-virtual" />
 
 ### Collapsing cell text
-
-A column with `collapse: true` truncates to one line with a native `title` (only when truncated); clicking expands fully and never re-collapses, which changes row height, so never combine it with `virtual`.
 
 <ComponentPreview name="table-collapse" />
 

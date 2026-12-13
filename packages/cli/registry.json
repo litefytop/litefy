@@ -33,6 +33,7 @@
     "url": "https://litefy.top/r/app/ui/components/bar.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/bar.tsx",
     "dependence": [
+      "chart-scaffold",
       "chart-kit",
       "use-chart-palette",
       "chart-legend",
@@ -316,6 +317,7 @@
     "url": "https://litefy.top/r/app/ui/components/diverging-bar.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/diverging-bar.tsx",
     "dependence": [
+      "chart-scaffold",
       "chart-kit",
       "use-chart-palette",
       "chart-legend",
@@ -327,6 +329,7 @@
     "url": "https://litefy.top/r/app/ui/components/donut.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/donut.tsx",
     "dependence": [
+      "chart-scaffold",
       "use-chart-palette",
       "chart-kit",
       "chart-legend",
@@ -359,6 +362,7 @@
     "url": "https://litefy.top/r/app/ui/components/dual-axes.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/dual-axes.tsx",
     "dependence": [
+      "chart-scaffold",
       "chart-kit",
       "chart-codes",
       "use-chart-palette",
@@ -430,6 +434,7 @@
     "url": "https://litefy.top/r/app/ui/components/funnel.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/funnel.tsx",
     "dependence": [
+      "chart-scaffold",
       "use-chart-palette",
       "chart-legend",
       "cn"
@@ -1006,6 +1011,7 @@
     "url": "https://litefy.top/r/app/ui/components/radar.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/radar.tsx",
     "dependence": [
+      "chart-scaffold",
       "use-chart-palette",
       "chart-kit",
       "chart-legend",
@@ -1040,7 +1046,6 @@
       "floating-position",
       "form-field",
       "field",
-      "button",
       "select-shell",
       "listbox",
       "hint",
@@ -1229,6 +1234,7 @@
     "url": "https://litefy.top/r/app/ui/components/treemap.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/treemap.tsx",
     "dependence": [
+      "chart-scaffold",
       "chart-kit",
       "use-chart-palette",
       "cn"
@@ -1247,6 +1253,7 @@
     "url": "https://litefy.top/r/app/ui/components/waterfall.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/waterfall.tsx",
     "dependence": [
+      "chart-scaffold",
       "chart-kit",
       "cn"
     ]
@@ -1276,6 +1283,10 @@
     "dependence": [
       "chart-kit"
     ]
+  },
+  "chart-scaffold": {
+    "type": "util",
+    "url": "https://litefy.top/r/app/ui/utils/chart-scaffold.ts"
   },
   "cn": {
     "type": "util",
@@ -1448,6 +1459,15 @@
       "data-table-filter-text"
     ]
   },
+  "dropdown-select": {
+    "type": "skin",
+    "url": "https://litefy.top/r/app/ui/skins/dropdown-select.tsx",
+    "dependence": [
+      "button",
+      "select",
+      "cn"
+    ]
+  },
   "hint": {
     "type": "skin",
     "url": "https://litefy.top/r/app/ui/skins/hint.ts",
@@ -1579,12 +1599,57 @@
     "type": "asset",
     "url": "https://litefy.top/r/app/ui/schemes/neon-gradient/design.md"
   },
+  "ai/skill/references/actions.md": {
+    "type": "asset",
+    "url": "https://litefy.top/r/packages/cli/skill/references/actions.md",
+    "installAs": "references/actions.md"
+  },
+  "ai/skill/references/charts.md": {
+    "type": "asset",
+    "url": "https://litefy.top/r/packages/cli/skill/references/charts.md",
+    "installAs": "references/charts.md"
+  },
+  "ai/skill/references/data.md": {
+    "type": "asset",
+    "url": "https://litefy.top/r/packages/cli/skill/references/data.md",
+    "installAs": "references/data.md"
+  },
+  "ai/skill/references/feedback.md": {
+    "type": "asset",
+    "url": "https://litefy.top/r/packages/cli/skill/references/feedback.md",
+    "installAs": "references/feedback.md"
+  },
+  "ai/skill/references/forms.md": {
+    "type": "asset",
+    "url": "https://litefy.top/r/packages/cli/skill/references/forms.md",
+    "installAs": "references/forms.md"
+  },
+  "ai/skill/references/navigation.md": {
+    "type": "asset",
+    "url": "https://litefy.top/r/packages/cli/skill/references/navigation.md",
+    "installAs": "references/navigation.md"
+  },
+  "ai/skill/references/overlays.md": {
+    "type": "asset",
+    "url": "https://litefy.top/r/packages/cli/skill/references/overlays.md",
+    "installAs": "references/overlays.md"
+  },
+  "ai/skill/references/templates.md": {
+    "type": "asset",
+    "url": "https://litefy.top/r/packages/cli/skill/references/templates.md",
+    "installAs": "references/templates.md"
+  },
+  "ai/skill/references/utilities.md": {
+    "type": "asset",
+    "url": "https://litefy.top/r/packages/cli/skill/references/utilities.md",
+    "installAs": "references/utilities.md"
+  },
   "ai/skill": {
     "type": "asset",
     "url": "https://litefy.top/r/packages/cli/skill/SKILL.md",
     "installAs": "SKILL.md"
   },
-  "ai/usage": {
+  "ai/skill/usage.md": {
     "type": "asset",
     "url": "https://litefy.top/r/packages/cli/skill/usage.md",
     "installAs": "usage.md"

@@ -11,23 +11,17 @@ description: 自研 canvas 时序图引擎，共享 chart-kit 数学层 —— �
 
 ## 用法
 
-时间轴上的基础折线图。
-
 <ComponentPreview
   name="line-chart-basic"
 />
 
 ### 面积
 
-`type="area"` 把系列填到基线，适合看累计量与体量。
-
 <ComponentPreview
   name="line-chart-area"
 />
 
 ### 卡面
-
-卡面不是组件变体：在 `className` 上叠 `card`、`bg-card text-card-foreground` 与 `p-4`；嵌在已有卡面里时不要再叠。
 
 <ComponentPreview
   name="line-chart-card"
@@ -75,4 +69,3 @@ description: 自研 canvas 时序图引擎，共享 chart-kit 数学层 —— �
 | `[data-mode]` | 位于 `<canvas>` 上——取值 `"zoom"` 或 `"pan"`，镜像当前交互模式 |
 
 工具栏按钮的 `aria-label` 为 `Zoom in` / `Zoom out` / `Pan` / `Reset zoom`，平移按钮以 `aria-pressed` 反映激活态。
-

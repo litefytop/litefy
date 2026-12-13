@@ -9,17 +9,11 @@ description: 单体折叠面板组件，与披露（Disclosure）二选一——
 
 ## 用法
 
-单体折叠面板，点击触发行展开或收起内容。
-
 <ComponentPreview
   name="collapse-basic"
 />
 
-> Disclosure 与 Collapse 二选一：前者用原生 `<details>`，开合由 DOM 接管、无动画、不支持受控；需要受控或高度动画时用 Collapse。
-
 ### 禁用
-
-`disabled` 保持当前展开状态，只禁止触发器切换，面板内容仍可交互。
 
 <ComponentPreview
   name="collapse-disabled"
@@ -27,15 +21,11 @@ description: 单体折叠面板组件，与披露（Disclosure）二选一——
 
 ### 变体
 
-`variant` 切外观：`bordered`（默认）保留卡片框，`borderless` 只留触发行与内容体。
-
 <ComponentPreview
   name="collapse-borderless"
 />
 
 ### 展开方向
-
-`direction="up"` 让面板在触发器上方展开，展开后触发行保持在底部。
 
 <ComponentPreview
   name="collapse-direction"

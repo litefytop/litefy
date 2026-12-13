@@ -9,25 +9,17 @@ description: Complete form made of fields, submit, validation and an imperative 
 
 ## Usage
 
-Compose with `Form` + `FormSubmit`; field controls wire up through `name` / `label` / `validate`, and validation gates on submit.
-
 <ComponentPreview
   name="form-basic"
 />
 
 ### Fields
 
-A control given `label` / `description` / `validate` assembles the field with the label set into the notch; `Form` only owns grid layout and the submit gate, never label placement.
-
 <ComponentPreview name="form-fields" />
 
 ### Columns
 
-`columns` lays the field grid out in multiple columns, each the field lane width (20rem), shrinking in narrow containers; `header` / `footer` sit outside the grid, centered by default.
-
 <ComponentPreview name="form-columns" />
-
-> Field rows, controls and buttons keep the same 20rem lane and match in width; `<form>` itself is `w-full` and takes its width from the column track.
 
 ## API Reference
 

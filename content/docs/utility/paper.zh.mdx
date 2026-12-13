@@ -5,15 +5,9 @@ description: 真实纸张尺寸的打印面纯样式类——屏显与打印恒�
 
 ## 用法
 
-真实纸张的纯样式类，写在原生元素上——`paper-a4` 给一张 A4 纸：物理尺寸、恒白底黑字，打印时去掉屏显阴影。正文排版由[排版类](/zh/docs/utility/typography)承担。
-
 <ComponentPreview
   name="paper-basic"
 />
-
-纸张是封闭的物理盒：换纸就换类，不要用 `w-full` 改窄；`min-height` 承内容增高，每页一个元素，除末页外挂 `break-after: page`。
-
-打印样式只写 `@page { margin: 0 }`，不声明 `@page size`——Chromium 会锁死打印对话框的纸张与方向。Print 按钮只在细指针设备显形。
 
 ## 类名参考
 
@@ -40,8 +34,6 @@ description: 真实纸张尺寸的打印面纯样式类——屏显与打印恒�
 | `paper-tabloid` | Tabloid 纵向——279.4mm × 431.8mm |
 | `paper-tabloid-landscape` | Tabloid 横向——431.8mm × 279.4mm（即规范的 ledger） |
 | `paper` | 只有纸面观感与内边距、不含尺寸，供自定盒 |
-
-档位即 CSS 规范命名纸型全集；不带方向后缀即纵向，与 `@page { size: A4 }` 同读法。类随方案样式层自带，无需安装；`paper` 经 `cn` 合并，两个档位不会同时留下。
 
 ## 键盘交互
 

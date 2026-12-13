@@ -9,27 +9,17 @@ description: 共享同一渲染引擎的纯展示表格——列渲染、caption
 
 ## 用法
 
-纯展示表格，不带排序、列头筛选、工具栏与选择列——那些用 [DataTable](/zh/docs/component/data-table)。
-
 <ComponentPreview name="table-basic" />
 
-> `caption` 只给纯展示表格：完全无交互、脱上下文也能独立读懂时配一个，作为题注与无障碍名称；交互型数据表不传。
-
 ### 斑马纹
-
-`zebra` 在虚拟滚动下条纹依旧正确。
 
 <ComponentPreview name="table-zebra" />
 
 ### 虚拟滚动
 
-`virtual` 只渲染可见窗口；`rowHeight` 必须与实际行距一致（默认 `45`：44px 行 + 1px 分隔线），行内容保持单行，折行会使窗口错位。
-
 <ComponentPreview name="table-virtual" />
 
 ### 单元格文字折叠
-
-`collapse: true` 的列折成单行省略，附原生 `title`（仅截断时出现）；点击完整展开、不回折，展开会改变行高，勿与 `virtual` 同用。
 
 <ComponentPreview name="table-collapse" />
 

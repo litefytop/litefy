@@ -1,6 +1,6 @@
 # 动效通用律（时长 / 缓动 / 可打断 / 编排 / 预算）
 
-1. 本文件只写方案无关的动效规律：时长与缓动取值看各方案 `design.md` Motion 与 `--duration-*` / `--ease-*`，减动效检测看 ui-rules `perceivable.md` 与 utils `useMotionPreference`，装饰层预算看 `decoration.md`——已有的律只引用不重复。
+1. 本文件只写方案无关的动效规律：时长与缓动取值看各方案 `design.md` Motion 与 `--duration-*` / `--ease-*`，减动效检测看 `.agents/skills/ui-rules/references/perceivable.md` 与 utils `useMotionPreference`，装饰层预算看 `decoration.md`——已有的律只引用不重复。
 2. 时长按**位移量级**分档，不按组件名分档：微反馈（按压、悬停、开关指示）取最小档；小过渡（下拉、气泡、折叠、局部显隐）取中档；大过渡（抽屉、对话框、页面级切换、大元素进场）取最大档。新件先归量级再取档，禁逐场景现编时长——那是消灭一致性最快的方式。
 3. 量级边界（**示例值**，只用于判断归哪一档，取值权威在各案 YAML）：微反馈约 100ms、小过渡约 200–300ms、大过渡约 300–450ms。本库现值 minimal 150 / 300 / 500ms、neo-brutalist 0 / 150 / 200ms，是方案自答，不是行业标准。
 4. 缓动同样是令牌：进出场共用 `ease-frame`，需要弹性时由方案新增缓动令牌并写进 YAML；禁皮肤里裸写 `cubic-bezier(...)` 或 `ease-[...]`——裸时长与裸缓动同时绕过减动效契约。

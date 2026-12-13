@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import { useChartInteraction, chartDimmed } from "../utils/chart-scaffold";
 import { bandScale, estimateTextWidth, niceTicks, scaleLinear } from "../utils/chart-kit";
 
 export type WaterfallItemType = "delta" | "total";
@@ -46,7 +47,7 @@ const TOP = 22;
 const BOTTOM = 30;
 
 export function Waterfall({ items, height = 260, valueFormatter, ariaLabel, className, classNames, styles, ...props }: WaterfallProps) {
-    const [hover, setHover] = React.useState<number | null>(null);
+    const chart = useChartInteraction();
     const format = valueFormatter ?? ((value: number) => value.toLocaleString());
     const plotHeight = Math.max(10, height - TOP - BOTTOM);
     const segments: { from: number; to: number; total: boolean; value: number }[] = [];
@@ -82,13 +83,13 @@ export function Waterfall({ items, height = 260, valueFormatter, ariaLabel, clas
     const bars = segments.map((segment, index) => {
         const y0 = toY(segment.from);
         const y1 = toY(segment.to);
-        const dimmed = (hover !== null && hover !== index) || undefined;
+        const dimmed = chartDimmed(chart.hover, null, index, index) || undefined;
         const tone = index === 0
             ? "up"
             : segment.total
                 ? (segment.to >= baseline ? "up" : "down")
                 : (segment.value >= 0 ? "up" : "down");
-        return (<rect key={items[index].label} x={band.at(index) - band.band / 2} y={Math.min(y0, y1)} width={Math.max(0.5, band.band)} height={Math.max(0.5, Math.abs(y1 - y0))} fill="currentColor" data-tone={tone} data-hovered={hover === index || undefined} data-dimmed={dimmed} className={classNames?.bar}/>);
+        return (<rect key={items[index].label} x={band.at(index) - band.band / 2} y={Math.min(y0, y1)} width={Math.max(0.5, band.band)} height={Math.max(0.5, Math.abs(y1 - y0))} fill="currentColor" data-tone={tone} data-hovered={chart.hover === index || undefined} data-dimmed={dimmed} className={classNames?.bar}/>);
     });
     const connectors: React.ReactNode[] = [];
     for (let index = 0; index < segments.length - 1; index++) {
@@ -113,15 +114,15 @@ export function Waterfall({ items, height = 260, valueFormatter, ariaLabel, clas
         if (estimateTextWidth(text, LABEL_FONT_SIZE) > band.step - 4)
             return null;
         const top = Math.min(toY(segment.from), toY(segment.to));
-        return (<text key={items[index].label} x={band.at(index)} y={top - LABEL_OFFSET} textAnchor="middle" className={classNames?.value} data-dimmed={(hover !== null && hover !== index) || undefined}>
+        return (<text key={items[index].label} x={band.at(index)} y={top - LABEL_OFFSET} textAnchor="middle" className={classNames?.value} data-dimmed={(chart.hover !== null && chart.hover !== index) || undefined}>
         {text}
       </text>);
     });
-    const hitBands = items.map((item, index) => (<rect key={item.label} x={band.at(index) - band.step / 2} y={TOP} width={band.step} height={plotHeight} className={classNames?.hit} onMouseEnter={() => setHover(index)} onMouseLeave={() => setHover(null)}/>));
-    const hovered = hover !== null ? items[hover] : undefined;
-    const readout = hover === null || hovered === undefined || segments[hover] === undefined
+    const hitBands = items.map((item, index) => (<rect key={item.label} x={band.at(index) - band.step / 2} y={TOP} width={band.step} height={plotHeight} className={classNames?.hit} onMouseEnter={() => chart.setHover(index)} onMouseLeave={() => chart.setHover(null)}/>));
+    const hovered = chart.hover !== null ? items[chart.hover] : undefined;
+    const readout = chart.hover === null || hovered === undefined || segments[chart.hover] === undefined
         ? ""
-        : `${hovered.label} ${format(segments[hover].to)}`;
+        : `${hovered.label} ${format(segments[chart.hover].to)}`;
     return (<div className={[classNames?.root, className].filter(Boolean).join(" ") || undefined} style={styles?.root} {...props}>
       <div className={classNames?.readout}>{readout}</div>
       <svg viewBox={`0 0 ${VIEW_WIDTH} ${height}`} className={classNames?.svg} style={styles?.svg} role={ariaLabel ? "img" : "presentation"} aria-label={ariaLabel}>

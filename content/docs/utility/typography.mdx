@@ -5,13 +5,9 @@ description: Class-only, no component — typo-* on a single element, or typogra
 
 ## Usage
 
-Class-only, no component — put `typo-*` on an element for type styles, or `typography` on a container and the scheme typesets headings, paragraphs, lists, quotes, inline code and links inside it.
-
 <ComponentPreview name="typography-basic" />
 
 ### Reading area
-
-One class on a container typesets every heading, paragraph, list, quote, inline code and link in the area.
 
 <ComponentPreview name="typography-area" />
 
@@ -30,9 +26,3 @@ One class on a container typesets every heading, paragraph, list, quote, inline 
 | `typo-link` | Navigation link: primary color, no underline at rest, hover underline, trailing arrow |
 | `typo-inline-link` | Inline body link: navigation tier plus an always-on underline, one step stronger on hover |
 | `typo-overline` | Eyebrow: small size, uppercase, widest tracking; standalone only |
-
-Standalone classes match the reading area's look; block spacing and measure are yours: `gap-*` or prose margins, measure `max-w-[40em]`.
-
-Larger sizes carry tighter line heights and tracking — each step is the scheme's call, not one global line-height.
-
-`text-autospace` starts at `normal`, so browsers add 1/8 em between CJK and Latin; unsupported browsers fall back to default layout.

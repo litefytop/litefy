@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 色板成对门禁：扫 app/ui/schemes/*/index.css 的 :root 与 .dark 色板段（蓝图 ui/schemes.md「词表」2026-12-04）
+// 色板成对门禁：扫 app/ui/schemes/*/index.css 的 :root 与 .dark 色板段（蓝图 .agents/docs/schemes.md「词表」2026-12-04）
 // 规则 1 字面性：核心色板令牌只答字面色值——hex 或 oklch 三元组；color-mix()、alpha 斜杠、
 //         指向另一枚色板令牌的 var() 都算衍生，报错；border 是机制值通道（豁免），只核图形可见性；
 //         shadcn 对齐别名槽（card / popover / input / ring）允许 var() 引用，不核字面性
@@ -352,7 +352,7 @@ for (const scheme of schemes) {
 if (problems.length) {
   console.error(`✗ 色板成对门禁：${problems.length} 处`);
   for (const p of problems) console.error(`  ${p}`);
-  console.error("  成套律、补全律、禁衍生、车道可辨见 .agents/blueprints/ui/schemes.md 第 24 条；禁用档中性与可辨见 .agents/blueprints/ui/schemes/elevation.md 禁用档；未迁移方案登记进 EXEMPT 名单并带原因");
+  console.error("  成套律、补全律、禁衍生、车道可辨见 .agents/docs/schemes.md 第 24 条；禁用档中性与可辨见 .agents/docs/blueprints/app/ui/schemes/elevation.md 禁用档；未迁移方案登记进 EXEMPT 名单并带原因");
   process.exit(1);
 }
 console.log(`✓ 色板成对门禁：${schemes.length} 套方案色板字面、成对达标、悬停车道可辨、图表锚定色彩色（AA ${FLOOR}:1 硬下限，禁用档核中性彩度，含 ${EXEMPT.size} 案带原因豁免）`);

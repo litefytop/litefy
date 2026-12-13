@@ -9,25 +9,15 @@ description: 双面板穿梭框，通过复选框勾选在来源与目标列表�
 
 ## 用法
 
-双面板穿梭：`dataSource` 为全部条目，`value` 为目标面板条目；各面板头行首部是全选复选框。
-
 <ComponentPreview
   name="transfer-basic"
 />
 
 ### 禁用
 
-每个条目的 `disabled` 独立禁用复选框，使用 `bg-disabled`、`text-disabled-foreground` 与 `cursor-not-allowed`。
-
-两个移动按钮按本侧有无勾选项分别禁用。
-
-面板内已无可选条目时，该面板的全选复选框同样原生禁用；全选只覆盖未禁用条目。
-
 <ComponentPreview name="transfer-disabled" />
 
 ### 移动按钮文字
-
-`showMoveLabels` 开启后移动按钮渲染图标加可见文字，纯图标方盒形态自动退出。
 
 <ComponentPreview name="transfer-showMoveLabels" />
 

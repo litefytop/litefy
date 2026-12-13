@@ -9,15 +9,11 @@ description: 按钮触发器 + 单日历面板——点一次选一天，`mode="
 
 ## 用法
 
-按钮触发器加单日历面板，使用原生 `Date` 值，无需日期库。空值不提供 placeholder——`label` 停在值线上就是唯一文案。
-
 <ComponentPreview
   name="date-picker-basic"
 />
 
 ### 区间选择
-
-`mode="range"` 切换为区间选择，共用同一个日历面板：
 
 | 阶段 | 行为 |
 | --- | --- |
@@ -25,23 +21,13 @@ description: 按钮触发器 + 单日历面板——点一次选一天，`mode="
 | 等待终点 | 悬停可用日期即时预览「起点 → 悬停日」的区间带，移出网格即清空预览 |
 | 完成 | 点第二次若日期不早于起点则提交并关闭；更早则把它当作新起点。允许起点等于终点 |
 
-已有起点而无终点时再次打开面板，自动从终点继续选起。`Esc` 关闭面板但保留已选起点，下次打开继续等待终点。
-
-选中区间与悬停预览统一使用 Calendar 的激活外观，`start`、`end` 与 `between` 的角色只由 `data-range` 保留。
-
 <ComponentPreview name="date-picker-range" />
 
 ### 快捷区间
 
-`presets` 在日历旁挂竖排快捷项，点即提交并关闭；当前值命中某项时该行加粗带勾，日期换算由消费方完成。
-
-桌面双列压到 33px 档；窄于 40rem 改单列，快捷项折成上方 chip 条并回到 44px 触控档。面板打开时首焦点落在第一颗快捷钮。
-
 <ComponentPreview name="date-picker-presets" />
 
 ### 禁用
-
-`disabled` 原生禁用触发按钮、关闭按钮与日历控件，打开、清空、选择与键盘导航全部阻断。
 
 <ComponentPreview name="date-picker-disabled" />
 
@@ -72,12 +58,6 @@ description: 按钮触发器 + 单日历面板——点一次选一天，`mode="
 | `className`       | `string`                                             | 字段根节点自定义类名，与 `classNames.root` 合并                                                              |
 | `classNames`      | `{ root?: string; trigger?: string; icon?: string; text?: string; label?: string; suffix?: string; trailing?: string; trailingClose?: string; presets?: string; presetList?: string; preset?: string; popover?: string; panel?: string; invalid?: string; calendar?: CalendarClassNames }` | `root` 控制字段根节点，`trigger` 控制触发按钮，`text` 控制显示文本，`icon` 控制右端日历图标盒，`label` 控制浮动标签，`suffix` / `trailing` / `trailingClose` 控制行尾容器、附加节点与内置关闭钮，`presets` / `presetList` / `preset` 控制快捷容器、快捷项列表与行（桌面左列竖排、窄屏横排 chip 条），`popover` 控制浮层，`panel` 控制日历面板，`invalid` 控制区间错误文案；浮层随面板自然宽，受视口宽度减 1rem 限制 |
 | `styles`          | `{ root?; trigger?; icon?; text?; trailing?; presets?; presetList?; preset?; popover?; panel?; invalid? }` —— 值均为 `React.CSSProperties` | 各槽位内联样式；没有 `trailingClose` 或 `calendar` 样式槽位 |
-
-## 与 Calendar 的关系
-
-复用 `Calendar` 的网格、方向键焦点跳转与月 / 年视图；`range` / `weekdayLabels` / `monthLabels` / `onHoverDateChange` 在区间模式启用。
-
-浮层走 `popover="manual"` 渲染在 top layer，放在 `overflow-hidden` 的表头里也不被裁剪；面板定宽定高（7 列方格，日视图恒 6 行），切换视图不重定位。
 
 ## 键盘交互
 

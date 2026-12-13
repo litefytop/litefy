@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import { useChartInteraction, chartDimmed } from "../utils/chart-scaffold";
 import { bandScale, estimateTextWidth, niceTicks, scaleLinear } from "../utils/chart-kit";
 import { useChartPalette } from "../utils/use-chart-palette";
 import { ChartLegend, type ChartLegendClassNames } from "./chart-legend";
@@ -66,9 +67,7 @@ function truncate(text: string, maxWidth: number): string {
 export function DivergingBar({ categories, series, height, valueFormatter, showLegend = true, ariaLabel, className, classNames, styles, ...props }: DivergingBarProps) {
     const rootRef = React.useRef<HTMLDivElement>(null);
     const palette = useChartPalette({ count: Math.max(1, series.length), defaultMode: "mono", probeParentRef: rootRef });
-    const [hover, setHover] = React.useState<number | null>(null);
-    const [legendHover, setLegendHover] = React.useState<number | null>(null);
-    const [hidden, setHidden] = React.useState<ReadonlySet<number>>(() => new Set());
+    const chart = useChartInteraction();
     const format = valueFormatter ?? ((value: number) => Math.abs(value).toLocaleString());
     const entries = series.map((item, index) => ({
         ...item,
@@ -76,7 +75,7 @@ export function DivergingBar({ categories, series, height, valueFormatter, showL
         side: item.side ?? "left",
         color: item.color ?? palette[index % palette.length],
     }));
-    const visible = entries.filter((item) => !hidden.has(item.index));
+    const visible = entries.filter((item) => !chart.hidden.has(item.index));
     const left = visible.find((item) => item.side === "left");
     const right = visible.find((item) => item.side === "right");
     const viewHeight = height ?? Math.max(180, categories.length * 36 + 32);
@@ -112,9 +111,9 @@ export function DivergingBar({ categories, series, height, valueFormatter, showL
             if (value === undefined || !Number.isFinite(value))
                 continue;
             const length = Math.max(0.5, toLength(Math.abs(value)));
-            const dimmed = (hover !== null && hover !== c) || (legendHover !== null && legendHover !== item.index) || undefined;
+            const dimmed = chartDimmed(chart.hover, chart.legendHover, c, item.index) || undefined;
             const x = item.side === "left" ? centerLeft - length : centerRight;
-            bars.push(<rect key={`${category}-${item.index}`} x={x} y={band.at(c) - band.band / 2} width={length} height={Math.max(0.5, band.band)} fill={item.color} data-hovered={hover === c || undefined} data-dimmed={dimmed} className={classNames?.bar}/>);
+            bars.push(<rect key={`${category}-${item.index}`} x={x} y={band.at(c) - band.band / 2} width={length} height={Math.max(0.5, band.band)} fill={item.color} data-hovered={chart.hover === c || undefined} data-dimmed={dimmed} className={classNames?.bar}/>);
         }
     });
     const gridLines: React.ReactNode[] = [];
@@ -142,22 +141,15 @@ export function DivergingBar({ categories, series, height, valueFormatter, showL
     const categoryLabels = categories.map((category, c) => (<text key={category} x={VIEW_WIDTH / 2} y={band.at(c)} textAnchor="middle" dominantBaseline="middle" className={classNames?.label} style={styles?.label}>
       {truncate(category, gutter - 16)}
     </text>));
-    const hitBands = categories.map((category, c) => (<rect key={category} x={0} y={band.at(c) - band.step / 2} width={VIEW_WIDTH} height={band.step} className={classNames?.hit} onMouseEnter={() => setHover(c)} onMouseLeave={() => setHover(null)}/>));
-    const legend = showLegend ? (<ChartLegend swatch="square" classNames={classNames?.legend} style={styles?.legend} items={series.map((item, index) => ({ label: item.label, color: entries[index].color }))} hidden={hidden} onHover={setLegendHover} onToggle={(index) => setHidden((prev) => {
-            const next = new Set(prev);
-            if (next.has(index))
-                next.delete(index);
-            else
-                next.add(index);
-            return next;
-        })}/>) : null;
-    const hovered = hover !== null ? categories[hover] : undefined;
-    const readout = hover === null || hovered === undefined
+    const hitBands = categories.map((category, c) => (<rect key={category} x={0} y={band.at(c) - band.step / 2} width={VIEW_WIDTH} height={band.step} className={classNames?.hit} onMouseEnter={() => chart.setHover(c)} onMouseLeave={() => chart.setHover(null)}/>));
+    const legend = showLegend ? (<ChartLegend swatch="square" classNames={classNames?.legend} style={styles?.legend} items={series.map((item, index) => ({ label: item.label, color: entries[index].color }))} hidden={chart.hidden} onHover={chart.setLegendHover} onToggle={chart.toggleHidden}/>) : null;
+    const hovered = chart.hover !== null ? categories[chart.hover] : undefined;
+    const readout = chart.hover === null || hovered === undefined
         ? ""
         : [hovered, ...[left, right].flatMap((item) => {
                 if (!item)
                     return [];
-                const value = item.values[hover];
+                const value = item.values[chart.hover ?? -1];
                 return `${item.label} ${value === undefined || !Number.isFinite(value) ? "-" : format(value)}`;
             })].join(" · ");
     return (<div ref={rootRef} className={[classNames?.root, className].filter(Boolean).join(" ") || undefined} style={styles?.root} {...props}>

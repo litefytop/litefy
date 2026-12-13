@@ -7,7 +7,7 @@
 5. 焦点可见：只在 `focus-visible` 出环；方案不设全局 `:focus-visible` 兜底，每个可聚焦件由皮肤显式挂 `focus-visible:focus-ring`（destructive 件挂 `focus-ring-destructive`，外壳洪泛 / `focus-within` 自答亦可）——内层件不挂即无环，无需压制，也禁止裸 `outline: none`
 6. 危险件换危险环：用 `data-destructive` 这类语义属性捕捉，不在皮肤里写死红环颜色
 7. 焦点不被遮挡：sticky 头部与工具条不许盖住当前焦点件（`docs-shell.tsx` 的 sticky 头部就是遮挡源）；给可聚焦容器配 `scroll-mt`，滚动后实测焦点件完整可见
-8. 命中区下限：可独立点击的目标按 44×44（`var(--height-control)`；2.5.5 Target Size Enhanced，AAA）执行；硬底线 24×24（2.5.8 Target Size Minimum，AA），标准设五类豁免（间距 / 等价控件 / 行内 / 用户代理 / 必要），本库只认行内与等价两条（见 10、11、23），其余三类不作为缩水理由。命中档位的具体取值属尺寸法（`ui/schemes.md`「风格包形态」第 6 条与 skins/button.md），不在本文件答值
+8. 命中区下限：可独立点击的目标按 44×44（`var(--height-control)`；2.5.5 Target Size Enhanced，AAA）执行；硬底线 24×24（2.5.8 Target Size Minimum，AA），标准设五类豁免（间距 / 等价控件 / 行内 / 用户代理 / 必要），本库只认行内与等价两条（见 10、11、23），其余三类不作为缩水理由。命中档位的具体取值属尺寸法（`.agents/docs/schemes.md`「风格包形态」第 6 条与 skins/button.md），不在本文件答值
 9. 行控件整行不小于 44，用 `padding-block: calc((var(--height-control) - 行高) / 2)` 反解，不写死 `height`
 10. 画到 44 会毁密度的件（拇指、图标、角标）用伪元素外扩：`content: ""; position: absolute; inset: calc(50% - var(--height-control) / 2)`；相邻目标净间距小于 12px 时外扩互压，此路失效，退回真实尺寸
 11. Checkbox / Radio / Switch 的热区由 label 行盒承担，禁止把隐藏 input 放大到 44
@@ -25,4 +25,4 @@
 23. 行内车道豁免：正文链接、Tooltip 触发词、目录 / 面包屑链接不撑高（2.5.8 行内例外）——撑高会把行距撕裂
 24. 连体组 / 连体壳内层让位给壳：`min-height: 0` + `align-self: stretch`，内层重复下限会把整条顶高
 25. 输入类热区即自身：`min-height: var(--height-field)` 写在带边框的壳上，内容更高自然长高；字段下方状态提示同取该下限，替换描述文字时行节奏不跳
-26. `title` 不是信息通道：触屏（iOS Safari / Android Chrome）不显示 `title`，键盘端也不触发，样式与对比全部不可控——只许当桌面鼠标端的冗余提示。文本被裁（`truncate` / `line-clamp`）时必须有可见替代：折行（`max-w-full` 自然换行）或点击展开（`table.tsx` 的 CollapseCell），不许用 `title` 代替；要真提示才上 Tooltip，且先补第 16 条的 Esc 与外部点击关闭（`ui/components/tooltip.md` 现缺）。纯图标件的名字走 `aria-label`，不走 `title`
+26. `title` 不是信息通道：触屏（iOS Safari / Android Chrome）不显示 `title`，键盘端也不触发，样式与对比全部不可控——只许当桌面鼠标端的冗余提示。文本被裁（`truncate` / `line-clamp`）时必须有可见替代：折行（`max-w-full` 自然换行）或点击展开（`table.tsx` 的 CollapseCell），不许用 `title` 代替；要真提示才上 Tooltip，且先补第 16 条的 Esc 与外部点击关闭（`.agents/docs/blueprints/app/ui/components/tooltip.md` 现缺）。纯图标件的名字走 `aria-label`，不走 `title`

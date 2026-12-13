@@ -20,9 +20,9 @@
 ## 资料在哪
 
 - 常驻规则：`AGENTS.md`（含五类产物落位、日志四轨）
-- 内部文档：`docs/`（索引、架构、开发指南、协作约定）
+- 内部文档：`.agents/docs/`（索引、架构、开发指南、协作约定）
 - 工作流：`.agents/skills/`
-- 施工前目标态：`.agents/blueprints/`
+- 施工前目标态：`.agents/docs/blueprints/`
 - 站点日志：`changelog/site.md`
 - 组件日志：`changelog/ui.md`
 - CLI 日志：`changelog/cli.md`

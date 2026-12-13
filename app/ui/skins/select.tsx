@@ -1,6 +1,5 @@
 import { Select as SelectHeadless } from "../components/select";
 import type { SelectClassNames, SelectProps } from "../components/select";
-import { buttonCompactVariants, buttonVariants } from "./button";
 import { cn, mergeSlots } from "../utils/cn";
 import { fieldChromeClasses, fieldFloatingLabelClasses } from "./field";
 import {
@@ -133,61 +132,6 @@ export function Select({ className, classNames, label, disabled, fieldClassNames
         {
           ...selectSlots(disabled, compact),
           value: hasLabel ? floatValueClasses : valueClasses,
-        },
-        classNames,
-      )}
-    />
-  );
-}
-
-/* 按钮触发的外形（用户定 2026-12-13）：值常驻触发钮、面板随内容变宽，供顶栏 / 侧栏的切换器。
-   骨架、面板宽度策略、选项行与键盘全复用 Select——只换触发件与面板对齐，不新开骨架 */
-const bareFieldClasses = "relative inline-flex min-w-0 items-center";
-const bareValueClasses = "max-w-[10rem] truncate";
-/* 箭头仍走 Field 后缀覆层：穿透到触发钮，右侧 pe-7 让位（与字段形态同一套穿透机制） */
-const bareSuffixClasses = "pointer-events-none absolute inset-y-0 end-2 inline-flex items-center";
-const bareChevronClasses =
-  "size-3.5 shrink-0 text-muted-foreground transition-transform duration-sm data-[open=true]:rotate-180";
-const bareTriggerClasses = /* @__PURE__ */ cn(buttonVariants.text, "ps-2 pe-7 hover:no-underline");
-const bareTriggerCompactClasses = /* @__PURE__ */ cn(buttonCompactVariants.text, "ps-2 pe-7 hover:no-underline");
-const bareTriggerDisabledClasses = /* @__PURE__ */ cn(buttonVariants.disabledText, "ps-2 pe-7");
-const bareTriggerDisabledCompactClasses = /* @__PURE__ */ cn(buttonCompactVariants.disabledText, "ps-2 pe-7");
-const barePanelClasses = /* @__PURE__ */ cn(panelClasses, "w-auto");
-
-export type DropdownSelectProps = Omit<
-  SelectProps,
-  "label" | "description" | "validate" | "validateTrigger" | "fieldClassNames"
-> & { size?: SelectSize };
-
-export function DropdownSelect({ className, classNames, disabled, size, align = "end", ...props }: DropdownSelectProps) {
-  const compact = size === "compact";
-  const face = disabled
-    ? compact
-      ? bareTriggerDisabledCompactClasses
-      : bareTriggerDisabledClasses
-    : compact
-      ? bareTriggerCompactClasses
-      : bareTriggerClasses;
-  return (
-    <SelectHeadless
-      {...props}
-      disabled={disabled}
-      align={align}
-      matchMinWidth
-      className={/* @__PURE__ */ cn(face, className)}
-      classNames={mergeSlots(
-        {
-          field: bareFieldClasses,
-          value: bareValueClasses,
-          suffix: bareSuffixClasses,
-          chevron: bareChevronClasses,
-          panel: compact ? panelCompactClasses : barePanelClasses,
-          label: compact ? labelCompactClasses : labelClasses,
-          option: compact ? optionCompactClasses : optionClasses,
-          empty: emptyClasses,
-          footer: hintFooterClasses,
-          hint: hintRowClasses,
-          hintKey: hintKeyClasses,
         },
         classNames,
       )}

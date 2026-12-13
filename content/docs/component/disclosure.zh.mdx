@@ -9,15 +9,11 @@ description: 原生 details + summary 轻量披露，与折叠面板（Collapse�
 
 ## 用法
 
-原生 `<details>` 披露，开合与互斥由浏览器接管；需要受控用 [Collapse](/zh/docs/component/collapse)。
-
 <ComponentPreview
   name="disclosure-basic"
 />
 
 ### 变体
-
-`variant` 切外观：`bordered`（默认）带卡片框与内容体分隔，`borderless` 为纯文本触发行。
 
 <ComponentPreview
   name="disclosure-borderless"
@@ -25,15 +21,11 @@ description: 原生 details + summary 轻量披露，与折叠面板（Collapse�
 
 ### 展开方向
 
-`direction="up"` 让内容在触发器上方展开，展开后触发器保持在底部。
-
 <ComponentPreview
   name="disclosure-direction"
 />
 
 ### 禁用
-
-`disabled` 取消触发器激活并保持当前展开状态，内容区仍可交互。
 
 <ComponentPreview
   name="disclosure-disabled"
@@ -41,15 +33,11 @@ description: 原生 details + summary 轻量披露，与折叠面板（Collapse�
 
 ### 披露组
 
-`DisclosureGroup` 以 `items` 数据驱动渲染一组披露，各项默认独立展开。
-
 <ComponentPreview
   name="disclosure-group"
 />
 
 ### 手风琴分组
-
-组级 `accordion` 开启互斥：每项挂同一原生 `name`，打开一项自动关闭其余，可全部收起。版本下限：Chrome 126+、Safari 17.2+、Firefox 130+；旧浏览器退化为独立面板。
 
 <ComponentPreview
   name="disclosure-group-accordion"

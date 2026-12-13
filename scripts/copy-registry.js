@@ -408,23 +408,25 @@ async function generateRegistry() {
      (`changelog/cli.md`) is not distributed. */
   const changelogPath = path.resolve(__dirname, "../changelog/ui.md");
   const changelogSource = existsSync(changelogPath) ? readFileSync(changelogPath, "utf8") : "";
-  const skillPath = path.resolve(__dirname, "../packages/cli/skill/SKILL.md");
-  if (existsSync(skillPath)) {
-    registry["ai/skill"] = {
+  /* One entry per skill file, keyed by its path inside the skill directory:
+     `ai/skill` is SKILL.md, every other file is `ai/skill/<relative path>`.
+     That covers `usage.md`, the per-family reference files and anything added
+     later — the CLI installs the whole set from these keys. */
+  const skillDir = path.resolve(__dirname, "../packages/cli/skill");
+  const walkSkill = (dir) =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      const full = path.join(dir, entry.name);
+      return entry.isDirectory() ? walkSkill(full) : entry.name.endsWith(".md") ? [full] : [];
+    });
+  for (const file of walkSkill(skillDir)) {
+    const rel = path.relative(skillDir, file).split(path.sep).join("/");
+    const key = rel === "SKILL.md" ? "ai/skill" : `ai/skill/${rel}`;
+    registry[key] = {
       type: "asset",
-      url: repoUrl("packages/cli/skill/SKILL.md"),
-      installAs: "SKILL.md",
+      url: repoUrl(`packages/cli/skill/${rel}`),
+      installAs: rel,
     };
     counts.asset += 1;
-    const usagePath = path.resolve(__dirname, "../packages/cli/skill/usage.md");
-    if (existsSync(usagePath)) {
-      registry["ai/usage"] = {
-        type: "asset",
-        url: repoUrl("packages/cli/skill/usage.md"),
-        installAs: "usage.md",
-      };
-      counts.asset += 1;
-    }
   }
   if (changelogSource) {
     registry["ai/changelog"] = {

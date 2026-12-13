@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import { useChartInteraction } from "../utils/chart-scaffold";
 import { useChartPalette } from "../utils/use-chart-palette";
 import { ChartLegend, type ChartLegendClassNames } from "./chart-legend";
 export interface FunnelStage {
@@ -39,14 +40,13 @@ const LABEL_X = 360;
 export function Funnel({ data, gap = 4, valueFormatter, showLegend = false, ariaLabel, className, classNames, styles, ...props }: FunnelProps) {
     const rootRef = React.useRef<HTMLDivElement>(null);
     const palette = useChartPalette({ count: Math.max(1, data.length), defaultMode: "mono", probeParentRef: rootRef });
-    const [hover, setHover] = React.useState<number | null>(null);
-    const [hidden, setHidden] = React.useState<ReadonlySet<number>>(() => new Set());
+    const chart = useChartInteraction();
     const format = valueFormatter ?? ((value: number) => value.toLocaleString());
     const count = data.length;
     const viewHeight = Math.max(160, count * 56);
     const bandHeight = Math.max(4, (viewHeight - 16) / Math.max(1, count) - gap);
     const colorOf = (index: number) => data[index].color ?? palette[index % palette.length];
-    const visible = data.map((_, index) => index).filter((index) => !hidden.has(index));
+    const visible = data.map((_, index) => index).filter((index) => !chart.hidden.has(index));
     const ceiling = Math.max(1, ...visible.map((index) => Math.max(0, data[index].value)));
     const ratioOf = (index: number) => Math.max(0, data[index].value) / ceiling;
     const nextVisible = (index: number) => visible.find((value) => value > index);
@@ -57,10 +57,10 @@ export function Funnel({ data, gap = 4, valueFormatter, showLegend = false, aria
         const next = nextVisible(index);
         const bottomWidth = next === undefined ? topWidth : ratioOf(next) * BAND_MAX;
         const path = `M${CENTER_X - topWidth / 2} ${y0}L${CENTER_X + topWidth / 2} ${y0}L${CENTER_X + bottomWidth / 2} ${y0 + bandHeight}L${CENTER_X - bottomWidth / 2} ${y0 + bandHeight}Z`;
-        bands.push(<path key={data[index].label} d={path} fill={colorOf(index)} data-hovered={hover === index || undefined} data-dimmed={(hover !== null && hover !== index) || undefined} className={classNames?.band} onMouseEnter={() => setHover(index)} onMouseLeave={() => setHover(null)}/>);
+        bands.push(<path key={data[index].label} d={path} fill={colorOf(index)} data-hovered={chart.hover === index || undefined} data-dimmed={(chart.hover !== null && chart.hover !== index) || undefined} className={classNames?.band} onMouseEnter={() => chart.setHover(index)} onMouseLeave={() => chart.setHover(null)}/>);
     }
     const labels = data.map((stage, index) => {
-        if (hidden.has(index))
+        if (chart.hidden.has(index))
             return null;
         const y = 8 + index * (bandHeight + gap) + bandHeight / 2;
         return (<g key={stage.label}>
@@ -72,14 +72,7 @@ export function Funnel({ data, gap = 4, valueFormatter, showLegend = false, aria
         </text>
       </g>);
     });
-    const legend = showLegend ? (<ChartLegend swatch="square" classNames={classNames?.legend} style={styles?.legend} items={data.map((stage, index) => ({ label: stage.label, color: colorOf(index) }))} hidden={hidden} onHover={setHover} onToggle={(index) => setHidden((prev) => {
-            const next = new Set(prev);
-            if (next.has(index))
-                next.delete(index);
-            else
-                next.add(index);
-            return next;
-        })}/>) : null;
+    const legend = showLegend ? (<ChartLegend swatch="square" classNames={classNames?.legend} style={styles?.legend} items={data.map((stage, index) => ({ label: stage.label, color: colorOf(index) }))} hidden={chart.hidden} onHover={chart.setHover} onToggle={chart.toggleHidden}/>) : null;
     return (<div ref={rootRef} className={[classNames?.root, className].filter(Boolean).join(" ") || undefined} style={styles?.root} {...props}>
       {legend}
       <svg viewBox={`0 0 ${VIEW_WIDTH} ${viewHeight}`} className={classNames?.svg} style={styles?.svg} role={ariaLabel ? "img" : "presentation"} aria-label={ariaLabel}>

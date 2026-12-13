@@ -9,33 +9,19 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
 
 ## 用法
 
-`options` 支持平铺与分组两种写法，触发器显示选中项。
-
 <ComponentPreview
   name="select-basic"
 />
 
 ### 标签
 
-`label` 渲染在触发器左端，面板开合或已有选中值时浮进上边线豁口为小字；`description` / `validate` 走同一套字段机制，三者任一存在即组装字段。
-
 <ComponentPreview name="select-field" />
 
 ### 紧凑档
 
-`size="compact"` 走 28px 无圆角档，触发器与选项行同步收紧。
-
 <ComponentPreview name="select-compact" />
 
-### 按钮触发
-
-`DropdownSelect` 把触发件换成文字 + 箭头的按钮：值常驻、面板随内容变宽，用于顶栏与侧栏的切换，窄格也走这一支。
-
-<ComponentPreview name="select-dropdown" />
-
 ### 禁用
-
-`disabled` 原生禁用触发器，受控 `open` 也被强制关闭，打开、选择与键盘处理全部阻断。
 
 <ComponentPreview name="select-disabled" />
 

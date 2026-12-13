@@ -9,15 +9,11 @@ description: Simulated slider for horizontal and vertical orientations, with poi
 
 ## Usage
 
-A div-based slider with label, track and value on one line; `hideValue` hides the readout, and vertical needs an explicit `orientation`.
-
 <ComponentPreview
   name="slider-basic"
 />
 
 ### Variant
-
-`data-variant="cell"` switches to the cell form: label and value embedded in a thick track, pressing anywhere on the row drags.
 
 <ComponentPreview
   name="slider-variant"
@@ -25,15 +21,11 @@ A div-based slider with label, track and value on one line; `hideValue` hides th
 
 ### Vertical
 
-`orientation="vertical"` goes vertical: no `label` is rendered, only the value, so name it with `aria-label` plus an external icon.
-
 <ComponentPreview
   name="slider-orientation"
 />
 
 ### Disabled
-
-`disabled` marks `aria-disabled` on the root and natively disables the slider button, blocking both pointer and keyboard handling.
 
 <ComponentPreview name="slider-disabled" />
 

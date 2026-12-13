@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import { useChartInteraction, chartDimmed } from "../utils/chart-scaffold";
 import { areaPath, bandScale, estimateTextWidth, linePath, scaleLinear } from "../utils/chart-kit";
 import { parseOklch, relativeLuminance } from "../utils/chart-codes";
 import { useChartPalette } from "../utils/use-chart-palette";
@@ -136,14 +137,12 @@ function dualAxisColors(series: DualAxesSeries[], palette: string[]): string[] {
 export function DualAxes({ categories, series, height = 300, stacked = false, showLegend = true, ariaLabel, className, classNames, styles, ...props }: DualAxesProps) {
     const rootRef = React.useRef<HTMLDivElement>(null);
     const palette = useChartPalette({ count: Math.max(2, series.length) + 1, defaultMode: "mono", probeParentRef: rootRef });
-    const [hover, setHover] = React.useState<number | null>(null);
-    const [legendHover, setLegendHover] = React.useState<number | null>(null);
-    const [hidden, setHidden] = React.useState<ReadonlySet<number>>(() => new Set());
+    const chart = useChartInteraction();
     const defaultFormat = (value: number) => value.toLocaleString();
     const colors = dualAxisColors(series, palette);
     const visible = series
         .map((item, index) => ({ ...item, index, color: colors[index] }))
-        .filter((item) => !hidden.has(item.index));
+        .filter((item) => !chart.hidden.has(item.index));
     const barSeries = visible.filter((item) => item.type === "bar");
     const leftLines = visible.filter((item) => item.type !== "bar" && (item.axis ?? "left") === "left");
     const rightLines = visible.filter((item) => item.type !== "bar" && item.axis === "right");
@@ -229,7 +228,7 @@ export function DualAxes({ categories, series, height = 300, stacked = false, sh
             const value = item.values[c];
             if (value === undefined || !Number.isFinite(value))
                 return;
-            const dimmed = (hover !== null && hover !== c) || (legendHover !== null && legendHover !== item.index) || undefined;
+            const dimmed = chartDimmed(chart.hover, chart.legendHover, c, item.index) || undefined;
             let x = band.at(c) + (order - (barSeries.length - 1) / 2) * slot - slot / 2;
             let from = 0;
             if (stacked) {
@@ -242,7 +241,7 @@ export function DualAxes({ categories, series, height = 300, stacked = false, sh
             }
             const y0 = toLeft(from);
             const y1 = toLeft(from + value);
-            barMarks.push(<rect key={`${c}-${item.index}`} x={Math.max(x, 0)} y={Math.min(y0, y1)} width={Math.max(0.5, stacked ? band.band : slot)} height={Math.max(0.5, Math.abs(y1 - y0))} fill={item.color} data-hovered={hover === c || undefined} data-dimmed={dimmed} className={classNames?.bar}/>);
+            barMarks.push(<rect key={`${c}-${item.index}`} x={Math.max(x, 0)} y={Math.min(y0, y1)} width={Math.max(0.5, stacked ? band.band : slot)} height={Math.max(0.5, Math.abs(y1 - y0))} fill={item.color} data-hovered={chart.hover === c || undefined} data-dimmed={dimmed} className={classNames?.bar}/>);
         });
     });
     const lineMarks: React.ReactNode[] = [];
@@ -259,11 +258,11 @@ export function DualAxes({ categories, series, height = 300, stacked = false, sh
         });
         if (points.length === 0)
             continue;
-        const dimmed = (legendHover !== null && legendHover !== item.index) || undefined;
+        const dimmed = chartDimmed(null, chart.legendHover, item.index, item.index) || undefined;
         if (item.type === "area") {
-            lineMarks.push(<path key={`${item.index}-area`} d={areaPath(points, top + plotHeight, item.smooth)} fill={item.color} fillOpacity={0.18} data-hovered={hover !== null || undefined} data-dimmed={dimmed} className={classNames?.area}/>);
+            lineMarks.push(<path key={`${item.index}-area`} d={areaPath(points, top + plotHeight, item.smooth)} fill={item.color} fillOpacity={0.18} data-hovered={chart.hover !== null || undefined} data-dimmed={dimmed} className={classNames?.area}/>);
         }
-        lineMarks.push(<path key={item.index} d={linePath(points, item.smooth)} stroke={item.color} data-hovered={hover !== null || undefined} data-dimmed={dimmed} className={classNames?.line}/>);
+        lineMarks.push(<path key={item.index} d={linePath(points, item.smooth)} stroke={item.color} data-hovered={chart.hover !== null || undefined} data-dimmed={dimmed} className={classNames?.line}/>);
     }
     const gridLines = left.ticks.map((tick) => (<line key={tick} x1={margin.left} x2={margin.left + plotWidth} y1={toLeft(tick)} y2={toLeft(tick)}/>));
     const leftTicks = left.ticks.map((tick, index) => (<text key={tick} x={margin.left - TICK_GAP} y={toLeft(tick)} textAnchor="end" dominantBaseline="middle" className={classNames?.label} style={styles?.label}>
@@ -281,20 +280,13 @@ export function DualAxes({ categories, series, height = 300, stacked = false, sh
         {category}
       </text>);
     });
-    const hitBands = categories.map((category, c) => (<rect key={category} x={band.at(c) - band.step / 2} y={top} width={band.step} height={plotHeight} className={classNames?.hit} onMouseEnter={() => setHover(c)} onMouseLeave={() => setHover(null)}/>));
-    const legend = showLegend ? (<ChartLegend swatch="square" classNames={classNames?.legend} style={styles?.legend} items={series.map((item, index) => ({ label: item.label, color: colors[index] }))} hidden={hidden} onHover={setLegendHover} onToggle={(index) => setHidden((prev) => {
-            const next = new Set(prev);
-            if (next.has(index))
-                next.delete(index);
-            else
-                next.add(index);
-            return next;
-        })}/>) : null;
-    const hovered = hover !== null ? categories[hover] : undefined;
-    const readout = hover === null || hovered === undefined
+    const hitBands = categories.map((category, c) => (<rect key={category} x={band.at(c) - band.step / 2} y={top} width={band.step} height={plotHeight} className={classNames?.hit} onMouseEnter={() => chart.setHover(c)} onMouseLeave={() => chart.setHover(null)}/>));
+    const legend = showLegend ? (<ChartLegend swatch="square" classNames={classNames?.legend} style={styles?.legend} items={series.map((item, index) => ({ label: item.label, color: colors[index] }))} hidden={chart.hidden} onHover={chart.setLegendHover} onToggle={chart.toggleHidden}/>) : null;
+    const hovered = chart.hover !== null ? categories[chart.hover] : undefined;
+    const readout = chart.hover === null || hovered === undefined
         ? ""
         : [hovered, ...visible.map((item) => {
-                const value = item.values[hover];
+                const value = item.values[chart.hover ?? -1];
                 return `${item.label} ${value === undefined || !Number.isFinite(value) ? "-" : (item.valueFormatter ?? defaultFormat)(value)}`;
             })].join(" · ");
     return (<div ref={rootRef} className={[classNames?.root, className].filter(Boolean).join(" ") || undefined} style={styles?.root} {...props}>

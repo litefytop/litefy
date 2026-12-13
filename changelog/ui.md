@@ -2,6 +2,16 @@
 
 Components, skins and schemes — the source consumers pull through the registry (`npx litefy add` / `npx litefy update`). This version is the `version` field in `litefy.json` and what `litefy update` compares against; it is separate from the npm package version, which belongs to the CLI track (`changelog/cli.md`). Newest first: each release adds a `## x.y.z` section at the top, and `litefy update` reads the first heading as the latest version.
 
+## 0.6.0
+
+- Add the `dropdown-select` component: the button-triggered form of `Select` — the value stays on the trigger, no suffix chevron and no width reserved for one, and the panel widens with content instead of matching the trigger. Use it for topbars, sidebars and narrow cells (a 4rem table column, for instance) where the field form would leave the value clipped behind its suffix reserve; `npx litefy add dropdown-select`.
+- Isolate `select` from the button skin: `skins/select.tsx` no longer imports `button`, and `dropdown-select` declares `select` and `button` as its own dependencies — a project that only installs `select` no longer pulls `button`.
+
+## 0.5.0
+
+- The AI skill now ships the whole UI usage set: `usage.md` keeps the cross-component defaults, and `references/` adds per-component usage by family — `actions.md` (button, toggle, segment, chip group, menu, nav bar, swipe actions), `forms.md` (form and field mechanics, inputs, pickers, choice controls, upload, transfer, tree, list box), `navigation.md`, `data.md`, `feedback.md`, `overlays.md` (with the placement rule), `charts.md` — plus `utilities.md` (`typo-*` / `typography`, `card` / `card-button`, `chip`, `kbd`, `paper-*`, `texture-*`, `capsules`) and `templates.md` for the ready-made compositions.
+- UI usage guidance is no longer written into the docs site: `content/docs` keeps install, demos, API, keyboard and data attributes, while the agents page lists the reference files as the usage home.
+
 ## 0.4.0
 
 - Breaking: `chipBase`, `chipVariants`, `chipClasses` and the `ChipVariant` type are no longer exported from `@/ui/skins`, and the chip group no longer reads a group-level `data-variant`. The chip body now ships as the shared `chip` style class — replace `cn(chipBase, chipVariants.<tier>)` with `chip` plus that tier's color pair (surface `bg-background text-foreground`, outline `bg-transparent text-foreground`, and so on, see the Chip utility doc) and re-color a whole group through `classNames.chip`; run the migration checklist after `npx litefy update`.

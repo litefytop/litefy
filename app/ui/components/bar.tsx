@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import { useChartInteraction, chartDimmed } from "../utils/chart-scaffold";
 import { bandScale, estimateTextWidth, niceTicks, scaleLinear } from "../utils/chart-kit";
 import { useChartPalette } from "../utils/use-chart-palette";
 import { ChartLegend, type ChartLegendClassNames } from "./chart-legend";
@@ -47,9 +48,7 @@ const LABEL_COLUMN_MAX = VIEW_WIDTH * 0.4;
 export function Bar({ categories, series, orientation = "vertical", stacked = false, height, valueFormatter, showLegend = true, ariaLabel, className, classNames, styles, ...props }: BarProps) {
     const rootRef = React.useRef<HTMLDivElement>(null);
     const palette = useChartPalette({ count: Math.max(1, series.length), defaultMode: "mono", probeParentRef: rootRef });
-    const [hover, setHover] = React.useState<number | null>(null);
-    const [legendHover, setLegendHover] = React.useState<number | null>(null);
-    const [hidden, setHidden] = React.useState<ReadonlySet<number>>(() => new Set());
+    const chart = useChartInteraction();
     const format = valueFormatter ?? ((value: number) => value.toLocaleString());
     const horizontal = orientation === "horizontal";
     const viewHeight = height ?? (horizontal ? Math.max(180, categories.length * 36 + 32) : 240);
@@ -61,7 +60,7 @@ export function Bar({ categories, series, orientation = "vertical", stacked = fa
     const plotHeight = Math.max(10, viewHeight - margin.top - margin.bottom);
     const visible = series
         .map((item, index) => ({ ...item, index, color: item.color ?? palette[index % palette.length] }))
-        .filter((item) => !hidden.has(item.index));
+        .filter((item) => !chart.hidden.has(item.index));
     let min = 0;
     let max = 0;
     for (let c = 0; c < categories.length; c++) {
@@ -126,16 +125,16 @@ export function Bar({ categories, series, orientation = "vertical", stacked = fa
                     positive = to;
                 else
                     negative = to;
-                const dimmed = (hover !== null && hover !== c) || (legendHover !== null && legendHover !== item.index) || undefined;
+                const dimmed = chartDimmed(chart.hover, chart.legendHover, c, item.index) || undefined;
                 if (horizontal) {
                     const x0 = toAxis(from);
                     const x1 = toAxis(to);
-                    children.push(<rect key={item.index} x={Math.min(x0, x1)} y={band.at(c) - band.band / 2} width={Math.max(0.5, Math.abs(x1 - x0))} height={band.band} fill={item.color} data-hovered={hover === c || undefined} data-dimmed={dimmed} className={classNames?.bar}/>);
+                    children.push(<rect key={item.index} x={Math.min(x0, x1)} y={band.at(c) - band.band / 2} width={Math.max(0.5, Math.abs(x1 - x0))} height={band.band} fill={item.color} data-hovered={chart.hover === c || undefined} data-dimmed={dimmed} className={classNames?.bar}/>);
                 }
                 else {
                     const y0 = toAxis(from);
                     const y1 = toAxis(to);
-                    children.push(<rect key={item.index} x={band.at(c) - band.band / 2} y={Math.min(y0, y1)} width={band.band} height={Math.max(0.5, Math.abs(y1 - y0))} fill={item.color} data-hovered={hover === c || undefined} data-dimmed={dimmed} className={classNames?.bar}/>);
+                    children.push(<rect key={item.index} x={band.at(c) - band.band / 2} y={Math.min(y0, y1)} width={band.band} height={Math.max(0.5, Math.abs(y1 - y0))} fill={item.color} data-hovered={chart.hover === c || undefined} data-dimmed={dimmed} className={classNames?.bar}/>);
                 }
             }
         }
@@ -146,20 +145,20 @@ export function Bar({ categories, series, orientation = "vertical", stacked = fa
                 if (value === undefined || !Number.isFinite(value))
                     return;
                 const offset = (slot - (visible.length - 1) / 2) * barSize;
-                const dimmed = (hover !== null && hover !== c) || (legendHover !== null && legendHover !== item.index) || undefined;
+                const dimmed = chartDimmed(chart.hover, chart.legendHover, c, item.index) || undefined;
                 if (horizontal) {
                     const x0 = toAxis(0);
                     const x1 = toAxis(value);
-                    children.push(<rect key={item.index} x={Math.min(x0, x1)} y={band.at(c) + offset - barSize / 2} width={Math.max(0.5, Math.abs(x1 - x0))} height={Math.max(0.5, barSize)} fill={item.color} data-hovered={hover === c || undefined} data-dimmed={dimmed} className={classNames?.bar}/>);
+                    children.push(<rect key={item.index} x={Math.min(x0, x1)} y={band.at(c) + offset - barSize / 2} width={Math.max(0.5, Math.abs(x1 - x0))} height={Math.max(0.5, barSize)} fill={item.color} data-hovered={chart.hover === c || undefined} data-dimmed={dimmed} className={classNames?.bar}/>);
                 }
                 else {
                     const y0 = toAxis(0);
                     const y1 = toAxis(value);
-                    children.push(<rect key={item.index} x={band.at(c) + offset - barSize / 2} y={Math.min(y0, y1)} width={Math.max(0.5, barSize)} height={Math.max(0.5, Math.abs(y1 - y0))} fill={item.color} data-hovered={hover === c || undefined} data-dimmed={dimmed} className={classNames?.bar}/>);
+                    children.push(<rect key={item.index} x={band.at(c) + offset - barSize / 2} y={Math.min(y0, y1)} width={Math.max(0.5, barSize)} height={Math.max(0.5, Math.abs(y1 - y0))} fill={item.color} data-hovered={chart.hover === c || undefined} data-dimmed={dimmed} className={classNames?.bar}/>);
                 }
             });
         }
-        bars.push(<g key={category} onMouseEnter={() => setHover(c)} onMouseLeave={() => setHover(null)}>
+        bars.push(<g key={category} onMouseEnter={() => chart.setHover(c)} onMouseLeave={() => chart.setHover(null)}>
         {children}
       </g>);
     });
@@ -184,21 +183,14 @@ export function Bar({ categories, series, orientation = "vertical", stacked = fa
           {category}
         </text>);
     });
-    const legend = showLegend ? (<ChartLegend swatch="square" classNames={classNames?.legend} style={styles?.legend} items={series.map((item, i) => ({ label: item.label, color: item.color ?? palette[i % palette.length] }))} hidden={hidden} onHover={setLegendHover} onToggle={(index) => setHidden((prev) => {
-            const next = new Set(prev);
-            if (next.has(index))
-                next.delete(index);
-            else
-                next.add(index);
-            return next;
-        })}/>) : null;
-    const hovered = hover !== null ? categories[hover] : undefined;
-    const readout = hover === null || hovered === undefined
+    const legend = showLegend ? (<ChartLegend swatch="square" classNames={classNames?.legend} style={styles?.legend} items={series.map((item, i) => ({ label: item.label, color: item.color ?? palette[i % palette.length] }))} hidden={chart.hidden} onHover={chart.setLegendHover} onToggle={chart.toggleHidden}/>) : null;
+    const hovered = chart.hover !== null ? categories[chart.hover] : undefined;
+    const readout = chart.hover === null || hovered === undefined
         ? null
         : [
             <span key="category" className={classNames?.readoutCategory}>{hovered}</span>,
             ...visible.map((item) => {
-                const value = item.values[hover];
+                const value = item.values[chart.hover ?? -1];
                 return (<span key={item.index} className={classNames?.readoutItem}>
             <span className={classNames?.readoutSwatch} style={{ background: item.color }}/>
             <span>{item.label}</span>

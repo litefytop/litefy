@@ -2,6 +2,12 @@
 
 The command-line tool itself. The version number matches `packages/cli/package.json` and the npm package; components, skins and schemes are a separate track (`changelog/ui.md`). Both tracks shared version numbers up to 0.2.1 and are independent since.
 
+## 0.2.2
+
+- The AI skill installs as a whole set again: every file under `packages/cli/skill/` gets its own registry entry — `ai/skill` for `SKILL.md`, `ai/skill/<relative path>` for the rest (`usage.md`, `references/*.md`) — and `init` / `install` copy all of them into `.agents/skills/litefy/`, so the per-family usage references ride along.
+- `repair` checks every file in that set instead of a fixed pair, and restores the whole skill when any one is missing.
+- `add` creates a file's parent directory before writing when its `installAs` carries a subdirectory (`references/...`).
+
 ## 0.2.1
 
 - The CLI body changed alongside the 0.2.1 component release; those changes predate this track and are recorded only in the commit history.

@@ -7,7 +7,7 @@ import { join } from "node:path";
 // 中文正本 (*.zh.mdx) 全查；英文 (*.mdx) 只查白名单内（已登记双语同步）的篇目。
 // utils 文档暂不门禁：其用法节多为多段说明，属存量欠账，随各自改版收敛。
 //
-// 硬约束 2：demo 根容器按 references/demo-format.md 容器节组织——
+// 硬约束 2：demo 根容器按 .agents/skills/ui-docs/references/demo-format.md 容器节组织——
 // 根元素为普通 DOM 元素时 className 必须带居中令牌（items-center / justify-center / mx-auto），
 // 铺满舞台的根（h-full + w-full）与直接返回组件的 demo 豁免。
 //
@@ -81,7 +81,7 @@ for (const dir of readdirSync(demosDir)) {
     if (/(items-center|justify-center|justify-items-center)/u.test(className)) continue;
     if ((!/w-full/u.test(className) || /max-w-/u.test(className)) && /mx-auto/u.test(className)) continue;
     failures.push(
-      `${file}：demo 根容器缺少居中令牌（items-center / justify-center；撑满舞台的 w-full 根 mx-auto 无效）——demo-format.md 容器节`,
+      `${file}：demo 根容器缺少居中令牌（items-center / justify-center；撑满舞台的 w-full 根 mx-auto 无效）——.agents/skills/ui-docs/references/demo-format.md 容器节`,
     );
   }
 }

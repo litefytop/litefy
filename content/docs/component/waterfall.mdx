@@ -3,21 +3,15 @@ title: Waterfall
 description: Floating bars that grow from the previous landing point, totals growing from zero, with connectors marking the running level
 ---
 
-A waterfall accumulating in order: deltas grow from the previous landing point, totals return to the zero axis, and a connector between adjacent bars marks the level.
-
 ## Installation
 
 <Installation name="waterfall" />
 
 ## Usage
 
-Rises and falls use `success` / `destructive`, and the last segment is colored by its change against the first.
-
 <ComponentPreview
   name="waterfall-basic"
 />
-
-> Only delta segments label the signed change above the bar; totals do not. A number too long to fit is dropped entirely, and hovering reads out the current value.
 
 ## API Reference
 

@@ -9,15 +9,11 @@ description: 支持水平和垂直方向的模拟滑块，支持指针拖拽与�
 
 ## 用法
 
-div 模拟滑块，标签、轨道与值同行；`hideValue` 隐藏读数，纵向须显式传 `orientation`。
-
 <ComponentPreview
   name="slider-basic"
 />
 
 ### 变体
-
-`data-variant="cell"` 切单元格形态：厚轨道内嵌标签与值，整行按下即拖。
 
 <ComponentPreview
   name="slider-variant"
@@ -25,15 +21,11 @@ div 模拟滑块，标签、轨道与值同行；`hideValue` 隐藏读数，纵�
 
 ### 垂直方向
 
-`orientation="vertical"` 切纵向：纵向不渲染 `label`、只显示 value，命名用 `aria-label` 配外部图标。
-
 <ComponentPreview
   name="slider-orientation"
 />
 
 ### 禁用
-
-`disabled` 在根元素标记 `aria-disabled`，滑块按钮原生 `disabled`，指针与键盘处理同时阻断。
 
 <ComponentPreview name="slider-disabled" />
 

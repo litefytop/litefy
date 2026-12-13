@@ -5,13 +5,7 @@ description: Print surfaces at real paper sizes — white on black on screen and
 
 ## Usage
 
-Pure paper classes on native elements — `paper-a4` gives an A4 sheet: physical size, constant white on black, screen shadow dropped when printing. Body typography comes from [Typography](/en/docs/utility/typography).
-
 <ComponentPreview name="paper-basic" />
-
-Paper is a closed physical box: switch paper by class, never narrow it with `w-full`; `min-height` grows with content, one element per page, and every page but the last carries `break-after: page`.
-
-Print styles only declare `@page { margin: 0 }` and never `@page size` — Chromium would lock the print dialog's paper and orientation. The Print button shows on fine pointers only.
 
 ## Class Reference
 
@@ -38,8 +32,6 @@ Print styles only declare `@page { margin: 0 }` and never `@page size` — Chrom
 | `paper-tabloid` | Tabloid portrait — 279.4mm × 431.8mm |
 | `paper-tabloid-landscape` | Tabloid landscape — 431.8mm × 279.4mm (the spec's ledger) |
 | `paper` | Paper look and padding only, no size, for custom boxes |
-
-The set is the full CSS named paper list; no suffix means portrait, read like `@page { size: A4 }`. Classes ship with the scheme stylesheet; `paper` merges via `cn`, so two tiers never survive together.
 
 ## Keyboard Interactions
 

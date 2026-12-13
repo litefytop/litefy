@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 发版覆盖检查：上个组件日志提交之后是否还有未入日志的分发面变更。
-// 规则见 .agents/blueprints/distribution/cli.md（「发版覆盖检查」条）。
+// 规则见 .agents/docs/cli-distribution.md（「发版覆盖检查」条）。
 import { execSync } from "node:child_process";
 
 const CHANGELOG = "changelog/ui.md";
@@ -37,5 +37,5 @@ if (missed.length === 0) {
 
 console.log(`check-changelog: 存在未入日志的分发面变更（${missed.length} 个提交）：`);
 for (const line of missed) console.log(`  ${line.slice(41)} (${line.slice(0, 7)})`);
-console.log("写新小节前按 .agents/skills/changelog 技能补齐 changelog/ui.md。");
+console.log("写新小节前按 .agents/skills/write-changelog 技能补齐 changelog/ui.md。");
 process.exit(1);

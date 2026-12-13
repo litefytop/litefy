@@ -9,19 +9,13 @@ description: Masonry layout that balances column heights or falls back to CSS co
 
 ## Usage
 
-By default items are measured and balanced across equal columns; `layout="static"` uses CSS columns instead and skips measuring.
-
 <ComponentPreview name="masonry-basic" />
 
 ### Lazy loading
 
-Scroll loading is data-layer orchestration: a `useLoadMore` sentinel grows `items` at the bottom (see [useLoadMore](/en/docs/utils/use-load-more)).
-
 <ComponentPreview name="masonry-load-more" />
 
 ### Lightbox
-
-Items hand a full-size URL to Image's `fullSrc`, making the whole image clickable into a full-screen viewer; Esc, the backdrop or the top-right button closes.
 
 <ComponentPreview name="masonry-lightbox" />
 

@@ -58,7 +58,7 @@ const JUSTIFIED = new Map([
   [
     "demos/card/button.tsx",
     new Map([
-      ["button", "card-button 类配方正本：演示工具类在原生元素上的原始行为（component-first 教学豁免，ui/schemes/card.md）"],
+      ["button", "card-button 类配方正本：演示工具类在原生元素上的原始行为（component-first 教学豁免，.agents/docs/blueprints/app/ui/schemes/card.md）"],
     ]),
   ],
 ]);

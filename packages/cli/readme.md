@@ -35,7 +35,7 @@
 
 ## AI 技能
 
-`init` 与 `install` 默认把单文件技能装到 `.agents/skills/litefy/SKILL.md`（Qoder、Cursor、Codex、Gemini 等工具自动发现该目录；Claude Code 自行复制到 `.claude/skills/`）。技能正文是给 AI 的稳定规则：先消费已安装清单、文档入口（llms.txt / 每页 .md / design.md）、以及更新指令（用户要求更新时运行 `npx litefy update` 并按输出做迁移检查）。技能文件不含版本号；项目版本以 `litefy.json` 根 `version` 为准，正文有一句话指向。
+`init` 与 `install` 默认把技能装到 `.agents/skills/litefy/`（Qoder、Cursor、Codex、Gemini 等工具自动发现该目录；Claude Code 自行复制到 `.claude/skills/`）：`SKILL.md` 是入口，`usage.md` 收跨组件默认用法，`references/` 按族收逐组件用法（动作、表单、导航、数据、反馈、浮层、图表，外加纯样式类与场景模板）。技能正文是给 AI 的消费规则：先消费已安装清单、文档入口（llms.txt / 每页 .md / design.md）、UI 用法（先读入口与对应族的 references 再生成）、以及更新指令（用户要求更新时运行 `npx litefy update` 并按输出做迁移检查）。技能文件不含版本号；项目版本以 `litefy.json` 根 `version` 为准，正文有一句话指向。不用 CLI 的工程可以换通用安装器：`npx skills add https://github.com/litefytop/litefy/tree/main/packages/cli/skill`，落到同一目录。
 
 ## 可装资源
 

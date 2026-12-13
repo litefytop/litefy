@@ -9,21 +9,13 @@ description: A multi-select control built from Popover + listbox — grouped opt
 
 ## Usage
 
-A Popover + listbox multi-select control driven by `options`, with grouping support.
-
 <ComponentPreview name="multi-select-basic" />
 
 ### Label
 
-`label` renders at the start of the trigger and floats up as small text while the panel is open or a selection exists; `description` / `validate` share the same field mechanism, and any of the three assembles a field.
-
 <ComponentPreview name="multi-select-field" />
 
 ### Disabled
-
-Group-level `disabled` natively disables the trigger and prevents the panel from opening; each option's `disabled` independently sets `aria-disabled`, and click and keyboard toggling are blocked by JavaScript.
-
-The trigger and options use `bg-disabled`, `text-disabled-foreground` and `cursor-not-allowed`.
 
 <ComponentPreview name="multi-select-disabled" />
 

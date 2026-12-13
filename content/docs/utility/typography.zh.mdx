@@ -5,15 +5,11 @@ description: 纯类名、无组件——单元素挂 typo-* 类，或区域挂 t
 
 ## 用法
 
-纯类名、无组件——单元素挂 `typo-*` 类取排版字符，或容器挂 `typography` 类，方案把域内的标题、段落、列表、引文、行内代码与链接统一排版。
-
 <ComponentPreview
   name="typography-basic"
 />
 
 ### 阅读域
-
-容器挂一个类，域内的标题、段落、列表、引文、行内代码与链接全部排版。
 
 <ComponentPreview
   name="typography-area"
@@ -34,9 +30,3 @@ description: 纯类名、无组件——单元素挂 typo-* 类，或区域挂 t
 | `typo-link`          | 导航链接：主色、静置无下划线、hover 下划线、行尾导航箭头     |
 | `typo-inline-link`   | 正文内联链接：同导航档，外加常显下划线，hover 下划线抬一档   |
 | `typo-overline`      | 眉标：小字号、大写、最宽字距；只单挂，不进阅读域             |
-
-单挂类与阅读域观感一致，块间距与行宽由使用方给：`gap-*` 或散文 margin，行宽 `max-w-[40em]`。
-
-字号越大行高越小、字距越紧，各档由方案定，不是全局一个 line-height。
-
-`text-autospace` 初始即 `normal`，中西文间距由浏览器补 1/8 em；不支持的浏览器退化为默认排版。

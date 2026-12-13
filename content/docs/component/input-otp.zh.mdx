@@ -9,15 +9,11 @@ description: 一次性验证码输入框，支持自动跳格、粘贴填充、�
 
 ## 用法
 
-支持自动跳格、退格回退、方向键导航与剪贴板粘贴的验证码输入框。
-
 <ComponentPreview
   name="input-otp-basic"
 />
 
 ### 掩码
-
-将格子渲染为密码输入，适用于 PIN 码场景。
 
 <ComponentPreview
   name="input-otp-mask"
@@ -25,15 +21,9 @@ description: 一次性验证码输入框，支持自动跳格、粘贴填充、�
 
 ### 输满回调
 
-`onComplete` 在值达到 `length` 位的瞬间回调一次并携带完整值，无需确认按钮。校验失败时清空值，下次补满会再次触发。
-
 <ComponentPreview name="input-otp-complete" />
 
 ### 禁用
-
-`disabled` 原生禁用全部格子，根元素标记 `aria-disabled`，输入、粘贴、焦点移动与指针处理停止。
-
-格子使用 `bg-disabled`、`text-disabled-foreground` 与 `cursor-not-allowed`。
 
 <ComponentPreview name="input-otp-disabled" />
 

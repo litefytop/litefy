@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import { useChartInteraction } from "../utils/chart-scaffold";
 import { useChartPalette } from "../utils/use-chart-palette";
 import { polar, polygonPoints, radarPolygon, radarRings, radarSpokes } from "../utils/chart-kit";
 import { ChartLegend, type ChartLegendClassNames } from "./chart-legend";
@@ -40,13 +41,12 @@ export interface RadarProps extends Omit<React.ComponentProps<"div">, "className
 export function Radar({ axes, series, max, levels = 4, showLegend = true, ariaLabel, className, classNames, styles, ...props }: RadarProps) {
     const rootRef = React.useRef<HTMLDivElement>(null);
     const palette = useChartPalette({ count: Math.max(1, series.length), defaultMode: "anchored", probeParentRef: rootRef });
-    const [hover, setHover] = React.useState<number | null>(null);
-    const [hidden, setHidden] = React.useState<ReadonlySet<number>>(() => new Set());
+    const chart = useChartInteraction();
     const count = Math.max(3, axes.length);
     const radius = 80;
     const colorOf = (index: number) => series[index].color ?? palette[index % palette.length];
     const ceiling = max ??
-        Math.max(1, ...series.flatMap((s, i) => (hidden.has(i) ? [] : s.values.slice(0, count))));
+        Math.max(1, ...series.flatMap((s, i) => (chart.hidden.has(i) ? [] : s.values.slice(0, count))));
     const rings = radarRings(count, radius, levels);
     const spokes = radarSpokes(count, radius);
     const labelAt = (i: number): {
@@ -64,18 +64,9 @@ export function Radar({ axes, series, max, levels = 4, showLegend = true, ariaLa
         const baseline = sin > 0.35 ? "hanging" : sin < -0.35 ? "auto" : "middle";
         return { ...p, anchor, baseline };
     };
-    const toggle = (index: number) => {
-        setHidden((prev) => {
-            const next = new Set(prev);
-            if (next.has(index))
-                next.delete(index);
-            else
-                next.add(index);
-            return next;
-        });
-    };
+    const toggle = chart.toggleHidden;
     return (<div ref={rootRef} className={[classNames?.root, className].filter(Boolean).join(" ") || undefined} style={styles?.root} {...props}>
-      {showLegend && (<ChartLegend classNames={classNames?.legend} style={styles?.legend} items={series.map((item, i) => ({ label: item.label, color: colorOf(i) }))} hidden={hidden} onHover={setHover} onToggle={toggle}/>)}
+      {showLegend && (<ChartLegend classNames={classNames?.legend} style={styles?.legend} items={series.map((item, i) => ({ label: item.label, color: colorOf(i) }))} hidden={chart.hidden} onHover={chart.setHover} onToggle={toggle}/>)}
       <svg viewBox="0 0 240 220" className={classNames?.svg} role={ariaLabel ? "img" : "presentation"} aria-label={ariaLabel} style={styles?.svg}>
         <g transform="translate(120 110)">
           <g className={classNames?.grid} style={styles?.grid}>
@@ -88,7 +79,7 @@ export function Radar({ axes, series, max, levels = 4, showLegend = true, ariaLa
                 {axis}
               </text>);
         })}
-          {series.map((item, i) => hidden.has(i) ? null : (<polygon key={item.label} points={polygonPoints(radarPolygon(item.values.slice(0, count), ceiling, radius))} stroke={colorOf(i)} fill={colorOf(i)} data-dimmed={hover !== null && hover !== i || undefined} data-hovered={hover === i || undefined} className={classNames?.polygon} style={styles?.polygon} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}/>))}
+          {series.map((item, i) => chart.hidden.has(i) ? null : (<polygon key={item.label} points={polygonPoints(radarPolygon(item.values.slice(0, count), ceiling, radius))} stroke={colorOf(i)} fill={colorOf(i)} data-dimmed={chart.hover !== null && chart.hover !== i || undefined} data-hovered={chart.hover === i || undefined} className={classNames?.polygon} style={styles?.polygon} onMouseEnter={() => chart.setHover(i)} onMouseLeave={() => chart.setHover(null)}/>))}
         </g>
       </svg>
     </div>);

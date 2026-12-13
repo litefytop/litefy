@@ -9,37 +9,25 @@ description: Lightweight native details + summary disclosure, one of two with Co
 
 ## Usage
 
-Native `<details>` disclosure; opening and exclusivity belong to the browser; use [Collapse](/en/docs/component/collapse) when you need control.
-
 <ComponentPreview name="disclosure-basic" />
 
 ### Variants
-
-`variant` switches the look: `bordered` (default) frames the card with a divider above the body, `borderless` is a plain text trigger row.
 
 <ComponentPreview name="disclosure-borderless" />
 
 ### Direction
 
-`direction="up"` expands the content above the trigger, which stays at the bottom.
-
 <ComponentPreview name="disclosure-direction" />
 
 ### Disabled
-
-`disabled` cancels trigger activation and keeps current state; content stays interactive.
 
 <ComponentPreview name="disclosure-disabled" />
 
 ### Disclosure group
 
-`DisclosureGroup` renders a group from `items`, each independent by default.
-
 <ComponentPreview name="disclosure-group" />
 
 ### Accordion group
-
-Group-level `accordion` turns on exclusivity: every item shares the same native `name`, opening one closes the rest, and all may close. Requires Chrome 126+, Safari 17.2+, Firefox 130+; older browsers fall back to independent panels.
 
 <ComponentPreview name="disclosure-group-accordion" />
 

@@ -9,21 +9,7 @@ description: A multi-value combobox that filters candidates by typing and collec
 
 ## Usage
 
-Type to narrow the candidates, then click or press Enter to move a value into the Selected list at the bottom; remove one value on its row, or clear all from the list header.
-
 <ComponentPreview name="multi-combobox-basic" />
-
-### Candidate source
-
-`options` gives static candidates matched locally by substring. When candidates live on the server, pass `fetcher({ keyword, page, size })` for remote search (300ms debounce, loads the next page at the end of the list); values are still plain strings.
-
-### Free values
-
-Pressing Enter with no highlighted candidate adds the typed text as an exact value—so a full name the dictionary does not contain can still be filtered.
-
-### Keyboard
-
-↑ / ↓ move the highlight, Enter selects it, and Backspace on an empty input removes the last selected value.
 
 ## API Reference
 

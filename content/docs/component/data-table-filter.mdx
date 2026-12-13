@@ -9,13 +9,7 @@ description: Column header filter panel — confirm-style draft panel with multi
 
 ## Usage
 
-Mount it on [DataTable](/en/docs/component/data-table)'s `filter` slot; a column shows the funnel only with `filterable: true`.
-
 <ComponentPreview name="data-table-filter" />
-
-The panel owns the draft: opening shows the applied rules, `Reset` clears only the draft, `Apply` writes back through `onFiltersChange`.
-
-Pass `DataTableFilterFull` to `filter`: `<DataTable data={rows} columns={columns} filter={DataTableFilterFull} />`.
 
 | Column type | Value area | Rule |
 | --- | --- | --- |
@@ -24,17 +18,9 @@ Pass `DataTableFilterFull` to `filter`: `<DataTable data={rows} columns={columns
 | Number | Condition rows (operator + number) | `gt` / `gte` / `lt` / `lte`; greater than + less than is a range |
 | Date | Range picker + presets | Both ends `between`, one end `after` / `before` |
 
-Numeric columns stop offering "Add condition" after four rows; operators default to math symbols and `greaterThanText` and friends can override.
-
 ## Injecting sub-features
 
-`DataTableFilter` is the core panel (enum checkboxes + numeric rows); date and text search are optional slots, both wired in `DataTableFilterFull`.
-
 <ComponentPreview name="data-table-filter-lite" />
-
-To pick sub-features, call `createDataTableFilter({ date: DataTableFilterDateSlot })` once at module level.
-
-> A column type without its slot falls back to enum checkboxes; slot components are `import type` only.
 
 ## API Reference
 

@@ -1,5 +1,5 @@
 // 文字色配对门禁：`<角色>-foreground` 文字色必须落在同角色的背景色上（同串或近处表面容器）
-// 规则正本：.agents/blueprints/ui/schemes/elevation.md「选色与配对律」第 8 条
+// 规则正本：.agents/docs/blueprints/app/ui/schemes/elevation.md「选色与配对律」第 8 条
 // 不核三档：画布墨 `foreground` 与 `-independent` 单用语义墨不是配对前景；
 // `disabled-foreground` 是语义弱化色，允许单独压任何面；
 // `fill-` / `stroke-` 属图形填充（图表按色板填色，角色配对不成立），需要时另立门禁。

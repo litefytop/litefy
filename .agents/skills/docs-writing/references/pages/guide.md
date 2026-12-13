@@ -1,9 +1,9 @@
 # 指南页正文规范（content/docs/ 根目录六篇）
 
-- 本规范只负责指示性正文：介绍、安装、骨架、皮肤、AI 接入、动画与系统设置；总览归 `site/pages/overview.md`（主体是示例墙，不是文档），组件与 utils API 的骨架与外观分别归 `ui/components/`、`ui/skins/`、`ui/utils/` 蓝图。
-- 导航外壳（侧栏面板、顶栏、页脚工具区、目录）归 `site/shell/navigation.md`；外观与动效面板归 `site/shell/appearance-panel.md`；应用内动效偏好归 `ui/utils/use-motion-preference.md`；顶部横幅归 `site/shell/motion-preference-notice.md`。本规范只维护篇目与正文。
+- 本规范只负责指示性正文：介绍、安装、骨架、皮肤、AI 接入、动画与系统设置；总览归 `.agents/docs/blueprints/content/docs/overview.md`（主体是示例墙，不是文档），组件与 utils API 的骨架与外观分别归 `.agents/docs/blueprints/app/ui/components/`、`.agents/docs/blueprints/app/ui/skins/`、`.agents/docs/blueprints/app/ui/utils/` 蓝图。
+- 导航外壳（侧栏面板、顶栏、页脚工具区、目录）归 `.agents/docs/blueprints/app/components/docs-shell.md`；外观与动效面板归 `.agents/docs/blueprints/app/components/appearance-panel.md`；应用内动效偏好归 `.agents/docs/blueprints/app/ui/utils/use-motion-preference.md`；顶部横幅归 `.agents/docs/blueprints/app/components/motion-preference-notice.md`。本规范只维护篇目与正文。
 - 侧栏由界面域渲染，本域只提供它消费的导航数据；一级、二级只表示显示层级，领域不随侧栏层级变化。
-- 指南页不使用组件 demo；正文里必要的文档站业务交互（icon 网格、实时偏好状态）放 `app/components/`，按 `site/widgets/` 蓝图维护。
+- 指南页不使用组件 demo；正文里必要的文档站业务交互（icon 网格、实时偏好状态）放 `app/components/`，按 `.agents/docs/blueprints/app/components/` 蓝图维护。
 - 文风律（用户定 2026-12-11，shadcn 同款）：代码块为主、文字辅助——每条命令、每个文件只配一句话，不做解释、不复述代码、不写收尾总结、不做括号解释；组件文档禁 codeblock、一律 demo 展示，安装、骨架、皮肤等非组件指南页以代码块为主。规范正本见技能 `SKILL.md` 第 7 条。
 - 正文与文档站交互组件按 delivery 的 guide 参考维护；引用的 UI 库能力按对应源码蓝图交付。
 - 中文为正本；日常修改完成局部验证；英文同步与完整构建属于发版流程。
@@ -13,7 +13,7 @@
 
 - 文档导航正本为各目录 `_meta.ts`；指南页由本规范维护，组件与 utils 各按自己的领域蓝图维护。
 - 内容篇目分四目录：`component/` 组件（可安装件）、`utils/` 工具函数、`utility/` 样式类——kbd、typo-* 等纯样式件（无组件封装、无导出、无安装，随皮肤样式层自带）归样式类，文档只写用法；`templates/` 模板（常见场景的成品组合）归同目录 `templates.md`。
-- 侧栏里的界面入口（非正文页，如颜色工具）由壳层追加，见 `site/shell/navigation.md`；入口指向的页面本身归 `site/pages/`，本域只写指向它的正文句子。
+- 侧栏里的界面入口（非正文页，如颜色工具）由壳层追加，见 `.agents/docs/blueprints/app/components/docs-shell.md`；入口指向的页面本身归 `.agents/docs/blueprints/app/routes/`，本域只写指向它的正文句子。
 
 ## 1. 介绍（index → content/docs/index.zh.mdx）
 
@@ -34,7 +34,7 @@ shadcn CLI 文档同款结构，每条命令一节 = 一句话说明 + Tabs 四�
 
 交互元素（文档站业务组件，放 app/components/，直接实现）：
 
-- 适配器验证演示件（IconAdapterPlayground，蓝图见 site/widgets/icon-adapter-playground.md）：lucide / tabler 双适配器注入切换，验证换库后真实组件槽位照常工作
+- 适配器验证演示件（IconAdapterPlayground，蓝图见 .agents/docs/blueprints/app/components/icon-adapter-playground.md）：lucide / tabler 双适配器注入切换，验证换库后真实组件槽位照常工作
 
 文案声明（一段话内嵌正文）：icons.tsx 是图标适配器，装组件自动带入（默认 lucide 字形、零 npm 依赖）；换图标库 = `litefy init` 交互选定官方适配器（写入 litefy.json 的 iconLibrary，落盘仍叫 icons.tsx，npm 包自动装），或手写同名导出的适配文件接任意库；导出名契约以 components/icons.tsx 为准。
 

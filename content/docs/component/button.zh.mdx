@@ -9,21 +9,15 @@ description: 网格布局的按钮组件，icon 与 children 各占一格
 
 ## 用法
 
-基础按钮，`variant` 默认 `primary`。
-
 <ComponentPreview
   name="button-basic"
 />
 
 ### 紧凑档
 
-`size="compact"` 走 28px 档，与 `h-7` 紧凑按钮齐高，供表格工具栏等密集布局。
-
 <ComponentPreview name="button-compact" />
 
 ### 状态
-
-配置 `status` 即转为网格：已传 `icon` 则两格恒在、原位换标；未传 `icon` 时 `active` 会在文字前显示状态图标。
 
 <ComponentPreview
   name="button-status"
@@ -31,15 +25,9 @@ description: 网格布局的按钮组件，icon 与 children 各占一格
 
 ## 变体
 
-从左到右依次是默认（primary）、outlined、text 与 destructive。
-
 <ComponentPreview name="button-variants" />
 
-primary 给有优先级的动作，destructive 只标高风险，outline 用于 topbar、sidebar 等独立位置，text 与文字同行（行内操作、分页导航）；跨组件默认用法见技能内 usage.md（[原文直链](https://litefy.top/r/packages/cli/skill/usage.md)）。
-
 ## 禁用
-
-原生 `disabled` 或 `aria-disabled` 切换独立禁用类串（`bg-disabled`、`shadow-frame-disabled` 等）；text 变体保留透明背景。
 
 <ComponentPreview name="button-disabled" />
 

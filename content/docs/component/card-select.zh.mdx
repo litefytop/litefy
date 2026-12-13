@@ -9,33 +9,23 @@ description: 卡片选择组件，标题与描述的选项卡片，单选与多�
 
 ## 用法
 
-可选中卡片，标题与描述由 `CardSelect` 渲染，支持受控/非受控。
-
 <ComponentPreview name="card-select-basic" />
 
 ### 单选组
-
-`CardSelectGroup` 渲染单选卡片组，原生 radio 语义；选项共享 `name` 以启用方向键导航。
 
 <ComponentPreview name="card-select-group" />
 
 ### 多选组
 
-`mode="multiple"` 切换为多选，checkbox 语义，值为 `string[]`。
-
 <ComponentPreview name="card-select-multiple" />
 
 ### 隐藏指示器
-
-`indicator={false}` 隐藏指示器，选中态只由卡面高亮表达。
 
 <ComponentPreview
   name="card-select-indicator"
 />
 
 ### 禁用
-
-组级与每个选项的 `disabled` 独立配置，按"任一为真"禁用卡片；input 原生禁用。
 
 <ComponentPreview name="card-select-disabled" />
 

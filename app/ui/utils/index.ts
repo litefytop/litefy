@@ -5,6 +5,7 @@ export * from "./filter-query";
 export * from "./extract-image-files";
 export * from "./chart-codes";
 export * from "./chart-kit";
+export * from "./chart-scaffold";
 export * from "./chart-paint";
 export * from "./tailwind-palette";
 export * from "./use-pagination";

@@ -54,6 +54,9 @@ export async function addSingle(
   for (const url of entryFileUrls(entry)) {
     const fileName = entry.installAs ?? getFileNameFromUrl(url);
     const outFile = path.join(targetDir, fileName);
+    // `installAs` may carry a subdirectory (skill references live under
+    // `references/`), so the file's own parent has to exist before writing.
+    await fs.ensureDir(path.dirname(outFile));
     const exists = await fs.pathExists(outFile);
 
     if (exists && !options.overwrite) {

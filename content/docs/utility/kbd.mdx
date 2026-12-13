@@ -5,19 +5,13 @@ description: Inline key caps for keyboard key names — a pure class on a native
 
 ## Usage
 
-Inline key-cap markup for key names, common in shortcut hints; pure styling — put the `kbd` class on a native `kbd` element and the semantics stay with the element, no interaction is hijacked.
-
 <ComponentPreview name="kbd-basic" />
-
-Classes ship with the scheme stylesheet, no install needed; caps sit inline and work in shortcut hints, tables and prompts.
 
 ## Class Reference
 
 | Class | What it sets |
 | --- | --- |
 | `kbd` | Key-cap form: inline, `--spacing` sizing (h-5 min-w-5), border-frame stroke, fixed small radius, mono small type, subtle shadow |
-
-Colors are yours: resting `bg-muted text-muted-foreground`, disabled via the `disabled` / `disabled-foreground` pair; hint caps hide on coarse pointers and below 40rem (`pointer-coarse:hidden max-sm:hidden`), and Command / Dialog / Password reference the same class.
 
 ## Keyboard Interactions
 

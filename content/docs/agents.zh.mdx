@@ -42,6 +42,7 @@ import { Button, Input, Card } from "@/ui/litefy/skins";
 | `design.md` | `https://litefy.top/r/app/ui/schemes/<方案名>/design.md` | 颜色、排版、间距与交互状态 | 皮肤项目 |
 | `SKILL.md` | [原文直链](https://litefy.top/r/packages/cli/skill/SKILL.md) | 消费规则、文档入口与更新指令 | 随 CLI 装进工程 |
 | `usage.md` | [原文直链](https://litefy.top/r/packages/cli/skill/usage.md) | 跨组件默认用法全文 | 随 CLI 装进工程 |
+| `references/*.md` | [原文直链](https://litefy.top/r/packages/cli/skill/references/forms.md) | 逐组件用法，按族分文件（动作、表单、导航、数据、反馈、浮层、图表）、纯样式类与场景模板 | 随 CLI 装进工程 |
 
 `<方案名>` 取所用皮肤（minimal / neo-brutalist / neon-gradient / flat-minimal）；技能文件不含版本号，版本查工程 `litefy.json` 根 `version`。
 
@@ -50,11 +51,11 @@ import { Button, Input, Card } from "@/ui/litefy/skins";
 - **headless 项目**：只读结构文档，忽略 design.md。
 - **皮肤项目**：结构文档 + 所选皮肤的 design.md，视觉 token 以 design.md 为准。
 - **组件选择**：复合成品与低层零件二选一，只用语义 token，不写死颜色值。
-- **默认用法**：开发者未指定时按 `usage.md` 生成；开发者明确指定时以开发者为准。
+- **默认用法**：开发者未指定时按 `usage.md` 与对应族的 `references/` 文件生成；开发者明确指定时以开发者为准。
 
 ## 更新感知
 
-`init` 与 `install` 把技能两文件装到工程 `.agents/skills/litefy/`，Qoder、Cursor、Codex、Gemini 等自动发现；Claude Code 需复制到 `.claude/skills/`。
+`init` 与 `install` 把整套技能文件装到工程 `.agents/skills/litefy/`，Qoder、Cursor、Codex、Gemini 等自动发现；Claude Code 需复制到 `.claude/skills/`。装了 npm CLI 的工程也可以改用通用安装器：`npx skills add https://github.com/litefytop/litefy/tree/main/packages/cli/skill` 落到同一目录，两种装法任选其一。
 
 用户说「帮我更新 Litefy」时，闭环在同一会话内完成：
 

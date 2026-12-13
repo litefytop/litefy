@@ -9,17 +9,11 @@ description: 由树形数据驱动的多级级联选择器，由面包屑样式�
 
 ## 用法
 
-传树形数据给 `tree`，点层级开面板、点叶子完成选择；空态文案由 `label` 承担，不提供 placeholder。
-
 <ComponentPreview
   name="cascader-basic"
 />
 
-> `label` 停在字段框上边线豁口，空值时即唯一文案；`description` / `validate` 任一存在即组装字段。
-
 ### 禁用
-
-`disabled` 原生禁用所有面包屑触发器，根元素标记 `aria-disabled`，选择、展开与键盘处理停止。
 
 <ComponentPreview
   name="cascader-disabled"

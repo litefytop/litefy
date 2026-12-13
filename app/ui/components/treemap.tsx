@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import { useChartInteraction, chartDimmed } from "../utils/chart-scaffold";
 import { estimateTextWidth } from "../utils/chart-kit";
 import { useChartPalette } from "../utils/use-chart-palette";
 
@@ -123,7 +124,7 @@ function truncate(text: string, maxWidth: number): string {
 export function Treemap({ data, height = 320, valueFormatter, ariaLabel, className, classNames, styles, ...props }: TreemapProps) {
     const rootRef = React.useRef<HTMLDivElement>(null);
     const palette = useChartPalette({ count: Math.min(8, Math.max(2, data.length + 1)), mode: "mono", probeParentRef: rootRef });
-    const [hover, setHover] = React.useState<number | null>(null);
+    const chart = useChartInteraction();
     const format = valueFormatter ?? ((value: number) => value.toLocaleString());
     const rank = data
         .map((item, index) => ({ ...item, index }))
@@ -142,9 +143,9 @@ export function Treemap({ data, height = 320, valueFormatter, ariaLabel, classNa
         const h = Math.max(0, tile.h - TILE_GAP * 2);
         const showLabel = w >= 72 && h >= 30;
         const showValue = w >= 72 && h >= 52;
-        const dimmed = (hover !== null && hover !== item.index) || undefined;
-        return (<g key={item.label} onMouseEnter={() => setHover(item.index)} onMouseLeave={() => setHover(null)}>
-          <rect x={x} y={y} width={w} height={h} fill={shades[order % Math.max(1, shades.length)]} data-hovered={hover === item.index || undefined} data-dimmed={dimmed} className={classNames?.tile}/>
+        const dimmed = chartDimmed(chart.hover, null, item.index, item.index) || undefined;
+        return (<g key={item.label} onMouseEnter={() => chart.setHover(item.index)} onMouseLeave={() => chart.setHover(null)}>
+          <rect x={x} y={y} width={w} height={h} fill={shades[order % Math.max(1, shades.length)]} data-hovered={chart.hover === item.index || undefined} data-dimmed={dimmed} className={classNames?.tile}/>
           {showLabel ? (<text x={x + LABEL_INSET} y={y + LABEL_INSET + 10} className={classNames?.label} style={styles?.label}>
               {truncate(item.label, w - LABEL_INSET * 2)}
             </text>) : null}
@@ -153,7 +154,7 @@ export function Treemap({ data, height = 320, valueFormatter, ariaLabel, classNa
             </text>) : null}
         </g>);
     });
-    const hovered = hover !== null ? rank.find((item) => item.index === hover) : undefined;
+    const hovered = chart.hover !== null ? rank.find((item) => item.index === chart.hover) : undefined;
     const readout = hovered && total > 0
         ? `${hovered.label} ${format(hovered.value)} · ${((hovered.value / total) * 100).toFixed(1)}%`
         : "";

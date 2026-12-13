@@ -5,13 +5,9 @@ description: Pure styling classes for card surfaces — card frames a native ele
 
 ## Usage
 
-Pure styling classes written on native elements — `card` gives the frame (radius, hairline stroke, block shadow), the `bg-card text-card-foreground` color pair is yours to compose, and a static card takes no interaction.
-
 <ComponentPreview name="card-basic" />
 
 ### Clickable card
-
-The whole card is a button or link — stack `card-button` for interaction states: hover lift, active press, built-in focus ring; `data-variant="text"` drops background, border and shadow, adding a stroke on hover.
 
 <ComponentPreview name="card-button" />
 
@@ -22,16 +18,12 @@ The whole card is a button or link — stack `card-button` for interaction state
 | `card` | Card frame: block full width, `--radius-lg` radius, hairline stroke, block shadow |
 | `card-button` | Clickable state: hover lift with deeper shadow, `focus-visible` ring, pressed flat; `data-variant="text"` drops the fill and adds a hover stroke |
 
-Colors and layout are yours (merged via `cn`, overrides still apply); content size recipes:
-
 | Size | Outer width | Inner layout |
 | --- | --- | --- |
 | `sm` | `max-w-80` | `flex flex-col gap-3 p-3` |
 | `md` (default) | `max-w-96` | `flex flex-col gap-4 p-6` |
 | `lg` | `max-w-112` | `flex flex-col gap-5 p-6` |
 | `xl` | `max-w-128` | `flex flex-col gap-6 p-8` |
-
-Clickable cards follow the inner padding ladder (p-3 / p-6 / p-8); classes ship with the scheme stylesheet; [CardSelect](/en/docs/component/card-select) and [PreviewCard](/en/docs/component/preview-card) reuse `card`.
 
 ## Keyboard Interactions
 

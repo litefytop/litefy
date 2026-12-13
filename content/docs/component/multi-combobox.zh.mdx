@@ -9,13 +9,7 @@ description: 输入检索候选、选中落到列表的多值组合框——输�
 
 ## 用法
 
-输入关键字筛候选，点选或回车把值收进底部「已选」列表；行尾删单值，表头 Clear 清全部。
-
 <ComponentPreview name="multi-combobox-basic" />
-
-> 候选：`options` 静态候选做本地包含匹配；服务端传 `fetcher({ keyword, page, size })`，防抖 300ms、滚动翻页，值仍以字符串落库。
-
-> 自由值：输入未命中候选时回车，原文直接成为已选值。键盘 ↑ / ↓ 移高亮，Enter 选高亮，输入为空时 Backspace 删末尾。
 
 ## API 参考
 

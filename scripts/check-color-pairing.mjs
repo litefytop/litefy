@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 配色套用门禁（蓝图 ui/schemes/elevation.md「选色与配对律」、ui/schemes/base.md 职责 3）
+// 配色套用门禁（蓝图 .agents/docs/blueprints/app/ui/schemes/elevation.md「选色与配对律」、.agents/docs/blueprints/app/ui/schemes/base.md 职责 3）
 // 规则 1 撞色：同一 class 串、同一状态下 bg-<role> 与 text-<role> 同角色 → 报错（tree 激活态事故）
 // 规则 2 配对：同一状态下写了背景色与文字色时，文字色必须是该背景的配对前景，
 //         或允许的豁免（继承 / current / transparent / 独立语义前景）→ 否则报错
@@ -141,7 +141,7 @@ for (const file of walk(APP)) {
           continue;
         }
         const expect = PARTNER.get(bg.role);
-        // 独立语义前景是机制别名，按实际背景映射过 AA（contrast.md 第 4 条），不占成套律
+        // 独立语义前景是机制别名，按实际背景映射过 AA（site-shell 技能 references/contrast.md 第 4 条），不占成套律
         if (text.role.endsWith("-independent")) continue;
         if (!expect.includes(text.role)) {
           problems.push(`${rel}:${line} 错配：bg-${bg.role} 应配 text-${expect.join(" / ")}，实为 text-${text.role} [${bg.state || "base"}]`);

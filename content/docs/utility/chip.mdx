@@ -5,19 +5,13 @@ description: An inline label for status, categories and counts — a pure stylin
 
 ## Usage
 
-An inline label shell for short labels such as status, category and count; a pure styling class — write the `chip` class on any inline element for the label form, and colors come paired from the consumer's class string.
-
 <ComponentPreview name="chip-basic" />
-
-The class ships with every scheme's style layer, no installation needed; the demo shows one per tier, the default is surface (`bg-background text-foreground`), the seven recipes are below — switching tiers swaps only the color pair, never the shape.
 
 ## Class Reference
 
 | Class | Answers |
 | --- | --- |
 | `chip` | Label body: inline alignment, `min-h-5` height, `rounded-sm` radius, border-control outline, `px-2` padding with `gap-1`, `text-xs` / `leading-4` setting, no wrapping, no underline |
-
-Colors come from the consumer; the seven tiers:
 
 | Tier | Class string |
 | --- | --- |
@@ -28,8 +22,6 @@ Colors come from the consumer; the seven tiers:
 | warning | `bg-warning text-warning-foreground` |
 | destructive | `bg-destructive text-destructive-foreground` |
 | info | `bg-info text-info-foreground` |
-
-Overflow truncation and size limits belong to the slot, not the class (`max-w-40 shrink-0 overflow-hidden text-ellipsis`); a clickable label never inflates into a button — compose it as a text button wrapping a chip, see [Button](/en/docs/component/button).
 
 ## Keyboard Interactions
 

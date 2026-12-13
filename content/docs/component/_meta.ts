@@ -228,6 +228,13 @@ export default {
       zh: "下拉菜单",
     },
   },
+  "dropdown-select": {
+    name: "Dropdown Select",
+    displayName: {
+      en: "Dropdown Select",
+      zh: "下拉选择",
+    },
+  },
   "dual-axes": {
     name: "DualAxes",
     displayName: {

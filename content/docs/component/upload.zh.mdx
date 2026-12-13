@@ -9,23 +9,15 @@ description: 拖拽上传区域组件，支持本地校验、拖拽上传，并�
 
 ## 用法
 
-只做选择与本地校验，不发起网络请求。
-
 <ComponentPreview
   name="upload-basic"
 />
 
-> `multiple` 默认 `false`，总量 1：合法文件替换旧文件（旧 uid 经 `onFileRemove` 给出），一次拖入多个只留第一个。
-
 ### 多选
-
-`multiple` 收下全部文件，`maxCount` 限累计条目。
 
 <ComponentPreview name="upload-multiple" />
 
 ### 禁用
-
-`disabled` 原生禁用 input，投放区 `aria-disabled` 并移出 Tab 序，点击、键盘、拖拽与文件选择全部阻断。
 
 <ComponentPreview name="upload-disabled" />
 

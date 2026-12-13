@@ -12,6 +12,6 @@
   - marketing：pricing 三档定价页（同构卡面，强调靠 Popular 徽标 + primary CTA）
   - auth：login 登录页
 - 已删除的模板：confirm-delete、settings-dialog（弹窗交互态归 Dialog 组件 demo，不设页面模板）、app-admin（场景过窄且原分类错挂）；data-table 表格页模板已删（用户定 2026-12-01）——表格列表场景当前由筛选方案实验（`component/filter-lab`）承载，数据表格重建后再回组件 demo。
-- 详情页不做 mdx：`/docs/templates/<slug>` 由 docs 路由特判渲染全宽模板框（蓝图见 `site/widgets/templates-detail.md`），双语由 `lang` 路由自答。
+- 详情页不做 mdx：`/docs/templates/<slug>` 由 docs 路由特判渲染全宽模板框（蓝图见 `.agents/docs/blueprints/app/components/templates-detail.md`），双语由 `lang` 路由自答。
 - llms：画廊页随 page-trees 自动进 `llms.txt`；详情页不进 llms 集合（site 特判视图），AI 源码面后续另补。
 - check-doc-format 不扫本目录，格式由本规范约束。

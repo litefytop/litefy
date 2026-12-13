@@ -5,19 +5,13 @@ description: 状态、分类与计数的行内标签——纯样式类，写在�
 
 ## 用法
 
-行内标签壳，常用于状态、分类与计数这类短标签；纯样式类——在任何行内元素上写 `chip` 类即得标签形态，配色由消费方类串配对给出。
-
 <ComponentPreview name="chip-basic" />
-
-类随方案样式层自带，无需安装；demo 逐档一枚，默认 surface（`bg-background text-foreground`），七档配方见下表——换色只换配对串、不动形体。
 
 ## 类名参考
 
 | 类名 | 答什么 |
 | --- | --- |
 | `chip` | 标签形体：行内贴排、`min-h-5` 定高、`rounded-sm` 圆角、border-control 边宽、`px-2` 内边距与 `gap-1`、`text-xs` / `leading-4` 排版、不换行、不带下划线 |
-
-配色由消费方给，七档配方：
 
 | 档 | 类串 |
 | --- | --- |
@@ -28,8 +22,6 @@ description: 状态、分类与计数的行内标签——纯样式类，写在�
 | warning | `bg-warning text-warning-foreground` |
 | destructive | `bg-destructive text-destructive-foreground` |
 | info | `bg-info text-info-foreground` |
-
-溢出截断与尺寸约束归槽位，不在类里写死（`max-w-40 shrink-0 overflow-hidden text-ellipsis`）；可点标签不抬高成按钮，走「text 按钮套 chip」组合，见 [Button](/zh/docs/component/button)。
 
 ## 键盘交互
 

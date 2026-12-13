@@ -9,13 +9,9 @@ description: Button trigger plus a single calendar panel — one click picks a d
 
 ## Usage
 
-A button trigger plus one calendar panel, using native `Date` values — no date library. No value means no placeholder: `label` sits on the value line as the only copy.
-
 <ComponentPreview name="date-picker-basic" />
 
 ### Range selection
-
-`mode="range"` switches to range selection on the same calendar:
 
 | Stage | Behavior |
 | --- | --- |
@@ -23,23 +19,13 @@ A button trigger plus one calendar panel, using native `Date` values — no date
 | Awaiting end | Hovering an available date previews the band from start to hover; leaving the grid clears it |
 | Done | A second click at or after the start commits and closes; an earlier date becomes the new start. Start may equal end |
 
-Reopening with a start but no end resumes from the end pick. `Esc` closes but keeps the start, so the next open continues awaiting the end.
-
-Selected range and hover preview share the Calendar active look; the `start`, `end` and `between` roles survive only in `data-range`.
-
 <ComponentPreview name="date-picker-range" />
 
 ### Presets
 
-`presets` puts a vertical list beside the calendar; clicking one commits and closes. The row matching the current value is bold with a check, and date math is yours.
-
-Desktop two-column drops to 33px; below 40rem it becomes one column with presets folded into a chip bar above, back to the 44px touch tier. On open the first preset takes focus.
-
 <ComponentPreview name="date-picker-presets" />
 
 ### Disabled
-
-`disabled` natively disables the trigger, clear button and calendar controls, blocking open, clear, selection and keyboard navigation.
 
 <ComponentPreview name="date-picker-disabled" />
 
@@ -70,12 +56,6 @@ Controlled or uncontrolled; the visible month and panel state are internal.
 | `className` | `string` | Field root class merged with `classNames.root` |
 | `classNames` | `{ root?; trigger?; icon?; text?; label?; suffix?; trailing?; trailingClose?; presets?; presetList?; preset?; popover?; panel?; invalid?; calendar?: CalendarClassNames }` | `root` field root, `trigger` trigger, `text` display text, `icon` calendar icon box, `label` floating label, `suffix` / `trailing` / `trailingClose` the row end, extra node and built-in close, `presets` / `presetList` / `preset` the presets container, list and rows (vertical column on desktop, chip bar when narrow), `popover` the floating layer, `panel` the calendar panel, `invalid` the range warning; the layer takes the panel width, capped at viewport minus 1rem |
 | `styles` | `{ root?; trigger?; icon?; text?; trailing?; presets?; presetList?; preset?; popover?; panel?; invalid? }` — all `React.CSSProperties` | Inline styles per slot; no `trailingClose` or `calendar` style slots |
-
-## Relationship to Calendar
-
-Reuses `Calendar`'s grid, arrow-key focus movement and month / year views; `range` / `weekdayLabels` / `monthLabels` / `onHoverDateChange` apply in range mode.
-
-The layer renders with `popover="manual"` in the top layer, so an `overflow-hidden` table header cannot clip it; the panel is fixed size (7 columns, 6 rows in day view) and does not reposition on view change.
 
 ## Keyboard Interactions
 

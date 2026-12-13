@@ -9,33 +9,21 @@ description: Grid-layout button where icon and children each take one cell
 
 ## Usage
 
-The basic button; `variant` defaults to `primary`.
-
 <ComponentPreview name="button-basic" />
 
 ### Compact
-
-`size="compact"` is the 28px tier, level with `h-7` compact buttons, for dense rows such as table toolbars.
 
 <ComponentPreview name="button-compact" />
 
 ### Status
 
-Setting `status` switches to a grid: with an `icon` both cells always stay and the icon swaps in place; without one, `active` shows the status icon before the label.
-
 <ComponentPreview name="button-status" />
 
 ## Variants
 
-Left to right: default (primary), outlined, text and destructive.
-
 <ComponentPreview name="button-variants" />
 
-Primary for prioritized actions, destructive only for high risk, outline for standalone spots like topbars and sidebars, text inline with copy (row actions, pagination); cross-component defaults live in `usage.md` ([source](https://litefy.top/r/packages/cli/skill/usage.md)).
-
 ## Disabled
-
-Native `disabled` or `aria-disabled` switches to the dedicated disabled strings (`bg-disabled`, `shadow-frame-disabled`, and so on); the text variant keeps its transparent background.
 
 <ComponentPreview name="button-disabled" />
 

@@ -4,7 +4,7 @@ import logger from "../utils/logger";
 import { getFileNameFromUrl, loadRegistry } from "../utils/registry";
 import { writeBarrelIndex } from "../utils/barrel";
 import { addSingle, entryFileUrls, type Registry, type RegistryEntry } from "./style";
-import { installSkill, SKILL_FILE_NAMES } from "../utils/skill";
+import { installSkill, skillFilePaths } from "../utils/skill";
 import { fetchComponentVersion } from "../utils/changelog";
 
 interface LitefyConfig {
@@ -96,11 +96,13 @@ export async function repair() {
   }
 
   // The skill rides on its own config record, not the ui lanes: restore the
-  // file pair when either is gone so AI tools keep discovering them.
+  // file set when any one of them is gone so AI tools keep discovering them.
   if (config.skill) {
     const skillDir = path.dirname(path.resolve(cwd, config.skill.path));
     const missingSkillFile = (
-      await Promise.all(SKILL_FILE_NAMES.map((name) => fs.pathExists(path.join(skillDir, name))))
+      await Promise.all(
+        skillFilePaths(registry).map((file) => fs.pathExists(path.join(skillDir, file))),
+      )
     ).some((exists) => !exists);
     if (missingSkillFile) {
       logger.info("[repair] missing skill file, restoring");

@@ -2,7 +2,7 @@
 // 本地静态预览（preview:static）：按构建产物自身的 SPA 回退约定伺服 build/client/——
 // 路由路径未命中回落 __spa-fallback.html（不是预渲染首页 index.html），带扩展名的
 // 缺失资源直接 404。#418 定论：vite preview 把未知路径回落到 index.html，导致每页
-// 用首页 DOM 水合文档页组件树；本脚本根除该假象。正本 site/shell/react-router-config.md。
+// 用首页 DOM 水合文档页组件树；本脚本根除该假象。正本 .agents/docs/blueprints/app/react-router.config.md。
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize, resolve, sep } from "node:path";

@@ -9,15 +9,11 @@ description: Tiny axis-free SVG trend line — paints from the chart palette by 
 
 ## Usage
 
-The sparkline takes the chart palette by default, the same step as a single-series Bar or Donut; with `tone="current"` it follows the host text color instead. Set the size with `className`.
-
 <ComponentPreview
   name="sparkline-basic"
 />
 
 ### Trend colors
-
-The sparkline carries no text—only the trend. With `tone="trend"` the line follows the least-squares slope over all points (negative is down), area and bars take the semantic background colors, and each bar is compared with the one before it.
 
 <ComponentPreview
   name="sparkline-trend"

@@ -2,13 +2,13 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 // 硬约束：蓝图中提到的组件导出必须与骨架源码同步。
-// 对 .agents/blueprints/ui/components/ 下的每份蓝图：
+// 对 .agents/docs/blueprints/app/ui/components/ 下的每份蓝图：
 //   1. 源码文件 app/ui/components/<name>.tsx 必须存在；
 //   2. 源码的每一个大写导出（组件/常量）都必须在蓝图正文中被点名。
 // 没有蓝图的历史组件不在约束范围（补蓝图后自动纳入）。
 
 const componentDir = join(process.cwd(), "app", "ui", "components");
-const blueprintDir = join(process.cwd(), ".agents", "blueprints", "ui", "components");
+const blueprintDir = join(process.cwd(), ".agents", "docs", "blueprints", "app", "ui", "components");
 
 const failures = [];
 const report = [];

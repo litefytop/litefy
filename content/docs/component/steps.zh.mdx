@@ -9,19 +9,13 @@ description: 受控步骤条，区分已完成、当前与未到达状态，已�
 
 ## 用法
 
-完全受控的步骤组件：点步骤触发 `onChange`，`maxIndex` 锁定未来步骤。
-
 <ComponentPreview
   name="steps-basic"
 />
 
 ### 纵向
 
-纵向步骤内联承载每步内容：`content` 只在当前步渲染，页脚导航按钮由使用方自行组合。
-
 <ComponentPreview name="steps-vertical" />
-
-> 横向分页向导用 Steps + [Pager](/zh/docs/component/pager)：Steps 做指示，Pager 承载滑动切换，已访步锁定与页脚按钮由宿主状态串起。
 
 ## API 参考
 

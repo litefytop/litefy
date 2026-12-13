@@ -42,6 +42,7 @@ Icon library and scheme are chosen once at init and written to `litefy.json`; `a
 | `design.md` | `https://litefy.top/r/app/ui/schemes/<scheme>/design.md` | Color, typography, spacing and interaction states | Skin projects |
 | `SKILL.md` | [source](https://litefy.top/r/packages/cli/skill/SKILL.md) | Consumption rules, doc entry points, update commands | Installed by CLI |
 | `usage.md` | [source](https://litefy.top/r/packages/cli/skill/usage.md) | Cross-component default usage | Installed by CLI |
+| `references/*.md` | [source](https://litefy.top/r/packages/cli/skill/references/forms.md) | Per-component usage by family (actions, forms, navigation, data, feedback, overlays, charts), utility classes, templates | Installed by CLI |
 
 `<scheme>` is the skin in use (minimal / neo-brutalist / neon-gradient / flat-minimal); skill files carry no version — read `version` from `litefy.json`.
 
@@ -50,11 +51,11 @@ Icon library and scheme are chosen once at init and written to `litefy.json`; `a
 - **Headless projects**: read structure docs only, ignore design.md.
 - **Skin projects**: structure docs plus the chosen scheme's design.md; design.md wins for visual tokens.
 - **Component choice**: high-level vs low-level primitives, semantic tokens only, never hard-coded colors.
-- **Default usage**: follow `usage.md` unless the developer says otherwise.
+- **Default usage**: follow `usage.md` and the `references/` file for the part in hand unless the developer says otherwise.
 
 ## Staying current
 
-`init` and `install` drop the two skill files into `.agents/skills/litefy/`, where Qoder, Cursor, Codex and Gemini discover them; Claude Code needs a copy under `.claude/skills/`.
+`init` and `install` drop the whole skill set into `.agents/skills/litefy/`, where Qoder, Cursor, Codex and Gemini discover them; Claude Code needs a copy under `.claude/skills/`. Projects that already have the npm CLI can instead use the generic installer: `npx skills add https://github.com/litefytop/litefy/tree/main/packages/cli/skill` lands in the same directory — pick one route, not both.
 
 When the user says "update Litefy", close the loop in one session:
 

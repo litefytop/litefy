@@ -9,24 +9,16 @@ description: Drag-and-drop upload area with local validation, plus a fully decou
 
 ## Usage
 
-Selects and validates locally, never making a network request.
-
 <ComponentPreview
   name="upload-basic"
 />
 
-> `multiple` defaults to `false` with a total of 1: a valid file replaces the old one (the old uid arrives via `onFileRemove`), and dropping several keeps only the first.
-
 ### Multiple
-
-`multiple` takes every file, and `maxCount` caps the total entries.
 
 <ComponentPreview
   name="upload-multiple" />
 
 ### Disabled
-
-`disabled` natively disables the input, sets `aria-disabled` on the dropzone and takes it out of the tab order, blocking click, keyboard, drag and file selection alike.
 
 <ComponentPreview name="upload-disabled" />
 

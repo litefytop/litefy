@@ -9,15 +9,7 @@ description: A controlled single-DOM pager with touch gesture dragging, loop and
 
 ## Usage
 
-A fully controlled paging container that needs explicit width and height; touch dragging is enabled by default.
-
 <ComponentPreview name="pager-basic" />
-
-## Mechanics
-
-- The root's clipping, the relatively positioned viewport, the absolutely positioned neighbour layers and the slide transition are **all built into the skeleton (inline styles)** — a scheme that ships no Pager CSS at all still gets a working pager.
-- The motion duration is delivered only through the `--litefy-pager-duration` token; a single instance switches tier by writing `data-duration="sm | md | lg"` on the root or any ancestor.
-- The skeleton's settle timing reads the same token, so the CSS transition and the DOM swap never fall out of step.
 
 ## API Reference
 

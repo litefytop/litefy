@@ -9,25 +9,17 @@ description: 支持受控、非受控以及分组多选模式的切换按钮组�
 
 ## 用法
 
-`ToggleGroup` 渲染组条，多选；单个 `Toggle` 用于独立状态切换，受控 / 非受控见 API。
-
 <ComponentPreview
   name="toggle-basic"
 />
 
 ### 变体
 
-`variant` 默认 `capsule` 分段条；`borderless` 去壳、条目按内容取宽并可折行。
-
-条目用图标钮；文字标签会把组条读成单选 / 复选清单，那类语义交给 Radio / Checkbox。图标经 `attrs` 传 `aria-label`。
-
 <ComponentPreview
   name="toggle-variants"
 />
 
 ### 禁用
-
-组级与选项级 `disabled` 任一为真即原生禁用；组内禁用项另用 `bg-disabled`。
 
 <ComponentPreview name="toggle-disabled" />
 

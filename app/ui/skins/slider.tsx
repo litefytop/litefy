@@ -14,10 +14,6 @@ const cellThumbLayoutClasses =
   "after:content-[''] after:absolute after:left-1/2 after:top-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:rounded-pill";
 const cellThumbHorizontalLayoutClasses = /* @__PURE__ */ cn(cellThumbLayoutClasses, "h-control w-6 after:h-5 after:w-[3px]");
 const cellThumbVerticalLayoutClasses = /* @__PURE__ */ cn(cellThumbLayoutClasses, "w-control h-6 after:h-[3px] after:w-5");
-const cellThumbHorizontalClasses = /* @__PURE__ */ cn(cellThumbHorizontalLayoutClasses, "after:bg-primary cursor-grab active:cursor-grabbing");
-const cellThumbVerticalClasses = /* @__PURE__ */ cn(cellThumbVerticalLayoutClasses, "after:bg-primary cursor-grab active:cursor-grabbing");
-const cellThumbHorizontalDisabledClasses = /* @__PURE__ */ cn(cellThumbHorizontalLayoutClasses, "after:bg-disabled-foreground cursor-not-allowed");
-const cellThumbVerticalDisabledClasses = /* @__PURE__ */ cn(cellThumbVerticalLayoutClasses, "after:bg-disabled-foreground cursor-not-allowed");
 const hideIndicatorClasses = "after:hidden";
 
 const textClassesByState = (normal: string, disabledClasses: string) =>
@@ -115,8 +111,8 @@ const sliderFaces: Record<
       ),
       fill: fillClassesByState("absolute bg-primary/15", "absolute bg-disabled"),
       thumb: thumbClassesByState(
-        /* @__PURE__ */ cn(vertical ? cellThumbVerticalClasses : cellThumbHorizontalClasses, hideIndicator && hideIndicatorClasses),
-        /* @__PURE__ */ cn(vertical ? cellThumbVerticalDisabledClasses : cellThumbHorizontalDisabledClasses, hideIndicator && hideIndicatorClasses),
+        /* @__PURE__ */ cn(vertical ? cellThumbVerticalLayoutClasses : cellThumbHorizontalLayoutClasses, "after:bg-primary cursor-grab active:cursor-grabbing", hideIndicator && hideIndicatorClasses),
+        /* @__PURE__ */ cn(vertical ? cellThumbVerticalLayoutClasses : cellThumbHorizontalLayoutClasses, "after:bg-disabled-foreground cursor-not-allowed", hideIndicator && hideIndicatorClasses),
       ),
     }),
   },

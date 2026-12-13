@@ -9,23 +9,15 @@ description: A dual-panel transfer that moves items between source and target li
 
 ## Usage
 
-Dual-panel transfer: `dataSource` holds all items, `value` holds the ones in the target panel.
-
 <ComponentPreview
   name="transfer-basic"
 />
 
 ### Disabled
 
-Each item's `disabled` independently disables its checkbox, using `bg-disabled`, `text-disabled-foreground` and `cursor-not-allowed`.
-
-The two move buttons are disabled individually depending on whether their own side has any checked items.
-
 <ComponentPreview name="transfer-disabled" />
 
 ### Move Button Labels
-
-When `showMoveLabels` is enabled, the move buttons render an icon with visible text and automatically leave the pure-icon square form.
 
 <ComponentPreview name="transfer-showMoveLabels" />
 
