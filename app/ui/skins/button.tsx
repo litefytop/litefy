@@ -39,16 +39,16 @@ export const buttonTextIconFaceClasses =
   "cursor-pointer text-foreground focus-visible:focus-ring";
 
 export const buttonDangerTextFaceClasses =
-  "cursor-pointer text-destructive px-2 " +
+  "cursor-pointer text-destructive-independent px-2 " +
   "hover:underline underline-offset-4 focus-visible:focus-ring-destructive";
 
 export const buttonDisabledTextFaceClasses =
-  "text-disabled-foreground px-2 cursor-not-allowed";
+  "text-disabled-fg px-2 cursor-not-allowed";
 
 const frame = /* @__PURE__ */ cn(buttonTextFieldClasses, "px-control-x");
 const outlineFaceClasses =
   "cursor-pointer border-hair bg-background text-foreground shadow-frame " +
-  blockMotion + " hover:bg-accent hover:text-accent-foreground focus-visible:focus-ring";
+  blockMotion + " hover:bg-accent hover:text-accent-fg focus-visible:focus-ring";
 
 const compactFrame = buttonCompactFrameClasses;
 
@@ -64,7 +64,7 @@ export const buttonSquareFieldClasses = /* @__PURE__ */ cn(
 export const buttonVariants = {
   primary: /* @__PURE__ */ cn(
     frame,
-    "cursor-pointer border-control bg-primary text-primary-foreground shadow-frame",
+    "cursor-pointer border-control bg-primary text-primary-fg shadow-frame",
     blockMotion,
     "hover:bg-primary-hover focus-visible:focus-ring",
   ),
@@ -73,13 +73,13 @@ export const buttonVariants = {
   destructiveText: /* @__PURE__ */ cn(frame, buttonDangerTextFaceClasses),
   destructive: /* @__PURE__ */ cn(
     frame,
-    "cursor-pointer border-hair bg-destructive text-destructive-foreground shadow-frame",
+    "cursor-pointer border-hair bg-destructive text-destructive-fg shadow-frame",
     blockMotion,
     "hover:bg-destructive-hover focus-visible:focus-ring-destructive",
   ),
   disabled: /* @__PURE__ */ cn(
     frame,
-    "border-control bg-disabled text-disabled-foreground shadow-frame-disabled cursor-not-allowed",
+    "border-control bg-disabled text-disabled-fg shadow-frame-disabled cursor-not-allowed",
   ),
   disabledText: /* @__PURE__ */ cn(frame, buttonDisabledTextFaceClasses),
 };

@@ -1,15 +1,15 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-export type WatermarkColor = "foreground" | "muted-foreground" | "primary-foreground" | "accent-foreground" | "destructive-foreground" | "info-foreground" | "success-foreground" | "warning-foreground" | (string & Record<never, never>);
+export type WatermarkColor = "foreground" | "muted-fg" | "primary-fg" | "accent-fg" | "destructive-fg" | "info-fg" | "success-fg" | "warning-fg" | (string & Record<never, never>);
 const COLOR_VAR_MAP: Record<string, string> = {
     foreground: "--color-foreground",
-    "muted-foreground": "--color-muted-foreground",
-    "primary-foreground": "--color-primary-foreground",
-    "accent-foreground": "--color-accent-foreground",
-    "destructive-foreground": "--color-destructive-foreground",
-    "info-foreground": "--color-info-foreground",
-    "success-foreground": "--color-success-foreground",
-    "warning-foreground": "--color-warning-foreground",
+    "muted-fg": "--color-muted-fg",
+    "primary-fg": "--color-primary-fg",
+    "accent-fg": "--color-accent-fg",
+    "destructive-fg": "--color-destructive-fg",
+    "info-fg": "--color-info-fg",
+    "success-fg": "--color-success-fg",
+    "warning-fg": "--color-warning-fg",
 };
 export type WatermarkRootProps = Omit<React.ComponentProps<"div">, "className"> & {
     className?: string;

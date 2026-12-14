@@ -14,7 +14,7 @@ Each entry below states the reading task the template answers. Match the task, n
 
 - `settings` — a flat settings page: grouped preference sections in document flow, no modal and no decorative card wrapper.
 - `settings-panels` — the same preference content as separate panels, for when the settings need distinct surfaces.
-- `appearance-panel` — the body of a compact-chrome popover holding mode, motion and color; the demo renders it in flow for preview only, it is not a settings page.
+- `settings-dialog` — the desktop-app settings modal: a section rail beside grouped preference rows, rendered in its open state over a dimmed canvas; for apps whose preferences open in place from compact chrome instead of a dedicated route.
 - `login` — the sign-in interruption: a Dialog (or dedicated route) that must be finished or abandoned before returning.
 - `pricing` — plan comparison with tiers and a primary action per tier.
 - `dashboard` — the generic dashboard shell: summary stats, one main chart, supporting blocks.

@@ -16,4 +16,4 @@
 4. 浮动标签共享串 `fieldFloatingLabelClasses`（同一份供 Input / Textarea / NumberField / Password / Select / MultiSelect 共用，用户定 2026-12-09 迁至 `skins/field.tsx` 并改 MUI outlined 式 notch：浮起后垂直居中嵌进上边线、`bg-background` 遮出豁口，几何与判定见 `skins/field.md` 第 3 条）。
    - 悬浮判据（用户定 2026-12-09）：只读 headless `Field` 根上的 `data-float`，`Boolean(label) && (prefix || focused || filled)` 即 `up`；皮肤与宿主都不再用 `:placeholder-shown` / `:focus` 兄弟选择器另算，也不再需要 `fieldFloatingLabelPinnedClasses`（前缀已在判据内，`data-float` 恒为 `up`）。
    - 落回唯一场景：无前缀、未聚焦、无内容——标签 `translate-y-3` 沉到值线当占位（44px 框内与输入文字同行）。
-   - 禁用时宿主叠 `text-disabled-foreground`；`label` 有内容才走浮层档（空串 / `null` / `false` 视为无标签）。
+   - 禁用时宿主叠 `text-disabled-fg`；`label` 有内容才走浮层档（空串 / `null` / `false` 视为无标签）。

@@ -14,7 +14,7 @@ export default function Demo() {
   const panel = PANELS[step];
   return (
     <div className="flex flex-col items-center gap-2">
-      <div className="card bg-card text-card-foreground h-36 flex flex-col gap-4 p-6">
+      <div className="card bg-card text-card-fg h-36 flex flex-col gap-4 p-6">
         <AnimatedContent direction="up" distance={20}>
           <div key={panel.title} className="flex flex-col gap-2">
             <h3 className="text-sm font-medium">{panel.title}</h3>

@@ -16,7 +16,7 @@
 - 被覆盖模块：待逐对核对——候选只说明 skin A 的源文件直接 import 了 skin B，是否重复定义 B 的已有能力（覆盖式继承）还是合法组装，需语义核对
 - 覆盖内容：待逐对核对
 - 发现日期与来源：2026-12-13，组合判定（blueprint-rewrite 脚本启发：skins 域非 index 文件互连）
-- 处置：初筛完成（2026-12-13）——83 对全部经类串重叠初筛（清单与逐对数据 `temp/agent-reorg/inheritance-verdicts.md`）：58 对零类串重叠（合法组装），25 对低嫌疑（重叠 1–2 串），0 对覆盖嫌疑；低嫌疑样本人工核对共串均为通用惯用串（`pointer-events-none placeholder:text-inherit`、`block select-none text-sm control-label`、`kbd bg-muted text-muted-foreground`、`pointer-coarse:hidden max-sm:hidden` 一类），不构成对被组合模块能力的重复定义。初筛判定：无实锤覆盖式继承；如认可即全部关闭，不改源码
+- 处置：初筛完成（2026-12-13）——83 对全部经类串重叠初筛（清单与逐对数据 `temp/agent-reorg/inheritance-verdicts.md`）：58 对零类串重叠（合法组装），25 对低嫌疑（重叠 1–2 串），0 对覆盖嫌疑；低嫌疑样本人工核对共串均为通用惯用串（`pointer-events-none placeholder:text-inherit`、`block select-none text-sm control-label`、`kbd bg-muted text-muted-fg`、`pointer-coarse:hidden max-sm:hidden` 一类），不构成对被组合模块能力的重复定义。初筛判定：无实锤覆盖式继承；如认可即全部关闭，不改源码
 
 ## 拆分候选（复制而非覆盖，待裁决）
 

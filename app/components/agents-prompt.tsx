@@ -14,7 +14,7 @@ function promptOf(zh: boolean): string {
 - 项目未接皮肤（纯 headless）：忽略一切 design.md；从 @/ui/litefy/components 导入骨架并自行写样式；纯样式组件（无 headless 版）不可用。
 - 项目使用皮肤（minimal / neo-brutalist / neon-gradient / flat-minimal）：附加读取 https://litefy.top/r/app/ui/schemes/<方案名>/design.md，视觉 token 与类名以它为准。
 - UI 用法以随 CLI 装进工程的技能为准：跨组件默认用法读 .agents/skills/litefy/usage.md（在线 https://litefy.top/r/packages/cli/skill/usage.md），逐组件用法读 .agents/skills/litefy/references/ 下对应族的文件（actions / forms / navigation / data / feedback / overlays / charts，另有 utilities 与 templates）；开发者明确指定时以开发者为准。
-- 默认生成：组合 Litefy 组件而非手写 HTML + Tailwind；只用语义 Token（bg-background、text-primary…）；复合成品与低层零件二选一，不得混用。
+- 默认生成：组合 Litefy 组件而非手写 HTML + Tailwind；只用语义 Token（bg-background、text-primary-independent…）；复合成品与低层零件二选一，不得混用。
 - 容器选型：静态多项目标（文章列表、发布资产/下载列表、通知流、设置项等）用 List（data + fields，富条目可填 media / meta / heading / description / footer / time；orientation 默认 horizontal，可 vertical/auto；card 开启每条独立成卡，默认全部装在一个白色容器内；heading 避开原生 title 属性）；GitHub Releases 式发布资产页是 List（可折叠 Assets 面板内一行一个文件：下划线链接 + sha256 + 大小 + 时间，行间发丝线）；应用商店、插件目录这类「图片瓦片 + 主色背景 + 短名 + 独立下载动作」的目录对象用响应式卡片网格（Card 格 + outline chip 包 text 下载按钮），不要塞进 List；ListBox 只是 Select / Combobox / Command 里的键盘选择列表；Card 单独用于独立内容块或本身可点的卡。
 - 承载位置：默认文档流——设置页是平面分组页面，不套模态也不套装饰卡片；模态（Dialog / Drawer）只在打断当前任务、必须完成或放弃才能返回时用（危险确认、登录/结算、命令面板），选项多不是理由；Popover 只用于常驻紧凑位置（顶栏/侧栏/工具条）且即时全局生效的控件（主题、动效、色板），不放导航、不做多步、不嵌浮层；主题与动效面板就是这种浮层的内容，不是设置页。
 - 范例：npx litefy@latest add templates/article-list 照抄 List 富槽位用法；npx litefy@latest add templates/download-list 照抄 GitHub Releases 式下载页（折叠 Assets 面板 + 发丝线分隔的 List 行 + 表情反应）；npx litefy@latest add templates/app-gallery 照抄微软商店式卡片网格目录。`

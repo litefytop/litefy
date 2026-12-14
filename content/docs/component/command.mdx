@@ -27,7 +27,7 @@ The finished palette: the trigger opens a `<dialog>` with a search field above a
 | :--- | :--- | :--- |
 | `items` | `(CommandItemConfig \| CommandGroupConfig)[]` | Commands or grouped commands |
 | `trigger` | `React.ReactNode` | Trigger content, rendered as a `type="button"` that opens the dialog: it carries `aria-haspopup="dialog"` (override by writing the native attribute) and `aria-expanded`, and every other native button prop you pass lands on it; omitted means you control `open` yourself |
-| `disabled` | `boolean` | Disables the trigger button only — items inside are unchanged; uses `bg-disabled`, `text-disabled-foreground` and `cursor-not-allowed` |
+| `disabled` | `boolean` | Disables the trigger button only — items inside are unchanged; uses `bg-disabled`, `text-disabled-fg` and `cursor-not-allowed` |
 | `open` | `boolean` | Controlled dialog state; pair with `onOpenChange` for app-level hotkeys (such as `⌘K`) — the panel never binds global keys |
 | `defaultOpen` | `boolean` | Initial state (uncontrolled), defaults to `false` |
 | `onOpenChange` | `(open: boolean) => void` | Dialog state callback |
@@ -57,7 +57,7 @@ One command; grouped items use the same shape.
 | `icon` | `React.ReactNode` | Leading icon |
 | `shortcut` | `React.ReactNode` | Shortcut hint rendered on the right as native `<kbd>` caps; hidden on touch or narrow screens |
 | `keywords` | `string[]` | Extra keywords used for filtering only |
-| `disabled` | `boolean` | Per-item disable: uses `bg-disabled`, `text-disabled-foreground` and `cursor-not-allowed`, cannot be selected and is skipped by keyboard navigation; the row leaves the list while a keyword is set |
+| `disabled` | `boolean` | Per-item disable: uses `bg-disabled`, `text-disabled-fg` and `cursor-not-allowed`, cannot be selected and is skipped by keyboard navigation; the row leaves the list while a keyword is set |
 
 #### CommandGroupConfig
 

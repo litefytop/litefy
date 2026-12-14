@@ -16,7 +16,7 @@ export interface CheckListBoxProps {
     classNames?: { viewport?: string };
 }
 
-const rowHoverClasses = "hover:bg-accent hover:text-accent-foreground";
+const rowHoverClasses = "hover:bg-accent hover:text-accent-fg";
 
 export function CheckListBox({ options, value, defaultValue, onChange, disabled, bare = false, size = "regular", className, classNames, ...props }: CheckListBoxProps) {
     const compact = size === "compact";

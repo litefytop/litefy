@@ -6,7 +6,7 @@ import { cn, mergeSlots } from "../utils/cn";
 const labelClasses = "inline-flex items-center min-h-control cursor-pointer gap-x-2 text-base leading-6 font-label";
 
 const labelDisabledClasses =
-  "inline-flex items-center min-h-control cursor-not-allowed gap-x-2 text-base leading-6 font-label text-disabled-foreground";
+  "inline-flex items-center min-h-control cursor-not-allowed gap-x-2 text-base leading-6 font-label text-disabled-fg";
 
 const trackClasses =
   "relative inline-flex shrink-0 items-center w-10 h-5 rounded-pill bg-track cursor-pointer shadow-frame motion-frame " +

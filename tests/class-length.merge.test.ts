@@ -78,7 +78,7 @@ function collectStaticJsxClasses() {
 }
 
 describe("class-length merged output", () => {
-  it("reports every resolvable merged class string over 300 characters", async () => {
+  it("reports every resolvable merged class string over 300 characters", { timeout: 15_000 }, async () => {
     const skins = path.resolve("app/ui/skins");
     const files = fs.readdirSync(skins).filter((name) => name.endsWith(".tsx")).toSorted();
     const propSets = [

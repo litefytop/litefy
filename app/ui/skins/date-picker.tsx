@@ -38,8 +38,8 @@ export const datePickerClasses = {
   ),
   preset: /* @__PURE__ */ cn(
     "flex min-h-(--width-control) w-full cursor-pointer items-center gap-x-2 rounded px-2 text-left text-sm text-foreground",
-    "hover:bg-accent hover:text-accent-foreground",
-    "disabled:cursor-not-allowed disabled:text-disabled-foreground",
+    "hover:bg-accent hover:text-accent-fg",
+    "disabled:cursor-not-allowed disabled:text-disabled-fg",
     "[&_svg]:size-4 data-[selected=true]:font-strong",
     /* 窄屏横排 chip：无 hover 可依，命中边界靠描边显形；高度由 min-h-(--width-control) 承 */
     "max-sm:w-auto max-sm:shrink-0 max-sm:justify-center max-sm:whitespace-nowrap",
@@ -53,7 +53,7 @@ export const datePickerClasses = {
 const rootDisabledClasses = /* @__PURE__ */ cn(fieldClassesByState(true), "cursor-not-allowed");
 
 const triggerDisabledClasses =
-  "min-h-field min-w-0 flex-1 flex cursor-not-allowed items-center border-0 bg-transparent ps-3 p-0 text-left font-field text-sm leading-5 text-disabled-foreground outline-none";
+  "min-h-field min-w-0 flex-1 flex cursor-not-allowed items-center border-0 bg-transparent ps-3 p-0 text-left font-field text-sm leading-5 text-disabled-fg outline-none";
 
 const trailingCloseDisabledClasses = /* @__PURE__ */ cn(
   buttonInlineClasses,
@@ -67,7 +67,7 @@ export function datePickerFieldSkin(disabled?: boolean): typeof datePickerClasse
         ...datePickerClasses,
         root: rootDisabledClasses,
         trigger: triggerDisabledClasses,
-        icon: "inline-flex min-h-[var(--height-field)] min-w-[var(--height-field)] shrink-0 items-center justify-center text-disabled-foreground",
+        icon: "inline-flex min-h-[var(--height-field)] min-w-[var(--height-field)] shrink-0 items-center justify-center text-disabled-fg",
         trailingClose: trailingCloseDisabledClasses,
       }
     : datePickerClasses;

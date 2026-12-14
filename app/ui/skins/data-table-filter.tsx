@@ -15,7 +15,7 @@ const dataTableHeadButtonClasses = /* @__PURE__ */ cn(
 );
 const dataTableValueRowClasses =
   "flex min-h-0 cursor-pointer items-center gap-x-2 rounded-sm px-2 py-1 text-sm text-foreground " +
-  "motion-frame hover:bg-accent hover:text-accent-foreground has-[:checked]:font-strong";
+  "motion-frame hover:bg-accent hover:text-accent-fg has-[:checked]:font-strong";
 
 /* 列头筛选面板皮肤（用户定 2026-12-11 从 data-table 拆出）：面板紧凑档——无圆角 + 28px 双令牌
    （与紧凑按钮齐高），令牌不外溢；触发钮沿用列头 icon 钮那串，两枚钮外观必须一致。
@@ -47,7 +47,7 @@ const panelFooterClasses =
   "flex items-center justify-between gap-2 border-t-hair border-border pt-2 " +
   "[&>button]:inline-flex [&>button]:h-7 [&>button]:cursor-pointer [&>button]:items-center [&>button]:justify-center " +
   "[&>button]:rounded-sm [&>button]:border-hair [&>button]:border-border [&>button]:bg-background [&>button]:px-2 " +
-  "[&>button]:text-sm [&>button]:text-foreground [&>button]:shadow-frame [&>button]:hover:bg-accent [&>button]:hover:text-accent-foreground " +
+  "[&>button]:text-sm [&>button]:text-foreground [&>button]:shadow-frame [&>button]:hover:bg-accent [&>button]:hover:text-accent-fg " +
   "[&>button]:focus-visible:focus-ring " +
   "[&>button[data-variant=text]]:border-0 [&>button[data-variant=text]]:bg-transparent [&>button[data-variant=text]]:typo-secondary " +
   "[&>button[data-variant=text]]:shadow-none";

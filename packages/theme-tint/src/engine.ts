@@ -362,9 +362,9 @@ export function derive(snapshot: CustomStyleSnapshot, mode: ThemeMode): Record<s
     "--accent": colors.accent,
     "--background": colors.background,
     "--foreground": pickForeground(colors.background),
-    "--primary-foreground": pickForeground(colors.primary),
-    "--muted-foreground": pickForeground(colors.muted),
-    "--accent-foreground": pickForeground(colors.accent),
+    "--primary-fg": pickForeground(colors.primary),
+    "--muted-fg": pickForeground(colors.muted),
+    "--accent-fg": pickForeground(colors.accent),
     "--primary-hover": hoverOf(colors.primary, mode),
     /* 图表锚定色按档取：夜档读 chart.dark（缺省回退日档），日档读 chart.light，
        整体缺省答出厂锚；不参与品牌派生（品牌可以无彩，图表不许）。 */

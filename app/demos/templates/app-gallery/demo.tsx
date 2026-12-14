@@ -90,7 +90,7 @@ export default function Demo() {
 function GalleryTile({ app }: { app: AppEntry }) {
   const color = useDominantColor(app.icon);
   return (
-    <div className="card bg-card text-card-foreground h-full max-w-none flex flex-col gap-2 p-3">
+    <div className="card bg-card text-card-fg h-full max-w-none flex flex-col gap-2 p-3">
       <div
         className="flex h-28 items-center justify-center rounded-md"
         style={{ backgroundColor: color }}

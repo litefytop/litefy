@@ -118,7 +118,7 @@ export function TemplatesDetail({ slug }: { slug: string }) {
         <h1 className="m-0 text-h2 font-strong">{copy.title[lang]}</h1>
         <p className="m-0 text-sm font-field">{copy.desc[lang]}</p>
         <div className="flex items-center gap-2">
-          <code className="min-w-0 truncate whitespace-nowrap rounded-md border border-border bg-muted px-3 py-1.5 font-mono text-sm text-muted-foreground">
+          <code className="min-w-0 truncate whitespace-nowrap rounded-md border border-border bg-muted px-3 py-1.5 font-mono text-sm text-muted-fg">
             {pullCommand}
           </code>
           <Button

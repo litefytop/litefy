@@ -6,7 +6,7 @@ export interface SegmentProps extends Omit<React.ComponentProps<"button">, "type
     checked?: boolean;
 }
 export function Segment({ className, checked, ...props }: SegmentProps) {
-    return (<button {...props} role="radio" aria-checked={checked} className={className}/>);
+    return (<button {...props} type="button" role="radio" aria-checked={checked} className={className}/>);
 }
 export interface SegmentOptionConfig {
     label: string;

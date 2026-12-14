@@ -10,7 +10,7 @@ const valueFaceClasses = "text-sm leading-5 font-field outline-none";
 const stepperValueClasses = /* @__PURE__ */ cn(
   "w-control border-0 text-center rounded-none tabular-nums",
   valueFaceClasses,
-  "placeholder:text-inherit selection:bg-primary selection:text-primary-foreground aria-invalid:text-destructive-independent focus:text-inherit dark:focus:text-inherit",
+  "placeholder:text-inherit selection:bg-primary selection:text-primary-fg aria-invalid:text-destructive-independent focus:text-inherit dark:focus:text-inherit",
 );
 const stepperValueDisabledClasses = /* @__PURE__ */ cn(
   "w-control border-0 text-center rounded-none tabular-nums",
@@ -26,7 +26,7 @@ const stepperLayoutClasses = /* @__PURE__ */ cn(
 
 const stepperClasses = /* @__PURE__ */ cn(
   stepperLayoutClasses,
-  "cursor-pointer bg-transparent text-inherit hover:bg-accent hover:text-accent-foreground active:crush focus:outline-none",
+  "cursor-pointer bg-transparent text-inherit hover:bg-accent hover:text-accent-fg active:crush focus:outline-none",
 );
 
 const stepperDisabledClasses = /* @__PURE__ */ cn(stepperLayoutClasses, "pointer-events-none");
@@ -41,7 +41,7 @@ const shellStepperClasses = /* @__PURE__ */ cn(
 );
 const shellStepperDisabledClasses = /* @__PURE__ */ cn(
   fieldClassesByState(true),
-  "bg-disabled text-disabled-foreground shadow-frame select-none cursor-not-allowed",
+  "bg-disabled text-disabled-fg shadow-frame select-none cursor-not-allowed",
   "relative min-h-[calc(var(--height-field)+2px)] items-stretch motion-frame",
   shellStepperLayoutClasses,
 );

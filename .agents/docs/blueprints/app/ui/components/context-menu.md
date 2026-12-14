@@ -23,4 +23,4 @@
 - 关闭路径三处汇合：PopoverContent `onOpenChange(false)`、Menu `onSelect` 后、Menu `onEscape` 后均调用 `ContextMenu.dismiss()`
 - 面板自身 `onContextMenu` 阻止默认，避免菜单上再弹右键
 - `Menu.autoFocus` 跟随 `menu.open`
-- 槽位：`ContextMenuClassNames` 扩展 `MenuClassNames` 增加 `content`；Host 级 `classNames.content` 与 open 时传入的 `options.classNames.content` 合并，`options.styles.content` 作面板内联样式
+- 槽位：`ContextMenuClassNames` 扩展 `MenuClassNames` 增加 `content`（含 `header/separator/icon/itemText/shortcut` 等 Menu 新槽位）；Host 级 `classNames.content` 与 open 时传入的 `options.classNames.content` 合并，`options.styles.content` 作面板内联样式；Host 把 `classNames` 的 Menu 各槽位（含 `header/separator/icon/itemText/shortcut`）原样映射进内嵌 `Menu`

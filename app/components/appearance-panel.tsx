@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Link, useLocation, useNavigate, useNavigation } from "react-router";
-import { Palette, SwatchBook } from "@/components/icons";
+import { PenLine, SwatchBook } from "@/components/icons";
 import { getSchemeDurationMs } from "@/ui/utils/scheme-duration";
 import { useMotionPreference } from "../ui/utils/use-motion-preference";
 import { useTheme } from "../ui/utils/use-theme";
@@ -38,6 +38,43 @@ const LABELS = {
     motions: { system: "自动", full: "开启", reduce: "关闭" } satisfies Record<MotionMode, string>,
   },
 } as const;
+
+/* 编辑入口长在可编辑行的行尾动作位（用户定 2026-12-14）：原先压在四个风格下方的整宽按钮
+   会被读成风格区的通用操作，暗示预设也能编辑；就近挂回「自定义」行、贴 trailing edge 后
+   歧义自消，也符合行内动作的惯例。只有可编辑行带图标，色板随之左移一格，正是“这行不一样”
+   的信号。按模板的 editable 渲染，不硬编码 slug，将来新增可编辑风格时入口逻辑现成。
+   行是 role="option" 的可点项，入口必须挡住 click 与 Enter/Space 的冒泡，
+   否则点编辑会顺手触发一次切换风格的导航；方向键不挡，焦点在入口上时 ↑↓ 仍可移高亮。 */
+const styleEditEntryClasses =
+  "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm opacity-60 hover:opacity-100 focus-visible:focus-ring";
+
+function StyleEditEntry({
+  lang,
+  label,
+  onDismiss,
+}: {
+  lang: Lang;
+  label: string;
+  onDismiss: () => void;
+}) {
+  return (
+    <Link
+      to={editorHref(lang)}
+      title={label}
+      aria-label={label}
+      className={styleEditEntryClasses}
+      onClick={(event) => {
+        event.stopPropagation();
+        onDismiss();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") event.stopPropagation();
+      }}
+    >
+      <PenLine className="size-3.5" aria-hidden />
+    </Link>
+  );
+}
 
 /* The custom slot's showcase is the theme editor itself, so the custom row is
    selectable everywhere — on a preset showcase it lands on `/{lang}/showcase/custom`. */
@@ -129,7 +166,7 @@ export function AppearancePanel({
   lang?: Lang;
   className?: string;
 }) {
-  const { ListBox, Popover, SegmentGroup, buttonVariants, cn } = useSiteSkin();
+  const { ListBox, Popover, SegmentGroup, cn } = useSiteSkin();
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const t = LABELS[lang] ?? LABELS.en;
@@ -224,16 +261,14 @@ export function AppearancePanel({
                       {template.name[lang]}
                     </span>
                     <StyleSwatch template={template} />
+                    {template.editable && (
+                      <StyleEditEntry lang={lang} label={t.editor} onDismiss={() => setOpen(false)} />
+                    )}
                   </span>
                 );
               }}
             />
           </section>
-
-          <Link to={editorHref(lang)} className={cn(buttonVariants.outline, "w-full")}>
-            <Palette className="size-4" aria-hidden />
-            {t.editor}
-          </Link>
         </div>
       </Popover>
       <StyleSwitchOverlay lang={lang} visible={visible} />

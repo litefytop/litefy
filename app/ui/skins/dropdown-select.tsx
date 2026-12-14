@@ -7,7 +7,8 @@ import { selectClasses, type SelectSize } from "./select";
 /* 按钮触发的外形（用户定 2026-12-13）：值常驻触发钮、面板随内容变宽，供顶栏 / 侧栏切换器。
    骨架、面板宽度策略、选项行与键盘全复用 Select，浮层槽从 ./select 单向取；独立成文件，
    不把 button 带进 Select 的按需闭包（蓝图 skins/dropdown-select.md 第 1 条） */
-const fieldClasses = "inline-flex min-w-0 items-center";
+/* 提示锚点落在壳右上角零位（Select 键盘提示 tooltip，用户定 2026-12-14），锚点定位以本壳为参照 */
+const fieldClasses = "relative inline-flex min-w-0 items-center";
 const valueClasses = "min-w-0 truncate";
 /* 不渲染后缀箭头：按钮本身就是可点信号（hover 下划线），右侧不做任何预留（用户定 2026-12-13） */
 const triggerLayoutClasses = "min-w-0 flex-1 justify-start ps-2 pe-2";
@@ -51,7 +52,6 @@ export function DropdownSelect({ className, classNames, disabled, size, align = 
           label: compact ? labelCompactClasses : selectClasses.label,
           option: compact ? optionCompactClasses : selectClasses.option,
           empty: selectClasses.empty,
-          footer: selectClasses.footer,
           hint: selectClasses.hint,
           hintKey: selectClasses.hintKey,
         },

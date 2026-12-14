@@ -26,7 +26,12 @@ export function DropdownMenu({
           {
             itemButton: (state: SlotState) => menuItemButtonClasses(state),
             item: menuClasses.item,
+            header: menuClasses.header,
+            separator: menuClasses.separator,
             label: menuClasses.label,
+            icon: menuClasses.icon,
+            itemText: menuClasses.itemText,
+            shortcut: menuClasses.shortcut,
             sub: menuClasses.sub,
             chevron: menuClasses.chevron,
           },

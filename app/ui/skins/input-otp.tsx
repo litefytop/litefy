@@ -16,7 +16,7 @@ const slotClasses = /* @__PURE__ */ cn(
 );
 const slotDisabledClasses = /* @__PURE__ */ cn(
   slotBoxClasses,
-  "cursor-not-allowed bg-disabled text-center text-label leading-label font-strong text-disabled-foreground shadow-frame",
+  "cursor-not-allowed bg-disabled text-center text-label leading-label font-strong text-disabled-fg shadow-frame",
 );
 
 export function InputOtp({ className, classNames, disabled, ...props }: InputOtpProps) {

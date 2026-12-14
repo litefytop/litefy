@@ -99,7 +99,11 @@ export function DocsSearchDialog({
         content?: unknown;
         breadcrumbs?: unknown[];
         url?: unknown;
+        type?: unknown;
       };
+      /* 服务端已只索引标题，这里再兜底过滤正文碎片（description/text），
+         防止本地缓存的旧索引把段落、表格、行内代码当成结果展示。 */
+      if (rec.type === "text") continue;
       const title =
         typeof rec.content === "string" || typeof rec.content === "number"
           ? String(rec.content).replaceAll(/<\/?mark>/gu, "")
@@ -186,7 +190,7 @@ export function DocsSearchTrigger({
         {label}
       </span>
       <kbd
-        className={cn("kbd bg-muted text-muted-foreground pointer-coarse:hidden", compactOnMobile && "max-sm:hidden")}
+        className={cn("kbd bg-muted text-muted-fg pointer-coarse:hidden", compactOnMobile && "max-sm:hidden")}
       >
         Ctrl K
       </kbd>

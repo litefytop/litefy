@@ -54,7 +54,7 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
 | `disabled`        | `boolean`                                                               | 原生禁用触发器并强制关闭面板，默认 `false`                                                                                                                                                                    |
 | `className`       | `string`                                                                | 触发器自定义类名；默认 `w-full min-w-0 max-w-[20rem]`（最大 20rem）                                                                                                                                                                                             |
 | `style`           | `React.CSSProperties`                                                   | 内联样式，作用于触发器                                                                                                                                                                                              |
-| `classNames`      | `{ panel?; label?; option?; value?; chevron?; empty?; suffix? }` —— 值均为 `string` | `panel` 控制面板；其余为分组标签、选项、值、箭头、包住箭头的后缀盒与空态的自定义类名                                                                                                                                                                                               |
+| `classNames`      | `{ panel?; label?; option?; value?; chevron?; empty?; suffix?; hint?; hintKey? }` —— 值均为 `string` | `panel` 控制面板；`hint` 控制键盘提示浮泡壳，`hintKey` 控制浮泡内的键帽；其余为分组标签、选项、值、箭头、包住箭头的后缀盒与空态的自定义类名                                                                                                                               |
 | `styles`          | `{ panel? }` —— 值均为 `React.CSSProperties`                               | 面板内联样式；面板默认最大宽度为 20rem，并受视口宽度减 1rem 限制                                                                                                                                                                                             |
 | `...props`        | `React.ComponentProps<"button">`                                        | 其余原生 button 属性透传到触发器上，如 `id`、`aria-describedby`、`aria-required`、`tabIndex`——没有 `required` 属性；你自己写的 `aria-haspopup` 会取代触发器默认的 `listbox`。`ref` 指向触发器；`onKeyDown` 先于组件的列表键执行，`preventDefault()` 即可把这些按键接管过去 |
 
@@ -84,6 +84,8 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
 | `Tab` | 关闭面板并继续移动焦点 |
 
 焦点环只在键盘聚焦时出现，鼠标点开不出环；展开期间外框描边转主色，右端箭头同步变色。
+
+触发器聚焦即浮出键盘提示浮泡（`↑` `↓` Move · `↵` Select · `esc` Close，点选聚焦同样显形），失焦收起；触屏与窄屏不显示。提示不占用面板空间，不随选项列表滚动。
 
 ## 数据属性
 

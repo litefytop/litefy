@@ -9,7 +9,7 @@ const hintFooterClasses = /* @__PURE__ */ cn(
   "pointer-coarse:hidden max-sm:hidden",
 );
 const hintRowClasses = "flex items-center gap-x-2 text-xs text-foreground";
-const hintKeyClasses = "kbd bg-muted text-muted-foreground";
+const hintKeyClasses = "kbd bg-muted text-muted-fg";
 
 export type { MultiComboboxProps } from "../components/multi-combobox";
 

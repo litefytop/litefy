@@ -35,7 +35,7 @@ export function Input({ className, classNames, disabled, label, leading, trailin
     label: /* @__PURE__ */ cn(
       "block select-none text-sm control-label",
       floating && fieldFloatingLabelClasses,
-      floating && disabled && "text-disabled-foreground",
+      floating && disabled && "text-disabled-fg",
     ),
   };
   return (

@@ -26,31 +26,31 @@
   --background: oklch(98.4% 0.003 247.858);
   --foreground: oklch(14.5% 0 none);
   --muted: oklch(96.8% 0.007 247.896);
-  --muted-foreground: oklch(14.5% 0 none);
+  --muted-fg: oklch(14.5% 0 none);
   --disabled: oklch(87% 0 none); /* 禁用档固定中性灰 300 档，与悬停档 400 档错开一阶 */
-  --disabled-foreground: oklch(43.9% 0 none);
+  --disabled-fg: oklch(43.9% 0 none);
   --accent: oklch(86.9% 0.022 252.894);
-  --accent-foreground: oklch(14.5% 0 none);
+  --accent-fg: oklch(14.5% 0 none);
   /* Typography lane / secondary ink (blueprint ui/schemes/typography.md 档 16):
      the canvas's weaker ink — annotations, readings, inactive rows. Not the
-     muted surface's ink: muted-foreground pairs with g-muted only. */
+     muted surface's ink: muted-fg pairs with g-muted only. */
   --typo-secondary-color: oklch(45% 0 none);
   --typo-secondary-color-dark: oklch(78% 0 none);
   --border: color-mix(in oklab, var(--accent) 50%, transparent);
 
   /* shadcn-aligned alias slots (schemes.md target state 2026-12-04 rule 2) */
   --card: var(--background);
-  --card-foreground: var(--foreground);
+  --card-fg: var(--foreground);
   --popover: var(--background);
-  --popover-foreground: var(--foreground);
+  --popover-fg: var(--foreground);
   --input: var(--border);
 
   /* primary family answers the user-set 2026-12-05 trio: --primary is the
-     strong variant — the solid lane (bg-primary + text-primary-foreground)
+     strong variant — the solid lane (bg-primary + text-primary-fg)
      and the brand text / marker / stroke colour; the foreground pairs with
      the strong block. */
   --primary: oklch(20.8% 0.042 265.755);
-  --primary-foreground: oklch(98.5% 0 none);
+  --primary-fg: oklch(98.5% 0 none);
   /* 派生律宽步：基色 L<30% 时日档 +0.22（同 hue / chroma）→ 42.8%，出厂快照
      派生输出与静态 CSS 逐槽一致，由 tests/factory-face-sync.test.ts 锁定。
      色相写 265.75 是 formatOklch 两位小数的落点（265.755 → 265.75）。 */
@@ -62,7 +62,7 @@
   --ring: color-mix(in oklab, var(--primary) 50%, transparent);
   --focus-outline: 1px solid var(--primary);
   --focus-offset: 2px;
-  --focus-outline-destructive: 1px solid var(--destructive-foreground);
+  --focus-outline-destructive: 1px solid var(--destructive-fg);
   --focus-glow: 0 0 0 3px color-mix(in oklab, var(--primary) 50%, transparent);
   --focus-glow-inset: inset 0 0 0 3px color-mix(in oklab, var(--primary) 50%, transparent);
   --press-filter: brightness(0.95);
@@ -74,33 +74,34 @@
   --shadow-frame-hover: var(--elevation-base);
   --shadow-frame-focus: var(--elevation-base), 0 0 0 3px var(--ring);
   --shadow-frame-focus-destructive:
-    var(--elevation-base), 0 0 0 3px color-mix(in oklab, var(--destructive-foreground) 50%, transparent);
+    var(--elevation-base), 0 0 0 3px color-mix(in oklab, var(--destructive-fg) 50%, transparent);
   --shadow-frame-active: var(--elevation-pressed);
   --shadow-frame-disabled: var(--elevation-base);
   --shadow-block: var(--elevation-base);
   --shadow-block-hover: var(--elevation-elevated);
   --shadow-surface: none;
   --shadow-checked: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
-  --shadow-unchecked: var(--shadow-frame), 0 0 0 2px var(--background), 0 0 0 4px var(--muted-foreground);
+  --shadow-unchecked: var(--shadow-frame), 0 0 0 2px var(--background), 0 0 0 4px var(--muted-fg);
   --radius-field-inner: max(0px, calc(var(--radius-md) - var(--border-width-frame)));
   --stroke-cap: round;
   --stroke-join: round;
-  --destructive-foreground: oklch(39.6% 0.141 25.723);
+  --destructive-fg: oklch(39.6% 0.141 25.723);
   --destructive: oklch(80.8% 0.114 19.571);
   --destructive-hover: oklch(88.5% 0.062 18.334);
-  --info-foreground: oklch(37.9% 0.146 265.522);
+  --info-fg: oklch(37.9% 0.146 265.522);
   --info: oklch(80.9% 0.105 251.813);
   --info-hover: oklch(88.2% 0.059 254.128);
-  --success-foreground: oklch(39.3% 0.095 152.535);
+  --success-fg: oklch(39.3% 0.095 152.535);
   --success: oklch(87.1% 0.15 154.449);
   --success-hover: oklch(92.5% 0.084 155.995);
-  --warning-foreground: oklch(42.1% 0.095 57.708);
+  --warning-fg: oklch(42.1% 0.095 57.708);
   --warning: oklch(90.5% 0.182 98.111);
   --warning-hover: oklch(94.5% 0.129 101.54);
-  --text-destructive-independent: var(--destructive-foreground);
-  --text-info-independent: var(--info-foreground);
-  --text-success-independent: var(--success-foreground);
-  --text-warning-independent: var(--warning-foreground);
+  --text-primary-independent: var(--primary);
+  --text-destructive-independent: var(--destructive-fg);
+  --text-info-independent: var(--info-fg);
+  --text-success-independent: var(--success-fg);
+  --text-warning-independent: var(--warning-fg);
   /* Elevation 出厂答引擎纯墨版（用户定 2026-12-11）：色源唯一 --shadow-ink
      （日/夜同墨 slate-900），夜档浓度 ×5 由 .dark 重答。本文件是出厂令牌的
      唯一权威（用户定 2026-12-11 单一权威律）：引擎出厂快照、默认夜档、boot
@@ -152,18 +153,18 @@
   --background: oklch(37.2% 0.044 257.287);
   --foreground: oklch(98.5% 0 none);
   --muted: oklch(44.6% 0.043 257.281);
-  --muted-foreground: oklch(98.5% 0 none);
+  --muted-fg: oklch(98.5% 0 none);
   --disabled: oklch(26.9% 0 none); /* 禁用档固定中性灰 800 档 */
-  --disabled-foreground: oklch(70.8% 0 none);
+  --disabled-fg: oklch(70.8% 0 none);
   --accent: oklch(92.9% 0.013 255.508);
-  --accent-foreground: oklch(14.5% 0 none);
+  --accent-fg: oklch(14.5% 0 none);
   --border: color-mix(in oklab, var(--accent) 50%, transparent);
 
   /* Night inverts the strong block (paper block + deep ink) and answers the
-     fill lane with a dark chip so bright text-primary stays readable;
+     fill lane with a dark chip so bright text-primary-independent stays readable;
      stroke roles read the strong block. */
   --primary: oklch(92.9% 0.013 255.508);
-  --primary-foreground: oklch(14.5% 0 none);
+  --primary-fg: oklch(14.5% 0 none);
   --primary-hover: oklch(70.9% 0.013 255.508);
   --ring: color-mix(in oklab, var(--primary) 50%, transparent);
   --focus-outline: 1px solid var(--primary);
@@ -173,6 +174,7 @@
   --focus-outline-destructive: 1px solid var(--destructive);
   --shadow-frame-focus-destructive:
     0 0 0 3px color-mix(in oklab, var(--destructive) 50%, transparent);
+  --text-primary-independent: var(--primary);
   --text-destructive-independent: var(--destructive-hover);
   --text-info-independent: var(--info-hover);
   --text-success-independent: var(--success-hover);

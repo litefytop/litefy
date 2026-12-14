@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { ChipGroup, Popover, Slider } from "@/ui/skins";
@@ -36,7 +36,7 @@ export default function ChipGroupBasicDemo() {
               {hidden.map((item) => (
                 <li
                   key={item.value}
-                  className="chip bg-primary/12 text-primary"
+                  className="chip bg-primary/12 text-primary-independent"
                 >
                   {item.label}
                 </li>

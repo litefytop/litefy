@@ -22,8 +22,8 @@ const listClasses = "flex flex-col text-inherit";
 
 const itemClasses =
   "relative block py-1 ps-3 text-sm leading-body font-field text-foreground " +
-  "hover:bg-accent hover:text-accent-foreground " +
-  "data-active:text-primary data-active:hover:text-primary data-active:hover:bg-transparent " +
+  "hover:bg-accent hover:text-accent-fg " +
+  "data-active:text-primary-independent data-active:hover:text-primary-independent data-active:hover:bg-transparent " +
   "data-[depth=3]:ps-6 data-[depth=4]:ps-9 data-[depth=5]:ps-12 data-[depth=6]:ps-15";
 
 const thumbClasses =
@@ -37,7 +37,7 @@ const statusClasses = /* @__PURE__ */ cn(
   statusFixedClasses,
   "p-2 px-3 rounded-xl border-frame border-border",
   "bg-background text-foreground text-xs/4 font-field " +
-    "cursor-pointer hover:bg-accent hover:text-accent-foreground focus-visible:focus-ring",
+    "cursor-pointer hover:bg-accent hover:text-accent-fg focus-visible:focus-ring",
 );
 
 const chevronClasses =

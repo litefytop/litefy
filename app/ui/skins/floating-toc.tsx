@@ -17,8 +17,8 @@ const barActiveClasses = "data-active:scale-x-150 data-active:bg-primary";
 
 const itemBaseClasses =
   "block w-full text-start py-1 ps-3 pe-3 text-sm leading-5 text-foreground cursor-pointer";
-const itemHoverClasses = "hover:bg-accent hover:text-accent-foreground";
-const itemActiveClasses = "data-active:font-strong data-active:text-primary";
+const itemHoverClasses = "hover:bg-accent hover:text-accent-fg";
+const itemActiveClasses = "data-active:font-strong data-active:text-primary-independent";
 const itemIndentClasses =
   "data-[depth=2]:ps-6 data-[depth=3]:ps-9 data-[depth=4]:ps-12 data-[depth=5]:ps-15";
 
@@ -47,7 +47,7 @@ export function FloatingTocBar({ className, ...props }: FloatingTocBarProps) {
 const tocPanelBaseClasses =
   "min-w-40 max-w-[min(--spacing(64),calc(100vw_-_--spacing(8)))] max-h-[min(--spacing(96),60vh)] overflow-auto";
 const tocPanelFaceClasses =
-  "rounded-md border-frame border-border bg-popover text-popover-foreground shadow-elevated p-[calc(var(--radius-md)/2)]";
+  "rounded-md border-frame border-border bg-popover text-popover-fg shadow-elevated p-[calc(var(--radius-md)/2)]";
 
 export function FloatingTocContent({ className, ...props }: FloatingTocContentProps) {
   return (

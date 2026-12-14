@@ -5,7 +5,7 @@ import { useSiteSkin } from "./site-skin";
 export function BareNotFound() {
   const { buttonVariants } = useSiteSkin();
   return (
-    <div className="min-h-screen bg-muted text-muted-foreground">
+    <div className="min-h-screen bg-muted text-muted-fg">
       <main
         className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-4 text-center text-foreground md:px-6 lg:px-8"
       >

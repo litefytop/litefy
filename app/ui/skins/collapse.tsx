@@ -16,7 +16,7 @@ export const collapseRootClasses = /* @__PURE__ */ cn(
 
 export const collapseRootDisabledClasses = /* @__PURE__ */ cn(
   collapseFrameClasses,
-  "bg-disabled text-disabled-foreground shadow-surface",
+  "bg-disabled text-disabled-fg shadow-surface",
 );
 
 export const collapseBorderlessRootClasses = "group flex w-full min-w-0 flex-col";
@@ -61,7 +61,7 @@ export function collapsePartClasses(
   return {
     trigger: /* @__PURE__ */ cn(
       triggerBaseClasses,
-      "cursor-pointer aria-[expanded=false]:hover:bg-accent aria-[expanded=false]:hover:text-accent-foreground focus-visible:focus-ring",
+      "cursor-pointer aria-[expanded=false]:hover:bg-accent aria-[expanded=false]:hover:text-accent-fg focus-visible:focus-ring",
     ),
     icon: iconClasses(direction),
     panel: panelMotionClasses,
@@ -74,10 +74,10 @@ export function collapseDisabledPartClasses(
   borderless = false,
 ): { trigger: string; icon: string; panel?: string; body: string } {
   return {
-    trigger: /* @__PURE__ */ cn(triggerBaseClasses, "cursor-not-allowed text-disabled-foreground"),
+    trigger: /* @__PURE__ */ cn(triggerBaseClasses, "cursor-not-allowed text-disabled-fg"),
     icon: iconClasses(direction),
     panel: panelMotionClasses,
-    body: /* @__PURE__ */ cn(bodyClasses(direction, borderless), "text-disabled-foreground"),
+    body: /* @__PURE__ */ cn(bodyClasses(direction, borderless), "text-disabled-fg"),
   };
 }
 

@@ -1,6 +1,6 @@
 {
   "name": "litefy-theme-tint",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Runtime tinting for Litefy custom styles — snapshot engine, headless hook and anti-flash provider",
   "license": "MIT",
   "type": "module",

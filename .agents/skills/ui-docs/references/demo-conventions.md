@@ -69,7 +69,7 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 按组件列出已定规格；改 demo 时同步对应条目。
 
 - button：`basic` 单枚 primary、`status` 网格状态、`variants` 四个外观、`disabled`、`compact` 紧凑档单枚（`size="compact"`）。
-- card（用户定 2026-12-11 去组件化为纯样式类）：`basic` 静态卡配方（`card` + `bg-card text-card-foreground` 配色 + md 档内层排布）、`button` 可点卡配方（叠 `card-button` 的原生按钮）；两者直接返回原生元素、根带 `mx-auto` 居中令牌；文档页迁 `utility/card`。
+- card（用户定 2026-12-11 去组件化为纯样式类）：`basic` 静态卡配方（`card` + `bg-card text-card-fg` 配色 + md 档内层排布）、`button` 可点卡配方（叠 `card-button` 的原生按钮）；两者直接返回原生元素、根带 `mx-auto` 居中令牌；文档页迁 `utility/card`。
 - card-select：`basic` 单卡（checkbox 语义）、`group` 单选组（mode 默认 single）、`multiple` 多选组（`mode="multiple"`）、`disabled` 禁单卡；`indicator.tsx` 单实例 `indicator={false}`，不进示例墙与注册表。
 - checkbox：`basic` 用 `CheckboxGroup`（模板：有 group 用 group）、`line-through` 经 `common.lineThrough` 统一开启删除线（不堆裸多实例）、`disabled` 禁单控件、`compact` 组形态紧凑档（`size="compact"`）；组条条目级禁用不单独配 demo（API 表已载 `option.disabled`）。
 - check-list-box：`basic` 单实例清单（受控，`CheckListBox` 本身即组形态）、`disabled` 整组禁用、`compact` 紧凑档（`size="compact"`，14px 方框、28px 行、行内距 px-2）。

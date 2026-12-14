@@ -39,7 +39,7 @@ Each reference states when to use a part, its variants and states, and the traps
 - Button variants: primary carries priority, destructive marks high-risk actions only; outline is standalone (topbar, sidebar); text is used inline wherever the same row contains text (table row actions, pagination).
 - Field labels: vertical (default) for form-only pages; horizontal in height-constrained layouts (query form above a table); cell for single-line narrow list rows.
 - Static content never gets hover; a clickable card is a native button or link on `card` + `card-button`.
-- Semantic tokens only (`bg-background`, `text-primary`); never hard-code color values; visual values come from the scheme's design.md.
+- Semantic tokens only (`bg-background`, `text-primary-independent`); never hard-code color values; visual values come from the scheme's design.md.
 - Keep the scheme focus ring (`focus-visible:focus-ring`) and the 44px hit area (`min-h-control`); give icon-only controls an `aria-label`.
 - Start from the template that matches the scenario (`references/templates.md`) instead of inventing a layout.
 

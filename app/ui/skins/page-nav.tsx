@@ -6,7 +6,7 @@ const buttonRootClasses = "flex flex-wrap items-center justify-between gap-x-2 g
 
 const buttonItemClasses = /* @__PURE__ */ cn(
   "inline-flex min-w-0 items-center gap-1 rounded-md px-2 py-1 text-sm text-foreground",
-  "motion-frame hover:bg-accent hover:text-accent-foreground focus-visible:focus-ring",
+  "motion-frame hover:bg-accent hover:text-accent-fg focus-visible:focus-ring",
 );
 
 const nextItemClasses = /* @__PURE__ */ cn(buttonItemClasses, "ms-auto");

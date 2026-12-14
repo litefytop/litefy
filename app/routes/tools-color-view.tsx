@@ -92,26 +92,26 @@ const TOKEN_NAMES = [
   "background",
   "foreground",
   "muted",
-  "muted-foreground",
+  "muted-fg",
   "accent",
-  "accent-foreground",
+  "accent-fg",
   "disabled",
-  "disabled-foreground",
+  "disabled-fg",
     "border",
   "primary",
-  "primary-foreground",
+  "primary-fg",
   "primary-hover",
   "destructive",
-  "destructive-foreground",
+  "destructive-fg",
   "destructive-hover",
   "info",
-  "info-foreground",
+  "info-fg",
   "info-hover",
   "success",
-  "success-foreground",
+  "success-fg",
   "success-hover",
   "warning",
-  "warning-foreground",
+  "warning-fg",
   "warning-hover",
 ] as const;
 
@@ -276,7 +276,7 @@ function PaletteTile({
         style={{ backgroundColor: `var(--${name})` }}
       >
         {copied && (
-          <span className="inline-flex size-8 items-center justify-center rounded-full bg-success text-success-foreground">
+          <span className="inline-flex size-8 items-center justify-center rounded-full bg-success text-success-fg">
             <Check />
           </span>
         )}
@@ -299,7 +299,7 @@ function TokenPairs({ lang }: { lang: "en" | "zh" }) {
       setRows(
         TOKEN_PAIRS.map((name) => {
           const bg = resolveColor(`var(--${name})`);
-          const fg = resolveColor(`var(--${name}-foreground)`);
+          const fg = resolveColor(`var(--${name}-fg)`);
           const ratio = bg && fg ? contrastRatio(bg, fg) : null;
           return { name, ratio };
         }),
@@ -314,7 +314,7 @@ function TokenPairs({ lang }: { lang: "en" | "zh" }) {
     return () => mo.disconnect();
   }, []);
   return (
-    <div className="card bg-card text-card-foreground max-w-none"><div className={`flex flex-col ${DENSITY.sectionGap} ${DENSITY.cardPad}`}>
+    <div className="card bg-card text-card-fg max-w-none"><div className={`flex flex-col ${DENSITY.sectionGap} ${DENSITY.cardPad}`}>
       <div className="flex items-baseline justify-between gap-2">
         <h2 className="text-lg font-semibold">{t.pairs}</h2>
         <span className="text-xs text-foreground">{t.pairsNote}</span>
@@ -328,7 +328,7 @@ function TokenPairs({ lang }: { lang: "en" | "zh" }) {
               className={`flex flex-col justify-between rounded-sm border border-border p-3 ${DENSITY.pairCell}`}
               style={{
                 backgroundColor: `var(--${name})`,
-                color: `var(--${name}-foreground)`,
+                color: `var(--${name}-fg)`,
               }}
             >
               <span className="text-2xl font-bold leading-none">Aa</span>
@@ -339,7 +339,7 @@ function TokenPairs({ lang }: { lang: "en" | "zh" }) {
                     {ratio === null ? "—" : ratio.toFixed(2)}
                   </span>
                   <span
-                    className={`inline-flex h-5 items-center rounded-sm px-1.5 text-xs leading-4 font-medium ${g.pass ? "bg-success text-success-foreground" : "bg-destructive text-destructive-foreground"}`}
+                    className={`inline-flex h-5 items-center rounded-sm px-1.5 text-xs leading-4 font-medium ${g.pass ? "bg-success text-success-fg" : "bg-destructive text-destructive-fg"}`}
                   >
                     {g.text}
                   </span>
@@ -422,7 +422,7 @@ export function ColorToolsView() {
 
   const ratio = computed?.ratio ?? null;
   const badge = (label: string, need: number, pass: boolean) => (
-    <span key={label} className={`inline-flex h-5 items-center gap-1 rounded-sm px-2 text-xs leading-4 font-medium whitespace-nowrap ${pass ? "bg-success text-success-foreground" : "bg-destructive text-destructive-foreground"}`}>
+    <span key={label} className={`inline-flex h-5 items-center gap-1 rounded-sm px-2 text-xs leading-4 font-medium whitespace-nowrap ${pass ? "bg-success text-success-fg" : "bg-destructive text-destructive-fg"}`}>
       {label} {need} {pass ? "✓" : "✗"}
     </span>
   );
@@ -446,7 +446,7 @@ export function ColorToolsView() {
         </header>
 
         <div className={`grid ${DENSITY.sectionGap} grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))] items-start`}>
-          <div className="card bg-card text-card-foreground max-w-none"><div className={`flex flex-col ${DENSITY.sectionGap} ${DENSITY.cardPad}`}>
+          <div className="card bg-card text-card-fg max-w-none"><div className={`flex flex-col ${DENSITY.sectionGap} ${DENSITY.cardPad}`}>
             <div className="flex items-baseline justify-between gap-2">
               <h2 className="text-lg font-semibold">{t.effective}</h2>
               <span className="text-xs text-foreground">{t.effNote}</span>
@@ -486,7 +486,7 @@ export function ColorToolsView() {
                 />
               </div>
             </div>
-            <div className="flex items-center gap-4 p-4 rounded-lg border bg-muted text-muted-foreground">
+            <div className="flex items-center gap-4 p-4 rounded-lg border bg-muted text-muted-fg">
               <Swatch color={computed?.composite ?? null} className={DENSITY.resultSwatch} />
               <div className="flex flex-col gap-1" style={{ minWidth: 0 }}>
                 <span className="font-mono text-sm font-medium truncate">
@@ -500,7 +500,7 @@ export function ColorToolsView() {
                 <Button
                   data-variant="outline"
                   icon={<Copy aria-hidden />}
-                  status={{ icon: <Check className="rounded-full bg-success text-success-foreground p-0.5" />, active: hexCopied }}
+                  status={{ icon: <Check className="rounded-full bg-success text-success-fg p-0.5" />, active: hexCopied }}
                   disabled={!computed?.composite}
                   onClick={() => {
                     if (computed?.composite) flashHex(toHex(computed.composite));
@@ -515,7 +515,7 @@ export function ColorToolsView() {
             </div>
           </div></div>
 
-          <div className="card bg-card text-card-foreground max-w-none"><div className={`flex flex-col ${DENSITY.sectionGap} ${DENSITY.cardPad}`}>
+          <div className="card bg-card text-card-fg max-w-none"><div className={`flex flex-col ${DENSITY.sectionGap} ${DENSITY.cardPad}`}>
             <h2 className="text-lg font-semibold">{t.contrast}</h2>
             <div className="grid gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
               <ColorField label={t.text} value={txt} onChange={setTxt} />
@@ -555,7 +555,7 @@ export function ColorToolsView() {
           </div></div>
         </div>
 
-        <div className="card bg-card text-card-foreground max-w-none"><div className={`flex flex-col ${DENSITY.sectionGap} ${DENSITY.cardPad}`}>
+        <div className="card bg-card text-card-fg max-w-none"><div className={`flex flex-col ${DENSITY.sectionGap} ${DENSITY.cardPad}`}>
           <div className="flex items-baseline justify-between gap-2">
             <h2 className="text-lg font-semibold">{t.tokens}</h2>
             <span className="text-xs text-foreground">{t.tokensNote}</span>

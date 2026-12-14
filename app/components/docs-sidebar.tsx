@@ -113,7 +113,7 @@ export function SidebarPanel({
           to={toSchemeHref(pathname, `/${locale}`)}
           className="flex items-center gap-2 font-medium"
         >
-          <span dangerouslySetInnerHTML={{ __html: logoRaw }} className="size-8 text-muted-foreground fill-current" />
+          <span dangerouslySetInnerHTML={{ __html: logoRaw }} className="size-8 text-muted-fg fill-current" />
           {appName}
         </Link>
         {onCollapse && (
@@ -123,7 +123,7 @@ export function SidebarPanel({
             aria-label={labelsOf(locale).collapseSidebar}
             title={labelsOf(locale).collapseSidebar}
             onClick={onCollapse}
-            className="ms-auto text-muted-foreground"
+            className="ms-auto text-muted-fg"
             icon={<PanelLeft className="size-4" aria-hidden />}
           />
         )}
@@ -134,7 +134,7 @@ export function SidebarPanel({
             aria-label={labelsOf(locale).menu}
             title={labelsOf(locale).menu}
             onClick={onClose}
-            className="ms-auto text-muted-foreground"
+            className="ms-auto text-muted-fg"
             icon={<X className="size-4" aria-hidden />}
           />
         )}
@@ -156,9 +156,9 @@ export function SidebarPanel({
               navigate(href);
             }}
             classNames={{
-              trigger: "text-muted-foreground",
-              item: "text-muted-foreground",
-              label: "text-muted-foreground",
+              trigger: "text-muted-fg",
+              item: "text-muted-fg",
+              label: "text-muted-fg",
             }}
           />
         </nav>

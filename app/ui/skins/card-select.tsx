@@ -11,7 +11,7 @@ const rootLayoutClasses =
   "flex w-full min-w-0 max-w-[24rem] items-start gap-x-4 p-4 text-left select-none";
 
 /* 卡面 = card 类（结构框）+ 配色两件，见 ui/schemes/card.md */
-const cardClasses = "card bg-card text-card-foreground";
+const cardClasses = "card bg-card text-card-fg";
 
 const rootClasses = /* @__PURE__ */ cn(
   cardClasses,
@@ -25,7 +25,7 @@ const rootClasses = /* @__PURE__ */ cn(
 const rootDisabledClasses = /* @__PURE__ */ cn(
   cardClasses,
   rootLayoutClasses,
-  "cursor-not-allowed bg-disabled text-disabled-foreground",
+  "cursor-not-allowed bg-disabled text-disabled-fg",
 );
 
 // 卡片版 indicator：与 radio/checkbox 现用 indicator 同源，
@@ -38,7 +38,7 @@ const radioIndicatorClasses =
 const checkboxIndicatorClasses =
   "relative inline-flex size-4 shrink-0 items-center justify-center rounded-xs border-hair bg-background shadow-unchecked " +
   "text-foreground motion-frame " +
-  "data-selected:border-0 data-selected:bg-primary data-selected:text-primary-foreground data-selected:shadow-checked";
+  "data-selected:border-0 data-selected:bg-primary data-selected:text-primary-fg data-selected:shadow-checked";
 
 const indicatorHiddenClasses = "sr-only";
 

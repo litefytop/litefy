@@ -13,7 +13,7 @@ const hintFooterClasses = /* @__PURE__ */ cn(
   "pointer-coarse:hidden max-sm:hidden",
 );
 const hintRowClasses = "flex items-center gap-x-2 text-xs text-foreground";
-const hintKeyClasses = "kbd bg-muted text-muted-foreground";
+const hintKeyClasses = "kbd bg-muted text-muted-fg";
 
 const triggerClasses =
   "flex min-h-field w-full min-w-0 flex-wrap items-center gap-1 border-0 bg-transparent px-2 text-left outline-none";
@@ -32,13 +32,13 @@ const optionClasses = /* @__PURE__ */ cn(
 );
 const optionDisabledClasses = /* @__PURE__ */ cn(
   optionLayoutClasses,
-  "cursor-not-allowed bg-disabled text-disabled-foreground",
+  "cursor-not-allowed bg-disabled text-disabled-fg",
 );
 const optionClassesByState = ({ disabled }: SlotState) =>
   disabled ? optionDisabledClasses : optionClasses;
 
-const checkClasses = "size-4 shrink-0 text-primary";
-const checkDisabledClasses = "size-4 shrink-0 text-disabled-foreground";
+const checkClasses = "size-4 shrink-0 text-primary-independent";
+const checkDisabledClasses = "size-4 shrink-0 text-disabled-fg";
 
 const floatValueClasses = /* @__PURE__ */ cn(
   "min-w-0 flex-1 truncate data-empty:opacity-0",
@@ -65,7 +65,7 @@ export function MultiSelect({
               label: /* @__PURE__ */ cn(
                 "block select-none text-sm control-label",
                 fieldFloatingLabelClasses,
-                disabled && "text-disabled-foreground",
+                disabled && "text-disabled-fg",
               ),
             }
           : fieldChromeClasses,
@@ -75,7 +75,7 @@ export function MultiSelect({
       classNames={mergeStateSlots(
         {
           content:
-            "w-fit min-w-0 max-w-[min(20rem,calc(100vw_-_1rem))] rounded-md border-frame border-border bg-popover text-popover-foreground shadow-elevated p-[calc(var(--radius-md)/2)]",
+            "w-fit min-w-0 max-w-[min(20rem,calc(100vw_-_1rem))] rounded-md border-frame border-border bg-popover text-popover-fg shadow-elevated p-[calc(var(--radius-md)/2)]",
           list: listClasses,
           group: groupClasses,
           option: optionClassesByState,

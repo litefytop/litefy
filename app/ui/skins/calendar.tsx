@@ -37,13 +37,13 @@ const weekClasses = "grid grid-cols-7 data-[cols=3]:grid-cols-3";
 
 const weekdayClasses = ({ disabled }: SlotState) =>
   "flex h-8 items-center justify-center text-xs control-label " +
-  (disabled ? "text-disabled-foreground" : "text-foreground");
+  (disabled ? "text-disabled-fg" : "text-foreground");
 
 const dayBaseClasses =
   "flex min-h-control cursor-pointer items-center justify-center rounded-none text-sm font-field tabular-nums select-none focus-visible:focus-ring-inset";
 
 const dayDisabledClasses =
-  "flex min-h-control cursor-not-allowed items-center justify-center rounded-none bg-disabled text-sm font-field tabular-nums select-none text-disabled-foreground";
+  "flex min-h-control cursor-not-allowed items-center justify-center rounded-none bg-disabled text-sm font-field tabular-nums select-none text-disabled-fg";
 
 
 export const calendarRootClasses = rootClasses;
@@ -77,16 +77,16 @@ export const calendarClasses = {
     disabled
       ? dayDisabledClasses
       : active
-        ? /* @__PURE__ */ cn(dayBaseClasses, "bg-primary text-primary-foreground")
+        ? /* @__PURE__ */ cn(dayBaseClasses, "bg-primary text-primary-fg")
         : outsideMonth
-          ? /* @__PURE__ */ cn(dayBaseClasses, "bg-muted text-muted-foreground")
-          : /* @__PURE__ */ cn(dayBaseClasses, "hover:bg-accent hover:text-accent-foreground"),
+          ? /* @__PURE__ */ cn(dayBaseClasses, "bg-muted text-muted-fg")
+          : /* @__PURE__ */ cn(dayBaseClasses, "hover:bg-accent hover:text-accent-fg"),
 };
 
 export const calendarPartClasses = calendarClasses;
 
 const rootDisabledClasses =
-  "flex w-full min-w-0 max-w-[calc(7*var(--width-control)+6*var(--spacing))] flex-col rounded-lg border-frame bg-disabled p-3 text-disabled-foreground shadow-surface";
+  "flex w-full min-w-0 max-w-[calc(7*var(--width-control)+6*var(--spacing))] flex-col rounded-lg border-frame bg-disabled p-3 text-disabled-fg shadow-surface";
 
 const rootClassesByState = (disabled: boolean | undefined) =>
   disabled ? rootDisabledClasses : rootClasses;

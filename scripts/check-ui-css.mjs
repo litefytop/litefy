@@ -27,6 +27,9 @@ const RELATIVE_JUSTIFIED = new Map([
   ["skins/number.tsx", ["relative"]],
   // components/form.tsx 字段壳 relative 锚定 error 覆盖层——absolute 在 fieldChromeClasses.error（用户定 2026-12-09 已迁 skins/field.tsx），闭包静态扫不到
   ["components/form.tsx", ["relative"]],
+  // skins/dropdown-select.tsx 壳 relative 锚定骨架渲染的键盘提示零尺寸锚点——absolute 在 components/select.tsx（用户定 2026-12-14），
+  // 本皮肤无同名骨架镜像、起始文件自身导入又不入闭包（closureOf 预标 seen），静态扫不到
+  ["skins/dropdown-select.tsx", ["relative"]],
 ]);
 // 规则 3 确有语义的豁免（相对 app/ui 的 posix 路径 → 工具类 token 数组）
 const DISPLAY_JUSTIFIED = new Map([]);

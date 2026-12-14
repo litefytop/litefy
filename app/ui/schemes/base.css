@@ -35,34 +35,35 @@
   --color-track-line: var(--track-line);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
+  --color-muted-fg: var(--muted-fg);
   --color-disabled: var(--disabled);
-  --color-disabled-foreground: var(--disabled-foreground);
+  --color-disabled-fg: var(--disabled-fg);
   --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-fg: var(--accent-fg);
   --color-border: var(--border);
   --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
+  --color-card-fg: var(--card-fg);
   --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
+  --color-popover-fg: var(--popover-fg);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-fg: var(--primary-fg);
   --color-primary-hover: var(--primary-hover);
   --color-column: var(--primary);
   --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-fg: var(--destructive-fg);
   --color-destructive-hover: var(--destructive-hover);
   --color-info: var(--info);
-  --color-info-foreground: var(--info-foreground);
+  --color-info-fg: var(--info-fg);
   --color-info-hover: var(--info-hover);
   --color-success: var(--success);
-  --color-success-foreground: var(--success-foreground);
+  --color-success-fg: var(--success-fg);
   --color-success-hover: var(--success-hover);
   --color-warning: var(--warning);
-  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-fg: var(--warning-fg);
   --color-warning-hover: var(--warning-hover);
+  --color-primary-independent: var(--text-primary-independent);
   --color-destructive-independent: var(--text-destructive-independent);
   --color-info-independent: var(--text-info-independent);
   --color-success-independent: var(--text-success-independent);
@@ -323,7 +324,7 @@
 }
 
 /* 次要文字档：画布上的次级墨（说明、读数、未选中、注记）。
-   与 muted-foreground 分工明确——后者是「次要背景上的墨」，只在铺了
+   与 muted-fg 分工明确——后者是「次要背景上的墨」，只在铺了
    bg-muted 系的面上用；本档答的是「画布上的弱化文字」，随日 / 夜换值。
    值走 --typo-secondary-color / -dark 两槽（机制值通道，同 --link 先例，
    不是色板槽位，不进色板门禁）。 */
@@ -352,7 +353,7 @@
   border: var(--typo-code-border, 1px solid var(--border));
   border-radius: var(--typo-code-radius, var(--radius-xs));
   background-color: var(--typo-code-bg, var(--muted));
-  color: var(--typo-code-foreground, var(--muted-foreground));
+  color: var(--typo-code-foreground, var(--muted-fg));
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   font-weight: var(--font-weight-medium);
@@ -385,7 +386,7 @@
     block-size: calc(var(--spacing) * 3.5);
     margin-inline-start: calc(var(--spacing) * 1);
     vertical-align: -0.125em;
-    background-color: var(--muted-foreground);
+    background-color: var(--muted-fg);
     mask:
       url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill='none'%20stroke='%23000'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%20d='M7%207h10v10'/%3E%3Cpath%20fill='none'%20stroke='%23000'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%20d='M7%2017%2017%207'/%3E%3C/svg%3E")
       center / contain no-repeat;
@@ -406,7 +407,7 @@
 }
 
 /* Kbd is a static keycap shape. Colors are given by each consumer's class
-   string: bg-muted text-muted-foreground, hover:bg-accent hover:text-accent-foreground. */
+   string: bg-muted text-muted-fg, hover:bg-accent hover:text-accent-fg. */
 @utility kbd {
   display: inline-flex;
   vertical-align: middle;
@@ -427,7 +428,7 @@
 }
 
 /* Chip is an inline label shell: geometry, hairline and typography only.
-   Colors (bg-background text-foreground, bg-primary text-primary-foreground, ...)
+   Colors (bg-background text-foreground, bg-primary text-primary-fg, ...)
    stay in the consumer's class string, same as kbd and card. */
 @utility chip {
   display: inline-flex;
@@ -444,7 +445,7 @@
 }
 
 /* Card is a static card surface: structure, radius, hairline border and block
-   shadow only. Colors (bg-card / text-card-foreground) stay in the consumer's
+   shadow only. Colors (bg-card / text-card-fg) stay in the consumer's
    class string so disabled / checked overrides keep the known bg-* cascade. */
 @utility card {
   display: block;
@@ -698,8 +699,8 @@
    the two primary-only position/size answers below. The primary family is
    the user-set 2026-12-05 trio: --primary is the strong variant — the solid
    lane (control-owned activation surfaces and icon-grade indicators read
-   bg-primary + text-primary-foreground) and the brand text / marker / line
-   / stroke colour; --primary-foreground pairs with the strong block. */
+   bg-primary + text-primary-fg) and the brand text / marker / line
+   / stroke colour; --primary-fg pairs with the strong block. */
 @utility bg-background {
   background-color: var(--color-background);
   background-image: var(--fill-background, none);
@@ -851,7 +852,7 @@
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--fill-column-hover, var(--muted-foreground));
+    background: var(--fill-column-hover, var(--muted-fg));
   }
 
   ::-webkit-scrollbar-button {

@@ -17,7 +17,7 @@
    - 下界口径：最宽页码簇 + 簇间距 + 概要预算 = 标准档 `@3xl`；28px 紧凑档下各簇实测宽度待施工后复测回填（旧 44px 档实测值 283 / 304 / 460 / 768px 随紧凑档作废）
 3. 形态类名集中在皮肤常量、按形态分离：首末钮 `@3xl:hidden`、页码列 `hidden @3xl:flex grow justify-between`、跳页输入与总页数 `@3xl:hidden`；概要不带形态类（不定基、不截断）。消费方覆盖同名槽即改写形态，这是唯一的强制手段——组件不设形态 prop。
 4. 页码列两端对齐（用户定 2026-12-11）：页码列 `grow justify-between` 撑满 controls 剩余行宽，首页恒靠列首、末页恒靠列尾（首末项恒渲染），中间窗口页码与省略号按剩余空间摊开；`gap-x-2` 保留为拥挤时的最小间距兜底。页码项本身为 text 角色按钮 + `w-control px-0`（28px 紧凑方格命中区，令牌级联所得）+ `tabular-nums` + `text-sm`，hover 随 text 角色加下划线；当前页由 `[aria-current=page]` 直答：文字转 `primary`（品牌文字读 `primary` 深色档，亮暗档画布可读，用户定 2026-12-05）+ 最重字重（`font-strong`）+ 下划线，不改背景色；动效束随按钮档。
-5. 跳页档翻页钮（nav 与首末钮）：text 角色按钮 + `w-control`（28px 方格，图标居中由 `pure-icon` utility 作答，骨架钩子只发射属性）+ `text-sm`；禁用极由骨架 `disabled` 驱动，皮肤整串替换为 `text-disabled-foreground` + `cursor-not-allowed` 并去掉 hover。
+5. 跳页档翻页钮（nav 与首末钮）：text 角色按钮 + `w-control`（28px 方格，图标居中由 `pure-icon` utility 作答，骨架钩子只发射属性）+ `text-sm`；禁用极由骨架 `disabled` 驱动，皮肤整串替换为 `text-disabled-fg` + `cursor-not-allowed` 并去掉 hover。
 6. 省略号：控件方格（`size-control min-w-control`）无按钮框，`foreground` 文字色 + `size-4` 图形——与两侧页码同盒同高；非交互件，无 hover。
 7. 概要行：`shrink-0 max-w-full text-sm leading-5 font-field text-foreground`——自然宽占位，左聚拢；页码档页码列 `grow` 撑满行宽时概要独立成行（flex-wrap 换行所得，骨架不感知），概要自身比容器还长时 `max-w-full` 让它折行读完。不设省略号、不挂 `title`：`title` 在触屏与键盘通道都不显示（可操作律第 26 条），不能作为被裁文本的兜底。
 8. 跳页输入：`w-11 shrink-0 rounded-sm border-hair border-border bg-background px-1 py-1 text-center text-sm leading-5 tabular-nums text-foreground shadow-frame focus-visible:focus-ring`——输入框铺 `bg-background` 并配 `text-foreground`（控件静置面归 background，见 `.agents/docs/blueprints/app/ui/schemes/elevation.md`），高度 4 + 20 + 4 = 28px 与紧凑令牌对齐；总页数读 `foreground`、`whitespace-nowrap tabular-nums`。跳页本质是输入问题，不用 Select / Combobox。

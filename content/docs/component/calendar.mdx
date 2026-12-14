@@ -170,7 +170,7 @@ A single day cell, rendered as a button.
 | Prop | Type | Description |
 | --- | --- | --- |
 | `date` | `Date` | Date this cell renders (shows `date.getDate()`) |
-| `outsideMonth` | `boolean` | Fades the cell with `bg-muted` and `text-muted-foreground`, defaults to `false` |
+| `outsideMonth` | `boolean` | Fades the cell with `bg-muted` and `text-muted-fg`, defaults to `false` |
 | `selected` | `boolean` | Highlights the cell as active, defaults to `false` |
 | `tabStop` | `boolean` | Roving tabindex: `true` makes this the only tab stop; omitted keeps native Tab behavior |
 | `rangeRole` | `"start" \| "end" \| "between"` | Range role, emitting `data-range` and feeding `aria-selected`; omitted means outside the range |
@@ -195,7 +195,7 @@ Arrows past the visible range page and restore focus; each grid has exactly one 
 
 | Attribute | Description |
 | --- | --- |
-| `[data-outside-month]` | On a day cell — present for adjacent-month dates, using `bg-muted` and `text-muted-foreground`, no radius, selection and focus intact |
+| `[data-outside-month]` | On a day cell — present for adjacent-month dates, using `bg-muted` and `text-muted-fg`, no radius, selection and focus intact |
 | `[data-disabled]` | On the root — present while the whole calendar is disabled |
 | `[data-view]` | On the month / year grids — `"month"` or `"year"`; absent on the day grid |
 | `[data-active]` | On a title button — present for the button matching the current view |

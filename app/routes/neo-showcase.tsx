@@ -117,9 +117,9 @@ const COPY: Record<
         { token: "--warning", role: "Warning fill" },
       ],
       pairs: [
-        { label: "BRAND TEXT ON BRAND", fg: "--primary-foreground", bg: "--primary" },
-        { label: "SURFACE TEXT ON MUTED", fg: "--muted-foreground", bg: "--muted" },
-        { label: "ACCENT TEXT ON ACCENT", fg: "--accent-foreground", bg: "--accent" },
+        { label: "BRAND TEXT ON BRAND", fg: "--primary-fg", bg: "--primary" },
+        { label: "SURFACE TEXT ON MUTED", fg: "--muted-fg", bg: "--muted" },
+        { label: "ACCENT TEXT ON ACCENT", fg: "--accent-fg", bg: "--accent" },
         { label: "BODY ON CANVAS", fg: "--foreground", bg: "--background" },
       ],
     },
@@ -140,7 +140,7 @@ const COPY: Record<
           tag: "Rule 02 — Brutal Snap",
           color: GREEN_N,
           dark: false,
-          code: "bg-background hover:bg-accent hover:text-accent-foreground transition-[box-shadow,translate] duration-150 ease-out",
+          code: "bg-background hover:bg-accent hover:text-accent-fg transition-[box-shadow,translate] duration-150 ease-out",
           desc: "Instant hard-cut background switch on hover. NO gradients, NO opacity fade. Sharp instantaneous snap.",
           demo: "HOVER ME",
         },
@@ -156,7 +156,7 @@ const COPY: Record<
           tag: "Rule 04 — Heavy Hover",
           color: ORANGE_N,
           dark: false,
-          code: "shadow-[8px_8px_0_0_var(--color-background)] hover:shadow-[12px_12px_0_0_var(--color-primary)] hover:bg-accent hover:text-accent-foreground",
+          code: "shadow-[8px_8px_0_0_var(--color-background)] hover:shadow-[12px_12px_0_0_var(--color-primary)] hover:bg-accent hover:text-accent-fg",
           desc: "Cards on hover: shadow grows one notch (8 → 12) AND switches to pink. Background snaps. Physical impact.",
           demo: "",
         },
@@ -208,7 +208,7 @@ const COPY: Record<
         "shadow-brutal-4 / hover:shadow-brutal-6 — hard offset shadow, zero blur",
         "rounded-none — zero border radius always",
         "font-black for headings, sans for body",
-        "hover:bg-accent hover:text-accent-foreground — hard instant colour snap",
+        "hover:bg-accent hover:text-accent-fg — hard instant colour snap",
         "active:translate-x-2 active:translate-y-2 active:shadow-none — crushing press",
         "hover:shadow-[6px_6px_0_0_var(--color-background)] — hover only deepens the shadow, without displacement",
         "transition-[box-shadow,translate] duration-150 ease-out — fast, brutal timing",
@@ -276,9 +276,9 @@ const COPY: Record<
         { token: "--warning", role: "警示填充" },
       ],
       pairs: [
-        { label: "品牌文字 压 品牌色", fg: "--primary-foreground", bg: "--primary" },
-        { label: "表面文字 压 凹槽底", fg: "--muted-foreground", bg: "--muted" },
-        { label: "强调文字 压 强调色", fg: "--accent-foreground", bg: "--accent" },
+        { label: "品牌文字 压 品牌色", fg: "--primary-fg", bg: "--primary" },
+        { label: "表面文字 压 凹槽底", fg: "--muted-fg", bg: "--muted" },
+        { label: "强调文字 压 强调色", fg: "--accent-fg", bg: "--accent" },
         { label: "正文 压 画布", fg: "--foreground", bg: "--background" },
       ],
     },
@@ -299,7 +299,7 @@ const COPY: Record<
           tag: "法则 02 — 野兽硬切",
           color: GREEN_N,
           dark: false,
-          code: "bg-background hover:bg-accent hover:text-accent-foreground transition-[box-shadow,translate] duration-150 ease-out",
+          code: "bg-background hover:bg-accent hover:text-accent-fg transition-[box-shadow,translate] duration-150 ease-out",
           desc: "悬停背景色瞬间硬切。不用渐变、不用透明度淡出，切换就是切换。",
           demo: "悬停我",
         },
@@ -315,7 +315,7 @@ const COPY: Record<
           tag: "法则 04 — 重磅悬停",
           color: ORANGE_N,
           dark: false,
-          code: "shadow-[8px_8px_0_0_var(--color-background)] hover:shadow-[12px_12px_0_0_var(--color-primary)] hover:bg-accent hover:text-accent-foreground",
+          code: "shadow-[8px_8px_0_0_var(--color-background)] hover:shadow-[12px_12px_0_0_var(--color-primary)] hover:bg-accent hover:text-accent-fg",
           desc: "卡片悬停：阴影升一档（8 → 12）并换成玫红色。背景色硬切。物理冲击。",
           demo: "",
         },
@@ -367,7 +367,7 @@ const COPY: Record<
         "shadow-brutal-4 / hover:shadow-brutal-6——硬边位移阴影，模糊半径 0",
         "rounded-none——永远零圆角",
         "标题 font-black，正文 sans",
-        "hover:bg-accent hover:text-accent-foreground——背景色瞬间硬切",
+        "hover:bg-accent hover:text-accent-fg——背景色瞬间硬切",
         "active:translate-x-2 active:translate-y-2 active:shadow-none——碾压按压",
         "hover:shadow-[6px_6px_0_0_var(--color-background)]——悬停只增重，不位移",
         "transition-[box-shadow,translate] duration-150 ease-out——快、狠、准",
@@ -407,7 +407,7 @@ export default function NeoShowcasePage() {
   const t = COPY[lang === "zh" ? "zh" : "en"];
   return (
     <SiteSkinProvider skin={siteSkin}>
-      <div className="bg-muted text-muted-foreground antialiased">
+      <div className="bg-muted text-muted-fg antialiased">
         <SiteHeader t={t} lang={lang === "zh" ? "zh" : "en"} />
         <main className="bg-background text-foreground">
           <Hero t={t} lang={lang === "zh" ? "zh" : "en"} />
@@ -445,7 +445,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
           <span className="bg-foreground px-1.5 py-1 text-sm font-black uppercase tracking-widest text-background md:text-base">
             {t.brand[0]}
           </span>
-          <span className="max-sm:hidden bg-primary px-1.5 py-1 text-sm font-black uppercase tracking-widest text-primary-foreground md:text-base">
+          <span className="max-sm:hidden bg-primary px-1.5 py-1 text-sm font-black uppercase tracking-widest text-primary-fg md:text-base">
             {t.brand[1]}
           </span>
         </Link>
@@ -495,7 +495,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
 function Hero({ t, lang }: { t: T; lang: Lang }) {
   const { buttonVariants } = useSiteSkin();
   return (
-    <section className="relative overflow-hidden border-b-4 border-border bg-muted pt-12 pb-0 text-muted-foreground md:pt-14">
+    <section className="relative overflow-hidden border-b-4 border-border bg-muted pt-12 pb-0 text-muted-fg md:pt-14">
       <div className="brutal-march-anim absolute left-0 right-0 top-14 h-1 md:top-16" />
       <div className="relative mx-auto max-w-288 px-2 pt-6 pb-0 md:px-4 md:pt-10">
         <span className="mb-3 inline-flex items-center gap-1 border-2 border-foreground bg-foreground px-2 py-1 text-xs font-black uppercase tracking-overline text-background dark:text-background">
@@ -632,7 +632,7 @@ function LawsSection({ t }: { t: T }) {
                 {i === 0 ? (
                   <div className="flex items-center justify-center border-2 border-background/20 bg-background/5 py-3">
                     <div className="text-center">
-                      <div className="mb-2 inline-block cursor-pointer border-4 border-background bg-primary px-4 py-2 text-base font-black uppercase tracking-wider text-primary-foreground shadow-[8px_8px_0_0_var(--color-background)] hover:shadow-[12px_12px_0_0_var(--color-background)] active:translate-x-2 active:translate-y-2 active:shadow-none transition-[box-shadow,translate] duration-150 ease-out">
+                      <div className="mb-2 inline-block cursor-pointer border-4 border-background bg-primary px-4 py-2 text-base font-black uppercase tracking-wider text-primary-fg shadow-[8px_8px_0_0_var(--color-background)] hover:shadow-[12px_12px_0_0_var(--color-background)] active:translate-x-2 active:translate-y-2 active:shadow-none transition-[box-shadow,translate] duration-150 ease-out">
                         {rule.demo}
                       </div>
                       <p className="font-mono text-xs text-background/60 uppercase">{l.crushNote}</p>
@@ -641,7 +641,7 @@ function LawsSection({ t }: { t: T }) {
                 ) : i === 1 ? (
                   <div className="flex items-center justify-center border-2 border-background/20 bg-background/5 py-3">
                     <div className="text-center">
-                      <div className="mb-2 inline-block cursor-pointer border-4 border-background bg-background px-4 py-2 text-base font-black uppercase tracking-wider text-foreground shadow-[8px_8px_0_0_var(--color-background)] hover:bg-accent hover:text-accent-foreground hover:shadow-[12px_12px_0_0_var(--color-background)] active:translate-x-2 active:translate-y-2 active:shadow-none transition-[box-shadow,translate] duration-150 ease-out">
+                      <div className="mb-2 inline-block cursor-pointer border-4 border-background bg-background px-4 py-2 text-base font-black uppercase tracking-wider text-foreground shadow-[8px_8px_0_0_var(--color-background)] hover:bg-accent hover:text-accent-fg hover:shadow-[12px_12px_0_0_var(--color-background)] active:translate-x-2 active:translate-y-2 active:shadow-none transition-[box-shadow,translate] duration-150 ease-out">
                         {rule.demo}
                       </div>
                       <p className="font-mono text-xs text-background/60 uppercase">{l.snapNote}</p>
@@ -660,7 +660,7 @@ function LawsSection({ t }: { t: T }) {
                 ) : (
                   <div className="flex items-center justify-center border-2 border-background/20 bg-background/5 py-3">
                     <div className="w-full px-2 text-center">
-                      <div className="mb-2 cursor-pointer border-4 border-background bg-background p-2.5 text-left text-foreground shadow-[8px_8px_0_0_var(--color-background)] transition-[box-shadow,translate] duration-150 ease-out hover:bg-accent hover:text-accent-foreground hover:shadow-[12px_12px_0_0_var(--color-primary)]">
+                      <div className="mb-2 cursor-pointer border-4 border-background bg-background p-2.5 text-left text-foreground shadow-[8px_8px_0_0_var(--color-background)] transition-[box-shadow,translate] duration-150 ease-out hover:bg-accent hover:text-accent-fg hover:shadow-[12px_12px_0_0_var(--color-primary)]">
                         <div className="mb-0.5 text-sm font-black uppercase">{l.cardTitle}</div>
                         <div className="font-mono text-xs opacity-60">{l.cardBody}</div>
                       </div>
@@ -787,7 +787,7 @@ function RulesSection({ t }: { t: T }) {
         <div className="grid grid-cols-1 gap-0 border-4 border-border md:grid-cols-2">
           <div className="border-border p-3 md:border-r-4 md:p-5">
             <div className="mb-3 flex items-center gap-1.5 border-b-4 border-border pb-2">
-              <div className="flex size-8 items-center justify-center border-4 border-border bg-muted text-muted-foreground">
+              <div className="flex size-8 items-center justify-center border-4 border-border bg-muted text-muted-fg">
                 <Check className="size-4" />
               </div>
               <h3 className="text-lg font-black tracking-widest uppercase">{r.doTitle}</h3>
@@ -803,7 +803,7 @@ function RulesSection({ t }: { t: T }) {
           </div>
           <div className="p-3 md:p-5 max-md:border-t-4 max-md:border-border">
             <div className="mb-3 flex items-center gap-1.5 border-b-4 border-border pb-2">
-              <div className="flex size-8 items-center justify-center border-4 border-border bg-primary text-primary-foreground">
+              <div className="flex size-8 items-center justify-center border-4 border-border bg-primary text-primary-fg">
                 <X className="size-4" />
               </div>
               <h3 className="text-lg font-black tracking-widest uppercase">{r.dontTitle}</h3>
@@ -829,11 +829,11 @@ function ClosingSection({ t }: { t: T }) {
     <section className={`border-b-4 border-border bg-primary ${SECTION}`}>
       <div className="mx-auto max-w-288">
         <div className="mb-1">
-          <span className={`${EYEBROW} text-primary-foreground`}>{c.eyebrow}</span>
-          <h2 className={`${HEADLINE} mb-1 text-primary-foreground`}>{c.title}</h2>
+          <span className={`${EYEBROW} text-primary-fg`}>{c.eyebrow}</span>
+          <h2 className={`${HEADLINE} mb-1 text-primary-fg`}>{c.title}</h2>
         </div>
         <div className="mb-6">
-          <p className={`max-w-168 ${LEAD} text-primary-foreground`}>{c.lead}</p>
+          <p className={`max-w-168 ${LEAD} text-primary-fg`}>{c.lead}</p>
         </div>
         <div className="grid grid-cols-1 gap-0 border-4 border-border sm:grid-cols-2 md:grid-cols-3">
           {c.cards.map((card, i) => {
@@ -883,7 +883,7 @@ function SiteFooter({ t }: { t: T }) {
             <div className="bg-background px-1.5 py-1 text-base font-black tracking-widest text-foreground uppercase">
               {t.brand[0]}
             </div>
-            <div className="bg-primary px-1.5 py-1 text-base font-black tracking-widest text-primary-foreground uppercase">
+            <div className="bg-primary px-1.5 py-1 text-base font-black tracking-widest text-primary-fg uppercase">
               {t.brand[1]}
             </div>
           </div>

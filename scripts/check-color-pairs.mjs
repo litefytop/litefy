@@ -25,43 +25,43 @@ const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..", "app", "ui
 
 const PALETTE = [
   "background", "foreground",
-  "card", "card-foreground",
-  "popover", "popover-foreground",
-  "primary", "primary-foreground", "primary-hover",
-  "muted", "muted-foreground",
-  "accent", "accent-foreground",
-  "destructive", "destructive-foreground", "destructive-hover",
-  "info", "info-foreground", "info-hover",
-  "success", "success-foreground", "success-hover",
-  "warning", "warning-foreground", "warning-hover",
-  "disabled", "disabled-foreground",
+  "card", "card-fg",
+  "popover", "popover-fg",
+  "primary", "primary-fg", "primary-hover",
+  "muted", "muted-fg",
+  "accent", "accent-fg",
+  "destructive", "destructive-fg", "destructive-hover",
+  "info", "info-fg", "info-hover",
+  "success", "success-fg", "success-hover",
+  "warning", "warning-fg", "warning-hover",
+  "disabled", "disabled-fg",
   "border",
 ];
 
 // shadcn 对齐别名槽：允许 var() 引用（同值兼容），不核字面性；成对律仍核
 const ALIAS = new Set([
-  "card", "card-foreground",
-  "popover", "popover-foreground",
+  "card", "card-fg",
+  "popover", "popover-fg",
 ]);
 
 // 背景档 → 配对前景档（补全律的正方清单；-hover 档由主体 -foreground 兼任配对）
 const PARTNER = new Map([
   ["background", ["foreground"]],
-  ["card", ["card-foreground"]],
-  ["popover", ["popover-foreground"]],
-  ["primary", ["primary-foreground"]],
-  ["primary-hover", ["primary-foreground"]],
-  ["muted", ["muted-foreground"]],
-  ["accent", ["accent-foreground"]],
-  ["destructive", ["destructive-foreground"]],
-  ["destructive-hover", ["destructive-foreground"]],
-  ["info", ["info-foreground"]],
-  ["info-hover", ["info-foreground"]],
-  ["success", ["success-foreground"]],
-  ["success-hover", ["success-foreground"]],
-  ["warning", ["warning-foreground"]],
-  ["warning-hover", ["warning-foreground"]],
-  ["disabled", ["disabled-foreground"]],
+  ["card", ["card-fg"]],
+  ["popover", ["popover-fg"]],
+  ["primary", ["primary-fg"]],
+  ["primary-hover", ["primary-fg"]],
+  ["muted", ["muted-fg"]],
+  ["accent", ["accent-fg"]],
+  ["destructive", ["destructive-fg"]],
+  ["destructive-hover", ["destructive-fg"]],
+  ["info", ["info-fg"]],
+  ["info-hover", ["info-fg"]],
+  ["success", ["success-fg"]],
+  ["success-hover", ["success-fg"]],
+  ["warning", ["warning-fg"]],
+  ["warning-hover", ["warning-fg"]],
+  ["disabled", ["disabled-fg"]],
 ]);
 
 // 悬停/强调面可能压上的静止背景（跨车道核可见性）

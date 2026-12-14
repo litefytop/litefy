@@ -13,7 +13,7 @@ const contentSizeClasses = {
 
 const rootClasses = /* @__PURE__ */ cn(
   /* 卡面 = card 类（结构框）+ 配色两件，见 ui/schemes/card.md */
-  "card bg-card text-card-foreground",
+  "card bg-card text-card-fg",
   "p-0 data-[floating=true]:w-72 data-[floating=true]:max-w-[min(20rem,calc(100vw_-_1rem))]",
 );
 

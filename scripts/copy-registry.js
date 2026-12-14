@@ -447,7 +447,7 @@ async function generateRegistry() {
      names via the export maps, so dependence pulls skeletons (with skins) and
      hooks along. Demos importing anything outside react / @/ui* are site-only
      (they read site libs the consumer project does not have) and get no
-     entry — currently the appearance-panel palette host. */
+     entry. */
   const scanTemplateImports = (filePath) => {
     const source = readFileSync(filePath, "utf8");
     const sf = ts.createSourceFile(filePath, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);

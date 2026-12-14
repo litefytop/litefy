@@ -90,7 +90,7 @@ function renderName(row: Download) {
       ) : (
         <FileText className="size-4 shrink-0 typo-secondary" />
       )}
-      <a href={row.url} className="min-w-0 truncate font-strong text-primary">
+      <a href={row.url} className="min-w-0 truncate font-strong text-primary-independent">
         {row.name}
       </a>
     </span>
@@ -129,7 +129,7 @@ export default function Demo() {
           <div className="flex items-center justify-between gap-3 py-1">
             <div className="flex min-w-0 items-center gap-2">
               <h2 className="m-0 text-h3 font-strong">v4.3.5</h2>
-              <span className="rounded-pill bg-primary px-2 py-0.5 text-xs text-primary-foreground">
+              <span className="rounded-pill bg-primary px-2 py-0.5 text-xs text-primary-fg">
                 Latest
               </span>
             </div>
@@ -152,7 +152,7 @@ export default function Demo() {
               label={
                 <span className="flex items-center gap-2">
                   <span className="text-h3 font-strong">Assets</span>
-                  <span className="rounded-pill bg-muted px-2 py-0.5 text-xs font-field text-muted-foreground">
+                  <span className="rounded-pill bg-muted px-2 py-0.5 text-xs font-field text-muted-fg">
                     {DOWNLOADS.length}
                   </span>
                 </span>

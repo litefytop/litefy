@@ -140,7 +140,7 @@ export function ContextMenuHost({ classNames }: {
             if (!next)
                 ContextMenu.dismiss();
         }} onContextMenu={(e) => e.preventDefault()} anchorPoint={{ x: options.x, y: options.y }} className={panelClass || undefined} style={options.styles?.content}>
-        <Menu autoFocus={menu.open} items={options.items} classNames={{ root: classNames?.root, item: classNames?.item, label: classNames?.label, itemButton: classNames?.itemButton, sub: classNames?.sub, chevron: classNames?.chevron }} onSelect={(item) => {
+        <Menu autoFocus={menu.open} items={options.items} classNames={{ root: classNames?.root, header: classNames?.header, separator: classNames?.separator, item: classNames?.item, label: classNames?.label, icon: classNames?.icon, itemText: classNames?.itemText, shortcut: classNames?.shortcut, itemButton: classNames?.itemButton, sub: classNames?.sub, chevron: classNames?.chevron }} onSelect={(item) => {
             options.onSelect?.(item);
             ContextMenu.dismiss();
         }} onEscape={() => ContextMenu.dismiss()}/>

@@ -1,4 +1,4 @@
-﻿import { Callout as CalloutHeadless } from "../components/callout";
+import { Callout as CalloutHeadless } from "../components/callout";
 import type { CalloutProps } from "../components/callout";
 import { cn, mergeSlots } from "../utils/cn";
 
@@ -12,10 +12,10 @@ const contentClasses = "min-w-0 flex-1";
 const labelClasses = "font-strong";
 
 const tone = {
-  info: { box: "bg-info text-info-foreground border-s-4 border-s-info-foreground", mark: "text-info-foreground" },
-  success: { box: "bg-success text-success-foreground border-s-4 border-s-success-foreground", mark: "text-success-foreground" },
-  warning: { box: "bg-warning text-warning-foreground border-s-4 border-s-warning-foreground", mark: "text-warning-foreground" },
-  destructive: { box: "bg-destructive text-destructive-foreground border-s-4 border-s-destructive-foreground", mark: "text-destructive-foreground" },
+  info: { box: "bg-info text-info-fg border-s-4 border-s-info-fg", mark: "text-info-fg" },
+  success: { box: "bg-success text-success-fg border-s-4 border-s-success-fg", mark: "text-success-fg" },
+  warning: { box: "bg-warning text-warning-fg border-s-4 border-s-warning-fg", mark: "text-warning-fg" },
+  destructive: { box: "bg-destructive text-destructive-fg border-s-4 border-s-destructive-fg", mark: "text-destructive-fg" },
 } as const;
 
 export function Callout({ className, classNames, "data-variant": variant = "info", ...props }: CalloutProps) {

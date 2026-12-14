@@ -164,7 +164,7 @@ function StepsSection({ locale, pathname }: { locale: Locale; pathname: string }
               <h3 className="text-base font-medium">{step.title}</h3>
               <p className="text-sm text-foreground">{step.body}</p>
               <span
-                className="flex items-center gap-1 text-sm font-medium text-primary"
+                className="flex items-center gap-1 text-sm font-medium text-primary-independent"
               >
                 {step.cta}
                 <ArrowRight className="size-3.5" aria-hidden />

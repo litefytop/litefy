@@ -84,6 +84,22 @@ export const TEMPLATE_COPY: Record<string, TemplateCopy> = {
     thumb: "page",
     parts: [{ en: "Button", zh: "Button", href: "/docs/component/button" }],
   },
+  "app-shell": {
+    title: { en: "App Shell", zh: "应用壳" },
+    desc: {
+      en: "A persistent workspace shell — brand block and tree navigation in a muted sidebar, a user account cell with a dropdown menu pinned to the sidebar footer, and a content pane beside it; the sidebar folds away on narrow screens and a compact top bar takes over the account menu.",
+      zh: "常驻应用壳——侧栏用次要底色承载品牌块与树形导航，尾部固定带下拉菜单的用户信息块，右侧为内容面板；窄屏侧栏整体收起，由顶栏的头像菜单接管。",
+    },
+    category: "layout",
+    thumb: "page",
+    parts: [
+      { en: "Sidebar", zh: "Sidebar", href: "/docs/component/sidebar" },
+      { en: "Tree", zh: "Tree", href: "/docs/component/tree" },
+      { en: "Avatar", zh: "Avatar", href: "/docs/component/avatar" },
+      { en: "DropdownMenu", zh: "DropdownMenu", href: "/docs/component/dropdown-menu" },
+      { en: "List", zh: "List", href: "/docs/component/list" },
+    ],
+  },
   dashboard: {
     title: { en: "Overview Dashboard", zh: "数据看板" },
     desc: {
@@ -129,7 +145,7 @@ export const TEMPLATE_COPY: Record<string, TemplateCopy> = {
       en: "A workspace console — a top bar with search and avatar, a vertical section rail, and a members table with role filter, paging, a roles matrix and an audit log.",
       zh: "工作区后台——顶栏品牌、搜索与头像，纵向分节栏切换成员表（角色筛选 + 分页）、角色矩阵与审计日志。",
     },
-    category: "dashboard",
+    category: "settings",
     thumb: "page",
     parts: [
       { en: "Tabs", zh: "Tabs", href: "/docs/component/tabs" },
@@ -174,16 +190,19 @@ export const TEMPLATE_COPY: Record<string, TemplateCopy> = {
       { en: "ChipGroup", zh: "ChipGroup", href: "/docs/component/chip-group" },
     ],
   },
-  "appearance-panel": {
-    title: { en: "Style & Appearance Panel", zh: "风格与外观面板" },
+  "settings-dialog": {
+    title: { en: "Settings Dialog", zh: "弹窗设置" },
     desc: {
-      en: "A shell preference panel shown anchored to a topbar avatar button in its open state — appearance and motion rows on top, then the style ListBox and the editor entry, wired to useTheme and useMotionPreference. Not a settings page, and never tiled flat into content.",
-      zh: "壳层偏好面板——以打开态挂在顶栏头像钮下方展示：主题与动效两行在上，下面是用 ListBox 的风格列表（名称 + 四格身份色板）与编辑入口；挂 useTheme 与 useMotionPreference，风格行走静态展示不导航；不是设置页，也不会平铺进内容区。",
+      en: "An app-style settings modal shown in its open state over a dimmed canvas — an icon rail on the left, the section title up top, and two or three labeled groups of icon rows per section mixing segment, select, switch and kbd controls wired to real state. Desktop-app shape: preferences open in place instead of a dedicated route.",
+      zh: "应用式设置弹窗——以打开态叠在压暗画布上：左侧带图标分节栏，顶栏标题随节切换，每节两三个分组块、行行带图标，混排分段、下拉、开关与快捷键，各挂真实状态；桌面应用形态，偏好就地弹出而非独立设置页。",
     },
     category: "settings",
     thumb: "page",
     parts: [
+      { en: "Tabs", zh: "Tabs", href: "/docs/component/tabs" },
       { en: "SegmentGroup", zh: "SegmentGroup", href: "/docs/component/segment-group" },
+      { en: "Select", zh: "Select", href: "/docs/component/select" },
+      { en: "Switch", zh: "Switch", href: "/docs/component/switch" },
       { en: "useTheme", zh: "useTheme", href: "/docs/utils/use-theme" },
       {
         en: "useMotionPreference",

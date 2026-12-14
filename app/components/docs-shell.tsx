@@ -8,6 +8,7 @@ import { useSearchHotkey, DocsSearchDialog } from "./docs-search";
 import { MotionPreferenceNotice } from "./motion-preference-notice";
 import { SidebarPanel } from "./docs-sidebar";
 import { ShellFloatingBar } from "./shell-header";
+import { toSchemeHref } from "@/lib/style-templates";
 
 /* 壳层门面：TocHeading 类型与三个组件对外仍从本模块导入（外部 import 路径不变）；
    实现分驻 docs-sidebar / shell-header / docs-article / home-shell，本文件不重复定义。 */
@@ -61,6 +62,7 @@ export function DocsShell({
     setSearchOpen(true);
   }, [searchOpen]);
   useSearchHotkey(toggleSearch);
+  const location = useLocation();
 
   const navTree = React.useMemo<Root>(
     () => ({
@@ -70,11 +72,11 @@ export function DocsShell({
         {
           type: "page",
           name: labelsOf(locale).colorTools,
-          url: `/${locale}/tools/color`,
+          url: toSchemeHref(location.pathname, `/${locale}/tools/color`),
         } satisfies Item,
       ],
     }),
-    [tree, locale],
+    [tree, locale, location.pathname],
   );
 
   const openSidebar = React.useCallback(() => {
@@ -83,7 +85,6 @@ export function DocsShell({
   }, []);
 
   const scrollRef = React.useRef<HTMLElement>(null);
-  const location = useLocation();
   const navType = useNavigationType();
   React.useEffect(() => {
     const el = scrollRef.current;
@@ -123,10 +124,10 @@ export function DocsShell({
   }, [location.pathname]);
 
   return (
-    <div className="grid h-dvh overflow-hidden grid-rows-[auto_1fr] grid-cols-1 lg:grid-cols-[auto_1fr] [grid-template-areas:'topbar_topbar'_'sidebar_main'] max-lg:[grid-template-areas:'topbar'_'main'] bg-muted text-muted-foreground">
+    <div className="grid h-dvh overflow-hidden grid-rows-[auto_1fr] grid-cols-1 lg:grid-cols-[auto_1fr] [grid-template-areas:'topbar_topbar'_'sidebar_main'] max-lg:[grid-template-areas:'topbar'_'main'] bg-muted text-muted-fg">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-md focus:border focus:bg-muted focus:px-4 focus:py-2 focus:text-muted-foreground focus:shadow-base"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-md focus:border focus:bg-muted focus:px-4 focus:py-2 focus:text-muted-fg focus:shadow-base"
       >
         {labelsOf(locale).skipToContent}
       </a>
@@ -135,7 +136,7 @@ export function DocsShell({
       <Sidebar
         open={sidebarOpen}
         onOpenChange={setSidebarOpen}
-        className={cn("hidden w-64 border-r text-muted-foreground [grid-area:sidebar]", sidebarOpen && "lg:flex")}
+        className={cn("hidden w-64 border-r text-muted-fg [grid-area:sidebar]", sidebarOpen && "lg:flex")}
       >
         <SidebarPanel
           tree={navTree}

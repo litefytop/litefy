@@ -51,7 +51,7 @@ export function CopySwatch({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 flex items-center justify-center"
         >
-          <span className="inline-flex size-8 items-center justify-center rounded-full bg-success text-success-foreground">
+          <span className="inline-flex size-8 items-center justify-center rounded-full bg-success text-success-fg">
             <Check />
           </span>
         </span>

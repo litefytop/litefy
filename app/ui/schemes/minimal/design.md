@@ -6,38 +6,38 @@ colors:
   background: 'oklch(98.4% 0.003 247.858)'
   foreground: 'oklch(14.5% 0 none)'
   muted: 'oklch(96.8% 0.007 247.896)'
-  muted-foreground: 'oklch(14.5% 0 none)'
+  muted-fg: 'oklch(14.5% 0 none)'
   disabled: 'oklch(87% 0 none)'
-  disabled-foreground: 'oklch(43.9% 0 none)'
+  disabled-fg: 'oklch(43.9% 0 none)'
   accent: 'oklch(86.9% 0.022 252.894)'
-  accent-foreground: 'oklch(14.5% 0 none)'
+  accent-fg: 'oklch(14.5% 0 none)'
   border: 'color-mix(in oklab, var(--accent) 50%, transparent)'
   primary: 'oklch(20.8% 0.042 265.755)'
-  primary-foreground: 'oklch(98.5% 0 none)'
+  primary-fg: 'oklch(98.5% 0 none)'
   primary-hover: 'oklch(42.8% 0.042 265.75)'
-  destructive-foreground: 'oklch(39.6% 0.141 25.723)'
+  destructive-fg: 'oklch(39.6% 0.141 25.723)'
   destructive: 'oklch(80.8% 0.114 19.571)'
   destructive-hover: 'oklch(88.5% 0.062 18.334)'
-  info-foreground: 'oklch(37.9% 0.146 265.522)'
+  info-fg: 'oklch(37.9% 0.146 265.522)'
   info: 'oklch(80.9% 0.105 251.813)'
   info-hover: 'oklch(88.2% 0.059 254.128)'
-  success-foreground: 'oklch(39.3% 0.095 152.535)'
+  success-fg: 'oklch(39.3% 0.095 152.535)'
   success: 'oklch(87.1% 0.15 154.449)'
   success-hover: 'oklch(92.5% 0.084 155.995)'
-  warning-foreground: 'oklch(42.1% 0.095 57.708)'
+  warning-fg: 'oklch(42.1% 0.095 57.708)'
   warning: 'oklch(90.5% 0.182 98.111)'
   warning-hover: 'oklch(94.5% 0.129 101.54)'
   dark-background: 'oklch(37.2% 0.044 257.287)'
   dark-foreground: 'oklch(98.5% 0 none)'
   dark-muted: 'oklch(44.6% 0.043 257.281)'
-  dark-muted-foreground: 'oklch(98.5% 0 none)'
+  dark-muted-fg: 'oklch(98.5% 0 none)'
   dark-disabled: 'oklch(26.9% 0 none)'
-  dark-disabled-foreground: 'oklch(70.8% 0 none)'
+  dark-disabled-fg: 'oklch(70.8% 0 none)'
   dark-accent: 'oklch(92.9% 0.013 255.508)'
-  dark-accent-foreground: 'oklch(14.5% 0 none)'
+  dark-accent-fg: 'oklch(14.5% 0 none)'
   dark-border: 'color-mix(in oklab, var(--accent) 50%, transparent)'
   dark-primary: 'oklch(92.9% 0.013 255.508)'
-  dark-primary-foreground: 'oklch(14.5% 0 none)'
+  dark-primary-fg: 'oklch(14.5% 0 none)'
   dark-primary-hover: 'oklch(70.9% 0.013 255.508)'
 typography:
   sans:
@@ -146,7 +146,7 @@ motion:
 ## Colors
 
 1. 常驻底色只有两枚：`muted` 是基底与局部容器，`background` 是阅读画布。页面根容器固定 `muted`；topbar / sidebar / footer 不设背景色、继承根层；main / hero 显式 `background`。dialog / popover 面板统一 `background`，靠遮罩或阴影分层。
-2. `accent` / `accent-foreground` 只作 hover 交互态，不做静态区块背景；骨架屏、聊天气泡、代码片等静态块读 `muted`。`primary` / `primary-foreground` / `primary-hover` 三件按用户定 2026-12-05 三令牌方案作答：`primary` 强色变体走 solid 方案（控件激活面 `bg-primary` + `text-primary-foreground`：主按钮 / Segment / Toggle / Tabs primary 变体 / checked 态 / 日历选中日），并承担品牌文字（toc / tree / listbox 激活行、tabs line 变体、当前页 / 内链 / 勾选标）与行首 marker / 进度开关滑块填充 / 时间线圆点等图标级强指示——阅读面激活（toc / tree / listbox）是 marker + `text-primary`、不铺包裹底（`primary-light` 浅色变体与 fill 方案包裹机制已删除，用户定 2026-12-05）；`primary-hover` 同源深化档；`primary-foreground` 强色块配对前景。焦点描边、ring 与 shadow-checked 等笔画角色读 `primary` 强色档，亮暗档画布可读；`primary` 稀缺使用，不做大面积常驻区块背景。
+2. `accent` / `accent-fg` 只作 hover 交互态，不做静态区块背景；骨架屏、聊天气泡、代码片等静态块读 `muted`。`primary` / `primary-fg` / `primary-hover` 三件按用户定 2026-12-05 三令牌方案作答：`primary` 强色变体走 solid 方案（控件激活面 `bg-primary` + `text-primary-fg`：主按钮 / Segment / Toggle / Tabs primary 变体 / checked 态 / 日历选中日），并承担品牌文字（toc / tree / listbox 激活行、tabs line 变体、当前页 / 内链 / 勾选标）与行首 marker / 进度开关滑块填充 / 时间线圆点等图标级强指示——阅读面激活（toc / tree / listbox）是 marker + `text-primary-independent`、不铺包裹底（`primary-light` 浅色变体与 fill 方案包裹机制已删除，用户定 2026-12-05）；`primary-hover` 同源深化档；`primary-fg` 强色块配对前景。焦点描边、ring 与 shadow-checked 等笔画角色读 `primary` 强色档，亮暗档画布可读；`primary` 稀缺使用，不做大面积常驻区块背景。
 3. 轨道与进度槽镂空透出底层 `muted`，靠 `border` 对比线识别；不要求 `background` 与 `muted` 达 3:1。控件静置面与画布同色，靠 `border` 与 focus ring 分离。
 4. 运行期色梯已删除（2026-12-14，`data-brand` / `data-muted` / `data-background` 三组块不再存在于本方案 `index.css`）：`muted` / `background` / `primary` 全部只由 `:root` / `.dark` 基答作答，`-foreground` 全局单源；要别的色板走快照派生或整包换风格。禁用档固定中性灰，不随身份色移动；状态四族与 `-fg` 配对不变。`destructive` 词形保留，不引入 `card` / `popover`；`secondary` 不设（用户定 2026-12-04：非主按钮走 outline 变体）。
 5. 色板数值的唯一权威是文件头 YAML；下表数值来自本方案 `index.css` 的 `:root` / `.dark`，两处已对齐。渐变只由 `--fill-*` 附加通道提供，基础令牌保持纯色。
@@ -184,13 +184,13 @@ motion:
 ## Elevation & Depth
 
 1. 阴影严格分级，与圆角一一配对，语义四级住 `--elevation-*`：`faint`（sm，发丝元素、极小占位）/ `subtle`（sm，小标签、紧凑行内控件、轻悬浮）/ `base`（md，按钮、输入框、标准卡片静止态）/ `elevated`（xl，弹窗、抽屉、浮层、顶级面板）；第五枚 `--elevation-pressed` 按压内阴影只归组件层。出厂答引擎纯墨版（用户定 2026-12-11；单一权威律下本文件是出厂令牌唯一权威，引擎出厂快照由 scripts/sync-factory-snapshot.mjs 从本文件生成，派生律输出与静态 CSS 逐槽一致由 tests/factory-face-sync.test.ts 锁定）：色源唯一 `--shadow-ink`（日/夜同墨 slate-900 `oklch(20.8% 0.042 265.755)`），日档浓度 5/6/4、8/6、10/6、10%，夜档同形 ×5（钳 ≤75%）、影子恒墨色不反相（引擎 `INK_NIGHT_BOOST` 同律，柔和扩散、弥散不锐利，见蓝图 `ui/schemes.md`「逐案签名」第 5 条）；语义四级之外的自造档位与任意值阴影一律不出现。轻提示角色 `shadow-hint`（Tooltip / Toast 皮肤点名）答 `elevated` 同值，不另设第五档。选中/未选中环 `shadow-checked`（昼阅读 `primary` 强色档）与 `shadow-unchecked`（Radio / Checkbox / ColorSwatch）是 blur 0 双环不是阴影，几何四案同构、足迹同档，不占阴影档位。
-2. 焦点（机制值，`index.css` 的 `--focus-*`）：1px outline 加 3px 50% 透明光晕，昼夜同读 `primary` 强色档（亮暗档画布可读）；invalid / destructive 在亮档转 `destructive-foreground`、暗档转 `destructive`，轮廓与光晕同形。零间隙网格控件（日历日期格）另有内画档 `focus-ring-inset`：outline 与光晕同形内画（offset 取 `--focus-offset` 负值、光晕读 `--focus-glow-inset`），聚焦足迹不超 44×44 控件盒。方案不设全局 `:focus-visible` 兜底——每个可聚焦件由皮肤显式挂 `focus-visible:focus-ring`（destructive 挂 `focus-ring-destructive`），内层件不挂即无环；环是方案层机制，皮肤只挂角色类、不自绘样式。常态或选中已外挂双环的控件（Checkbox / Radio / ColorSwatch / CardSelect 的 `shadow-unchecked` / `shadow-checked`，占 2px 画布间隙 + 2px 外环）挂 `focus-ring-halo`：只画 1px outline、offset 取 `--focus-offset` + 4px，让开状态环足迹再留 2px 空隙，静置环与焦点环两层共存（`focus-ring` 的 box-shadow 会顶掉状态环，见 `ui/schemes.md`「共享角色类」第 6 条）。
+2. 焦点（机制值，`index.css` 的 `--focus-*`）：1px outline 加 3px 50% 透明光晕，昼夜同读 `primary` 强色档（亮暗档画布可读）；invalid / destructive 在亮档转 `destructive-fg`、暗档转 `destructive`，轮廓与光晕同形。零间隙网格控件（日历日期格）另有内画档 `focus-ring-inset`：outline 与光晕同形内画（offset 取 `--focus-offset` 负值、光晕读 `--focus-glow-inset`），聚焦足迹不超 44×44 控件盒。方案不设全局 `:focus-visible` 兜底——每个可聚焦件由皮肤显式挂 `focus-visible:focus-ring`（destructive 挂 `focus-ring-destructive`），内层件不挂即无环；环是方案层机制，皮肤只挂角色类、不自绘样式。常态或选中已外挂双环的控件（Checkbox / Radio / ColorSwatch / CardSelect 的 `shadow-unchecked` / `shadow-checked`，占 2px 画布间隙 + 2px 外环）挂 `focus-ring-halo`：只画 1px outline、offset 取 `--focus-offset` + 4px，让开状态环足迹再留 2px 空隙，静置环与焦点环两层共存（`focus-ring` 的 box-shadow 会顶掉状态环，见 `ui/schemes.md`「共享角色类」第 6 条）。
 3. 边界系统（发丝是唯一宽度）：全局中性组件默认边框 = `var(--border)`；品牌交互组件统一走 Brand 色板。输入类规范形态「边框 + `base` 阴影」成套，边框不裸用；裸边框只给微小指示器（Checkbox / Radio / Steps marker）、虚线占位、分隔结构线、浮层内嵌面板。
 4. 边框与阴影二选一：带边框的盒子再叠大阴影即 Ghost card，出现即改。
 5. 控件边框与宿主互补：无边框宿主上的操作控件必须自带边框；已有边界线的宿主内行内控件只用文字 / 填充形态。
 6. 容器自带边界，宿主负责复位：可独立承载内容的容器（列表视口、折叠根、卡片、浮层面板）边框写在方案里，消费方不补；嵌进别的组件时宿主复位（去边框 + 去圆角）。业务侧出口 `data-border="none | solid"`。
 7. 滚动条：全方案统一 6px 常显经典滚动条——`::-webkit-scrollbar` 定宽、thumb 答 `var(--border)`、track 与 corner 透明、箭头按钮隐藏；Firefox 车道（`@-moz-document`）标准属性答 `thin` + `var(--border)`。标准属性不得出现在 Chromium——非初始值会丢弃 webkit 定档、退化为覆盖式滚动条自动隐藏；组件层一律不设 scrollbar 样式。
-8. 两层底色：常驻底色只有 `muted`（基底与局部容器）与 `background`（阅读画布）；静态块一律不占 `accent`，`accent` / `accent-foreground` 只在 hover 态出现。`primary` 给选中态与主操作；轨道镂空靠 `border` 识别，不要求两层底色达 3:1。逐案实测数值见文件头 YAML 与 `ui/schemes/elevation.md`。
+8. 两层底色：常驻底色只有 `muted`（基底与局部容器）与 `background`（阅读画布）；静态块一律不占 `accent`，`accent` / `accent-fg` 只在 hover 态出现。`primary` 给选中态与主操作；轨道镂空靠 `border` 识别，不要求两层底色达 3:1。逐案实测数值见文件头 YAML 与 `ui/schemes/elevation.md`。
 
 ## Motion
 
@@ -199,7 +199,7 @@ motion:
 3. 按压唯一入口是 `crush` 工具类（translate 归零 + `brightness(0.95)`，内凹阴影经 `--press-inset-delay` 80ms 延迟跟进——先落回再内凹，释放走基础 `motion-frame` 立即回弹）；禁止手写 `translate-(--translate-crush)` 丢掉压暗。
 4. 悬停阴影两车道：按钮类不升档（`shadow-frame-hover` 与静止同档，反馈靠 lift 纵向上移半步 / crush）；容器与交互卡升一档（`shadow-block-hover` 即 elevated）。滑块拇指、对话框关闭钮这类小控件按按钮类处理，禁止 hover 升 elevated。
 5. 减动效契约：`prefers-reduced-motion: reduce` 或 `data-motion="reduce"` 时全部时长令牌清零、CSS 动画压到 1ms；JS 侧动效读 `useMotionPreference`。任何绕过令牌的时长都等于绕过契约。
-6. 透明度豁免清单（全方案仅此五条，其余弱化态不在其中）：`border` 令牌自身的 50% 洗边、悬停显现过渡的 0↔100（tooltip、toast 关闭钮、字段提示）、遮罩渐隐（scroll-shadow 的画布色渐变）、图表数据编码的透明度（`fill-opacity` 与 donut / radar 的降权 dim——图表以透明度叠色为媒介）、日历外月日期文字的 50% 透明（`text-foreground/50` 文字色 alpha 而非元素 opacity，对画布实测约 3.7:1，用户接受取舍 2026-11-20）。其余弱化态按背景配对选择 `foreground` / `muted-foreground`，或用图形差异（划线、换色）表达，不用 opacity。
+6. 透明度豁免清单（全方案仅此五条，其余弱化态不在其中）：`border` 令牌自身的 50% 洗边、悬停显现过渡的 0↔100（tooltip、toast 关闭钮、字段提示）、遮罩渐隐（scroll-shadow 的画布色渐变）、图表数据编码的透明度（`fill-opacity` 与 donut / radar 的降权 dim——图表以透明度叠色为媒介）、日历外月日期文字的 50% 透明（`text-foreground/50` 文字色 alpha 而非元素 opacity，对画布实测约 3.7:1，用户接受取舍 2026-11-20）。其余弱化态按背景配对选择 `foreground` / `muted-fg`，或用图形差异（划线、换色）表达，不用 opacity。
 
 ## Shapes
 
@@ -217,7 +217,7 @@ motion:
    1. Input / Select 触发器 / 字段壳：`background` 背景色 + `foreground` 前景色，`md` 圆角 + `base` 阴影，`--height-field` 下限。
    2. Card：`background` 背景色 + `foreground` 前景色，`lg` 圆角，盒内 `p-4`（固定档，体量差异由圆角档承担），流体尺寸。
    3. 浮层（Dialog / Drawer / Menu / Popover / Tooltip / 命令面板）：浮层背景 `popover`（shadcn 别名槽，与画布同值，靠描边与阴影分离）+ `foreground` 文字色，`xl` 圆角 + `border-frame` 描边 + `elevated` 阴影——浮层一律带框，无框派不出现。
-   4. bar 形态容器（顶栏 / 侧栏 / 底栏 / hero）：`muted` 背景色 + `muted-foreground` 前景色，靠边界线分区，不叠阴影。
+   4. bar 形态容器（顶栏 / 侧栏 / 底栏 / hero）：`muted` 背景色 + `muted-fg` 前景色，靠边界线分区，不叠阴影。
    5. 状态块与状态标签：静态背景取 `<status>` 静置背景色，文字取对应 `<status>-fg`；状态色只用于状态，不作装饰、不当大面积背景色。
    6. Toc：长文栏 80rem 分界线归它自己，不占 Layout 三档断点。
 4. 组容器凹陷（recess）：凹陷不设独立色档——井档随两层底色撤销（用户定 2026-11-25）。字段族自 2026-11-28 整面统一：壳整面挂background `bg-background` 配 `text-foreground`，输入元素、值区、多行域透明融入壳面、继承壳的文字档（占位符挂 `placeholder:text-inherit`），不再挂 `bg-background` muted与同心内圆角；`--radius-field-inner` 只留 NumberStepper 步进钮端帽。字段壳不挂框距（旧 `--padding-well` 随井档删除，四案同答 0，删后无位移）。
@@ -228,7 +228,7 @@ motion:
 2. 阴影档与圆角档成对出现；边框与阴影二选一——「边框 + 大阴影」叠用即 Ghost card，出现即改；静态 Card 加 hover 动效同禁。
 3. 焦点环原样保留——它是无障碍的下限。
 4. 亮 / 暗两档镜像同一套语义，暗档靠提亮浮层表面与白亮环表达深度；禁止白色模糊外发光。
-5. 层级禁止表达成透明度调深浅 / 灰字弱化；非当前态的弱化（图例隐藏、降权图标）按背景配对选择 `foreground` / `muted-foreground`，或用图形差异表达，不用 opacity——透明度只出现在 Motion §6 的豁免清单里（日历外月见其第六条）。
+5. 层级禁止表达成透明度调深浅 / 灰字弱化；非当前态的弱化（图例隐藏、降权图标）按背景配对选择 `foreground` / `muted-fg`，或用图形差异表达，不用 opacity——透明度只出现在 Motion §6 的豁免清单里（日历外月见其第六条）。
 6. 禁止手写焦点 / 禁用 / hover / 按压样式：交互态归方案层。
 7. 通用外观禁令见 delivery 技能，无障碍下限见 ui-rules 技能，此处不重述。
 8. 交付自检：替换示例内容后页面仍一眼识别为极简——**灰阶 + 一处品牌色 + 发丝边界 + 扩散柔影 + 大圆角**；没有任一元素跳出五档间距或四级阴影；亮 / 暗两档来回切无破相。克制不等于空：密度靠排版与留白建立，不靠把元素调淡——宁可少一种颜色，不可少一个状态。

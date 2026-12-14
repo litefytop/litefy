@@ -9,12 +9,12 @@ const toggleClasses = /* @__PURE__ */ cn(
   toggleLayoutClasses,
   "cursor-pointer",
   "text-sm control-label text-foreground motion-frame",
-  "aria-pressed:bg-primary aria-pressed:text-primary-foreground",
+  "aria-pressed:bg-primary aria-pressed:text-primary-fg",
 );
 
 const toggleDisabledClasses = /* @__PURE__ */ cn(
   toggleLayoutClasses,
-  "cursor-not-allowed text-disabled-foreground",
+  "cursor-not-allowed text-disabled-fg",
 );
 
 const toggleClassesByState = (disabled: boolean | undefined) =>
@@ -38,9 +38,9 @@ const borderlessItemLayoutClasses =
   "rounded-sm px-3 motion-frame";
 
 const itemClasses =
-  "cursor-pointer not-aria-pressed:hover:bg-accent not-aria-pressed:hover:text-accent-foreground " +
-  "active:crush aria-pressed:bg-primary aria-pressed:text-primary-foreground";
-const itemDisabledClasses = "cursor-not-allowed bg-disabled text-disabled-foreground";
+  "cursor-pointer not-aria-pressed:hover:bg-accent not-aria-pressed:hover:text-accent-fg " +
+  "active:crush aria-pressed:bg-primary aria-pressed:text-primary-fg";
+const itemDisabledClasses = "cursor-not-allowed bg-disabled text-disabled-fg";
 
 const capsuleItemClasses = /* @__PURE__ */ cn(capsuleItemLayoutClasses, itemClasses);
 const capsuleItemDisabledClasses = /* @__PURE__ */ cn(capsuleItemLayoutClasses, itemDisabledClasses);

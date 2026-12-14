@@ -13,7 +13,7 @@
   | --- | --- |
   | `--primary` / `--muted` / `--accent` / `--background` | 当前档基色原文（夜档缺省时为默认夜档原文） |
   | `--foreground` | 对 `background` 取对比度更高的深墨/白纸字面量（`lib/color.ts` 的 `contrastRatio`；深墨 `oklch(14.5% 0 none)`、白纸 `oklch(98.5% 0 none)`，目标 ≥ 4.5:1，两档都不达标取更高者） |
-  | `--primary-foreground` / `--muted-foreground` / `--accent-foreground` | 同上，各对自己的基面计算 |
+  | `--primary-fg` / `--muted-fg` / `--accent-fg` | 同上，各对自己的基面计算 |
   | `--primary-hover` | 同 hue / chroma 只动 L：浅色 L+0.06（基色 L<0.30 时 +0.22），深色反向（−0.06，基色 L>0.70 时 −0.22），clamp 0–1。出厂日档品牌 slate-900 L20.8% 走宽步，答 `oklch(42.8% 0.042 265.75)`；出厂夜档品牌 slate-200 L92.9% 走宽步反向，答 `oklch(70.9% 0.013 255.51)` |
   | `--chart` | 按档读快照 `chart` 槽：日档 `chart.light`、夜档 `chart.dark ?? chart.light`，整槽缺省答出厂锚 `FACTORY_CHART`（`oklch(54.6% 0.245 262.881)` 蓝 600，由 sync 脚本从 minimal index.css 的 `--chart` 生成；minimal 品牌本身无彩，故出厂锚答蓝 600，neo / neon / flat 三案在自己的 CSS 里与各自品牌同值）。编辑器「图表色」槽按档写它，色墙只给彩色家族（图表系列不许无彩）；品牌不影响图表（用户定 2026-12-12） |
   | `--radius-xs` / `-sm` / `-md` / `-lg` / `-xl` | `md = radius.base`；xs = md−8、sm = md−4、lg = md+4、xl = md+12（px，clamp ≥ 0）；`md = 0`（编辑器「无圆角」）时五档一律 0，不留正偏移，否则 lg / xl 会漏出 4px / 12px 角 |

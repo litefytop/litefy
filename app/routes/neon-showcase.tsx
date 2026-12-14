@@ -50,24 +50,24 @@ const TOKENS: { token: string; zh: string; en: string }[] = [
   { token: "--background", zh: "页面画布", en: "Page canvas" },
   { token: "--foreground", zh: "正文文字", en: "Body text" },
   { token: "--muted", zh: "次要容器", en: "Secondary surface" },
-  { token: "--muted-foreground", zh: "表面文字", en: "Surface text" },
+  { token: "--muted-fg", zh: "表面文字", en: "Surface text" },
   { token: "--accent", zh: "强调背景", en: "Accent fill" },
-  { token: "--accent-foreground", zh: "强调文字", en: "Accent text" },
+  { token: "--accent-fg", zh: "强调文字", en: "Accent text" },
   { token: "--border", zh: "边框描边", en: "Border stroke" },
   { token: "--primary", zh: "品牌色", en: "Brand" },
-  { token: "--primary-foreground", zh: "品牌文字", en: "Brand text" },
+  { token: "--primary-fg", zh: "品牌文字", en: "Brand text" },
   { token: "--primary-hover", zh: "品牌悬停档", en: "Brand hover" },
   { token: "--destructive", zh: "危险静置", en: "Destructive rest" },
-  { token: "--destructive-foreground", zh: "危险文字", en: "Destructive text" },
+  { token: "--destructive-fg", zh: "危险文字", en: "Destructive text" },
   { token: "--destructive-hover", zh: "危险悬停", en: "Destructive hover" },
   { token: "--info", zh: "信息静置", en: "Info rest" },
-  { token: "--info-foreground", zh: "信息文字", en: "Info text" },
+  { token: "--info-fg", zh: "信息文字", en: "Info text" },
   { token: "--info-hover", zh: "信息悬停", en: "Info hover" },
   { token: "--success", zh: "成功静置", en: "Success rest" },
-  { token: "--success-foreground", zh: "成功文字", en: "Success text" },
+  { token: "--success-fg", zh: "成功文字", en: "Success text" },
   { token: "--success-hover", zh: "成功悬停", en: "Success hover" },
   { token: "--warning", zh: "警示静置", en: "Warning rest" },
-  { token: "--warning-foreground", zh: "警示文字", en: "Warning text" },
+  { token: "--warning-fg", zh: "警示文字", en: "Warning text" },
   { token: "--warning-hover", zh: "警示悬停", en: "Warning hover" },
 ];
 
@@ -182,10 +182,10 @@ const COPY: Record<
       lead: "背景三档分日夜：浅紫画布配深字、深蓝画布配白字，色块实时读取令牌值。品牌与语义 17 枚只答一套饱和霓虹——站内日/夜开关不重绘按钮、标签与状态块。下方填充带直接展示八族渐变：渐变是这套方案的身份，不是装饰。",
       pairs: "前景 / 背景对比对",
       pairLabels: [
-        ["品牌文字 压 品牌色", "primary-foreground / primary"],
+        ["品牌文字 压 品牌色", "primary-fg / primary"],
         ["正文 压 画布", "foreground / background"],
-        ["次级文字 压 表面", "muted-foreground / surface"],
-        ["强调文字 压 强调背景", "accent-foreground / accent"],
+        ["次级文字 压 表面", "muted-fg / surface"],
+        ["强调文字 压 强调背景", "accent-fg / accent"],
       ],
       fills: "渐变填充车道",
     },
@@ -324,10 +324,10 @@ const COPY: Record<
       lead: "Three background tiers, split by appearance: a pale-purple canvas with deep ink, a deep-blue canvas with white — every swatch reads the live token value. The seventeen brand and semantic tokens answer one saturated neon set in both tiers, so the day/night toggle never repaints a button, a chip or a status block. The fill band below shows the eight gradient families directly: gradient is this scheme's identity, not decoration.",
       pairs: "Foreground / background pairs",
       pairLabels: [
-        ["Brand text on brand", "primary-foreground / primary"],
+        ["Brand text on brand", "primary-fg / primary"],
         ["Body on canvas", "foreground / background"],
-        ["Secondary on surface", "muted-foreground / surface"],
-        ["Accent text on hover", "accent-foreground / accent"],
+        ["Secondary on surface", "muted-fg / surface"],
+        ["Accent text on hover", "accent-fg / accent"],
       ],
       fills: "Gradient fill lane",
     },
@@ -464,7 +464,7 @@ function NeonShowcasePage() {
   const normalized: Lang = lang === "zh" ? "zh" : "en";
   const t = COPY[normalized];
   return (
-    <div className="flex min-h-screen flex-col bg-muted text-muted-foreground antialiased">
+    <div className="flex min-h-screen flex-col bg-muted text-muted-fg antialiased">
       <SiteHeader t={t} lang={normalized} />
       <main className="flex flex-1 flex-col bg-background text-foreground">
         <Hero t={t} lang={normalized} />
@@ -490,7 +490,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
     );
   };
   return (
-    <header className="sticky top-0 z-40 border-b-control border-border bg-muted text-muted-foreground">
+    <header className="sticky top-0 z-40 border-b-control border-border bg-muted text-muted-fg">
       <div className="mx-auto flex h-14 w-full max-w-320 items-center gap-2 px-4 md:px-6 lg:px-8">
         <Link
           to={`/neon/${lang}`}
@@ -499,7 +499,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
           className="flex shrink-0 items-center no-underline"
         >
           <span className="flex items-center rounded-sm border-control border-border text-sm font-black tracking-tight">
-            <span className="bg-primary px-2 py-1 text-primary-foreground">NEON</span>
+            <span className="bg-primary px-2 py-1 text-primary-fg">NEON</span>
             <span className="max-sm:hidden bg-background px-2 py-1 text-foreground">GRADIENT</span>
           </span>
         </Link>
@@ -539,7 +539,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
 
 function Hero({ t, lang }: { t: T; lang: Lang }) {
   return (
-    <section className="relative overflow-hidden border-b-control border-border bg-muted px-4 py-12 md:px-6 md:py-16 lg:px-8 lg:py-20 text-muted-foreground">
+    <section className="relative overflow-hidden border-b-control border-border bg-muted px-4 py-12 md:px-6 md:py-16 lg:px-8 lg:py-20 text-muted-fg">
       <div className="absolute inset-0" aria-hidden="true">
         <ShaderBackground />
       </div>
@@ -603,10 +603,10 @@ function SectionHead({
 function PaletteBlock({ t, lang }: { t: T; lang: Lang }) {
   const p = t.palette;
   const pairs = [
-    "bg-primary text-primary-foreground",
+    "bg-primary text-primary-fg",
     "bg-background text-foreground",
-    "bg-muted text-muted-foreground",
-    "bg-accent text-accent-foreground",
+    "bg-muted text-muted-fg",
+    "bg-accent text-accent-fg",
   ];
   return (
     <section id="palette" className={SECTION}>
@@ -677,7 +677,7 @@ function PaletteBlock({ t, lang }: { t: T; lang: Lang }) {
 
 const DEMO_BRAND =
   "inline-flex h-11 cursor-pointer items-center justify-center rounded-pill border-control border-border bg-primary px-6 " +
-  "control-text text-primary-foreground shadow-frame motion-frame " +
+  "control-text text-primary-fg shadow-frame motion-frame " +
   "hover:bg-primary-hover hover:shadow-frame-hover focus-visible:focus-ring";
 
 /* Inset press light cannot interpolate against the outer glow, so the press
@@ -685,7 +685,7 @@ const DEMO_BRAND =
    out on release, with no half-duration discrete flip in between. */
 const DEMO_PRESS =
   "inline-flex h-11 cursor-pointer items-center justify-center rounded-pill border-control border-border bg-primary px-6 " +
-  "control-text text-primary-foreground shadow-frame " +
+  "control-text text-primary-fg shadow-frame " +
   "[transition-property:color,background-color,border-color,background-position,box-shadow] " +
   "[transition-duration:300ms,300ms,300ms,500ms,0ms] ease-frame " +
   "hover:bg-primary-hover hover:shadow-frame-hover active:shadow-frame-active focus-visible:focus-ring";
@@ -707,14 +707,14 @@ function FlowTrack({ label }: { label: string }) {
 function LawsBlock({ t }: { t: T }) {
   const l = t.laws;
   return (
-    <section id="laws" className={cn(SECTION, "bg-muted text-muted-foreground")}>
+    <section id="laws" className={cn(SECTION, "bg-muted text-muted-fg")}>
       <AnimatedContent className={cn(CONTAINER, "flex flex-col gap-6")}>
         <SectionHead eyebrow={l.eyebrow} title={l.title} lead={l.lead} onSurface />
         <div className="grid gap-4 md:grid-cols-2">
           {l.items.map((item, i) => (
-            <div key={item.tag} className="card bg-card text-card-foreground h-full max-w-none flex flex-col gap-4 p-6">
+            <div key={item.tag} className="card bg-card text-card-fg h-full max-w-none flex flex-col gap-4 p-6">
               <div className="flex items-center gap-2">
-                <span className="chip bg-primary text-primary-foreground">
+                <span className="chip bg-primary text-primary-fg">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="text-sm font-bold typo-secondary">{item.tag}</h3>
@@ -756,7 +756,7 @@ function LawsBlock({ t }: { t: T }) {
                       </button>
                       <button
                         type="button"
-                        className="inline-flex h-11 cursor-pointer items-center justify-center rounded-pill border-control border-border bg-destructive px-6 text-xs font-bold text-destructive-foreground focus-visible:focus-ring-destructive"
+                        className="inline-flex h-11 cursor-pointer items-center justify-center rounded-pill border-control border-border bg-destructive px-6 text-xs font-bold text-destructive-fg focus-visible:focus-ring-destructive"
                       >
                         {l.focusDangerDemo}
                       </button>
@@ -773,7 +773,7 @@ function LawsBlock({ t }: { t: T }) {
                       >
                         {l.glowBrand}
                       </button>
-                      <div className="rounded-lg border-control border-border bg-muted px-4 py-2 text-xs font-bold text-muted-foreground shadow-block transition-shadow duration-frame ease-frame hover:shadow-block-hover">
+                      <div className="rounded-lg border-control border-border bg-muted px-4 py-2 text-xs font-bold text-muted-fg shadow-block transition-shadow duration-frame ease-frame hover:shadow-block-hover">
                         {l.glowBlock}
                       </div>
                     </div>
@@ -829,7 +829,7 @@ function TypeBlock({ t }: { t: T }) {
       <AnimatedContent className={cn(CONTAINER, "flex flex-col gap-6")}>
         <SectionHead eyebrow={ty.eyebrow} title={ty.title} lead={ty.lead} />
         <div className="grid gap-4 lg:grid-cols-3">
-          <div className="card bg-card text-card-foreground h-full max-w-none flex flex-col gap-4 p-6">
+          <div className="card bg-card text-card-fg h-full max-w-none flex flex-col gap-4 p-6">
             <h3 className="text-sm font-bold">{ty.ladder}</h3>
             <div className="flex flex-col gap-5">
               {groups.map(({ caption, rows }) => (
@@ -852,7 +852,7 @@ function TypeBlock({ t }: { t: T }) {
               ))}
             </div>
           </div>
-          <div className="card bg-card text-card-foreground h-full max-w-none lg:col-span-2 flex flex-col gap-4 p-6">
+          <div className="card bg-card text-card-fg h-full max-w-none lg:col-span-2 flex flex-col gap-4 p-6">
             <h3 className="text-sm font-bold">{ty.prose}</h3>
             <div className="typography max-w-[40em] [&_p]:mt-4 [&_h2]:mt-7 [&_h3]:mt-6 [&_ul]:mt-4 [&_blockquote]:mt-5 [&_li+li]:mt-2 [&>:first-child]:mt-0">
               <h2>{ty.essayTitle}</h2>
@@ -886,7 +886,7 @@ function RulesBlock({ t }: { t: T }) {
         <SectionHead eyebrow={r.eyebrow} title={r.title} lead={r.lead} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {r.principles.map((p) => (
-            <div key={p.n} className="card bg-card text-card-foreground h-full max-w-none flex flex-col gap-4 p-6">
+            <div key={p.n} className="card bg-card text-card-fg h-full max-w-none flex flex-col gap-4 p-6">
               <div className="flex items-center gap-2">
                 <span className="chip bg-transparent text-foreground">
                   {p.n}
@@ -898,7 +898,7 @@ function RulesBlock({ t }: { t: T }) {
           ))}
         </div>
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="card bg-card text-card-foreground h-full max-w-none flex flex-col gap-4 p-6">
+          <div className="card bg-card text-card-fg h-full max-w-none flex flex-col gap-4 p-6">
             <div className="flex items-center gap-2 border-b-control border-border pb-3">
               <Check className="size-4" aria-hidden />
               <h3 className="text-sm font-bold tracking-label uppercase">{r.doTitle}</h3>
@@ -912,7 +912,7 @@ function RulesBlock({ t }: { t: T }) {
               ))}
             </ul>
           </div>
-          <div className="card bg-card text-card-foreground h-full max-w-none flex flex-col gap-4 p-6">
+          <div className="card bg-card text-card-fg h-full max-w-none flex flex-col gap-4 p-6">
             <div className="flex items-center gap-2 border-b-control border-border pb-3">
               <X className="size-4" aria-hidden />
               <h3 className="text-sm font-bold tracking-label uppercase">{r.dontTitle}</h3>
@@ -936,7 +936,7 @@ function ClosingBlock({ t }: { t: T }) {
   const c = t.closing;
   const icons = [Sun, SwatchBook, Sparkles, ArrowRight, CircleCheck, Printer];
   return (
-    <section className={cn(SECTION, "bg-muted text-muted-foreground")}>
+    <section className={cn(SECTION, "bg-muted text-muted-fg")}>
       <AnimatedContent className={cn(CONTAINER, "flex flex-col gap-6")}>
         <SectionHead eyebrow={c.eyebrow} title={c.title} lead={c.lead} onSurface />
         <div className="grid grid-cols-1 overflow-hidden rounded-lg border-control border-border bg-background text-foreground sm:grid-cols-2 lg:grid-cols-3">
@@ -954,7 +954,7 @@ function ClosingBlock({ t }: { t: T }) {
                   i < 3 ? "lg:border-b-control" : "lg:border-b-0",
                 )}
               >
-                <div className="mb-3 flex size-10 items-center justify-center rounded-md border-control border-border bg-muted text-muted-foreground">
+                <div className="mb-3 flex size-10 items-center justify-center rounded-md border-control border-border bg-muted text-muted-fg">
                   <Icon className="size-5" aria-hidden />
                 </div>
                 <h3 className="mb-1 text-sm font-bold">{card.title}</h3>
@@ -973,7 +973,7 @@ function SiteFooter({ t }: { t: T }) {
     <footer className="border-t-control border-border px-4 pt-8 pb-24 md:px-6 lg:px-8 typo-secondary">
       <div className={cn(CONTAINER, "flex flex-col items-center gap-4 text-center")}>
         <span className="flex flex-wrap items-center justify-center gap-2 text-sm font-bold">
-          <span className="flex size-6 items-center justify-center bg-primary text-xs font-black text-primary-foreground">
+          <span className="flex size-6 items-center justify-center bg-primary text-xs font-black text-primary-fg">
             N
           </span>
           Litefy

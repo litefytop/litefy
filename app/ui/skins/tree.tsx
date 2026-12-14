@@ -21,12 +21,12 @@ const rowWash =
 
 const rowQuietHover =
   "not-data-[active=true]:hover:after:bg-accent " +
-  "not-data-[active=true]:hover:text-accent-foreground";
+  "not-data-[active=true]:hover:text-accent-fg";
 
 const triggerClasses = /* @__PURE__ */ cn(
   rowBox,
   rowWash,
-  "cursor-pointer text-foreground hover:after:bg-accent hover:text-accent-foreground",
+  "cursor-pointer text-foreground hover:after:bg-accent hover:text-accent-fg",
 );
 
 const itemClasses = /* @__PURE__ */ cn(
@@ -34,12 +34,12 @@ const itemClasses = /* @__PURE__ */ cn(
   rowWash,
   "cursor-pointer text-foreground",
   rowQuietHover,
-  "data-[active=true]:text-primary data-[active=true]:before:bg-column",
+  "data-[active=true]:text-primary-independent data-[active=true]:before:bg-column",
 );
 
 const disabledClasses = /* @__PURE__ */ cn(
   rowBox,
-  "cursor-not-allowed bg-disabled text-disabled-foreground",
+  "cursor-not-allowed bg-disabled text-disabled-fg",
 );
 
 const rowClassesByState = (normal: string, disabled: string) =>

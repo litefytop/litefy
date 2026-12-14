@@ -68,7 +68,7 @@ export default function Demo() {
               <div className="flex items-center justify-between">
                 <p className="m-0 font-strong">{plan.name}</p>
                 {plan.featured ? (
-                  <span className="rounded-full bg-primary px-3 py-1 text-xs text-primary-foreground">
+                  <span className="rounded-full bg-primary px-3 py-1 text-xs text-primary-fg">
                     Popular
                   </span>
                 ) : null}

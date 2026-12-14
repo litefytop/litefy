@@ -45,7 +45,7 @@ export default function Demo() {
                 companion column earns its width only by staying adjacent to the flow —
                 a table of contents, related notes, nothing that restarts the story.
               </p>
-              <blockquote className="m-0 rounded-md bg-muted p-4 leading-body text-muted-foreground">
+              <blockquote className="m-0 rounded-md bg-muted p-4 leading-body text-muted-fg">
                 A layout is finished when the reader never has to decide where to look
                 next.
               </blockquote>

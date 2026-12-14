@@ -22,14 +22,14 @@ const inputDisabledClasses = /* @__PURE__ */ cn(
   inputBaseClasses,
   inputFaceClasses,
   inputTrailingClasses,
-  "cursor-not-allowed bg-disabled text-disabled-foreground placeholder:text-disabled-foreground",
+  "cursor-not-allowed bg-disabled text-disabled-fg placeholder:text-disabled-fg",
 );
 
 const trailingClasses =
   "pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 ";
 
 export const pickerContentLayoutClasses =
-  "rounded-md border-frame border-border bg-popover text-popover-foreground shadow-elevated p-[calc(var(--radius-md)/2)] " +
+  "rounded-md border-frame border-border bg-popover text-popover-fg shadow-elevated p-[calc(var(--radius-md)/2)] " +
   "[&>div:has(ol)]:max-h-64 [&>div:has(ul)]:max-h-64";
 
 const contentClasses = /* @__PURE__ */ cn(

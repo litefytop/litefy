@@ -74,6 +74,12 @@
       }
     },
     {
+      "files": ["app/ui/components/menu.tsx"],
+      "rules": {
+        "jsx-a11y/no-noninteractive-element-to-interactive-role": "off"
+      }
+    },
+    {
       "files": ["app/ui/components/select.tsx"],
       "rules": {
         "jsx-a11y/click-events-have-key-events": "off",

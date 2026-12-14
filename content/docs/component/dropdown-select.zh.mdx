@@ -51,7 +51,7 @@ description: 按钮触发的选择器 —— 值常驻触发钮、面板随内�
 | `disabled`      | `boolean`                                       | 原生禁用触发钮并强制关闭面板，默认 `false`                                                                         |
 | `className`     | `string`                                        | 触发钮自定义类名；缺省随内容宽                                                                                    |
 | `style`         | `React.CSSProperties`                           | 内联样式，作用于触发钮                                                                                            |
-| `classNames`    | `{ panel?; label?; option?; value?; empty?; field?; footer?; hint?; hintKey? }` | 各槽位自定义类名，值均为 `string`                                                              |
+| `classNames`    | `{ panel?; label?; option?; value?; empty?; field?; hint?; hintKey? }` | 各槽位自定义类名，值均为 `string`；`hint` 为键盘提示浮泡壳、`hintKey` 为浮泡内键帽，随 `Select` 同源在键盘聚焦时浮出                                                              |
 | `styles`        | `{ panel? }` —— 值均为 `React.CSSProperties`     | 面板内联样式                                                                                                      |
 | `...props`      | `React.ComponentProps<"button">`                | 其余原生 button 属性透传到触发钮；`ref` 指向触发钮，`onKeyDown` 先于组件的列表键执行                                |
 

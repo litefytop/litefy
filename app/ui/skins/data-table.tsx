@@ -17,14 +17,14 @@ const dataTableHeadButtonClasses = /* @__PURE__ */ cn(
 );
 const dataTableValueRowClasses =
   "flex min-h-0 cursor-pointer items-center gap-x-2 rounded-sm px-2 py-1 text-sm text-foreground " +
-  "motion-frame hover:bg-accent hover:text-accent-foreground has-[:checked]:font-strong";
+  "motion-frame hover:bg-accent hover:text-accent-fg has-[:checked]:font-strong";
 
 /* 两行表头：标题行 + 操作行；头格不再定高，由两行内容撑开 */
 const headCellClasses = /* @__PURE__ */ cn(
   "border-0 px-3 py-1 text-left text-sm/5 control-label",
   "data-[align=right]:text-right data-[align=center]:text-center",
   "data-sortable:cursor-pointer data-sortable:select-none",
-  "data-sortable:hover:bg-accent data-sortable:hover:text-accent-foreground",
+  "data-sortable:hover:bg-accent data-sortable:hover:text-accent-fg",
 );
 
 const headContentClasses = "flex min-w-0 flex-col items-start gap-y-0.5";
@@ -37,7 +37,7 @@ const sequenceListClasses = "flex max-h-52 flex-col overflow-y-auto p-1";
 
 /* 拖拽行共用状态：拖动中整行点亮，插入位用内阴影画线（不挪版） */
 const dragRowStateClasses =
-  "data-[dragging]:bg-accent data-[dragging]:text-accent-foreground " +
+  "data-[dragging]:bg-accent data-[dragging]:text-accent-fg " +
   "data-[drop=before]:shadow-[inset_0_2px_var(--color-primary)] " +
   "data-[drop=after]:shadow-[inset_0_-2px_var(--color-primary)]";
 

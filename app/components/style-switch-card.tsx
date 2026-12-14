@@ -50,7 +50,7 @@ export function StyleSwitchCard({ lang = "en" }: { lang?: "zh" | "en" }) {
   }, [held, motion.reduced, presets.length]);
 
   return (
-    <div className="card bg-card text-card-foreground max-w-none"><div className="flex flex-col gap-3 p-6">
+    <div className="card bg-card text-card-fg max-w-none"><div className="flex flex-col gap-3 p-6">
       <h2 className="m-0 text-base font-medium">{t.title}</h2>
 
       <div
@@ -83,7 +83,7 @@ export function StyleSwitchCard({ lang = "en" }: { lang?: "zh" | "en" }) {
                 <span className="border-hair border-border bg-background px-2 py-0.5 text-xs font-medium text-foreground">
                   {template.name[lang]}
                 </span>
-                <ArrowUpRight className="size-5 bg-background p-0.5 text-foreground group-hover:text-primary" aria-hidden />
+                <ArrowUpRight className="size-5 bg-background p-0.5 text-foreground group-hover:text-primary-independent" aria-hidden />
               </span>
             </Link>
           ))}
@@ -116,7 +116,7 @@ export function StyleSwitchCard({ lang = "en" }: { lang?: "zh" | "en" }) {
 
       <Link
         to={editorHref(lang)}
-        className="flex items-center gap-2 text-sm font-medium text-primary hover:underline underline-offset-4"
+        className="flex items-center gap-2 text-sm font-medium text-primary-independent hover:underline underline-offset-4"
       >
         <Palette className="size-4" aria-hidden />
         {t.customize}

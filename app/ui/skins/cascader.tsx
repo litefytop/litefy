@@ -11,7 +11,7 @@ const hintFooterClasses = /* @__PURE__ */ cn(
   "pointer-coarse:hidden max-sm:hidden",
 );
 const hintRowClasses = "flex items-center gap-x-2 text-xs text-foreground";
-const hintKeyClasses = "kbd bg-muted text-muted-foreground";
+const hintKeyClasses = "kbd bg-muted text-muted-fg";
 
 /* 字段框只由 Field 着装（用户定 2026-12-12「用了 field 的只能由 field 掌握聚焦样式」）：
    聚焦环走字段的键盘车道（与 Select 同律，鼠标点开不出环），展开态描边转 primary；
@@ -68,7 +68,7 @@ export function Cascader({ className, classNames, disabled, label, fieldClassNam
               label: /* @__PURE__ */ cn(
                 "block select-none text-sm control-label",
                 fieldFloatingLabelClasses,
-                disabled && "text-disabled-foreground",
+                disabled && "text-disabled-fg",
               ),
             }
           : fieldChromeClasses,

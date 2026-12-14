@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
-import { ArrowLeft, Bell, ChevronRight } from "@/components/icons";
+import { ArrowLeft, ChevronRight } from "@/components/icons";
 import { HomeShell } from "@/components/docs-shell";
 import { useSiteSkin } from "@/components/site-skin";
+import { contrastRatio, resolveColor as resolveTokenColor } from "@/lib/color";
 import { copyText } from "@/lib/clipboard";
 import { siteUrl } from "@/lib/shared";
 import { Dialog } from "@/ui/skins";
@@ -90,17 +91,11 @@ const LABELS = {
     exportCss: "Export CSS",
     copied: "Copied",
     url: "litefy.top — every component, your theme",
-    actions: "Actions",
-    actionsNote: "Buttons, badges and emphasis.",
-    primary: "Primary",
-    outline: "Outline",
-    text: "Text",
-    account: "Create account",
-    accountNote: "Inputs and form controls.",
-    email: "Email",
-    terms: "Accept terms",
-    newsletter: "Weekly newsletter",
-    signUp: "Sign up",
+    contrast: "Colour contrast",
+    contrastNote:
+      "WCAG ratios for the pairs your colours set — AA ≥ 4.5, AAA ≥ 7, large ≥ 3.",
+    gradeLarge: "Large",
+    gradeFail: "Fail",
     activity: "Weekly activity",
     activityNote: "Five chart colours.",
     browse: "Browse components",
@@ -158,17 +153,10 @@ const LABELS = {
     exportCss: "导出 CSS",
     copied: "已复制",
     url: "litefy.top — 每个组件，都用您的主题",
-    actions: "操作",
-    actionsNote: "按钮、徽章与强调。",
-    primary: "主要",
-    outline: "描边",
-    text: "文字",
-    account: "创建账户",
-    accountNote: "输入框与表单控件。",
-    email: "邮箱",
-    terms: "接受条款",
-    newsletter: "每周简报",
-    signUp: "注册",
+    contrast: "颜色对比",
+    contrastNote: "所选配色各配对的 WCAG 对比值——AA ≥ 4.5，AAA ≥ 7，大字 ≥ 3。",
+    gradeLarge: "大字",
+    gradeFail: "未通过",
     activity: "每周活跃",
     activityNote: "五种图表配色。",
     browse: "浏览组件",
@@ -185,23 +173,109 @@ const LABELS = {
   },
 } as const;
 
-const CHIPS = [
-  {
-    key: "primary",
-    label: { zh: "进行中", en: "In progress" },
-    classes: "bg-primary text-primary-foreground",
-  },
-  {
-    key: "success",
-    label: { zh: "已完成", en: "Completed" },
-    classes: "bg-success text-success-foreground",
-  },
-  {
-    key: "destructive",
-    label: { zh: "已取消", en: "Cancelled" },
-    classes: "bg-destructive text-destructive-foreground",
-  },
+/* 对比预览的配对清单：编辑器四个色槽（品牌 / 次要背景 / 强调 / 画布）各就各位，
+   前景色一律取引擎派生的配对 fg。 */
+const CONTRAST_PAIRS = [
+  { fg: "foreground", bg: "background", zh: "文字 / 画布", en: "Text / canvas" },
+  { fg: "muted-fg", bg: "background", zh: "次要文字 / 画布", en: "Secondary text / canvas" },
+  { fg: "primary-fg", bg: "primary", zh: "品牌文字 / 品牌色", en: "Brand text / brand" },
+  { fg: "muted-fg", bg: "muted", zh: "次要文字 / 次要背景", en: "Secondary text / surface" },
+  { fg: "accent-fg", bg: "accent", zh: "强调文字 / 强调色", en: "Accent text / accent" },
 ] as const;
+
+type ContrastGrade = "aaa" | "aa" | "large" | "fail";
+
+function contrastGradeOf(ratio: number | null): ContrastGrade | null {
+  if (ratio === null) return null;
+  if (ratio >= 7) return "aaa";
+  if (ratio >= 4.5) return "aa";
+  if (ratio >= 3) return "large";
+  return "fail";
+}
+
+/* 预览卡内的对比行：颜色读运行期令牌而非快照——配对 fg 由引擎派生，编辑器
+   写完根节点令牌后重读。根节点 class 与内联 style 都要盯，引擎写 <style>
+   时盯 head（与 useSchemeDurations 同律）。 */
+function ContrastPreview({ lang }: { lang: "zh" | "en" }) {
+  const t = LABELS[lang];
+  const [rows, setRows] = useState<
+    { key: string; fg: string; bg: string; label: string; ratio: number | null }[]
+  >([]);
+  useEffect(() => {
+    const read = () => {
+      setRows(
+        CONTRAST_PAIRS.map((pair) => {
+          const bg = resolveTokenColor(`var(--${pair.bg})`);
+          const fg = resolveTokenColor(`var(--${pair.fg})`);
+          return {
+            key: `${pair.fg}-on-${pair.bg}`,
+            fg: pair.fg,
+            bg: pair.bg,
+            label: pair[lang],
+            ratio: bg && fg ? contrastRatio(bg, fg) : null,
+          };
+        }),
+      );
+    };
+    read();
+    const mode = new MutationObserver(read);
+    mode.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class", "style"],
+    });
+    const layer = new MutationObserver(read);
+    layer.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => {
+      mode.disconnect();
+      layer.disconnect();
+    };
+  }, [lang]);
+  return (
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {rows.map((row) => {
+        const grade = contrastGradeOf(row.ratio);
+        const gradeText =
+          grade === null
+            ? "—"
+            : grade === "aaa"
+              ? "AAA"
+              : grade === "aa"
+                ? "AA"
+                : grade === "large"
+                  ? t.gradeLarge
+                  : t.gradeFail;
+        return (
+          <div
+            key={row.key}
+            className="flex min-h-20 flex-col justify-between rounded-sm border border-border p-3"
+            style={{ backgroundColor: `var(--${row.bg})`, color: `var(--${row.fg})` }}
+          >
+            <span className="text-2xl font-bold leading-none">Aa</span>
+            <div className="flex flex-col gap-0.5">
+              <span className="font-mono text-xs font-medium">{row.label}</span>
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-sm font-semibold">
+                  {row.ratio === null ? "—" : row.ratio.toFixed(2)}
+                </span>
+                <span
+                  className={`inline-flex h-5 items-center rounded-sm px-1.5 text-xs leading-4 font-medium ${
+                    grade === null
+                      ? "bg-muted text-muted-fg"
+                      : grade === "fail"
+                        ? "bg-destructive text-destructive-fg"
+                        : "bg-success text-success-fg"
+                  }`}
+                >
+                  {gradeText}
+                </span>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 const SANS_OPTIONS = [
   { value: FACTORY_SNAPSHOT.fonts.sans, label: "Gill Sans" },
@@ -221,8 +295,8 @@ const MONO_OPTIONS = [
 const MOTION_DEMOS = [
   {
     key: "hover",
-    code: "hover:bg-accent hover:text-accent-foreground motion-frame",
-    brick: "hover:bg-accent hover:text-accent-foreground",
+    code: "hover:bg-accent hover:text-accent-fg motion-frame",
+    brick: "hover:bg-accent hover:text-accent-fg",
   },
   { key: "press", code: "active:crush motion-frame", brick: "active:crush" },
   { key: "focus", code: "focus-visible:focus-ring motion-frame", brick: "focus-visible:focus-ring" },
@@ -279,7 +353,7 @@ function PreviewCard({
   className?: string;
 }) {
   return (
-    <div className={`card bg-card text-card-foreground max-w-none${className ? ` ${className}` : ""}`}>
+    <div className={`card bg-card text-card-fg max-w-none${className ? ` ${className}` : ""}`}>
       <div className="flex flex-col gap-4 p-4">
         <div className="flex flex-col gap-1">
           <h3 className="text-base font-semibold">{title}</h3>
@@ -352,7 +426,7 @@ function ColorRow({
       type="button"
       aria-haspopup="dialog"
       onClick={onOpen}
-      className="flex w-full items-center gap-2 rounded-sm border-hair border-border px-2 py-1.5 text-left text-foreground hover:bg-accent hover:text-accent-foreground"
+      className="flex w-full items-center gap-2 rounded-sm border-hair border-border px-2 py-1.5 text-left text-foreground hover:bg-accent hover:text-accent-fg"
     >
       <span
         aria-hidden="true"
@@ -466,13 +540,9 @@ export function AppearanceView() {
   const lang = params.lang === "zh" ? "zh" : "en";
   const t = LABELS[lang];
   const {
-    Badge,
     Button,
-    Checkbox,
-    Input,
     SegmentGroup,
     Select,
-    Switch,
     cn,
   } = useSiteSkin();
   const tint = useThemeTint();
@@ -550,7 +620,7 @@ export function AppearanceView() {
         </header>
 
         <div className="grid items-start gap-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
-          <div className="card bg-card text-card-foreground max-w-none">
+          <div className="card bg-card text-card-fg max-w-none">
             <div className="flex flex-col gap-6 p-3">
             <section className="flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
@@ -599,7 +669,7 @@ export function AppearanceView() {
                         onClick={() => tint.setRadius(`${preset.px}px`)}
                         className={cn(
                           "flex flex-col items-center gap-1 rounded-sm py-2 motion-frame focus-visible:focus-ring",
-                          active ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-muted hover:text-muted-foreground",
+                          active ? "bg-primary text-primary-fg" : "text-foreground hover:bg-muted hover:text-muted-fg",
                         )}
                       >
                         <span
@@ -610,7 +680,7 @@ export function AppearanceView() {
                         <span
                           className={cn(
                             "text-[11px]",
-                            active ? "text-primary-foreground" : "text-inherit",
+                            active ? "text-primary-fg" : "text-inherit",
                           )}
                         >
                           {preset[lang]}
@@ -639,7 +709,7 @@ export function AppearanceView() {
                         className={cn(
                           "flex h-9 items-center justify-center rounded-xs border-hair bg-background text-[11px] motion-frame focus-visible:focus-ring",
                           active
-                            ? "border-primary font-medium text-primary"
+                            ? "border-primary font-medium text-primary-independent"
                             : "border-border typo-secondary hover:border-foreground hover:text-foreground",
                         )}
                         style={{ boxShadow: shadowSeriesCss(series, shelf) }}
@@ -695,40 +765,19 @@ export function AppearanceView() {
           {/* 预览区只在桌面出现：手机上编辑卡自上而下铺满，滑到底再看预览意义不大。
               配色档位与全站主题同步——点夜档即切全站深色（html.dark），整个页面
               就是预览，窄屏宽屏一致；面板切深浅编辑器档位同样跟随。 */}
-          <div className={cn("card bg-card text-card-foreground", "hidden lg:block")}>
+          <div className={cn("card bg-card text-card-fg", "hidden lg:block")}>
             <div className="flex items-center gap-3 bg-muted px-4 py-2.5">
               <div className="flex gap-1.5" aria-hidden="true">
                 <span className="size-2.5 rounded-pill bg-destructive" />
                 <span className="size-2.5 rounded-pill bg-warning" />
                 <span className="size-2.5 rounded-pill bg-success" />
               </div>
-              <span className="truncate font-mono text-xs text-muted-foreground">{t.url}</span>
+              <span className="truncate font-mono text-xs text-muted-fg">{t.url}</span>
             </div>
 
             <div className="grid gap-4 p-4 sm:grid-cols-2">
-              <PreviewCard title={t.actions} note={t.actionsNote}>
-                <div className="flex flex-wrap items-center gap-3">
-                  <Button>{t.primary}</Button>
-                  <Button data-variant="outline">{t.outline}</Button>
-                  <Button data-variant="text">{t.text}</Button>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  {CHIPS.map((chip) => (
-                    <span key={chip.key} className={cn("chip", chip.classes)}>
-                      {chip.label[lang]}
-                    </span>
-                  ))}
-                  <Badge label={3}>
-                    <Bell className="size-5" />
-                  </Badge>
-                </div>
-              </PreviewCard>
-
-              <PreviewCard title={t.account} note={t.accountNote}>
-                <Input type="email" label={t.email} aria-label={t.email} />
-                <Checkbox defaultChecked>{t.terms}</Checkbox>
-                <Switch defaultChecked>{t.newsletter}</Switch>
-                <Button className="w-full">{t.signUp}</Button>
+              <PreviewCard title={t.contrast} note={t.contrastNote} className="sm:col-span-2">
+                <ContrastPreview lang={lang} />
               </PreviewCard>
 
               <PreviewCard title={t.shadow} note={t.shadowNote}>
@@ -740,7 +789,7 @@ export function AppearanceView() {
                         className="aspect-square w-full rounded-sm bg-background"
                         style={{ boxShadow: `var(${scale.token})` }}
                       />
-                      <span className="truncate text-[10px] text-muted-foreground">{scale[lang]}</span>
+                      <span className="truncate text-[10px] text-muted-fg">{scale[lang]}</span>
                     </div>
                   ))}
                 </div>

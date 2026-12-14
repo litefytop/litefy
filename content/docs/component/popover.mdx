@@ -32,7 +32,7 @@ Renders a native trigger button (`type="button"`, `aria-expanded`, `aria-haspopu
 | `placement` | `{ side?; align?; gap?; matchWidth? }` | Overrides the alignment derived from `alignX` (built-in JS positioning) |
 | `mode` | `"click" \| "hover"` | Interaction mode; `hover` opens on pointer enter or trigger focus and closes after the pointer leaves, defaults to `click` |
 | `contentKeyDown` | `React.KeyboardEventHandler<HTMLDivElement>` | Key handler on the panel content, composed with the built-in `Escape` handling |
-| `disabled` | `boolean` | Natively disables the trigger so the panel cannot open; the trigger uses `text-disabled-foreground` and `cursor-not-allowed`, non-text variants also `bg-disabled`, defaults to `false` |
+| `disabled` | `boolean` | Natively disables the trigger so the panel cannot open; the trigger uses `text-disabled-fg` and `cursor-not-allowed`, non-text variants also `bg-disabled`, defaults to `false` |
 | `classNames` | `{ trigger?: string; content?: string }` | Per-slot classes; `content` styles the panel, defaulting to `w-fit min-w-0` capped at the smaller of 20rem and viewport width minus 1rem |
 | `styles` | `{ trigger?: React.CSSProperties; content?: React.CSSProperties }` | Per-slot inline styles; `content` may override panel width, positioning stays internal |
 

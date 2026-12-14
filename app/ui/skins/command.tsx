@@ -11,7 +11,7 @@ const hintFooterClasses = /* @__PURE__ */ cn(
   "pointer-coarse:hidden max-sm:hidden",
 );
 const hintRowClasses = "flex items-center gap-x-2 text-xs text-foreground";
-const hintKeyClasses = "kbd bg-muted text-muted-foreground";
+const hintKeyClasses = "kbd bg-muted text-muted-fg";
 
 
 const rootClasses = "flex w-full min-w-0 flex-col";
@@ -53,7 +53,7 @@ const itemClasses = /* @__PURE__ */ cn(
 
 const itemDisabledClasses = /* @__PURE__ */ cn(
   itemLayoutClasses,
-  "cursor-not-allowed bg-disabled text-disabled-foreground",
+  "cursor-not-allowed bg-disabled text-disabled-fg",
 );
 
 const itemClassesByState = ({ disabled }: SlotState) =>
@@ -83,7 +83,7 @@ export function Command({ classNames, ...props }: CommandProps) {
         label: /* @__PURE__ */ cn(labelClasses, classNames?.label),
         itemIcon: /* @__PURE__ */ cn(itemIconClasses, classNames?.itemIcon),
         itemLabel: /* @__PURE__ */ cn(itemLabelClasses, classNames?.itemLabel),
-        shortcut: /* @__PURE__ */ cn("kbd bg-muted text-muted-foreground", "pointer-coarse:hidden max-sm:hidden", classNames?.shortcut),
+        shortcut: /* @__PURE__ */ cn("kbd bg-muted text-muted-fg", "pointer-coarse:hidden max-sm:hidden", classNames?.shortcut),
         empty: /* @__PURE__ */ cn(emptyClasses, classNames?.empty),
         footer: /* @__PURE__ */ cn(footerClasses, classNames?.footer),
         hint: /* @__PURE__ */ cn(hintClasses, classNames?.hint),

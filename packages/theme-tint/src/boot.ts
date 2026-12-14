@@ -78,8 +78,8 @@ var ch=(s.chart&&typeof s.chart==="object")?s.chart:{};
 var chL=typeof ch.light==="string"?ch.light:"",chD=typeof ch.dark==="string"?ch.dark:"";
 function V(mode){var c=mode==="dark"?dk:lite,T=SH(mode);return {
 "--primary":c.primary,"--muted":c.muted,"--accent":c.accent,"--background":c.background,
-"--foreground":FG(c.background),"--primary-foreground":FG(c.primary),
-"--muted-foreground":FG(c.muted),"--accent-foreground":FG(c.accent),
+"--foreground":FG(c.background),"--primary-fg":FG(c.primary),
+"--muted-fg":FG(c.muted),"--accent-fg":FG(c.accent),
 "--primary-hover":HOV(c.primary,mode),"--chart":(mode==="dark"?(chD||chL):chL)||${JSON.stringify(CHART_ANCHOR)},
 "--radius-xs":Math.max(0,md-8)+"px","--radius-sm":Math.max(0,md-4)+"px","--radius-md":md+"px",
 "--radius-lg":(md?md+4:0)+"px","--radius-xl":(md?md+12:0)+"px",

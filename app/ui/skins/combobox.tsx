@@ -11,7 +11,7 @@ const hintFooterClasses = /* @__PURE__ */ cn(
   "pointer-coarse:hidden max-sm:hidden",
 );
 const hintRowClasses = "flex items-center gap-x-2 text-xs text-foreground";
-const hintKeyClasses = "kbd bg-muted text-muted-foreground";
+const hintKeyClasses = "kbd bg-muted text-muted-fg";
 
 const rootLayoutClasses = "relative";
 
@@ -60,7 +60,7 @@ export function Combobox({ className, classNames, disabled, ...props }: Combobox
         leading: /* @__PURE__ */ cn(leadingClasses, classNames?.leading),
         input: /* @__PURE__ */ cn(inputClassesByState(disabled), classNames?.input),
         trailing: /* @__PURE__ */ cn(trailingClasses, classNames?.trailing),
-        label: /* @__PURE__ */ cn(labelClasses, disabled && "text-disabled-foreground", classNames?.label),
+        label: /* @__PURE__ */ cn(labelClasses, disabled && "text-disabled-fg", classNames?.label),
         panel: /* @__PURE__ */ cn(pickerClasses.content, classNames?.panel),
         item: /* @__PURE__ */ cn(panelRowClasses, classNames?.item ?? classNames?.list?.item),
         list: mergeSlots({ ...listBoxClasses, item: panelRowClasses, viewport: viewportInPanel }, classNames?.list),

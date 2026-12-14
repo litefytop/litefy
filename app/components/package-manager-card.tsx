@@ -57,7 +57,7 @@ export function PackageManagerCard({ command }: PackageManagerCardProps) {
       />
       <Terminal
         aria-hidden
-        className="absolute left-3 top-[calc(var(--height-control)/2)] size-4 -translate-y-1/2 text-muted-foreground"
+        className="absolute left-3 top-[calc(var(--height-control)/2)] size-4 -translate-y-1/2 text-muted-fg"
       />
       <Button
         type="button"

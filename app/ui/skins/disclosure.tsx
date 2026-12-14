@@ -51,16 +51,16 @@ function disclosurePartClasses(direction: CollapseDirection, borderless: boolean
   const trigger = borderless
     ? /* @__PURE__ */ cn(disabled ? buttonDisabledTextFaceClasses : buttonTextFaceClasses, borderlessLayout)
     : disabled
-      ? /* @__PURE__ */ cn(summaryBaseClasses, "cursor-not-allowed text-disabled-foreground")
+      ? /* @__PURE__ */ cn(summaryBaseClasses, "cursor-not-allowed text-disabled-fg")
       : /* @__PURE__ */ cn(
           summaryBaseClasses,
-          "cursor-pointer group-not-open:hover:bg-accent group-not-open:hover:text-accent-foreground focus-visible:focus-ring",
+          "cursor-pointer group-not-open:hover:bg-accent group-not-open:hover:text-accent-fg focus-visible:focus-ring",
         );
   return {
     trigger,
     icon: iconClasses(direction),
     panel: undefined,
-    body: disabled ? /* @__PURE__ */ cn(bodyClasses(direction, borderless), "text-disabled-foreground") : bodyClasses(direction, borderless),
+    body: disabled ? /* @__PURE__ */ cn(bodyClasses(direction, borderless), "text-disabled-fg") : bodyClasses(direction, borderless),
   };
 }
 

@@ -86,7 +86,7 @@ export function CopyStyleCss({ slug, lang }: { slug: string; lang: "zh" | "en" }
         classNames={{ content: "max-w-[min(32rem,calc(100%_-_--spacing(8)))]" }}
       >
         <div className="flex flex-col gap-3">
-          <pre className="max-h-[60vh] overflow-y-auto border border-border bg-muted p-3 font-mono text-xs leading-body text-muted-foreground">
+          <pre className="max-h-[60vh] overflow-y-auto border border-border bg-muted p-3 font-mono text-xs leading-body text-muted-fg">
             {css ?? t.loading}
           </pre>
           <div className="flex items-center justify-end gap-2">

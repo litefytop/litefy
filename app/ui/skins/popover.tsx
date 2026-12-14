@@ -14,7 +14,7 @@ export const popoverWidthClasses =
 
 const panelClasses =
   "max-h-96 rounded-md border-frame border-border " +
-  "bg-popover text-popover-foreground text-base leading-relaxed shadow-elevated";
+  "bg-popover text-popover-fg text-base leading-relaxed shadow-elevated";
 
 const contentClasses = /* @__PURE__ */ cn(popoverWidthClasses, panelClasses, "overflow-auto");
 

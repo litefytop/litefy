@@ -28,13 +28,14 @@ description: 可直接在文档流中使用的菜单组件，支持分组、二�
 | 属性            | 类型                                | 描述                                                                  |
 | --------------- | ----------------------------------- | ---------------------------------------------------------------------------- |
 | `items`         | `MenuConfig[]`                      | 菜单项配置，见下方 [items](#items) **必填**                                             |
+| `header`        | `React.ReactNode`                   | 菜单顶部非交互区（如用户卡片），不参与键盘导航；与后续内容之间自动渲染分隔线              |
 | `autoFocus`     | `boolean`                           | 每次变为 `true` 时聚焦第一个可用菜单项；传入包装弹出面板的 `open` 即可每次打开时聚焦                           |
 | `onSelect`      | `(item: MenuItemConfig) => void`    | 点击或键盘选中菜单项时触发                                                                |
 | `onEscape`      | `() => void`                        | 菜单内按下 `Escape` 时触发                                                           |
 | `className`     | `string`                            | 根列表自定义类名，与 `classNames.root` 合并；文档流根列表不预设宽度或最大宽度                       |
 | `style`         | `React.CSSProperties`               | 根列表内联样式                                                                      |
 | `itemClassName` | `SlotClassName`                     | 应用到每个菜单项按钮，接收 `({ disabled }) => string`                                          |
-| `classNames`    | `{ root?; item?; label?; itemButton?: SlotClassName; sub?; chevron? }` | `sub` 控制二级子菜单面板；`itemButton` 接收 `({ disabled }) => string`；`chevron` 是子菜单行尾箭头 |
+| `classNames`    | `{ root?; header?; separator?; item?; label?; icon?; itemText?; shortcut?; itemButton?: SlotClassName; sub?; chevron? }` | `header` 是顶部非交互区；`separator` 是组间分隔线；`icon` 是行首图标盒；`itemText` 是行内文字（截断落位）；`shortcut` 是行尾快捷键；`sub` 控制二级子菜单面板；`itemButton` 接收 `({ disabled }) => string`；`chevron` 是子菜单行尾箭头 |
 | `styles`        | `{ item?; label?; sub? }`           | `sub` 控制二级子菜单内联样式；子菜单默认 `w-fit min-w-0`，最大宽度为 20rem 与视口宽度减 1rem 的较小值 |
 
 #### items
@@ -42,8 +43,10 @@ description: 可直接在文档流中使用的菜单组件，支持分组、二�
 | 类型 | 结构 |
 | --- | --- |
 | `MenuConfig` | `MenuGroupConfig \| MenuItemConfig` |
-| `MenuItemConfig` | `label`、`disabled`、`className`、`onClick`、`children`（嵌套 `MenuItemConfig[]`） |
-| `MenuGroupConfig` | `group`、`items`（`MenuItemConfig[]`） |
+| `MenuItemConfig` | `label`、`icon`、`shortcut`、`destructive`、`disabled`、`className`、`onClick`、`children`（嵌套 `MenuItemConfig[]`） |
+| `MenuGroupConfig` | `group?`、`items`（`MenuItemConfig[]`）；`group` 缺省时只渲染组间分隔线，不渲染组眉 |
+
+`icon` 与 `shortcut` 缺省时不渲染对应节点；`destructive` 为 `true` 的项以危险色呈现文字，选中行为不变。
 
 ---
 
@@ -76,6 +79,24 @@ description: 可直接在文档流中使用的菜单组件，支持分组、二�
 | `className` | `string`                     | 自定义类名                   |
 | `...props`  | `React.ComponentProps<"li">` | 支持全部 li 原生属性            |
 
+#### MenuHeader
+
+菜单顶部非交互区（`li` + `role="none"`，带 `data-menu-header`）；用于承载用户卡片一类内容，不参与键盘导航；视觉经 `classNames.header` 送达。
+
+| 属性        | 类型                         | 描述             |
+| ----------- | ---------------------------- | ----------------------- |
+| `className` | `string`                     | 自定义类名                   |
+| `...props`  | `React.ComponentProps<"li">` | 支持全部 li 原生属性            |
+
+#### MenuSeparator
+
+组间分隔线（`li` + `role="separator"`）；组合 `Menu` 会在 header 之后与每个分组之前自动渲染，手动组合时可用 `classNames.separator` 送达视觉。
+
+| 属性        | 类型                         | 描述             |
+| ----------- | ---------------------------- | ----------------------- |
+| `className` | `string`                     | 自定义类名                   |
+| `...props`  | `React.ComponentProps<"li">` | 支持全部 li 原生属性            |
+
 #### MenuSubContent
 
 子菜单面板容器（`popover="manual"` 的 div），经 `anchorName` 锚定到父菜单项，定位见 [浮动定位](/zh/docs/utils/use-floating-panel)。
@@ -102,3 +123,5 @@ description: 可直接在文档流中使用的菜单组件，支持分组、二�
 | --- | --- |
 | `[data-active]` | 位于菜单项按钮——它正处于悬停 / 方向键导航的活动项时存在 |
 | `[data-has-sub]` | 位于菜单项按钮——它会打开子菜单时存在 |
+| `[data-destructive]` | 位于菜单项按钮——该项配置了 `destructive: true` 时存在 |
+| `[data-menu-header]` | 位于菜单顶部非交互区 `li` 上 |

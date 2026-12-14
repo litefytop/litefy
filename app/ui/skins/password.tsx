@@ -11,7 +11,7 @@ import {
 export type { PasswordProps } from "../components/password";
 
 /* 键帽配色与 tooltip 浮泡串本皮肤自答（提示串归消费方，用户定 2026-12-14） */
-const hintKeyClasses = "kbd bg-muted text-muted-foreground";
+const hintKeyClasses = "kbd bg-muted text-muted-fg";
 const hintTooltipClasses = /* @__PURE__ */ cn(
   "pointer-events-none m-0 border-0 bg-transparent p-0",
   "items-center gap-x-2 text-xs text-foreground",
@@ -26,7 +26,7 @@ const toggleLayoutClasses =
 
 const toggleClasses = /* @__PURE__ */ cn(
   toggleLayoutClasses,
-  "cursor-pointer hover:bg-accent hover:text-accent-foreground",
+  "cursor-pointer hover:bg-accent hover:text-accent-fg",
 );
 const toggleDisabledClasses = /* @__PURE__ */ cn(toggleLayoutClasses, "pointer-events-none");
 
@@ -57,7 +57,7 @@ export function Password({ className, classNames, disabled, label, ...props }: P
               label: /* @__PURE__ */ cn(
                 "block select-none text-sm control-label",
                 fieldFloatingLabelClasses,
-                disabled && "text-disabled-foreground",
+                disabled && "text-disabled-fg",
               ),
             }
           : fieldChromeClasses,

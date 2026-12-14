@@ -31,7 +31,7 @@ export const fieldKeyboardClasses = /* @__PURE__ */ cn(
 export const fieldDisabledClasses = /* @__PURE__ */ cn(
   fieldBaseClasses,
   "rounded-md border-frame border-border borderless:border-0 shadow-none ",
-  "cursor-not-allowed select-none text-disabled-foreground group",
+  "cursor-not-allowed select-none text-disabled-fg group",
 );
 
 export type FieldRingLane = "focus-within" | "keyboard";
@@ -116,7 +116,7 @@ export function Field({ className, classNames, disabled, label, ...props }: Fiel
               label: /* @__PURE__ */ cn(
                 "block select-none text-sm control-label",
                 fieldFloatingLabelClasses,
-                disabled && "text-disabled-foreground",
+                disabled && "text-disabled-fg",
               ),
             }
           : {},

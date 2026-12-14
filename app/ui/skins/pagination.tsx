@@ -38,7 +38,7 @@ const navClasses = /* @__PURE__ */ cn(
 );
 const navDisabledClasses = /* @__PURE__ */ cn(
   buttonInlineClasses,
-  "h-control cursor-not-allowed text-disabled-foreground pure-icon w-control text-sm",
+  "h-control cursor-not-allowed text-disabled-fg pure-icon w-control text-sm",
   "[&_svg]:flex-none",
 );
 const boundaryClasses = /* @__PURE__ */ cn(navClasses, "@3xl:hidden");
@@ -49,7 +49,7 @@ const pageClasses =
   "inline-flex h-control items-center justify-center rounded-sm control-text motion-frame " +
   "cursor-pointer text-foreground px-0 hover:underline underline-offset-4 focus-visible:focus-ring " +
   "w-control text-sm tabular-nums " +
-  "[aria-current]:text-primary [aria-current]:font-strong [aria-current]:underline";
+  "[aria-current]:text-primary-independent [aria-current]:font-strong [aria-current]:underline";
 
 
 const ellipsisClasses =

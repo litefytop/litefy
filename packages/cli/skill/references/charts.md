@@ -13,7 +13,7 @@ Shared behavior across the family:
 
 - A line chart on a time axis.
 - `type="area"` fills the series to the baseline — use it for cumulative volume.
-- A card face is not a variant: add `card`, `bg-card text-card-foreground` and `p-4` to `className`; do not stack another card face when the chart already sits in one.
+- A card face is not a variant: add `card`, `bg-card text-card-fg` and `p-4` to `className`; do not stack another card face when the chart already sits in one.
 
 ## Bar
 

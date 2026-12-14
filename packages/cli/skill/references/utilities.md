@@ -12,7 +12,7 @@ Pure class names — no install, no component, no interaction. They ride on the 
 
 ## Card — `card` and `card-button`
 
-- `card` on a native element gives the frame: block, full width, `--radius-lg`, hairline border, block shadow. Colors come as a pair — `bg-card text-card-foreground`.
+- `card` on a native element gives the frame: block, full width, `--radius-lg`, hairline border, block shadow. Colors come as a pair — `bg-card text-card-fg`.
 - A static card takes no hover, no pointer cursor and no motion.
 - A clickable card is a native `button` / `a` wearing `card` + `card-button`: lift on hover, focus ring, flatten on press. `data-variant="text"` drops face, edge and shadow and adds the border on hover.
 - Content sizes: `sm` = `max-w-80` with `p-3`, `md` = `max-w-96` with `p-6`, `lg` = `max-w-112` with `p-6`, `xl` = `max-w-128` with `p-8`; the inner stack uses `flex flex-col gap-3/4/5/6`.
@@ -28,7 +28,7 @@ Pure class names — no install, no component, no interaction. They ride on the 
 ## Kbd — `kbd`
 
 - Keycap for shortcut copy, on the native `kbd` element: h-5 / min-w-5, frame border, small fixed radius, mono small text, subtle shadow.
-- Colors: resting `bg-muted text-muted-foreground`; disabled uses the `disabled` pair.
+- Colors: resting `bg-muted text-muted-fg`; disabled uses the `disabled` pair.
 - Hint-only keycaps hide on coarse pointers and below 40rem (`pointer-coarse:hidden max-sm:hidden`).
 
 ## Paper — `paper-*`

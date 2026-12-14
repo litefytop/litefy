@@ -23,7 +23,7 @@ const labelClasses =
   "flex min-h-control cursor-pointer select-none items-center gap-x-4 font-field text-foreground";
 
 const labelDisabledClasses =
-  "flex min-h-control cursor-not-allowed select-none items-center gap-x-4 font-field text-disabled-foreground";
+  "flex min-h-control cursor-not-allowed select-none items-center gap-x-4 font-field text-disabled-fg";
 
 const indicatorDisabledClasses =
   "group relative inline-flex size-4 shrink-0 items-center justify-center rounded-pill border-hair border-border bg-disabled shadow-unchecked motion-frame";
@@ -36,7 +36,7 @@ const inputCompactDisabledClasses = /* @__PURE__ */ cn("size-3.5 shrink-0", "cur
 const labelCompactClasses =
   "flex min-h-7 cursor-pointer select-none items-center gap-x-2 font-field text-foreground";
 const labelCompactDisabledClasses =
-  "flex min-h-7 cursor-not-allowed select-none items-center gap-x-2 font-field text-disabled-foreground";
+  "flex min-h-7 cursor-not-allowed select-none items-center gap-x-2 font-field text-disabled-fg";
 
 const radioCompactPartClasses = {
   input: inputCompactClasses,

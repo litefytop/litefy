@@ -50,24 +50,24 @@ const TOKENS: { token: string; zh: string; en: string }[] = [
   { token: "--background", zh: "页面画布", en: "Page canvas" },
   { token: "--foreground", zh: "正文文字", en: "Body text" },
   { token: "--muted", zh: "次要容器", en: "Secondary surface" },
-  { token: "--muted-foreground", zh: "表面文字", en: "Surface text" },
+  { token: "--muted-fg", zh: "表面文字", en: "Surface text" },
   { token: "--accent", zh: "强调背景", en: "Accent fill" },
-  { token: "--accent-foreground", zh: "强调文字", en: "Accent text" },
+  { token: "--accent-fg", zh: "强调文字", en: "Accent text" },
   { token: "--border", zh: "边框描边", en: "Border stroke" },
   { token: "--primary", zh: "品牌色", en: "Brand" },
-  { token: "--primary-foreground", zh: "品牌文字", en: "Brand text" },
+  { token: "--primary-fg", zh: "品牌文字", en: "Brand text" },
   { token: "--primary-hover", zh: "品牌深化档", en: "Brand pressed" },
   { token: "--destructive", zh: "危险静置", en: "Destructive rest" },
-  { token: "--destructive-foreground", zh: "危险文字", en: "Destructive text" },
+  { token: "--destructive-fg", zh: "危险文字", en: "Destructive text" },
   { token: "--destructive-hover", zh: "危险悬停", en: "Destructive hover" },
   { token: "--info", zh: "信息静置", en: "Info rest" },
-  { token: "--info-foreground", zh: "信息文字", en: "Info text" },
+  { token: "--info-fg", zh: "信息文字", en: "Info text" },
   { token: "--info-hover", zh: "信息悬停", en: "Info hover" },
   { token: "--success", zh: "成功静置", en: "Success rest" },
-  { token: "--success-foreground", zh: "成功文字", en: "Success text" },
+  { token: "--success-fg", zh: "成功文字", en: "Success text" },
   { token: "--success-hover", zh: "成功悬停", en: "Success hover" },
   { token: "--warning", zh: "警示静置", en: "Warning rest" },
-  { token: "--warning-foreground", zh: "警示文字", en: "Warning text" },
+  { token: "--warning-fg", zh: "警示文字", en: "Warning text" },
   { token: "--warning-hover", zh: "警示悬停", en: "Warning hover" },
 ];
 
@@ -162,10 +162,10 @@ const COPY: Record<
       lead: "冷白画布、浅天蓝表面，品牌与悬停是整包固定实色。22 枚语义令牌：画布、表面、禁用档亮暗各一套，语义四族日夜同值——色块读取当前令牌值，切换外观即整页重绘。颜色永远携带含义，说不出它标的是哪种状态或动作，它就不该出现。",
       pairs: "前景 / 背景对比对",
       pairLabels: [
-        ["品牌文字 压 品牌色", "primary-foreground / primary"],
+        ["品牌文字 压 品牌色", "primary-fg / primary"],
         ["正文 压 画布", "foreground / background"],
-        ["次级文字 压 表面", "muted-foreground / surface"],
-        ["强调文字 压 强调背景", "accent-foreground / accent"],
+        ["次级文字 压 表面", "muted-fg / surface"],
+        ["强调文字 压 强调背景", "accent-fg / accent"],
       ],
     },
     laws: {
@@ -175,7 +175,7 @@ const COPY: Record<
       items: [
         {
           tag: "法则 01 — 悬停只换色",
-          code: "hover:bg-accent hover:text-accent-foreground motion-frame",
+          code: "hover:bg-accent hover:text-accent-fg motion-frame",
           desc: "可点条目悬停吃 hover 背景档并写它的配对前景，品牌件吃 primary-hover 深化档。不位移、不升阴影——没有阴影可升。",
         },
         {
@@ -186,7 +186,7 @@ const COPY: Record<
         {
           tag: "法则 03 — 焦点环不消失",
           code: "focus-visible:focus-ring / focus-ring-destructive",
-          desc: "2px primary 实线 outline、offset 2px、无光晕；危险件转 destructive-foreground 同形。焦点只换形态，从不移除。",
+          desc: "2px primary 实线 outline、offset 2px、无光晕；危险件转 destructive-fg 同形。焦点只换形态，从不移除。",
         },
         {
           tag: "法则 04 — 时长归令牌",
@@ -242,7 +242,7 @@ const COPY: Record<
       do: [
         "border-hair border-border——1px 发丝描边",
         "rounded-none——全直角",
-        "hover:bg-accent hover:text-accent-foreground——悬停写 hover 对",
+        "hover:bg-accent hover:text-accent-fg——悬停写 hover 对",
         "active:crush——按压位移 0 + 压暗 5%",
         "focus-visible:focus-ring——2px 实线焦点环",
         "motion-frame duration-sm——120ms 令牌时长",
@@ -300,10 +300,10 @@ const COPY: Record<
       lead: "Cool-white canvas, pale-sky surfaces, with brand and hover shipped as fixed solids. Twenty-two semantic tokens: the canvas, surface and disabled steps are authored per tier, the four status families answer the same values in both modes — every swatch reads the live token value, so flipping the appearance repaints the whole page. Colour always carries meaning: if you cannot name the state or action it marks, it should not be there.",
       pairs: "Foreground / background pairs",
       pairLabels: [
-        ["Brand text on brand", "primary-foreground / primary"],
+        ["Brand text on brand", "primary-fg / primary"],
         ["Body on canvas", "foreground / background"],
-        ["Secondary on surface", "muted-foreground / surface"],
-        ["Accent text on hover", "accent-foreground / accent"],
+        ["Secondary on surface", "muted-fg / surface"],
+        ["Accent text on hover", "accent-fg / accent"],
       ],
     },
     laws: {
@@ -313,7 +313,7 @@ const COPY: Record<
       items: [
         {
           tag: "Law 01 — Hover shifts colour",
-          code: "hover:bg-accent hover:text-accent-foreground motion-frame",
+          code: "hover:bg-accent hover:text-accent-fg motion-frame",
           desc: "Clickable rows take the hover background tier on hover with the text colour unchanged; brand controls take the primary-hover step. No movement, no shadow lift — there is no shadow to lift.",
         },
         {
@@ -324,7 +324,7 @@ const COPY: Record<
         {
           tag: "Law 03 — The ring never vanishes",
           code: "focus-visible:focus-ring / focus-ring-destructive",
-          desc: "A 2px solid primary outline, offset 2px, no glow; destructive controls switch to destructive-foreground in the same shape. Focus is restyled, never removed.",
+          desc: "A 2px solid primary outline, offset 2px, no glow; destructive controls switch to destructive-fg in the same shape. Focus is restyled, never removed.",
         },
         {
           tag: "Law 04 — Durations ride tokens",
@@ -380,7 +380,7 @@ const COPY: Record<
       do: [
         "border-hair border-border — 1px hairline strokes",
         "rounded-none — square corners always",
-        "hover:bg-accent hover:text-accent-foreground — hover writes the hover pair",
+        "hover:bg-accent hover:text-accent-fg — hover writes the hover pair",
         "active:crush — press at translate 0 + 5% darker",
         "focus-visible:focus-ring — 2px solid focus outline",
         "motion-frame duration-sm — 120ms token timing",
@@ -436,7 +436,7 @@ function FlatShowcasePage() {
   const normalized: Lang = lang === "zh" ? "zh" : "en";
   const t = COPY[normalized];
   return (
-    <div className="flex min-h-screen flex-col bg-muted text-muted-foreground antialiased">
+    <div className="flex min-h-screen flex-col bg-muted text-muted-fg antialiased">
       <SiteHeader t={t} lang={normalized} />
       <main className="flex flex-1 flex-col bg-background text-foreground">
         <Hero t={t} lang={normalized} />
@@ -462,7 +462,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
     );
   };
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-muted text-muted-foreground">
+    <header className="sticky top-0 z-40 border-b border-border bg-muted text-muted-fg">
       <div className="mx-auto flex h-14 w-full max-w-320 items-center gap-2 px-4 md:px-6 lg:px-8">
         <Link
           to={`/flat/${lang}`}
@@ -471,7 +471,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
           className="flex shrink-0 items-center no-underline"
         >
           <span className="flex items-center border border-border text-sm font-bold tracking-tight">
-            <span className="bg-primary px-2 py-1 text-primary-foreground">FLAT</span>
+            <span className="bg-primary px-2 py-1 text-primary-fg">FLAT</span>
             <span className="max-sm:hidden bg-background px-2 py-1 text-foreground">MINIMAL</span>
           </span>
         </Link>
@@ -511,7 +511,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
 
 function Hero({ t, lang }: { t: T; lang: Lang }) {
   return (
-    <section className="border-b border-border bg-muted px-4 py-12 md:px-6 md:py-16 lg:px-8 lg:py-20 text-muted-foreground">
+    <section className="border-b border-border bg-muted px-4 py-12 md:px-6 md:py-16 lg:px-8 lg:py-20 text-muted-fg">
       <div className={cn(CONTAINER, "flex flex-col gap-6")}>
         <div className="flex flex-col gap-3">
           <p className="typo-kicker">{t.hero.eyebrow}</p>
@@ -574,10 +574,10 @@ function SectionHead({
 function PaletteBlock({ t, lang }: { t: T; lang: Lang }) {
   const p = t.palette;
   const pairs = [
-    "bg-primary text-primary-foreground",
+    "bg-primary text-primary-fg",
     "bg-background text-foreground",
-    "bg-muted text-muted-foreground",
-    "bg-accent text-accent-foreground",
+    "bg-muted text-muted-fg",
+    "bg-accent text-accent-fg",
   ];
   return (
     <section id="palette" className={SECTION}>
@@ -623,12 +623,12 @@ function PaletteBlock({ t, lang }: { t: T; lang: Lang }) {
 function LawsBlock({ t }: { t: T }) {
   const l = t.laws;
   return (
-    <section id="laws" className={cn(SECTION, "bg-muted text-muted-foreground")}>
+    <section id="laws" className={cn(SECTION, "bg-muted text-muted-fg")}>
       <AnimatedContent distance={0} className={cn(CONTAINER, "flex flex-col gap-6")}>
         <SectionHead eyebrow={l.eyebrow} title={l.title} lead={l.lead} onSurface />
         <div className="grid gap-4 md:grid-cols-2">
           {l.items.map((item, i) => (
-            <div key={item.tag} className="card bg-card text-card-foreground h-full max-w-none flex flex-col gap-4 p-6">
+            <div key={item.tag} className="card bg-card text-card-fg h-full max-w-none flex flex-col gap-4 p-6">
               <div className="flex items-center gap-2">
                 <span className="chip bg-transparent typo-secondary">
                   {String(i + 1).padStart(2, "0")}
@@ -642,7 +642,7 @@ function LawsBlock({ t }: { t: T }) {
                   <>
                     <button
                       type="button"
-                      className="cursor-pointer border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground motion-frame hover:bg-accent hover:text-accent-foreground focus-visible:focus-ring"
+                      className="cursor-pointer border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground motion-frame hover:bg-accent hover:text-accent-fg focus-visible:focus-ring"
                     >
                       {l.hoverDemo}
                     </button>
@@ -742,7 +742,7 @@ function TypeBlock({ t }: { t: T }) {
       <AnimatedContent distance={0} className={cn(CONTAINER, "flex flex-col gap-6")}>
         <SectionHead eyebrow={ty.eyebrow} title={ty.title} lead={ty.lead} />
         <div className="grid gap-4 lg:grid-cols-3">
-          <div className="card bg-card text-card-foreground h-full max-w-none flex flex-col gap-4 p-6">
+          <div className="card bg-card text-card-fg h-full max-w-none flex flex-col gap-4 p-6">
             <h3 className="text-sm font-semibold">{ty.ladder}</h3>
             <div className="flex flex-col gap-5">
               {groups.map(({ caption, rows }) => (
@@ -765,7 +765,7 @@ function TypeBlock({ t }: { t: T }) {
               ))}
             </div>
           </div>
-          <div className="card bg-card text-card-foreground h-full max-w-none lg:col-span-2 flex flex-col gap-4 p-6">
+          <div className="card bg-card text-card-fg h-full max-w-none lg:col-span-2 flex flex-col gap-4 p-6">
             <h3 className="text-sm font-semibold">{ty.prose}</h3>
             <div className="typography max-w-[40em] [&_p]:mt-4 [&_h2]:mt-7 [&_h3]:mt-6 [&_ul]:mt-4 [&_blockquote]:mt-5 [&_li+li]:mt-2 [&>:first-child]:mt-0">
               <h2>{ty.essayTitle}</h2>
@@ -799,7 +799,7 @@ function RulesBlock({ t }: { t: T }) {
         <SectionHead eyebrow={r.eyebrow} title={r.title} lead={r.lead} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {r.principles.map((p) => (
-            <div key={p.n} className="card bg-card text-card-foreground h-full max-w-none flex flex-col gap-4 p-6">
+            <div key={p.n} className="card bg-card text-card-fg h-full max-w-none flex flex-col gap-4 p-6">
               <div className="flex items-center gap-2">
                 <span className="chip bg-transparent text-foreground">
                   {p.n}
@@ -811,7 +811,7 @@ function RulesBlock({ t }: { t: T }) {
           ))}
         </div>
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="card bg-card text-card-foreground h-full max-w-none flex flex-col gap-4 p-6">
+          <div className="card bg-card text-card-fg h-full max-w-none flex flex-col gap-4 p-6">
             <div className="flex items-center gap-2 border-b border-border pb-3">
               <Check className="size-4" aria-hidden />
               <h3 className="text-sm font-semibold tracking-label uppercase">{r.doTitle}</h3>
@@ -825,7 +825,7 @@ function RulesBlock({ t }: { t: T }) {
               ))}
             </ul>
           </div>
-          <div className="card bg-card text-card-foreground h-full max-w-none flex flex-col gap-4 p-6">
+          <div className="card bg-card text-card-fg h-full max-w-none flex flex-col gap-4 p-6">
             <div className="flex items-center gap-2 border-b border-border pb-3">
               <X className="size-4" aria-hidden />
               <h3 className="text-sm font-semibold tracking-label uppercase">{r.dontTitle}</h3>
@@ -849,7 +849,7 @@ function ClosingBlock({ t }: { t: T }) {
   const c = t.closing;
   const icons = [Users, CircleCheck, Keyboard, Sun, Printer, PanelLeft];
   return (
-    <section className={cn(SECTION, "bg-muted text-muted-foreground")}>
+    <section className={cn(SECTION, "bg-muted text-muted-fg")}>
       <AnimatedContent distance={0} className={cn(CONTAINER, "flex flex-col gap-6")}>
         <SectionHead eyebrow={c.eyebrow} title={c.title} lead={c.lead} onSurface />
         <div className="grid grid-cols-1 border border-border bg-background text-foreground sm:grid-cols-2 lg:grid-cols-3">
@@ -867,7 +867,7 @@ function ClosingBlock({ t }: { t: T }) {
                   i < 3 ? "lg:border-b" : "lg:border-b-0",
                 )}
               >
-                <div className="mb-3 flex size-10 items-center justify-center border border-border bg-muted text-muted-foreground">
+                <div className="mb-3 flex size-10 items-center justify-center border border-border bg-muted text-muted-fg">
                   <Icon className="size-5" aria-hidden />
                 </div>
                 <h3 className="mb-1 text-sm font-semibold">{card.title}</h3>
@@ -886,7 +886,7 @@ function SiteFooter({ t }: { t: T }) {
     <footer className="border-t border-border px-4 pt-8 pb-24 md:px-6 lg:px-8 typo-secondary">
       <div className={cn(CONTAINER, "flex flex-col items-center gap-4 text-center")}>
         <span className="flex flex-wrap items-center justify-center gap-2 text-sm font-bold">
-          <span className="flex size-6 items-center justify-center bg-primary text-[10px] font-bold text-primary-foreground">
+          <span className="flex size-6 items-center justify-center bg-primary text-[10px] font-bold text-primary-fg">
             flat
           </span>
           Litefy

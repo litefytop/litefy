@@ -14,7 +14,7 @@ const indicatorBaseClasses =
   "text-foreground motion-frame";
 const indicatorClasses = /* @__PURE__ */ cn(
   indicatorBaseClasses,
-  "data-selected:border-0 data-selected:bg-primary data-selected:text-primary-foreground data-selected:shadow-checked",
+  "data-selected:border-0 data-selected:bg-primary data-selected:text-primary-fg data-selected:shadow-checked",
   "has-[:focus-visible]:focus-ring-halo",
 );
 
@@ -30,7 +30,7 @@ const labelBaseClasses =
 const labelClasses = labelBaseClasses;
 const labelDisabledClasses = /* @__PURE__ */ cn(
   "group/label flex min-h-control min-w-control cursor-not-allowed select-none items-center gap-x-4 " +
-    "font-field text-disabled-foreground",
+    "font-field text-disabled-fg",
 );
 
 const textClasses =
@@ -41,7 +41,7 @@ export type CheckboxSize = "regular" | "compact";
 /* 原生方框档：直角 14px、无外环光环，选中仍实心填满——整串组档，不叠覆盖类 */
 const indicatorCompactClasses =
   "relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-none border-hair bg-background " +
-  "text-foreground motion-frame data-selected:border-0 data-selected:bg-primary data-selected:text-primary-foreground " +
+  "text-foreground motion-frame data-selected:border-0 data-selected:bg-primary data-selected:text-primary-fg " +
   "has-[:focus-visible]:focus-ring";
 const labelCompactClasses =
   "group/label flex min-h-7 cursor-pointer select-none items-center gap-x-2 font-field text-foreground";
@@ -55,11 +55,11 @@ export const checkboxCompactPartClasses = {
 };
 
 const labelCompactDisabledClasses =
-  "group/label flex min-h-7 cursor-not-allowed select-none items-center gap-x-2 font-field text-disabled-foreground";
+  "group/label flex min-h-7 cursor-not-allowed select-none items-center gap-x-2 font-field text-disabled-fg";
 
 const checkboxCompactDisabledPartClasses = {
   input: inputDisabledClasses,
-  indicator: /* @__PURE__ */ cn(indicatorCompactClasses, "border-border bg-disabled text-disabled-foreground"),
+  indicator: /* @__PURE__ */ cn(indicatorCompactClasses, "border-border bg-disabled text-disabled-fg"),
   icon: iconClasses,
   text: textClasses,
   label: labelCompactDisabledClasses,
@@ -77,7 +77,7 @@ export const checkboxPartClasses = {
 export const checkboxDisabledPartClasses = {
   input: inputDisabledClasses,
   indicator:
-    "relative inline-flex size-4 shrink-0 items-center justify-center rounded-(--radius-check) border-hair border-border bg-disabled text-disabled-foreground shadow-unchecked motion-frame",
+    "relative inline-flex size-4 shrink-0 items-center justify-center rounded-(--radius-check) border-hair border-border bg-disabled text-disabled-fg shadow-unchecked motion-frame",
   icon: iconClasses,
   text: textClasses,
   label: labelDisabledClasses,

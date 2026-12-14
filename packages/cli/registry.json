@@ -1074,6 +1074,7 @@
       "floating-position",
       "form-field",
       "field",
+      "tooltip",
       "listbox",
       "cn"
     ]
@@ -1689,6 +1690,20 @@
       "use-dominant-color"
     ]
   },
+  "templates/app-shell": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/app-shell/demo.tsx",
+    "installAs": "app-shell.tsx",
+    "dependence": [
+      "avatar",
+      "button",
+      "dropdown-menu",
+      "list",
+      "sidebar",
+      "tree",
+      "icons"
+    ]
+  },
   "templates/article-list": {
     "type": "template",
     "url": "https://litefy.top/r/app/demos/templates/article-list/demo.tsx",
@@ -1798,6 +1813,20 @@
       "select",
       "slider",
       "switch"
+    ]
+  },
+  "templates/settings-dialog": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/settings-dialog/demo.tsx",
+    "installAs": "settings-dialog.tsx",
+    "dependence": [
+      "segment",
+      "select",
+      "switch",
+      "tabs",
+      "use-motion-preference",
+      "use-theme",
+      "icons"
     ]
   },
   "templates/settings-panels": {

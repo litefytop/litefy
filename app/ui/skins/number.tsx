@@ -18,7 +18,7 @@ const plainValueFaceClasses = /* @__PURE__ */ cn(
 );
 const plainValueClasses = /* @__PURE__ */ cn(
   plainValueFaceClasses,
-  "placeholder:text-inherit selection:bg-primary selection:text-primary-foreground aria-invalid:text-destructive-independent focus:text-inherit dark:focus:text-inherit",
+  "placeholder:text-inherit selection:bg-primary selection:text-primary-fg aria-invalid:text-destructive-independent focus:text-inherit dark:focus:text-inherit",
 );
 const plainValueDisabledClasses = /* @__PURE__ */ cn(plainValueFaceClasses, "pointer-events-none");
 
@@ -37,7 +37,7 @@ const shellPlainLayout = /* @__PURE__ */ cn(
 );
 const shellPlainDisabledLayout = /* @__PURE__ */ cn(
   fieldClassesByState(true),
-  "bg-disabled text-disabled-foreground shadow-frame select-none cursor-not-allowed",
+  "bg-disabled text-disabled-fg shadow-frame select-none cursor-not-allowed",
   shellChromeClasses,
   shellPlainLayoutClasses,
 );
@@ -68,7 +68,7 @@ export function numberFieldSkinProps({
           label: /* @__PURE__ */ cn(
             fieldChromeClasses.label,
             fieldFloatingLabelClasses,
-            disabled && "text-disabled-foreground",
+            disabled && "text-disabled-fg",
           ),
         }
       : fieldChromeClasses,

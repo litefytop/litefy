@@ -1,4 +1,4 @@
-﻿import { Drawer as DrawerHeadless } from "../components/drawer";
+import { Drawer as DrawerHeadless } from "../components/drawer";
 import type { DrawerProps, DrawerPlacement, DrawerSize, DrawerOrientation } from "../components/drawer";
 import { cn, mergeSlots } from "../utils/cn";
 
@@ -53,7 +53,7 @@ export function drawerSurfaceClasses(placement: DrawerPlacement, size: DrawerSiz
     stage: /* @__PURE__ */ cn("grid h-[calc(100dvh+1px)] w-full", stageSlots[placement]),
     wrapper: /* @__PURE__ */ cn(
       "@container flex min-w-0 min-h-0 overflow-hidden rounded-xl",
-      "border-frame border-border bg-popover text-popover-foreground shadow-elevated",
+      "border-frame border-border bg-popover text-popover-fg shadow-elevated",
       "data-[static]:duration-md data-[static]:ease-frame " +
       "group-data-[duration=sm]/drawer:data-[static]:duration-sm! " +
       "group-data-[duration=lg]/drawer:data-[static]:duration-lg!",

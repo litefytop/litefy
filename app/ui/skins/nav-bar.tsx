@@ -22,7 +22,7 @@ const chevronClasses =
   "shrink-0 transition-transform duration-sm group-data-[open]/more:rotate-180";
 
 const panelItemClasses =
-  "not-last:border-b-hair not-last:border-border hover:bg-accent hover:text-accent-foreground active:crush cursor-pointer select-none [&>*]:w-full [&>*]:justify-start [&>*]:hover:no-underline";
+  "not-last:border-b-hair not-last:border-border hover:bg-accent hover:text-accent-fg active:crush cursor-pointer select-none [&>*]:w-full [&>*]:justify-start [&>*]:hover:no-underline";
 
 const panelClasses =
   /* @__PURE__ */ cn(popoverClasses.content, "w-48 p-[calc(var(--radius-md)/2)]");

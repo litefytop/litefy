@@ -16,6 +16,20 @@ function buildPayload(): Promise<string> {
   return (async () => {
     const { source } = await import("@/lib/source");
     const server = await createFromSource(source, {
+      /* 只索引页面标题/描述 + 各级标题（heading），不索引正文碎片（structuredData.contents）。
+         默认 buildIndex 会把表格单元格、行内代码、一句话段落全部拆成独立搜索记录，
+         是结果列表杂乱的根源；砍掉 contents 同时也大幅缩减 zh 索引体积与 mandarin 分词耗时。 */
+      buildIndex(page) {
+        const data = page.data;
+        const raw = data.structuredData;
+        return Promise.resolve({
+          title: data.title,
+          description: data.description,
+          url: page.url,
+          id: page.url,
+          structuredData: { headings: raw.headings, contents: [] },
+        });
+      },
       localeMap: {
         en: { language: "english" },
         zh: {

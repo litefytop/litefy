@@ -29,7 +29,7 @@ export const listBoxRowClasses =
 /* 高亮单源车道（用户定 2026-12-12：全库一条，不再按宿主分道）：唯一写法是 data-highlighted
    一条道，指针接管由 ListBox 骨架内建（hover 与键盘写同一个 highlightIndex），所以不写 hover: 半边。 */
 export const listBoxOptionActiveClasses =
-  "data-[highlighted=true]:bg-accent data-[highlighted=true]:text-accent-foreground";
+  "data-[highlighted=true]:bg-accent data-[highlighted=true]:text-accent-fg";
 
 /* 面板行串：行底版 + 高亮单源车道。面板宿主直接取它（listBoxClasses.item 即它），
    不许再自拼高亮串，也就不存在误吃「独立列表品牌字」配方的风险。 */
@@ -37,11 +37,11 @@ export const listBoxPanelRowClasses = /* @__PURE__ */ cn(listBoxRowClasses, list
 
 /* 独立列表阅读档（用户定 2026-12-05，仅 ListBox / OrderedListBox 自身使用）：选中行读品牌字、
    不铺包裹底；hover 自出 accent 填充（这部分列表不接指针接管，骨架传 pointerHighlight={false}）。 */
-const hoverFillClasses = "hover:bg-accent hover:text-accent-foreground";
+const hoverFillClasses = "hover:bg-accent hover:text-accent-fg";
 
 const listBoxItemSelectedClasses =
   "data-[highlighted=true]:bg-transparent data-[highlighted=true]:hover:bg-transparent " +
-  "data-[highlighted=true]:text-primary data-[highlighted=true]:hover:text-primary";
+  "data-[highlighted=true]:text-primary-independent data-[highlighted=true]:hover:text-primary-independent";
 
 const itemClasses = /* @__PURE__ */ cn(listBoxRowClasses, hoverFillClasses, listBoxItemSelectedClasses);
 
@@ -52,12 +52,12 @@ const itemCompactClasses = /* @__PURE__ */ cn(itemCompactBaseClasses, hoverFillC
 
 const itemDisabledClasses = /* @__PURE__ */ cn(
   listBoxRowClasses,
-  "cursor-not-allowed bg-disabled text-disabled-foreground",
+  "cursor-not-allowed bg-disabled text-disabled-fg",
 );
 
 const itemCompactDisabledClasses = /* @__PURE__ */ cn(
   itemCompactBaseClasses,
-  "cursor-not-allowed bg-disabled text-disabled-foreground",
+  "cursor-not-allowed bg-disabled text-disabled-fg",
 );
 
 export type ListBoxDensity = "regular" | "compact";

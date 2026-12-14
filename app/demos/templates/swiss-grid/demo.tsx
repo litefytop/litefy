@@ -18,7 +18,7 @@ export default function Demo() {
           <p className="m-0 font-mono text-sm">SPEC-2026-04</p>
         </header>
 
-        <section className="rounded-lg bg-primary p-6 text-primary-foreground">
+        <section className="rounded-lg bg-primary p-6 text-primary-fg">
           <p className="m-0 text-sm tracking-label case-label">Design system</p>
           <h3 className="m-0 mt-2 text-2xl font-strong">
             Numbers first, aesthetics follow

@@ -46,7 +46,7 @@ shadcn CLI 文档同款结构，每条命令一节 = 一句话说明 + Tabs 四�
 - 风格模型一句话：一槽三车道——默认槽「自定义」，可在主题编辑器改配色 / 圆角 / 阴影 / 字体并存为本地快照；预设车道整页换脸、不可局部改，随版本继续增加与升级。默认车道样式表的出厂身份是 `app/ui/schemes/minimal`（此路径只归蓝图与源码，正文不写）。
 - 样式只给出代码块直出（用户定 2026-12-11）：StyleStylesheets 直出 base.css 与当前车道 index.css 两块 CodeSource，DesignDocs 直出当前车道 design.md；无列表无切换，其他什么都不解释，正文不写跨页提及（安装、首页入口）。
 - 尺寸与留白、宽度车道不设跨方案章节：各方案规则归各自 showcase 与 design.md；宽度正本在 delivery `references/skin-rules.md` 第 16 条。
-- 未成文条目（蓝图保留意图、正文尚未写，补写时另立任务）：禁用色（`disabled` / `disabled-foreground` 独立令牌对与禁用变体纪律）、明度分层（画布 / 内容容器 / 强调的面积预算与「更亮一档」消费方说法）
+- 未成文条目（蓝图保留意图、正文尚未写，补写时另立任务）：禁用色（`disabled` / `disabled-fg` 独立令牌对与禁用变体纪律）、明度分层（画布 / 内容容器 / 强调的面积预算与「更亮一档」消费方说法）
 
 ## 5. 动画与系统设置（motion → content/docs/motion.zh.mdx）
 

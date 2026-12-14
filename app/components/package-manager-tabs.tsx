@@ -39,21 +39,21 @@ export function PackageManagerTabs({ command }: PackageManagerTabsProps) {
         {list.map((item) => (
           <li
             key={item.key}
-            className="group flex min-w-0 items-center gap-2 rounded-sm px-2 py-1.5 hover:bg-accent hover:text-accent-foreground"
+            className="group flex min-w-0 items-center gap-2 rounded-sm px-2 py-1.5 hover:bg-accent hover:text-accent-fg"
           >
             <span className="shrink-0">$</span>
             <span className="min-w-0 flex-1 break-all">{item.cmd}</span>
             <Button
               type="button"
               data-variant="text"
-              className="shrink-0 group-hover:text-accent-foreground"
+              className="shrink-0 group-hover:text-accent-fg"
               onClick={() => handleCopy(item.cmd, item.key)}
               aria-label={LABELS[locale === "zh" ? "zh" : "en"].copyCommand}
               icon={
                 copied === item.key ? (
                   <Check className="size-4" />
                 ) : (
-                  <Copy className="size-4 text-foreground group-hover:text-accent-foreground" />
+                  <Copy className="size-4 text-foreground group-hover:text-accent-fg" />
                 )
               }
             />

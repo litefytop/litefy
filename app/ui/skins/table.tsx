@@ -16,7 +16,7 @@ const bodyClasses =
 const baseClasses = "m-0 w-full border-collapse text-sm leading-5 tabular-nums";
 
 const headRowClasses =
-  "border-b-hair border-border bg-muted text-muted-foreground";
+  "border-b-hair border-border bg-muted text-muted-fg";
 
 const headCellClasses =
   "h-control border-0 px-3 text-left text-sm/5 control-label " +
@@ -29,10 +29,10 @@ const headContentClasses =
 const headLabelClasses = "min-w-0 truncate";
 
 const rowClasses =
-  "group/table border-b-hair border-border last:border-b-0 text-foreground hover:bg-accent hover:text-accent-foreground " +
+  "group/table border-b-hair border-border last:border-b-0 text-foreground hover:bg-accent hover:text-accent-fg " +
   "data-[selectable]:cursor-pointer " +
-  "data-[zebra=odd]:bg-muted data-[zebra=odd]:text-muted-foreground " +
-  "hover:data-[zebra=odd]:bg-accent hover:data-[zebra=odd]:text-accent-foreground";
+  "data-[zebra=odd]:bg-muted data-[zebra=odd]:text-muted-fg " +
+  "hover:data-[zebra=odd]:bg-accent hover:data-[zebra=odd]:text-accent-fg";
 
 const cellClasses =
   "h-control border-0 px-3 text-left align-middle break-words " +

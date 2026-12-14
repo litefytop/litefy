@@ -14,7 +14,7 @@ export type NativeSelectSize = "regular" | "compact";
 
 /* 键帽配色与 tooltip 浮泡串本皮肤自答（提示串归消费方，用户定 2026-12-14）；
    提示显形由骨架的 tooltip 接线，元素本身不挂 peer */
-const hintKeyClasses = "kbd bg-muted text-muted-foreground";
+const hintKeyClasses = "kbd bg-muted text-muted-fg";
 const hintTooltipClasses = /* @__PURE__ */ cn(
   "pointer-events-none m-0 border-0 bg-transparent p-0",
   "items-center gap-x-2 text-xs text-foreground",
@@ -29,7 +29,7 @@ const selectElementCompactClasses = /* @__PURE__ */ cn(selectElementClasses, "ps
 
 /* 壳体三槽就地组装（skins/field.md 第 2 条键盘环车道）：无 data-open，不接展开态描边 */
 const chevronClasses =
-  "size-4 shrink-0 transition-transform duration-sm data-[open=true]:rotate-180 data-[open=true]:text-primary";
+  "size-4 shrink-0 transition-transform duration-sm data-[open=true]:rotate-180 data-[open=true]:text-primary-independent";
 const shellFieldClasses = (disabled: boolean | undefined, compact: boolean) =>
   /* @__PURE__ */ cn(
     fieldClassesByState(disabled, "keyboard"),
@@ -56,7 +56,7 @@ export function NativeSelect({ className, classNames, label, disabled, size, ...
             "block select-none text-sm control-label",
             fieldFloatingLabelClasses,
             compact && "translate-y-1",
-            disabled && "text-disabled-foreground",
+            disabled && "text-disabled-fg",
           ),
           suffix: compact ? fieldSuffixOverlayCompactClasses : fieldSuffixOverlayClasses,
           chevron: chevronClasses,

@@ -15,7 +15,7 @@ export default function Demo() {
   });
   const total = ITEMS.reduce((sum, item) => sum + qty[item.name] * item.price, 0);
   return (
-    <div className="card bg-card text-card-foreground mx-auto max-w-112 flex flex-col gap-3 p-6">
+    <div className="card bg-card text-card-fg mx-auto max-w-112 flex flex-col gap-3 p-6">
       {ITEMS.map((item) => (
         <div key={item.name} className="flex items-center gap-3">
           <div className="flex min-w-0 flex-1 flex-col">

@@ -14,17 +14,17 @@ import { listBoxOptionActiveClasses } from "./listbox";
 export type { SelectProps } from "../components/select";
 export type SelectSize = "regular" | "compact";
 
-/* 键帽配色与提示行本皮肤自答（壳槽归 field、提示串归消费方，用户定 2026-12-14） */
-const hintFooterClasses = /* @__PURE__ */ cn(
-  "flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-1",
-  "pointer-coarse:hidden max-sm:hidden",
+/* 键帽配色与 tooltip 浮泡串本皮肤自答（提示串归消费方，用户定 2026-12-14；显形由骨架接线，元素不挂 peer） */
+const hintKeyClasses = "kbd bg-muted text-muted-fg";
+const hintTooltipClasses = /* @__PURE__ */ cn(
+  "pointer-events-none m-0 border-0 bg-transparent p-0",
+  "items-center gap-x-2 text-xs text-foreground",
+  "hidden pointer-fine:min-sm:[&:popover-open]:flex",
 );
-const hintRowClasses = "flex items-center gap-x-2 text-xs text-foreground";
-const hintKeyClasses = "kbd bg-muted text-muted-foreground";
 
 /* 壳体三槽就地组装：键盘环车道（skins/field.md 第 2 条）+ compact 着装 + 展开态描边转 primary */
 const chevronClasses =
-  "size-4 shrink-0 transition-transform duration-sm data-[open=true]:rotate-180 data-[open=true]:text-primary";
+  "size-4 shrink-0 transition-transform duration-sm data-[open=true]:rotate-180 data-[open=true]:text-primary-independent";
 const shellFieldClasses = (disabled: boolean | undefined, compact: boolean) =>
   /* @__PURE__ */ cn(
     fieldClassesByState(disabled, "keyboard"),
@@ -49,7 +49,7 @@ const floatValueClasses = /* @__PURE__ */ cn(
    的 min-w-* 或 styles.panel 的 minWidth 整体接管；精确同宽（matchWidth）的常规档不受影响 */
 const panelClasses =
   "w-full min-w-0 max-w-[min(20rem,calc(100vw_-_1rem))] max-h-64 overflow-y-auto rounded-md " +
-  "border-frame border-border bg-popover text-popover-foreground shadow-elevated p-[calc(var(--radius-md)/2)]";
+  "border-frame border-border bg-popover text-popover-fg shadow-elevated p-[calc(var(--radius-md)/2)]";
 
 const labelClasses = "flex h-control items-center px-3 control-text text-foreground";
 const emptyClasses = "px-3 py-2 text-sm leading-5 text-foreground";
@@ -75,8 +75,7 @@ const defaultSlots = {
   label: labelClasses,
   option: optionClasses,
   empty: emptyClasses,
-  footer: hintFooterClasses,
-  hint: hintRowClasses,
+  hint: hintTooltipClasses,
   hintKey: hintKeyClasses,
 };
 
@@ -135,7 +134,7 @@ export function Select({ className, classNames, label, disabled, fieldClassNames
                 "block select-none text-sm control-label",
                 fieldFloatingLabelClasses,
                 compact && floatingLabelCompactClasses,
-                disabled && "text-disabled-foreground",
+                disabled && "text-disabled-fg",
               ),
             }
           : fieldChromeClasses,

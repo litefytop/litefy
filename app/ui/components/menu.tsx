@@ -25,6 +25,19 @@ export interface MenuLabelProps extends HTMLAttrs<React.ComponentProps<"li">> {
 export function MenuLabel(props: MenuLabelProps) {
     return (<li role="group" {...props}/>);
 }
+export interface MenuHeaderProps extends HTMLAttrs<React.ComponentProps<"li">> {
+    className?: string;
+}
+export function MenuHeader(props: MenuHeaderProps) {
+    return <li role="none" data-menu-header {...props}/>;
+}
+export interface MenuSeparatorProps extends HTMLAttrs<React.ComponentProps<"li">> {
+    className?: string;
+}
+export function MenuSeparator(props: MenuSeparatorProps) {
+    // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-to-interactive-role -- 静态分隔行不可聚焦，li[role="separator"] 是 menu 分隔符的规范 ARIA 写法
+    return <li role="separator" {...props}/>;
+}
 export interface MenuSubContentProps extends HTMLAttrs<React.ComponentProps<"div">> {
     anchorName?: string;
     className?: string;
@@ -34,28 +47,40 @@ export function MenuSubContent({ anchorName, className, style, ref, ...props }: 
     useFloatingPosition(panelRef, anchorName);
     return (<div {...props} ref={panelRef} popover="manual" tabIndex={-1} data-float-anchor={anchorName} data-float-side="right" data-float-align="start" data-float-gap={0} className={className} style={style}/>);
 }
+function hasContent(node: React.ReactNode): boolean {
+    return node !== null && node !== undefined;
+}
 export type MenuItemConfig = {
     label: React.ReactNode;
+    icon?: React.ReactNode;
+    shortcut?: React.ReactNode;
+    destructive?: boolean;
     disabled?: boolean;
     className?: string;
     onClick?: React.MouseEventHandler<HTMLButtonElement>;
     children?: Omit<MenuItemConfig, "children">[];
 };
 export type MenuGroupConfig = {
-    group: React.ReactNode;
+    group?: React.ReactNode;
     items: MenuItemConfig[];
 };
 export type MenuConfig = MenuGroupConfig | MenuItemConfig;
 export interface MenuClassNames {
     root?: string;
+    header?: string;
+    separator?: string;
     item?: string;
     label?: string;
+    icon?: string;
+    itemText?: string;
+    shortcut?: string;
     itemButton?: SlotClassName;
     sub?: string;
     chevron?: string;
 }
 export interface MenuProps extends Omit<HTMLAttrs<React.ComponentProps<"ul">>, "ref" | "onSelect"> {
     items: MenuConfig[];
+    header?: React.ReactNode;
     autoFocus?: boolean;
     onSelect?: (item: MenuItemConfig) => void;
     onEscape?: () => void;
@@ -73,12 +98,13 @@ export interface MenuProps extends Omit<HTMLAttrs<React.ComponentProps<"ul">>, "
 interface MenuListProps extends Omit<HTMLAttrs<React.ComponentProps<"ul">>, "ref" | "onSelect"> {
     ref?: React.Ref<HTMLUListElement>;
     items: MenuConfig[];
+    header?: React.ReactNode;
     uid: string;
     autoFocus?: boolean;
     className?: string;
     style?: React.CSSProperties;
     itemClassName?: SlotClassName;
-    classNames?: Pick<MenuClassNames, "root" | "item" | "label" | "itemButton" | "chevron">;
+    classNames?: Pick<MenuClassNames, "root" | "header" | "separator" | "item" | "label" | "icon" | "itemText" | "shortcut" | "itemButton" | "chevron">;
     styles?: {
         item?: React.CSSProperties;
         label?: React.CSSProperties;
@@ -90,7 +116,7 @@ interface MenuListProps extends Omit<HTMLAttrs<React.ComponentProps<"ul">>, "ref
     onItemMouseEnter?: (entryId: string, item: MenuItemConfig) => void;
     onItemMouseLeave?: () => void;
 }
-function MenuList({ ref, items, uid, autoFocus, className, style, itemClassName, classNames, styles, onSelect, onEscape, onArrowRight, onArrowLeft, onItemMouseEnter, onItemMouseLeave, ...props }: MenuListProps) {
+function MenuList({ ref, items, header, uid, autoFocus, className, style, itemClassName, classNames, styles, onSelect, onEscape, onArrowRight, onArrowLeft, onItemMouseEnter, onItemMouseLeave, ...props }: MenuListProps) {
     const listRef = React.useRef<HTMLUListElement>(null);
     const [activeEntry, setActiveEntry] = React.useState<string | null>(null);
     React.useImperativeHandle(ref, () => listRef.current as HTMLUListElement, []);
@@ -196,24 +222,39 @@ function MenuList({ ref, items, uid, autoFocus, className, style, itemClassName,
                 setActiveEntry(entryId);
                 onItemMouseEnter?.(entryId, mi);
             }} onMouseLeave={onItemMouseLeave}>
-        <button type="button" role="menuitem" disabled={mi.disabled} aria-haspopup={hasSub ? "menu" : undefined} data-has-sub={hasSub || undefined} data-active={activeEntry === entryId || undefined} className={[buttonClassName, itemOverrideClassName, mi.className].filter(Boolean).join(" ")} onClick={hasSub ? () => onArrowRight?.(entryId, mi) : handleClick}>
-          {mi.label}
+        <button type="button" role="menuitem" disabled={mi.disabled} aria-haspopup={hasSub ? "menu" : undefined} data-has-sub={hasSub || undefined} data-active={activeEntry === entryId || undefined} data-destructive={mi.destructive || undefined} className={[buttonClassName, itemOverrideClassName, mi.className].filter(Boolean).join(" ")} onClick={hasSub ? () => onArrowRight?.(entryId, mi) : handleClick}>
+          {hasContent(mi.icon) && <MenuIcon className={classNames?.icon}>{mi.icon}</MenuIcon>}
+          <MenuText className={classNames?.itemText}>{mi.label}</MenuText>
+          {hasContent(mi.shortcut) && <MenuShortcut className={classNames?.shortcut}>{mi.shortcut}</MenuShortcut>}
           {hasSub && <ChevronRightIcon aria-hidden className={classNames?.chevron}/>}
         </button>
       </MenuItem>);
     };
     const nodes: React.ReactNode[] = [];
+    if (hasContent(header)) {
+        nodes.push(<MenuHeader key={`${uid}-header`} className={classNames?.header}>
+        {header}
+      </MenuHeader>);
+    }
     items.forEach((item, idx) => {
         const itemUid = `${uid}-${idx}`;
         if ("items" in item) {
-            nodes.push(<MenuLabel key={`${itemUid}-label`} className={classNames?.label} style={styles?.label}>
-          {item.group}
-        </MenuLabel>);
+            if (nodes.length > 0) {
+                nodes.push(<MenuSeparator key={`${itemUid}-sep`} className={classNames?.separator}/>);
+            }
+            if (hasContent(item.group)) {
+                nodes.push(<MenuLabel key={`${itemUid}-label`} className={classNames?.label} style={styles?.label}>
+            {item.group}
+          </MenuLabel>);
+            }
             item.items.forEach((mi, childIdx) => {
                 nodes.push(renderItem(mi, `${itemUid}-${childIdx}`));
             });
         }
         else {
+            if (hasContent(header) && nodes.length === 1) {
+                nodes.push(<MenuSeparator key={`${itemUid}-sep`} className={classNames?.separator}/>);
+            }
             nodes.push(renderItem(item, `${itemUid}-0`));
         }
     });
@@ -221,7 +262,7 @@ function MenuList({ ref, items, uid, autoFocus, className, style, itemClassName,
       {nodes}
     </MenuRoot>);
 }
-export function Menu({ items, autoFocus, onSelect, onEscape, className, style, itemClassName, classNames, styles, ...props }: MenuProps) {
+export function Menu({ items, header, autoFocus, onSelect, onEscape, className, style, itemClassName, classNames, styles, ...props }: MenuProps) {
     const id = React.useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "");
     const rootPanelRef = React.useRef<HTMLUListElement>(null);
     const subPanelRef = React.useRef<HTMLDivElement>(null);
@@ -311,9 +352,27 @@ export function Menu({ items, autoFocus, onSelect, onEscape, className, style, i
         }
         : undefined;
     return (<>
-      <MenuList ref={rootPanelRef} {...props} items={items} uid={`${id}-root`} autoFocus={autoFocus} className={className} style={style} itemClassName={itemClassName} classNames={{ root: classNames?.root, item: classNames?.item, label: classNames?.label, itemButton: classNames?.itemButton, chevron: classNames?.chevron }} styles={{ item: styles?.item, label: styles?.label }} onSelect={handleSelect} onEscape={handleEscape} onArrowRight={(entryId, item) => openSub(entryId, item, true)} onItemMouseEnter={handleItemMouseEnter} onItemMouseLeave={handleItemMouseLeave}/>
+      <MenuList ref={rootPanelRef} {...props} items={items} header={header} uid={`${id}-root`} autoFocus={autoFocus} className={className} style={style} itemClassName={itemClassName} classNames={classNames} styles={{ item: styles?.item, label: styles?.label }} onSelect={handleSelect} onEscape={handleEscape} onArrowRight={(entryId, item) => openSub(entryId, item, true)} onItemMouseEnter={handleItemMouseEnter} onItemMouseLeave={handleItemMouseLeave}/>
       {hoverSubItem && hoverAnchor && !!hoverSubItem.children?.length && (<MenuSubContent ref={subPanelRef} anchorName={hoverAnchor} onMouseEnter={clearTimer} onMouseLeave={handleItemMouseLeave} className={classNames?.sub} style={styles?.sub}>
-          <MenuList autoFocus={subAutoFocus} items={hoverSubItem.children} uid={`${id}-sub`} itemClassName={itemClassName} classNames={{ root: classNames?.root, item: classNames?.item, label: classNames?.label, itemButton: classNames?.itemButton, chevron: classNames?.chevron }} styles={{ item: styles?.item, label: styles?.label }} onSelect={handleSelect} onEscape={handleEscape} onArrowLeft={handleArrowLeft} onItemMouseEnter={clearTimer} onItemMouseLeave={handleItemMouseLeave}/>
+          <MenuList autoFocus={subAutoFocus} items={hoverSubItem.children} uid={`${id}-sub`} itemClassName={itemClassName} classNames={{ root: classNames?.root, item: classNames?.item, label: classNames?.label, icon: classNames?.icon, itemText: classNames?.itemText, shortcut: classNames?.shortcut, itemButton: classNames?.itemButton, chevron: classNames?.chevron }} styles={{ item: styles?.item, label: styles?.label }} onSelect={handleSelect} onEscape={handleEscape} onArrowLeft={handleArrowLeft} onItemMouseEnter={clearTimer} onItemMouseLeave={handleItemMouseLeave}/>
         </MenuSubContent>)}
     </>);
+}
+function MenuIcon({ className, children }: {
+    className?: string;
+    children: React.ReactNode;
+}) {
+    return <span aria-hidden className={className}>{children}</span>;
+}
+function MenuText({ className, children }: {
+    className?: string;
+    children: React.ReactNode;
+}) {
+    return <span className={className}>{children}</span>;
+}
+function MenuShortcut({ className, children }: {
+    className?: string;
+    children: React.ReactNode;
+}) {
+    return <span className={className}>{children}</span>;
 }

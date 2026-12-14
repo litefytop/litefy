@@ -55,7 +55,7 @@ const scrollClasses = /* @__PURE__ */ cn(
 );
 const scrollDisabledClasses = /* @__PURE__ */ cn(
   scrollLayoutClasses,
-  "cursor-not-allowed text-disabled-foreground",
+  "cursor-not-allowed text-disabled-fg",
 );
 const scrollClassesByState = ({ disabled }: SlotState) =>
   disabled ? scrollDisabledClasses : scrollClasses;
@@ -76,8 +76,8 @@ const triggerLineVerticalClasses = /* @__PURE__ */ cn(
   triggerLineLayoutVerticalClasses,
   "cursor-pointer",
   "text-sm control-label text-nowrap typo-secondary",
-  "data-[state=inactive]:hover:border-border data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-foreground",
-  "data-[state=active]:border-s-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:font-strong",
+  "data-[state=inactive]:hover:border-border data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-fg",
+  "data-[state=active]:border-s-primary data-[state=active]:bg-primary data-[state=active]:text-primary-fg data-[state=active]:font-strong",
 );
 
 /* button 触发件：块状 pill——hover accent 对，激活 primary 对（solid） */
@@ -87,8 +87,8 @@ const triggerButtonClasses = /* @__PURE__ */ cn(
   triggerButtonLayoutClasses,
   "cursor-pointer",
   "text-sm control-label text-nowrap typo-secondary",
-  "data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-foreground",
-  "data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:font-strong",
+  "data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-fg",
+  "data-[state=active]:bg-primary data-[state=active]:text-primary-fg data-[state=active]:font-strong",
 );
 
 /* card 触发件：页签卡——常驻 -mb-px/-me-px 探进滚动轨内距贴住条内发丝线，激活页铺底盖线与内容体相连 */
@@ -100,36 +100,36 @@ const triggerCardHorizontalClasses = /* @__PURE__ */ cn(
   triggerCardLayoutHorizontalClasses,
   "cursor-pointer",
   "text-sm control-label text-nowrap typo-secondary",
-  "data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-foreground",
+  "data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-fg",
   "data-[state=active]:border-border data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:font-strong",
 );
 const triggerCardVerticalClasses = /* @__PURE__ */ cn(
   triggerCardLayoutVerticalClasses,
   "cursor-pointer",
   "text-sm control-label text-nowrap typo-secondary",
-  "data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-foreground",
+  "data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-fg",
   "data-[state=active]:border-border data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:font-strong",
 );
 
 const triggerLineDisabledClasses = /* @__PURE__ */ cn(
   triggerLineLayoutHorizontalClasses,
-  "cursor-not-allowed text-disabled-foreground",
+  "cursor-not-allowed text-disabled-fg",
 );
 const triggerLineVerticalDisabledClasses = /* @__PURE__ */ cn(
   triggerLineLayoutVerticalClasses,
-  "cursor-not-allowed text-disabled-foreground",
+  "cursor-not-allowed text-disabled-fg",
 );
 const triggerBlockDisabledClasses = /* @__PURE__ */ cn(
   triggerButtonLayoutClasses,
-  "cursor-not-allowed bg-disabled text-disabled-foreground",
+  "cursor-not-allowed bg-disabled text-disabled-fg",
 );
 const triggerCardHorizontalDisabledClasses = /* @__PURE__ */ cn(
   triggerCardLayoutHorizontalClasses,
-  "cursor-not-allowed bg-disabled text-disabled-foreground",
+  "cursor-not-allowed bg-disabled text-disabled-fg",
 );
 const triggerCardVerticalDisabledClasses = /* @__PURE__ */ cn(
   triggerCardLayoutVerticalClasses,
-  "cursor-not-allowed bg-disabled text-disabled-foreground",
+  "cursor-not-allowed bg-disabled text-disabled-fg",
 );
 const contentClasses = "w-full p-4 text-base leading-body";
 

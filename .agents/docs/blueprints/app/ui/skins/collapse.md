@@ -10,7 +10,7 @@
 ## 步骤
 
 1. 变体（用户定 2026-12-04：`variant: "bordered" | "borderless"`，默认 bordered）：bordered 根框为纵向栈，`rounded-md` 圆角 + `border-frame` 描边 + `bg-background` 背景色配 `text-foreground`（可点控件面归 background，见 `.agents/docs/blueprints/app/ui/schemes/elevation.md`）+ `shadow-surface` 阴影；borderless 去除框体装饰，仅保留纵向栈与 `group` 标记（供 `group-open` / 悬停选择器）。两种变体都带 `group` 标记，chevron 与面板经 `group-data-[duration=*]` 读业务时长档。
-2. 触发行：`min-h-control` 命中，两端对齐、文案左对齐（不做居中，用户定 2026-12-04），`px-3 py-3` 内边距，`text-sm` + `control-label`；仅收起态接 hover（`aria-[expanded=false]:hover` 吃 `accent` 背景档（并写它的配对前景 `accent-foreground`）——可点行法则，与菜单/列表行同源）——展开的行头不吃悬停染色；`focus-visible:focus-ring` 焦点环。
+2. 触发行：`min-h-control` 命中，两端对齐、文案左对齐（不做居中，用户定 2026-12-04），`px-3 py-3` 内边距，`text-sm` + `control-label`；仅收起态接 hover（`aria-[expanded=false]:hover` 吃 `accent` 背景档（并写它的配对前景 `accent-fg`）——可点行法则，与菜单/列表行同源）——展开的行头不吃悬停染色；`focus-visible:focus-ring` 焦点环。
 3. chevron：`size-4`，随 `direction` 换语义——`down`（默认）展开转 -180°（`data-[open=true]`）；`up` 基础态 +180°、展开归零（内容在上方，收起时指向内容方向）；时长随业务档（`duration-md` 兜底、`group-data-[duration=*]` 覆写）。
 4. 面板：`grid-template-rows` 过渡展开（`ease-frame`，时长随业务档）；边方向随 `direction` 切换。
 5. 内容体：`p-4` 内边距 + 底色方案自答 + `text-sm` + `leading-body` + `font-medium`；bordered 下 `down` 用 `border-t-hair` 上分隔、`up` 用 `border-b-hair` 下分隔（`border-border`），borderless 不挂分隔边。

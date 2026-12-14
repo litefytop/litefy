@@ -31,53 +31,54 @@
   --background: oklch(97.5% 0.015 325); /* pale purple canvas */
   --foreground: oklch(25% 0.09 325); /* deep purple ink */
   --muted: #e9d5ff; /* purple-200 — the pastel muted gradient's solid fallback */
-  --muted-foreground: oklch(38% 0.1 325);
+  --muted-fg: oklch(38% 0.1 325);
   --disabled: oklch(92.2% 0 none); /* 禁用档固定中性灰 200 档，不随 muted 走 */
-  --disabled-foreground: oklch(43.9% 0 none);
+  --disabled-fg: oklch(43.9% 0 none);
   /* Typography lane / secondary ink (blueprint ui/schemes/typography.md 档 16):
      the canvas's weaker ink — annotations, readings, inactive rows. Not the
-     muted surface's ink: muted-foreground pairs with g-muted only. */
+     muted surface's ink: muted-fg pairs with g-muted only. */
   --typo-secondary-color: oklch(46% 0.07 325);
   --typo-secondary-color-dark: #c4b5fd;
   --border: #b45309; /* amber-700 — the contrast wire on a light canvas (4.65:1) */
 
   /* shadcn-aligned alias slots (schemes.md target state 2026-12-04 rule 2) */
   --card: var(--background);
-  --card-foreground: var(--foreground);
+  --card-fg: var(--foreground);
   --popover: var(--background);
-  --popover-foreground: var(--foreground);
+  --popover-fg: var(--foreground);
   --input: var(--border);
 
   /* Brand and semantic families — one saturated neon set for both tiers
      (blueprint `ui/schemes.md` 第 16 条); `.dark` does not restate the
      strong block. --primary is the strong variant — the solid lane
-     (bg-primary + text-primary-foreground, riding the --fill-primary flow)
+     (bg-primary + text-primary-fg, riding the --fill-primary flow)
      and the brand text / marker / stroke colour. */
   --accent: #f472b6; /* pink-400 */
-  --accent-foreground: #0f0a1e;
+  --accent-fg: #0f0a1e;
   --primary: #22d3ee; /* cyan-400 — the flow's own blue, lifted out as the brand */
   --chart: #22d3ee; /* the chart anchor: always chromatic, never the wire colours */
   --primary-hover: #ec4899; /* pink-500 — the flow's other stop, the hover paint */
-  --primary-foreground: #0f0a1e; /* deep ink: white reads only 1.8:1 on the cyan-400 flow stop */
+  --primary-fg: #0f0a1e; /* deep ink: white reads only 1.8:1 on the cyan-400 flow stop */
 
   /* Semantic four — the hover step is the same family one shade deeper, and the
      block ink stays the deep `#0f0a1e`. */
   --destructive: #f87171;
-  --destructive-foreground: #0f0a1e;
+  --destructive-fg: #0f0a1e;
   --destructive-hover: #fb7185;
   --info: #38bdf8;
-  --info-foreground: #0f0a1e;
+  --info-fg: #0f0a1e;
   --info-hover: #0ea5e9;
   --success: #22c55e;
-  --success-foreground: #0f0a1e;
+  --success-fg: #0f0a1e;
   --success-hover: #4ade80;
   --warning: #fbbf24;
-  --warning-foreground: #0f0a1e;
+  --warning-fg: #0f0a1e;
   --warning-hover: #d97706;
 
   /* Independent status text answers the canvas it sits on: the neon stops read
      1.55–2.68 on the pale canvas, so the day tier answers the same hue families
      at 800 depth (5.21–8.05 across the three canvas tiers). */
+  --text-primary-independent: #155e75;
   --text-destructive-independent: #991b1b;
   --text-info-independent: #075985;
   --text-success-independent: #166534;
@@ -136,7 +137,7 @@
   --shadow-block-hover: 0 3px 14px rgba(8, 145, 178, 0.38);
   --shadow-checked:
     0 0 0 2px var(--background), 0 0 0 4px var(--primary), 0 1px 6px rgba(8, 145, 178, 0.35);
-  --shadow-unchecked: var(--shadow-frame), 0 0 0 2px var(--background), 0 0 0 4px var(--muted-foreground);
+  --shadow-unchecked: var(--shadow-frame), 0 0 0 2px var(--background), 0 0 0 4px var(--muted-fg);
   --shadow-elevated: 0 3px 14px rgba(8, 145, 178, 0.38);
   --shadow-hint: 0 1px 6px rgba(8, 145, 178, 0.25);
   --shadow-surface: var(--shadow-block);
@@ -189,15 +190,16 @@
   --background: oklch(32% 0.06 262); /* deep blue canvas — L32 keeps the derived track a readable groove (ΔL 0.096, on par with day) */
   --foreground: #fafafa;
   --muted: #a855f7; /* purple-500 — the muted gradient's solid fallback */
-  --muted-foreground: #0f0a1e; /* deep ink on the bright purple chip (4.90:1) — surface text only, never on the canvas */
+  --muted-fg: #0f0a1e; /* deep ink on the bright purple chip (4.90:1) — surface text only, never on the canvas */
   --disabled: oklch(43.9% 0 none);
-  --disabled-foreground: #e9d5ff;
+  --disabled-fg: #e9d5ff;
   --border: #fbbf24; /* yellow-400 — the contrast wire (7.63:1) */
 
   /* Night answers the fill lane with a bright purple chip; its ink is deep by
-     definition, so muted-foreground is surface text only — anything on the
+     definition, so muted-fg is surface text only — anything on the
      canvas reads foreground. The strong block and strokes are restated above. */
 
+  --text-primary-independent: var(--primary);
   --text-destructive-independent: var(--destructive);
   --text-info-independent: var(--info);
   --text-success-independent: var(--success);
@@ -347,7 +349,7 @@
 @layer base {
   ::selection {
     background-color: var(--primary);
-    color: var(--primary-foreground);
+    color: var(--primary-fg);
   }
 }
 

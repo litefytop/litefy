@@ -42,7 +42,7 @@ export function Textarea({ className, disabled, label, fieldClassNames, ...props
               label: /* @__PURE__ */ cn(
                 "block select-none text-sm control-label",
                 fieldFloatingLabelClasses,
-                disabled && "text-disabled-foreground",
+                disabled && "text-disabled-fg",
               ),
             }
           : fieldChromeClasses,

@@ -21,18 +21,18 @@ const textClassesByState = (normal: string, disabledClasses: string) =>
 
 const cellLabelClasses = /* @__PURE__ */ textClassesByState(
   "z-10 absolute whitespace-nowrap px-3 py-1 text-xs typo-secondary start-0",
-  "z-10 absolute whitespace-nowrap px-3 py-1 text-xs text-disabled-foreground start-0",
+  "z-10 absolute whitespace-nowrap px-3 py-1 text-xs text-disabled-fg start-0",
 );
 const cellValueNormalClasses = "z-10 absolute pointer-events-none whitespace-nowrap px-3 py-1 text-xs tabular-nums typo-secondary";
-const cellValueDisabledClasses = "z-10 absolute pointer-events-none whitespace-nowrap px-3 py-1 text-xs tabular-nums text-disabled-foreground";
+const cellValueDisabledClasses = "z-10 absolute pointer-events-none whitespace-nowrap px-3 py-1 text-xs tabular-nums text-disabled-fg";
 const cellValueHorizontalClasses = /* @__PURE__ */ textClassesByState(/* @__PURE__ */ cn(cellValueNormalClasses, "end-0"), /* @__PURE__ */ cn(cellValueDisabledClasses, "end-0"));
 const cellValueVerticalClasses = /* @__PURE__ */ textClassesByState(/* @__PURE__ */ cn(cellValueNormalClasses, "top-0 inset-x-0 text-center"), /* @__PURE__ */ cn(cellValueDisabledClasses, "top-0 inset-x-0 text-center"));
 
 const labelClasses = "shrink-0 whitespace-nowrap text-xs text-foreground";
-const labelDisabledClasses = "shrink-0 whitespace-nowrap text-xs text-disabled-foreground";
+const labelDisabledClasses = "shrink-0 whitespace-nowrap text-xs text-disabled-fg";
 const valueLayoutClasses = "pointer-events-none shrink-0 whitespace-nowrap text-xs tabular-nums";
 const valueClasses = /* @__PURE__ */ cn(valueLayoutClasses, "text-foreground");
-const valueDisabledClasses = /* @__PURE__ */ cn(valueLayoutClasses, "text-disabled-foreground");
+const valueDisabledClasses = /* @__PURE__ */ cn(valueLayoutClasses, "text-disabled-fg");
 
 const trackBaseClasses = "relative touch-none select-none";
 const trackDefaultHorizontalClasses = /* @__PURE__ */ cn(trackBaseClasses, "rounded-pill bg-track shadow-track h-1 w-80 grow min-w-0");
@@ -41,9 +41,9 @@ const trackDefaultVerticalClasses = /* @__PURE__ */ cn(trackBaseClasses, "rounde
 const trackDefaultVerticalDisabledClasses = /* @__PURE__ */ cn(trackBaseClasses, "rounded-pill bg-disabled w-1 h-64 shrink-0");
 const trackCellFaceClasses = "rounded-sm border-frame border-border shadow-frame overflow-hidden";
 const trackCellHorizontalClasses = /* @__PURE__ */ cn(trackBaseClasses, trackCellFaceClasses, "focus-within:focus-ring bg-track typo-secondary h-control w-full min-w-0");
-const trackCellHorizontalDisabledClasses = /* @__PURE__ */ cn(trackBaseClasses, trackCellFaceClasses, "bg-disabled text-disabled-foreground h-control w-full min-w-0");
+const trackCellHorizontalDisabledClasses = /* @__PURE__ */ cn(trackBaseClasses, trackCellFaceClasses, "bg-disabled text-disabled-fg h-control w-full min-w-0");
 const trackCellVerticalClasses = /* @__PURE__ */ cn(trackBaseClasses, trackCellFaceClasses, "focus-within:focus-ring bg-track typo-secondary w-control h-64 shrink-0");
-const trackCellVerticalDisabledClasses = /* @__PURE__ */ cn(trackBaseClasses, trackCellFaceClasses, "bg-disabled text-disabled-foreground w-control h-64 shrink-0");
+const trackCellVerticalDisabledClasses = /* @__PURE__ */ cn(trackBaseClasses, trackCellFaceClasses, "bg-disabled text-disabled-fg w-control h-64 shrink-0");
 
 const defaultThumbLayoutClasses =
   "absolute block size-6 rounded-pill touch-none " +
@@ -112,7 +112,7 @@ const sliderFaces: Record<
       fill: fillClassesByState("absolute bg-primary/15", "absolute bg-disabled"),
       thumb: thumbClassesByState(
         /* @__PURE__ */ cn(vertical ? cellThumbVerticalLayoutClasses : cellThumbHorizontalLayoutClasses, "after:bg-primary cursor-grab active:cursor-grabbing", hideIndicator && hideIndicatorClasses),
-        /* @__PURE__ */ cn(vertical ? cellThumbVerticalLayoutClasses : cellThumbHorizontalLayoutClasses, "after:bg-disabled-foreground cursor-not-allowed", hideIndicator && hideIndicatorClasses),
+        /* @__PURE__ */ cn(vertical ? cellThumbVerticalLayoutClasses : cellThumbHorizontalLayoutClasses, "after:bg-disabled-fg cursor-not-allowed", hideIndicator && hideIndicatorClasses),
       ),
     }),
   },

@@ -70,7 +70,7 @@ const barLayoutClasses =
   "flex min-h-field min-w-0 flex-wrap items-center gap-1 rounded-md px-2 py-1";
 const barDisabledClasses = /* @__PURE__ */ cn(
   barLayoutClasses,
-  "cursor-not-allowed bg-disabled text-disabled-foreground shadow-frame",
+  "cursor-not-allowed bg-disabled text-disabled-fg shadow-frame",
 );
 
 // 条件行 = list 里的普通 option 行（骨架渲染），无 chip 外观、无 hover 下划线；行尾移除钮复用 chipRemove 槽
@@ -84,7 +84,7 @@ const draftClasses = /* @__PURE__ */ cn(
 );
 const draftDisabledClasses = /* @__PURE__ */ cn(
   draftLayoutClasses,
-  "border-border bg-disabled text-disabled-foreground",
+  "border-border bg-disabled text-disabled-fg",
 );
 
 const inputLayoutClasses =
@@ -110,7 +110,7 @@ const hintClasses = /* @__PURE__ */ cn(
   "flex items-center gap-x-2 text-xs text-foreground",
   "min-w-0 flex-wrap justify-end gap-y-1",
 );
-const hintKeyClasses = "kbd bg-muted text-muted-foreground";
+const hintKeyClasses = "kbd bg-muted text-muted-fg";
 
 // 唯一紧凑档（表格专用件）：root 按 trigger 内容宽收缩，供工具栏与列选择器并排
 const rootClasses = "flex min-w-0 shrink-0 flex-col";
@@ -170,8 +170,8 @@ const filterComboboxDisabledClasses = {
   submit: filterTextButtonDisabledClasses,
   cancel: filterTextButtonDisabledClasses,
   clear: clearDisabledClasses,
-  status: "min-h-5 px-2 text-sm text-disabled-foreground",
-  error: "text-disabled-foreground",
+  status: "min-h-5 px-2 text-sm text-disabled-fg",
+  error: "text-disabled-fg",
 };
 
 export function FilterCombobox({ className, classNames, renderOption, disabled, ...props }: FilterComboboxProps) {

@@ -25,8 +25,8 @@ Cross-component defaults for generating UI with Litefy. Per-component usage live
 ## Placement
 
 - Place UI in the document flow by default: a settings page is a flat page of grouped preference sections — no modal, no decorative card wrapper. Choose a page when preferences are numerous, need their own URL or deep link, or belong to primary navigation.
-- Use a modal (`Dialog` / `Drawer`) only to interrupt the current task: destructive confirmation, login or checkout, a command palette. The user must finish or abandon it before returning. "Many options" is not a reason to open a modal.
-- Use a `Popover` only for controls in persistent compact chrome (topbar, sidebar, toolbar) that apply immediately and globally — theme, motion, palette, density. No navigation, no multi-step flow, no nested floating layer. The `appearance-panel` template is the body of such a popover; its demo renders the body in the document flow for preview only, not as a page.
+- Use a modal (`Dialog` / `Drawer`) only to interrupt the current task: destructive confirmation, login or checkout, a command palette. "Many options" is not a reason to open a modal. One standing exception: desktop-app-style preferences that open in place from compact chrome take the `settings-dialog` template shape — a section rail beside grouped rows inside one modal.
+- Use a `Popover` only for controls in persistent compact chrome (topbar, sidebar, toolbar) that apply immediately and globally — theme, motion, palette, density. No navigation, no multi-step flow, no nested floating layer.
 - Decide placement before choosing controls: the same preference cluster becomes one Popover trigger in compact chrome and a flat page on a dedicated route — never a modal just because it has sections.
 
 ## Variants and States
@@ -37,7 +37,7 @@ Cross-component defaults for generating UI with Litefy. Per-component usage live
 12. The text variant has exactly two forms: plain text (no background color, no shadow or border) and text wrapping a chip (the shared `chip` class plus a color pair such as `bg-transparent text-foreground`).
 13. `ButtonRoot` is only for skeleton assembly or appearance-free buttons that truly need arbitrary children; business code does not use it to bypass the appearance contract.
 14. For disabled states prefer native `disabled`; custom interactive entries use `data-disabled` / `aria-disabled` with JavaScript blocking; do not use `pointer-events-none` as a general disabled solution; disabling adds no DOM.
-15. Paired states: changing the background color must pair with the text color — `hover:bg-accent` always comes with `hover:text-accent-foreground`.
+15. Paired states: changing the background color must pair with the text color — `hover:bg-accent` always comes with `hover:text-accent-fg`.
 16. Semantic colors only express state — never decoration, never hierarchy.
 
 ## Choice Controls and Space
@@ -59,7 +59,7 @@ The field mode and the mechanics of the three label layouts are documented in [I
 
 ## Tokens and Customization
 
-26. Semantic tokens only (`bg-background`, `text-primary`, etc.) — never literal color values; the concrete values live in the chosen scheme's design.md.
+26. Semantic tokens only (`bg-background`, `text-primary-independent`, etc.) — never literal color values; the concrete values live in the chosen scheme's design.md. Each role has three tiers: the base token is the background color, `<role>-fg` is the paired foreground that may appear only over its same-role background (`bg-<role>`), and `text-<role>-independent` is the standalone text tier for brand/status text sitting on the canvas — bare `text-<role>` is gate-blocked.
 27. The focus ring uses the scheme's `focus-visible:focus-ring` — never hand-written ring styles.
 28. Interactive elements keep a 44px hit area (`min-h-control` and its family) — never shrink it.
 29. Customize only through explicit channels: props, `className`, `classNames.<slot>`; override width only when changing a semantic default, never re-stating defaults; control width and height are fixed — content-driven adaptive sizing is forbidden.

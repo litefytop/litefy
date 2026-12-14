@@ -38,7 +38,7 @@ const ROLE_FILTERS = [{ label: "All roles", value: "all" }, ...ROLE_OPTIONS];
 
 const ROLE_COLUMNS: TableColumn<{ role: string; members: number; scope: string }>[] = [
   { key: "role", header: "Role", span: 2, sortable: true },
-  { key: "members", header: "Members", sortable: true, align: "right" },
+  { key: "members", header: "Members", sortable: true },
   { key: "scope", header: "Scope", span: 3 },
 ];
 
@@ -60,8 +60,8 @@ const AUDIT = [
 const PAGE_SIZE = 8;
 
 function statusClass(status: Member["status"]): string {
-  if (status === "Active") return "text-xs text-success";
-  if (status === "Suspended") return "text-xs text-destructive";
+  if (status === "Active") return "text-xs text-success-independent";
+  if (status === "Suspended") return "text-xs text-destructive-independent";
   return "text-xs typo-secondary";
 }
 
@@ -100,7 +100,7 @@ function MembersSection() {
         </div>
         <div className="flex items-end gap-2">
           <div className="w-40">
-            <Select aria-label="Filter by role" value={role} onValueChange={setRole} options={ROLE_FILTERS} />
+            <Select aria-label="Filter by role" size="compact" value={role} onValueChange={setRole} options={ROLE_FILTERS} />
           </div>
           <Button data-variant="outline" size="compact">
             Export CSV
