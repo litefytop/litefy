@@ -1,17 +1,28 @@
 import * as React from "react";
 import { DataTableFilter as DataTableFilterHeadless } from "../components/data-table-filter";
 import type { DataTableFilterClassNames, DataTableFilterProps, DateFilterSlotProps, TextFilterSlotProps } from "../components/data-table-filter";
-import { mergeSlots } from "../utils/cn";
+import { cn, mergeSlots } from "../utils/cn";
 import { checkboxCompactPartClasses } from "./checkbox";
+import { compactHeightClasses } from "./field";
 import { popoverClasses } from "./popover";
-import { dataTableHeadButtonClasses, dataTableValueRowClasses } from "./data-table-chrome";
+
+/* 列头 icon 钮与值清单行本皮肤自答（与 data-table 皮肤各持一份，仍不 import 整包，用户定 2026-12-14） */
+const dataTableHeadButtonClasses = /* @__PURE__ */ cn(
+  "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent p-0 text-inherit",
+  "opacity-60 motion-frame hover:opacity-100 focus-visible:focus-ring [&_svg]:size-3.5",
+  "data-[filtered]:opacity-100 data-[filtered]:text-foreground data-[sorted]:opacity-100 data-[sorted]:text-foreground",
+  "data-[open]:opacity-100 data-[open]:text-foreground",
+);
+const dataTableValueRowClasses =
+  "flex min-h-0 cursor-pointer items-center gap-x-2 rounded-sm px-2 py-1 text-sm text-foreground " +
+  "motion-frame hover:bg-accent hover:text-accent-foreground has-[:checked]:font-strong";
 
 /* 列头筛选面板皮肤（用户定 2026-12-11 从 data-table 拆出）：面板紧凑档——无圆角 + 28px 双令牌
    （与紧凑按钮齐高），令牌不外溢；触发钮沿用列头 icon 钮那串，两枚钮外观必须一致。
    二次拆分（同日）：核心皮肤不带子能力，工厂 `createDataTableFilter` 绑槽，全量成品见 -full。 */
 
-/* 面板紧凑档：无圆角 + 28px 双令牌（与紧凑按钮齐高），令牌不外溢 */
-const filterPanelClasses = /* @__PURE__ */ `${popoverClasses.content} w-72 space-y-2 rounded-none p-2 [--height-control:1.75rem] [--height-field:1.75rem]`;
+/* 面板紧凑档：无圆角 + 28px（compactHeightClasses 就地重答高度令牌，与紧凑按钮齐高），令牌不外溢 */
+const filterPanelClasses = /* @__PURE__ */ `${popoverClasses.content} w-72 space-y-2 rounded-none p-2 ${compactHeightClasses}`;
 
 const panelInputClasses =
   "h-7 w-full min-w-0 rounded-none border-hair border-border bg-background px-2 text-sm text-foreground shadow-frame " +

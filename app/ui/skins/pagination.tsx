@@ -2,6 +2,7 @@ import { Pagination as PaginationHeadless } from "../components/pagination";
 import type { PaginationProps } from "../components/pagination";
 import { cn, mergeStateSlots } from "../utils/cn";
 import { buttonInlineClasses } from "./button";
+import { compactHeightClasses } from "./field";
 
 
 const controlsClasses = "flex min-w-0 flex-wrap items-center gap-x-2 gap-y-2";
@@ -60,11 +61,11 @@ export function Pagination({ className, classNames, summary, ...props }: Paginat
       {...props}
       summary={summary}
       className={/* @__PURE__ */ cn(
-        /* 紧凑档（用户定 2026-12-10）：左聚拢不占满表宽 + 28px 紧凑档四令牌齐压——
+        /* 紧凑档（用户定 2026-12-10）：左聚拢不占满表宽 + 28px 紧凑档五令牌齐压——
            派生令牌（--width-control 等）在 :root 求值后继承，单压 --height-control 只降高度，
-           按钮会成 44×28 长方形；四令牌齐压才得 28px 正方 */
+           按钮会成 44×28 长方形；共享 compactHeightClasses 齐压才得 28px 正方 */
         "@container flex w-full min-w-0 flex-wrap items-center gap-x-2 gap-y-2 " +
-          "[--height-control:1.75rem] [--width-control:1.75rem] [--size-control:1.75rem] [--min-width-control:1.75rem]",
+          compactHeightClasses,
         className,
       )}
       classNames={mergeStateSlots(

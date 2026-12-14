@@ -4,7 +4,14 @@ import { cn, mergeSlots } from "../utils/cn";
 import { pickerClasses } from "./picker";
 import { fieldClasses, fieldDisabledClasses, fieldFloatingLabelClasses } from "./field";
 import { listBoxClasses, listBoxPanelRowClasses, listBoxViewportClasses } from "./listbox";
-import { hintFooterClasses, hintKeyClasses, hintRowClasses } from "./hint";
+
+/* 键帽配色与提示行本皮肤自答（提示串归消费方，用户定 2026-12-14） */
+const hintFooterClasses = /* @__PURE__ */ cn(
+  "flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-1",
+  "pointer-coarse:hidden max-sm:hidden",
+);
+const hintRowClasses = "flex items-center gap-x-2 text-xs text-foreground";
+const hintKeyClasses = "kbd bg-muted text-muted-foreground";
 
 const rootLayoutClasses = "relative";
 

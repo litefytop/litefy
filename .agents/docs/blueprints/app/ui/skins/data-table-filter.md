@@ -21,7 +21,7 @@
 
 ### 面板样式细则（照搬既有口径，不改）
 
-- 面板紧凑档（用户定 2026-12-11 从 data-table 迁来）：`popoverClasses.content` + `w-72 space-y-2 rounded-none p-2`，并压双令牌 `[--height-control:1.75rem] [--height-field:1.75rem]`，令牌只在面板内生效、不外溢到页面。
+- 面板紧凑档（用户定 2026-12-11 从 data-table 迁来）：`popoverClasses.content` + `w-72 space-y-2 rounded-none p-2`，并经 field 的共享 `compactHeightClasses` 齐压高度令牌（用户定 2026-12-14 收口为方案令牌 `--height-compact`），令牌只在面板内生效、不外溢到页面。
 - 触发钮：直接引 `skins/data-table.tsx` 的 `dataTableHeadButtonClasses`，与列头排序钮同一串——两枚钮同尺寸、同 hover、同 `data-open` / `data-filtered` 强化。
 - 值搜索 `valueSearch` 节（`pb-2` 发丝分隔）+ 裸 `<input type="search">` 走 `panelInput`：`h-7 w-full rounded-none border-hair border-border bg-background px-2 text-sm shadow-frame`（骨架不内嵌 skin Input，裸输入律），占位符走 `placeholder:text-inherit`（读宿主继承的前景色，不另铺次要文本色）；值列表 `valueList`：`max-h-52` 内滚，行走 `valueRow`（由表格皮肤提供，见 `skins/data-table.md` 第 6 条），文字列的值区不套 `valueSearch` / `valueList`（避免双滚动）。
 - 日期列值区 `conditionRow`：`border-b-hair pb-2`，直挂子能力槽渲染的 DatePicker。

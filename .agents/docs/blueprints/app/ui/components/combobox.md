@@ -26,5 +26,5 @@
 - 组合 `Picker` + `ListBox`：Picker 管开关与输入框，容器即字段组；`label` 直通 Picker，缺省无图标——聚焦即弹候选面板；`invalid` 映射 `aria-invalid`
 - `empty` 缺省文案：fetcher 加载中为 "Loading..."，否则 "No data"
 - ListBox 的 `getKey` 为 `${item}-${index}`；`classNames.item` 优先于 `classNames.list.item`
-- 面板内 ListBox 下方渲染固定键盘提示 footer（aria-hidden 装饰行，语义由真实键行为自答）：键帽 `↑` `↓` 配 "Move"、`↵` 配 "Select"、`esc` 配 "Close"（缺省英文文案，Command footer 同款惯例），键帽节点发 `data-hint-key`；外观由皮肤 `footer` / `hint` / `hintKey` 槽着装（skins/hint.md 车道）
+- 面板内 ListBox 下方渲染固定键盘提示 footer（aria-hidden 装饰行，语义由真实键行为自答）：键帽 `↑` `↓` 配 "Move"、`↵` 配 "Select"、`esc` 配 "Close"（缺省英文文案，Command footer 同款惯例），键帽节点发 `data-hint-key`；外观由皮肤 `footer` / `hint` / `hintKey` 槽着装（提示串由皮肤自答，用户定 2026-12-14）
 - 槽位：`classNames: panel / item / input / trailing / label / leading / list / footer / hint / hintKey`（panel 映射 Picker 的 popover，label/leading/trailing 映射 Picker 的标签与前后缀包装）、`styles: panel / item`；`leading` 为内容槽，缺省不渲染

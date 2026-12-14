@@ -12,7 +12,7 @@
     "length": 599
   },
   {
-    "source": "app/ui/skins/filter-combobox.tsx:55",
+    "source": "app/ui/skins/filter-combobox.tsx:54",
     "length": 453
   },
   {
@@ -40,12 +40,20 @@
     "length": 396
   },
   {
-    "source": "app/ui/skins/cascader.tsx:12",
+    "source": "app/ui/skins/cascader.tsx:19",
     "length": 378
   },
   {
-    "source": "app/ui/skins/cascader.tsx:73",
+    "source": "app/ui/skins/cascader.tsx:80",
     "length": 378
+  },
+  {
+    "source": "app/ui/skins/data-table-filter.tsx:10",
+    "length": 374
+  },
+  {
+    "source": "app/ui/skins/data-table.tsx:12",
+    "length": 374
   },
   {
     "source": "app/ui/skins/date-picker.tsx:15",
@@ -56,7 +64,7 @@
     "length": 369
   },
   {
-    "source": "app/ui/skins/select-shell.ts:27",
+    "source": "app/ui/skins/select.tsx:29",
     "length": 369
   },
   {
@@ -76,6 +84,10 @@
     "length": 337
   },
   {
+    "source": "app/ui/skins/native-select.tsx:34",
+    "length": 336
+  },
+  {
     "source": "app/ui/skins/field.tsx:25",
     "length": 333
   },
@@ -84,11 +96,11 @@
     "length": 325
   },
   {
-    "source": "app/ui/skins/combobox.tsx:56",
+    "source": "app/ui/skins/combobox.tsx:63",
     "length": 323
   },
   {
-    "source": "app/ui/skins/native-select.tsx:36",
+    "source": "app/ui/skins/native-select.tsx:55",
     "length": 323
   },
   {

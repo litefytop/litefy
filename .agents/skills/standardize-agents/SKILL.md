@@ -79,7 +79,7 @@ node <技能目录>/scripts/agent_stds.mjs rules     [--format text|json|markdow
 
 `new-skill <名字>` 会在 `.agents/skills/<名字>/SKILL.md` 放一个骨架。`.agents/skills/` 是各 agent 之间共享技能的约定位置，支持通用协议的 agent 直接从这里加载，不需要运行任何工具。
 
-- 名字用小写字母、数字、连字符，说明它「是做什么的」。
+- 名字用小写字母、数字、连字符，**动词开头**（`write-*` / `check-*` / `optimize-*` 一类），说明它「是做什么的」；名词名（`ui-docs` 这类）不合规，新增时禁止，存量随下次改该技能时一并改名迁移。
 - `--description` 一定要给：写清它做什么、用户提到什么时该用，只写核心目标，不堆关键词。模型的技能目录里只有 `name` 和 `description`，它据此决定要不要调用。
 - 正文用祈使句按步骤写，按 `references/writing-guide.md` 的「技能正文的七条规矩」：DO 与 DO NOT 分开、红线写在步骤之前、有副作用的操作先经用户确认、技能链保持短、单链执行不做选择题（正文只写一条默认路径，分流只按用户请求或工具结果）。确定性、重复性的工作放进 `scripts/`，细节放进 `references/`，并在正文里写明什么时候用它们；脚本生成的临时文件统一写进项目根的 `temp/<技能名>/`。
 - 写完运行 `check --select SKILL`。

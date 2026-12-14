@@ -4,9 +4,20 @@ import type { TableClassNames } from "../components/table";
 import { cn, mergeSlots } from "../utils/cn";
 import { checkboxCompactPartClasses } from "./checkbox";
 import { buttonCompactVariants } from "./button";
-import { dataTableHeadButtonClasses, dataTableValueRowClasses } from "./data-table-chrome";
 import { popoverClasses } from "./popover";
 import { tableClasses, tableRootClasses } from "./table";
+
+/* 列头 icon 钮与值清单行本皮肤自答（提示串归消费方，用户定 2026-12-14）；
+   筛选面板皮肤各持一份，仍不 import 本文件 */
+const dataTableHeadButtonClasses = /* @__PURE__ */ cn(
+  "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent p-0 text-inherit",
+  "opacity-60 motion-frame hover:opacity-100 focus-visible:focus-ring [&_svg]:size-3.5",
+  "data-[filtered]:opacity-100 data-[filtered]:text-foreground data-[sorted]:opacity-100 data-[sorted]:text-foreground",
+  "data-[open]:opacity-100 data-[open]:text-foreground",
+);
+const dataTableValueRowClasses =
+  "flex min-h-0 cursor-pointer items-center gap-x-2 rounded-sm px-2 py-1 text-sm text-foreground " +
+  "motion-frame hover:bg-accent hover:text-accent-foreground has-[:checked]:font-strong";
 
 /* 两行表头：标题行 + 操作行；头格不再定高，由两行内容撑开 */
 const headCellClasses = /* @__PURE__ */ cn(

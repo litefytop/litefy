@@ -133,6 +133,7 @@ spacing:
 heights:
   control: 2.75rem
   field: 2.75rem
+  compact: 1.75rem
 borders:
   control: 1px
   hair: 1px
@@ -148,7 +149,7 @@ motion:
 
 1. 整体观感：冷白画布、浅天蓝表面、深天蓝品牌色、1px 发丝边界、全直角、零阴影、充裕留白。识别点七条：**冷调蓝系、发丝边界、全直角、零阴影、边界建层级、颜色带语义、克制**。
 2. 设计意图：为企业后台与信息密集应用设计——信息密度高、状态必须一眼分明、操作不容歧义。层级由边界线、两层底色与留白建立，禁止靠阴影、透明度或调淡文字表达；颜色永远携带含义，说不出某块颜色标的是哪种状态或动作，它就不该出现。
-3. 运行期换色：开 `[data-brand]` 梯（用户定 2026-11-26；2026-12-05 随 primary 三令牌方案整梯重写）——每档自答 `--primary`（该色相 500 深档，solid 方案）与 `--primary-hover`（同源深化），昼夜异答，`-foreground` 全局作答不随档变；13 色相档值住 `index.css` 的 ramp 块，`default` 档并入 `:root` 基答（独立块撤销）。悬停车道随品牌同色相派生（用户定 2026-11-26）：每档加答 `--accent`，日档 `oklch(82.8% 0.09 <该档色相>)`、夜档 `oklch(37.9% 0.078 <该档色相>)`——L/C 锚定只换色相；`--accent-foreground` 单源由 `:root` / `.dark` 作答不随档变。成对达标由 `scripts/check-color-pairs.mjs` 全档核算。
+3. 品牌档不设运行期梯：`data-brand` 已删除，`--primary` / `--primary-hover` 只由 `:root` / `.dark` 作答，`-foreground` 全局单源；悬停车道 `--accent` 保持方案身份、不随档派生。
 4. 权威分工：文件头 YAML 块是 token **数值的唯一权威**；本方案 `index.css` 的 `@theme` 是其实现，两边逐档对齐，不一致以 YAML 为准并报告冲突。组件槽位与角色档位归 `.agents/blueprints/ui/skins/<name>.md`；通用外观律归 delivery 技能；无障碍下限归 ui-rules 技能——本文件只答方案数值与方案语言边界。
 5. 冲突裁决：用户明确要求 > 本规范 > 模型自己的品味；用户要求违反硬性禁令时，先说明并给出合规替代，再按用户最终决定执行。代码审计只记录问题、不自动修复，等待指令处理。
 
@@ -157,7 +158,7 @@ motion:
 1. 常驻底色只有两枚：`muted` 是基底与局部容器，`background` 是阅读画布。页面根容器固定 `muted`；topbar / sidebar / footer 不设背景色、继承根层；main / hero 显式 `background`。dialog / popover 面板统一 `background`，靠遮罩或阴影分层。
 2. `accent` / `accent-foreground` 只作 hover 交互态，不做静态区块背景；骨架屏、聊天气泡、代码片等静态块读 `muted`。`primary` / `primary-foreground` / `primary-hover` 三件按用户定 2026-12-05 三令牌方案作答：`primary` 强色变体走 solid 方案（控件激活面 `bg-primary` + `text-primary-foreground`：主按钮 / Segment / Toggle / Tabs primary 变体 / checked 态 / 日历选中日），并承担品牌文字（toc / tree / listbox 激活行、tabs line 变体、当前页 / 内链 / 勾选标）与行首 marker / 进度开关滑块填充 / 时间线圆点等图标级强指示——阅读面激活（toc / tree / listbox）是 marker + `text-primary`、不铺包裹底（`primary-light` 浅色变体与 fill 方案包裹机制已删除，用户定 2026-12-05）；`primary-hover` 同源深化档；`primary-foreground` 强色块配对前景。焦点描边、ring 与 shadow-checked 等笔画角色读 `primary` 强色档，亮暗档画布可读；`primary` 稀缺使用，不做大面积常驻区块背景。
 3. 轨道与进度槽镂空透出底层 `muted`，靠 `border` 对比线识别；不要求 `background` 与 `muted` 达 3:1。控件静置面与画布同色，靠 `border` 与 focus ring 分离。
-4. 四案三梯运行期档集合同一套（用户定 2026-12-06；同日修订选项集）：`data-muted` 23 档（default + 8 近中性族 + 13 品牌命名档，muted 无限制）只重指向 `muted` / `muted-foreground`（中性族与彩色命名档同构：亮族 200 / 800、暗族 900 / 200），不带 `background`；`data-background` 9 档近中性族（default + 8 族）只重指向 `background`（亮族 100 / 暗族 800，`card` / `popover` 跟随）；`data-brand` 十三色相档随 2026-12-05 三令牌方案整梯自答 `--primary` / `--primary-hover` 两件、`-foreground` 全局作答不随档变。本案悬停车道随品牌同色相派生（`data-brand` 每档加答 `--accent`），不随 muted 档变；default 档并入 `:root` / `.dark` 基答（冷白 + 天蓝 muted），不单独出块。禁用档固定中性灰，不随身份色移动；状态四族与 `-fg` 配对不变。`destructive` 词形保留，不引入 `card` / `popover`；`secondary` 不设（用户定 2026-12-04：非主按钮走 outline 变体）。
+4. 运行期色梯已删除（2026-12-14，三组块不再存在于本方案 `index.css`）：`muted` / `background` / `primary` 全部只由 `:root` / `.dark` 基答作答（冷白画布 + 天蓝 muted）。本案悬停车道不随换色变；禁用档固定中性灰，不随身份色移动；状态四族与 `-fg` 配对不变。`destructive` 词形保留，不引入 `card` / `popover`；`secondary` 不设（用户定 2026-12-04：非主按钮走 outline 变体）。
 5. 色板数值的唯一权威是文件头 YAML；下表数值来自本方案 `index.css` 的 `:root` / `.dark`，两处已对齐。渐变只由 `--fill-*` 附加通道提供，基础令牌保持纯色。
 
 ## Typography
@@ -189,7 +190,7 @@ motion:
 3. `main` 是 container 不是 block；方案不给页面级裸元素挂全局样式，留白由 markup 自己写数字、按断点给档。
 4. Layout 断点三档：40rem / 48rem / 64rem；长文栏自己的 80rem 分界线归 Toc，不占三档。容器查询断点按用途归族：紧凑布局族 28rem。新用途先归族，不发明新值。
 5. 尺寸与布局：优先 max-width 自适应，内容列 `margin-inline: auto`；宽度与高度走 `--spacing` 数字乘道、随案缩放，`--container-*` 只任 `@container` 断点不作宽度 utility，不设跨案恒定盒、不写 rem 定值（唯一 em 例外是正文行宽），同一元素只挂一枚宽度 utility；定档件取 16n 单位、浮层宽度对视口负责，六条车道与选道顺序见 delivery `references/skin-rules.md` 第 16 条；浮层自带默认尺寸且不随内容跳动；自由尺寸走内联覆盖。
-6. 命中区：`--height-field`（输入类带框壳）与 `--height-control`（其余一切可交互盒）同值 2.75rem（44px），语义分开为的是两类密度能各自调整。三条车道、外扩互压 12px 判据、连体组内层让位、输入壳热区细则见 ui-rules 技能 `operable.md` 8–12、23–25 条；禁止为组件开 `data-size` 尺寸阶梯。
+6. 命中区：`--height-field`（输入类带框壳）与 `--height-control`（其余一切可交互盒）同值 2.75rem（44px），语义分开为的是两类密度能各自调整；紧凑档 `--height-compact` 1.75rem（28px），由组件 `size="compact"` 就地重答进两枚高度令牌、不新增档位通道。三条车道、外扩互压 12px 判据、连体组内层让位、输入壳热区细则见 ui-rules 技能 `operable.md` 8–12、23–25 条；禁止为组件开 `data-size` 尺寸阶梯。
 
 ## Elevation & Depth
 

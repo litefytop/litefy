@@ -58,7 +58,6 @@ export function positionFloatingPanel(panel: HTMLElement): void {
     const side = point ? "bottom" : readSide(panel.dataset.floatSide, "bottom");
     const align = point ? "start" : readAlign(panel.dataset.floatAlign, "center");
     const matchWidth = !point && panel.dataset.floatMatchWidth === "true";
-    const matchMinWidth = !point && panel.dataset.floatMatchMinWidth === "true";
     const box = panel.getBoundingClientRect();
     let width = box.width;
     let height = box.height;
@@ -68,21 +67,9 @@ export function positionFloatingPanel(panel: HTMLElement): void {
         width = resized.width;
         height = resized.height;
     }
-    else if (matchMinWidth) {
-        /* 只抬下限、不写宽度（用户定 2026-12-13）：把 min-width 抬到锚宽，内容更宽时仍自适应。
-           旧写法在“写 width = 锚宽 / 清掉 width”之间来回，与面板自身的 ResizeObserver 形成
-           每帧翻转——紧凑档面板因此卡死。上限仍由面板的 max-width 管，这里按计算值封顶。 */
-        const view = panel.ownerDocument.defaultView;
-        const maxWidth = view ? Number.parseFloat(view.getComputedStyle(panel).maxWidth) : Number.NaN;
-        const cap = Number.isFinite(maxWidth) && maxWidth > 0 ? maxWidth : rect.width;
-        const target = `${Math.round(Math.min(rect.width, cap))}px`;
-        if (panel.style.minWidth !== target) {
-            panel.style.minWidth = target;
-            const resized = panel.getBoundingClientRect();
-            width = resized.width;
-            height = resized.height;
-        }
-    }
+    /* matchMinWidth 机制已撤销（用户定 2026-12-14）：面板下限改由皮肤基类的固定档
+       `min-w-40` 承担（消费方可经 classNames.panel / styles.panel 整体接管），运行期不再
+       量锚宽写任何内联宽度——锚宽下限的保证让位给「固定档 + 随内容自适应」。 */
     const vw = panel.ownerDocument.documentElement.clientWidth;
     const vh = panel.ownerDocument.documentElement.clientHeight;
     let left: number;

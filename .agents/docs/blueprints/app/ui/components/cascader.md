@@ -31,6 +31,6 @@
 - 导出 `CascaderTrigger`：纯透传 `<button>`，转发 `ref`（供面板关闭后归还焦点）
 - 键盘（用户定 2026-12-12 收敛：焦点在触发钮，与 Combobox / Select 同一套）：每枚面包屑驱动「它下面那层面板」——`index + 1` 已展开就操作 `index + 1`（选完分支焦点落在新面包屑，再按 ↓ 直接在这一级走），否则操作 `index`（重选本级）。`↑` / `↓` 打开该面板并把高亮落到末 / 首项、已展开则环绕移高亮（步进规则复用 ListBox 内核 `stepListBoxIndex`，不另写一份）；`↵` / `Space` 有高亮时选中该行、无高亮则开合面板（`preventDefault` 防 Enter 误提交表单）；`→` 进下级或提交叶子；`←` 退一级并**放弃本级已选**（`path` 截到上一级、清 `selected`，面包屑与打开的面板恒同一深度）；`Esc` 关面板；`Tab` 关面板并放行焦点；`disabled` 时键盘整体失效（JS 守卫阻断）
 - 面板级 `onKeyDown` 只覆盖「焦点被 Tab 进面板」的情形（面板不抢焦点）：`↑↓` 移高亮与 `↵` / `Space` 选中仍由内嵌 ListBox 自答，`→` 同 Enter（进下级或提交叶子）、`←` 回上一级并放弃本级已选、`Esc` 关闭并归还焦点到触发钮
-- 面板底部渲染固定键盘提示 footer（aria-hidden 装饰行，语义由真实键行为自答）：键帽 `↑` `↓` 配 "Move"、`↵` 配 "Select"、`←` 配 "Back"、`esc` 配 "Close"（缺省英文文案，Command footer 同款惯例），键帽节点发 `data-hint-key`；外观由皮肤 `footer` / `hint` / `hintKey` 槽着装（skins/hint.md 车道）
+- 面板底部渲染固定键盘提示 footer（aria-hidden 装饰行，语义由真实键行为自答）：键帽 `↑` `↓` 配 "Move"、`↵` 配 "Select"、`←` 配 "Back"、`esc` 配 "Close"（缺省英文文案，Command footer 同款惯例），键帽节点发 `data-hint-key`；外观由皮肤 `footer` / `hint` / `hintKey` 槽着装（提示串由皮肤自答，用户定 2026-12-14）
 - classNames 槽位：root/breadcrumb/trigger/chevron/menu/option/list/footer/hint/hintKey；styles：root/trigger/menu；其余 props 透传根 div
 - 图标通道：`chevronNode` 覆盖全部三处 chevron（面包屑分隔、选中节点前分隔、行展开箭头；缺省 `ChevronRight`，契约见 ui/components.md）

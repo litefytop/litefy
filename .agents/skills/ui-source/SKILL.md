@@ -14,7 +14,9 @@ description: 写或改 Litefy UI 库源码（骨架、皮肤、utils）。用户
 2. 不用 `contrast-color()` 替代现成配对：文字色取与背景色配对的 `*-foreground` 令牌，只有背景色来自运行期数据（消费者传色、图表序列色、图片压字）的槽位才用它。
 3. 不自造词、不用简写代称：取设计系统与 CSS 通行词，加既有后缀 `-foreground` / `-hover`；一个语义只许一个名字，既有族能表达的不开新前缀或新起族名。
 4. 不用 React 18 API：`forwardRef` 等已废弃，`ref` 是 props 属性（React 19）。
-5. 不手改生成物：新增或改名组件同步 registry 口径，`app/generated/` 与 `public/r/` 由脚本生成。
+5. 样式不进 props（用户定 2026-12-14）：消费方改外观只有 `className` 与 `style` 两个通道；禁止新增接收类串或样式对象的专用 prop（`panelClassName` / `panelStyle` 一类）。定位、尺寸等运行期值走既有 `styles` 槽。
+6. `className` 语义统一为根槽：组合容器的 `className` 等价根槽别名，经 `mergeSlots` 排在 `classNames.<root>` 之后（Input / Select 先例）；内部槽一律走 `classNames` / `styles`，不给 `className` 第二落点。
+7. 不手改生成物：新增或改名组件同步 registry 口径，`app/generated/` 与 `public/r/` 由脚本生成。
 
 ## 源码律
 

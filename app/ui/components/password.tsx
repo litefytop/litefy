@@ -4,6 +4,7 @@ import { Eye } from "./icon-eye";
 import { EyeOff } from "./icon-eye-off";
 import { FormField, type FieldClassNames, type FieldValidateResult } from "./form-field";
 import { Field, type FieldProps } from "./field";
+import { TooltipContent, useTooltipWiring } from "./tooltip";
 export type PasswordFieldProps = FieldProps;
 export function PasswordField(props: PasswordFieldProps) {
     return <Field {...props}/>;
@@ -84,7 +85,10 @@ export const Password = ({ className, style, visible: controlledVisible, default
                 handleToggle();
         }
     };
-    const hintId = React.useId();
+    const uid = React.useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "");
+    const hintId = `hint-${uid}`;
+    const hintAnchor = `--hint-${uid}`;
+    const hintWiring = useTooltipWiring({ popoverId: hintId, anchorName: hintAnchor, delay: 0 });
     const composeGroup = (field?: { id: string; name: string; describedBy: string | undefined; invalid: boolean; label?: React.ReactNode; labeled?: boolean }) => {
         const describedBy = [field?.describedBy, hintId, props["aria-describedby"]].filter(Boolean).join(" ") || undefined;
         const filled = String(props.value ?? props.defaultValue ?? "").length > 0;
@@ -96,12 +100,20 @@ export const Password = ({ className, style, visible: controlledVisible, default
           suffix={<PasswordToggle visible={visible} disabled={disabled} onClick={handleToggle} className={classNames?.toggle} style={styles?.toggle} classNames={{ icon: classNames?.toggleIcon }}/>}
           className={className} style={style}
         >
-          <PasswordRoot {...props} disabled={disabled} visible={visible} id={field?.id ?? props.id} name={field?.name ?? props.name} placeholder={field?.labeled ? undefined : props.placeholder} autoComplete={props.autoComplete ?? "current-password"} aria-invalid={invalid || field?.invalid || undefined} aria-describedby={describedBy} onKeyDown={handleKeyDown} onKeyUp={handleKeyUp} className={classNames?.root} style={styles?.root}/>
-          <span id={hintId} className={classNames?.hint} style={styles?.hint}>
+          <PasswordRoot {...props} disabled={disabled} visible={visible} id={field?.id ?? props.id} name={field?.name ?? props.name} placeholder={field?.labeled ? undefined : props.placeholder} autoComplete={props.autoComplete ?? "current-password"} aria-invalid={invalid || field?.invalid || undefined} aria-describedby={describedBy} onKeyDown={handleKeyDown} onKeyUp={handleKeyUp} onFocus={(event) => {
+            props.onFocus?.(event);
+            if (event.currentTarget.matches(":focus-visible"))
+                hintWiring.focus();
+        }} onBlur={(event) => {
+            props.onBlur?.(event);
+            hintWiring.blur();
+        }} className={classNames?.root} style={styles?.root}/>
+          <span aria-hidden data-anchor-name={hintAnchor} className="pointer-events-none absolute right-0 top-0 size-0"/>
+          <TooltipContent id={hintId} anchorName={hintAnchor} delay={0} data-float-side="top" data-float-align="end" data-float-gap={8} className={classNames?.hint} style={styles?.hint}>
             <kbd className={classNames?.hintKey} style={styles?.hintKey}>
               Ctrl
             </kbd>
-          </span>
+          </TooltipContent>
         </PasswordField>);
     };
     if (label === undefined && description === undefined && validate === undefined) {

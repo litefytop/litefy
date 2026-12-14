@@ -7,7 +7,6 @@
 - [cn](../utils/cn.md) — 使用其 `cn`、`mergeSlots`
 - [combobox](../components/combobox.md) — 使用其 `Combobox`、`ComboboxProps`
 - [field](./field.md) — 使用其 `fieldClasses`、`fieldDisabledClasses`、`fieldFloatingLabelClasses`
-- [hint](./hint.md) — 使用其 `hintFooterClasses`、`hintKeyClasses`、`hintRowClasses`
 - [listbox](./listbox.md) — 使用其 `listBoxClasses`、`listBoxPanelRowClasses`、`listBoxViewportClasses`
 - [picker](./picker.md) — 使用其 `pickerClasses`
 
@@ -21,5 +20,5 @@
 6. 面板：`pickerClasses.content`（圆角补偿 `p-[calc(var(--radius-md)/2)]` 已随配方自带，律见 `.agents/docs/schemes.md`「浮层与面板」第 1 条），锚定字段组容器、宽度锁容器。
 7. 面板内视口：`listBoxViewportClasses` + `max-h-64` 上限——去 ListBox 自己的框（`border-0`）且不设自身圆角（圆角归面板，行 hover 由面板内边距兜住）。行（用户定 2026-12-12 车道收口）：直接取 `listBoxPanelRowClasses`（即 `listBoxClasses.item`）——不再自拼行串，也就不存在误吃「独立列表品牌字」配方导致键盘只剩字色变化的问题；指针由骨架接管同一 highlightIndex（ui/components/listbox.md），不写 `hover:` 半边。`list` 槽逐键经 `mergeSlots` 与默认合并（viewport 合入 `viewportInPanel`、item 合入同一面板行串），消费方覆盖只写差异类、不整串替换——合并律同全库槽位约定（用户定 2026-11-28）。
 8. 面板与面板内默认组件一律 `background`（用户定 2026-11-26）：面板沿用 Picker 的 background 底；面板内视口与条目透明融进面板、读面板继承的前景色，不铺 `muted`；自带面的件才挂 `bg-muted` 配 `muted-foreground`。
-9. 键盘提示车道（用户定 2026-12-11）：面板视口下方 footer 提示行——`footer` / `hint` / `hintKey` 三槽：footer 串取 `hintFooterClasses`（skins/hint.md 面板车道：顶部发丝分隔、面板展开期间常驻、触屏与窄屏整条隐藏），提示组走 `hintRowClasses`，键帽走 `hintKeyClasses`；内容为键帽 `↑` `↓` 配 "Move"、`↵` 配 "Select"、`esc` 配 "Close"（骨架渲染，缺省英文文案，Command footer 同款惯例，aria-hidden 装饰行）。
+9. 键盘提示车道（用户定 2026-12-11；提示串归消费方，用户定 2026-12-14）：面板视口下方 footer 提示行——`footer` / `hint` / `hintKey` 三槽，三串本文件内联自答（footer 顶部发丝分隔、面板展开期间常驻、触屏与窄屏整条隐藏；行串 `items-center gap-x-2 text-xs text-foreground`；键帽配色 `kbd bg-muted text-muted-foreground`）；内容为键帽 `↑` `↓` 配 "Move"、`↵` 配 "Select"、`esc` 配 "Close"（骨架渲染，缺省英文文案，Command footer 同款惯例，aria-hidden 装饰行）。
 10. 专属令牌：无。

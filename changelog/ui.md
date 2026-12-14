@@ -2,6 +2,14 @@
 
 Components, skins and schemes — the source consumers pull through the registry (`npx litefy add` / `npx litefy update`). This version is the `version` field in `litefy.json` and what `litefy update` compares against; it is separate from the npm package version, which belongs to the CLI track (`changelog/cli.md`). Newest first: each release adds a `## x.y.z` section at the top, and `litefy update` reads the first heading as the latest version.
 
+## 0.7.0
+
+- Breaking: remove the shared skin modules `hint`, `select-shell` and `data-table-chrome` — their class strings now live in the consumer skins (footer/keycap hint strings in command, cascader, select, multi-select, combobox, multi-combobox, filter-combobox, password and native-select; the select shell slots in field; the table chrome strings in data-table and data-table-filter). After `npx litefy update`, delete the vendored `skins/hint.ts` / `skins/select-shell.ts` / `skins/data-table-chrome.ts` files; if you imported these strings directly, inline them — the keycap coloring is `kbd bg-muted text-muted-foreground`.
+- Break the select shell into field: the suffix overlay box moves into the field skin as `fieldSuffixOverlayClasses` / `fieldSuffixOverlayCompactClasses`, and select / native-select assemble their own shell from field lanes — native-select keeps its no-floating-position dependency edge without a dedicated shell file.
+- The floating keycap hints of `password` and `native-select` now render through the tooltip: the hint pops on keyboard focus and stays open while focus remains, and a pointer leaving no longer closes it; positioning and appearance are unchanged (zero-size anchor at the shell's top-right corner, `top` side / `end` align / 8px gap). `tooltip` is a new dependency of both components.
+- `tooltip` holds open while its trigger keeps keyboard focus: `TooltipTrigger` and the new `focus()` / `blur()` wiring no longer hide on pointer leave during focus.
+- Remove the unused `fieldHintClasses` from the field skin — the peer-focus-visible float hint lane is gone; field hints run through the tooltip popover.
+
 ## 0.6.0
 
 - Add the `dropdown-select` component: the button-triggered form of `Select` — the value stays on the trigger, no suffix chevron and no width reserved for one, and the panel widens with content instead of matching the trigger. Use it for topbars, sidebars and narrow cells (a 4rem table column, for instance) where the field form would leave the value clipped behind its suffix reserve; `npx litefy add dropdown-select`.

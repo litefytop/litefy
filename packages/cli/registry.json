@@ -101,7 +101,6 @@
       "popover",
       "field",
       "form-field",
-      "hint",
       "cn"
     ]
   },
@@ -173,7 +172,6 @@
       "use-combobox",
       "use-remote-pagination",
       "field",
-      "hint",
       "cn"
     ]
   },
@@ -188,7 +186,6 @@
       "input",
       "listbox",
       "use-combobox",
-      "hint",
       "cn"
     ]
   },
@@ -244,7 +241,6 @@
       "popover",
       "date-math",
       "checkbox",
-      "data-table-chrome",
       "cn"
     ]
   },
@@ -264,7 +260,6 @@
       "use-drag",
       "table",
       "checkbox",
-      "data-table-chrome",
       "cn"
     ]
   },
@@ -392,7 +387,6 @@
       "filter-query",
       "combobox-query",
       "listbox",
-      "hint",
       "cn"
     ]
   },
@@ -861,7 +855,6 @@
       "button",
       "listbox",
       "use-remote-pagination",
-      "hint",
       "cn"
     ]
   },
@@ -875,8 +868,7 @@
       "form-field",
       "field",
       "cn",
-      "listbox",
-      "hint"
+      "listbox"
     ]
   },
   "native-select": {
@@ -886,8 +878,7 @@
     "dependence": [
       "icon-chevron-down",
       "field",
-      "select-shell",
-      "hint",
+      "tooltip",
       "cn"
     ]
   },
@@ -962,7 +953,7 @@
       "icon-eye-off",
       "form-field",
       "field",
-      "hint",
+      "tooltip",
       "cn"
     ]
   },
@@ -1046,9 +1037,7 @@
       "floating-position",
       "form-field",
       "field",
-      "select-shell",
       "listbox",
-      "hint",
       "cn"
     ]
   },
@@ -1446,10 +1435,6 @@
       "cn"
     ]
   },
-  "data-table-chrome": {
-    "type": "skin",
-    "url": "https://litefy.top/r/app/ui/skins/data-table-chrome.ts"
-  },
   "data-table-filter-full": {
     "type": "skin",
     "url": "https://litefy.top/r/app/ui/skins/data-table-filter-full.tsx",
@@ -1468,27 +1453,12 @@
       "cn"
     ]
   },
-  "hint": {
-    "type": "skin",
-    "url": "https://litefy.top/r/app/ui/skins/hint.ts",
-    "dependence": [
-      "cn"
-    ]
-  },
   "number": {
     "type": "skin",
     "url": "https://litefy.top/r/app/ui/skins/number.tsx",
     "dependence": [
       "field",
       "number-field",
-      "cn"
-    ]
-  },
-  "select-shell": {
-    "type": "skin",
-    "url": "https://litefy.top/r/app/ui/skins/select-shell.ts",
-    "dependence": [
-      "field",
       "cn"
     ]
   },

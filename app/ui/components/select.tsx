@@ -33,7 +33,6 @@ export interface SelectClassNames {
     onValueChange?: (value: string) => void;
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
-    matchMinWidth?: boolean;
     align?: "start" | "center" | "end";
     label?: React.ReactNode;
     description?: React.ReactNode;
@@ -49,7 +48,7 @@ export interface SelectClassNames {
         panel?: React.CSSProperties;
     };
 }
-export function Select({ options, value: controlledValue, defaultValue = "", onValueChange, label, description, validate, validateTrigger, fieldClassNames, disabled, name, className, style, "aria-haspopup": ariaHasPopup, classNames, chevronNode, styles, open: controlledOpen, onOpenChange, matchMinWidth, align = "center", ref, ...props }: SelectProps) {
+export function Select({ options, value: controlledValue, defaultValue = "", onValueChange, label, description, validate, validateTrigger, fieldClassNames, disabled, name, className, style, "aria-haspopup": ariaHasPopup, classNames, chevronNode, styles, open: controlledOpen, onOpenChange, align = "center", ref, ...props }: SelectProps) {
     const isControlled = controlledValue !== undefined;
     const isOpenControlled = controlledOpen !== undefined;
     const uid = React.useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "");
@@ -198,7 +197,7 @@ export function Select({ options, value: controlledValue, defaultValue = "", onV
         <span className={classNames?.value} data-empty={!selectedLabel || undefined}>{selectedLabel ?? ""}</span>
       </button>
       </Field>
-      <div ref={panelRef} id={`${anchorName}-panel`} popover="manual" tabIndex={-1} role="listbox" aria-label={typeof label === "string" ? label : undefined} data-float-anchor={anchorName} data-float-side="bottom" data-float-align={align} data-float-gap={4} data-float-match-width={matchMinWidth ? undefined : "true"} data-float-match-min-width={matchMinWidth ? "true" : undefined} className={classNames?.panel} style={styles?.panel}>
+      <div ref={panelRef} id={`${anchorName}-panel`} popover="manual" tabIndex={-1} role="listbox" aria-label={typeof label === "string" ? label : undefined} data-float-anchor={anchorName} data-float-side="bottom" data-float-align={align} data-float-gap={4} data-float-match-width="true" className={classNames?.panel} style={styles?.panel}>
         {flat.length === 0 ? (<div className={classNames?.empty}>
             No options available
           </div>) : (<>

@@ -15,9 +15,10 @@ const triggerClasses = /* @__PURE__ */ cn(buttonVariants.text, triggerLayoutClas
 const triggerCompactClasses = /* @__PURE__ */ cn(buttonCompactVariants.text, triggerLayoutClasses, "hover:no-underline");
 const triggerDisabledClasses = /* @__PURE__ */ cn(buttonVariants.disabledText, triggerLayoutClasses);
 const triggerDisabledCompactClasses = /* @__PURE__ */ cn(buttonCompactVariants.disabledText, triggerLayoutClasses);
-/* 面板不锁触发器宽度：常规档去掉 w-full 换 w-auto，紧凑档同 Select 免圆角补偿 */
-const panelClasses = /* @__PURE__ */ cn(selectClasses.panel, "w-auto");
-const panelCompactClasses = /* @__PURE__ */ cn(selectClasses.panel, "w-auto rounded-none p-1");
+/* 面板不锁触发器宽度（matchMinWidth 机制已撤）：常规档去掉 w-full 换 w-auto，min-w-40 固定下限、
+   随内容自适应；紧凑档同 Select 免圆角补偿 */
+const panelClasses = /* @__PURE__ */ cn(selectClasses.panel, "w-auto min-w-40");
+const panelCompactClasses = /* @__PURE__ */ cn(selectClasses.panel, "w-auto min-w-40 rounded-none p-1");
 const optionCompactClasses = /* @__PURE__ */ cn(selectClasses.option, "h-7");
 const labelCompactClasses = /* @__PURE__ */ cn(selectClasses.label, "h-7");
 
@@ -40,12 +41,11 @@ export function DropdownSelect({ className, classNames, disabled, size, align = 
       {...props}
       disabled={disabled}
       align={align}
-      matchMinWidth
       chevronNode={false}
-      className={/* @__PURE__ */ cn(face, className)}
+      className={face}
       classNames={mergeSlots(
         {
-          field: fieldClasses,
+          field: /* @__PURE__ */ cn(fieldClasses, className),
           value: valueClasses,
           panel: compact ? panelCompactClasses : panelClasses,
           label: compact ? labelCompactClasses : selectClasses.label,

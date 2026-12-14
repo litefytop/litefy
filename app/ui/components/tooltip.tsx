@@ -2,6 +2,7 @@
 import * as React from "react";
 import { showFloatingPanel, useFloatingPosition, useMergedPanelRef } from "../utils/floating-position";
 const hideTimers = /* @__PURE__ */ new WeakMap<Element, ReturnType<typeof setTimeout>>();
+const focusedIds = /* @__PURE__ */ new Set<string>();
 function showTooltip(id: string) {
     const el = document.getElementById(id);
     if (!el || el.matches(":popover-open"))
@@ -12,6 +13,8 @@ function showTooltip(id: string) {
     showFloatingPanel(el);
 }
 function scheduleHide(id: string, delay: number) {
+    if (focusedIds.has(id))
+        return;
     const el = document.getElementById(id);
     if (!el)
         return;
@@ -47,6 +50,13 @@ export interface TooltipWiringOptions {
     delay?: number;
 }
 export function useTooltipWiring({ popoverId, anchorName, delay = 100 }: TooltipWiringOptions) {
+    React.useEffect(() => {
+        if (!popoverId)
+            return;
+        return () => {
+            focusedIds.delete(popoverId);
+        };
+    }, [popoverId]);
     return React.useMemo(() => ({
         show: () => {
             if (popoverId)
@@ -59,6 +69,18 @@ export function useTooltipWiring({ popoverId, anchorName, delay = 100 }: Tooltip
         cancel: () => {
             if (popoverId)
                 cancelHide(popoverId);
+        },
+        focus: () => {
+            if (!popoverId)
+                return;
+            focusedIds.add(popoverId);
+            showTooltip(popoverId);
+        },
+        blur: () => {
+            if (!popoverId)
+                return;
+            focusedIds.delete(popoverId);
+            scheduleHide(popoverId, delay);
         },
         anchorProps: anchorName ? { "data-anchor-name": anchorName } : undefined,
     }), [popoverId, anchorName, delay]);
@@ -83,10 +105,10 @@ export function TooltipTrigger({ className, style, popoverId, anchorName, delay,
             wiring.hide();
             onPointerLeave?.(e);
         }} onFocus={(e) => {
-            wiring.show();
+            wiring.focus();
             onFocus?.(e);
         }} onBlur={(e) => {
-            wiring.hide();
+            wiring.blur();
             onBlur?.(e);
         }} data-anchor-name={anchorName$ || undefined} style={style} className={className}/>);
 }
@@ -96,6 +118,7 @@ export interface TooltipContentProps extends Omit<React.ComponentProps<"div">, "
     id?: string;
     anchorName?: string;
     delay?: number;
+    [key: `data-${string}`]: string | number | null | undefined | true;
 }
 export function TooltipContent({ children, className, style, id, anchorName, delay, ref, onPointerEnter, onPointerLeave, ...props }: TooltipContentProps) {
     const ctx = React.useContext(TooltipContext);

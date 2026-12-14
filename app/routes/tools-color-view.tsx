@@ -309,7 +309,7 @@ function TokenPairs({ lang }: { lang: "en" | "zh" }) {
     const mo = new MutationObserver(read);
     mo.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ["class", "data-brand", "data-muted"],
+      attributeFilter: ["class"],
     });
     return () => mo.disconnect();
   }, []);

@@ -3,6 +3,7 @@ import type { InputProps } from "../components/input";
 import { cn, mergeSlots } from "../utils/cn";
 import { fieldChromeClasses, fieldFloatingLabelClasses } from "./field";
 import {
+  compactHeightClasses,
   fieldAddonClasses,
   fieldClassesByState,
   fieldInputClasses,
@@ -17,7 +18,7 @@ export type InputSize = "regular" | "compact";
 export type InputSkinProps = Omit<InputProps, "size"> & { size?: InputSize };
 
 /* 紧凑档（用户定 2026-12-10）：不圆角 + 28px 双令牌，与紧凑按钮 h-7 齐高；只换几何 */
-const compactFieldClasses = "rounded-none [--height-control:1.75rem] [--height-field:1.75rem]";
+const compactFieldClasses = /* @__PURE__ */ cn("rounded-none", compactHeightClasses);
 
 const inputPartClasses = {
   field: fieldClassesByState(false),

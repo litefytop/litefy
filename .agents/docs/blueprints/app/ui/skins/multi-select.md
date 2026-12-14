@@ -6,7 +6,6 @@
 
 - [cn](../utils/cn.md) — 使用其 `cn`、`mergeSlots`、`mergeStateSlots`、`SlotState`
 - [field](./field.md) — 使用其 `fieldChromeClasses`、`fieldFloatingLabelClasses`、`fieldClassesByState`
-- [hint](./hint.md) — 使用其 `hintFooterClasses`、`hintKeyClasses`、`hintRowClasses`
 - [listbox](./listbox.md) — 使用其 `listBoxOptionActiveClasses`
 - [multi-select](../components/multi-select.md) — 使用其 `MultiSelect`、`MultiSelectProps`
 
@@ -17,5 +16,5 @@
 3. 面板：`content` 自带完整浮层配方——`rounded-md` + `border-frame` + `accent` + `shadow-elevated` + 圆角补偿 `p-[calc(var(--radius-md)/2)]`（律见 `.agents/docs/schemes.md`「浮层与面板」第 1 条）；列表只留滚动界（`max-h-96 overflow-y-auto outline-none`）——不设自身内边距与圆角，行 hover 由面板内边距兜住不被角裁剪；宽度经 `matchWidth` 锁触发器（y 轴锚定同宽车道），受 `max-w-[min(20rem,calc(100vw_-_1rem))]` 封顶。
 4. 分组头：`px-3 py-snug` 与行同高 + `text-sm leading-5` 与行同节奏 + `control-label`（比交互正文大） + `foreground`。
 5. 选项行：`flex` + `px-3 py-snug` + `font-field`，键盘高亮（`data-[highlighted=true]`）吃 `listBoxOptionActiveClasses`（`accent` 底 + 配对前景 `accent-foreground`；指针移动即写同一高亮索引，不写 `hover:` 半边）；选中（`data-[selected=true]`）加重字重、尾部 Check 图标（`text-primary`）；禁用按 `data-[disabled=true]` 选择独立禁用类串，禁用色与 `cursor-not-allowed`，不挂 hover 类；动作由骨架 JS 守卫阻断。
-6. 键盘提示车道（用户定 2026-12-11）：面板列表下方 footer 提示行——`footer` / `hint` / `hintKey` 三槽：footer 串取 `hintFooterClasses`（skins/hint.md 面板车道：顶部发丝分隔、面板展开期间常驻、触屏与窄屏整条隐藏），提示组走 `hintRowClasses`，键帽走 `hintKeyClasses`；内容为键帽 `↑` `↓` 配 "Move"、`↵` 配 "Toggle"、`esc` 配 "Close"（骨架渲染，缺省英文文案，Command footer 同款惯例，aria-hidden 装饰行）。
+6. 键盘提示车道（用户定 2026-12-11；提示串归消费方，用户定 2026-12-14）：面板列表下方 footer 提示行——`footer` / `hint` / `hintKey` 三槽，三串本文件内联自答（footer 顶部发丝分隔、面板展开期间常驻、触屏与窄屏整条隐藏；行串 `items-center gap-x-2 text-xs text-foreground`；键帽配色 `kbd bg-muted text-muted-foreground`）；内容为键帽 `↑` `↓` 配 "Move"、`↵` 配 "Toggle"、`esc` 配 "Close"（骨架渲染，缺省英文文案，Command footer 同款惯例，aria-hidden 装饰行）。
 7. 专属令牌：无。

@@ -123,6 +123,7 @@ spacing:
 heights:
   control: 2.75rem
   field: 2.75rem
+  compact: 1.75rem
 borders:
   control: 0px
   hair: 1px
@@ -147,7 +148,7 @@ motion:
 1. 常驻底色只有两枚：`muted` 是基底与局部容器，`background` 是阅读画布。页面根容器固定 `muted`；topbar / sidebar / footer 不设背景色、继承根层；main / hero 显式 `background`。dialog / popover 面板统一 `background`，靠遮罩或阴影分层。
 2. `accent` / `accent-foreground` 只作 hover 交互态，不做静态区块背景；骨架屏、聊天气泡、代码片等静态块读 `muted`。`primary` / `primary-foreground` / `primary-hover` 三件按用户定 2026-12-05 三令牌方案作答：`primary` 强色变体走 solid 方案（控件激活面 `bg-primary` + `text-primary-foreground`：主按钮 / Segment / Toggle / Tabs primary 变体 / checked 态 / 日历选中日），并承担品牌文字（toc / tree / listbox 激活行、tabs line 变体、当前页 / 内链 / 勾选标）与行首 marker / 进度开关滑块填充 / 时间线圆点等图标级强指示——阅读面激活（toc / tree / listbox）是 marker + `text-primary`、不铺包裹底（`primary-light` 浅色变体与 fill 方案包裹机制已删除，用户定 2026-12-05）；`primary-hover` 同源深化档；`primary-foreground` 强色块配对前景。焦点描边、ring 与 shadow-checked 等笔画角色读 `primary` 强色档，亮暗档画布可读；`primary` 稀缺使用，不做大面积常驻区块背景。
 3. 轨道与进度槽镂空透出底层 `muted`，靠 `border` 对比线识别；不要求 `background` 与 `muted` 达 3:1。控件静置面与画布同色，靠 `border` 与 focus ring 分离。
-4. `muted` 运行期梯（`data-muted`）23 档（default + 8 近中性族 + 13 品牌命名档，用户定 2026-12-06 muted 无限制）：只重指向 `muted` / `muted-foreground`，不再带 `background`（背景族由 `data-background` 独立承担）——中性族与彩色命名档同构取值：亮档 `muted` 族 200 / 前景族 800，暗档 `muted` 族 900 / 前景族 200；各 muted 块另答该族 `--accent`（亮 300 / 暗 700，交互签名随 muted 走）；default 档并入 `:root` / `.dark` 基答（日 slate 100、夜 slate 600）。`data-background` 是近中性族梯（9 档：default + 8 族，用户定 2026-12-06 从明度档改色板）：亮档 `background` 答所选族 Tailwind 100 档、暗档答 800 档，块序排在 muted 梯之后，`card` / `popover` 自动跟随、`muted` 与 `accent` 不动；default 并入 `:root` / `.dark` 基答（日 slate 50 / 夜 slate 700）；`primary` 品牌梯（`data-brand`）13 色相全部按三令牌方案重答（用户定 2026-12-05）：每档自答 `--primary`（该色相 500 深档，solid 方案）与 `--primary-hover`（同源深化），昼夜异答（夜档 `primary` 取亮档），`default` 档并入 `:root` / `.dark` 基答（独立块撤销）；`-foreground` 由 `:root` / `.dark` 全局作答不随档变。禁用档固定中性灰，不随身份色移动；状态四族与 `-fg` 配对不变。`destructive` 词形保留，不引入 `card` / `popover`；`secondary` 不设（用户定 2026-12-04：非主按钮走 outline 变体）。
+4. 运行期色梯已删除（2026-12-14，`data-brand` / `data-muted` / `data-background` 三组块不再存在于本方案 `index.css`）：`muted` / `background` / `primary` 全部只由 `:root` / `.dark` 基答作答，`-foreground` 全局单源；要别的色板走快照派生或整包换风格。禁用档固定中性灰，不随身份色移动；状态四族与 `-fg` 配对不变。`destructive` 词形保留，不引入 `card` / `popover`；`secondary` 不设（用户定 2026-12-04：非主按钮走 outline 变体）。
 5. 色板数值的唯一权威是文件头 YAML；下表数值来自本方案 `index.css` 的 `:root` / `.dark`，两处已对齐。渐变只由 `--fill-*` 附加通道提供，基础令牌保持纯色。
 
 ## Typography
@@ -178,7 +179,7 @@ motion:
 3. `main` 是 container 不是 block；方案不给页面级裸元素挂全局样式，留白由 markup 自己写数字、按断点给档。
 4. Layout 断点三档：40rem / 48rem / 64rem；长文栏自己的 80rem 分界线归 Toc，不占三档。容器查询断点按用途归族：紧凑布局族 28rem（Pagination）。新用途先归族，不发明新值。
 5. 尺寸与布局：优先 max-width 自适应，内容列 `margin-inline: auto`（正文 `max-w-[40em]` 行宽车道、页面框 `max-w-320` 80rem）；宽度与高度走 `--spacing` 数字乘道、随案缩放，`--container-*` 只任 `@container` 断点不作宽度 utility，不设跨案恒定盒、不写 rem 定值（唯一 em 例外是正文行宽），同一元素只挂一枚宽度 utility；定档件取 16n 单位、浮层宽度对视口负责，六条车道与选道顺序见 delivery `references/skin-rules.md` 第 16 条；浮层自带默认尺寸且不随内容跳动；自由尺寸走内联覆盖。
-6. 命中区：`--height-field`（输入类带框壳）与 `--height-control`（其余一切可交互盒）同值 2.75rem（44px），语义分开为的是两类密度能各自调整。三条车道（整盒 `min-height` 到 44 / 伪元素外扩 / 行内文字豁免）、外扩互压 12px 判据、连体组内层让位、输入壳热区细则见 ui-rules 技能 `operable.md` 8–12、23–25 条；禁止为组件开 `data-size` 尺寸阶梯。
+6. 命中区：`--height-field`（输入类带框壳）与 `--height-control`（其余一切可交互盒）同值 2.75rem（44px），语义分开为的是两类密度能各自调整；紧凑档 `--height-compact` 1.75rem（28px），由组件 `size="compact"` 就地重答进两枚高度令牌、不新增档位通道。三条车道（整盒 `min-height` 到 44 / 伪元素外扩 / 行内文字豁免）、外扩互压 12px 判据、连体组内层让位、输入壳热区细则见 ui-rules 技能 `operable.md` 8–12、23–25 条；禁止为组件开 `data-size` 尺寸阶梯。
 
 ## Elevation & Depth
 

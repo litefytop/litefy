@@ -23,5 +23,5 @@
 7. 空态：`foreground` 小字，`px-3 py-2`。
 8. 组合导出：`listBoxClasses` / `listBoxPartClasses` / `listBoxViewportClasses` / `listBoxFrameClasses` 供 Cascader、Combobox、Command 等宿主装配（`listBoxClasses.item` 已是面板行串）；`listBoxPanelRowClasses` 供只改布局的宿主直接叠用；`listBoxOptionActiveClasses` 只给自绘列表行、不吃 ListBox 骨架的宿主（Select、MultiSelect、FilterCombobox）取用——它仍与 `listBoxPanelRowClasses` 同源，不得另写第二套高亮。
 9. 专属令牌：无。
-10. 键盘提示车道：无（用户定 2026-12-11）——独立列表在文档流中不设提示（跟随聚焦项的动态锚点脆弱且跳动；提示车道只存在于浮动面板与字段壳内，见 skins/hint.md）。
+10. 键盘提示车道：无（用户定 2026-12-11）——独立列表在文档流中不设提示（跟随聚焦项的动态锚点脆弱且跳动；提示车道只存在于浮动面板与字段壳内，显形律见 schemes/kbd.md 第 4 条）。
 （neo 阴影）独立框半挂 shadow-frame——宿主内嵌的视口半不带框不受影响，minimal 无此工具类不渲染。

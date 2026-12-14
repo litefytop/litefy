@@ -13,7 +13,7 @@ description: 为 Litefy 新增一套 UI 风格方案（schemes）。用户要新
 1. 不在 `design.md` 之外写字面值：文件头 YAML 块是数值唯一权威，`index.css` 的 `@theme` 逐档对齐，不一致以 YAML 为准并报告冲突。
 2. 共享角色一条不许缺席：`shadow-frame` / `shadow-block` / `shadow-surface` / `shadow-elevated` / `focus-ring` 系 / `--stroke-cap` / `--stroke-join` / 控件标签声 / `--animate-pulse`——缺答的角色在共享皮肤串里是静默缺失，编译不报错、观感直接丢。
 3. 不造平行件：核心已有的能力（先例 `animate-pulse`），新方案只在 `@theme` 重答值，不新造自定义 utility 复制核心。
-4. 不设 `[data-brand]` / `[data-muted]` / `[data-background]` 色梯块：站点已改为整包换风格 + 自定义槽快照派生（`.agents/docs/blueprints/app/lib/style-derive.md`），档位属性不再被写入；四套既有方案的梯块只为兼容旧消费方保留。
+4. 不设运行期色梯：`data-brand` / `data-muted` / `data-background` 三组块已删除（2026-12-14），站点已改为整包换风格 + 自定义槽快照派生（`.agents/docs/blueprints/app/lib/style-derive.md`），档位通道不再存在；改色只走快照派生或整包换风格。
 5. 排版作用域不用 `:where` 链：用 `@scope (.typography) to (.not-typography)`，内部只写元素名选择器（@scope 不加权，层契约与岛语义见参照 `index.css`）。
 
 ## 步骤

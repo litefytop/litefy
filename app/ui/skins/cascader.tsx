@@ -4,7 +4,14 @@ import { cn, mergeSlots } from "../utils/cn";
 import { fieldChromeClasses, fieldClassesByState, fieldFloatingLabelClasses } from "./field";
 import { listBoxClasses, listBoxViewportClasses } from "./listbox";
 import { popoverClasses } from "./popover";
-import { hintFooterClasses, hintKeyClasses, hintRowClasses } from "./hint";
+
+/* 键帽配色与提示行本皮肤自答（提示串归消费方，用户定 2026-12-14） */
+const hintFooterClasses = /* @__PURE__ */ cn(
+  "flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-1",
+  "pointer-coarse:hidden max-sm:hidden",
+);
+const hintRowClasses = "flex items-center gap-x-2 text-xs text-foreground";
+const hintKeyClasses = "kbd bg-muted text-muted-foreground";
 
 /* 字段框只由 Field 着装（用户定 2026-12-12「用了 field 的只能由 field 掌握聚焦样式」）：
    聚焦环走字段的键盘车道（与 Select 同律，鼠标点开不出环），展开态描边转 primary；

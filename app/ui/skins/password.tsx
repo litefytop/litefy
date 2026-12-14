@@ -2,7 +2,6 @@ import { Password as PasswordHeadless } from "../components/password";
 import type { PasswordProps } from "../components/password";
 import { cn, mergeSlots } from "../utils/cn";
 import { fieldChromeClasses, fieldFloatingLabelClasses } from "./field";
-import { hintFloatClasses, hintKeyClasses } from "./hint";
 import {
   fieldClassesByState,
   fieldInputClasses,
@@ -11,8 +10,16 @@ import {
 
 export type { PasswordProps } from "@/ui";
 
-const inputClasses = fieldInputClasses + " appearance-none peer";
-const inputDisabledClasses = fieldInputDisabledClasses + " appearance-none peer";
+/* 键帽配色与 tooltip 浮泡串本皮肤自答（提示串归消费方，用户定 2026-12-14） */
+const hintKeyClasses = "kbd bg-muted text-muted-foreground";
+const hintTooltipClasses = /* @__PURE__ */ cn(
+  "pointer-events-none m-0 border-0 bg-transparent p-0",
+  "items-center gap-x-2 text-xs text-foreground",
+  "hidden pointer-fine:min-sm:[&:popover-open]:flex",
+);
+
+const inputClasses = fieldInputClasses + " appearance-none";
+const inputDisabledClasses = fieldInputDisabledClasses + " appearance-none";
 
 const toggleLayoutClasses =
   "inline-flex min-h-[var(--height-field)] min-w-[var(--height-field)] -my-px shrink-0 items-center justify-center rounded-sm px-3";
@@ -32,7 +39,7 @@ export const passwordPartClasses = {
   root: inputClasses,
   toggle: toggleClasses,
   toggleIcon: toggleIconClasses,
-  hint: hintFloatClasses,
+  hint: hintTooltipClasses,
   hintKey: hintKeyClasses,
 };
 

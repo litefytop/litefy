@@ -34,5 +34,5 @@
 - 首屏防闪：`Layout` 的 `<head>` 内联一段精简脚本（`packages/theme-tint/src/boot.ts` 的 `CUSTOM_STYLE_BOOT_SCRIPT`），在任何绘制前读 `custom-style`（v1 老快照同法迁移）、判车道（`/neo` / `/neon` / `/flat` 前缀跳过）、按同一律生成整段 CSS（夜档基色与夜档阴影色缺省内联答默认夜档值）并建出同一枚 `<style>`。脚本与 `layerCss` 的同源由单测保证：同一快照下脚本写出的整段文本必须逐字符等于 `layerCss(snapshot)`。`--track` / `--track-inset` 不在脚本与引擎输出里，由 base.css 的共享定义在首屏样式中即时生效；`--chart` 在脚本变量表里按档输出（读快照 `chart` 槽，缺省答出厂锚），与 `derive()` 同律。
 - 读快照的组件（面板里的自定义象限色块）用 `useSyncExternalStore(subscribeSnapshot, getSnapshotCached, () => null)`：服务端没有存储 → 先渲染出厂字面量，水合后立刻换成快照色，避免首帧属性与服务端不一致；`getSnapshotCached` 只在存储字符串变化时重建对象，`writeSnapshot` 会派发 `custom-style-change` 事件给同标签页的订阅者，跨标签页走 `storage`。
 - 旧键 `brand-storage` / `muted-storage` / `background-storage` / `radius-storage` 不再读写，也不主动清理（无读取即失效）。
-- 三条预设车道的 `data-brand` / `data-muted` / `data-background` 档位块原样留在 `app/ui/schemes/*/index.css`，站点 UI 不再写这些属性；无 attr 即车道身份档。
+- 预设车道的运行期色梯已全部删除（`data-brand` / `data-muted` / `data-background`，2026-12-14）：站点不写这些属性，运行期换色只有快照派生一条路；品牌与背景一律由 `:root` / `.dark` 作答。
 - 发布形态：引擎与 hook 的 npm 出口在 `packages/theme-tint`（`litefy-theme-tint`），站点经 workspace 依赖引用同一份源码；`app/lib/style-derive.ts` 只做站点侧再导出（快照读写、出厂快照、`derive` / `layerCss` / `apply` / `clear`、订阅门面），不复制派生逻辑。
