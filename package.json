@@ -20,8 +20,7 @@
     "cli:release": "node scripts/release.mjs",
     "cli:publish": "pnpm audit:check && pnpm --filter=litefy publish",
     "preview": "vite preview",
-    "preview:static": "node scripts/preview-static.mjs",
-    "deploy:pages": "node scripts/deploy-pages.mjs"
+    "preview:static": "node scripts/preview-static.mjs"
   },
   "dependencies": {
     "@orama/orama": "^3.1.18",
