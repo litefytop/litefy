@@ -15,7 +15,7 @@ description: 任何代码或文档改动的统一交付入口：判定落位并�
    5. `app/ui/schemes` 新增一套风格 → `new-scheme` 技能
 3. 门禁：源码 `pnpm types:check` 零警告（内含 tsc 与 check-blueprint-sync / check-doc-format / check-icon-adapters / check-ui-css / check-color-pairs / check-lane-routes / check-native-interactive 七道脚本门禁）+ lint 零警告；双语 `node scripts/check-i18n-sync.mjs`；交付不跑 build（翻译攒批会拦 build）。报错当场清零，不许带违规交付。
 4. 顺序：源码改动 → 源码门禁 → demo → 文档正本 → 格式门禁 → 双语门禁。改了上游就逐环检查下游，不许只改一环；源码门禁通过后必须走 `ui-docs`，禁止跳过、禁止绕开手写。
-5. 攒批与不回退纪律：正本在根 `AGENTS.md`「文档与日志」节（改中文移出白名单、英文发版前一次性补齐；发现违规只停手报告，禁止回退已写好的文档）。
+5. 攒批与不回退纪律：正本在根 `AGENTS.md`「文档与日志」节（改中文移出白名单、英文发版前一次性补齐；发现违规只停手报告，禁止回退已写好的文档）。build 是发布闸门：攒批未清零时 build 必报错，推送后 Cloudflare 部署被打断、半成品不上线；真正发布先清零攒批、`pnpm build` 通过再推。
 
 # 全局规则（跨域共用，按触发读，不凭记忆）
 

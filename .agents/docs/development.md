@@ -41,7 +41,7 @@ Node.js 20+、pnpm。包管理只用 pnpm（`pnpm-lock.yaml` 是唯一锁文件�
 ## 日常交付
 
 1. 蓝图先行：改动前查 `.agents/docs/blueprints/`，按源文件路径找镜像蓝图（`AGENTS.md`「工作流」节）。
-2. 改中文正本 `*.zh.mdx`，把 slug 移出 `content/docs/sync.json` 白名单；不跑 build，以 dev 自测为准。
+2. 改中文正本 `*.zh.mdx`，把 slug 移出 `content/docs/sync.json` 白名单；不跑 build，以 dev 自测为准。攒批欠账即发布欠账：欠账没清零前 build 必报错。
 3. 交付前跑 `pnpm types:check` 与 `pnpm lint`，双语文档另跑 `node scripts/check-i18n-sync.mjs`。
 4. 消费方可见变更由 changelog 技能写进 `changelog/ui.md` 对应小节。
 
@@ -49,3 +49,4 @@ Node.js 20+、pnpm。包管理只用 pnpm（`pnpm-lock.yaml` 是唯一锁文件�
 
 - CLI 发版：`pnpm cli:release <x.y.z>`（内部走 `scripts/release.mjs`），发布走 `pnpm cli:publish`（自动先跑 `audit:check`）。
 - 组件更新只插 changelog 小节后 push，npm 包不动（口径见 `AGENTS.md`「文档与日志」节）。
+- 站点发布 = 推 GitHub：Cloudflare 自动部署接 build，build 是发布闸门——攒批未清零（英文翻译欠账等）时 `check-i18n-sync` 报错拦下部署，半成品不上线；真正发布先清零所有攒批、`pnpm build` 通过再推。

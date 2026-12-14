@@ -14,6 +14,7 @@ Litefy 是源码本地化的 React 组件库（shadcn 模型：组件按文件�
   `pnpm audit:check`：发布前安全审计
   `pnpm cli:build`、`pnpm cli:release <x.y.z>`、`pnpm cli:publish`
   日常交付不跑 build：翻译攒批会被 `check i18n sync` 拦住，以 dev 自测为准
+  发布闸门是 build：推 GitHub 即触发 Cloudflare 自动部署，攒批未清零时 build 报错会打断部署、半成品不上线；真正发布先把所有攒批清零，`pnpm build` 通过后再推
 
 # 测试
 

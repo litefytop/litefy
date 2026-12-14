@@ -4,6 +4,8 @@
 
 ## 2026-12-14
 
+- 部署链路换主源（用户定 2026-12-14）：GitHub 直推 + Cloudflare 自动部署接管——删除 `scripts/deploy-pages.mjs` 的 deploy hook 触发链路与 `deploy:pages` 脚本、`.github/workflows/main.yaml` 的每日 Gitee 同步（直推后同步会把 GitHub 重置回 Gitee 旧状态），本地移除 Gitee remote、远程改走 SSH 443。发布闸门落在 build：攒批未清零（如英文翻译欠账）时门禁报错拦下部署、半成品不上线，真正发布先清零攒批、`pnpm build` 通过再推；闸门说明同步进根 `AGENTS.md`「命令」节、`delivery` 技能与 `docs-writing` 验收细则。
+
 - 模板库换血设置类篇目（用户定 2026-12-14 取消「弹窗不设页面模板」）：删除「风格与外观面板」（appearance-panel），新增「弹窗设置」（settings-dialog）——参考桌面应用设置弹窗的静态打开态，压暗遮罩叠在占位应用页上，面板内 Tabs `orientation="vertical"` 作左侧分节栏、右侧分组偏好行混排分段 / 下拉 / 开关，接 useTheme / useMotionPreference 真实读写；demo 只引 react / `@/ui*` / `@/components/icons`，恢复进 CLI 注册表。篇目登记进 `app/lib/templates.ts`，篇目行同步 `ui-docs/references/demo-templates.md`，CLI 技能 `usage.md` 弹窗位次条款与 `references/templates.md` 条目同步改写。
 - 模板库新增「应用壳」（app-shell，layout 类）：常驻侧栏壳——`Sidebar` 皮肤作侧栏容器，品牌块 + `Tree` 纵向导航 + 尾部用户信息块（`Avatar` + 名称邮箱 + `DropdownMenu` 下拉，`data-variant="text"` 全宽触发），右接内容面板；窄屏侧栏整体收起，顶栏头像以 pure-icon 触发同款菜单。篇目登记进 `app/lib/templates.ts`，篇目行同步 `ui-docs/references/demo-templates.md`。
 - 风格弹层的编辑入口移到行尾动作位（用户定 2026-12-14）：原先压在风格列表下方的整宽按钮会被读成风格区的通用操作、暗示预设也能编辑，现就近挂回「自定义」可编辑行的 trailing edge，仅可编辑行带图标；行是 `role="option"` 的可点项，入口挡住 click 与 Enter/Space 的冒泡，方向键导航不挡。
