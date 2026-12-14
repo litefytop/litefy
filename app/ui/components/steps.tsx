@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { Check } from "./icon-check";
+import { CheckIcon } from "./icon-check";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 export type StepsOrientation = "horizontal" | "vertical";
 export type StepsClassNames = {
@@ -50,7 +50,7 @@ export function StepsItem({ index, state, title, description, children, clickabl
     const markerClassName = resolveSlotClassName(classNames?.marker, { disabled });
     const titleClassName = resolveSlotClassName(classNames?.title, { disabled });
     const marker = (<button type="button" disabled={disabled} onClick={() => { if (!disabled) onSelect?.(index); }} data-state={state} data-clickable={clickable || undefined} data-disabled={disabled || undefined} className={markerClassName} style={styles?.marker}>
-      {state === "completed" ? <Check aria-hidden/> : index + 1}
+      {state === "completed" ? <CheckIcon aria-hidden/> : index + 1}
     </button>);
     const titleNode = clickable ? (<button type="button" onClick={() => onSelect?.(index)} data-state={state} data-clickable data-disabled={disabled || undefined} className={titleClassName} style={styles?.title}>
         {title}

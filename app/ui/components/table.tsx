@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { Minus } from "./icon-minus";
+import { MinusIcon } from "./icon-minus";
 import { Checkbox, type CheckboxClassNames } from "./checkbox";
 import { useVirtualScroll } from "../utils/use-virtual-scroll";
 
@@ -178,7 +178,7 @@ export function ValueRow({ text, checked, onToggle, rowClass, checkboxClassNames
 }) {
     /* 整行是 Checkbox 的原生 label：值文案入 children，点文案即切换，无需先点指示器；
        选中态由复选框指示器承担，不再叠尾部勾 */
-    return (<Checkbox classNames={checkboxClassNames} className={rowClass} checked={checked === true} indicator={checked === "indeterminate" ? <Minus /> : undefined} onCheckedChange={onToggle}>
+    return (<Checkbox classNames={checkboxClassNames} className={rowClass} checked={checked === true} indicator={checked === "indeterminate" ? <MinusIcon /> : undefined} onCheckedChange={onToggle}>
       <span className="min-w-0 flex-1 truncate">{text}</span>
     </Checkbox>);
 }

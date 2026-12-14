@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { X } from "./icon-x";
+import { XIcon } from "./icon-x";
 import { ButtonRoot } from "./button";
 import { ListBox, useListBoxNavigation } from "./listbox";
 import { useRemotePagination } from "../utils/use-remote-pagination";
@@ -244,7 +244,7 @@ export function MultiCombobox({
                   className={classNames?.removeButton}
                   onClick={() => remove(item)}
                 >
-                  <X aria-hidden />
+                  <XIcon aria-hidden />
                 </ButtonRoot>
               </li>))}
           </ul>

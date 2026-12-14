@@ -1,24 +1,26 @@
 import { createFilledIcon, createIcon } from "../ui/components/icon-base";
 
+/* 站点字形面：ui 字形以 <Name>Icon 导出，此处转成站点沿用的短名再导出，
+   站点业务只认这份名字表，不直接引用 ui 字形名。 */
 export {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpDown,
-  Calendar,
-  Check,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  ChevronUp,
-  ChevronsLeft,
-  ChevronsRight,
-  CircleCheck,
-  Loader2,
-  Minus,
-  Plus,
-  Search,
-  TriangleAlert,
-  X,
+  ArrowLeftIcon as ArrowLeft,
+  ArrowRightIcon as ArrowRight,
+  ArrowUpDownIcon as ArrowUpDown,
+  CalendarIcon as Calendar,
+  CheckIcon as Check,
+  ChevronDownIcon as ChevronDown,
+  ChevronLeftIcon as ChevronLeft,
+  ChevronRightIcon as ChevronRight,
+  ChevronUpIcon as ChevronUp,
+  ChevronsLeftIcon as ChevronsLeft,
+  ChevronsRightIcon as ChevronsRight,
+  CircleCheckIcon as CircleCheck,
+  Loader2Icon as Loader2,
+  MinusIcon as Minus,
+  PlusIcon as Plus,
+  SearchIcon as Search,
+  TriangleAlertIcon as TriangleAlert,
+  XIcon as X,
 } from "../ui/components/icons";
 
 export const Settings = createIcon("Settings", [ [ "path", {  d: "M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915", key: "1i5ecw"  } ], ["circle", {  cx: "12", cy: "12", r: "3", key: "1v7zrd"  }] ]);

@@ -3,7 +3,7 @@ import type { NumberStepperProps } from "../components/number-stepper";
 import { cn, mergeStateSlots } from "../utils/cn";
 import { fieldClassesByState } from "./field";
 
-export type { NumberStepperProps } from "@/ui";
+export type { NumberStepperProps } from "../components/number-stepper";
 
 const valueFaceClasses = "text-sm leading-5 font-field outline-none";
 

@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { ChevronDown } from "./icon-chevron-down";
+import { ChevronDownIcon } from "./icon-chevron-down";
 import { PopoverContent, usePopoverTrigger } from "./popover";
 import { useScrollSpy } from "../utils/use-scroll-spy";
 export interface TocItem {
@@ -148,7 +148,7 @@ export function Toc({ items, title, className, classNames, styles, ...props }: T
           <circle className={classNames?.ringProgress} cx="12" cy="12" r={RING_RADIUS} strokeDasharray={RING_CIRCUMFERENCE} strokeDashoffset={RING_CIRCUMFERENCE * (1 - progress)}/>
         </svg>
         <span className={classNames?.current}>{current?.label ?? title}</span>
-        <ChevronDown aria-hidden className={classNames?.chevron} data-open={panelOpen || undefined}/>
+        <ChevronDownIcon aria-hidden className={classNames?.chevron} data-open={panelOpen || undefined}/>
       </button>
       <PopoverContent {...contentProps} id={panelId} open={panelOpen} onOpenChange={setPanelOpen} anchorName={anchorName} placement={{ side: "bottom", align: "end", gap: 8 }} className={classNames?.panel} style={styles?.panel}>
         <ul className={classNames?.list} style={styles?.list}>

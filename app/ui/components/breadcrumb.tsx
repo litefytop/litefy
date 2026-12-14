@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { ChevronRight } from "./icon-chevron-right";
+import { ChevronRightIcon } from "./icon-chevron-right";
 export interface BreadcrumbRootProps extends Omit<React.ComponentProps<"nav">, "className"> {
     className?: string;
 }
@@ -39,7 +39,7 @@ export interface BreadcrumbSeparatorProps extends Omit<React.ComponentProps<"li"
 }
 export function BreadcrumbSeparator({ className, classNames, children, ...props }: BreadcrumbSeparatorProps) {
     return (<li aria-hidden role="presentation" {...props} className={className}>
-      {children ?? <ChevronRight aria-hidden className={classNames?.icon}/>}
+      {children ?? <ChevronRightIcon aria-hidden className={classNames?.icon}/>}
     </li>);
 }
 export interface BreadcrumbDataItem {

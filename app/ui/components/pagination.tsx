@@ -1,10 +1,10 @@
 "use client";
 import * as React from "react";
-import { ChevronLeft } from "./icon-chevron-left";
-import { ChevronRight } from "./icon-chevron-right";
-import { ChevronsLeft } from "./icon-chevrons-left";
-import { ChevronsRight } from "./icon-chevrons-right";
-import { MoreHorizontal } from "./icon-more-horizontal";
+import { ChevronLeftIcon } from "./icon-chevron-left";
+import { ChevronRightIcon } from "./icon-chevron-right";
+import { ChevronsLeftIcon } from "./icon-chevrons-left";
+import { ChevronsRightIcon } from "./icon-chevrons-right";
+import { MoreHorizontalIcon } from "./icon-more-horizontal";
 import { Button, ButtonRoot } from "./button";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 export interface PaginationRootProps extends Omit<React.ComponentProps<"nav">, "className"> {
@@ -32,22 +32,22 @@ function PaginationNavButton({ label, children, className, ...props }: Paginatio
 }
 export function PaginationFirst(props: PaginationFirstProps) {
     return (<PaginationNavButton label="First page" {...props}>
-      <ChevronsLeft />
+      <ChevronsLeftIcon />
     </PaginationNavButton>);
 }
 export function PaginationPrev(props: PaginationPrevProps) {
     return (<PaginationNavButton label="Previous page" {...props}>
-      <ChevronLeft />
+      <ChevronLeftIcon />
     </PaginationNavButton>);
 }
 export function PaginationNext(props: PaginationNextProps) {
     return (<PaginationNavButton label="Next page" {...props}>
-      <ChevronRight />
+      <ChevronRightIcon />
     </PaginationNavButton>);
 }
 export function PaginationLast(props: PaginationLastProps) {
     return (<PaginationNavButton label="Last page" {...props}>
-      <ChevronsRight />
+      <ChevronsRightIcon />
     </PaginationNavButton>);
 }
 export interface PaginationEllipsisProps extends Omit<React.ComponentProps<"span">, "className" | "children"> {
@@ -55,7 +55,7 @@ export interface PaginationEllipsisProps extends Omit<React.ComponentProps<"span
 }
 export function PaginationEllipsis(props: PaginationEllipsisProps) {
     return (<span {...props}>
-      <MoreHorizontal aria-hidden/>
+      <MoreHorizontalIcon aria-hidden/>
     </span>);
 }
 export interface PaginationSummaryProps extends Omit<React.ComponentProps<"span">, "className"> {

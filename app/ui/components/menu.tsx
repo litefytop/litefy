@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { ChevronRight } from "./icon-chevron-right";
+import { ChevronRightIcon } from "./icon-chevron-right";
 import { showFloatingPanel, useFloatingPosition, useMergedPanelRef } from "../utils/floating-position";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 type HTMLAttrs<T> = Omit<T, "className"> & {
@@ -198,7 +198,7 @@ function MenuList({ ref, items, uid, autoFocus, className, style, itemClassName,
             }} onMouseLeave={onItemMouseLeave}>
         <button type="button" role="menuitem" disabled={mi.disabled} aria-haspopup={hasSub ? "menu" : undefined} data-has-sub={hasSub || undefined} data-active={activeEntry === entryId || undefined} className={[buttonClassName, itemOverrideClassName, mi.className].filter(Boolean).join(" ")} onClick={hasSub ? () => onArrowRight?.(entryId, mi) : handleClick}>
           {mi.label}
-          {hasSub && <ChevronRight aria-hidden className={classNames?.chevron}/>}
+          {hasSub && <ChevronRightIcon aria-hidden className={classNames?.chevron}/>}
         </button>
       </MenuItem>);
     };

@@ -1,5 +1,5 @@
 "use client";
-import { ChevronRight } from "./icon-chevron-right";
+import { ChevronRightIcon } from "./icon-chevron-right";
 import * as React from "react";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 
@@ -225,7 +225,7 @@ export function Tree({ items, value, onValueChange, navigate, openKeys, defaultO
             {iconNode ? <span className={classNames?.icon} aria-hidden>{iconNode}</span> : null}
             <span className={classNames?.labelText}>{node.label}</span>
             {node.badge}
-            <ChevronRight className={classNames?.icon} data-open={open} aria-hidden/>
+            <ChevronRightIcon className={classNames?.icon} data-open={open} aria-hidden/>
           </TreeTrigger>
           <section data-open={open} className={classNames?.branch} style={{
                     ...depthStyle(depth),

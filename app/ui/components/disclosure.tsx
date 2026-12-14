@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { ChevronDown } from "./icon-chevron-down";
+import { ChevronDownIcon } from "./icon-chevron-down";
 import { CollapseRoot } from "./collapse";
 import type { CollapseRootProps } from "./collapse";
 
@@ -105,7 +105,7 @@ export function Disclosure({
                 {labelNode}
                 {iconNode !== null && (
                     <span aria-hidden className={classNames?.icon} style={styles?.icon}>
-                        {iconNode ?? <ChevronDown />}
+                        {iconNode ?? <ChevronDownIcon />}
                     </span>
                 )}
             </summary>

@@ -1,6 +1,6 @@
 import * as React from "react";
-import { Check } from "./icon-check";
-import { Minus } from "./icon-minus";
+import { CheckIcon } from "./icon-check";
+import { MinusIcon } from "./icon-minus";
 import { FormContext } from "./form-context";
 export interface CheckboxRootProps extends Omit<React.ComponentProps<"input">, "type" | "className" | "value"> {
     className?: string;
@@ -76,7 +76,7 @@ export const Checkbox = ({ className, style, children, checked, defaultChecked, 
     return (<CheckboxLabel className={[classNames?.label, className].filter(Boolean).join(" ")} style={style}>
       <CheckboxIndicator data-selected={checked$ || indeterminate || undefined} className={classNames?.indicator} style={styles?.indicator}>
         <CheckboxRoot {...props} indeterminate={indeterminate} disabled={disabled} checked={checked$} onChange={handleChange} className={classNames?.input}/>
-        {indicator ?? (indeterminate ? <Minus className={classNames?.icon}/> : checked$ ? <Check className={classNames?.icon}/> : null)}
+        {indicator ?? (indeterminate ? <MinusIcon className={classNames?.icon}/> : checked$ ? <CheckIcon className={classNames?.icon}/> : null)}
       </CheckboxIndicator>
       {lineThrough ? <span data-line="" className={classNames?.text}>{children}</span> : children}
     </CheckboxLabel>);

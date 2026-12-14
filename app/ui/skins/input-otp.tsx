@@ -2,7 +2,7 @@ import { InputOtp as InputOtpHeadless } from "../components/input-otp";
 import type { InputOtpProps } from "../components/input-otp";
 import { cn, mergeSlots } from "../utils/cn";
 
-export type { InputOtpProps } from "@/ui";
+export type { InputOtpProps } from "../components/input-otp";
 
 
 const groupClasses = "flex w-full min-w-0 max-w-[20rem] items-center justify-center gap-x-2";

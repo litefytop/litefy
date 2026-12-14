@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
-import { ArrowLeft } from "./icon-arrow-left";
-import { ArrowRight } from "./icon-arrow-right";
+import { ArrowLeftIcon } from "./icon-arrow-left";
+import { ArrowRightIcon } from "./icon-arrow-right";
 import { Button } from "./button";
 import { Checkbox, type CheckboxClassNames } from "./checkbox";
 import { resolveSlotClassName, type SlotClassName, type SlotState } from "../utils/cn";
@@ -110,8 +110,8 @@ export function Transfer({ size = "2xl", dataSource, value: controlledValue, def
     };
     const moveRightDisabled = sourceChecked.size === 0;
     const moveLeftDisabled = targetChecked.size === 0;
-    const moveRightButton = <Button type="button" data-variant="text" aria-label={moveRightLabel} disabled={moveRightDisabled} onClick={moveRight} className={resolveSlotClassName(classNames?.move, { disabled: moveRightDisabled })} icon={<ArrowRight aria-hidden/>}>{showMoveLabels ? moveRightLabel : null}</Button>;
-    const moveLeftButton = <Button type="button" data-variant="text" aria-label={moveLeftLabel} disabled={moveLeftDisabled} onClick={moveLeft} className={resolveSlotClassName(classNames?.move, { disabled: moveLeftDisabled })} icon={<ArrowLeft aria-hidden/>}>{showMoveLabels ? moveLeftLabel : null}</Button>;
+    const moveRightButton = <Button type="button" data-variant="text" aria-label={moveRightLabel} disabled={moveRightDisabled} onClick={moveRight} className={resolveSlotClassName(classNames?.move, { disabled: moveRightDisabled })} icon={<ArrowRightIcon aria-hidden/>}>{showMoveLabels ? moveRightLabel : null}</Button>;
+    const moveLeftButton = <Button type="button" data-variant="text" aria-label={moveLeftLabel} disabled={moveLeftDisabled} onClick={moveLeft} className={resolveSlotClassName(classNames?.move, { disabled: moveLeftDisabled })} icon={<ArrowLeftIcon aria-hidden/>}>{showMoveLabels ? moveLeftLabel : null}</Button>;
     return (<div {...props} data-size={size} className={className}>
       {renderPanel(sourceItems, sourceChecked, setSourceChecked, titles?.[0], moveRightButton)}
       {renderPanel(targetItems, targetChecked, setTargetChecked, titles?.[1], moveLeftButton)}

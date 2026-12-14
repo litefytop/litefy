@@ -1,11 +1,11 @@
 "use client";
 import * as React from "react";
 import { createRoot } from "react-dom/client";
-import { CircleCheck } from "./icon-circle-check";
-import { CircleHelp } from "./icon-circle-help";
-import { CircleX } from "./icon-circle-x";
-import { TriangleAlert } from "./icon-triangle-alert";
-import { X } from "./icon-x";
+import { CircleCheckIcon } from "./icon-circle-check";
+import { CircleHelpIcon } from "./icon-circle-help";
+import { CircleXIcon } from "./icon-circle-x";
+import { TriangleAlertIcon } from "./icon-triangle-alert";
+import { XIcon } from "./icon-x";
 import { trapTabKey } from "../utils/trap-tab-key";
 export type DialogRootProps = Omit<React.ComponentProps<"dialog">, "className"> & {
     className?: string;
@@ -89,7 +89,7 @@ export function Dialog({ className, style, classNames, styles, title, children, 
         if (!close)
             return null;
         return (<DialogClose data-inline="true" className={classNames?.close} style={styles?.close} aria-label={closeLabel} onClick={() => onOpenChange?.(false)}>
-        {close === "icon" ? <X data-close-icon className={classNames?.closeIcon}/> : <kbd data-close-key className={classNames?.closeKey}>ESC</kbd>}
+        {close === "icon" ? <XIcon data-close-icon className={classNames?.closeIcon}/> : <kbd data-close-key className={classNames?.closeKey}>ESC</kbd>}
       </DialogClose>);
     };
     const showHeader = (title !== undefined && title !== null) || (close !== undefined && close !== null);
@@ -118,10 +118,10 @@ export type DialogCommandOptions = {
     props?: Omit<DialogProps, "open">;
 };
 const commandIcons: Record<DialogCommandType, React.ReactNode> = {
-    success: <CircleCheck data-status="success"/>,
-    error: <CircleX data-status="error"/>,
-    warning: <TriangleAlert data-status="warning"/>,
-    info: <CircleHelp data-status="info"/>,
+    success: <CircleCheckIcon data-status="success"/>,
+    error: <CircleXIcon data-status="error"/>,
+    warning: <TriangleAlertIcon data-status="warning"/>,
+    info: <CircleHelpIcon data-status="info"/>,
 };
 function renderCommandDialog(options: DialogCommandOptions) {
     let container: HTMLDivElement | null = document.createElement("div");

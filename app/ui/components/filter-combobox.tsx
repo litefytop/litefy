@@ -1,9 +1,9 @@
 "use client";
 import * as React from "react";
-import { Check } from "./icon-check";
-import { RotateCcw } from "./icon-rotate-ccw";
-import { Search } from "./icon-search";
-import { X } from "./icon-x";
+import { CheckIcon } from "./icon-check";
+import { RotateCcwIcon } from "./icon-rotate-ccw";
+import { SearchIcon } from "./icon-search";
+import { XIcon } from "./icon-x";
 import { Button } from "./button";
 import { Dialog } from "./dialog";
 import { type FilterRule, toFilterParams } from "../utils/filter-query";
@@ -588,7 +588,7 @@ export function FilterCombobox({
                 style={styles?.trigger}
                 onClick={() => { if (!disabled) setPanelOpen(true); }}
             >
-                <Search aria-hidden="true" />
+                <SearchIcon aria-hidden="true" />
                 <span className={classNames?.triggerLabel} style={styles?.triggerLabel}>{triggerLabel}</span>
             </button>
             <Dialog
@@ -619,7 +619,7 @@ export function FilterCombobox({
                     }}
                 >
                     <span className={classNames?.prefix} style={styles?.prefix} data-slot="prefix">
-                        <Search aria-hidden="true" />
+                        <SearchIcon aria-hidden="true" />
                     </span>
                     {showDraft ? (
                         <span className={classNames?.draft} style={styles?.draft} data-slot="draft" aria-hidden="true">
@@ -651,7 +651,7 @@ export function FilterCombobox({
                         onFocus={() => setListOpen(true)}
                         onKeyDown={handleKeyDown}
                     />
-                    {showCheck ? (                        <Button type="button" data-variant="text" disabled={disabled} data-field-trailing="" className={classNames?.submit} style={styles?.submit} aria-label={resolvedTexts.submitText} icon={<Check />} onMouseDown={(event) => event.preventDefault()} onClick={commitValue}/>
+                    {showCheck ? (                        <Button type="button" data-variant="text" disabled={disabled} data-field-trailing="" className={classNames?.submit} style={styles?.submit} aria-label={resolvedTexts.submitText} icon={<CheckIcon />} onMouseDown={(event) => event.preventDefault()} onClick={commitValue}/>
                     ) : null}
                     {showDraft ? (
                         <Button
@@ -662,13 +662,13 @@ export function FilterCombobox({
                             className={classNames?.cancel}
                             style={styles?.cancel}
                             aria-label={resolvedTexts.cancelDraftText}
-                            icon={<X />}
+                            icon={<XIcon />}
                             onMouseDown={(event) => event.preventDefault()}
                             onClick={resetStage}
                         />
                     ) : null}
                     {rules.length > 0 ? (
-                        <Button type="button" data-variant="text" disabled={disabled} className={classNames?.clear} style={styles?.clear} aria-label={resolvedTexts.clearText} icon={<RotateCcw />} onClick={reset}/>
+                        <Button type="button" data-variant="text" disabled={disabled} className={classNames?.clear} style={styles?.clear} aria-label={resolvedTexts.clearText} icon={<RotateCcwIcon />} onClick={reset}/>
                     ) : null}
                 </div>
                 <div
@@ -703,7 +703,7 @@ export function FilterCombobox({
                                         className={classNames?.chipRemove}
                                         style={styles?.chipRemove}
                                         aria-label={`${resolvedTexts.removeLabel}: ${label}`}
-                                        icon={<X />}
+                                        icon={<XIcon />}
                                         onMouseDown={(event) => event.preventDefault()}
                                         onClick={() => removeRuleAt(rule)}
                                     />

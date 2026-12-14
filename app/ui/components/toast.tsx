@@ -1,9 +1,9 @@
 "use client";
-import { CircleCheck } from "./icon-circle-check";
-import { CircleHelp } from "./icon-circle-help";
-import { Loader2 } from "./icon-loader2";
-import { TriangleAlert } from "./icon-triangle-alert";
-import { X } from "./icon-x";
+import { CircleCheckIcon } from "./icon-circle-check";
+import { CircleHelpIcon } from "./icon-circle-help";
+import { Loader2Icon } from "./icon-loader2";
+import { TriangleAlertIcon } from "./icon-triangle-alert";
+import { XIcon } from "./icon-x";
 import React, { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { useSpin } from "../utils/use-spin";
 import { getSchemeDurationMs } from "../utils/scheme-duration";
@@ -37,7 +37,7 @@ export interface ToastCloseProps extends Omit<React.ComponentProps<"button">, "c
 }
 export function ToastClose({ className, children, ...props }: ToastCloseProps) {
     return (<button aria-label="Dismiss notification" {...props} type="button" className={className}>
-      {children ?? <X/>}
+      {children ?? <XIcon/>}
     </button>);
 }
 export type ToastItemProps = Omit<React.ComponentProps<"div">, "className" | "style" | "title" | "content"> & {
@@ -115,13 +115,13 @@ const useToastStore = () => {
 };
 function ToastSpinner() {
     const ref = useSpin<SVGSVGElement>();
-    return <Loader2 ref={ref}/>;
+    return <Loader2Icon ref={ref}/>;
 }
 const toastIcons: Record<ToastType, React.ReactNode> = {
-    success: <CircleCheck/>,
-    error: <X/>,
-    warning: <TriangleAlert/>,
-    info: <CircleHelp/>,
+    success: <CircleCheckIcon/>,
+    error: <XIcon/>,
+    warning: <TriangleAlertIcon/>,
+    info: <CircleHelpIcon/>,
 };
 const EXIT_DURATION_HOOK = "--duration-lg";
 function ToastItem({ isExpanded = false, id, type, duration, closable, onClose, icon: customIcon, content, classNames, styles, stacked = false, depth = 0, ...restProps }: ToastItemProps & {

@@ -342,6 +342,12 @@ async function generateRegistry() {
   /* The default icons entry is the lucide adapter; it never enters consumer
      barrels — glyph exports collide with component names (Calendar). */
   if (registry.icons) registry.icons.barrel = false;
+  /* Same reason for every single glyph file: the consumer barrel is generated as
+     star re-exports, so `./icon-calendar` would clash with `./calendar`. Glyphs
+     stay reachable through the `icons` map and their own file path only. */
+  for (const name of Object.keys(registry)) {
+    if (/^icon-[a-z0-9-]+$/u.test(name) && name !== "icon-base") registry[name].barrel = false;
+  }
 
   /* Icon adapters (ui/components.md contract): alternative implementations of
      the canonical icon surface. They live outside app/ui on purpose — they are

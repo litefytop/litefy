@@ -7,6 +7,8 @@ export const UI_BARREL_INDEX_SOURCE = `export * from "./components";
 export * from "./utils";
 `;
 
+const ICON_GLYPH = /^icon-(?!base$)[a-z0-9-]+$/u;
+
 export async function writeBarrelIndex(indexPath: string, installed: string[], registry: Registry) {
   const lines: string[] = [];
 
@@ -16,6 +18,9 @@ export async function writeBarrelIndex(indexPath: string, installed: string[], r
     // Icon adapters (barrel: false) stay out — glyph exports collide with real
     // component names (Calendar), and components import "./icons" directly.
     if (entry.barrel === false) continue;
+    // Glyph files never enter the barrel either: registry marks them, this is the
+    // belt-and-braces guard for a stale or hand-edited registry.
+    if (ICON_GLYPH.test(name)) continue;
     const fileName = entry.installAs ?? getFileNameFromUrl(entry.url);
     const base = path.basename(fileName, path.extname(fileName));
     lines.push(`export * from "./${base}";`);

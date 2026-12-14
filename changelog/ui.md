@@ -2,6 +2,14 @@
 
 Components, skins and schemes — the source consumers pull through the registry (`npx litefy add` / `npx litefy update`). This version is the `version` field in `litefy.json` and what `litefy update` compares against; it is separate from the npm package version, which belongs to the CLI track (`changelog/cli.md`). Newest first: each release adds a `## x.y.z` section at the top, and `litefy update` reads the first heading as the latest version.
 
+## 0.8.0
+
+- Breaking: every glyph export carries an `Icon` suffix — `Calendar` → `CalendarIcon`, `X` → `XIcon`, `Check` → `CheckIcon`, and so on for all 35 glyphs; the files stay `components/icon-<glyph>.tsx`. Add the suffix where you imported a glyph from a deep glyph file or from the composite `components/icons` surface; the `icons` map keys (`IconName`, e.g. `icons.calendar`) are unchanged.
+- Glyph files no longer enter the generated `components` barrel (registry `barrel: false`): a barrel that star-re-exported both `./calendar` and `./icon-calendar` failed with a duplicate `Calendar` export. Import glyphs from their own file or the `icons` map; `icon-base` (`createIcon`) stays in the barrel.
+- Fix `Checkbox`'s `size` prop: the skin typed it as `CheckboxProps & { size?: CheckboxSize }`, but `CheckboxProps` inherits the native `size?: number`, so the intersection collapsed to `never` and `<Checkbox size="compact">` did not compile. It now re-declares `Omit<CheckboxProps, "size"> & { size?: CheckboxSize }`, like `input`.
+- Fix the skin type re-exports of input, input-otp, multi-combobox, number, password, segment and stepper: they pointed at `@/ui`, which inside an installed project resolves to your own ui root, so the types failed with "has no exported member". They now re-export from the sibling skeleton (`../components/<name>`).
+- A new `distribution shape` gate rides `pnpm types:check` — single-file ui modules may not import `@/ui`, glyph exports must end in `Icon`, and every glyph registry entry must stay out of the barrel.
+
 ## 0.7.0
 
 - Breaking: remove the shared skin modules `hint`, `select-shell` and `data-table-chrome` — their class strings now live in the consumer skins (footer/keycap hint strings in command, cascader, select, multi-select, combobox, multi-combobox, filter-combobox, password and native-select; the select shell slots in field; the table chrome strings in data-table and data-table-filter). After `npx litefy update`, delete the vendored `skins/hint.ts` / `skins/select-shell.ts` / `skins/data-table-chrome.ts` files; if you imported these strings directly, inline them — the keycap coloring is `kbd bg-muted text-muted-foreground`.

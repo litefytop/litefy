@@ -11,7 +11,7 @@ const hintFooterClasses = /* @__PURE__ */ cn(
 const hintRowClasses = "flex items-center gap-x-2 text-xs text-foreground";
 const hintKeyClasses = "kbd bg-muted text-muted-foreground";
 
-export type { MultiComboboxProps } from "@/ui";
+export type { MultiComboboxProps } from "../components/multi-combobox";
 
 /* 只出紧凑档（同 FilterCombobox 的先例）：表格筛选面板专用，28px 无圆角，与 PanelInput 齐高。
    版式（用户定 2026-12-10 体验反馈）：输入常驻最上、候选居中、已选沉底；两段各自定高内滚，面板总高封顶 */

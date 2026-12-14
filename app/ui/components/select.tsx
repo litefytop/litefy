@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { ChevronDown } from "./icon-chevron-down";
+import { ChevronDownIcon } from "./icon-chevron-down";
 import { useFloatingPanel } from "../utils/use-floating-panel";
 import { useFloatingPosition } from "../utils/floating-position";
 import { FormField, type FieldClassNames, type FieldValidateResult } from "./form-field";
@@ -191,7 +191,7 @@ export function Select({ options, value: controlledValue, defaultValue = "", onV
         label={field?.labeled ? field.label : label !== null && label !== undefined ? label : undefined}
         classNames={{ label: field?.labeled ? undefined : fieldClassNames?.label, suffix: classNames?.suffix }}
         className={classNames?.field}
-        suffix={chevronNode ?? <ChevronDown aria-hidden className={classNames?.chevron} data-open={open || undefined}/>}
+        suffix={chevronNode ?? <ChevronDownIcon aria-hidden className={classNames?.chevron} data-open={open || undefined}/>}
       >
       <button {...props} ref={setTriggerRef} type="button" role="combobox" disabled={disabled} id={field?.id ?? props.id} aria-describedby={field?.describedBy ?? props["aria-describedby"]} aria-invalid={field?.invalid || undefined} aria-label={typeof label === "string" ? label : props["aria-label"]} aria-haspopup={ariaHasPopup ?? "listbox"} aria-expanded={open} aria-controls={`${anchorName}-panel`} aria-activedescendant={open && highlightIndex !== null ? `${anchorName}-${highlightIndex}` : undefined} data-open={open || undefined} data-anchor-name={anchorName} onClick={() => !disabled && setOpenState(!open)} onKeyDown={handleTriggerKeyDown} className={className} style={style}>
         <span className={classNames?.value} data-empty={!selectedLabel || undefined}>{selectedLabel ?? ""}</span>

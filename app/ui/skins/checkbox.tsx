@@ -103,7 +103,9 @@ const groupClasses = {
 
 export const checkboxGroupClasses = groupClasses;
 
-export function Checkbox({ className, classNames, disabled, size, ...props }: CheckboxProps & { size?: CheckboxSize }) {
+export type CheckboxSkinProps = Omit<CheckboxProps, "size"> & { size?: CheckboxSize };
+
+export function Checkbox({ className, classNames, disabled, size, ...props }: CheckboxSkinProps) {
   return (
     <CheckboxHeadless
       {...props}

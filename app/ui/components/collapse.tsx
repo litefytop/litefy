@@ -1,4 +1,4 @@
-import { ChevronDown } from "./icon-chevron-down";
+import { ChevronDownIcon } from "./icon-chevron-down";
 import * as React from "react";
 export interface CollapseRootProps extends Omit<React.ComponentProps<"div">, "className"> {
     className?: string;
@@ -90,7 +90,7 @@ export function Collapse({ label, icon, open, defaultOpen = false, children, ite
       {direction === "up" && panel}
       <CollapseTrigger open={open$} id={triggerId} aria-controls={panelId} onClick={handleToggle} disabled={disabled} className={classNames?.trigger} style={styles?.trigger}>
         {labelNode}
-        {iconNode ?? (<ChevronDown data-open={open$} aria-hidden className={classNames?.icon} style={styles?.icon}/>)}
+        {iconNode ?? (<ChevronDownIcon data-open={open$} aria-hidden className={classNames?.icon} style={styles?.icon}/>)}
       </CollapseTrigger>
       {direction !== "up" && panel}
     </CollapseRoot>);

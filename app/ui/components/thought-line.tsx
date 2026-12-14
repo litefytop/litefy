@@ -1,8 +1,8 @@
 "use client";
 import * as React from "react";
-import { Check } from "./icon-check";
-import { ChevronDown } from "./icon-chevron-down";
-import { Sparkle } from "./icon-sparkle";
+import { CheckIcon } from "./icon-check";
+import { ChevronDownIcon } from "./icon-chevron-down";
+import { SparkleIcon } from "./icon-sparkle";
 import { LatticeLoader, type LatticeLoaderClassNames } from "./lattice-loader";
 
 export type ThoughtLineGlyph = "sparkle" | "lattice" | "dot" | "none" | React.ReactNode;
@@ -42,7 +42,7 @@ export interface ThoughtLineProps extends Omit<React.ComponentProps<"div">, "cla
 function Glyph({ glyph, working, className, latticeClassName, latticeClassNames }: { glyph: ThoughtLineGlyph; working: boolean; className?: string; latticeClassName?: string; latticeClassNames?: LatticeLoaderClassNames }) {
     if (glyph === "none") return null;
     if (glyph === "dot") return <span className={className} aria-hidden="true" />;
-    if (glyph === "sparkle") return <Sparkle className={className} aria-hidden="true" />;
+    if (glyph === "sparkle") return <SparkleIcon className={className} aria-hidden="true" />;
     if (glyph === "lattice") {
         return (
             <LatticeLoader
@@ -166,7 +166,7 @@ export function ThoughtLine({
                     {settledText}
                     {showTimer && <span className={classNames?.timer}>{live.toFixed(1)}s</span>}
                 </span>
-                {interactive && <ChevronDown className={classNames?.chevron} aria-hidden="true" />}
+                {interactive && <ChevronDownIcon className={classNames?.chevron} aria-hidden="true" />}
             </Line>
             {steps && steps.length > 0 && (
                 <ul id={listId} data-open={open ? "true" : "false"} className={classNames?.steps}>
@@ -178,7 +178,7 @@ export function ThoughtLine({
                                     {current ? (
                                         <span data-current="true" className={classNames?.stepMarker} aria-hidden="true" />
                                     ) : (
-                                        <Check data-current="false" className={classNames?.stepMarker} aria-hidden="true" />
+                                        <CheckIcon data-current="false" className={classNames?.stepMarker} aria-hidden="true" />
                                     )}
                                     <span>{step}</span>
                                 </li>

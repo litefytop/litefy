@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
-import { ChevronLeft } from "./icon-chevron-left";
-import { ChevronRight } from "./icon-chevron-right";
+import { ChevronLeftIcon } from "./icon-chevron-left";
+import { ChevronRightIcon } from "./icon-chevron-right";
 import { Button } from "./button";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 import {
@@ -50,7 +50,7 @@ export interface CalendarNavButtonProps extends Omit<React.ComponentProps<"butto
     };
 }
 export function CalendarNavButton({ direction, className, classNames, children, ...props }: CalendarNavButtonProps) {
-    const Chevron = direction === "previous" ? ChevronLeft : ChevronRight;
+    const Chevron = direction === "previous" ? ChevronLeftIcon : ChevronRightIcon;
     return (<Button type="button" aria-label={direction === "previous" ? "Previous" : "Next"} {...props} className={className} icon={children ?? <Chevron aria-hidden className={classNames?.icon}/>}/>);
 }
 export interface CalendarTitleButtonProps extends Omit<React.ComponentProps<"button">, "className" | "type"> {

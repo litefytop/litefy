@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
-import { Eye } from "./icon-eye";
-import { EyeOff } from "./icon-eye-off";
+import { EyeIcon } from "./icon-eye";
+import { EyeOffIcon } from "./icon-eye-off";
 import { FormField, type FieldClassNames, type FieldValidateResult } from "./form-field";
 import { Field, type FieldProps } from "./field";
 import { TooltipContent, useTooltipWiring } from "./tooltip";
@@ -27,7 +27,7 @@ export interface PasswordToggleProps extends Omit<React.ComponentProps<"button">
 }
 export function PasswordToggle({ className, visible, children, classNames, ...props }: PasswordToggleProps) {
     return (<button data-field-trailing="" {...props} type="button" tabIndex={-1} aria-pressed={visible} aria-label={visible ? "Hide password" : "Show password"} className={className}>
-      {children ?? (visible ? <EyeOff className={classNames?.icon}/> : <Eye className={classNames?.icon}/>)}
+      {children ?? (visible ? <EyeOffIcon className={classNames?.icon}/> : <EyeIcon className={classNames?.icon}/>)}
     </button>);
 }
 export interface PasswordProps extends Omit<PasswordRootProps, "className" | "visible"> {

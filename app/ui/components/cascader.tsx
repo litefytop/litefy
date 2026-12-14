@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { ChevronRight } from "./icon-chevron-right";
+import { ChevronRightIcon } from "./icon-chevron-right";
 import { ListBox, stepListBoxIndex, type ListBoxClassNames } from "./listbox";
 import { PopoverContent } from "./popover";
 import { Field } from "./field";
@@ -239,13 +239,13 @@ export function Cascader({ tree, disabled, width, className, classNames, chevron
     const trigger = (<div className={classNames?.breadcrumb} style={{ display: "inline-grid", gridTemplateColumns: `repeat(${cols}, minmax(64px, 1fr))`, alignItems: "center" }}>
       {path.length === 0 ? (<CascaderTrigger disabled={disabled} ref={(el) => { if (el) triggerRefs.current[0] = el; }} aria-expanded={openLevel === 0} aria-label={typeof label === "string" ? label : undefined} onClick={() => handleTriggerClick(0)} onKeyDown={handleTriggerKeyDown(0)} style={styles?.trigger} className={classNames?.trigger}/>) : (<>
           {path.map((node, i) => (<span key={node.value} className="flex min-w-0 items-center overflow-hidden">
-              {i > 0 && (chevronNode ?? <ChevronRight className={classNames?.chevron} aria-hidden/>)}
+              {i > 0 && (chevronNode ?? <ChevronRightIcon className={classNames?.chevron} aria-hidden/>)}
               <CascaderTrigger disabled={disabled} ref={(el) => { if (el) triggerRefs.current[i] = el; }} aria-expanded={openLevel === i} onClick={() => handleTriggerClick(i)} onKeyDown={handleTriggerKeyDown(i)} style={styles?.trigger} className={classNames?.trigger}>
                 {node.label}
               </CascaderTrigger>
             </span>))}
           {selected && (<span className="flex min-w-0 items-center overflow-hidden">
-              {chevronNode ?? <ChevronRight className={classNames?.chevron} aria-hidden/>}
+              {chevronNode ?? <ChevronRightIcon className={classNames?.chevron} aria-hidden/>}
               <CascaderTrigger disabled={disabled} ref={(el) => { if (el) triggerRefs.current[path.length] = el; }} aria-expanded={openLevel === path.length} aria-current="step" onClick={() => handleTriggerClick(path.length)} onKeyDown={handleTriggerKeyDown(path.length)} style={styles?.trigger} className={classNames?.trigger}>
                 {selected.label}
               </CascaderTrigger>
@@ -260,7 +260,7 @@ export function Cascader({ tree, disabled, width, className, classNames, chevron
             }} anchorName={`--cascader-${uid}-root`} placement={{ matchWidth: true }} onKeyDown={handlePanelKeyDown(level)} className={classNames?.menu} style={styles?.menu}>
         <ListBox items={items} highlightIndex={highlightAt(level, items.length)} onHighlightChange={(next) => setHighlights((prev) => ({ ...prev, [level]: next }))} classNames={classNames?.list} renderItem={(node) => (<span className={classNames?.option}>
               <span>{node.label}</span>
-              {node.children?.length ? (chevronNode ?? <ChevronRight className={classNames?.chevron} aria-hidden/>) : null}
+              {node.children?.length ? (chevronNode ?? <ChevronRightIcon className={classNames?.chevron} aria-hidden/>) : null}
             </span>)} getKey={(node) => node.value} onSelect={(node) => handleSelect(node, level)} />
         {items.length > 0 && (<div data-hint-footer="" aria-hidden className={classNames?.footer}>
             <span data-hint="" className={classNames?.hint}>

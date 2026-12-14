@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { useImageStatus } from "../utils/use-image-status";
-import { X } from "./icon-x";
+import { XIcon } from "./icon-x";
 export interface ImageRootProps extends Omit<React.ComponentProps<"div">, "className"> {
     className?: string;
 }
@@ -88,7 +88,7 @@ export function Image({ src, alt, className, style, fallback, loadingNode, previ
                 e.stopPropagation();
                 setZoomed(false);
             }}>
-            <X/>
+            <XIcon/>
           </button>
           <Image className="grid" src={fullSrc} previewSrc={src} alt={alt} classNames={{ view: classNames?.full, preview: classNames?.full }}/>
         </>)}

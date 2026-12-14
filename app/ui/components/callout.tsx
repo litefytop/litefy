@@ -1,16 +1,16 @@
 import * as React from "react";
-import { CircleAlert } from "./icon-circle-alert";
-import { CircleCheck } from "./icon-circle-check";
-import { CircleInfo } from "./icon-circle-info";
-import { TriangleAlert } from "./icon-triangle-alert";
+import { CircleAlertIcon } from "./icon-circle-alert";
+import { CircleCheckIcon } from "./icon-circle-check";
+import { CircleInfoIcon } from "./icon-circle-info";
+import { TriangleAlertIcon } from "./icon-triangle-alert";
 
 export type CalloutVariant = "info" | "success" | "warning" | "destructive";
 
 const glyphs: Record<CalloutVariant, React.ComponentType<React.ComponentProps<"svg">>> = {
-  info: CircleInfo,
-  success: CircleCheck,
-  warning: TriangleAlert,
-  destructive: CircleAlert,
+  info: CircleInfoIcon,
+  success: CircleCheckIcon,
+  warning: TriangleAlertIcon,
+  destructive: CircleAlertIcon,
 };
 
 const labels: Record<CalloutVariant, string> = {

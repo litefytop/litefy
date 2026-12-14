@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { X } from "./icon-x";
+import { XIcon } from "./icon-x";
 import { useMotionPreference } from "../utils/use-motion-preference";
 export interface BannerEntry {
     key?: string | number;
@@ -145,7 +145,7 @@ export function Banner({ items, speed = 30, direction = "left", pauseOnHover = t
         </BannerTrack>
       </BannerViewport>
       {closable && (<BannerClose className={classNames?.close} style={styles?.close} aria-label={closeLabel} onClick={onClose}>
-          <X aria-hidden/>
+          <XIcon aria-hidden/>
         </BannerClose>)}
     </div>);
 }

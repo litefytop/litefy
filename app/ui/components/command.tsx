@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { Search } from "./icon-search";
+import { SearchIcon } from "./icon-search";
 import { ButtonRoot } from "./button";
 import { Dialog, type DialogProps } from "./dialog";
 import { Input } from "./input";
@@ -171,7 +171,7 @@ export function CommandInput({ placeholder, autoFocus, trailing, className, inpu
     const { keyword, setKeyword, rows, listId, inputRef, highlightIndex, handleKeyDown } = useCommandContext();
     const activeDescendant = highlightIndex === null ? undefined : `${listId}-${highlightIndex}`;
     return (<div {...props} className={className}>
-      <Input ref={inputRef} role="combobox" aria-autocomplete="list" aria-expanded={rows.length > 0} aria-controls={listId} aria-activedescendant={activeDescendant} autoFocus={autoFocus} leading={<Search aria-hidden className={classNames?.icon}/>} trailing={trailing} value={keyword} onChange={(e) => setKeyword(e.target.value)} onKeyDown={handleKeyDown} placeholder={placeholder} classNames={inputClassNames}/>
+      <Input ref={inputRef} role="combobox" aria-autocomplete="list" aria-expanded={rows.length > 0} aria-controls={listId} aria-activedescendant={activeDescendant} autoFocus={autoFocus} leading={<SearchIcon aria-hidden className={classNames?.icon}/>} trailing={trailing} value={keyword} onChange={(e) => setKeyword(e.target.value)} onKeyDown={handleKeyDown} placeholder={placeholder} classNames={inputClassNames}/>
     </div>);
 }
 export interface CommandFooterProps extends React.ComponentProps<"div"> {

@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { ChevronDown } from "./icon-chevron-down";
+import { ChevronDownIcon } from "./icon-chevron-down";
 import { Field } from "./field";
 import type { SelectOption, SelectOptionGroup } from "./select";
 import { TooltipContent, useTooltipWiring } from "./tooltip";
@@ -45,7 +45,7 @@ export function NativeSelect({ options, value: controlledValue, defaultValue = "
             setValue(event.target.value);
         onValueChange?.(event.target.value);
     };
-    return (<Field disabled={disabled} filled={filled} label={label} className={classNames?.field} classNames={{ label: classNames?.label, suffix: classNames?.suffix }} suffix={<ChevronDown aria-hidden className={classNames?.chevron}/>}>
+    return (<Field disabled={disabled} filled={filled} label={label} className={classNames?.field} classNames={{ label: classNames?.label, suffix: classNames?.suffix }} suffix={<ChevronDownIcon aria-hidden className={classNames?.chevron}/>}>
       <select
         ref={setSelectRef}
         {...props}

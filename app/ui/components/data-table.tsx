@@ -1,10 +1,10 @@
 "use client";
 import * as React from "react";
-import { ArrowDown } from "./icon-arrow-down";
-import { ArrowUp } from "./icon-arrow-up";
-import { ArrowUpDown } from "./icon-arrow-up-down";
-import { GripVertical } from "./icon-grip-vertical";
-import { ListFilter } from "./icon-list-filter";
+import { ArrowDownIcon } from "./icon-arrow-down";
+import { ArrowUpIcon } from "./icon-arrow-up";
+import { ArrowUpDownIcon } from "./icon-arrow-up-down";
+import { GripVerticalIcon } from "./icon-grip-vertical";
+import { ListFilterIcon } from "./icon-list-filter";
 import { ButtonRoot } from "./button";
 import { Popover } from "./popover";
 import { applyFilters, type FilterRule } from "../utils/filter-query";
@@ -262,7 +262,7 @@ function SortMenu({ field, header, options, sequence, onSort, texts, classNames 
       alignX="start"
       data-variant="text"
       aria-label={`Sort ${header}`}
-      trigger={<ArrowUpDown aria-hidden />}
+      trigger={<ArrowUpDownIcon aria-hidden />}
       classNames={{ trigger: classNames?.filterButton, content: classNames?.filterPanel }}
     >
       <div className={classNames?.sortGroup}>
@@ -270,13 +270,13 @@ function SortMenu({ field, header, options, sequence, onSort, texts, classNames 
             onSort({ key: field, direction: "asc" });
             setOpen(false);
         }}>
-          <ArrowUp aria-hidden />
+          <ArrowUpIcon aria-hidden />
         </ButtonRoot>
         <ButtonRoot type="button" data-variant="text" aria-label={texts.sortDescendingText} className={classNames?.filterButton} onClick={() => {
             onSort({ key: field, direction: "desc" });
             setOpen(false);
         }}>
-          <ArrowDown aria-hidden />
+          <ArrowDownIcon aria-hidden />
         </ButtonRoot>
       </div>
       <div className={classNames?.sequenceList} data-sortable-scroll="">
@@ -297,7 +297,7 @@ function SortMenu({ field, header, options, sequence, onSort, texts, classNames 
             onPointerDown={drag.handlePointerDown}
             onKeyDown={(event) => drag.handleKeyDown(event, index)}
           >
-            <GripVertical aria-hidden />
+            <GripVerticalIcon aria-hidden />
           </button>
           <span className="min-w-0 flex-1 truncate">{value}</span>
         </div>))}
@@ -327,7 +327,7 @@ function ColumnsMenu({ columns, visible, onChange, onOrderChange, texts, classNa
       data-variant="text"
       aria-label={texts.columnsLabel}
       trigger={<>
-        <ListFilter aria-hidden />
+        <ListFilterIcon aria-hidden />
         {texts.columnsLabel}
       </>}
       classNames={{ trigger: classNames?.columnsButton, content: classNames?.columnsPanel }}
@@ -352,7 +352,7 @@ function ColumnsMenu({ columns, visible, onChange, onOrderChange, texts, classNa
                 onPointerDown={drag.handlePointerDown}
                 onKeyDown={(event) => drag.handleKeyDown(event, index)}
               >
-                <GripVertical aria-hidden />
+                <GripVerticalIcon aria-hidden />
               </button>
               <ValueRow
                 text={label}
@@ -527,8 +527,8 @@ export function DataTable<T extends object>({
                     }}
                   >
                     {active
-                        ? sort?.direction === "desc" ? <ArrowDown aria-hidden /> : <ArrowUp aria-hidden />
-                        : <ArrowUpDown aria-hidden />}
+                        ? sort?.direction === "desc" ? <ArrowDownIcon aria-hidden /> : <ArrowUpIcon aria-hidden />
+                        : <ArrowUpDownIcon aria-hidden />}
                   </ButtonRoot>))}
                   {filterable && FilterPanel && (<FilterPanel
                     column={column}

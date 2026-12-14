@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { ButtonRoot } from "./button";
-import { ChevronDown } from "./icon-chevron-down";
+import { ChevronDownIcon } from "./icon-chevron-down";
 import { PopoverContent, usePopoverTrigger } from "./popover";
 import type { FloatingPlacement } from "../utils/floating-position";
 /* Button-group semantics: cells connect edge to edge (no gap); dividers and
@@ -136,7 +136,7 @@ export function NavBar<T>({ items, renderItem, getKey, more = "more", orientatio
         observer.observe(root);
         return () => observer.disconnect();
     }, [measure]);
-    const moreContent = (<>{more}<span className={classNames?.chevron}><ChevronDown aria-hidden /></span></>);
+    const moreContent = (<>{more}<span className={classNames?.chevron}><ChevronDownIcon aria-hidden /></span></>);
     const overflow = shown < items.length ? { "data-overflow": "true" } : undefined;
     const renderRow = (item: T, index: number) => (<div key={String(getKey?.(item, index) ?? index)} data-nav-index={index} className={classNames?.item} style={{ ...ITEM_STYLE, ...styles?.item, display: index >= shown ? "none" : undefined }}>
       {renderItem(item, index)}

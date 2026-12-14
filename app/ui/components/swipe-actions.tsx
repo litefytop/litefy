@@ -1,6 +1,6 @@
 import * as React from "react";
-import { ArrowLeft } from "./icon-arrow-left";
-import { ArrowRight } from "./icon-arrow-right";
+import { ArrowLeftIcon } from "./icon-arrow-left";
+import { ArrowRightIcon } from "./icon-arrow-right";
 import { useMotionPreference } from "../utils/use-motion-preference";
 
 const HYST = 10;
@@ -530,7 +530,7 @@ export function SwipeActions({ primary, info, success, warning, destructive, dir
         <div ref={surfaceRef} className={classNames?.surface} onPointerDown={down}>
           {children}
           <span aria-hidden="true" className={classNames?.hint} data-hidden={open || disabled || undefined}>
-            {s < 0 ? <ArrowLeft /> : <ArrowRight />}
+            {s < 0 ? <ArrowLeftIcon /> : <ArrowRightIcon />}
           </span>
           <button type="button" disabled={disabled} className={classNames?.toggle} tabIndex={disabled ? -1 : 0} aria-expanded={open} aria-controls={railId} aria-keyshortcuts={s < 0 ? "ArrowLeft" : "ArrowRight"} onKeyDown={onToggleKey} onClick={onToggleClick}>
             {toggleLabel ?? `${n} ${n === 1 ? "action" : "actions"}`}

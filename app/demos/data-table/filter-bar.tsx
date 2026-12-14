@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { applyFilters, cn } from "@/ui";
-import { X } from "@/ui/components/icons";
+import { XIcon } from "@/ui/components/icon-x";
 import {
   Button,
   CheckListBox,
@@ -126,7 +126,7 @@ export default function Demo() {
               <Button
                 className="size-5 p-0"
                 data-variant="text"
-                icon={<X aria-hidden />}
+                icon={<XIcon aria-hidden />}
                 aria-label={`Remove ${labelOf(rule.field)} filter`}
                 onClick={() => setRules((prev) => prev.filter((item) => item.id !== rule.id))}
               />

@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
-import { Check } from "./icon-check";
-import { X } from "./icon-x";
+import { CheckIcon } from "./icon-check";
+import { XIcon } from "./icon-x";
 
 export type LatticeStatus = "working" | "done" | "error";
 export type LatticeGrid = 3 | 4;
@@ -167,8 +167,8 @@ export function LatticeLoader({
                         }
                     />
                 ))}
-                {status === "done" && <Check data-status={status} className={classNames?.mark} aria-hidden="true" />}
-                {status === "error" && <X data-status={status} className={classNames?.mark} aria-hidden="true" />}
+                {status === "done" && <CheckIcon data-status={status} className={classNames?.mark} aria-hidden="true" />}
+                {status === "error" && <XIcon data-status={status} className={classNames?.mark} aria-hidden="true" />}
             </span>
             {verb}
             {showTimer && <span className={classNames?.timer}>{live.toFixed(1)}s</span>}

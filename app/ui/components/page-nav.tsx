@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { ArrowLeft } from "./icon-arrow-left";
-import { ArrowRight } from "./icon-arrow-right";
+import { ArrowLeftIcon } from "./icon-arrow-left";
+import { ArrowRightIcon } from "./icon-arrow-right";
 
 export type PageNavVariant = "button" | "text";
 
@@ -93,7 +93,7 @@ export function PageNav({
           style={styles?.previous}
           onClick={navigateTo(previous)}
         >
-          {previousIcon ?? <ArrowLeft aria-hidden className={classNames?.previousIcon} />}
+          {previousIcon ?? <ArrowLeftIcon aria-hidden className={classNames?.previousIcon} />}
           <span className={classNames?.label}>{previous.label}</span>
         </a>
       ) : null}
@@ -106,7 +106,7 @@ export function PageNav({
           onClick={navigateTo(next)}
         >
           <span className={classNames?.label}>{next.label}</span>
-          {nextIcon ?? <ArrowRight aria-hidden className={classNames?.nextIcon} />}
+          {nextIcon ?? <ArrowRightIcon aria-hidden className={classNames?.nextIcon} />}
         </a>
       ) : null}
     </nav>

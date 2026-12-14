@@ -1,9 +1,9 @@
 "use client";
 import * as React from "react";
-import { Copy } from "./icon-copy";
-import { RotateCcw } from "./icon-rotate-ccw";
-import { ThumbsDown } from "./icon-thumbs-down";
-import { ThumbsUp } from "./icon-thumbs-up";
+import { CopyIcon } from "./icon-copy";
+import { RotateCcwIcon } from "./icon-rotate-ccw";
+import { ThumbsDownIcon } from "./icon-thumbs-down";
+import { ThumbsUpIcon } from "./icon-thumbs-up";
 import { Button } from "./button";
 
 export type ChatMessageStatus =
@@ -217,7 +217,7 @@ const ChatRow = /* @__PURE__ */ React.memo(function ChatRow({
                             type="button"
                             aria-label="Copy"
                             className={classNames?.action}
-                            icon={<Copy aria-hidden="true" />}
+                            icon={<CopyIcon aria-hidden="true" />}
                             onClick={() => onCopy(message)}
                         />
                         <Button
@@ -226,7 +226,7 @@ const ChatRow = /* @__PURE__ */ React.memo(function ChatRow({
                             aria-pressed={feedbackKind === "good"}
                             data-active={feedbackKind === "good" ? "true" : "false"}
                             className={classNames?.action}
-                            icon={<ThumbsUp aria-hidden="true" />}
+                            icon={<ThumbsUpIcon aria-hidden="true" />}
                             onClick={() => onFeedback(message, "good")}
                         />
                         <Button
@@ -235,7 +235,7 @@ const ChatRow = /* @__PURE__ */ React.memo(function ChatRow({
                             aria-pressed={feedbackKind === "bad"}
                             data-active={feedbackKind === "bad" ? "true" : "false"}
                             className={classNames?.action}
-                            icon={<ThumbsDown aria-hidden="true" />}
+                            icon={<ThumbsDownIcon aria-hidden="true" />}
                             onClick={() => onFeedback(message, "bad")}
                         />
                         {onReset && (
@@ -243,7 +243,7 @@ const ChatRow = /* @__PURE__ */ React.memo(function ChatRow({
                                 type="button"
                                 aria-label="Regenerate"
                                 className={classNames?.action}
-                                icon={<RotateCcw aria-hidden="true" />}
+                                icon={<RotateCcwIcon aria-hidden="true" />}
                                 onClick={() => onReset(message)}
                             />
                         )}

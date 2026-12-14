@@ -1,8 +1,8 @@
 "use client";
 import * as React from "react";
-import { ListFilter } from "./icon-list-filter";
-import { Plus } from "./icon-plus";
-import { X } from "./icon-x";
+import { ListFilterIcon } from "./icon-list-filter";
+import { PlusIcon } from "./icon-plus";
+import { XIcon } from "./icon-x";
 import { ButtonRoot } from "./button";
 import { Popover } from "./popover";
 import type { FilterOperator, FilterRule } from "../utils/filter-query";
@@ -254,7 +254,7 @@ export function DataTableFilter<T extends object>({ column, data, header, rules,
       data-variant="text"
       aria-label={`${texts.filterColumnLabel} ${header}`}
       data-filtered={hasRule || undefined}
-      trigger={<ListFilter aria-hidden />}
+      trigger={<ListFilterIcon aria-hidden />}
       classNames={{ trigger: classNames?.trigger, content: classNames?.panel }}
     >
       {isDate && DateSlot ? (<div className={classNames?.conditionRow}>
@@ -300,7 +300,7 @@ export function DataTableFilter<T extends object>({ column, data, header, rules,
                     className={classNames?.trigger}
                     onClick={() => removeCondition(index)}
                   >
-                    <X aria-hidden />
+                    <XIcon aria-hidden />
                   </ButtonRoot>
                 </div>))}
           </div>
@@ -310,7 +310,7 @@ export function DataTableFilter<T extends object>({ column, data, header, rules,
             className={classNames?.addCondition}
             onClick={addCondition}
           >
-            <Plus aria-hidden />
+            <PlusIcon aria-hidden />
             {texts.addConditionText}
           </ButtonRoot>)}
         </>) : (<>

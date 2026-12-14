@@ -3,7 +3,7 @@ import type { SegmentGroupProps } from "../components/segment";
 import { buttonLayoutClasses } from "./button";
 import { cn } from "../utils/cn";
 
-export type { SegmentGroupProps, SegmentOptionConfig } from "@/ui";
+export type { SegmentGroupProps, SegmentOptionConfig } from "../components/segment";
 
 export type SegmentGroupVariant = "borderless" | "bordered";
 

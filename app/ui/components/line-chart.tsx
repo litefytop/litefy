@@ -4,10 +4,10 @@ import { computeYDomain, dataWindow, decimate, minPositiveDelta, nearestIndex, n
 import { computePlotRect, drawAxes, drawCrosshair, drawLineSeries, drawSelection, drawXAxisLabels, drawYAxisGrid, readFaceColor, readThemeColor, type PlotFrame, } from "../utils/chart-paint";
 import { useChartPalette } from "../utils/use-chart-palette";
 import { ChartLegend, type ChartLegendClassNames } from "./chart-legend";
-import { Minus } from "./icon-minus";
-import { MoveHorizontal } from "./icon-move-horizontal";
-import { Plus } from "./icon-plus";
-import { RotateCcw } from "./icon-rotate-ccw";
+import { MinusIcon } from "./icon-minus";
+import { MoveHorizontalIcon } from "./icon-move-horizontal";
+import { PlusIcon } from "./icon-plus";
+import { RotateCcwIcon } from "./icon-rotate-ccw";
 export type LineChartData = [
     number[],
     ...number[][]
@@ -689,16 +689,16 @@ export function LineChart({ data, series: configs, height = 240, time = true, di
     const chartLabel = label ?? (configs.map((config) => config.label).filter(Boolean).join(", ") || "LineChart");
     const toolbar = disableToolbar ? null : (<div className={classNames?.toolbar}>
       <button type="button" aria-label="Zoom in" className={classNames?.toolbarButton} onClick={() => zoomBy(0.5)}>
-        <Plus/>
+        <PlusIcon/>
       </button>
       <button type="button" aria-label="Zoom out" className={classNames?.toolbarButton} onClick={() => zoomBy(2)}>
-        <Minus/>
+        <MinusIcon/>
       </button>
       <button type="button" aria-label="Pan" aria-pressed={mode === "pan"} className={classNames?.toolbarButton} onClick={togglePan}>
-        <MoveHorizontal/>
+        <MoveHorizontalIcon/>
       </button>
       <button type="button" aria-label="Reset zoom" className={classNames?.toolbarButton} onClick={resetView}>
-        <RotateCcw/>
+        <RotateCcwIcon/>
       </button>
     </div>);
     return (<div className={className}>

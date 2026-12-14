@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { Button } from "./button";
-import { Loader2 } from "./icon-loader2";
+import { Loader2Icon } from "./icon-loader2";
 import { useSpin } from "../utils/use-spin";
 import {
   FormContext,
@@ -288,7 +288,7 @@ export function FormSubmit({ children, className, loadingIcon, ...props }: FormS
       type="submit"
       disabled={isPending}
       aria-busy={isPending || undefined}
-      status={{ icon: loadingIcon ?? <Loader2 ref={spinRef} />, active: isPending }}
+      status={{ icon: loadingIcon ?? <Loader2Icon ref={spinRef} />, active: isPending }}
       className={className}
       {...props}
     >

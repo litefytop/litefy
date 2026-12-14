@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
-import { ChevronLeft } from "./icon-chevron-left";
-import { ChevronRight } from "./icon-chevron-right";
+import { ChevronLeftIcon } from "./icon-chevron-left";
+import { ChevronRightIcon } from "./icon-chevron-right";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 export type TabsOrientation = "horizontal" | "vertical";
 const EDGE = 3;
@@ -79,7 +79,7 @@ export function TabsList({ className, children, orientation = "horizontal", acti
     if (isHorizontal) {
         return (<div {...props} {...overflow} className={className}>
         <button type="button" data-direction="prev" className={resolveSlotClassName(classNames?.scroll, { disabled: !edges.start })} onClick={() => scrollByEdge(-1)} disabled={!edges.start} aria-label={prevLabel}>
-          <ChevronLeft aria-hidden/>
+          <ChevronLeftIcon aria-hidden/>
         </button>
 
         <div ref={setScrollRef} role="tablist" aria-orientation={orientation} className={classNames?.scroller}>
@@ -87,7 +87,7 @@ export function TabsList({ className, children, orientation = "horizontal", acti
         </div>
 
         <button type="button" data-direction="next" className={resolveSlotClassName(classNames?.scroll, { disabled: !edges.end })} onClick={() => scrollByEdge(1)} disabled={!edges.end} aria-label={nextLabel}>
-          <ChevronRight aria-hidden/>
+          <ChevronRightIcon aria-hidden/>
         </button>
       </div>);
     }

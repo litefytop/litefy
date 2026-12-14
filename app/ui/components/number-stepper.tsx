@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
-import { Minus } from "./icon-minus";
-import { Plus } from "./icon-plus";
+import { MinusIcon } from "./icon-minus";
+import { PlusIcon } from "./icon-plus";
 import { groupThousands, normalizeNumberValue } from "../utils/number-value";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 
@@ -33,9 +33,9 @@ export function StepperButton({
     >
       {children ??
         (direction === "up" ? (
-          <Plus aria-hidden className={classNames?.icon} />
+          <PlusIcon aria-hidden className={classNames?.icon} />
         ) : (
-          <Minus aria-hidden className={classNames?.icon} />
+          <MinusIcon aria-hidden className={classNames?.icon} />
         ))}
     </button>
   );

@@ -11,7 +11,7 @@ import {
   fieldTrailingClasses,
 } from "./field";
 
-export type { InputProps } from "@/ui";
+export type { InputProps } from "../components/input";
 
 export type InputSize = "regular" | "compact";
 

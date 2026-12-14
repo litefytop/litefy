@@ -8,7 +8,7 @@ import {
   fieldInputDisabledClasses,
 } from "./field";
 
-export type { PasswordProps } from "@/ui";
+export type { PasswordProps } from "../components/password";
 
 /* 键帽配色与 tooltip 浮泡串本皮肤自答（提示串归消费方，用户定 2026-12-14） */
 const hintKeyClasses = "kbd bg-muted text-muted-foreground";

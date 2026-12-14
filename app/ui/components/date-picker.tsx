@@ -1,8 +1,8 @@
 "use client";
 import * as React from "react";
-import { Calendar as CalendarIcon } from "./icon-calendar";
-import { Check } from "./icon-check";
-import { X as CloseIcon } from "./icon-x";
+import { CalendarIcon } from "./icon-calendar";
+import { CheckIcon } from "./icon-check";
+import { XIcon as CloseIcon } from "./icon-x";
 import { type CalendarClassNames, type CalendarRange, type CalendarView, Calendar } from "./calendar";
 import { Field } from "./field";
 import { PickerContent } from "./picker";
@@ -293,7 +293,7 @@ export function DatePicker({
                     style={styles?.preset}
                 >
                     {preset.label}
-                    {active ? <Check aria-hidden /> : null}
+                    {active ? <CheckIcon aria-hidden /> : null}
                 </button>
             );
         });

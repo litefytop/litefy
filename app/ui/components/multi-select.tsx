@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { Check } from "./icon-check";
+import { CheckIcon } from "./icon-check";
 import { PopoverContent, usePopoverTrigger } from "./popover";
 import { FormField, type FieldClassNames, type FieldValidateResult } from "./form-field";
 import { Field } from "./field";
@@ -179,7 +179,7 @@ export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange
                 const itemDisabled = disabled || Boolean(option.disabled);
                 return (<li key={option.value} role="option" aria-selected={selected} aria-disabled={itemDisabled || undefined} data-disabled={itemDisabled || undefined} data-selected={selected || undefined} data-highlighted={!itemDisabled && idx === highlight || undefined} data-grouped={option.group ? "true" : undefined} tabIndex={!itemDisabled && idx === highlight ? 0 : -1} onClick={() => toggle(option)} onMouseMove={() => { if (!itemDisabled) setHighlight(idx); }} className={resolveSlotClassName(classNames?.option, { disabled: itemDisabled })} style={styles?.option}>
                     <span className="min-w-0 flex-1 truncate">{option.label}</span>
-                    {selected && (checkNode ?? (<Check aria-hidden data-selected="true" className={resolveSlotClassName(classNames?.check, { disabled: itemDisabled })}/>))}
+                    {selected && (checkNode ?? (<CheckIcon aria-hidden data-selected="true" className={resolveSlotClassName(classNames?.check, { disabled: itemDisabled })}/>))}
                   </li>);
             })}
           </React.Fragment>))}

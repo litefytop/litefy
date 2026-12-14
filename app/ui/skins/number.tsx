@@ -10,7 +10,7 @@ import {
 } from "./field";
 
 
-export type { NumberFieldProps } from "@/ui";
+export type { NumberFieldProps } from "../components/number-field";
 
 const plainValueFaceClasses = /* @__PURE__ */ cn(
   "min-w-0 flex-1 border-0 px-3",
