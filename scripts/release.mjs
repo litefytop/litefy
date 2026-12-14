@@ -54,4 +54,4 @@ Next steps (manual):
   1. Review the diff — registry.json, CHANGELOG notes
   2. pnpm types:check
   3. pnpm cli:publish
-  4. Commit and push (Gitee + GitHub)`);
+  4. Commit and push (GitHub)`);
