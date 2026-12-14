@@ -57,9 +57,9 @@ Writing `tabIndex={-1}` on the trigger takes it out of the tab order; once progr
 | `chevronNode` | `React.ReactNode` | Replaces the chevron at the trigger's trailing end |
 | `name` | `string` | Renders a hidden input with that name so the value joins native form submission; on change it dispatches `change` on the hidden field for re-validation |
 | `disabled` | `boolean` | Natively disables the trigger and forces the panel closed, defaults to `false` |
-| `className` | `string` | Trigger class; defaults to `w-full min-w-0 max-w-[20rem]` |
+| `className` | `string` | Trigger class; defaults to `w-full min-w-0 max-w-[20rem]` (max 20rem) |
 | `style` | `React.CSSProperties` | Inline style on the trigger |
-| `classNames` | `{ panel?; label?; option?; value?; chevron?; empty?; suffix? }` — all `string` | `panel` styles the panel; the rest are group label, option, value, chevron, the suffix box around the chevron and the empty state |
+| `classNames` | `{ panel?; label?; option?; value?; chevron?; empty?; suffix?; hint?; hintKey? }` — all `string` | `panel` styles the panel; `hint` styles the keyboard-hint tooltip shell and `hintKey` the keycaps inside it; the rest are group label, option, value, chevron, the suffix box around the chevron and the empty state |
 | `styles` | `{ panel? }` — all `React.CSSProperties` | Panel inline style; the panel caps at 20rem and at viewport width minus 1rem |
 | `...props` | `React.ComponentProps<"button">` | Other native button props pass to the trigger, such as `id`, `aria-describedby`, `aria-required`, `tabIndex` — there is no `required`; your own `aria-haspopup` replaces the default `listbox`. `ref` points at the trigger; `onKeyDown` runs before the component's list keys, and `preventDefault()` takes those keys over |
 
@@ -89,6 +89,8 @@ Writing `tabIndex={-1}` on the trigger takes it out of the tab order; once progr
 | `Tab` | Closes the panel and moves focus on |
 
 The focus ring appears only for keyboard focus, never on mouse open; while open the frame border turns primary and the chevron follows.
+
+The keyboard hint pops above the trigger whenever it takes focus (`↑` `↓` Move · `↵` Select · `esc` Close, click focus included) and hides on blur; touch and narrow screens don't show it. The hint takes no space in the panel and doesn't scroll with the option list.
 
 ## Data Attributes
 

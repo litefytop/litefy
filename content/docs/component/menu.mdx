@@ -21,18 +21,21 @@ description: In-flow menu component with groups, submenus and keyboard navigatio
 
 ### High-level Components
 
+Ready-made composite components.
+
 #### Menu
 
 | Prop | Type | Description |
 | --------------- | ----------------------------------- | ---------------------------------------------------------------------------- |
 | `items` | `MenuConfig[]` | Item config, see [items](#items) below — **required** |
+| `header` | `React.ReactNode` | Non-interactive region at the top of the menu (a user card, for instance), stays out of keyboard navigation; a separator renders automatically between it and the content below |
 | `autoFocus` | `boolean` | Focuses the first available item each time it becomes `true`; pass the popover's `open` to focus on every open |
 | `onSelect` | `(item: MenuItemConfig) => void` | Fires when an item is selected by click or keyboard |
 | `onEscape` | `() => void` | Fires on `Escape` inside the menu |
 | `className` | `string` | Root list class, merged with `classNames.root`; the in-flow root has no preset width |
 | `style` | `React.CSSProperties` | Root list inline style |
 | `itemClassName` | `SlotClassName` | Applied to every item button, receives `({ disabled }) => string` |
-| `classNames` | `{ root?; item?; label?; itemButton?: SlotClassName; sub?; chevron? }` | `sub` styles the submenu panel; `itemButton` receives `({ disabled }) => string`; `chevron` is the trailing submenu arrow |
+| `classNames` | `{ root?; header?; separator?; item?; label?; icon?; itemText?; shortcut?; itemButton?: SlotClassName; sub?; chevron? }` | `header` is the non-interactive top region; `separator` is the between-group divider; `icon` is the leading icon box; `itemText` is the in-row text (where truncation lands); `shortcut` is the trailing shortcut; `sub` styles the submenu panel; `itemButton` receives `({ disabled }) => string`; `chevron` is the trailing submenu arrow |
 | `styles` | `{ item?; label?; sub? }` | `sub` styles the submenu inline; submenus default to `w-fit min-w-0` capped at the smaller of 20rem and viewport width minus 1rem |
 
 #### items
@@ -40,8 +43,10 @@ description: In-flow menu component with groups, submenus and keyboard navigatio
 | Type | Shape |
 | --- | --- |
 | `MenuConfig` | `MenuGroupConfig \| MenuItemConfig` |
-| `MenuItemConfig` | `label`, `disabled`, `className`, `onClick`, `children` (nested `MenuItemConfig[]`) |
-| `MenuGroupConfig` | `group`, `items` (`MenuItemConfig[]`) |
+| `MenuItemConfig` | `label`, `icon`, `shortcut`, `destructive`, `disabled`, `className`, `onClick`, `children` (nested `MenuItemConfig[]`) |
+| `MenuGroupConfig` | `group?`, `items` (`MenuItemConfig[]`); with `group` omitted only the between-group divider renders, no group label |
+
+`icon` and `shortcut` render nothing when omitted; an item with `destructive: true` shows its label in the destructive color, selection behavior unchanged.
 
 ---
 
@@ -74,6 +79,24 @@ Group label row (`li` + `role="group"`); its visual hierarchy comes from `classN
 | `className` | `string` | Custom class |
 | `...props` | `React.ComponentProps<"li">` | All native li props |
 
+#### MenuHeader
+
+Non-interactive region at the top of the menu (`li` + `role="none"`, carrying `data-menu-header`); hosts content like a user card and stays out of keyboard navigation; looks arrive via `classNames.header`.
+
+| Prop | Type | Description |
+| ----------- | ---------------------------- | ----------------------- |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"li">` | All native li props |
+
+#### MenuSeparator
+
+Between-group divider (`li` + `role="separator"`); the composed `Menu` renders it automatically after the header and before every group; when composing manually, looks arrive via `classNames.separator`.
+
+| Prop | Type | Description |
+| ----------- | ---------------------------- | ----------------------- |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"li">` | All native li props |
+
 #### MenuSubContent
 
 Submenu panel container (a `popover="manual"` div) anchored to the parent item via `anchorName`; positioning is in [useFloatingPanel](/en/docs/utils/use-floating-panel).
@@ -100,3 +123,5 @@ Submenu panel container (a `popover="manual"` div) anchored to the parent item v
 | --- | --- |
 | `[data-active]` | On an item button — present while it is the active item under hover or arrow navigation |
 | `[data-has-sub]` | On an item button — present when it opens a submenu |
+| `[data-destructive]` | On an item button — present when the item is configured with `destructive: true` |
+| `[data-menu-header]` | On the menu's top non-interactive region `li` |

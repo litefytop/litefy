@@ -51,7 +51,7 @@ The button-triggered form built on the `Select` headless core: panel, options an
 | `disabled`      | `boolean`                                       | Natively disables the trigger and forces the panel closed, defaults to `false`                      |
 | `className`     | `string`                                        | Trigger class; defaults to fitting its content                                                       |
 | `style`         | `React.CSSProperties`                           | Inline style on the trigger                                                                        |
-| `classNames`    | `{ panel?; label?; option?; value?; empty?; field?; footer?; hint?; hintKey? }` | Custom class per slot, each a `string`                                        |
+| `classNames`    | `{ panel?; label?; option?; value?; empty?; field?; hint?; hintKey? }` | Custom class per slot, each a `string`; `hint` is the keyboard-hint tooltip shell and `hintKey` the keycaps inside it, popping on keyboard focus like `Select`                                        |
 | `styles`        | `{ panel? }` — each `React.CSSProperties`       | Inline style on the panel                                                                          |
 | `...props`      | `React.ComponentProps<"button">`                | Other native button props pass to the trigger; `ref` points at the trigger and `onKeyDown` runs before the list keys |
 
