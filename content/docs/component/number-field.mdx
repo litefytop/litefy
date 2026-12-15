@@ -11,7 +11,7 @@ description: Number input on native `type=number` (triggers, wheel and arrow key
 
 <ComponentPreview name="number-field-basic" />
 
-### Field mode
+### Validation
 
 <ComponentPreview name="number-field-field" />
 
@@ -37,11 +37,10 @@ description: Number input on native `type=number` (triggers, wheel and arrow key
 | `positiveInteger` | `boolean` | Only positive integers; the value type becomes `number \| undefined`, defaults to `false` (applied on blur normalization) |
 | `prefix` | `React.ReactNode` | Left slot content (currency symbol) — content renders the slot, `null` / empty string renders nothing on that side |
 | `suffix` | `React.ReactNode` | Right slot content — same rule |
-| `label` | `React.ReactNode` | Floating label set into the notch when floated; with a `prefix` it never sinks (the prefix counts as active), floating on focus or content; supplying it enters field mode |
+| `label` | `React.ReactNode` | Floating label set into the notch when floated; with a `prefix` it never sinks (the prefix counts as active), floating on focus or content |
 | `fieldClassNames` | `FieldClassNames` | Classes for field mechanism slots (label, description, validation message) |
 | `description` | `React.ReactNode` | Field description, wired to the input via `aria-describedby` |
-| `validate` | `(value: string) => FieldValidateResult \| Promise<FieldValidateResult>` | Field validation, timed by `validateTrigger` |
-| `validateTrigger` | `'submit' \| 'change' \| 'blur'` | When to validate, defaults to `'submit'` |
+| `error` | `React.ReactNode` | Error copy, injected by `FormField`'s `{ invalid, error }`; when set the control turns invalid and the row shows |
 | `className` | `string` | Class on the shell (the field lane, see Width) |
 | `style` | `React.CSSProperties` | Inline style on the shell |
 | `classNames` | `{ leading?: string; trailing?: string; root?: SlotClassName }` | `root` receives `({ disabled }) => string`; `leading` / `trailing` are the slot classes |

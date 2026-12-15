@@ -27,7 +27,7 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - 接受 `label` 的表单控件各配一个 `field.tsx`：单实例、带 `label`，演示标签与控件同体；Input / Textarea / Password / NumberField 走 Field 组装，标签悬浮在控件内左上角；Select / MultiSelect 的标签沉在触发钮内当占位，展开或已有选中值上浮。
 - 选择控件里只有 Select / MultiSelect 有 `label`（字段机制）；Combobox / Cascader / DatePicker 没有字段标签，不配 field demo。
 - 标签的存在形态由控件自身呈现，不配「Selected: …」一类回显段落；控件已有选中值时让标签处于上浮态，未选中时沉底即可，不另加两种状态对比。
-- 字段机制里的 `description` / `validate` 归 API 表与「禁用」「字段」小节文字承载，只有需要与标签同屏说明时才在 demo 内传，不另设第二个字段 demo。
+- 字段的 `description` / `error` 归 API 表与「禁用」「校验」小节文字承载，只有需要与标签同屏说明时才在 demo 内传，不另设第二个字段 demo。
 
 ### disabled —— 禁用 demo（实现了禁用态的交互组件必有）
 
@@ -88,7 +88,7 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - list：`basic` + `vertical` 两个 demo；竖排只放 2 条短标题条目（媒体通栏 + 独立卡面，不带 description），避免 16:9 舞台装不下；`List` 的真实用法以整页模板 `templates/article-list`（富槽位）承载——模板不进示例墙，不占组件 demo 名额。
 - listbox：`basic` 分组任务清单（`ListBox` + 组头）、`compact` 紧凑档（`size="compact"`，28px 行、去行分隔线、组头同步收紧）。
 - masonry：basic 是图片墙——Masonry 挂 Image（skins）条目，高度内联 `aspectRatio` 按图片比例错落、不依赖图片加载；每张传 `previewSrc`（同 seed 低清小图）渐进加载、`fullSrc`（大图）点击放大；图源 picsum.photos，seed 固定。load-more 是懒加载图片墙——照片池 seed 固定 15 张，初始 6 条、哨兵触底每次追加 3 张，池子耗尽 `hasMore` 自动停观察；`root` 指向哨兵最近的滚动容器（预览舞台内滚动按容器相交触发，与浏览器视口无关）；条目内联 `aspectRatio` 预留尺寸（替身后端下发的图片元数据）；滚动加载属数据层编排，API 归 utils/use-load-more 文档。
-- number-field 三件：`basic` 前后置插槽裸用、`field` 双实例（Quantity 带 description 与 validate、Price 带 prefix 与 blur 校验）、`disabled` 带种子值展示禁用观感；行内步进器场景归 `number-stepper/`（用户定 2026-12-11 拆分）。
+- number-field 三件：`basic` 前后置插槽裸用、`field` 双实例（Quantity 裸用带 description、Price 由 `FormField` 包住做 blur 校验且带 prefix）、`disabled` 带种子值展示禁用观感；行内步进器场景归 `number-stepper/`（用户定 2026-12-11 拆分）。
 - number-stepper 两件（用户定 2026-12-11 拆分自 number-field）：`basic` 行内步进器——Card 内购物清单多实例步进（qty 受控 Map + 小计汇总，展示 list 行内批量场景，不进示例墙）、`disabled` 带种子值展示禁用观感。
 - number-range-input 两件：`basic` 受控区间（useState 正本、`startPlaceholder="Min"` / `endPlaceholder="Max"`、`maxLength={5}`）、`disabled` 带种子值展示禁用观感；两者直接返回组件（免居中容器豁免）。
 - page-nav（用户定 2026-12-12）：`basic` 页尾按钮型（`variant="button"`，缺省）——透明底、悬停换 accent 背景色与配对前景色，方向图标走 `previousIcon` / `nextIcon`（缺省内置左右箭头）；`inline` 页内文字型（`variant="text"` + `items`）——同一组件渲染常驻下划线的链接清单（`justify-center` 居中），文档「文字型」节挂载，不进示例墙。
@@ -104,8 +104,8 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - table（用户定 2026-12-08 拆分：`Table` 普通表格纯展示 / `DataTable` 数据表格，demo 按组件归属分挂）：`Table`——`basic`（默认形态）、`zebra`、`collapse`（折叠列）、`virtual` 各一页；数据表格 demo 归 `data-table/`。
 - tabs（用户定 2026-12-11 复刻 Semi 形态）：`basic` 默认 line、`button` / `card` 变体各一页（容器型逐变体单实例、文档逐变体挂载）、`orientation` 纵向、`disabled` 整组禁用；browser / muted 变体撤、`slash` 斜线式撤（三者 demo 均已删）。
 - multi-combobox（用户定 2026-12-10）：`basic` 静态候选（6 个姓名，预选 1 个，居中容器内定宽 16rem）——演示「输入常驻 → 候选 → 已选」三段版式与行尾删除；不做浮层与确认，宿主（DataTable 筛选面板）自备 Reset / Apply。
-- data-table（用户定 2026-12-10 重建，筛选方案 A 定稿；方案 B 退场、方案 C 降级为自组装示例）：`filter`（确认式列面板，Ant Design / Element Plus 口径；挂 `DataTableFilterFull` 全量成品——日期 / 文字子能力全注入）——列头漏斗开「搜索 + 值清单」，`ValueRow` 整行 checkbox、草稿态，底部 `Reset` 只清草稿 / `Apply` 才落规则；文字列（Task / Owner）值区换 `MultiCombobox`（Owner 列演示 `filterFetcher` 服务端检索，Task 列用数据去重值），枚举 / 数字列仍是搜索 + 勾选；日期列换 `DatePicker mode="range"` + 今天 / 未来 7 天 / 本月快捷项，两端落 `between`、单端落 `before` / `after`（`applyFilters` 的 `between` 必须两端齐备，日期不走数值比较）；工具栏内置「View」列显隐钮，`toolbarExtra` 外挂 FilterCombobox 高级筛选（紧凑 trigger，与列显隐钮同高 h-7），高级筛选规则先在 demo 侧筛成数据再交给表格叠加列头筛选；`filter-bar`（自组装示例，用户定 2026-12-10：这是消费方组合、不是组件能力）——列 `filterable: false`，`toolbarExtra` 里自己拼「紧凑 Input 搜索（contains 即输即筛）+ 枚举 `+ 字段` 弹层（CheckListBox 即点即筛）+ 条件 chip 可单条移除 / 全清」，列显隐与高级筛选复用；窄屏（`max-sm`）工具栏换行——`classNames.toolbar` 补 `flex-wrap items-start` 并把外挂条 `ms-0 w-full`，条件条整行落到 View 下方左对齐，搜索框整行，宽屏仍右贴；数据（任务清单、列配置、`ADVANCED_FIELDS` 字段契约）归 `data-table/data.ts`，`toQueryRules` 把 FilterCombobox 的单值 is / isNot 对齐执行器的字符串数组契约；文档页 `component/data-table` 挂载。
-- data-table-filter（用户定 2026-12-11 二次拆分子能力）：`lite` 核心面板——不绑 date / text 子能力，表格只收敛枚举与数字列 filterable（title / owner / dueDate 关筛选），演示「只用勾选与数字条件时不必注入子能力」的瘦身用法；列配置取 `data-table/data.ts` 的 `taskColumns` 派生；文档页 `component/data-table-filter` 的「子能力按需注入」节挂载。
+- data-table（用户定 2026-12-10 重建，筛选方案 A 定稿；方案 B 退场、方案 C 降级为自组装示例）：`filter`（确认式列面板，Ant Design / Element Plus 口径；挂 `DataTableFilter` 单一成品——四列型一次接齐）——列头漏斗开「搜索 + 值清单」，`ValueRow` 整行 checkbox、草稿态，底部 `Reset` 只清草稿 / `Apply` 才落规则；文字列（Task / Owner）值区换 `MultiCombobox`（Owner 列演示 `filterFetcher` 服务端检索，Task 列用数据去重值），枚举 / 数字列仍是搜索 + 勾选；日期列换 `DatePicker mode="range"` + 今天 / 未来 7 天 / 本月快捷项，两端落 `between`、单端落 `before` / `after`（`applyFilters` 的 `between` 必须两端齐备，日期不走数值比较）；工具栏内置「View」列显隐钮，`toolbarExtra` 外挂 FilterCombobox 高级筛选（紧凑 trigger，与列显隐钮同高 h-7），高级筛选规则先在 demo 侧筛成数据再交给表格叠加列头筛选；`filter-bar`（自组装示例，用户定 2026-12-10：这是消费方组合、不是组件能力）——列 `filterable: false`，`toolbarExtra` 里自己拼「紧凑 Input 搜索（contains 即输即筛）+ 枚举 `+ 字段` 弹层（CheckListBox 即点即筛）+ 条件 chip 可单条移除 / 全清」，列显隐与高级筛选复用；窄屏（`max-sm`）工具栏换行——`classNames.toolbar` 补 `flex-wrap items-start` 并把外挂条 `ms-0 w-full`，条件条整行落到 View 下方左对齐，搜索框整行，宽屏仍右贴；数据（任务清单、列配置、`ADVANCED_FIELDS` 字段契约）归 `data-table/data.ts`，`toQueryRules` 把 FilterCombobox 的单值 is / isNot 对齐执行器的字符串数组契约；文档页 `component/data-table` 挂载。
+- data-table-filter：文档页 `component/data-table-filter` 的用法节直接挂 `data-table/filter`（不再有瘦身变体 demo——面板四列型恒齐）。
 - filter-combobox：`basic`（组合筛选器，即紧凑 trigger——组件唯一档，用户定 2026-12-10 砍 loose：表格专用件只留紧凑）、`i18n` 语言切换、`disabled` 禁用；`compact` 变体 demo 已撤（紧凑即唯一档，无 size prop，不再单独配页）。
 - textarea 三件：`basic` 单实例带 label（多行域的标签正本）、`field` 单实例演示浮动标签字段形态、`disabled` 原生禁用；三者直接返回组件（免居中容器豁免）。
 - toast：`basic` 命令式六钮——成功 / 错误（唯一长句，演示单行省略）/ 警告 / 信息 / 可关闭 / promise，均只给 `content` 一句话；组件本身就是堆叠形态，连点即叠成一摞，不另设 stack 钮。

@@ -2,8 +2,7 @@
 import * as React from "react";
 import { CheckIcon } from "../icons/icon-check";
 import { PopoverContent, usePopoverTrigger } from "./popover";
-import { FormField, type FieldClassNames, type FieldValidateResult } from "./form-field";
-import { Field } from "./field";
+import { FieldShell, useFieldIds, type FieldClassNames } from "./field";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 export interface MultiSelectOption {
     label: string;
@@ -19,8 +18,8 @@ export interface MultiSelectProps extends Omit<React.ComponentProps<"button">, "
     trigger?: React.ReactNode;
     label?: React.ReactNode;
     description?: React.ReactNode;
-    validate?: (value: string) => FieldValidateResult | Promise<FieldValidateResult>;
-    validateTrigger?: "submit" | "change" | "blur";
+    invalid?: boolean;
+    error?: React.ReactNode;
     fieldClassNames?: FieldClassNames;
     name?: string;
     className?: string;
@@ -44,7 +43,7 @@ export interface MultiSelectProps extends Omit<React.ComponentProps<"button">, "
     disabled?: boolean;
 }
 const NO_VALUES: string[] = [];
-export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange, trigger, label, description, validate, validateTrigger, fieldClassNames, name, className, classNames, checkNode, styles, disabled, ...props }: MultiSelectProps) {
+export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange, trigger, label, description, invalid, error, fieldClassNames, name, className, classNames, checkNode, styles, disabled, ...props }: MultiSelectProps) {
     const [uncontrolledValue, setValue] = React.useState<string[]>(defaultValue);
     const isControlled = value !== undefined;
     const innerValue = isControlled ? value : uncontrolledValue;
@@ -154,21 +153,29 @@ export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange
     }, [highlight]);
     const valueText = innerValue.length > 0 ? `${innerValue.length} selected` : "";
     const defaultTrigger = (<span className={classNames?.triggerValue} data-empty={innerValue.length === 0 || undefined}>{valueText}</span>);
-    const composeBody = (field?: { id: string; describedBy: string | undefined; invalid: boolean; label?: React.ReactNode; labeled?: boolean }) => (<>
-      <Field
-        data-invalid={field?.invalid || undefined}
+    const ids = useFieldIds(props.id);
+    const describedBy = error ? ids.alertId : description !== undefined ? ids.hintId : props["aria-describedby"];
+    return (<>
+      {name && <input type="hidden" ref={hiddenRef} name={name} value={innerValue.join(",")}/>}
+      <FieldShell
+        htmlFor={ids.id}
+        labelId={ids.labelId}
+        hintId={ids.hintId}
+        alertId={ids.alertId}
+        label={label}
+        description={description}
+        error={error}
+        invalid={invalid}
+        fieldClassNames={fieldClassNames}
         disabled={disabled}
-        invalid={field?.invalid}
         focused={open}
         filled={innerValue.length > 0}
-        label={field?.labeled ? field.label : label !== null && label !== undefined ? label : undefined}
-        classNames={field?.labeled ? undefined : { label: fieldClassNames?.label }}
         className={classNames?.field}
       >
-        <button {...props} {...triggerProps} ref={setTriggerRef} type="button" role="combobox" aria-haspopup="listbox" aria-expanded={open} aria-controls={listId} aria-label={typeof label === "string" ? label : props["aria-label"]} aria-invalid={field?.invalid || undefined} aria-describedby={field?.describedBy ?? props["aria-describedby"]} disabled={disabled} id={field?.id ?? props.id} className={className}>
+        <button {...props} {...triggerProps} ref={setTriggerRef} type="button" role="combobox" aria-haspopup="listbox" aria-expanded={open} aria-controls={listId} aria-label={typeof label === "string" ? label : props["aria-label"]} aria-invalid={invalid || undefined} aria-describedby={describedBy} disabled={disabled} id={ids.id} className={className}>
           {trigger ?? defaultTrigger}
         </button>
-      </Field>
+      </FieldShell>
       <PopoverContent {...contentProps} open={open} onOpenChange={setOpenState} placement={{ matchWidth: true }} anchorName={anchorName} onKeyDown={handleListKeyDown} className={classNames?.content}>
       <ul ref={listRef} id={listId} role="listbox" aria-multiselectable="true" aria-label={typeof label === "string" ? label : undefined} className={classNames?.list} style={styles?.list}>
         {groups.map(([group, items]) => (<React.Fragment key={group}>
@@ -201,17 +208,4 @@ export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange
       </div>
       </PopoverContent>
     </>);
-    if (description === undefined && validate === undefined) {
-        return composeBody();
-    }
-    return (<FormField
-      name={name ?? ""}
-      label={label}
-      description={description}
-      validate={validate}
-      validateTrigger={validateTrigger}
-      fieldClassNames={fieldClassNames}
-    >
-      {(f) => composeBody({ id: f.id, describedBy: f.describedBy, invalid: f.invalid, label: f.label, labeled: f.labeled })}
-    </FormField>);
 }

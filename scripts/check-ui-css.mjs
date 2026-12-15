@@ -23,8 +23,8 @@ const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..", "app", "ui
 
 // relative 确有语义但闭包内找不到定位消费者的文件（相对 app/ui 的 posix 路径）
 const RELATIVE_JUSTIFIED = new Map([
-  // skins/number.tsx 壳 relative 锚定骨架渲染的聚焦提示卡——absolute 在共享 fieldHintClasses（skins/input.tsx），闭包静态扫不到
-  ["skins/number.tsx", ["relative"]],
+  // skins/number-field.tsx 壳 relative 锚定骨架渲染的聚焦提示卡——absolute 在共享 fieldHintClasses（skins/input.tsx），闭包静态扫不到
+  ["skins/number-field.tsx", ["relative"]],
   // components/form.tsx 字段壳 relative 锚定 error 覆盖层——absolute 在 fieldChromeClasses.error（用户定 2026-12-09 已迁 skins/field.tsx），闭包静态扫不到
   ["components/form.tsx", ["relative"]],
   // skins/dropdown-select.tsx 壳 relative 锚定骨架渲染的键盘提示零尺寸锚点——absolute 在 components/select.tsx（用户定 2026-12-14），

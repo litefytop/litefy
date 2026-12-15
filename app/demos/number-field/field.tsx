@@ -1,6 +1,6 @@
 "use client";
 
-import { NumberField } from "@/ui/skins";
+import { FormField, NumberField } from "@/ui/skins";
 
 export default function Demo() {
   return (
@@ -14,19 +14,26 @@ export default function Demo() {
         max={99}
         defaultValue={1}
       />
-      <NumberField
-        label="Price"
-        prefix="$"
+      <FormField
         name="price"
-        min={0}
-        max={999}
-        step={0.01}
-        defaultValue={9.99}
         validate={(value) =>
           value === "" || parseFloat(value) > 0 ? true : "Must be greater than 0"
         }
         validateTrigger="blur"
-      />
+      >
+        {(field) => (
+          <NumberField
+            label="Price"
+            prefix="$"
+            name="price"
+            min={0}
+            max={999}
+            step={0.01}
+            defaultValue={9.99}
+            {...field}
+          />
+        )}
+      </FormField>
     </div>
   );
 }

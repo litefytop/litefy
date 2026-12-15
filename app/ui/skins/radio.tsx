@@ -28,27 +28,6 @@ const labelDisabledClasses =
 const indicatorDisabledClasses =
   "group relative inline-flex size-4 shrink-0 items-center justify-center rounded-pill border-hair border-border bg-disabled shadow-unchecked motion-frame";
 
-export type RadioSize = "regular" | "compact";
-
-/* 原生档：input 不隐藏，直接走浏览器原生 radio 外观，选中色由 accent-primary 上品牌色 */
-const inputCompactClasses = /* @__PURE__ */ cn("size-3.5 shrink-0", "accent-primary cursor-pointer");
-const inputCompactDisabledClasses = /* @__PURE__ */ cn("size-3.5 shrink-0", "cursor-not-allowed");
-const labelCompactClasses =
-  "flex min-h-7 cursor-pointer select-none items-center gap-x-2 font-field text-foreground";
-const labelCompactDisabledClasses =
-  "flex min-h-7 cursor-not-allowed select-none items-center gap-x-2 font-field text-disabled-fg";
-
-const radioCompactPartClasses = {
-  input: inputCompactClasses,
-  label: labelCompactClasses,
-};
-
-const radioCompactDisabledPartClasses = {
-  input: inputCompactDisabledClasses,
-  label: labelCompactDisabledClasses,
-};
-
-
 const groupVerticalClasses = "flex flex-col";
 const groupHorizontalClasses = "flex flex-row flex-wrap gap-x-4";
 
@@ -67,22 +46,19 @@ export const radioDisabledPartClasses = {
   label: labelDisabledClasses,
 };
 
-function radioClasses(disabled: boolean | undefined, overrides?: RadioProps["classNames"], size?: RadioSize) {
-  const base = size === "compact"
-    ? (disabled ? radioCompactDisabledPartClasses : radioCompactPartClasses)
-    : (disabled ? radioDisabledPartClasses : radioPartClasses);
-  return mergeSlots(base, overrides);
+function radioClasses(disabled: boolean | undefined, overrides?: RadioProps["classNames"]) {
+  return mergeSlots(disabled ? radioDisabledPartClasses : radioPartClasses, overrides);
 }
 
-export function Radio({ className, classNames, disabled, size, ...props }: RadioProps & { size?: RadioSize }) {
+export function Radio({ className, classNames, disabled, ...props }: RadioProps) {
   return (
     <RadioHeadless
       {...props}
       disabled={disabled}
       classNames={radioClasses(disabled, {
         ...classNames,
-        label: /* @__PURE__ */ cn(size === "compact" ? (disabled ? labelCompactDisabledClasses : labelCompactClasses) : (disabled ? labelDisabledClasses : labelClasses), classNames?.label, className),
-      }, size)}
+        label: /* @__PURE__ */ cn(disabled ? labelDisabledClasses : labelClasses, classNames?.label, className),
+      })}
     />
   );
 }
@@ -91,7 +67,7 @@ export interface RadioGroupSkinProps extends RadioGroupProps {
   orientation?: "horizontal" | "vertical";
 }
 
-export function RadioGroup({ orientation, size, className, common, options, classNames, disabled, ...props }: RadioGroupSkinProps & { size?: RadioSize }) {
+export function RadioGroup({ orientation, className, common, options, classNames, disabled, ...props }: RadioGroupSkinProps) {
   return (
     <RadioGroupHeadless
       {...props}
@@ -102,9 +78,9 @@ export function RadioGroup({ orientation, size, className, common, options, clas
         classNames: radioClasses(disabled || option.disabled, {
           ...common?.classNames,
           ...option.classNames,
-        }, size),
+        }),
       }))}
-      common={{ ...common, classNames: mergeSlots(size === "compact" ? radioCompactPartClasses : radioPartClasses, common?.classNames) }}
+      common={{ ...common, classNames: mergeSlots(radioPartClasses, common?.classNames) }}
       classNames={mergeSlots({ root: /* @__PURE__ */ cn(orientation === "horizontal" ? groupHorizontalClasses : groupVerticalClasses, className), groupLabel: groupLabelClasses }, classNames)}
     />
   );

@@ -55,7 +55,7 @@ Cross-component defaults for generating UI with Litefy. Per-component usage live
 24. cell: list structures use cell — mobile menu lists, single-line and width-constrained, where the label sits with the value.
 25. NumberStepper is the inline stepper (no label slot) for compact quantity selection on cards and list rows; number inputs with a field shell use NumberField.
 
-The field mode and the mechanics of the three label layouts are documented in [Input](https://litefy.top/en/docs/component/input).
+The field shell and the mechanics of the three label layouts are documented in [Input](https://litefy.top/en/docs/component/input); validation is composed explicitly with `FormField` (see Forms).
 
 ## Tokens and Customization
 

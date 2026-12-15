@@ -1,10 +1,11 @@
-import * as React from "react";
 import { DataTableFilter as DataTableFilterHeadless } from "../components/data-table-filter";
-import type { DataTableFilterClassNames, DataTableFilterProps, DateFilterSlotProps, TextFilterSlotProps } from "../components/data-table-filter";
+import type { DataTableFilterClassNames, DataTableFilterProps } from "../components/data-table-filter";
+import type { MultiComboboxClassNames } from "../components/multi-combobox";
 import { cn, mergeSlots } from "../utils/cn";
-import { checkboxCompactPartClasses } from "./checkbox";
-import { compactHeightClasses } from "./field";
+import { checkboxDensePartClasses } from "./checkbox";
 import { popoverClasses } from "./popover";
+import { datePickerSkinProps } from "./date-picker";
+import { multiComboboxClassNames } from "./multi-combobox";
 
 /* 列头 icon 钮与值清单行本皮肤自答（与 data-table 皮肤各持一份，仍不 import 整包，用户定 2026-12-14） */
 const dataTableHeadButtonClasses = /* @__PURE__ */ cn(
@@ -17,12 +18,17 @@ const dataTableValueRowClasses =
   "flex min-h-0 cursor-pointer items-center gap-x-2 rounded-sm px-2 py-1 text-sm text-foreground " +
   "motion-frame hover:bg-accent hover:text-accent-fg has-[:checked]:font-strong";
 
-/* 列头筛选面板皮肤（用户定 2026-12-11 从 data-table 拆出）：面板紧凑档——无圆角 + 28px 双令牌
-   （与紧凑按钮齐高），令牌不外溢；触发钮沿用列头 icon 钮那串，两枚钮外观必须一致。
-   二次拆分（同日）：核心皮肤不带子能力，工厂 `createDataTableFilter` 绑槽，全量成品见 -full。 */
+/* 面板密集档：无圆角 + 28px——就地重答高度/方控令牌使面板内控件（含内嵌的 DatePicker /
+   MultiCombobox）齐压 28px，令牌不外溢；触发钮沿用列头 icon 钮那串，两枚钮外观必须一致。
+   日期与文字两块的槽类名在渲染时注入（日期要按实例合并 calendar 等嵌套槽）。 */
 
-/* 面板紧凑档：无圆角 + 28px（compactHeightClasses 就地重答高度令牌，与紧凑按钮齐高），令牌不外溢 */
-const filterPanelClasses = /* @__PURE__ */ `${popoverClasses.content} w-72 space-y-2 rounded-none p-2 ${compactHeightClasses}`;
+/* 面板内就地重答几何令牌（面板作用域，仅本面板消费） */
+const panelDenseTokenClasses =
+  "[--height-control:var(--height-compact)] [--height-field:var(--height-compact)] " +
+  "[--width-control:var(--height-compact)] [--size-control:var(--height-compact)] [--min-width-control:var(--height-compact)]";
+
+/* 面板：无圆角 + 28px 密集档，令牌不外溢 */
+const filterPanelClasses = /* @__PURE__ */ `${popoverClasses.content} w-72 space-y-2 rounded-none p-2 ${panelDenseTokenClasses}`;
 
 const panelInputClasses =
   "h-7 w-full min-w-0 rounded-none border-hair border-border bg-background px-2 text-sm text-foreground shadow-frame " +
@@ -66,23 +72,21 @@ const filterClasses: DataTableFilterClassNames = {
   panelFooter: panelFooterClasses,
 };
 
-/* 工厂：把子能力槽绑成成品面板——宿主须提升为模块级常量，勿在渲染中内联调用 */
-export function createDataTableFilter({ date, text }: { date?: React.ComponentType<DateFilterSlotProps>; text?: React.ComponentType<TextFilterSlotProps> } = {}) {
-  return function DataTableFilterBound<T extends object>({ classNames, ...props }: DataTableFilterProps<T>) {
-    const merged = mergeSlots(filterClasses as Record<string, unknown>, classNames) as DataTableFilterClassNames;
-    return (
-      <DataTableFilterHeadless
-        {...props}
-        date={date}
-        text={text}
-        classNames={{
-          ...merged,
-          checkbox: mergeSlots(checkboxCompactPartClasses, classNames?.checkbox as Record<string, string> | undefined),
-        }}
-      />
-    );
-  };
+/* 成品：四种列型一次接齐——日期 / 文字值区各自的内嵌件在这里拿到自己的槽类名 */
+export function DataTableFilter<T extends object>({ classNames, ...props }: DataTableFilterProps<T>) {
+  const merged = mergeSlots(filterClasses as Record<string, unknown>, classNames) as DataTableFilterClassNames;
+  return (
+    <DataTableFilterHeadless
+      {...props}
+      classNames={{
+        ...merged,
+        checkbox: mergeSlots(checkboxDensePartClasses, classNames?.checkbox as Record<string, string> | undefined),
+        date: datePickerSkinProps({ classNames: classNames?.date, className: "w-full" }),
+        text: mergeSlots(
+          multiComboboxClassNames,
+          classNames?.text,
+        ) as MultiComboboxClassNames,
+      }}
+    />
+  );
 }
-
-/* 核心成品：不带子能力——date / text 列走回退值区，只用枚举与数字筛选的页面用它 */
-export const DataTableFilter = /* @__PURE__ */ createDataTableFilter();

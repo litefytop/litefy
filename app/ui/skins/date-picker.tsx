@@ -9,7 +9,7 @@ import {
   calendarPopoverWidthClasses,
 } from "./calendar";
 import { cn, mergeSlots, mergeStateSlots } from "../utils/cn";
-import { pickerContentLayoutClasses } from "./picker";
+import { popoverPanelLayoutClasses } from "./popover";
 
 export const datePickerClasses = {
   root: /* @__PURE__ */ cn(fieldClassesByState(false, "keyboard"), "cursor-pointer", "has-[[data-open]]:border-primary"),
@@ -45,7 +45,7 @@ export const datePickerClasses = {
     "max-sm:w-auto max-sm:shrink-0 max-sm:justify-center max-sm:whitespace-nowrap",
     "max-sm:rounded-sm max-sm:border-control max-sm:border-border max-sm:px-3",
   ),
-  popover: /* @__PURE__ */ cn(pickerContentLayoutClasses, calendarPopoverWidthClasses, "p-3"),
+  popover: /* @__PURE__ */ cn(popoverPanelLayoutClasses, calendarPopoverWidthClasses, "p-3"),
   panel: /* @__PURE__ */ cn(calendarInPanelClasses, calendarPanelWidthClasses, "gap-y-1"),
   invalid: "text-xs text-destructive-independent",
 };

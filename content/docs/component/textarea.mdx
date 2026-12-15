@@ -28,8 +28,7 @@ description: A multiline text input with label, description and validation suppo
 | `label` | `React.ReactNode` | Floating label rendered inside the textarea's top-left corner, shrinking upward on focus or when there is content |
 | `description` | `React.ReactNode` | Helper text rendered below the textarea; replaced by the error message when validation fails |
 | `invalid` | `boolean` | Whether the textarea is in an invalid state |
-| `validate` | `(value: string) => FieldValidateResult` | Validation function; a string is the error message, `false` marks invalid with no message, `null`/`true` passes; passing it switches the textarea into field mode |
-| `validateTrigger` | `'submit' \| 'change' \| 'blur'` | When validation runs; on submit all fields gate together, and a field with an existing error revalidates on change, defaults to `'submit'` |
+| `error` | `React.ReactNode` | Error copy, injected by `FormField`'s `{ invalid, error }`; when set the control turns invalid and the row shows |
 | `fieldClassNames` | `FieldClassNames` | Custom class names for the label, description and error nodes |
 | `className` | `string` | Custom class for the textarea itself; defaults to `w-full min-w-0 max-w-[20rem]` (20rem maximum) |
 | `style` | `React.CSSProperties` | Inline style for the textarea |

@@ -5,9 +5,8 @@ import { CheckIcon } from "../icons/icon-check";
 import { XIcon as CloseIcon } from "../icons/icon-x";
 import { type CalendarClassNames, type CalendarRange, type CalendarView, Calendar } from "./calendar";
 import { Field } from "./field";
-import { PickerContent } from "./picker";
+import { PopoverContent } from "./popover";
 import { usePanelFocus } from "../utils/use-panel-focus";
-import { useFloatingPanel } from "../utils/use-floating-panel";
 import { currentDate, isSameDate, startOfMonth, toISODate } from "../utils/date-math";
 
 /** 区间模式（`mode="range"`）的值，两端都是 Date 对象；单端未选为 null。 */
@@ -162,7 +161,6 @@ export function DatePicker({
         setOpen(next);
         if (!next) setHoveredDate(null);
     };
-    useFloatingPanel({ open, panelRef, onOpenChange: handleOpenChange, restoreFocus: true });
 
     /* 受控值来自外部时同步暂存态。 */
     const signature = range ? rangeSignature(rangeValue) : singleValue ? toISODate(singleValue) : "";
@@ -370,11 +368,15 @@ export function DatePicker({
                     </span>
                 </button>
             </Field>
-            <PickerContent
+            <PopoverContent
+                open={open}
+                onOpenChange={handleOpenChange}
                 ref={panelRef}
                 id={panelId}
                 anchorName={anchorName}
-                matchWidth={false}
+                placement={{ matchWidth: false }}
+                autofocus={false}
+                restoreFocus
                 onKeyDown={(e) => {
                     if (e.key === "Escape") {
                         e.preventDefault();
@@ -433,7 +435,7 @@ export function DatePicker({
                         {rangeInvalid ? invalidText : ""}
                     </div>
                 ) : null}
-            </PickerContent>
+            </PopoverContent>
         </>
     );
 }

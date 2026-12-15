@@ -2,8 +2,8 @@ import { DataTable as DataTableHeadless } from "../components/data-table";
 import type { DataTableProps } from "../components/data-table";
 import type { TableClassNames } from "../components/table";
 import { cn, mergeSlots } from "../utils/cn";
-import { checkboxCompactPartClasses } from "./checkbox";
-import { buttonCompactVariants } from "./button";
+import { checkboxDensePartClasses } from "./checkbox";
+import { buttonDenseVariants } from "./button";
 import { popoverClasses } from "./popover";
 import { tableClasses, tableRootClasses } from "./table";
 
@@ -56,7 +56,7 @@ const valueRowClasses = dataTableValueRowClasses;
 
 const toolbarClasses = "flex items-center gap-2 pb-2 [&>[data-toolbar-extra]]:ms-auto";
 
-const columnsButtonClasses = buttonCompactVariants.outline;
+const columnsButtonClasses = buttonDenseVariants.outline;
 
 const columnsPanelClasses = /* @__PURE__ */ cn(
   popoverClasses.content,
@@ -96,7 +96,7 @@ function dataTableSkinClassNames(classNames?: TableClassNames): TableClassNames 
   const { checkbox: _checkbox, ...slots } = mergeSlots(dataTableClasses, classNames);
   return {
     ...slots,
-    checkbox: mergeSlots(checkboxCompactPartClasses, classNames?.checkbox),
+    checkbox: mergeSlots(checkboxDensePartClasses, classNames?.checkbox),
   } as TableClassNames;
 }
 

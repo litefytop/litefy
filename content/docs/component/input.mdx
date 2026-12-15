@@ -11,10 +11,6 @@ description: Input with leading and trailing slots and validation state
 
 <ComponentPreview name="input-basic" />
 
-### Compact
-
-<ComponentPreview name="input-compact" />
-
 ### Field
 
 <ComponentPreview name="input-field" />
@@ -31,17 +27,17 @@ description: Input with leading and trailing slots and validation state
 
 Input with slots and validation support.
 
+`autoComplete` defaults to `off` for generic types (text, number, date, …) so browser form autofill never pops on query or data-entry fields; `email` / `tel` / `url` / `search` keep their semantic defaults, and an explicit `autoComplete` prop always wins.
+
 | Prop | Type | Description |
 | :--- | :--- | :--- |
 | `type` | `'text' \| 'email' \| 'url' \| 'tel' \| 'search'` | Input type; the allowlist deliberately omits password — use Password (with a reveal toggle) for passwords and InputOtp for one-time codes |
 | `leading` | `ReactNode` | Leading slot content (such as an icon) |
 | `trailing` | `ReactNode` | Trailing slot content (button, icon) |
 | `invalid` | `boolean` | Whether the input is invalid |
-| `size` | `'regular' \| 'compact'` | Size tier: `compact` is 28px high with no radius, level with compact buttons; defaults to `regular` |
 | `label` | `React.ReactNode` | Floating label set into the notch when floated (focus, value or leading slot); also the accessible name |
 | `description` | `React.ReactNode` | Helper text below the input, replaced by the error message on failure |
-| `validate` | `(value: string) => FieldValidateResult` | Validation; a string is the error copy, `false` marks invalid without copy, `null` / `true` passes; supplying it enters field mode |
-| `validateTrigger` | `'submit' \| 'change' \| 'blur'` | When to validate; submit gates all fields together and an existing error re-validates on change, defaults to `'submit'` |
+| `error` | `React.ReactNode` | Error copy, injected by `FormField`'s `{ invalid, error }`; when set the control turns invalid and the row shows |
 | `fieldClassNames` | `FieldClassNames` | Classes for field mechanism slots (label, description, validation message) |
 | `className` | `string` | Field shell class; defaults to `w-full min-w-0 max-w-[20rem]` |
 | `style` | `React.CSSProperties` | Field shell inline style |

@@ -11,10 +11,6 @@ description: listbox 外观的行式多选复选清单，行 hover、整组勾�
 
 <ComponentPreview name="check-list-box-basic" />
 
-### 紧凑档
-
-<ComponentPreview name="check-list-box-compact" />
-
 ### 禁用
 
 <ComponentPreview name="check-list-box-disabled" />
@@ -31,7 +27,6 @@ description: listbox 外观的行式多选复选清单，行 hover、整组勾�
 | `onChange`   | `(values: string[]) => void`          | 值变化回调                                                          |
 | `disabled`   | `boolean`                             | 禁用所有选项，默认 `false`                                             |
 | `bare`       | `boolean`                             | 为真时去掉外框与阴影，供 Popover / Dialog 等宿主内嵌，默认 `false`（外框本身为直角）          |
-| `size`       | `"regular" \| "compact"`              | 尺寸档位：regular 44 命中行常规方框（行内边距 px-3），compact 14px 直角方框配 28px 行（行内边距 px-2），默认 `regular` |
 | `className`  | `string`                              | 自定义类名，作用于视口；宽度上限 20rem，父容器更窄时自动收缩                      |
 | `classNames` | `{ viewport?: string }`               | 视口自定义类名                                                        |
 | `...props`   | —                                     | 其余属性透传给内部 `CheckboxGroup`，如 `aria-label`                        |

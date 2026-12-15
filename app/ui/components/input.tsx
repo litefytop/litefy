@@ -1,6 +1,5 @@
 import * as React from "react";
-import { FormField, type FieldClassNames, type FieldValidateResult } from "./form-field";
-import { Field } from "./field";
+import { FieldShell, useFieldIds, type FieldClassNames } from "./field";
 
 export type InputProps = Omit<React.ComponentProps<"input">, "type" | "className"> & {
   type?: "text" | "email" | "url" | "tel" | "search";
@@ -11,8 +10,7 @@ export type InputProps = Omit<React.ComponentProps<"input">, "type" | "className
   invalid?: boolean;
   label?: React.ReactNode;
   description?: React.ReactNode;
-  validate?: (value: string) => FieldValidateResult | Promise<FieldValidateResult>;
-  validateTrigger?: "submit" | "change" | "blur";
+  error?: React.ReactNode;
   fieldClassNames?: FieldClassNames;
   [key: `data-${string}`]: string | number | null | undefined | true;
   classNames?: {
@@ -57,14 +55,13 @@ export function Input({
   leading,
   trailing,
   invalid,
+  error,
   className,
   style,
   ref,
   "data-border": border,
   label,
   description,
-  validate,
-  validateTrigger,
   fieldClassNames,
   onInput,
   ...props
@@ -77,21 +74,27 @@ export function Input({
     setUncontrolledFilled(event.currentTarget.value.length > 0);
     onInput?.(event);
   };
-  const composeField = (field?: {
-    id: string;
-    name: string;
-    describedBy: string | undefined;
-    invalid: boolean;
-    label: React.ReactNode;
-    labeled?: boolean;
-  }) => (
-    <Field
+  const ids = useFieldIds(props.id);
+  const describedBy = error
+    ? ids.alertId
+    : description !== undefined
+      ? ids.hintId
+      : props["aria-describedby"];
+  return (
+    <FieldShell
       data-border={border}
-      data-invalid={invalid || field?.invalid || props["data-invalid"] || undefined}
       disabled={props.disabled}
-      invalid={invalid || field?.invalid}
+      invalid={invalid}
       filled={filled}
-      label={field?.labeled ? field.label : undefined}
+      label={label}
+      description={description}
+      error={error}
+      required={props.required}
+      htmlFor={ids.id}
+      labelId={ids.labelId}
+      hintId={ids.hintId}
+      alertId={ids.alertId}
+      fieldClassNames={fieldClassNames}
       prefix={
         leading ? (
           <InputLeading className={classNames?.leading} style={styles?.leading}>
@@ -113,9 +116,8 @@ export function Input({
         {...props}
         ref={ref}
         onInput={handleInput}
-        id={field?.id ?? props.id}
-        name={field?.name ?? props.name}
-        placeholder={field?.labeled ? undefined : props.placeholder}
+        id={ids.id}
+        placeholder={label !== undefined ? undefined : props.placeholder}
         autoComplete={
           props.autoComplete ??
           (props.type === "email"
@@ -126,39 +128,14 @@ export function Input({
                 ? "url"
                 : props.type === "search"
                   ? "search"
-                  : undefined)
+                  : "off")
         }
-        aria-describedby={field?.describedBy ?? props["aria-describedby"]}
-        aria-invalid={invalid || field?.invalid}
-        data-invalid={invalid || field?.invalid || undefined}
+        aria-describedby={describedBy}
+        aria-invalid={invalid || undefined}
+        data-invalid={invalid || undefined}
         className={classNames?.root}
         style={styles?.root}
       />
-    </Field>
-  );
-  if (label === undefined && description === undefined && validate === undefined) {
-    return composeField();
-  }
-  return (
-    <FormField
-      name={props.name ?? ""}
-      label={label}
-      description={description}
-      required={props.required}
-      validate={validate}
-      validateTrigger={validateTrigger}
-      fieldClassNames={fieldClassNames}
-    >
-      {(f) =>
-        composeField({
-          id: f.id,
-          name: f.name,
-          describedBy: f.describedBy,
-          invalid: f.invalid,
-          label: f.label,
-          labeled: f.labeled,
-        })
-      }
-    </FormField>
+    </FieldShell>
   );
 }

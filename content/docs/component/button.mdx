@@ -11,10 +11,6 @@ description: Grid-layout button where icon and children each take one cell
 
 <ComponentPreview name="button-basic" />
 
-### Compact
-
-<ComponentPreview name="button-compact" />
-
 ### Status
 
 <ComponentPreview name="button-status" />
@@ -35,7 +31,6 @@ The button renders `icon` and `children` as two grid cells; an icon alone is the
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `size` | `"regular" \| "compact"` | Size tier: regular is 44 high at normal density, compact is 28 with tighter padding and gaps and `size-3.5` icons, for table toolbars; defaults to `"regular"` |
 | `className` | `string` | Custom class; max width defaults to 20rem (same cap as field controls), override here for wider |
 | `icon` | `React.ReactNode` | The icon cell, before children; icon size is forced by the button (`size-4`, fixed across breakpoints) |
 | `status` | `{ icon: React.ReactNode; active: boolean }` | Setting it switches to a grid. With `icon`: both cells stay, the icon swaps in place. Without: `active` shows `status.icon` before children. Presentation only — pass `disabled` / `aria-busy` yourself |

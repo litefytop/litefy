@@ -120,12 +120,6 @@
       }
     },
     {
-      "files": ["app/ui/components/picker.tsx"],
-      "rules": {
-        "jsx-a11y/role-has-required-aria-props": "off"
-      }
-    },
-    {
       "files": ["app/ui/components/filter-combobox.tsx"],
       "rules": {
         "react/refs": "off",

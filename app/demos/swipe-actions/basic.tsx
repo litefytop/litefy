@@ -50,7 +50,6 @@ export default function Demo() {
       ))}
       <Button
         data-variant="outline"
-        size="compact"
         className="mt-4"
         onClick={reset}
         disabled={rows.length === ROWS.length}

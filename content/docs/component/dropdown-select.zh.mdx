@@ -13,12 +13,6 @@ description: 按钮触发的选择器 —— 值常驻触发钮、面板随内�
 
 <ComponentPreview name="dropdown-select-basic" />
 
-### 紧凑档
-
-`size="compact"` 走 28px 无圆角档，触发钮与选项行同步收紧。
-
-<ComponentPreview name="dropdown-select-compact" />
-
 ### 窄格
 
 外壳在 `classNames.field` 上给定宽即可收窄，值照常截断读全，右侧不做后缀预留；值要读全但容不下后缀时用这一形态，字段形态的右侧预留恒为后缀让位。
@@ -40,7 +34,6 @@ description: 按钮触发的选择器 —— 值常驻触发钮、面板随内�
 | 属性            | 类型                                            | 描述                                                                                                              |
 | --------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `options`       | `(SelectOption \| SelectOptionGroup)[]`         | 要展示的选项或选项分组数组                                                                                        |
-| `size`          | `"regular" \| "compact"`                        | 尺寸档位：regular 44px 档（默认），compact 28px 无圆角档（面板免圆角补偿）                                         |
 | `value`         | `string`                                        | 受控的选中值                                                                                                      |
 | `defaultValue`  | `string`                                        | 非受控模式的默认选中值，默认 `""`                                                                                  |
 | `onValueChange` | `(value: string) => void`                       | 选中选项时触发                                                                                                    |
@@ -55,7 +48,7 @@ description: 按钮触发的选择器 —— 值常驻触发钮、面板随内�
 | `styles`        | `{ panel? }` —— 值均为 `React.CSSProperties`     | 面板内联样式                                                                                                      |
 | `...props`      | `React.ComponentProps<"button">`                | 其余原生 button 属性透传到触发钮；`ref` 指向触发钮，`onKeyDown` 先于组件的列表键执行                                |
 
-字段机制不在本组件：`label` / `description` / `validate` 属 `Select`。
+字段机制不在本组件：`label` / `description` / `error` 属 `Select`。
 
 ### SelectOption
 

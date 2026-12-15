@@ -18,10 +18,6 @@ description: 列头筛选面板——确认式草稿面板，文字列多值检�
 | 数字 | 条件行（操作符 + 数字） | `gt` / `gte` / `lt` / `lte`，大于 + 小于即区间 |
 | 日期 | 区间选择器 + 快捷项 | 双端 `between`，单端 `after` / `before` |
 
-## 子能力按需注入
-
-<ComponentPreview name="data-table-filter-lite" />
-
 ## API 参考
 
 ### DataTableFilter
@@ -35,8 +31,6 @@ description: 列头筛选面板——确认式草稿面板，文字列多值检�
 | `onChange` | `(rules: FilterRule[]) => void` | `Apply` 后回写整份规则 |
 | `texts` | `TableTexts` | 与表格共用一份文案 |
 | `classNames` | `DataTableFilterClassNames` | 面板专属槽 |
-| `date` | `ComponentType<DateFilterSlotProps>` | 日期列值区子能力槽；不传走枚举勾选回退 |
-| `text` | `ComponentType<TextFilterSlotProps>` | 文字列值区子能力槽；不传走枚举勾选回退 |
 
 ### DataTableFilterClassNames
 
@@ -50,6 +44,8 @@ description: 列头筛选面板——确认式草稿面板，文字列多值检�
 | `conditionRow` | 日期列值区 |
 | `panelFooter` | 底部 Reset / Apply 区 |
 | `checkbox` | 内嵌件的控制槽（皮肤已整注入） |
+| `date` | 内嵌 [DatePicker](/zh/docs/component/date-picker) 的槽（皮肤已整注入） |
+| `text` | 内嵌 [MultiCombobox](/zh/docs/component/multi-combobox) 的槽（皮肤已整注入） |
 
 ### TableTexts（面板消费的键）
 

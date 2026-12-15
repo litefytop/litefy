@@ -12,6 +12,12 @@ const triggerTextDisabledClasses = /* @__PURE__ */ cn(buttonVariants.disabledTex
 export const popoverWidthClasses =
   "w-fit min-w-0 max-w-[min(20rem,calc(100vw_-_1rem))]";
 
+/* 面板排布基串（用户定 2026-12-15 从 picker 皮肤搬来）：下拉与日历共用同一副描边 + 内边距 +
+   列表高度上限，谁都不再为此去引另一套选择器的皮肤。 */
+export const popoverPanelLayoutClasses =
+  "rounded-md border-frame border-border bg-popover text-popover-fg shadow-elevated p-[calc(var(--radius-md)/2)] " +
+  "[&>div:has(ol)]:max-h-64 [&>div:has(ul)]:max-h-64";
+
 const panelClasses =
   "max-h-96 rounded-md border-frame border-border " +
   "bg-popover text-popover-fg text-base leading-relaxed shadow-elevated";

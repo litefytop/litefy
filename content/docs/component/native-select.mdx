@@ -13,10 +13,6 @@ description: A native select for single-value picking — the trigger shell matc
   name="native-select-basic"
 />
 
-### Compact
-
-<ComponentPreview name="native-select-compact" />
-
 ## API Reference
 
 ### NativeSelect
@@ -26,7 +22,6 @@ A native `<select>` with a skinned trigger shell: the popup is left to the UA, a
 | Property         | Type                                     | Description                                                                 |
 | ---------------- | ---------------------------------------- | ---------------------------------------------------------------------------- |
 | `options`        | `(SelectOption \| SelectOptionGroup)[]`  | Array of options or option groups to display; groups map to `optgroup`       |
-| `size`           | `"regular" \| "compact"`                 | Size tier: regular is the 44px rounded tier (default), compact is the 28px square tier, same as Select |
 | `value`          | `string`                                 | Controlled selected value                                                    |
 | `defaultValue`   | `string`                                 | Default selected value in uncontrolled mode, defaults to `""`; shows blank when the value is not among the options |
 | `onValueChange`  | `(value: string) => void`                | Fired when an option is selected                                             |

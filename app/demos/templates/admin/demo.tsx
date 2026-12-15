@@ -100,9 +100,9 @@ function MembersSection() {
         </div>
         <div className="flex items-end gap-2">
           <div className="w-40">
-            <Select aria-label="Filter by role" size="compact" value={role} onValueChange={setRole} options={ROLE_FILTERS} />
+            <Select aria-label="Filter by role" value={role} onValueChange={setRole} options={ROLE_FILTERS} />
           </div>
-          <Button data-variant="outline" size="compact">
+          <Button data-variant="outline">
             Export CSV
           </Button>
         </div>

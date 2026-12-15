@@ -1,6 +1,5 @@
 "use client";
 import * as React from "react";
-import { FormContext } from "./form-context";
 export interface RadioRootProps extends Omit<React.ComponentProps<"input">, "type" | "className"> {
   className?: string;
 }
@@ -125,36 +124,26 @@ export function useRadioGroupSelection({
   value,
   defaultValue,
   onValueChange,
-  name,
 }: UseRadioGroupSelectionOptions) {
   const [_value, setValue] = React.useState<string | undefined>(defaultValue);
   const isControlled = value !== undefined;
   const value$ = isControlled ? value : _value;
-  const {
-    register: registerField,
-    unregister: unregisterField,
-    setFormValues,
-  } = React.useContext(FormContext);
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const initialRef = React.useRef(defaultValue);
+  /* 原生 reset 只改 DOM、不派发 change；非受控组监听所在表单的 reset 事件把状态拉回初始值。 */
   React.useEffect(() => {
-    if (!name) return;
-    registerField(name, null, (v) => {
-      const next =
-        v === null || v === undefined
-          ? undefined
-          : Array.isArray(v)
-            ? String(v[0] ?? "")
-            : String(v);
-      if (!isControlled) setValue(next);
-      else if (next !== undefined) onValueChange?.(next);
-    });
-    return () => unregisterField(name);
-  }, [name, isControlled, onValueChange, registerField, unregisterField]);
+    if (isControlled) return;
+    const form = rootRef.current?.querySelector("input")?.form ?? null;
+    if (!form) return;
+    const handleReset = () => setValue(initialRef.current);
+    form.addEventListener("reset", handleReset);
+    return () => form.removeEventListener("reset", handleReset);
+  }, [isControlled]);
   const handleSelect = (val: string) => {
     if (!isControlled) setValue(val);
     onValueChange?.(val);
-    if (name) setFormValues((prev) => ({ ...prev, [name]: val }));
   };
-  return { value$, handleSelect };
+  return { value$, handleSelect, rootRef };
 }
 export function RadioGroup({
   options,
@@ -169,7 +158,7 @@ export function RadioGroup({
   "aria-label": ariaLabel,
   common,
 }: RadioGroupProps) {
-  const { value$, handleSelect } = useRadioGroupSelection({
+  const { value$, handleSelect, rootRef } = useRadioGroupSelection({
     value,
     defaultValue,
     onValueChange,
@@ -178,6 +167,7 @@ export function RadioGroup({
   const labelId = `${React.useId()}-label`;
   return (
     <div
+      ref={rootRef}
       role="radiogroup"
       aria-label={label === undefined ? ariaLabel : undefined}
       aria-labelledby={label === undefined ? undefined : labelId}

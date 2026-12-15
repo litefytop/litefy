@@ -58,6 +58,17 @@ Imperative handle from the `ref` prop, where `FormValue = string | number | stri
 
 ### Composable Components
 
+#### FormField
+
+Field behavior: registers validation, listens to the control's value, and hands the outcome to the control as two plain props, `invalid` / `error`. Layout (label, description, error row) is rendered by the control itself through `FieldShell`, so controls never know about forms — you can use them without `FormField`, you just get no validation. See the `form-basic` example above.
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `name` | `string` | Registration name, matching the control's `name`; submit and `setValues` find the control by it |
+| `validate` | `(value: string) => FieldValidateResult \| Promise<FieldValidateResult>` | Validator; a string is the error copy, `false` marks invalid without copy, `null` / `true` passes |
+| `validateTrigger` | `'submit' \| 'change' \| 'blur'` | When to validate, defaults to `'submit'`; on submit every field gates together and a field with an existing error revalidates on change |
+| `children` | `(field: { invalid: boolean; error: React.ReactNode }) => React.ReactNode` | Renders the control and spreads `field` onto its `invalid` / `error` |
+
 #### FormSubmit
 
 Submit button reflecting submit state: while submitting or explicitly `disabled` it uses Button's disabled variant and marks `aria-busy`.

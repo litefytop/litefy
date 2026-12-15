@@ -36,33 +36,21 @@ const labelDisabledClasses = /* @__PURE__ */ cn(
 const textClasses =
   "group-has-[:checked]/label:not-group-has-[:indeterminate]/label:line-through";
 
-export type CheckboxSize = "regular" | "compact";
-
-/* 原生方框档：直角 14px、无外环光环，选中仍实心填满——整串组档，不叠覆盖类 */
-const indicatorCompactClasses =
+/* 密集行档（仅内部消费：data-table-filter 面板值清单、check-list-box 行）：直角 14px、无外环光环，
+   选中仍实心填满——整串组档，不叠覆盖类；不作为公开尺寸档位暴露 */
+const indicatorDenseClasses =
   "relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-none border-hair bg-background " +
   "text-foreground motion-frame data-selected:border-0 data-selected:bg-primary data-selected:text-primary-fg " +
   "has-[:focus-visible]:focus-ring";
-const labelCompactClasses =
+const labelDenseClasses =
   "group/label flex min-h-7 cursor-pointer select-none items-center gap-x-2 font-field text-foreground";
 
-export const checkboxCompactPartClasses = {
+export const checkboxDensePartClasses = {
   input: inputClasses,
-  indicator: indicatorCompactClasses,
+  indicator: indicatorDenseClasses,
   icon: iconClasses,
   text: textClasses,
-  label: labelCompactClasses,
-};
-
-const labelCompactDisabledClasses =
-  "group/label flex min-h-7 cursor-not-allowed select-none items-center gap-x-2 font-field text-disabled-fg";
-
-const checkboxCompactDisabledPartClasses = {
-  input: inputDisabledClasses,
-  indicator: /* @__PURE__ */ cn(indicatorCompactClasses, "border-border bg-disabled text-disabled-fg"),
-  icon: iconClasses,
-  text: textClasses,
-  label: labelCompactDisabledClasses,
+  label: labelDenseClasses,
 };
 
 
@@ -83,11 +71,8 @@ export const checkboxDisabledPartClasses = {
   label: labelDisabledClasses,
 };
 
-export function checkboxClasses(disabled: boolean | undefined, overrides?: CheckboxProps["classNames"], size?: CheckboxSize) {
-  const base = size === "compact"
-    ? (disabled ? checkboxCompactDisabledPartClasses : checkboxCompactPartClasses)
-    : (disabled ? checkboxDisabledPartClasses : checkboxPartClasses);
-  return mergeSlots(base, overrides);
+export function checkboxClasses(disabled: boolean | undefined, overrides?: CheckboxProps["classNames"]) {
+  return mergeSlots(disabled ? checkboxDisabledPartClasses : checkboxPartClasses, overrides);
 }
 
 
@@ -103,17 +88,15 @@ const groupClasses = {
 
 export const checkboxGroupClasses = groupClasses;
 
-export type CheckboxSkinProps = Omit<CheckboxProps, "size"> & { size?: CheckboxSize };
-
-export function Checkbox({ className, classNames, disabled, size, ...props }: CheckboxSkinProps) {
+export function Checkbox({ className, classNames, disabled, ...props }: CheckboxProps) {
   return (
     <CheckboxHeadless
       {...props}
       disabled={disabled}
       classNames={checkboxClasses(disabled, {
         ...classNames,
-        label: /* @__PURE__ */ cn(size === "compact" ? (disabled ? labelCompactDisabledClasses : labelCompactClasses) : (disabled ? labelDisabledClasses : labelClasses), classNames?.label, className),
-      }, size)}
+        label: /* @__PURE__ */ cn(disabled ? labelDisabledClasses : labelClasses, classNames?.label, className),
+      })}
     />
   );
 }
@@ -124,9 +107,8 @@ export function CheckboxGroup({
   options,
   classNames,
   disabled,
-  size,
   ...props
-}: CheckboxGroupProps & { size?: CheckboxSize }) {
+}: CheckboxGroupProps) {
   return (
     <CheckboxGroupHeadless
       {...props}
@@ -146,7 +128,7 @@ export function CheckboxGroup({
                 classNames: checkboxClasses(disabled || child.disabled, {
                   ...common?.classNames,
                   ...child.classNames,
-                }, size),
+                }),
               })),
             }
           : {
@@ -154,12 +136,12 @@ export function CheckboxGroup({
               classNames: checkboxClasses(disabled || option.disabled, {
                 ...common?.classNames,
                 ...option.classNames,
-              }, size),
+              }),
             },
       )}
       common={{
         ...common,
-        classNames: mergeSlots(size === "compact" ? checkboxCompactPartClasses : checkboxPartClasses, common?.classNames),
+        classNames: mergeSlots(checkboxPartClasses, common?.classNames),
       }}
     />
   );

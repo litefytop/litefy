@@ -13,10 +13,6 @@ description: 支持前后置插槽和验证状态的输入框组件
   name="input-basic"
 />
 
-### 紧凑档
-
-<ComponentPreview name="input-compact" />
-
 ### 字段
 
 <ComponentPreview name="input-field" />
@@ -35,17 +31,17 @@ description: 支持前后置插槽和验证状态的输入框组件
 
 带有插槽和验证支持的输入框组件。
 
+`autoComplete` 对通用类型（text、number、date 等）默认 `off`——查询、数据录入框不再弹出浏览器表单自动填充；`email` / `tel` / `url` / `search` 保留语义默认值，显式传入 `autoComplete` 时以传入值为准。
+
 | 属性              | 类型                                                                                            | 描述                                            |
 | ----------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
 | `type`            | `'text' \| 'email' \| 'url' \| 'tel' \| 'search'`                                               | 输入类型；白名单刻意不含 password——密码输入用 Password（带显隐开关），一次性验证码用 InputOtp |
 | `leading`         | `ReactNode`                                                                                     | 前置插槽内容（如图标）                                            |
 | `trailing`        | `ReactNode`                                                                                     | 后置插槽内容（如按钮、图标）                                         |
 | `invalid`         | `boolean`                                                                                       | 输入框是否处于无效状态                                            |
-| `size`            | `'regular' \| 'compact'`                                                                        | 尺寸档位：`compact` 高 28px、无圆角，与紧凑按钮齐高；默认 `regular` |
 | `label`           | `React.ReactNode`                                                                               | 浮动标签，浮起时嵌进上边线豁口（聚焦、有值或带前置插槽）；同时作为输入框的可访问名称 |
 | `description`     | `React.ReactNode`                                                                               | 渲染于输入框下方的辅助文字，校验失败时被错误信息替代                             |
-| `validate`        | `(value: string) => FieldValidateResult`                                                        | 校验函数；字符串为错误文案、`false` 标红无文案、`null`/`true` 通过；传入即进入字段模式 |
-| `validateTrigger` | `'submit' \| 'change' \| 'blur'`                                                                | 校验时机；提交时全字段统一门禁，已有错误时变更即重验，默认 `'submit'`               |
+| `error` | `React.ReactNode` | 错误行文案；由 `FormField` 的 `{ invalid, error }` 注入，有值即显示错误行并把控件标红 |
 | `fieldClassNames` | `FieldClassNames` | 字段机制各槽位（标签、描述、校验提示）的类名 |
 | `className`       | `string`                                                                                        | 字段外壳自定义类名；默认 `w-full min-w-0 max-w-[20rem]`（最大 20rem）        |
 | `style`           | `React.CSSProperties`                                                                           | 字段外壳内联样式                                                           |

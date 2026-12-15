@@ -13,12 +13,6 @@ description: A button-triggered selector — the value stays on the trigger and 
 
 <ComponentPreview name="dropdown-select-basic" />
 
-### Compact
-
-`size="compact"` uses the 28px no-radius row; the trigger and option rows tighten together.
-
-<ComponentPreview name="dropdown-select-compact" />
-
 ### Narrow cell
 
 Give the shell a width on `classNames.field` to squeeze it — the value truncates but still reads, and nothing is reserved on the right. Use this form when the value must be readable but the suffix no longer fits; the field form always reserves room for its suffix.
@@ -40,7 +34,6 @@ The button-triggered form built on the `Select` headless core: panel, options an
 | Prop            | Type                                            | Description                                                                                        |
 | --------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `options`       | `(SelectOption \| SelectOptionGroup)[]`         | Options or option groups to render                                                                 |
-| `size`          | `"regular" \| "compact"`                        | Size tier: regular 44px (default), compact 28px no-radius (panel drops the radius inset)            |
 | `value`         | `string`                                        | Controlled selected value                                                                          |
 | `defaultValue`  | `string`                                        | Default value in uncontrolled mode, `""` by default                                                |
 | `onValueChange` | `(value: string) => void`                       | Fires when an option is selected                                                                   |
@@ -55,7 +48,7 @@ The button-triggered form built on the `Select` headless core: panel, options an
 | `styles`        | `{ panel? }` — each `React.CSSProperties`       | Inline style on the panel                                                                          |
 | `...props`      | `React.ComponentProps<"button">`                | Other native button props pass to the trigger; `ref` points at the trigger and `onKeyDown` runs before the list keys |
 
-The field mechanism is not part of this component: `label` / `description` / `validate` belong to `Select`.
+The field mechanism is not part of this component: `label` / `description` / `error` belong to `Select`.
 
 ### SelectOption
 

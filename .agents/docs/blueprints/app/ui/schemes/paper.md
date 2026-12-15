@@ -10,3 +10,4 @@
 6. 尺寸闭集不可局部覆盖：`min-height` 承内容增高，跨页分页归业务；改纸型即换类，不在档位类上叠 `w-full` 取窄屏适配（要流式宽度用 `paper` + 自己的宽度）。`cn` 的 `paper` 分组收敛全部档位互斥，`paper` 基类不入分组。
 7. 打印车道：不在 CSS 写 `@page size`——一旦声明具体尺寸（含 `portrait`/`landscape` 关键字），Chromium 即锁打印面板的纸张与方向选项，破坏「缺 A5 纸人工换 A4 纵向占半张」的降级流程；`@page` 只写 `margin: 0`，纸张类自带物理尺寸，对话框换纸即按该尺寸 100% 排布（默认 A4 纵向时 A5 横向单据占上半张），纸型默认值交打印机驱动与对话框记忆。浏览器不按 `min-height` 自动换页，消费方自挂 `break-after: page`。打印按钮归细指针设备：`window.print()` 在手机与平板上有基线支持，坏的是「只印这一块」——iOS / iPadOS 的 iframe 打印把父页面送进打印面板，Android Chrome 的 `afterprint` 在面板还开着时就触发、清理逻辑会提前拆掉 iframe；故 demo 的 Print 按钮挂 `pointer-coarse:hidden`，`printSheet` 不做 UA 嗅探、不加平台判断。
 8. 专属令牌：`--paper-surface` / `--paper-ink`（机制值，三案同值，声明在 `:root`；`@media print` 亦读同值，无需重答）。
+9. 黑白附加类 `paper-mono`：opt-in、不互斥，与任意纸型类叠加（`paper-a4 paper-mono`），不入 `cn` 的 `paper` 分组；实现是对纸元素整体 `filter: grayscale(1)`——令牌色、渐变通道与 JS 驱动的图表色一并转亮度灰度，屏显与打印同答（所见即所得，彩色打印机也按消费方要求出黑白）。纸面本身已是近白近黑，该类只治理纸内彩色内容；不为尺寸类出黑白变体（组合爆炸），也不默认挂在 `paper` 上（彩色打印机用户行为不变）。

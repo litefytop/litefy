@@ -1,6 +1,6 @@
-# NumberField 皮肤（app/ui/skins/number.tsx）
+# NumberField 皮肤（app/ui/skins/number-field.tsx）
 
-做什么：NumberField 皮肤——服务数字输入框（`components/number-field.md`）：复用 headless `Field` 定位框；行内步进器壳已拆出（见 `skins/stepper.md`），本文件无双形态分支。
+做什么：NumberField 皮肤——服务数字输入框（`components/number-field.md`）：复用 headless `Field` 定位框；行内步进器壳已拆出（见 `skins/number-stepper.md`），本文件无双形态分支。
 
 ## 组合
 
@@ -10,7 +10,7 @@
 
 ## 步骤
 
-1. 服务数字输入框（`components/number-field.md`）：复用 headless `Field` 定位框；行内步进器壳已拆出（见 `skins/stepper.md`），本文件无双形态分支。
+1. 服务数字输入框（`components/number-field.md`）：复用 headless `Field` 定位框；行内步进器壳已拆出（见 `skins/number-stepper.md`），本文件无双形态分支。
 2. 壳（用户定 2026-12-09 定位式）：`fieldClasses`（relative flex、`rounded-md border-frame border-border` 描边、**透明面**——不写 `bg-background`、不写 `shadow-frame`，无浅灰填充块）+ `min-h-[calc(var(--height-field)+2px)] items-stretch motion-frame cursor-text`，`focus-within:focus-ring` 焦点环与 `field-invalid` 角色类挂 Field 根（边转 `destructive-fg` + focus-within 危险环，见 `.agents/docs/schemes.md`「共享角色类」第 3 条）；未聚焦时值文字转 `destructive-independent`（`aria-invalid` 读法）；禁用挂 `bg-disabled` 面与 `shadow-frame`（`fieldClassesByState(true)` 底串 + 禁用档叠加：禁用文字色 + `select-none cursor-not-allowed`，不留正常态焦点类）；组内后代强制 `m-0`、无 gap。
 3. 三槽：宽度走字段车道 `w-full min-w-0 max-w-[20rem]`；`prefix` → `Field.prefix`、`suffix` → `Field.suffix`（共享附件类 `fieldAddonClasses` / `fieldTrailingClasses`，`px-3` 呼吸、透明融入、文字色继承壳），input 为输入区；字符串 `prefix` / `suffix` 文字整形（`text-sm font-field`）由附件槽类承担，自定义节点直通。
    - 同带：输入区与附件槽 padding 恒定（值文字与图标同轴居中，浮起时零位移，用户定 2026-12-09 聚焦不抖）；插件宽度不参与任何计算。

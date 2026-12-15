@@ -6,7 +6,7 @@
 
 - [field](./field.md) — 使用其 `Field`
 - [floating-position](../utils/floating-position.md) — 使用其 `useFloatingPosition`
-- [form-field](./form-field.md) — 使用其 `FormField`、`FieldClassNames`、`FieldValidateResult`
+- [field](./field.md) — 使用其 `FieldShell`、`useFieldIds`、`FieldClassNames`
 - [use-floating-panel](../utils/use-floating-panel.md) — 使用其 `useFloatingPanel`
 - [tooltip](./tooltip.md) — 使用其 `TooltipContent`、`useTooltipWiring`
 
@@ -17,7 +17,7 @@
 - 导出 `Select` 与类型 `SelectOption`（label/value/`disabled`）、`SelectOptionGroup`（group/options）、`SelectClassNames`、`SelectProps`；`value` 受控或 `defaultValue=""`，`open` 受控或内部初值 false，`onValueChange`/`onOpenChange` 始终回调
 - `options` 拍平为 `flat`；触发钮文本取 `flat` 中匹配 `value` 的 label，缺失时值区留空（`<span className={classNames.value} data-empty>` 由皮肤隐去），空态文案由沉底标签承担；`name` 存在时额外渲染同名 hidden input，值变化时于隐藏域派发 `change`（供 Field 重验）
 - 标签形态：`label` 传入时交给 `Field.label`（浮层，DOM 在触发 button 之前），悬浮由 Field 的 `data-float` 统一判定；`label` 为字符串时兼作触发钮与面板的可访问名，非字符串 `label` 时回退 `props["aria-label"]`（不随 Field 浮层重复播报）
-- 字段 props：`description` / `validate` / `validateTrigger` / `fieldClassNames`，组装条件为 `description`、`validate` 任一传入（render-prop，触发钮接线 `id` / `aria-describedby` / `aria-invalid`，name 隐藏域已自带；组装 FormField 时 `label` 不传给 FormField——标签已在触发钮内）；不传保持纯选择器 DOM。chrome 标签不用于 Select——行内标签由 `label` prop 承担
+- 字段 props（用户定 2026-12-15）：`label` / `description` 是控件自己的，`invalid` / `error` 是校验结果，由调用方 `FormField` 经 `{...field}` 注入（普通 props，控件不 import 表单）；`id` 由 `useFieldIds` 算，label 的 `htmlFor`、控件 `id`、`aria-describedby`（有 error 指 alertId、有 description 指 hintId）同一根；`fieldClassNames` 覆盖壳槽位
 - 触发钮：`type=button`、`role="combobox"`（select-only 模式）、`disabled`、`aria-haspopup="listbox"`（可被 props 覆盖）、`aria-expanded`、`aria-controls` 指向面板、`aria-activedescendant` 指向高亮选项 id、`data-open`、`data-anchor-name="--select-{uid}"`；尾部 chevron 交 `Field.suffix` 容器（容器类由 `classNames.suffix` 提供，皮肤贴 pointer-events-none 覆层盒——点击穿透到触发钮，combobox trailing 同款，用户定 2026-12-10），`ChevronDown` 带 `aria-hidden` 与 `data-open`
 - 键盘（disabled 时整体失效）：ArrowDown/ArrowUp 关闭时开面板，开启时在 `flat` 内循环移高亮；Enter/Space 有高亮则提交否则开关；Escape 关闭；Home/End 到首/尾；Tab 关闭但不拦截
 - 指针接管高亮（用户定 2026-12-11，高亮单源）：选项 `onMouseMove` 把同一个 `highlightIndex` 挪到指针所在行，值相同不写；整体禁用或该选项禁用时不接管（高亮可留在别处，Enter 空转照旧）。`data-highlighted` / `aria-activedescendant` 只有这一个来源，键盘与指针不会各亮一行；皮肤因此只写 `data-[highlighted=true]` 一条颜色道（skins/select.md 第 6 条）

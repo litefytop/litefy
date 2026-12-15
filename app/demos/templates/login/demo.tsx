@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Form, FormSubmit, Input, Password } from "@/ui/skins";
+import { Button, Form, FormField, FormSubmit, Input, Password } from "@/ui/skins";
 
 export default function Demo() {
   return (
@@ -23,17 +23,18 @@ export default function Demo() {
               return true;
             }}
           >
-            <Input
+            <FormField
               name="email"
-              type="email"
-              label="Email"
               validate={(value) => (value.length === 0 ? "Email is required" : null)}
-            />
-            <Password
+            >
+              {(field) => <Input name="email" type="email" label="Email" {...field} />}
+            </FormField>
+            <FormField
               name="password"
-              label="Password"
               validate={(value) => (value.length === 0 ? "Password is required" : null)}
-            />
+            >
+              {(field) => <Password name="password" label="Password" {...field} />}
+            </FormField>
           </Form>
 
           <Button data-variant="text" className="self-center">

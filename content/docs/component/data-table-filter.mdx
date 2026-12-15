@@ -18,10 +18,6 @@ description: Column header filter panel — confirm-style draft panel with multi
 | Number | Condition rows (operator + number) | `gt` / `gte` / `lt` / `lte`; greater than + less than is a range |
 | Date | Range picker + presets | Both ends `between`, one end `after` / `before` |
 
-## Injecting sub-features
-
-<ComponentPreview name="data-table-filter-lite" />
-
 ## API Reference
 
 ### DataTableFilter
@@ -35,8 +31,6 @@ description: Column header filter panel — confirm-style draft panel with multi
 | `onChange` | `(rules: FilterRule[]) => void` | Writes the full rule set back on `Apply` |
 | `texts` | `TableTexts` | Shared with the table |
 | `classNames` | `DataTableFilterClassNames` | Panel-specific slots |
-| `date` | `ComponentType<DateFilterSlotProps>` | Date column value-area slot; omitted falls back to enum checkboxes |
-| `text` | `ComponentType<TextFilterSlotProps>` | Text column value-area slot; omitted falls back to enum checkboxes |
 
 ### DataTableFilterClassNames
 
@@ -50,6 +44,8 @@ description: Column header filter panel — confirm-style draft panel with multi
 | `conditionRow` | Date column value area |
 | `panelFooter` | Reset / Apply footer |
 | `checkbox` | Control slot of embedded parts (the skin injects it whole) |
+| `date` | Slot of the embedded [DatePicker](/en/docs/component/date-picker) (the skin injects it whole) |
+| `text` | Slot of the embedded [MultiCombobox](/en/docs/component/multi-combobox) (the skin injects it whole) |
 
 ### TableTexts (keys the panel consumes)
 

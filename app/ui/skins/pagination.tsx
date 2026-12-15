@@ -2,7 +2,12 @@ import { Pagination as PaginationHeadless } from "../components/pagination";
 import type { PaginationProps } from "../components/pagination";
 import { cn, mergeStateSlots } from "../utils/cn";
 import { buttonInlineClasses } from "./button";
-import { compactHeightClasses } from "./field";
+
+/* 分页条密集聚拢：就地重答高度/方控令牌使整条分页压到 28px（与表内面板齐高），
+   令牌仅本组件作用域消费 */
+const paginationDenseTokenClasses =
+  "[--height-control:var(--height-compact)] [--height-field:var(--height-compact)] " +
+  "[--width-control:var(--height-compact)] [--size-control:var(--height-compact)] [--min-width-control:var(--height-compact)]";
 
 
 const controlsClasses = "flex min-w-0 flex-wrap items-center gap-x-2 gap-y-2";
@@ -61,11 +66,11 @@ export function Pagination({ className, classNames, summary, ...props }: Paginat
       {...props}
       summary={summary}
       className={/* @__PURE__ */ cn(
-        /* 紧凑档（用户定 2026-12-10）：左聚拢不占满表宽 + 28px 紧凑档五令牌齐压——
+        /* 密集聚拢（用户定 2026-12-10）：左聚拢不占满表宽 + 28px 密集档五令牌齐压——
            派生令牌（--width-control 等）在 :root 求值后继承，单压 --height-control 只降高度，
-           按钮会成 44×28 长方形；共享 compactHeightClasses 齐压才得 28px 正方 */
+           按钮会成 44×28 长方形；齐压才得 28px 正方 */
         "@container flex w-full min-w-0 flex-wrap items-center gap-x-2 gap-y-2 " +
-          compactHeightClasses,
+          paginationDenseTokenClasses,
         className,
       )}
       classNames={mergeStateSlots(

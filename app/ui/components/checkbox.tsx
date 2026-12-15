@@ -1,7 +1,6 @@
 import * as React from "react";
 import { CheckIcon } from "../icons/icon-check";
 import { MinusIcon } from "../icons/icon-minus";
-import { FormContext } from "./form-context";
 export interface CheckboxRootProps extends Omit<React.ComponentProps<"input">, "type" | "className" | "value"> {
     className?: string;
     value?: string;
@@ -123,33 +122,39 @@ export interface UseCheckboxGroupSelectionOptions {
     onChange?: (values: string[]) => void;
     name?: string;
 }
-export function useCheckboxGroupSelection({ value, defaultValue = EMPTY_VALUES, onChange, name }: UseCheckboxGroupSelectionOptions) {
+/* 组内已勾选值从 DOM 读，而不是从闭包里的旧数组推：Form.setValues 会在同一帧里
+   连点多个勾选框，闭包里的数组不会跟着更新，推出来的结果会丢值。 */
+const checkedValuesOf = (root: HTMLElement | null): string[] =>
+    root
+        ? Array.from(root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]:checked')).map((el) => el.value)
+        : [];
+export function useCheckboxGroupSelection({ value, defaultValue = EMPTY_VALUES, onChange }: UseCheckboxGroupSelectionOptions) {
     const [_value, setValue] = React.useState<string[]>(defaultValue);
     const isControlled = value !== undefined;
     const value$ = isControlled ? value : _value;
     const selectedSet = React.useMemo(() => new Set(value$), [value$]);
-    const { register: registerField, unregister: unregisterField, setFormValues, } = React.useContext(FormContext);
+    const rootRef = React.useRef<HTMLDivElement>(null);
+    const initialRef = React.useRef(defaultValue);
+    /* 原生 reset 只改 DOM、不派发 change，React 收不到；非受控组监听所在表单的
+       reset 事件，把内部状态拉回初始值，否则界面与状态会各说各话。 */
     React.useEffect(() => {
-        if (!name)
+        if (isControlled)
             return;
-        registerField(name, null, (v) => {
-            const next = v === null ? [] : Array.isArray(v) ? v.map(String) : [String(v)];
-            if (!isControlled)
-                setValue(next);
-            onChange?.(next);
-        });
-        return () => unregisterField(name);
-    }, [name, isControlled, onChange, registerField, unregisterField]);
+        const form = rootRef.current?.querySelector("input")?.form ?? null;
+        if (!form)
+            return;
+        const handleReset = () => setValue(initialRef.current);
+        form.addEventListener("reset", handleReset);
+        return () => form.removeEventListener("reset", handleReset);
+    }, [isControlled]);
     const handleToggle = (val: string) => {
-        const next = selectedSet.has(val) ? value$.filter((v) => v !== val) : [...value$, val];
-        if (!isControlled) {
+        const domValues = isControlled ? null : checkedValuesOf(rootRef.current);
+        const next = domValues ?? (selectedSet.has(val) ? value$.filter((v) => v !== val) : [...value$, val]);
+        if (!isControlled)
             setValue(next);
-        }
         onChange?.(next);
-        if (name)
-            setFormValues((prev) => ({ ...prev, [name]: next }));
     };
-    return { value$, selectedSet, handleToggle };
+    return { value$, selectedSet, handleToggle, rootRef };
 }
 export function checkboxGroupArrowNav(e: React.KeyboardEvent<HTMLElement>, selector = 'input[type="checkbox"]:not(:disabled)') {
     if (e.key !== "ArrowDown" &&
@@ -172,9 +177,9 @@ export function checkboxGroupArrowNav(e: React.KeyboardEvent<HTMLElement>, selec
     inputs[(index + delta + inputs.length) % inputs.length]?.focus();
 }
 export function CheckboxGroup({ options, value, defaultValue = EMPTY_VALUES, onChange, name, disabled, label, className, classNames, common, "aria-label": ariaLabel, }: CheckboxGroupProps) {
-    const { selectedSet, handleToggle } = useCheckboxGroupSelection({ value, defaultValue, onChange, name });
+    const { selectedSet, handleToggle, rootRef } = useCheckboxGroupSelection({ value, defaultValue, onChange, name });
     const labelId = `${React.useId()}-label`;
-    return (<div role="group" aria-label={label === undefined ? ariaLabel : undefined} aria-labelledby={label === undefined ? undefined : labelId} className={[classNames?.root, className].filter(Boolean).join(" ") || undefined} onKeyDown={(e) => checkboxGroupArrowNav(e)}>
+    return (<div ref={rootRef} role="group" aria-label={label === undefined ? ariaLabel : undefined} aria-labelledby={label === undefined ? undefined : labelId} className={[classNames?.root, className].filter(Boolean).join(" ") || undefined} onKeyDown={(e) => checkboxGroupArrowNav(e)}>
       {label !== undefined && (<span id={labelId} className={classNames?.groupLabel}>
           {label}
         </span>)}

@@ -13,10 +13,6 @@ description: 原生 select 单值选择器——触发壳与 Select 同观感，
   name="native-select-basic"
 />
 
-### 紧凑档
-
-<ComponentPreview name="native-select-compact" />
-
 ## API 参考
 
 ### NativeSelect
@@ -26,7 +22,6 @@ description: 原生 select 单值选择器——触发壳与 Select 同观感，
 | 属性              | 类型                                     | 描述                                                                 |
 | ----------------- | ---------------------------------------- | -------------------------------------------------------------------- |
 | `options`         | `(SelectOption \| SelectOptionGroup)[]`  | 要展示的选项或选项分组数组，分组映射 `optgroup`                          |
-| `size`            | `"regular" \| "compact"`                 | 尺寸档位：regular 44px 圆角档（默认），compact 28px 无圆角档，同 Select     |
 | `value`           | `string`                                 | 受控的选中值                                                            |
 | `defaultValue`    | `string`                                 | 非受控模式的默认选中值，默认 `""`；值不在 options 中时显示空白               |
 | `onValueChange`   | `(value: string) => void`                | 选中选项时触发                                                          |

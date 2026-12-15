@@ -3,8 +3,7 @@ import * as React from "react";
 import { ChevronDownIcon } from "../icons/icon-chevron-down";
 import { useFloatingPanel } from "../utils/use-floating-panel";
 import { useFloatingPosition } from "../utils/floating-position";
-import { FormField, type FieldClassNames, type FieldValidateResult } from "./form-field";
-import { Field } from "./field";
+import { FieldShell, useFieldIds, type FieldClassNames } from "./field";
 import { TooltipContent, useTooltipWiring } from "./tooltip";
 export type SelectOption = {
     label: string;
@@ -36,8 +35,8 @@ export interface SelectClassNames {
     align?: "start" | "center" | "end";
     label?: React.ReactNode;
     description?: React.ReactNode;
-    validate?: (value: string) => FieldValidateResult | Promise<FieldValidateResult>;
-    validateTrigger?: "submit" | "change" | "blur";
+    invalid?: boolean;
+    error?: React.ReactNode;
     fieldClassNames?: FieldClassNames;
     name?: string;
     className?: string;
@@ -48,7 +47,7 @@ export interface SelectClassNames {
         panel?: React.CSSProperties;
     };
 }
-export function Select({ options, value: controlledValue, defaultValue = "", onValueChange, label, description, validate, validateTrigger, fieldClassNames, disabled, name, className, style, "aria-haspopup": ariaHasPopup, classNames, chevronNode, styles, open: controlledOpen, onOpenChange, align = "center", ref, ...props }: SelectProps) {
+export function Select({ options, value: controlledValue, defaultValue = "", onValueChange, label, description, invalid, error, fieldClassNames, disabled, name, className, style, "aria-haspopup": ariaHasPopup, classNames, chevronNode, styles, open: controlledOpen, onOpenChange, align = "center", ref, ...props }: SelectProps) {
     const isControlled = controlledValue !== undefined;
     const isOpenControlled = controlledOpen !== undefined;
     const uid = React.useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "");
@@ -183,20 +182,28 @@ export function Select({ options, value: controlledValue, defaultValue = "", onV
     const renderOption = (option: SelectOption, index: number) => (<div key={option.value} id={`${anchorName}-${index}`} role="option" aria-selected={option.value === value} data-highlighted={highlightIndex === index || undefined} data-selected={option.value === value || undefined} data-disabled={disabled || option.disabled || undefined} aria-disabled={disabled || option.disabled || undefined} onClick={disabled || option.disabled ? undefined : () => commit(option)} onMouseMove={disabled || option.disabled || highlightIndex === index ? undefined : () => setHighlightIndex(index)} className={classNames?.option}>
       {option.label}
     </div>);
-    const composeBody = (field?: { id: string; describedBy: string | undefined; invalid: boolean; label?: React.ReactNode; labeled?: boolean }) => (<>
+    const ids = useFieldIds(props.id);
+    const describedBy = error ? ids.alertId : description !== undefined ? ids.hintId : props["aria-describedby"];
+    return (<>
       {name && <input type="hidden" ref={hiddenRef} name={name} value={value}/>}
-      <Field
-        data-invalid={field?.invalid || undefined}
+      <FieldShell
+        htmlFor={ids.id}
+        labelId={ids.labelId}
+        hintId={ids.hintId}
+        alertId={ids.alertId}
+        label={label}
+        description={description}
+        error={error}
+        invalid={invalid}
+        fieldClassNames={fieldClassNames}
         disabled={disabled}
-        invalid={field?.invalid}
         focused={open}
         filled={Boolean(selectedLabel)}
-        label={field?.labeled ? field.label : label !== null && label !== undefined ? label : undefined}
-        classNames={{ label: field?.labeled ? undefined : fieldClassNames?.label, suffix: classNames?.suffix }}
+        classNames={{ suffix: classNames?.suffix }}
         className={classNames?.field}
         suffix={chevronNode ?? <ChevronDownIcon aria-hidden className={classNames?.chevron} data-open={open || undefined}/>}
       >
-      <button {...props} ref={setTriggerRef} type="button" role="combobox" disabled={disabled} id={field?.id ?? props.id} aria-describedby={field?.describedBy ?? props["aria-describedby"]} aria-invalid={field?.invalid || undefined} aria-label={typeof label === "string" ? label : props["aria-label"]} aria-haspopup={ariaHasPopup ?? "listbox"} aria-expanded={open} aria-controls={`${anchorName}-panel`} aria-activedescendant={open && highlightIndex !== null ? `${anchorName}-${highlightIndex}` : undefined} data-open={open || undefined} data-anchor-name={anchorName} onClick={() => !disabled && setOpenState(!open)} onKeyDown={handleTriggerKeyDown} onFocus={(event) => {
+      <button {...props} ref={setTriggerRef} type="button" role="combobox" disabled={disabled} id={ids.id} aria-describedby={describedBy} aria-invalid={invalid || undefined} aria-label={typeof label === "string" ? label : props["aria-label"]} aria-haspopup={ariaHasPopup ?? "listbox"} aria-expanded={open} aria-controls={`${anchorName}-panel`} aria-activedescendant={open && highlightIndex !== null ? `${anchorName}-${highlightIndex}` : undefined} data-open={open || undefined} data-anchor-name={anchorName} onClick={() => !disabled && setOpenState(!open)} onKeyDown={handleTriggerKeyDown} onFocus={(event) => {
           props.onFocus?.(event);
           hintWiring.focus();
         }} onBlur={(event) => {
@@ -206,7 +213,7 @@ export function Select({ options, value: controlledValue, defaultValue = "", onV
         <span className={classNames?.value} data-empty={!selectedLabel || undefined}>{selectedLabel ?? ""}</span>
       </button>
       <span aria-hidden data-anchor-name={hintAnchor} className="pointer-events-none absolute right-0 top-0 size-0"/>
-      </Field>
+      </FieldShell>
       <TooltipContent id={hintId} anchorName={hintAnchor} delay={0} aria-hidden data-float-side="top" data-float-align="end" data-float-gap={8} className={classNames?.hint}>
         <span data-hint="">
           <kbd data-hint-key="" className={classNames?.hintKey}>↑</kbd>
@@ -235,17 +242,4 @@ export function Select({ options, value: controlledValue, defaultValue = "", onV
           </>)}
       </div>
     </>);
-    if (description === undefined && validate === undefined) {
-        return composeBody();
-    }
-    return (<FormField
-      name={name ?? ""}
-      label={label}
-      description={description}
-      validate={validate}
-      validateTrigger={validateTrigger}
-      fieldClassNames={fieldClassNames}
-    >
-      {(f) => composeBody({ id: f.id, describedBy: f.describedBy, invalid: f.invalid, label: f.label, labeled: f.labeled })}
-    </FormField>);
 }

@@ -1,7 +1,6 @@
 "use client";
 import * as React from "react";
-import { FormField, type FieldClassNames, type FieldValidateResult } from "./form-field";
-import { Field } from "./field";
+import { FieldShell, useFieldIds, type FieldClassNames } from "./field";
 import { normalizeNumberValue } from "../utils/number-value";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 
@@ -41,8 +40,7 @@ export type NumberFieldProps = Omit<
   disabled?: boolean;
   label?: React.ReactNode;
   description?: React.ReactNode;
-  validate?: (value: string) => FieldValidateResult | Promise<FieldValidateResult>;
-  validateTrigger?: "submit" | "change" | "blur";
+  error?: React.ReactNode;
   fieldClassNames?: FieldClassNames;
   onValueChange?: ((value?: number) => void) | ((value?: string) => void);
 };
@@ -67,8 +65,7 @@ export function NumberField(props: NumberFieldProps) {
     "data-border": border,
     label,
     description,
-    validate,
-    validateTrigger,
+    error,
     fieldClassNames,
     ...rest
   } = props;
@@ -115,17 +112,33 @@ export function NumberField(props: NumberFieldProps) {
     rest.onBlur?.(e);
   };
   const state = { disabled: disabled ?? false };
-  const composeBox = (field?: {
-    id: string;
-    name: string;
-    describedBy: string | undefined;
-    invalid: boolean;
-    label: React.ReactNode;
-    labeled?: boolean;
-  }) => {
-    const describedBy =
-      [field?.describedBy, rest["aria-describedby"]].filter(Boolean).join(" ") || undefined;
-    const root = (
+  const ids = useFieldIds(rest.id);
+  const describedBy =
+    [error ? ids.alertId : description !== undefined ? ids.hintId : undefined, rest["aria-describedby"]]
+      .filter(Boolean)
+      .join(" ") || undefined;
+  return (
+    <FieldShell
+      data-border={border}
+      htmlFor={ids.id}
+      labelId={ids.labelId}
+      hintId={ids.hintId}
+      alertId={ids.alertId}
+      label={label}
+      description={description}
+      error={error}
+      invalid={invalid}
+      required={rest.required}
+      fieldClassNames={fieldClassNames}
+      disabled={disabled}
+      filled={String(value).length > 0}
+      prefix={prefix}
+      suffix={suffix}
+      className={className}
+      style={style}
+      classNames={{ prefix: classNames?.leading, suffix: classNames?.trailing }}
+      styles={{ prefix: styles?.leading, suffix: styles?.trailing }}
+    >
       <NumberRoot
         {...rest}
         type="number"
@@ -138,58 +151,14 @@ export function NumberField(props: NumberFieldProps) {
         onFocus={rest.onFocus}
         onBlur={handleBlur}
         onKeyDown={rest.onKeyDown}
-        id={field?.id ?? rest.id}
-        name={field?.name ?? rest.name}
-        placeholder={field?.labeled ? undefined : rest.placeholder}
+        id={ids.id}
+        placeholder={label !== undefined ? undefined : rest.placeholder}
         aria-describedby={describedBy}
-        aria-invalid={invalid || field?.invalid}
-        data-invalid={invalid || field?.invalid || undefined}
+        aria-invalid={invalid || undefined}
+        data-invalid={invalid || undefined}
         className={resolveSlotClassName(classNames?.root, state)}
         style={styles?.root}
       />
-    );
-    return (
-      <Field
-        data-border={border}
-        data-invalid={invalid || field?.invalid || undefined}
-        disabled={disabled}
-        invalid={invalid || field?.invalid}
-        filled={String(value).length > 0}
-        label={field?.labeled ? field.label : undefined}
-        prefix={prefix}
-        suffix={suffix}
-        className={className}
-        style={style}
-        classNames={{ prefix: classNames?.leading, suffix: classNames?.trailing }}
-        styles={{ prefix: styles?.leading, suffix: styles?.trailing }}
-      >
-        {root}
-      </Field>
-    );
-  };
-  if (label === undefined && description === undefined && validate === undefined) {
-    return composeBox();
-  }
-  return (
-    <FormField
-      name={rest.name ?? ""}
-      label={label}
-      description={description}
-      required={rest.required}
-      validate={validate}
-      validateTrigger={validateTrigger}
-      fieldClassNames={fieldClassNames}
-    >
-      {(f) =>
-        composeBox({
-          id: f.id,
-          name: f.name,
-          describedBy: f.describedBy,
-          invalid: f.invalid,
-          label: f.label,
-          labeled: f.labeled,
-        })
-      }
-    </FormField>
+    </FieldShell>
   );
 }

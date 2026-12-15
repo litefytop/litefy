@@ -2,12 +2,11 @@
 import * as React from "react";
 import { EyeIcon } from "../icons/icon-eye";
 import { EyeOffIcon } from "../icons/icon-eye-off";
-import { FormField, type FieldClassNames, type FieldValidateResult } from "./form-field";
-import { Field, type FieldProps } from "./field";
+import { FieldShell, useFieldIds, type FieldClassNames, type FieldShellProps } from "./field";
 import { TooltipContent, useTooltipWiring } from "./tooltip";
-export type PasswordFieldProps = FieldProps;
+export type PasswordFieldProps = FieldShellProps;
 export function PasswordField(props: PasswordFieldProps) {
-    return <Field {...props}/>;
+    return <FieldShell {...props}/>;
 }
 export interface PasswordRootProps extends Omit<React.ComponentProps<"input">, "type" | "className"> {
     className?: string;
@@ -37,8 +36,7 @@ export interface PasswordProps extends Omit<PasswordRootProps, "className" | "vi
     invalid?: boolean;
     label?: React.ReactNode;
     description?: React.ReactNode;
-    validate?: (value: string) => FieldValidateResult | Promise<FieldValidateResult>;
-    validateTrigger?: "submit" | "change" | "blur";
+    error?: React.ReactNode;
     fieldClassNames?: FieldClassNames;
     className?: string;
     classNames?: {
@@ -55,7 +53,7 @@ export interface PasswordProps extends Omit<PasswordRootProps, "className" | "vi
         hintKey?: React.CSSProperties;
     };
 }
-export const Password = ({ className, style, visible: controlledVisible, defaultVisible = false, onVisibleChange, invalid, disabled, label, description, validate, validateTrigger, fieldClassNames, classNames, styles, ...props }: PasswordProps) => {
+export const Password = ({ className, style, visible: controlledVisible, defaultVisible = false, onVisibleChange, invalid, error, disabled, label, description, fieldClassNames, classNames, styles, ...props }: PasswordProps) => {
     const [uncontrolledVisible, setVisible] = React.useState(defaultVisible);
     const isControlled = controlledVisible !== undefined;
     const visible = isControlled ? controlledVisible : uncontrolledVisible;
@@ -89,45 +87,41 @@ export const Password = ({ className, style, visible: controlledVisible, default
     const hintId = `hint-${uid}`;
     const hintAnchor = `--hint-${uid}`;
     const hintWiring = useTooltipWiring({ popoverId: hintId, anchorName: hintAnchor, delay: 0 });
-    const composeGroup = (field?: { id: string; name: string; describedBy: string | undefined; invalid: boolean; label?: React.ReactNode; labeled?: boolean }) => {
-        const describedBy = [field?.describedBy, hintId, props["aria-describedby"]].filter(Boolean).join(" ") || undefined;
-        const filled = String(props.value ?? props.defaultValue ?? "").length > 0;
-        return (<PasswordField
-          invalid={invalid || field?.invalid}
-          disabled={disabled}
-          filled={filled}
-          label={field?.labeled ? field.label : undefined}
-          suffix={<PasswordToggle visible={visible} disabled={disabled} onClick={handleToggle} className={classNames?.toggle} style={styles?.toggle} classNames={{ icon: classNames?.toggleIcon }}/>}
-          className={className} style={style}
-        >
-          <PasswordRoot {...props} disabled={disabled} visible={visible} id={field?.id ?? props.id} name={field?.name ?? props.name} placeholder={field?.labeled ? undefined : props.placeholder} autoComplete={props.autoComplete ?? "current-password"} aria-invalid={invalid || field?.invalid || undefined} aria-describedby={describedBy} onKeyDown={handleKeyDown} onKeyUp={handleKeyUp} onFocus={(event) => {
-            props.onFocus?.(event);
-            if (event.currentTarget.matches(":focus-visible"))
-                hintWiring.focus();
-        }} onBlur={(event) => {
-            props.onBlur?.(event);
-            hintWiring.blur();
-        }} className={classNames?.root} style={styles?.root}/>
-          <span aria-hidden data-anchor-name={hintAnchor} className="pointer-events-none absolute right-0 top-0 size-0"/>
-          <TooltipContent id={hintId} anchorName={hintAnchor} delay={0} data-float-side="top" data-float-align="end" data-float-gap={8} className={classNames?.hint} style={styles?.hint}>
-            <kbd className={classNames?.hintKey} style={styles?.hintKey}>
-              Ctrl
-            </kbd>
-          </TooltipContent>
-        </PasswordField>);
-    };
-    if (label === undefined && description === undefined && validate === undefined) {
-        return composeGroup();
-    }
-    return (<FormField
-      name={props.name ?? ""}
+    const ids = useFieldIds(props.id);
+    const describedBy =
+        [error ? ids.alertId : description !== undefined ? ids.hintId : undefined, hintId, props["aria-describedby"]]
+            .filter(Boolean)
+            .join(" ") || undefined;
+    const filled = String(props.value ?? props.defaultValue ?? "").length > 0;
+    return (<PasswordField
+      htmlFor={ids.id}
+      labelId={ids.labelId}
+      hintId={ids.hintId}
+      alertId={ids.alertId}
       label={label}
       description={description}
+      error={error}
+      invalid={invalid}
       required={props.required}
-      validate={validate}
-      validateTrigger={validateTrigger}
       fieldClassNames={fieldClassNames}
+      disabled={disabled}
+      filled={filled}
+      suffix={<PasswordToggle visible={visible} disabled={disabled} onClick={handleToggle} className={classNames?.toggle} style={styles?.toggle} classNames={{ icon: classNames?.toggleIcon }}/>}
+      className={className} style={style}
     >
-      {(f) => composeGroup({ id: f.id, name: f.name, describedBy: f.describedBy, invalid: f.invalid, label: f.label, labeled: f.labeled })}
-    </FormField>);
+      <PasswordRoot {...props} disabled={disabled} visible={visible} id={ids.id} placeholder={label !== undefined ? undefined : props.placeholder} autoComplete={props.autoComplete ?? "current-password"} aria-invalid={invalid || undefined} aria-describedby={describedBy} onKeyDown={handleKeyDown} onKeyUp={handleKeyUp} onFocus={(event) => {
+        props.onFocus?.(event);
+        if (event.currentTarget.matches(":focus-visible"))
+            hintWiring.focus();
+    }} onBlur={(event) => {
+        props.onBlur?.(event);
+        hintWiring.blur();
+    }} className={classNames?.root} style={styles?.root}/>
+      <span aria-hidden data-anchor-name={hintAnchor} className="pointer-events-none absolute right-0 top-0 size-0"/>
+      <TooltipContent id={hintId} anchorName={hintAnchor} delay={0} data-float-side="top" data-float-align="end" data-float-gap={8} className={classNames?.hint} style={styles?.hint}>
+        <kbd className={classNames?.hintKey} style={styles?.hintKey}>
+          Ctrl
+        </kbd>
+      </TooltipContent>
+    </PasswordField>);
 };

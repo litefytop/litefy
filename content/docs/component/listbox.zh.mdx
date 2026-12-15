@@ -11,10 +11,6 @@ description: 支持键盘导航、高亮、选中与滚动到底回调的选择�
 
 <ComponentPreview name="listbox-basic" />
 
-### 紧凑档
-
-<ComponentPreview name="listbox-compact" />
-
 ## API 参考
 
 ### 高阶组件
@@ -38,7 +34,6 @@ description: 支持键盘导航、高亮、选中与滚动到底回调的选择�
 | `onItemMouseMove`   | `(item: T, index: number) => void`                                  | 指针在行上移动时触发；指针接管高亮由 ListBox 内建（hover 与键盘共用同一个高亮索引），此回调只作旁路观测 |
 | `isItemDisabled`    | `(item: T, index: number) => boolean`                               | 逐项判断禁用；禁用行不响应点击或悬停，键盘高亮与选择也会跳过，默认所有项可用 |
 | `width`             | `"sm" \| "md" \| "lg" \| "xl"`                                      | 外层滚动视口最大宽度依次为 20、24、28、32rem，默认 `"lg"`                   |
-| `size`              | `"regular" \| "compact"`                                            | 密度档位：regular 44 命中行带行分隔线，compact 28px 行、去行分隔线（组头同步收紧），默认 `"regular"` |
 | `className`         | `string`                                                                            | 外层滚动视口自定义类；默认 `w-full min-w-0`                              |
 | `style`             | `React.CSSProperties`                                                                   | 外层滚动视口内联样式                                                |
 | `classNames`        | `{ root?: string; viewport?: string; empty?: string; groups?: string; item?: SlotClassName; groupHeader?: string }` | `root` 控制内层 `ul` 或分组 `div`；`viewport` 控制外层滚动视口；`item` 接收 `({ disabled }) => string` |
@@ -69,7 +64,6 @@ description: 支持键盘导航、高亮、选中与滚动到底回调的选择�
 | `onItemMouseMove`   | `(item: T, index: number) => void`                                  | 指针在行上移动时触发                              |
 | `isItemDisabled`    | `(item: T, index: number) => boolean`                               | 逐项判断禁用，与 `ListBox` 相同                    |
 | `width`             | `"sm" \| "md" \| "lg" \| "xl"`                                      | 外层滚动视口最大宽度依次为 20、24、28、32rem，默认 `"lg"`                   |
-| `size`              | `"regular" \| "compact"`                                            | 密度档位：regular 44 命中行带行分隔线，compact 28px 行、去行分隔线（组头同步收紧），默认 `"regular"` |
 | `className`         | `string`                                                                            | 外层滚动视口自定义类；默认 `w-full min-w-0`                              |
 | `style`             | `React.CSSProperties`                                                                   | 外层滚动视口内联样式                                                |
 | `classNames`        | `{ root?: string; viewport?: string; empty?: string; item?: SlotClassName; groupHeader?: string }` | `root` 控制内层 `ol`；`viewport` 控制外层滚动视口；`item` 接收 `({ disabled }) => string`；`OrderedListBox` 不使用 `groupHeader` |

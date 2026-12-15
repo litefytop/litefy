@@ -1,30 +1,31 @@
 # Forms and fields
 
-Field mechanics: any control that takes `label` / `description` / `validate` assembles the shared Field shell itself — the label floats into the upper border notch, description sits below, validation replaces it. Never hand-write that shell.
+Field shell: controls that take `label` / `description` render their own field shell (label floating into the upper border notch, description below, plus an error row) — never hand-write that shell. Validation is not a control prop: wrap the control in `FormField` and spread its two plain props, `{ invalid, error }`.
 
 ## Form
 
-- Compose `Form` + `FormSubmit`; field controls join by `name` / `label` / `validate` and validation gates on submit.
+- Compose `Form` + `FormSubmit`; each field is `<FormField name="x" validate={…}>{(field) => <Input name="x" label="…" {...field} />}</FormField>`, and validation gates on submit.
 - `Form` owns only the grid and the submit gate, not label placement.
 - `columns` lays the fields out multi-column on the 20rem lane; field rows, controls and the submit button share that lane and align. `<form>` is `w-full`; width comes from the column track.
 - `header` / `footer` sit outside the grid and are centered by default.
 
 ## Field
 
-- The shared field shell behind every field control: label and prefix/suffix slots hug the value zone.
+- The shared field shell behind every field control: label and prefix/suffix slots hug the value zone, the error row and description sit under it.
 - With no prefix the label sits on the value line as the empty-state copy and floats up on focus or value; with a prefix it floats immediately.
+- Controls import only this layer; the field shell knows nothing about forms.
 
 ## Input
 
 - Text input with before/after slots.
 - `type` whitelist is deliberate: `text | email | url | tel | search`. Password fields are `password`, one-time codes are `input-otp`, numeric input is `number-field` — never hand-write them.
-- `size="compact"` is the 28px no-radius row for toolbars and filter panels.
+- There is no compact size tier: dense rows (toolbars, filter panels) style their own height via the `--height-control` token override, not a size prop.
 - A prefix keeps the label permanently floated.
 
 ## Textarea
 
 - Multi-line text input; the label links through `htmlFor`.
-- The empty-state copy is the label resting on the value line — there is no separate placeholder. Combine with `description` / `validate` for the full field.
+- The empty-state copy is the label resting on the value line — there is no separate placeholder. Combine with `description` and an error row for the full field.
 
 ## Password
 
@@ -40,7 +41,7 @@ Field mechanics: any control that takes `label` / `description` / `validate` ass
 ## NumberField
 
 - Bare use is a plain numeric input over native `type=number`; the steppers, wheel and arrow keys belong to the browser. Prefix/suffix work as in Input.
-- `label` / `description` / `validate` assemble the full field; a prefix makes the label float.
+- `label` / `description` assemble the field; wrap it in `FormField` for validation; a prefix makes the label float.
 - Inline quantity plus/minus with no label slot is `number-stepper`, not this.
 
 ## NumberStepper
@@ -59,7 +60,6 @@ Field mechanics: any control that takes `label` / `description` / `validate` ass
 
 - Same `options` API over the platform dropdown; day/night follows the scheme's `color-scheme`.
 - Tool and utility surfaces prefer this part; forms and branded panels use `Select`.
-- `size="compact"` matches Select's 28px no-radius row.
 
 ## Combobox
 
@@ -69,7 +69,7 @@ Field mechanics: any control that takes `label` / `description` / `validate` ass
 
 ## MultiSelect
 
-- Popover + listbox multi-selection; `options` support groups, `label` / `description` / `validate` assemble the field.
+- Popover + listbox multi-selection; `options` support groups, `label` / `description` assemble the field; wrap it in `FormField` for validation.
 - Group `disabled` natively disables the trigger and blocks opening; option `disabled` blocks clicks and keyboard toggles in JavaScript.
 
 ## MultiCombobox
@@ -86,7 +86,7 @@ Field mechanics: any control that takes `label` / `description` / `validate` ass
 ## Cascader
 
 - Pass tree data as `tree`; clicking a level opens its panel, clicking a leaf completes the choice.
-- `label` is the empty-state copy (there is no placeholder) and floats into the border notch; `description` / `validate` assemble the field.
+- `label` is the empty-state copy (there is no placeholder) and floats into the border notch; `description` sits below; wrap it in `FormField` for validation.
 - `disabled` natively disables every breadcrumb trigger, marks the root `aria-disabled`, and stops selection, expansion and keys.
 
 ## DatePicker
@@ -103,18 +103,16 @@ Field mechanics: any control that takes `label` / `description` / `validate` ass
 ## Checkbox
 
 - `CheckboxGroup` renders grouped checkboxes from `options`; a single `Checkbox` is an independent toggle with controlled / uncontrolled and indeterminate states.
-- `size="compact"` is the 14px square with 28px rows and no halo, for filter panels and dense lists.
 - `lineThrough` strikes the label when checked (a done-list turns it on through `common.lineThrough`).
 
 ## CheckListBox
 
 - Row-style checklist carrying multi-select semantics: `options` configure each row, `value` is the controlled set.
-- `size="compact"` plus `bare` is the value list inside a floating layer.
+- `bare` drops the frame for embedding the value list inside a floating layer.
 
 ## Radio
 
 - Single radio or a group; group-level and option-level `disabled` both disable natively.
-- `size="compact"` keeps the native radio with `accent-primary` on 28px rows.
 
 ## Switch
 
@@ -159,5 +157,5 @@ Field mechanics: any control that takes `label` / `description` / `validate` ass
 
 ## ListBox
 
-- The keyboard selection list used inside pickers (Select, Combobox, Command, Cascader) and dense popovers (`size="compact"`: 28px rows, no dividers).
+- The keyboard selection list used inside pickers (Select, Combobox, Command, Cascader); dense panels reuse its row classes instead of a size prop.
 - `items` + `renderItem`; never lay out static content with it, and never call a static list a ListBox.

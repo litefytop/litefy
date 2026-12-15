@@ -11,7 +11,6 @@ const locales = [
 export default function DropdownSelectDisabledDemo() {
   return (
     <DropdownSelect
-      size="compact"
       aria-label="Language"
       defaultValue="en"
       options={locales}

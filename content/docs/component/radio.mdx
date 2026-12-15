@@ -13,10 +13,6 @@ description: Radio built from parts, grouping driven by options — arrow-key na
   name="radio-basic"
 />
 
-### Compact
-
-<ComponentPreview name="radio-compact" />
-
 ### Disabled
 
 <ComponentPreview name="radio-disabled" />
@@ -29,7 +25,6 @@ description: Radio built from parts, grouping driven by options — arrow-key na
 
 | Prop | Type | Description |
 | ----------------- | -------------------------------- | ------------------------------------------------------------------- |
-| `size` | `"regular" \| "compact"` | Size tier: regular is a 16px ring on a 44px hit row, compact the native radio look on a 28px row, defaults to `regular` |
 | `children` | `React.ReactNode` | Radio content |
 | `checked` | `boolean` | Controlled checked state, defaults to `false` |
 | `defaultChecked` | `boolean` | Initial checked state when uncontrolled, defaults to `false` |
@@ -58,7 +53,7 @@ description: Radio built from parts, grouping driven by options — arrow-key na
 
 #### RadioRoot
 
-Bare radio input: the regular tier hides it (`classNames.input`) and the indicator reads state via `:has(:checked)`; the compact tier shows it natively.
+Bare radio input: the skin hides it (`classNames.input`) and the indicator reads state via `:has(:checked)`.
 
 #### RadioIndicator
 
@@ -73,7 +68,6 @@ Label wrapper (clicking toggles the selection).
 | Prop | Type | Description |
 | --------------- | -------------------------------------- | ----------------------- |
 | `options` | `RadioOptionConfig[]` | Option data |
-| `size` | `"regular" \| "compact"` | Size tier: regular is a 16px ring on a 44px hit row, compact the native radio look on a 28px row for dense layouts such as table filter panels, defaults to `regular` |
 | `value` | `string` | Controlled selected value |
 | `defaultValue` | `string` | Initial value when uncontrolled |
 | `onValueChange` | `(value: string) => void` | Fires on selection change |

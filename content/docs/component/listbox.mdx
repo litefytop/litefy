@@ -11,10 +11,6 @@ description: Selectable list container with keyboard navigation, highlighting, s
 
 <ComponentPreview name="listbox-basic" />
 
-### Compact
-
-<ComponentPreview name="listbox-compact" />
-
 ## API Reference
 
 ### High-level Components
@@ -38,7 +34,6 @@ A selectable list with scrolling and keyboard navigation; max width defaults to 
 | `onItemMouseMove` | `(item: T, index: number) => void` | Fires as the pointer moves over a row; pointer takeover of the highlight is built in (hover and keyboard share one index), so this callback is for observation only |
 | `isItemDisabled` | `(item: T, index: number) => boolean` | Per-item disable; disabled rows ignore clicks and hover and are skipped by the keyboard highlight and selection, defaults to all enabled |
 | `width` | `"sm" \| "md" \| "lg" \| "xl"` | Max width of the outer scroll viewport: 20, 24, 28, 32rem, defaults to `"lg"` |
-| `size` | `"regular" \| "compact"` | Density: regular is a 44px hit row with dividers, compact a 28px row without dividers (group headers tighten too), defaults to `"regular"` |
 | `className` | `string` | Custom class on the outer scroll viewport; defaults to `w-full min-w-0` |
 | `style` | `React.CSSProperties` | Inline style on the outer scroll viewport |
 | `classNames` | `{ root?: string; viewport?: string; empty?: string; groups?: string; item?: SlotClassName; groupHeader?: string }` | `root` the inner `ul` or groups `div`, `viewport` the outer scroll viewport, `item` takes `({ disabled }) => string` |
@@ -69,7 +64,6 @@ Row dividers are the scheme's call (never forced); pair with [ScrollShadow](/en/
 | `onItemMouseMove` | `(item: T, index: number) => void` | Fires as the pointer moves over a row |
 | `isItemDisabled` | `(item: T, index: number) => boolean` | Per-item disable, same as `ListBox` |
 | `width` | `"sm" \| "md" \| "lg" \| "xl"` | Max width of the outer scroll viewport: 20, 24, 28, 32rem, defaults to `"lg"` |
-| `size` | `"regular" \| "compact"` | Density: regular is a 44px hit row with dividers, compact a 28px row without dividers, defaults to `"regular"` |
 | `className` | `string` | Custom class on the outer scroll viewport; defaults to `w-full min-w-0` |
 | `style` | `React.CSSProperties` | Inline style on the outer scroll viewport |
 | `classNames` | `{ root?: string; viewport?: string; empty?: string; item?: SlotClassName; groupHeader?: string }` | `root` the inner `ol`, `viewport` the outer scroll viewport, `item` takes `({ disabled }) => string`; `OrderedListBox` ignores `groupHeader` |

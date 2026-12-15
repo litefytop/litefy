@@ -5,8 +5,6 @@ import { cn } from "../utils/cn";
 
 export const buttonLayoutClasses = "inline-flex items-center justify-center";
 
-export type ButtonSize = "regular" | "compact";
-
 const buttonIconFaceClasses = "control-text motion-frame";
 const buttonInlineFaceClasses = /* @__PURE__ */ cn(buttonIconFaceClasses, "[&_svg]:size-4");
 const buttonTextLayoutClasses = "h-control gap-x-2 text-nowrap";
@@ -25,7 +23,9 @@ export const buttonTextFieldClasses = /* @__PURE__ */ cn(
   "max-w-[20rem]",
 );
 
-const buttonCompactFrameClasses = /* @__PURE__ */ cn(
+/* 密集档（仅面板内部消费：data-table 列头/工具条、filter-combobox 触发钮、dropdown-select 触发行）：
+   h-7 小尺寸帧，不作为公开尺寸档位暴露 */
+const buttonDenseFrameClasses = /* @__PURE__ */ cn(
   buttonLayoutClasses,
   "rounded-sm max-w-[20rem] h-7 gap-x-2 text-nowrap px-2 [&_svg]:size-3.5",
   buttonIconFaceClasses,
@@ -49,8 +49,6 @@ const frame = /* @__PURE__ */ cn(buttonTextFieldClasses, "px-control-x");
 const outlineFaceClasses =
   "cursor-pointer border-hair bg-background text-foreground shadow-frame " +
   blockMotion + " hover:bg-accent hover:text-accent-fg focus-visible:focus-ring";
-
-const compactFrame = buttonCompactFrameClasses;
 
 export const buttonSquareFieldClasses = /* @__PURE__ */ cn(
   buttonLayoutClasses,
@@ -99,36 +97,33 @@ function pickVariant(props: Record<string, unknown>): ButtonVariant {
     : "primary";
 }
 
-function variantFace(variant: ButtonVariant, compact: boolean): string {
-  const classes = buttonVariants[variant];
-  if (!compact)
-    return classes;
+function denseFace(variant: ButtonVariant): string {
   if (variant === "text")
-    return /* @__PURE__ */ cn(buttonCompactFrameClasses, buttonTextFaceClasses);
+    return /* @__PURE__ */ cn(buttonDenseFrameClasses, buttonTextFaceClasses);
   if (variant === "destructiveText")
-    return /* @__PURE__ */ cn(buttonCompactFrameClasses, buttonDangerTextFaceClasses);
+    return /* @__PURE__ */ cn(buttonDenseFrameClasses, buttonDangerTextFaceClasses);
   if (variant === "disabledText")
-    return /* @__PURE__ */ cn(buttonCompactFrameClasses, buttonDisabledTextFaceClasses);
-  return /* @__PURE__ */ cn(classes, compactFrame);
+    return /* @__PURE__ */ cn(buttonDenseFrameClasses, buttonDisabledTextFaceClasses);
+  return /* @__PURE__ */ cn(buttonVariants[variant], buttonDenseFrameClasses);
 }
 
-export const buttonCompactVariants: Record<ButtonVariant, string> = {
-  primary: variantFace("primary", true),
-  outline: variantFace("outline", true),
-  text: variantFace("text", true),
-  destructiveText: variantFace("destructiveText", true),
-  destructive: variantFace("destructive", true),
-  disabled: variantFace("disabled", true),
-  disabledText: variantFace("disabledText", true),
+export const buttonDenseVariants: Record<ButtonVariant, string> = {
+  primary: denseFace("primary"),
+  outline: denseFace("outline"),
+  text: denseFace("text"),
+  destructiveText: denseFace("destructiveText"),
+  destructive: denseFace("destructive"),
+  disabled: denseFace("disabled"),
+  disabledText: denseFace("disabledText"),
 };
 
-export function Button({ className, icon, status, size = "regular", children, ...props }: ButtonProps & { size?: ButtonSize }) {
+export function Button({ className, icon, status, children, ...props }: ButtonProps) {
   return (
     <ButtonHeadless
       {...props}
       icon={icon}
       status={status}
-      className={/* @__PURE__ */ cn(variantFace(pickVariant(props), size === "compact"), children === null || children === undefined ? "pure-icon" : undefined, className)}
+      className={/* @__PURE__ */ cn(buttonVariants[pickVariant(props)], children === null || children === undefined ? "pure-icon" : undefined, className)}
     >
       {children}
     </ButtonHeadless>

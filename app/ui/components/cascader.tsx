@@ -3,8 +3,7 @@ import * as React from "react";
 import { ChevronRightIcon } from "../icons/icon-chevron-right";
 import { ListBox, stepListBoxIndex, type ListBoxClassNames } from "./listbox";
 import { PopoverContent } from "./popover";
-import { Field } from "./field";
-import { FormField, type FieldClassNames, type FieldValidateResult } from "./form-field";
+import { FieldShell, useFieldIds, type FieldClassNames } from "./field";
 export interface CascaderClassNames {
     root?: string;
     breadcrumb?: string;
@@ -37,8 +36,8 @@ export interface CascaderProps extends Omit<React.ComponentProps<"div">, "childr
     chevronNode?: React.ReactNode;
     label?: React.ReactNode;
     description?: React.ReactNode;
-    validate?: (value: string) => FieldValidateResult | Promise<FieldValidateResult>;
-    validateTrigger?: "submit" | "change" | "blur";
+    invalid?: boolean;
+    error?: React.ReactNode;
     fieldClassNames?: FieldClassNames;
     name?: string;
     styles?: {
@@ -47,7 +46,7 @@ export interface CascaderProps extends Omit<React.ComponentProps<"div">, "childr
         menu?: React.CSSProperties;
     };
 }
-export function Cascader({ tree, disabled, width, className, classNames, chevronNode, label, description, validate, validateTrigger, fieldClassNames, name, styles, style, ...props }: CascaderProps) {
+export function Cascader({ tree, disabled, width, className, classNames, chevronNode, label, description, invalid, error, fieldClassNames, name, styles, style, ...props }: CascaderProps) {
     const uid = React.useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "");
     const hiddenRef = React.useRef<HTMLInputElement>(null);
     const mountedRef = React.useRef(false);
@@ -283,36 +282,36 @@ export function Cascader({ tree, disabled, width, className, classNames, chevron
           </div>)}
       </PopoverContent>);
     });
-    /* 字段机制（用户定 2026-12-12）：与其他选择器同一套——`label` / `description` / `validate` 任一存在即组装
-       FormField，字段框由 Field 承担（`role="group"` + 浮动标签），聚焦样式也只由 Field 绘制；
-       面板是字段框的兄弟节点，不参与字段布局。 */
-    const composeBody = (field?: { id: string; describedBy: string | undefined; invalid: boolean; label?: React.ReactNode; labeled?: boolean }) => (<>
+    /* 字段壳（用户定 2026-12-15）：label / 描述 / 错误行的排版住在 ./field 的 FieldShell，控件自己做；
+       校验状态由 FormField 经 render-prop 落成 invalid / error 两个普通 props。面板是字段框的兄弟节点。 */
+    const ids = useFieldIds(props.id);
+    const describedBy = error ? ids.alertId : description !== undefined ? ids.hintId : props["aria-describedby"];
+    return (<>
       {name && <input type="hidden" ref={hiddenRef} name={name} value={selected?.value ?? ""}/>}
-      <Field
+      <FieldShell
         {...props}
-        id={field?.id ?? props.id}
-        aria-describedby={field?.describedBy ?? props["aria-describedby"]}
+        id={ids.id}
+        htmlFor={ids.id}
+        labelId={ids.labelId}
+        hintId={ids.hintId}
+        alertId={ids.alertId}
+        label={label}
+        description={description}
+        error={error}
+        invalid={invalid}
+        fieldClassNames={fieldClassNames}
+        aria-describedby={describedBy}
         data-disabled={disabled || undefined}
         aria-disabled={disabled || undefined}
-        data-invalid={field?.invalid || undefined}
         data-anchor-name={`--cascader-${uid}-root`}
         disabled={disabled}
-        invalid={field?.invalid}
         focused={openLevel !== null || path.length > 0}
         filled={path.length > 0}
-        label={field?.labeled ? field.label : label ?? undefined}
-        classNames={{ label: field?.labeled ? undefined : fieldClassNames?.label }}
         className={[classNames?.root, className].filter(Boolean).join(" ") || undefined}
         style={{ ...(width === undefined ? {} : { maxWidth: `min(100%, ${typeof width === "number" ? `${width}px` : width})` }), ...styles?.root, ...style }}
       >
         {trigger}
-      </Field>
+      </FieldShell>
       {panels}
     </>);
-    if (description === undefined && validate === undefined) {
-        return composeBody();
-    }
-    return (<FormField name={name ?? ""} label={label} description={description} validate={validate} validateTrigger={validateTrigger} fieldClassNames={fieldClassNames}>
-      {(field) => composeBody({ id: field.id, describedBy: field.describedBy, invalid: field.invalid, label: field.label, labeled: field.labeled })}
-    </FormField>);
 }

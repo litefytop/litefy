@@ -11,10 +11,6 @@ description: Checkbox with controlled, uncontrolled, grouped and custom indicato
 
 <ComponentPreview name="checkbox-basic" />
 
-### Compact
-
-<ComponentPreview name="checkbox-compact" />
-
 ### Strikethrough label
 
 <ComponentPreview name="checkbox-line-through" />
@@ -31,7 +27,6 @@ description: Checkbox with controlled, uncontrolled, grouped and custom indicato
 
 | Prop | Type | Description |
 | :--- | :--- | :--- |
-| `size` | `"regular" \| "compact"` | Size tier: regular is a 16px rounded square with a 44 hit row, compact a 14px square with no halo on a 28px row, defaults to `regular` |
 | `children` | `React.ReactNode` | Label text |
 | `checked` | `boolean` | Controlled checked state |
 | `defaultChecked` | `boolean` | Default checked state (uncontrolled) |
@@ -52,7 +47,6 @@ description: Checkbox with controlled, uncontrolled, grouped and custom indicato
 | Prop | Type | Description |
 | :--- | :--- | :--- |
 | `options` | `(CheckboxOptionConfig \| CheckboxOptionGroup)[]` | Option data, flat or grouped |
-| `size` | `"regular" \| "compact"` | Size tier, same as `Checkbox`'s `size`, applied to every option, defaults to `regular` |
 | `value` | `string[]` | Controlled value |
 | `defaultValue` | `string[]` | Default value (uncontrolled), defaults to `[]` |
 | `onChange` | `(values: string[]) => void` | Value change callback |

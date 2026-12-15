@@ -4,6 +4,8 @@ import {
   FormSubmit as FormSubmitHeadless,
   FormContext,
 } from "../components/form";
+export { FormField } from "../components/form";
+export type { FieldState, FormFieldProps } from "../components/form";
 import { cn } from "../utils/cn";
 import { buttonVariants } from "./button";
 

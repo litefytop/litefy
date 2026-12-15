@@ -17,10 +17,6 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
 
 <ComponentPreview name="select-field" />
 
-### 紧凑档
-
-<ComponentPreview name="select-compact" />
-
 ### 禁用
 
 <ComponentPreview name="select-disabled" />
@@ -38,7 +34,6 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
 | 属性              | 类型                                                                    | 描述                                                                                                                                                                                              |
 | ----------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `options`         | `(SelectOption \| SelectOptionGroup)[]`                                 | 要展示的选项或选项分组数组                                                                                                                                                                                            |
-| `size`            | `"regular" \| "compact"`                                                | 尺寸档位：regular 44px 圆角档（默认），compact 28px 无圆角档（`border-hair` + `bg-background` + `shadow-frame`，面板免圆角补偿）                                                                                              |
 | `value`           | `string`                                                                | 受控的选中值                                                                                                                                                                                                   |
 | `defaultValue`    | `string`                                                                | 非受控模式的默认选中值，默认 `""`                                                                                                                                                                                      |
 | `onValueChange`   | `(value: string) => void`                                               | 选中选项时触发                                                                                                                                                                                                  |
@@ -46,8 +41,7 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
 | `onOpenChange`    | `(open: boolean) => void`                                               | 面板每次开合都会触发，含选中项、`Escape` 与点击外部关闭                                                                                                                                                                         |
 | `label`           | `React.ReactNode`                                                       | 浮动标签，渲染在触发器左端，面板开合或已有选中值时浮进上边线豁口；字符串 `label` 兼作触发钮与面板的可访问名                                                                                                                                                              |
 | `description`     | `React.ReactNode`                                                       | 渲染于触发器下方的辅助文字，校验失败时被错误信息替代                                                                                                                                                                               |
-| `validate`        | `(value: string) => FieldValidateResult`                                | 校验函数；传入即进入字段模式，提交时门禁、已有错误时变更即重验                                                                                                                                                                          |
-| `validateTrigger` | `'submit' \| 'change' \| 'blur'`                                        | 校验时机，默认 `'submit'`                                                                                                                                                                                       |
+| `error` | `React.ReactNode` | 错误行文案；由 `FormField` 的 `{ invalid, error }` 注入，有值即显示错误行并把控件标红 |
 | `fieldClassNames` | `FieldClassNames` | 字段机制各槽位（标签、描述、校验提示）的类名 |
 | `chevronNode` | `React.ReactNode` | 替换触发器右端的箭头图标 |
 | `name`            | `string`                                                                | 渲染携带该 name 的隐藏 input，使值参与原生表单提交；值变化时在隐藏域上派发 `change` 供字段机制重验                                                                                                                                                              |

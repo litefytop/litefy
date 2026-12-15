@@ -12,7 +12,7 @@ description: AI 需要了解项目结构、判断新文件落位、找某个职�
 # 目录
 
 1. `app/` — 文档站与组件库的全部源码
-   1. `app/ui/components/` — 无头组件骨架：零样式，只发逻辑 `data-*` 与 aria
+   1. `app/ui/components/` — 无头组件骨架：零样式，只发逻辑 `data-*` 与 aria。字段排版的正本在 `field.tsx`（`Field` 描边框 + `FieldShell` 的 label / 描述 / 错误行 + `useFieldIds`）；控件不得 import `form.tsx`，校验只经 `FormField` 的 `{ invalid, error }` 两个普通 props 进入（用户定 2026-12-15）
    2. `app/ui/skins/` — 皮肤正本：全部组件一份类串，方案只切 token。组件按三形态落位（用户定 2026-12-11，查 `packages/cli/registry.json` 条目 `type` 即辨，不必翻文件）：
       - 有骨架组件：`components/<name>.tsx` + `skins/<name>.tsx` 同名配对，registry `type: "component"` 条目（url + skin 字段），`add` 装骨架带皮肤
       - 纯样式组件（无骨架）：只有 `skins/<name>.tsx`，registry `type: "skin"` 条目（仅 url，如 callout / badge），`add` 直接装皮肤文件
@@ -46,7 +46,7 @@ description: AI 需要了解项目结构、判断新文件落位、找某个职�
 2. `build-page-trees.mjs` — 扫描 `content/docs` 生成 `app/generated/page-trees.ts`，文档导航数据
 3. `check-i18n-sync.mjs` — 挂 prebuild，拦截未同步双语的文档
 4. `check-doc-format.mjs` — 用法节一行概括与 demo 根容器居中门禁，挂 prebuild 与 types:check
-5. `check-blueprint-sync.mjs` — 组件蓝图与骨架导出同步门禁，挂 types:check（源码导出未在蓝图点名即失败）
+5. `check-blueprint-sync.mjs` — 蓝图与源码一一对应门禁，挂 types:check（源码导出未在蓝图点名即失败；反向也管：components / skins / utils / icons 四域里没有同名源文件的孤儿蓝图即失败，`index.md` 桶文档除外）
 6. `check-ui-css.mjs` — UI 库 class 冗余门禁，挂 types:check（重复 token、无效 relative、冗余 display、无意义 cn 拆分）
 7. `security-audit.mjs` — `cli:publish` 的前置安全检查
 8. `sync-sources.mjs` — 经 `cli:sync` 把 registry 指向的仓库源文件镜像进 `packages/cli/sources`，CLI 离线安装兜底

@@ -1,7 +1,7 @@
-import { Combobox as ComboboxHeadless } from "../components/combobox";
-import type { ComboboxProps } from "../components/combobox";
+import { Combobox as ComboboxHeadless, Picker as PickerHeadless } from "../components/combobox";
+import type { ComboboxProps, PickerProps } from "../components/combobox";
 import { cn, mergeSlots } from "../utils/cn";
-import { pickerClasses } from "./picker";
+import { popoverPanelLayoutClasses } from "./popover";
 import { fieldClasses, fieldDisabledClasses, fieldFloatingLabelClasses } from "./field";
 import { listBoxClasses, listBoxPanelRowClasses, listBoxViewportClasses } from "./listbox";
 
@@ -68,6 +68,61 @@ export function Combobox({ className, classNames, disabled, ...props }: Combobox
         hint: hintRowClasses,
         hintKey: hintKeyClasses,
       }}
+    />
+  );
+}
+
+/* Picker 皮肤（用户定 2026-12-15：并入 combobox，picker 没有独立文档页） */
+
+const pickerRootClasses = "group relative w-full min-w-0 max-w-[20rem] text-foreground";
+
+const pickerInputBaseClasses = "w-full min-h-field px-control-x py-2 leading-5 font-field outline-none";
+const pickerInputFaceClasses = "rounded-md border-frame border-border shadow-base";
+const pickerInputTrailingClasses = "data-[trailing=true]:pr-9";
+
+const pickerInputClasses = /* @__PURE__ */ cn(
+  pickerInputBaseClasses,
+  pickerInputFaceClasses,
+  pickerInputTrailingClasses,
+  "field-invalid cursor-pointer placeholder:text-foreground focus-visible:focus-ring aria-invalid:text-destructive-independent",
+);
+
+const pickerInputDisabledClasses = /* @__PURE__ */ cn(
+  pickerInputBaseClasses,
+  pickerInputFaceClasses,
+  pickerInputTrailingClasses,
+  "cursor-not-allowed bg-disabled text-disabled-fg placeholder:text-disabled-fg",
+);
+
+const pickerTrailingClasses = "pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 ";
+
+const pickerContentClasses = /* @__PURE__ */ cn(
+  "w-fit min-w-0 max-w-[min(20rem,calc(100vw_-_1rem))]",
+  popoverPanelLayoutClasses,
+);
+
+export const pickerClasses = {
+  root: pickerRootClasses,
+  input: pickerInputClasses,
+  trailing: pickerTrailingClasses,
+  label: /* @__PURE__ */ cn("block select-none text-sm control-label", fieldFloatingLabelClasses),
+  content: pickerContentClasses,
+};
+
+export function Picker({ className, classNames, disabled, ...props }: PickerProps) {
+  return (
+    <PickerHeadless
+      {...props}
+      disabled={disabled}
+      className={/* @__PURE__ */ cn(pickerRootClasses, className)}
+      classNames={mergeSlots(
+        {
+          input: disabled ? pickerInputDisabledClasses : pickerInputClasses,
+          trailing: pickerTrailingClasses,
+          popover: pickerContentClasses,
+        },
+        classNames,
+      )}
     />
   );
 }

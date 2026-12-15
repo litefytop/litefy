@@ -60,6 +60,17 @@ description: 由字段、提交、校验和命令式 ref 控制组成的完整�
 
 ### 可组合组件
 
+#### FormField
+
+字段行为：登记校验、监听控件值，把结果落成 `invalid` / `error` 两个普通 props 交给控件。排版（标签、描述、错误行）由控件自己经 `FieldShell` 渲染，所以控件不认识表单——不用 `FormField` 也能直接用控件，只是没有校验。写法见上方 `form-basic` 示例。
+
+| 属性 | 类型 | 描述 |
+| --- | --- | --- |
+| `name` | `string` | 登记名，与控件的 `name` 一致；提交取值与 `setValues` 都按它找控件 |
+| `validate` | `(value: string) => FieldValidateResult \| Promise<FieldValidateResult>` | 校验函数；字符串为错误文案、`false` 标红无文案、`null` / `true` 通过 |
+| `validateTrigger` | `'submit' \| 'change' \| 'blur'` | 校验时机，默认 `'submit'`；提交时全字段统一门禁，已有错误时变更即重验 |
+| `children` | `(field: { invalid: boolean; error: React.ReactNode }) => React.ReactNode` | 渲染控件，把 `field` 展开到控件的 `invalid` / `error` 上 |
+
 #### FormSubmit
 
 自动反映提交状态的提交按钮：提交中或显式 `disabled` 时用 Button 禁用变体，并标记 `aria-busy`。

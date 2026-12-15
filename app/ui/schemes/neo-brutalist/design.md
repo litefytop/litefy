@@ -273,7 +273,7 @@ spacing:
    3. 行内状态标签：半档底色不承重、无阴影；基准底色 `muted` 配 `muted-fg`，primary 档底色 `--primary`，状态变体填语义背景色档，文字统一取对应 `<status>-fg`；独立状态文字、图标与边框挂 `text-<status>-independent` / `border-<status>-independent`，亮档读 `<status>-fg`、暗档读 `<status>-hover`。
 
 9. SwipeActions 行体为方角轨道面（同 Banner），不用圆角（全直角宪法）。
-10. 组容器凹陷（recess）：凹陷不设独立色档——井档随两层底色撤销（用户定 2026-11-25），旧 `--padding-well` 删除（答 0，删后无位移）——字段族自 2026-11-28 整面统一，随壳读background，不再平涂身份色；轨道族（Slider 槽 / Progress / Meter / MeterGroup 未填充底 / Steps 连接线）自 2026-11-26 改读 `border` 对比线（日黑 / 夜白），细轨靠对比发声、不吃身份色；选中项衬底读 `primary`（取值以皮肤蓝图 `ui/skins/segment-group.md` 为准）。
+10. 组容器凹陷（recess）：凹陷不设独立色档——井档随两层底色撤销（用户定 2026-11-25），旧 `--padding-well` 删除（答 0，删后无位移）——字段族自 2026-11-28 整面统一，随壳读background，不再平涂身份色；轨道族（Slider 槽 / Progress / Meter / MeterGroup 未填充底 / Steps 连接线）自 2026-11-26 改读 `border` 对比线（日黑 / 夜白），细轨靠对比发声、不吃身份色；选中项衬底读 `primary`（取值以皮肤蓝图 `ui/skins/segment.md` 为准）。
 
 ## Do / Don't（方案语言边界）
 

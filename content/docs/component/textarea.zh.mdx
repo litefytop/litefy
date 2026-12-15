@@ -28,8 +28,7 @@ description: 带标签、描述与校验支持的多行文本输入组件
 | `label` | `React.ReactNode` | 浮动标签，聚焦或有值时浮进上边线豁口并缩小 |
 | `description` | `React.ReactNode` | 渲染于文本域下方的辅助文字，校验失败时被错误信息替代 |
 | `invalid` | `boolean` | 文本域是否处于无效状态 |
-| `validate` | `(value: string) => FieldValidateResult` | 校验函数；字符串为错误文案、`false` 标红无文案、`null`/`true` 通过；传入即进入字段模式 |
-| `validateTrigger` | `'submit' \| 'change' \| 'blur'` | 校验时机；提交时全字段统一门禁，已有错误时变更即重验，默认 `'submit'` |
+| `error` | `React.ReactNode` | 错误行文案；由 `FormField` 的 `{ invalid, error }` 注入，有值即显示错误行并把控件标红 |
 | `fieldClassNames` | `FieldClassNames` | 覆盖字段标签、描述与错误节点的类名 |
 | `className` | `string` | 文本域自身的自定义类名；默认 `w-full min-w-0 max-w-[20rem]`（最大 20rem） |
 | `style` | `React.CSSProperties` | 文本域内联样式 |

@@ -605,6 +605,16 @@
   min-height: 279.4mm;
 }
 
+/* Mono is an opt-in add-on composable with any paper class: grayscale the
+   whole sheet so token colors, gradient fills and JS-painted chart palettes
+   inside collapse to luminance. On screen and in print alike — the preview
+   shows exactly what a B&W printer will lay down, and a color printer still
+   gets the mono the consumer asked for. The sheet itself is already
+   near-white / near-black; this tames only the colored content inside. */
+@utility paper-mono {
+  filter: grayscale(1);
+}
+
 /* Capsules is a segmented-cluster shell: zero-gap horizontal grid, seam rules
    collapse child corners, container radius and shadow stay on the shell and
    children lose their own shadow and hover lift. Colors and child faces are

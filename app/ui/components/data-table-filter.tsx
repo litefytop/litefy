@@ -6,33 +6,23 @@ import { XIcon } from "../icons/icon-x";
 import { ButtonRoot } from "./button";
 import { Popover } from "./popover";
 import type { FilterOperator, FilterRule } from "../utils/filter-query";
-import { parseISODate, toISODate } from "../utils/date-math";
+import {
+    addDays,
+    currentDate,
+    endOfMonth,
+    parseISODate,
+    startOfMonth,
+    toISODate,
+} from "../utils/date-math";
 import { Checkbox, type CheckboxClassNames } from "./checkbox";
-import type { DateRange, DatePickerClassNames } from "./date-picker";
-import type { TableFilterFetcher, TableColumn, TableTexts } from "./table";
+import { DatePicker, type DatePickerClassNames, type DatePickerPreset, type DateRange } from "./date-picker";
+import { MultiCombobox, type MultiComboboxClassNames } from "./multi-combobox";
+import type { TableColumn, TableTexts } from "./table";
 
-/* 列头筛选面板（用户定 2026-12-11 从 data-table 拆出为独立条目；同日二次拆分定稿
-   「子能力可注入」）：确认式草稿面板——列头漏斗打开，底部 Reset 只清草稿、Apply 才落
-   规则。核心承载枚举列搜索 + 勾选与数字列「选择器 + 单值」条件行；日期区间与文字多值
-   检索是可选子能力槽（date / text，渲染器见 data-table-filter-date / -text），未注入时
-   该列型回退枚举勾选值区。核心对 DatePicker / MultiCombobox 静态零依赖——只用枚举与
-   数字筛选的页面不付两个子能力的闭包体积。 */
-
-export interface DateFilterSlotProps {
-    range: DateRange;
-    onRangeChange: (range: DateRange) => void;
-    className?: string;
-    classNames?: DatePickerClassNames;
-}
-
-export interface TextFilterSlotProps {
-    value: string[];
-    onValueChange: (next: string[]) => void;
-    options: string[];
-    fetcher?: TableFilterFetcher;
-    classNames?: Record<string, string>;
-    texts: { selectedLabel: string; clearText: string; removeLabel: string; searchText: string; emptyText: string };
-}
+/* 列头筛选面板（用户定 2026-12-11 从 data-table 拆出为独立条目）：确认式草稿面板——
+   列头漏斗打开，底部 Reset 只清草稿、Apply 才落规则。四种列型的能力全住本模块：枚举列
+   搜索 + 勾选、数字列条件行、日期列区间选择器、文字列多值检索（内嵌 MultiCombobox）。
+   值区组件在这里一次接齐，皮肤层只注入各自的槽类名。 */
 
 export interface DataTableFilterClassNames {
     trigger?: string;
@@ -47,7 +37,8 @@ export interface DataTableFilterClassNames {
     addCondition?: string;
     panelFooter?: string;
     checkbox?: Record<string, string>;
-    [slot: string]: string | Record<string, string> | undefined;
+    date?: DatePickerClassNames;
+    text?: MultiComboboxClassNames;
 }
 
 export interface DataTableFilterProps<T> {
@@ -58,10 +49,17 @@ export interface DataTableFilterProps<T> {
     onChange: (next: FilterRule[]) => void;
     texts: TableTexts;
     classNames?: DataTableFilterClassNames;
-    /* 可选子能力槽：日期列区间选择器 / 文字列多值组合框；由皮肤工厂绑定 */
-    date?: React.ComponentType<DateFilterSlotProps>;
-    text?: React.ComponentType<TextFilterSlotProps>;
 }
+
+/* 日期列快捷项：今天 / 未来 7 天 / 本月，现算（跨天打开面板不会停在旧日期）。 */
+const datePresets = (): DatePickerPreset[] => {
+    const today = currentDate();
+    return [
+        { label: "Today", value: { start: today, end: today } },
+        { label: "Next 7 days", value: { start: today, end: addDays(today, 7) } },
+        { label: "This month", value: { start: startOfMonth(today), end: endOfMonth(today) } },
+    ];
+};
 
 const MAX_VALUE_OPTIONS = 500;
 const COLLATOR = /* @__PURE__ */ new Intl.Collator(undefined, { numeric: true });
@@ -160,7 +158,7 @@ function FilterValueRow({ text, checked, onToggle, rowClass, checkboxClassNames 
     </Checkbox>);
 }
 
-export function DataTableFilter<T extends object>({ column, data, header, rules, onChange, texts, classNames, date, text }: DataTableFilterProps<T>) {
+export function DataTableFilter<T extends object>({ column, data, header, rules, onChange, texts, classNames }: DataTableFilterProps<T>) {
     const field = column.key;
     const isDate = column.filterType === "date";
     const isText = column.filterType === "text";
@@ -237,16 +235,6 @@ export function DataTableFilter<T extends object>({ column, data, header, rules,
         setOpen(false);
     };
     const hasRule = rules.some((item) => item.field === field);
-    React.useEffect(() => {
-        if (open && isDate && !date)
-            console.warn("[DataTableFilter] date column without a `date` slot — value area falls back to enum checkboxes; bind DataTableFilterDateSlot via createDataTableFilter for a range picker.");
-    }, [open, isDate, date]);
-    React.useEffect(() => {
-        if (open && isText && !text)
-            console.warn("[DataTableFilter] text column without a `text` slot — value area falls back to enum checkboxes; bind DataTableFilterTextSlot via createDataTableFilter for multi-value search.");
-    }, [open, isText, text]);
-    const DateSlot = date;
-    const TextSlot = text;
     return (<Popover
       open={open}
       onOpenChange={openPanel}
@@ -257,13 +245,21 @@ export function DataTableFilter<T extends object>({ column, data, header, rules,
       trigger={<ListFilterIcon aria-hidden />}
       classNames={{ trigger: classNames?.trigger, content: classNames?.panel }}
     >
-      {isDate && DateSlot ? (<div className={classNames?.conditionRow}>
-          <DateSlot range={range} onRangeChange={setRange} />
-        </div>) : isText && TextSlot ? (<TextSlot
+      {isDate ? (<div className={classNames?.conditionRow}>
+          <DatePicker
+            mode="range"
+            value={range}
+            onValueChange={(next) => setRange(next as DateRange)}
+            presets={datePresets()}
+            classNames={classNames?.date}
+          />
+        </div>) : isText ? (<MultiCombobox
           value={draft}
           onValueChange={setDraft}
           options={column.options ?? values}
           fetcher={column.filterFetcher}
+          pageSize={50}
+          classNames={classNames?.text}
           texts={{
               selectedLabel: texts.selectedValuesText,
               clearText: texts.clearSelectedText,

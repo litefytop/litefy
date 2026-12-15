@@ -41,13 +41,6 @@ export const fieldClassesByState = (disabled?: boolean, ring: FieldRingLane = "f
 
 export const fieldFrameClasses = "rounded-md border-frame border-border borderless:border-0";
 
-/* 紧凑档几何：就地重答高度两枚与方控宽度三枚令牌，数值来自方案 `--height-compact`（28px）。
-   读者不止高度——附件盒 min 宽、触发钮 pe 补偿、方形图标控的宽/尺寸都吃同一族令牌，
-   重答一次全 subtree 跟随（input / select / pagination / data-table-filter 先例） */
-export const compactHeightClasses =
-  "[--height-control:var(--height-compact)] [--height-field:var(--height-compact)] " +
-  "[--width-control:var(--height-compact)] [--size-control:var(--height-compact)] [--min-width-control:var(--height-compact)]";
-
 export const fieldAddonClasses =
   "inline-flex min-h-[var(--height-field)] min-w-[var(--height-field)] -my-px shrink-0 items-center justify-center px-3";
 
@@ -71,11 +64,9 @@ export const fieldInputDisabledClasses = /* @__PURE__ */ cn(
 export const fieldContentClasses = "flex min-w-0 grow basis-0 self-stretch";
 
 /* suffix 槽覆层车道（壳三槽归 field，用户定 2026-12-14）：Select / NativeSelect 箭头覆层盒，
-   绝对定位贴 end 缘不吃 -my-px；compact 档随 28px 壳缩为 min-w-7 */
+   绝对定位贴 end 缘不吃 -my-px */
 export const fieldSuffixOverlayClasses =
   "pointer-events-none absolute inset-y-0 end-0 inline-flex min-h-[var(--height-field)] min-w-[var(--height-field)] items-center justify-center overflow-hidden px-3";
-export const fieldSuffixOverlayCompactClasses =
-  "pointer-events-none absolute inset-y-0 end-0 inline-flex min-w-7 items-center justify-center overflow-hidden px-2";
 
 export const fieldPartClasses = {
   root: fieldClasses,

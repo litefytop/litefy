@@ -13,7 +13,6 @@ export default function DropdownSelectNarrowDemo() {
   const [priority, setPriority] = useState("high");
   return (
     <DropdownSelect
-      size="compact"
       align="start"
       aria-label="Priority"
       value={priority}

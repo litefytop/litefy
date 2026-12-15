@@ -5,7 +5,7 @@
 ## 组合
 
 - [field](./field.md) — 使用其 `Field`
-- [form-field](./form-field.md) — 使用其 `FormField`、`FieldClassNames`、`FieldValidateResult`
+- [field](./field.md) — 使用其 `FieldShell`、`useFieldIds`、`FieldClassNames`
 - [listbox](./listbox.md) — 使用其 `ListBox`、`stepListBoxIndex`、`ListBoxClassNames`
 - [popover](./popover.md) — 使用其 `PopoverContent`
 
@@ -15,7 +15,7 @@
 
 - 数据模型 `CascaderNode`（`value`/`label`/`children`），`tree` 为根级数组；**不提供 `placeholder`**（用户定 2026-12-12：字段与 placeholder 冲突，空态文案由 `label` 承担，与其他字段控件同律），path 为空时渲染一枚空文本触发钮（仍是焦点落点与第 0 层面板的开关，`label` 为字符串时带 `aria-label`）
 - 状态：`openLevel`（当前展开层级，`null` 全关）、`path`（下钻节点路径）、`selected`（末级选中节点）、`highlights`（`Record<number, number | null>`，以层级为键的高亮索引，用户定 2026-12-12）
-- 字段机制（用户定 2026-12-12）：字段框为 headless `Field`（依赖 ./field），`label` / `description` / `validate` / `validateTrigger` / `fieldClassNames` / `name` 与 Select 同签名——`description` 或 `validate` 存在时外包 `FormField`（render-prop 注入 `id` / `describedBy` / `invalid` / `labeled`），否则直接 `Field`；`Field` 拿 `data-anchor-name` / `data-disabled` / `aria-disabled` / `data-invalid`，`focused = openLevel !== null || path.length > 0`、`filled = path.length > 0`（决定浮动标签上下），`classNames.root` 与 `className` 即字段框类串；`name` 时渲染隐藏 input（值为末级 `selected.value`）并在值变化时派 `change` 供字段机制重验。**聚焦样式只归 Field**，骨架不画任何环；面板仍是字段框的兄弟节点，不参与字段布局
+- 字段 props（用户定 2026-12-15）：`label` / `description` 是控件自己的，`invalid` / `error` 是校验结果，由调用方 `FormField` 经 `{...field}` 注入（普通 props，控件不 import 表单）；`id` 由 `useFieldIds` 算，label 的 `htmlFor`、控件 `id`、`aria-describedby`（有 error 指 alertId、有 description 指 hintId）同一根；`fieldClassNames` 覆盖壳槽位
 - 高亮单源：各级 `ListBox` 受控（`highlightIndex={highlightAt(level, items.length)}` + `onHighlightChange` 写回 `highlights[level]`），指针接管由 ListBox 内核完成、结果也落这一份；`highlightAt` 对越界索引返回 `null`（换树后旧索引作废）
 - `levels = [tree, ...path 各节点 children]`，每级渲染一个 `PopoverContent`（依赖 ./popover）内嵌 `ListBox`（依赖 ./listbox）：`getKey` 用 `node.value`、`onSelect` 走 `handleSelect`、`classNames.list` 透传
 - **触发钮是焦点主**（用户定 2026-12-12）：各级 `PopoverContent` 传 `autofocus={false} restoreFocus`，面板不抢焦点，焦点落点与焦点环都归字段框（`has-[:focus-visible]` 车道，见 ui/skins/cascader.md 第 1a 条）

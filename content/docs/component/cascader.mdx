@@ -29,8 +29,7 @@ Tree-driven multi-level cascader; panel width comes from the scheme and can be o
 | `disabled` | `boolean` | Group-level disable: triggers natively disabled, root marked `aria-disabled`, panels cannot open, defaults to `false` |
 | `label` | `React.ReactNode` | Floating label at the field's left edge, the only copy when empty; floats into the notch as small type once open or selected |
 | `description` | `React.ReactNode` | Helper text below the field, replaced by the error message when validation fails |
-| `validate` | `(value: string) => FieldValidateResult` | Validation; supplying it enters field mode, gating on submit and re-validating on change once an error exists |
-| `validateTrigger` | `"submit" \| "change" \| "blur"` | When to validate, defaults to `"submit"` |
+| `error` | `React.ReactNode` | Error copy, injected by `FormField`'s `{ invalid, error }`; when set the control turns invalid and the row shows |
 | `fieldClassNames` | `FieldClassNames` | Classes for the field mechanism slots (label, description, validation message) |
 | `name` | `string` | Renders a hidden input carrying this name so the value joins native form submission; value changes dispatch `change` on the hidden field for re-validation |
 | `chevronNode` | `React.ReactNode` | Replaces the built-in chevron (trigger and options share it); omitted uses the scheme arrow |

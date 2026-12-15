@@ -18,7 +18,7 @@
 
 1. ~~蓝图重写为 blueprint-writing 格式~~ 已完成（2026-12-13）：258 份经 `temp/agent-reorg/blueprint-rewrite.mjs` 批量转换（做什么/组合/步骤；组合从源文件 import 面、re-export 面与 export * 桶级再导出生成，正文旧二级标题降为三级），10 份此前已转的跳过；坏链 0。备份在 `temp/agent-reorg/blueprints-backup/`（281 份，转换前状态）。收尾：
    - 做什么薄开头 141 份已回填（`temp/agent-reorg/purpose-fill.mjs` 从步骤首条描述提取职责句），无残留
-   - 无单一源文件 12 份豁免：`segment-group.md` / `toggle-group.md`（一源双导出拆分，手动转新格式并组合回 segment/toggle）；schemes 域 9 份（capsules/card/chip/elevation/kbd/paper/texture/typography 等，正本是 base.css 与各案 index.css 的 @utility 块，非 1:1 源文件）维持镜像豁免登记
+   - 无单一源文件 9 份豁免：schemes 域 9 份（capsules/card/chip/elevation/kbd/paper/texture/typography 等，正本是 base.css 与各案 index.css 的 @utility 块，非 1:1 源文件）维持镜像豁免登记（原 `segment-group.md` / `toggle-group.md` 两份额外豁免已于 2026-12-15 并入 `segment.md` / `toggle.md`）
    - 既有失步修复：`filter-combobox.md` 补点名 `FilterComboboxStatus`（更早提交新增导出后蓝图未跟上，与重整无关），`check-blueprint-sync` 恢复全绿
 2. ~~继承候选核对~~ 初筛完成（2026-12-13）：83 对「skin 直连 import 其它 skin」经类串重叠初筛——58 对零重叠（合法组装）、25 对低嫌疑（共串均为通用惯用串，人工抽查核实）、0 对覆盖嫌疑；结论与逐对数据记 `.agents/docs/inheritance.md` 与 `temp/agent-reorg/inheritance-verdicts.md`，待用户认可后关闭，不改源码
 3. ~~多源页蓝图拆分~~ 已完成（见已完成第 6 条）

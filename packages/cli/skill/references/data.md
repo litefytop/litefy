@@ -23,8 +23,7 @@
 
 - Mounts on DataTable's `filter` slot; columns only show the funnel when `filterable: true`.
 - The panel keeps its own draft: opening replays the applied rules, `Reset` clears the draft, and only `Apply` writes back through `onFiltersChange`.
-- `DataTableFilterFull` ships the enumeration picker plus date and text retrieval; the core panel alone is enumeration + numeric condition rows.
-- To pick sub-capabilities yourself call `createDataTableFilter({ date: DataTableFilterDateSlot })` once at module level. A column type without its capability degrades to enumeration.
+- One panel answers all four column types: enum search + checkboxes, numeric condition rows, the date range picker, and text multi-value retrieval. There is no sub-feature switching — every column type is always available.
 
 ## Timeline
 

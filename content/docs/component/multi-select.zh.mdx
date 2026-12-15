@@ -36,8 +36,7 @@ description: Popover + listbox 组成的多选控件——分组候选、勾选�
 | `trigger`      | `React.ReactNode`                              | 自定义触发内容，缺省为已选计数文案                        |
 | `label`        | `React.ReactNode`                              | 浮动标签，渲染在触发器左端，面板开合或已有选中值时上浮；字符串 `label` 兼作触发钮与候选面板的可访问名，自定义 `trigger` 时不进触发钮 |
 | `description`  | `React.ReactNode`                              | 渲染于触发钮下方的辅助文字，校验失败时被错误信息替代 |
-| `validate`     | `(value: string) => FieldValidateResult`       | 校验函数；传入即进入字段模式，提交时门禁、已有错误时变更即重验 |
-| `validateTrigger` | `'submit' \| 'change' \| 'blur'`            | 校验时机，默认 `'submit'` |
+| `error` | `React.ReactNode` | 错误行文案；由 `FormField` 的 `{ invalid, error }` 注入，有值即显示错误行并把控件标红 |
 | `fieldClassNames` | `FieldClassNames` | 字段机制各槽位（标签、描述、校验提示）的类名 |
 | `checkNode` | `React.ReactNode` | 替换候选项的勾选标记 |
 | `name`         | `string`                                       | 渲染携带该 name 的隐藏 input（值为选中值逗号连接），使值参与原生表单提交；值变化时在隐藏域派发 `change` 供字段重验 |

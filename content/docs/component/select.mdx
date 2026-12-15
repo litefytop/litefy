@@ -19,12 +19,6 @@ description: Selector on the native popover and a listbox panel — groups, keyb
   name="select-field"
 />
 
-### Compact
-
-<ComponentPreview
-  name="select-compact"
-/>
-
 ### Disabled
 
 <ComponentPreview
@@ -43,7 +37,6 @@ Writing `tabIndex={-1}` on the trigger takes it out of the tab order; once progr
 | Prop | Type | Description |
 | ----------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `options` | `(SelectOption \| SelectOptionGroup)[]` | Options or option groups to show |
-| `size` | `"regular" \| "compact"` | Size tier: regular 44px rounded (default), compact 28px square-cornered (`border-hair` + `bg-background` + `shadow-frame`, panel needs no radius compensation) |
 | `value` | `string` | Controlled selected value |
 | `defaultValue` | `string` | Initial value when uncontrolled, defaults to `""` |
 | `onValueChange` | `(value: string) => void` | Fires on option selection |
@@ -51,8 +44,7 @@ Writing `tabIndex={-1}` on the trigger takes it out of the tab order; once progr
 | `onOpenChange` | `(open: boolean) => void` | Fires on every open and close, including after selecting, `Escape` and outside clicks |
 | `label` | `React.ReactNode` | Floating label at the trigger's leading end, floating into the notch while open or selected; a string `label` doubles as the accessible name of trigger and panel |
 | `description` | `React.ReactNode` | Helper text below the trigger, replaced by the error message on failure |
-| `validate` | `(value: string) => FieldValidateResult` | Validation; supplying it enters field mode, gating on submit and re-validating on change once an error exists |
-| `validateTrigger` | `'submit' \| 'change' \| 'blur'` | When to validate, defaults to `'submit'` |
+| `error` | `React.ReactNode` | Error copy, injected by `FormField`'s `{ invalid, error }`; when set the control turns invalid and the row shows |
 | `fieldClassNames` | `FieldClassNames` | Classes for field mechanism slots (label, description, validation message) |
 | `chevronNode` | `React.ReactNode` | Replaces the chevron at the trigger's trailing end |
 | `name` | `string` | Renders a hidden input with that name so the value joins native form submission; on change it dispatches `change` on the hidden field for re-validation |

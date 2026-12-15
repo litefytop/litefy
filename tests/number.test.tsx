@@ -4,8 +4,8 @@ import { describe, expect, it, vi } from "vitest";
 import * as React from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
-import { NumberField } from "../app/ui/skins/number";
-import { NumberStepper } from "../app/ui/skins/stepper";
+import { NumberField } from "../app/ui/skins/number-field";
+import { NumberStepper } from "../app/ui/skins/number-stepper";
 
 vi.hoisted(() => {
     (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;

@@ -10,7 +10,7 @@ import {
   FilterCombobox,
   Input,
   Popover,
-  buttonCompactVariants,
+  buttonDenseVariants,
   type FilterRule,
 } from "@/ui/skins";
 import { ADVANCED_FIELDS, taskColumns, tasks, toQueryRules, type Task } from "./data";
@@ -45,14 +45,13 @@ function FacetButton({ label, options, selected, onChange }: {
         </>
       }
       classNames={{
-        trigger: cn(buttonCompactVariants.outline, "shrink-0"),
+        trigger: cn(buttonDenseVariants.outline, "shrink-0"),
         content: "w-48 rounded-none border-frame border-border bg-background p-1 text-sm text-foreground shadow-surface",
       }}
     >
       <div className="p-1">
         <CheckListBox
           aria-label={`${label} values`}
-          size="compact"
           bare
           options={options.map((value) => ({ label: value, value }))}
           value={selected}
@@ -105,7 +104,6 @@ export default function Demo() {
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Filter tasks..."
             aria-label="Filter tasks"
-            size="compact"
             className="w-48 shrink-0 max-sm:w-full"
           />
           {taskColumns.filter((column) => column.filterType === "enum").map((column) => (
