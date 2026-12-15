@@ -4,10 +4,10 @@ import { computeYDomain, dataWindow, decimate, minPositiveDelta, nearestIndex, n
 import { computePlotRect, drawAxes, drawCrosshair, drawLineSeries, drawSelection, drawXAxisLabels, drawYAxisGrid, readFaceColor, readThemeColor, type PlotFrame, } from "../utils/chart-paint";
 import { useChartPalette } from "../utils/use-chart-palette";
 import { ChartLegend, type ChartLegendClassNames } from "./chart-legend";
-import { MinusIcon } from "./icon-minus";
-import { MoveHorizontalIcon } from "./icon-move-horizontal";
-import { PlusIcon } from "./icon-plus";
-import { RotateCcwIcon } from "./icon-rotate-ccw";
+import { MinusIcon } from "../icons/icon-minus";
+import { MoveHorizontalIcon } from "../icons/icon-move-horizontal";
+import { PlusIcon } from "../icons/icon-plus";
+import { RotateCcwIcon } from "../icons/icon-rotate-ccw";
 export type LineChartData = [
     number[],
     ...number[][]

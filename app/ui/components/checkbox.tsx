@@ -1,6 +1,6 @@
 import * as React from "react";
-import { CheckIcon } from "./icon-check";
-import { MinusIcon } from "./icon-minus";
+import { CheckIcon } from "../icons/icon-check";
+import { MinusIcon } from "../icons/icon-minus";
 import { FormContext } from "./form-context";
 export interface CheckboxRootProps extends Omit<React.ComponentProps<"input">, "type" | "className" | "value"> {
     className?: string;

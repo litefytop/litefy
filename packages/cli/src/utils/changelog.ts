@@ -1,4 +1,5 @@
 import axios from "axios";
+import { resolveContentUrl } from "./registry";
 import type { Registry } from "../commands/style";
 
 /* The component version track: the top `## x.y.z` section of the distributed
@@ -30,7 +31,7 @@ export async function fetchComponentVersion(registry: Registry): Promise<string 
   const entry = registry["ai/changelog"];
   if (!entry) return null;
   try {
-    const res = await axios.get<string>(entry.url, { timeout: 10000 });
+    const res = await axios.get<string>(resolveContentUrl(entry.url), { timeout: 10000 });
     return parseChangelog(res.data)[0]?.version ?? null;
   } catch {
     return null;

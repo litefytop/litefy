@@ -15,7 +15,7 @@ function fail(message) {
   failures.push(message);
 }
 
-const UI_FILES = ["ui/components", "ui/skins", "ui/utils"].map((dir) => join("app", dir));
+const UI_FILES = ["ui/components", "ui/icons", "ui/skins", "ui/utils"].map((dir) => join("app", dir));
 
 /* 1. 单文件不得用 `@/ui` */
 for (const dir of UI_FILES) {
@@ -29,7 +29,7 @@ for (const dir of UI_FILES) {
 }
 
 /* 2. 字形导出名带 Icon 后缀 */
-const iconDir = join("app", "ui", "components");
+const iconDir = join("app", "ui", "icons");
 for (const file of readdirSync(iconDir).filter((f) => /^icon-[a-z0-9-]+\.tsx$/u.test(f))) {
   const source = readFileSync(join(iconDir, file), "utf8");
   for (const match of source.matchAll(/export const ([A-Z][A-Za-z0-9]+) =/gu)) {
@@ -48,8 +48,64 @@ for (const [name, entry] of Object.entries(registry)) {
   }
 }
 
+/* 4. icons/* 分发口径：一个字形一个条目，没有桶；条目之间不留悬空与孪生 */
+const names = new Set(Object.keys(registry));
+const urls = new Map();
+for (const [name, entry] of Object.entries(registry)) {
+  if (!entry.url?.startsWith("https://litefy.top/r/")) {
+    fail(`${registryPath}: ${name} 的 url 不在分发基址下（${entry.url}）`);
+  }
+  /* 同一 url 的孪生条目只在 icons/ 里算问题：style/* 的 preset 与 base 是同一文件的
+     两个名字，属有意别名 */
+  if (name.startsWith("icons/")) {
+    if (urls.has(entry.url)) {
+      fail(`${registryPath}: ${name} 与 ${urls.get(entry.url)} 指向同一 url（孪生条目）`);
+    }
+    urls.set(entry.url, name);
+  }
+  /* 骨架依赖里的 `icon-*` 是契约名，不是 registry 键——安装时由
+     resolveIconDependency 换成所选库的那个字形条目。这里逐个验证三个库都解析得到，
+     缺一个就是某个库的成品集漏了文件。`icons`（旧的桶依赖）已废弃，出现即红。 */
+  const LIBRARIES = ["lucide", "tabler", "phosphor"];
+  for (const dep of entry.dependence ?? []) {
+    if (dep === "icons") {
+      fail(`${registryPath}: ${name} 仍依赖已废弃的 icons 桶，改为逐字形 icon-* 依赖`);
+    }
+    const contractIcon = dep.startsWith("icon-") && dep !== "icon-base";
+    if (!contractIcon) {
+      if (!names.has(dep)) fail(`${registryPath}: ${name} 的 dependence 悬空 -> ${dep}`);
+      continue;
+    }
+    for (const lib of LIBRARIES) {
+      const resolved = `icons/${lib}/${dep}`;
+      if (!names.has(resolved)) {
+        fail(`${registryPath}: ${name} 的图标依赖 ${dep} 在 ${lib} 面缺失（${resolved}）`);
+      }
+    }
+  }
+  if (!name.startsWith("icons/")) continue;
+  if (entry.barrel !== false) fail(`${registryPath}: ${name} 是图标面，必须 "barrel": false`);
+  if (/^icons\/[^/]+$/u.test(name)) {
+    fail(`${registryPath}: ${name} 是桶条目——图标不打包成桶，只按字形分发`);
+  }
+  /* 字形：该库薄包装（1 个 npm 依赖）；lucide 面与库缺项是自包含内联（0 依赖） */
+  if (!entry.installAs?.startsWith("../icons/icon-")) {
+    fail(`${registryPath}: ${name} 的 installAs 应落在 ../icons/ 下，实为 ${entry.installAs}`);
+  }
+  const deps = entry.dependencies ?? [];
+  const selfContained =
+    entry.url.includes("/lucide/") || entry.url.endsWith("/phosphor/icon-list-filter.tsx");
+  if (selfContained ? deps.length !== 0 : deps.length !== 1) {
+    fail(
+      `${registryPath}: ${name} ${selfContained ? "是内联面应零 npm 依赖" : "应恰有 1 个 npm 依赖"}，实为 [${deps}]`,
+    );
+  }
+}
+
 if (failures.length) {
   console.error("✗ distribution shape gate:\n" + failures.map((f) => `  - ${f}`).join("\n"));
   process.exit(1);
 }
-console.log(`✓ distribution shape gate: ${basename(join("app", "ui"))} 单文件无 @/ui、字形带 Icon 后缀、registry 字形不进桶`);
+console.log(
+  `✓ distribution shape gate: ${basename(join("app", "ui"))} 单文件无 @/ui、字形带 Icon 后缀、registry 字形不进桶、icons 条目单依赖无孪生`,
+);

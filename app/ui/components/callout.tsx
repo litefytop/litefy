@@ -1,8 +1,8 @@
 import * as React from "react";
-import { CircleAlertIcon } from "./icon-circle-alert";
-import { CircleCheckIcon } from "./icon-circle-check";
-import { CircleInfoIcon } from "./icon-circle-info";
-import { TriangleAlertIcon } from "./icon-triangle-alert";
+import { CircleAlertIcon } from "../icons/icon-circle-alert";
+import { CircleCheckIcon } from "../icons/icon-circle-check";
+import { CircleInfoIcon } from "../icons/icon-circle-info";
+import { TriangleAlertIcon } from "../icons/icon-triangle-alert";
 
 export type CalloutVariant = "info" | "success" | "warning" | "destructive";
 

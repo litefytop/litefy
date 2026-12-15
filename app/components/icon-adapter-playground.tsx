@@ -2,21 +2,22 @@
 
 import * as React from "react";
 import { useParams } from "react-router";
-import * as defaultIcons from "@/ui/components/icons";
-import * as tablerAdapter from "../../packages/cli/adapters/icons-tabler";
-import * as phosphorAdapter from "../../packages/cli/adapters/icons-phosphor";
+import * as lucideAdapter from "../../packages/cli/adapters/glyphs/lucide";
+import * as tablerAdapter from "../../packages/cli/adapters/glyphs/tabler";
+import * as phosphorAdapter from "../../packages/cli/adapters/glyphs/phosphor";
 import { Button } from "@/ui/skins";
 import { copyText } from "../lib/clipboard";
 
-type IconSet = typeof defaultIcons;
+type IconSet = typeof lucideAdapter;
 
+/* 展示的就是分发物：三套成品文件本身，lucide 不再走站点自用面。 */
 const sets: Record<"lucide" | "tabler" | "phosphor", IconSet> = {
-  lucide: defaultIcons,
+  lucide: lucideAdapter as unknown as IconSet,
   tabler: tablerAdapter as unknown as IconSet,
   phosphor: phosphorAdapter as unknown as IconSet,
 };
 
-const contractOrder = Object.keys(defaultIcons.icons);
+const contractOrder = Object.keys(lucideAdapter.icons);
 
 const labels = {
   zh: {

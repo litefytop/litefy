@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { ButtonRoot } from "./button";
-import { ChevronDownIcon } from "./icon-chevron-down";
+import { ChevronDownIcon } from "../icons/icon-chevron-down";
 import { PopoverContent, usePopoverTrigger } from "./popover";
 import type { FloatingPlacement } from "../utils/floating-position";
 /* Button-group semantics: cells connect edge to edge (no gap); dividers and

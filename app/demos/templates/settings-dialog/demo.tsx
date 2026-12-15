@@ -4,25 +4,24 @@ import { useState, type ReactNode } from "react";
 import { SegmentGroup, Select, Switch, Tabs } from "@/ui/skins";
 import { useMotionPreference, useTheme } from "@/ui/utils";
 import type { MotionMode, ThemeMode } from "@/ui/utils";
-import {
-  ArrowUpDown,
-  Bell,
-  Brain,
-  Globe,
-  Heart,
-  Keyboard,
-  Letters,
-  Mail,
-  Monitor,
-  PanelLeft,
-  Plus,
-  Search,
-  Settings,
-  Sparkles,
-  Sun,
-  Users,
-  X,
-} from "@/components/icons";
+import { ArrowRightIcon } from "@/ui/icons/icon-arrow-right";
+import { ArrowUpDownIcon } from "@/ui/icons/icon-arrow-up-down";
+import { ArrowUpIcon } from "@/ui/icons/icon-arrow-up";
+import { CalendarIcon } from "@/ui/icons/icon-calendar";
+import { ChevronsLeftIcon } from "@/ui/icons/icon-chevrons-left";
+import { ChevronsRightIcon } from "@/ui/icons/icon-chevrons-right";
+import { CircleAlertIcon } from "@/ui/icons/icon-circle-alert";
+import { CircleHelpIcon } from "@/ui/icons/icon-circle-help";
+import { CircleInfoIcon } from "@/ui/icons/icon-circle-info";
+import { EyeIcon } from "@/ui/icons/icon-eye";
+import { ListFilterIcon } from "@/ui/icons/icon-list-filter";
+import { MoveHorizontalIcon } from "@/ui/icons/icon-move-horizontal";
+import { PlusIcon } from "@/ui/icons/icon-plus";
+import { SearchIcon } from "@/ui/icons/icon-search";
+import { SparkleIcon } from "@/ui/icons/icon-sparkle";
+import { ThumbsUpIcon } from "@/ui/icons/icon-thumbs-up";
+import { TriangleAlertIcon } from "@/ui/icons/icon-triangle-alert";
+import { XIcon } from "@/ui/icons/icon-x";
 
 const THEME_OPTIONS: { value: ThemeMode; label: string }[] = [
   { value: "system", label: "Auto" },
@@ -125,7 +124,7 @@ export default function Demo() {
         <header className="flex h-14 items-center justify-between bg-muted px-4">
           <div className="h-5 w-32 rounded-sm bg-background" />
           <span className="flex size-8 items-center justify-center rounded-pill border-frame border-border bg-background text-foreground">
-            <Settings className="size-4" />
+            <CircleInfoIcon className="size-4" />
           </span>
         </header>
         <div className="flex flex-1 flex-col gap-4 p-6">
@@ -145,7 +144,7 @@ export default function Demo() {
           <div className="relative flex items-center justify-center border-b-hair border-border px-4 py-3">
             <span className="text-h3 font-strong">{SECTION_TITLES[section]}</span>
             <span aria-hidden="true" className="absolute end-4 typo-secondary">
-              <X className="size-4" />
+              <XIcon className="size-4" />
             </span>
           </div>
           <Tabs
@@ -163,14 +162,14 @@ export default function Demo() {
                 value: "general",
                 label: (
                   <RailLabel
-                    icon={<Settings className="size-4" aria-hidden />}
+                    icon={<CircleInfoIcon className="size-4" aria-hidden />}
                     text="General"
                   />
                 ),
                 content: (
                   <div className="flex flex-col gap-5">
                     <Group label="Preferences">
-                      <Row icon={<Globe className="size-4" />} title="Language">
+                      <Row icon={<MoveHorizontalIcon className="size-4" />} title="Language">
                         <div className="w-40 shrink-0">
                           <Select
                             aria-label="Language"
@@ -180,7 +179,7 @@ export default function Demo() {
                           />
                         </div>
                       </Row>
-                      <Row icon={<Sun className="size-4" />} title="Theme">
+                      <Row icon={<EyeIcon className="size-4" />} title="Theme">
                         <SegmentGroup
                           aria-label="Theme"
                           className="min-w-0"
@@ -189,7 +188,7 @@ export default function Demo() {
                           options={THEME_OPTIONS}
                         />
                       </Row>
-                      <Row icon={<Sparkles className="size-4" />} title="Motion">
+                      <Row icon={<SparkleIcon className="size-4" />} title="Motion">
                         <SegmentGroup
                           aria-label="Motion"
                           className="min-w-0"
@@ -200,7 +199,7 @@ export default function Demo() {
                       </Row>
                     </Group>
                     <Group label="Answers">
-                      <Row icon={<Brain className="size-4" />} title="Answer style">
+                      <Row icon={<ListFilterIcon className="size-4" />} title="Answer style">
                         <div className="w-40 shrink-0">
                           <Select
                             aria-label="Answer style"
@@ -210,7 +209,7 @@ export default function Demo() {
                           />
                         </div>
                       </Row>
-                      <Row icon={<Monitor className="size-4" />} title="Related videos in answers">
+                      <Row icon={<ChevronsRightIcon className="size-4" />} title="Related videos in answers">
                         <Switch
                           aria-label="Related videos in answers"
                           checked={videos}
@@ -223,11 +222,11 @@ export default function Demo() {
               },
               {
                 value: "chat",
-                label: <RailLabel icon={<Sparkles className="size-4" aria-hidden />} text="Chat" />,
+                label: <RailLabel icon={<SparkleIcon className="size-4" aria-hidden />} text="Chat" />,
                 content: (
                   <div className="flex flex-col gap-5">
                     <Group label="Sending">
-                      <Row icon={<Keyboard className="size-4" />} title="Send key">
+                      <Row icon={<ArrowUpIcon className="size-4" />} title="Send key">
                         <SegmentGroup
                           aria-label="Send key"
                           className="min-w-0"
@@ -236,7 +235,7 @@ export default function Demo() {
                           options={SEND_KEY_OPTIONS}
                         />
                       </Row>
-                      <Row icon={<ArrowUpDown className="size-4" />} title="Queue follow-up messages">
+                      <Row icon={<ArrowRightIcon className="size-4" />} title="Queue follow-up messages">
                         <div className="w-40 shrink-0">
                           <Select
                             aria-label="Queue follow-up messages"
@@ -248,14 +247,14 @@ export default function Demo() {
                       </Row>
                     </Group>
                     <Group label="Messages">
-                      <Row icon={<Heart className="size-4" />} title="Emoji in replies">
+                      <Row icon={<ThumbsUpIcon className="size-4" />} title="Emoji in replies">
                         <Switch
                           aria-label="Emoji in replies"
                           checked={emoji}
                           onCheckedChange={setEmoji}
                         />
                       </Row>
-                      <Row icon={<Letters className="size-4" />} title="Reply font size">
+                      <Row icon={<ArrowUpDownIcon className="size-4" />} title="Reply font size">
                         <div className="w-40 shrink-0">
                           <Select
                             aria-label="Reply font size"
@@ -272,26 +271,26 @@ export default function Demo() {
               {
                 value: "notifications",
                 label: (
-                  <RailLabel icon={<Bell className="size-4" aria-hidden />} text="Notifications" />
+                  <RailLabel icon={<CircleAlertIcon className="size-4" aria-hidden />} text="Notifications" />
                 ),
                 content: (
                   <div className="flex flex-col gap-5">
                     <Group label="Alerts">
-                      <Row icon={<Bell className="size-4" />} title="Desktop notifications">
+                      <Row icon={<CircleAlertIcon className="size-4" />} title="Desktop notifications">
                         <Switch
                           aria-label="Desktop notifications"
                           checked={desktop}
                           onCheckedChange={setDesktop}
                         />
                       </Row>
-                      <Row icon={<Mail className="size-4" />} title="Weekly digest">
+                      <Row icon={<CalendarIcon className="size-4" />} title="Weekly digest">
                         <Switch
                           aria-label="Weekly digest"
                           checked={digest}
                           onCheckedChange={setDigest}
                         />
                       </Row>
-                      <Row icon={<Users className="size-4" />} title="Mention alerts">
+                      <Row icon={<TriangleAlertIcon className="size-4" />} title="Mention alerts">
                         <Switch
                           aria-label="Mention alerts"
                           checked={mentions}
@@ -305,23 +304,23 @@ export default function Demo() {
               {
                 value: "shortcuts",
                 label: (
-                  <RailLabel icon={<Keyboard className="size-4" aria-hidden />} text="Shortcuts" />
+                  <RailLabel icon={<CircleHelpIcon className="size-4" aria-hidden />} text="Shortcuts" />
                 ),
                 content: (
                   <div className="flex flex-col gap-5">
                     <Group label="Chat">
-                      <Row icon={<Plus className="size-4" />} title="New chat">
+                      <Row icon={<PlusIcon className="size-4" />} title="New chat">
                         <kbd className="kbd">Ctrl N</kbd>
                       </Row>
-                      <Row icon={<Search className="size-4" />} title="Search chats">
+                      <Row icon={<SearchIcon className="size-4" />} title="Search chats">
                         <kbd className="kbd">Ctrl K</kbd>
                       </Row>
-                      <Row icon={<PanelLeft className="size-4" />} title="Toggle sidebar">
+                      <Row icon={<ChevronsLeftIcon className="size-4" />} title="Toggle sidebar">
                         <kbd className="kbd">Ctrl B</kbd>
                       </Row>
                     </Group>
                     <Group label="General">
-                      <Row icon={<Settings className="size-4" />} title="Open settings">
+                      <Row icon={<CircleInfoIcon className="size-4" />} title="Open settings">
                         <kbd className="kbd">Ctrl ,</kbd>
                       </Row>
                     </Group>

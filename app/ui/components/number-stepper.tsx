@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
-import { MinusIcon } from "./icon-minus";
-import { PlusIcon } from "./icon-plus";
+import { MinusIcon } from "../icons/icon-minus";
+import { PlusIcon } from "../icons/icon-plus";
 import { groupThousands, normalizeNumberValue } from "../utils/number-value";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 

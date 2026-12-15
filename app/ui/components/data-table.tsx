@@ -1,10 +1,10 @@
 "use client";
 import * as React from "react";
-import { ArrowDownIcon } from "./icon-arrow-down";
-import { ArrowUpIcon } from "./icon-arrow-up";
-import { ArrowUpDownIcon } from "./icon-arrow-up-down";
-import { GripVerticalIcon } from "./icon-grip-vertical";
-import { ListFilterIcon } from "./icon-list-filter";
+import { ArrowDownIcon } from "../icons/icon-arrow-down";
+import { ArrowUpIcon } from "../icons/icon-arrow-up";
+import { ArrowUpDownIcon } from "../icons/icon-arrow-up-down";
+import { GripVerticalIcon } from "../icons/icon-grip-vertical";
+import { ListFilterIcon } from "../icons/icon-list-filter";
 import { ButtonRoot } from "./button";
 import { Popover } from "./popover";
 import { applyFilters, type FilterRule } from "../utils/filter-query";

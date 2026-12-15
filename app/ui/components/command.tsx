@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { SearchIcon } from "./icon-search";
+import { SearchIcon } from "../icons/icon-search";
 import { ButtonRoot } from "./button";
 import { Dialog, type DialogProps } from "./dialog";
 import { Input } from "./input";

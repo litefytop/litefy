@@ -2,7 +2,7 @@ import path from "node:path";
 import axios from "axios";
 import fs from "fs-extra";
 import logger from "../utils/logger";
-import { getFileNameFromUrl, loadRegistry } from "../utils/registry";
+import { getFileNameFromUrl, loadRegistry, resolveContentUrl } from "../utils/registry";
 import {
   entryFileUrls,
   type AddOptions,
@@ -39,6 +39,21 @@ export interface InstallResult {
   changed: boolean;
 }
 
+/* Template demos are written in the site, where `@/ui` is the ui root and the
+   glyphs live in `app/ui/icons`. The consumer's tree puts every lane side by
+   side under ui/litefy, so each alias becomes a sibling import. Ordered longest
+   first: `@/ui` must not swallow `@/ui/skins`. */
+const TEMPLATE_IMPORT_ALIASES: [from: string, to: string][] = [
+  ['from "@/ui/icons/', 'from "../icons/'],
+  ['from "@/ui/skins"', 'from "../skins"'],
+  ['from "@/ui/utils"', 'from "../utils"'],
+  ['from "@/ui"', 'from ".."'],
+];
+
+function resolveTemplateSource(source: string): string {
+  return TEMPLATE_IMPORT_ALIASES.reduce((acc, [from, to]) => acc.replaceAll(from, to), source);
+}
+
 export async function addSingle(
   itemName: string,
   entry: RegistryEntry,
@@ -60,13 +75,13 @@ export async function addSingle(
     const exists = await fs.pathExists(outFile);
 
     if (exists && !options.overwrite) {
-      logger.warn(`${fileName} exists, skip. Use --overwrite to replace.`);
+      logger.warn(`${path.relative(cwd, outFile)} exists, skip. Use --overwrite to replace.`);
       continue;
     }
 
     logger.step(`Download ${itemName} → ${path.relative(cwd, outFile)}`);
     try {
-      const res = await axios.get<string>(url, { timeout: 10000 });
+      const res = await axios.get<string>(resolveContentUrl(url), { timeout: 10000 });
       // The site's SPA fallback answers 200 with its index.html for paths that
       // are not deployed yet. That is "unreachable" under the single-channel
       // rule (never install stale or wrong content): fail loudly instead of
@@ -74,16 +89,15 @@ export async function addSingle(
       if (typeof res.data === "string" && /^\s*<!doctype html\s*>|^\s*<html[\s>]/iu.test(res.data)) {
         throw new Error("received the site's HTML fallback instead of source");
       }
-      /* Templates live in a sibling dir of components/, so the site's
-         `@/components/icons` alias is rewritten to the installed adapter
-         (components/icons.tsx) relative to the templates lane. */
-      const source =
-        entry.type === "template"
-          ? res.data.replaceAll('from "@/components/icons"', 'from "../components/icons"')
-          : res.data;
+      /* Templates land in their own lane, a sibling of components/ — while the
+         demo source is written against the site's aliases. Rewrite each alias
+         to the sibling directory the consumer really has under ui/litefy:
+         {components,skins,utils,icons} and the lane's own barrel. Longest
+         specifier first, so `@/ui` cannot swallow `@/ui/skins`. */
+      const source = entry.type === "template" ? resolveTemplateSource(res.data) : res.data;
       await fs.writeFile(outFile, source, "utf-8");
       changed = true;
-      logger.success(`Saved ${fileName}`);
+      logger.success(`Saved ${path.relative(cwd, outFile)}`);
     } catch {
       logger.error(
         `Download failed ${itemName}: ${url} unreachable — check your network or the site deployment status.`,
@@ -116,9 +130,9 @@ export async function styleInstall(scheme: string, options: AddOptions): Promise
     return;
   }
 
-  // 样式整包安装：方案是自洽单位，因此 preset 就是唯一的安装单位——它现在是该方案唯一
-  // 的 `index.css`（令牌 + base + @theme + 变体 + @utility）。`options.all` 仍被接受但
-  // 已无差别，整包即默认行为。
+  // 样式整包安装：方案是自洽单位，因此 preset 就是唯一的安装单位——分发面
+  // 的 index.css 已含共享语法层（站点镜像时由 base.css 合成，见 sync-sources）。
+  // `options.all` 仍被接受但已无差别，整包即默认行为。
   const entry = registry[presetKey] ?? registry[baseKey];
   const fileNames = entryFileUrls(entry).map((url) => getFileNameFromUrl(url));
   logger.step(`Installing scheme "${scheme}": complete stylesheet (${fileNames.length} file(s))`);
@@ -129,6 +143,20 @@ export async function styleInstall(scheme: string, options: AddOptions): Promise
 
   // 唯一出口：最后 add 的方案就是 styles/index.css 的全部来源——替换之前所有方案记录，杜绝混用。
   config.styles.installed = [presetKey];
+
+  // 旧分发是两文件（base.css + index.css）：清掉上次安装留下的 base.css，避免
+  // 消费方误 import 一份过期语法层。只删 Litefy 自己写的（按正本头部注释识别），
+  // 消费方同名的手写文件不动。
+  const legacyBaseCss = path.resolve(cwd, config.styles.path, "base.css");
+  if (await fs.pathExists(legacyBaseCss)) {
+    const content = await fs.readFile(legacyBaseCss, "utf8").catch(() => "");
+    if (content.includes("Shared scheme substrate")) {
+      await fs.remove(legacyBaseCss);
+      logger.info(
+        `Removed the legacy ${config.styles.path}/base.css — the scheme stylesheet is now one self-contained index.css.`,
+      );
+    }
+  }
   if (result.changed) {
     const componentVersion = await fetchComponentVersion(registry);
     if (componentVersion) config.version = componentVersion;

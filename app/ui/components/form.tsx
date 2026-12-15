@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { Button } from "./button";
-import { Loader2Icon } from "./icon-loader2";
+import { Loader2Icon } from "../icons/icon-loader2";
 import { useSpin } from "../utils/use-spin";
 import {
   FormContext,

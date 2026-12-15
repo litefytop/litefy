@@ -454,332 +454,6 @@
       "cn"
     ]
   },
-  "icon-arrow-down": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-arrow-down.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-arrow-left": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-arrow-left.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-arrow-right": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-arrow-right.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-arrow-up-down": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-arrow-up-down.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-arrow-up": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-arrow-up.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-base": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-base.tsx"
-  },
-  "icon-calendar": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-calendar.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-check": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-check.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-chevron-down": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-chevron-down.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-chevron-left": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-chevron-left.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-chevron-right": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-chevron-right.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-chevron-up": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-chevron-up.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-chevrons-left": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-chevrons-left.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-chevrons-right": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-chevrons-right.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-circle-alert": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-circle-alert.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-circle-check": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-circle-check.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-circle-help": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-circle-help.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-circle-info": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-circle-info.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-circle-x": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-circle-x.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-copy": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-copy.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-eye-off": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-eye-off.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-eye": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-eye.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-grip-vertical": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-grip-vertical.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-list-filter": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-list-filter.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-loader2": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-loader2.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-minus": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-minus.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-more-horizontal": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-more-horizontal.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-move-horizontal": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-move-horizontal.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-plus": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-plus.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-rotate-ccw": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-rotate-ccw.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-search": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-search.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-sparkle": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-sparkle.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-thumbs-down": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-thumbs-down.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-thumbs-up": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-thumbs-up.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-triangle-alert": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-triangle-alert.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icon-x": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icon-x.tsx",
-    "dependence": [
-      "icon-base"
-    ],
-    "barrel": false
-  },
-  "icons": {
-    "type": "component",
-    "url": "https://litefy.top/r/app/ui/components/icons.tsx",
-    "dependence": [
-      "icon-arrow-down",
-      "icon-arrow-left",
-      "icon-arrow-right",
-      "icon-arrow-up",
-      "icon-arrow-up-down",
-      "icon-calendar",
-      "icon-check",
-      "icon-copy",
-      "icon-grip-vertical",
-      "icon-chevron-down",
-      "icon-chevron-left",
-      "icon-chevron-right",
-      "icon-chevron-up",
-      "icon-chevrons-left",
-      "icon-chevrons-right",
-      "icon-circle-alert",
-      "icon-circle-check",
-      "icon-circle-x",
-      "icon-circle-info",
-      "icon-circle-help",
-      "icon-eye",
-      "icon-eye-off",
-      "icon-list-filter",
-      "icon-loader2",
-      "icon-minus",
-      "icon-rotate-ccw",
-      "icon-thumbs-up",
-      "icon-thumbs-down",
-      "icon-more-horizontal",
-      "icon-move-horizontal",
-      "icon-plus",
-      "icon-search",
-      "icon-sparkle",
-      "icon-triangle-alert",
-      "icon-x"
-    ],
-    "barrel": false
-  },
   "image": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/image.tsx",
@@ -1509,39 +1183,850 @@
       "cn"
     ]
   },
-  "icons/phosphor": {
+  "icons/lucide/icon-arrow-down": {
     "type": "component",
-    "url": "https://litefy.top/r/packages/cli/adapters/icons-phosphor.tsx",
-    "installAs": "icons.tsx",
-    "barrel": false,
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-arrow-down.tsx",
+    "installAs": "../icons/icon-arrow-down.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-arrow-left": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-arrow-left.tsx",
+    "installAs": "../icons/icon-arrow-left.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-arrow-right": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-arrow-right.tsx",
+    "installAs": "../icons/icon-arrow-right.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-arrow-up-down": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-arrow-up-down.tsx",
+    "installAs": "../icons/icon-arrow-up-down.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-arrow-up": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-arrow-up.tsx",
+    "installAs": "../icons/icon-arrow-up.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-calendar": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-calendar.tsx",
+    "installAs": "../icons/icon-calendar.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-check": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-check.tsx",
+    "installAs": "../icons/icon-check.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-chevron-down": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-chevron-down.tsx",
+    "installAs": "../icons/icon-chevron-down.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-chevron-left": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-chevron-left.tsx",
+    "installAs": "../icons/icon-chevron-left.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-chevron-right": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-chevron-right.tsx",
+    "installAs": "../icons/icon-chevron-right.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-chevron-up": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-chevron-up.tsx",
+    "installAs": "../icons/icon-chevron-up.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-chevrons-left": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-chevrons-left.tsx",
+    "installAs": "../icons/icon-chevrons-left.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-chevrons-right": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-chevrons-right.tsx",
+    "installAs": "../icons/icon-chevrons-right.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-circle-alert": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-circle-alert.tsx",
+    "installAs": "../icons/icon-circle-alert.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-circle-check": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-circle-check.tsx",
+    "installAs": "../icons/icon-circle-check.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-circle-help": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-circle-help.tsx",
+    "installAs": "../icons/icon-circle-help.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-circle-info": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-circle-info.tsx",
+    "installAs": "../icons/icon-circle-info.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-circle-x": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-circle-x.tsx",
+    "installAs": "../icons/icon-circle-x.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-copy": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-copy.tsx",
+    "installAs": "../icons/icon-copy.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-eye-off": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-eye-off.tsx",
+    "installAs": "../icons/icon-eye-off.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-eye": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-eye.tsx",
+    "installAs": "../icons/icon-eye.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-grip-vertical": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-grip-vertical.tsx",
+    "installAs": "../icons/icon-grip-vertical.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-list-filter": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-list-filter.tsx",
+    "installAs": "../icons/icon-list-filter.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-loader2": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-loader2.tsx",
+    "installAs": "../icons/icon-loader2.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-minus": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-minus.tsx",
+    "installAs": "../icons/icon-minus.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-more-horizontal": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-more-horizontal.tsx",
+    "installAs": "../icons/icon-more-horizontal.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-move-horizontal": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-move-horizontal.tsx",
+    "installAs": "../icons/icon-move-horizontal.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-plus": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-plus.tsx",
+    "installAs": "../icons/icon-plus.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-rotate-ccw": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-rotate-ccw.tsx",
+    "installAs": "../icons/icon-rotate-ccw.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-search": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-search.tsx",
+    "installAs": "../icons/icon-search.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-sparkle": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-sparkle.tsx",
+    "installAs": "../icons/icon-sparkle.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-thumbs-down": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-thumbs-down.tsx",
+    "installAs": "../icons/icon-thumbs-down.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-thumbs-up": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-thumbs-up.tsx",
+    "installAs": "../icons/icon-thumbs-up.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-triangle-alert": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-triangle-alert.tsx",
+    "installAs": "../icons/icon-triangle-alert.tsx",
+    "barrel": false
+  },
+  "icons/lucide/icon-x": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-x.tsx",
+    "installAs": "../icons/icon-x.tsx",
+    "barrel": false
+  },
+  "icons/phosphor/icon-arrow-down": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-arrow-down.tsx",
+    "installAs": "../icons/icon-arrow-down.tsx",
     "dependencies": [
       "@phosphor-icons/react"
-    ]
+    ],
+    "barrel": false
   },
-  "icons/tabler": {
+  "icons/phosphor/icon-arrow-left": {
     "type": "component",
-    "url": "https://litefy.top/r/packages/cli/adapters/icons-tabler.tsx",
-    "installAs": "icons.tsx",
-    "barrel": false,
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-arrow-left.tsx",
+    "installAs": "../icons/icon-arrow-left.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-arrow-right": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-arrow-right.tsx",
+    "installAs": "../icons/icon-arrow-right.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-arrow-up-down": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-arrow-up-down.tsx",
+    "installAs": "../icons/icon-arrow-up-down.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-arrow-up": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-arrow-up.tsx",
+    "installAs": "../icons/icon-arrow-up.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-calendar": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-calendar.tsx",
+    "installAs": "../icons/icon-calendar.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-check": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-check.tsx",
+    "installAs": "../icons/icon-check.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-chevron-down": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-chevron-down.tsx",
+    "installAs": "../icons/icon-chevron-down.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-chevron-left": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-chevron-left.tsx",
+    "installAs": "../icons/icon-chevron-left.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-chevron-right": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-chevron-right.tsx",
+    "installAs": "../icons/icon-chevron-right.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-chevron-up": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-chevron-up.tsx",
+    "installAs": "../icons/icon-chevron-up.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-chevrons-left": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-chevrons-left.tsx",
+    "installAs": "../icons/icon-chevrons-left.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-chevrons-right": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-chevrons-right.tsx",
+    "installAs": "../icons/icon-chevrons-right.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-circle-alert": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-circle-alert.tsx",
+    "installAs": "../icons/icon-circle-alert.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-circle-check": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-circle-check.tsx",
+    "installAs": "../icons/icon-circle-check.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-circle-help": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-circle-help.tsx",
+    "installAs": "../icons/icon-circle-help.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-circle-info": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-circle-info.tsx",
+    "installAs": "../icons/icon-circle-info.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-circle-x": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-circle-x.tsx",
+    "installAs": "../icons/icon-circle-x.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-copy": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-copy.tsx",
+    "installAs": "../icons/icon-copy.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-eye-off": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-eye-off.tsx",
+    "installAs": "../icons/icon-eye-off.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-eye": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-eye.tsx",
+    "installAs": "../icons/icon-eye.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-grip-vertical": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-grip-vertical.tsx",
+    "installAs": "../icons/icon-grip-vertical.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-list-filter": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-list-filter.tsx",
+    "installAs": "../icons/icon-list-filter.tsx",
+    "barrel": false
+  },
+  "icons/phosphor/icon-loader2": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-loader2.tsx",
+    "installAs": "../icons/icon-loader2.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-minus": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-minus.tsx",
+    "installAs": "../icons/icon-minus.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-more-horizontal": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-more-horizontal.tsx",
+    "installAs": "../icons/icon-more-horizontal.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-move-horizontal": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-move-horizontal.tsx",
+    "installAs": "../icons/icon-move-horizontal.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-plus": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-plus.tsx",
+    "installAs": "../icons/icon-plus.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-rotate-ccw": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-rotate-ccw.tsx",
+    "installAs": "../icons/icon-rotate-ccw.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-search": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-search.tsx",
+    "installAs": "../icons/icon-search.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-sparkle": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-sparkle.tsx",
+    "installAs": "../icons/icon-sparkle.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-thumbs-down": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-thumbs-down.tsx",
+    "installAs": "../icons/icon-thumbs-down.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-thumbs-up": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-thumbs-up.tsx",
+    "installAs": "../icons/icon-thumbs-up.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-triangle-alert": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-triangle-alert.tsx",
+    "installAs": "../icons/icon-triangle-alert.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-x": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-x.tsx",
+    "installAs": "../icons/icon-x.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-arrow-down": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-arrow-down.tsx",
+    "installAs": "../icons/icon-arrow-down.tsx",
     "dependencies": [
       "@tabler/icons-react"
-    ]
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-arrow-left": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-arrow-left.tsx",
+    "installAs": "../icons/icon-arrow-left.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-arrow-right": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-arrow-right.tsx",
+    "installAs": "../icons/icon-arrow-right.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-arrow-up-down": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-arrow-up-down.tsx",
+    "installAs": "../icons/icon-arrow-up-down.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-arrow-up": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-arrow-up.tsx",
+    "installAs": "../icons/icon-arrow-up.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-calendar": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-calendar.tsx",
+    "installAs": "../icons/icon-calendar.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-check": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-check.tsx",
+    "installAs": "../icons/icon-check.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-chevron-down": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-chevron-down.tsx",
+    "installAs": "../icons/icon-chevron-down.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-chevron-left": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-chevron-left.tsx",
+    "installAs": "../icons/icon-chevron-left.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-chevron-right": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-chevron-right.tsx",
+    "installAs": "../icons/icon-chevron-right.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-chevron-up": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-chevron-up.tsx",
+    "installAs": "../icons/icon-chevron-up.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-chevrons-left": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-chevrons-left.tsx",
+    "installAs": "../icons/icon-chevrons-left.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-chevrons-right": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-chevrons-right.tsx",
+    "installAs": "../icons/icon-chevrons-right.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-circle-alert": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-circle-alert.tsx",
+    "installAs": "../icons/icon-circle-alert.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-circle-check": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-circle-check.tsx",
+    "installAs": "../icons/icon-circle-check.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-circle-help": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-circle-help.tsx",
+    "installAs": "../icons/icon-circle-help.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-circle-info": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-circle-info.tsx",
+    "installAs": "../icons/icon-circle-info.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-circle-x": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-circle-x.tsx",
+    "installAs": "../icons/icon-circle-x.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-copy": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-copy.tsx",
+    "installAs": "../icons/icon-copy.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-eye-off": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-eye-off.tsx",
+    "installAs": "../icons/icon-eye-off.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-eye": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-eye.tsx",
+    "installAs": "../icons/icon-eye.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-grip-vertical": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-grip-vertical.tsx",
+    "installAs": "../icons/icon-grip-vertical.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-list-filter": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-list-filter.tsx",
+    "installAs": "../icons/icon-list-filter.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-loader2": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-loader2.tsx",
+    "installAs": "../icons/icon-loader2.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-minus": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-minus.tsx",
+    "installAs": "../icons/icon-minus.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-more-horizontal": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-more-horizontal.tsx",
+    "installAs": "../icons/icon-more-horizontal.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-move-horizontal": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-move-horizontal.tsx",
+    "installAs": "../icons/icon-move-horizontal.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-plus": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-plus.tsx",
+    "installAs": "../icons/icon-plus.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-rotate-ccw": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-rotate-ccw.tsx",
+    "installAs": "../icons/icon-rotate-ccw.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-search": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-search.tsx",
+    "installAs": "../icons/icon-search.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-sparkle": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-sparkle.tsx",
+    "installAs": "../icons/icon-sparkle.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-thumbs-down": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-thumbs-down.tsx",
+    "installAs": "../icons/icon-thumbs-down.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-thumbs-up": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-thumbs-up.tsx",
+    "installAs": "../icons/icon-thumbs-up.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-triangle-alert": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-triangle-alert.tsx",
+    "installAs": "../icons/icon-triangle-alert.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-x": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-x.tsx",
+    "installAs": "../icons/icon-x.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
   },
   "style/flat-minimal/base": {
     "type": "css",
-    "url": "https://litefy.top/r/app/ui/schemes/flat-minimal/index.css",
-    "files": [
-      "https://litefy.top/r/app/ui/schemes/base.css",
-      "https://litefy.top/r/app/ui/schemes/flat-minimal/index.css"
-    ]
+    "url": "https://litefy.top/r/app/ui/schemes/flat-minimal/index.css"
   },
   "style/flat-minimal/preset": {
     "type": "css",
-    "url": "https://litefy.top/r/app/ui/schemes/flat-minimal/index.css",
-    "files": [
-      "https://litefy.top/r/app/ui/schemes/base.css",
-      "https://litefy.top/r/app/ui/schemes/flat-minimal/index.css"
-    ]
+    "url": "https://litefy.top/r/app/ui/schemes/flat-minimal/index.css"
   },
   "style/flat-minimal/design": {
     "type": "asset",
@@ -1549,19 +2034,11 @@
   },
   "style/minimal/base": {
     "type": "css",
-    "url": "https://litefy.top/r/app/ui/schemes/minimal/index.css",
-    "files": [
-      "https://litefy.top/r/app/ui/schemes/base.css",
-      "https://litefy.top/r/app/ui/schemes/minimal/index.css"
-    ]
+    "url": "https://litefy.top/r/app/ui/schemes/minimal/index.css"
   },
   "style/minimal/preset": {
     "type": "css",
-    "url": "https://litefy.top/r/app/ui/schemes/minimal/index.css",
-    "files": [
-      "https://litefy.top/r/app/ui/schemes/base.css",
-      "https://litefy.top/r/app/ui/schemes/minimal/index.css"
-    ]
+    "url": "https://litefy.top/r/app/ui/schemes/minimal/index.css"
   },
   "style/minimal/design": {
     "type": "asset",
@@ -1569,19 +2046,11 @@
   },
   "style/neo-brutalist/base": {
     "type": "css",
-    "url": "https://litefy.top/r/app/ui/schemes/neo-brutalist/index.css",
-    "files": [
-      "https://litefy.top/r/app/ui/schemes/base.css",
-      "https://litefy.top/r/app/ui/schemes/neo-brutalist/index.css"
-    ]
+    "url": "https://litefy.top/r/app/ui/schemes/neo-brutalist/index.css"
   },
   "style/neo-brutalist/preset": {
     "type": "css",
-    "url": "https://litefy.top/r/app/ui/schemes/neo-brutalist/index.css",
-    "files": [
-      "https://litefy.top/r/app/ui/schemes/base.css",
-      "https://litefy.top/r/app/ui/schemes/neo-brutalist/index.css"
-    ]
+    "url": "https://litefy.top/r/app/ui/schemes/neo-brutalist/index.css"
   },
   "style/neo-brutalist/design": {
     "type": "asset",
@@ -1589,19 +2058,11 @@
   },
   "style/neon-gradient/base": {
     "type": "css",
-    "url": "https://litefy.top/r/app/ui/schemes/neon-gradient/index.css",
-    "files": [
-      "https://litefy.top/r/app/ui/schemes/base.css",
-      "https://litefy.top/r/app/ui/schemes/neon-gradient/index.css"
-    ]
+    "url": "https://litefy.top/r/app/ui/schemes/neon-gradient/index.css"
   },
   "style/neon-gradient/preset": {
     "type": "css",
-    "url": "https://litefy.top/r/app/ui/schemes/neon-gradient/index.css",
-    "files": [
-      "https://litefy.top/r/app/ui/schemes/base.css",
-      "https://litefy.top/r/app/ui/schemes/neon-gradient/index.css"
-    ]
+    "url": "https://litefy.top/r/app/ui/schemes/neon-gradient/index.css"
   },
   "style/neon-gradient/design": {
     "type": "asset",
@@ -1701,7 +2162,7 @@
       "list",
       "sidebar",
       "tree",
-      "icons"
+      "icon-more-horizontal"
     ]
   },
   "templates/article-list": {
@@ -1763,7 +2224,8 @@
       "button",
       "disclosure",
       "list",
-      "icons"
+      "icon-arrow-down",
+      "icon-copy"
     ]
   },
   "templates/editorial": {
@@ -1826,7 +2288,24 @@
       "tabs",
       "use-motion-preference",
       "use-theme",
-      "icons"
+      "icon-arrow-right",
+      "icon-arrow-up-down",
+      "icon-arrow-up",
+      "icon-calendar",
+      "icon-chevrons-left",
+      "icon-chevrons-right",
+      "icon-circle-alert",
+      "icon-circle-help",
+      "icon-circle-info",
+      "icon-eye",
+      "icon-list-filter",
+      "icon-move-horizontal",
+      "icon-plus",
+      "icon-search",
+      "icon-sparkle",
+      "icon-thumbs-up",
+      "icon-triangle-alert",
+      "icon-x"
     ]
   },
   "templates/settings-panels": {

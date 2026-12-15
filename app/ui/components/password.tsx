@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
-import { EyeIcon } from "./icon-eye";
-import { EyeOffIcon } from "./icon-eye-off";
+import { EyeIcon } from "../icons/icon-eye";
+import { EyeOffIcon } from "../icons/icon-eye-off";
 import { FormField, type FieldClassNames, type FieldValidateResult } from "./form-field";
 import { Field, type FieldProps } from "./field";
 import { TooltipContent, useTooltipWiring } from "./tooltip";

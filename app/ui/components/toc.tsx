@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { ChevronDownIcon } from "./icon-chevron-down";
+import { ChevronDownIcon } from "../icons/icon-chevron-down";
 import { PopoverContent, usePopoverTrigger } from "./popover";
 import { useScrollSpy } from "../utils/use-scroll-spy";
 export interface TocItem {

@@ -1,4 +1,4 @@
-﻿import path from "node:path";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 import fsp from "node:fs/promises";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -339,34 +339,46 @@ async function generateRegistry() {
     counts.skin += 1;
   }
 
-  /* The default icons entry is the lucide adapter; it never enters consumer
-     barrels — glyph exports collide with component names (Calendar). */
-  if (registry.icons) registry.icons.barrel = false;
-  /* Same reason for every single glyph file: the consumer barrel is generated as
-     star re-exports, so `./icon-calendar` would clash with `./calendar`. Glyphs
-     stay reachable through the `icons` map and their own file path only. */
-  for (const name of Object.keys(registry)) {
-    if (/^icon-[a-z0-9-]+$/u.test(name) && name !== "icon-base") registry[name].barrel = false;
-  }
-
-  /* Icon adapters (ui/components.md contract): alternative implementations of
-     the canonical icon surface. They live outside app/ui on purpose — they are
-     distribution assets, installed as `icons.tsx` via `--icon-library`, so the
-     skeleton's `./icons` imports stay untouched whichever library is chosen. */
+  /* 图标面：仓库自用字形在 app/ui/icons/（不参与分发）。分发出去的是三套成品
+     （lucide / tabler / phosphor），每套 35 个字形文件，落盘到消费方 ui/icons/——
+     components/ 里只留骨架与皮肤。没有桶：一个字形一个模块，引谁装谁。 */
   const adaptersDir = path.resolve(__dirname, "../packages/cli/adapters");
-  if (existsSync(adaptersDir)) {
-    for (const entry of await fsp.readdir(adaptersDir, { withFileTypes: true })) {
-      if (!entry.isFile() || !entry.name.startsWith("icons-")) continue;
-      const lib = path.basename(entry.name, path.extname(entry.name)).replace(/^icons-/u, "");
-      const npmDeps = [...scanExternalImports(path.join(adaptersDir, entry.name))];
-      registry[`icons/${lib}`] = {
-        type: "component",
-        url: repoUrl(`packages/cli/adapters/${entry.name}`),
-        installAs: "icons.tsx",
-        barrel: false,
-        ...(npmDeps.length ? { dependencies: npmDeps } : {}),
-      };
-      counts.component += 1;
+  /* One directory per library: exactly 35 prebuilt glyph files. Each one installs
+     into the consumer's ui/icons/ — a sibling of ui/components/, never inside it
+     (skeletons import `../icons/icon-*`). `../icons` in installAs is resolved
+     against the components dir, and add/clean/repair all go through the same
+     expression, so the paths stay consistent. A lib-level index.tsx exists only
+     for the site demo and is deliberately never registered. */
+  const glyphsRoot = path.join(adaptersDir, "glyphs");
+  if (existsSync(glyphsRoot)) {
+    for (const libDir of await fsp.readdir(glyphsRoot, { withFileTypes: true })) {
+      if (!libDir.isDirectory()) continue;
+      const lib = libDir.name;
+      const libPath = path.join(glyphsRoot, lib);
+      for (const glyphFile of await fsp.readdir(libPath, { withFileTypes: true })) {
+        if (!glyphFile.isFile() || !glyphFile.name.endsWith(".tsx")) continue;
+        const base = path.basename(glyphFile.name, path.extname(glyphFile.name));
+        /* index.tsx 是桶，走下面的契约条目（icons/<lib>，带 installAs 与 35 项
+           dependence）；此处跳过，否则会多出一个没有 installAs 的同 url 孪生条目。 */
+        if (base === "index") continue;
+        const filePath = path.join(libPath, glyphFile.name);
+        const localDeps = scanLocalImports(filePath);
+        const npmDeps = [...scanExternalImports(filePath)];
+        registry[`icons/${lib}/${base}`] = {
+          type: "component",
+          url: repoUrl(`packages/cli/adapters/glyphs/${lib}/${glyphFile.name}`),
+          installAs: `../icons/${glyphFile.name}`,
+          ...(localDeps.size ? { dependence: [...localDeps] } : {}),
+          ...(npmDeps.length ? { dependencies: npmDeps } : {}),
+          barrel: false,
+        };
+        counts.component += 1;
+      }
+
+      /* No bucket entry: every glyph is its own file, and nothing ships a module
+         that re-exports all 35 (importing such a module would put the whole set
+         in the bundle). The repo still keeps a lib-level index.tsx for the site
+         demo page, but it is never distributed. */
     }
   }
 
@@ -377,21 +389,21 @@ async function generateRegistry() {
       const scheme = schemeEntry.name;
       const cdn = (f) => repoUrl(`app/ui/schemes/${scheme}/${f}`);
 
-      // One scheme = shared substrate + one thin theme file. Every install
-      // carries ../base.css so the role utilities resolve; index.css owns only
-      // tokens, runtime ramps and signature patches. The looks live in
+      // One scheme = one self-contained stylesheet on the distribution face.
+      // The repo keeps the cross-scheme grammar as a single source
+      // (app/ui/schemes/base.css; the site build and the theme-editor export
+      // compose it themselves); sync-sources.mjs writes base in front of the
+      // scheme layer when mirroring /r/, so the served index.css — and the CLI
+      // download — is complete on its own. The looks live in
       // app/ui/skins/*.tsx, one copy shared by every scheme.
-      const baseCss = repoUrl("app/ui/schemes/base.css");
       const themeCss = cdn("index.css");
       registry[`style/${scheme}/base`] = {
         type: "css",
         url: themeCss,
-        files: [baseCss, themeCss],
       };
       registry[`style/${scheme}/preset`] = {
         type: "css",
         url: themeCss,
-        files: [baseCss, themeCss],
       };
       counts.css += 2;
       // The per-scheme design language file is reference-only: served through
@@ -456,16 +468,21 @@ async function generateRegistry() {
     const visit = (node) => {
       if (ts.isImportDeclaration(node) && node.moduleSpecifier) {
         const spec = node.moduleSpecifier.text;
-        /* `@/components/icons` is the one alias allowed beyond the barrels: the
-           CLI rewrites it to `../components/icons` for installed templates, and
-           the `icons` dependence lands the adapter as components/icons.tsx. */
-        if (!["react", "@/ui", "@/ui/skins", "@/ui/utils", "@/components/icons"].includes(spec)) {
+        /* A template may reach the icon files one by one (`@/ui/icons/icon-<kebab>`);
+           there is no bucket alias, since nothing ships a module that re-exports
+           all 35 glyphs. */
+        const GLYPH_SPEC = "@/ui/icons/";
+        const isGlyph = spec.startsWith(GLYPH_SPEC);
+        if (!isGlyph && !["react", "@/ui", "@/ui/skins", "@/ui/utils"].includes(spec)) {
           portable = false;
           return;
         }
         const clause = node.importClause;
-        if (spec === "@/components/icons") {
-          deps.add("icons");
+        /* A glyph import is one file: the dependence is that exact file
+           (`icon-<kebab>`), never a bucket. The CLI rewrites the spec to
+           `../icons/icon-<kebab>` for installed templates. */
+        if (isGlyph) {
+          deps.add(spec.slice(GLYPH_SPEC.length));
         } else if (spec !== "react" && clause && !clause.isTypeOnly && clause.namedBindings && ts.isNamedImports(clause.namedBindings)) {
           for (const elt of clause.namedBindings.elements) {
             if (elt.isTypeOnly) continue;

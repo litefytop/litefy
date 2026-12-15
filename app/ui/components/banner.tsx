@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { XIcon } from "./icon-x";
+import { XIcon } from "../icons/icon-x";
 import { useMotionPreference } from "../utils/use-motion-preference";
 export interface BannerEntry {
     key?: string | number;

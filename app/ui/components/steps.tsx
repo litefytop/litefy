@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { CheckIcon } from "./icon-check";
+import { CheckIcon } from "../icons/icon-check";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 export type StepsOrientation = "horizontal" | "vertical";
 export type StepsClassNames = {

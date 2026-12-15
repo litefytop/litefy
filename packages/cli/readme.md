@@ -14,7 +14,7 @@
 
 | 命令 | 做什么 | 联网 |
 |------|--------|------|
-| `litefy init` | 生成 `litefy.json`，逐步交互选定：先选图标库（lucide / tabler / phosphor，lucide 默认零依赖），再选方案（minimal / neo-brutalist / neon-gradient / flat-minimal / 暂不=纯 headless），随后建 `ui/litefy/{components,skins,styles,utils}` 与聚合 barrel、装依赖；选了非 lucide 图标库时同时装对应适配器；也支持 `-s` / `-i` 参数直接选定、跳过对应提问 | 装依赖与样式表时 |
+| `litefy init` | 生成 `litefy.json`，逐步交互选定：先选图标库（lucide / tabler / phosphor 三库对等，各 35 个成品字形；lucide 是默认值、内联 SVG 零 npm 依赖），再选方案（minimal / neo-brutalist / neon-gradient / flat-minimal / 暂不=纯 headless），随后建 `ui/litefy/{components,skins,styles,utils}` 与聚合 barrel、装依赖，并把所选库的 35 个图标文件落进 `ui/litefy/icons/`；也支持 `-s` / `-i` 参数直接选定、跳过对应提问 | 装依赖与样式表时 |
 | `litefy add [components...]` | 下载组件骨架并随装对应皮肤，解析每条 `dependence` 带出依赖；图标库与方案均以 `litefy.json` 里 init 时选定的值为准，add 不能修改；纯样式组件（callout / card / badge 等）没有骨架，直接安装皮肤文件 | 是 |
 | `litefy install` | 一次性装上 registry 的全部条目；图标库与方案同样只随 init 选定 | 是 |
 | `litefy rm <names...>` | 删除已装文件（含随装皮肤）并更新配置与导出 | 否 |
@@ -23,7 +23,7 @@
 | `litefy clean` | 修剪配置里本地已不存在的记录 | 否 |
 | `litefy uninstall` | 删除全部本地 Litefy 目录与 `litefy.json`；业务代码里手写的 import 要你自己清 | 否 |
 
-**选项**：`-y, --yes` 跳过交互并自动装 npm 依赖（init 的图标库与方案两项即使带 `-y` 也必须回答，是项目级一次性决定；单独 `init -y` 才用默认值 lucide + 纯 headless）；`-o, --overwrite` 覆盖已存在文件；`-a, --all` 只为兼容保留，样式一律整套装。图标库与方案没有 add/install 选项：两者只在 `litefy init` 选定（先图标库后方案，方案允许「暂不」），写入 `litefy.json` 后续安装照此执行；init 另带 `-s, --style <scheme>`（`none` = 纯 headless）与 `-i, --icon-library <lib>`，带参跳过对应提问并在安装前校验取值（非法方案 / 图标库直接报错列出可用项，不半途建项目），配合 `-y` 可全无人值守；组件的图标 import 永远指向 `icons.tsx`，选了非 lucide 库时 init 即装对应适配器（落盘同名文件、该图标库的 npm 包自动装，后续 add 解析 `icons` 依赖时直接同步该适配器、已存在也覆盖不要求 `-o`）；官方适配器每库一份适配表（默认 lucide 零依赖，备选 tabler、phosphor），适配表里没有对应字形的项回退 lucide 默认字形；换库须删掉 `litefy.json` 重新 `init`，建议随后跑一次类型检查：全部图标槽位的命名导入都要在适配器上有对应导出。
+**选项**：`-y, --yes` 跳过交互并自动装 npm 依赖（init 的图标库与方案两项即使带 `-y` 也必须回答，是项目级一次性决定；单独 `init -y` 才用默认值 lucide + 纯 headless）；`-o, --overwrite` 覆盖已存在文件；`-a, --all` 只为兼容保留，样式一律整套装。图标库与方案没有 add/install 选项：两者只在 `litefy init` 选定（先图标库后方案，方案允许「暂不」），写入 `litefy.json` 后续安装照此执行；init 另带 `-s, --style <scheme>`（`none` = 纯 headless）与 `-i, --icon-library <lib>`，带参跳过对应提问并在安装前校验取值（非法方案 / 图标库直接报错列出可用项，不半途建项目），配合 `-y` 可全无人值守；组件的图标 import 永远指向 `../icons/icon-*`（相对路径，跨库不变），init 按所选库装 35 个字形文件到 `ui/icons/`（没有桶，一个字形一个模块）；lucide 与他人同一机制，不是特例——只是它的成品是内联 SVG、不带 npm 依赖，tabler / phosphor 的成品是薄包装，会顺带装各自 npm 包；后续 add 解析 `icon-*` 依赖时同步该库对应文件，已存在也覆盖、不要求 `-o`；某库缺某个字形时该库成品本身已是内联回退，标签 `sourceNames` 保留契约名；换库须删掉 `litefy.json` 重新 `init`（图标目录会被整份覆盖），建议随后跑一次类型检查。
 
 未 `init` 直接 `add` / `install` 会先自动走初始化（逐步交互：先选图标库，再选方案，允许不用方案）。`litefy.json` 的路径字段不要手改；自行挪目录要同步改导入路径，CLI 不替你改写。
 
@@ -31,7 +31,7 @@
 
 四层各自记 `path` 与 `installed`，导出文件由 CLI 整份重写。默认父目录 `./src`，即 `./src/ui/litefy/components`、`…/skins`、`…/utils`、`…/styles`；样式表按别名 `@/ui/litefy/styles/index.css` 接进你的 Tailwind 入口，皮肤从 `@/ui/litefy/skins` 引用（与骨架分桶，避免成品名互相遮蔽）。
 
-根 `scheme` 是项目选定的风格方案：只在 `litefy init` 交互选定（或选「暂不」= 纯 headless）时写入，add 不能改；每次 `add` 按它自动整包同步该方案样式表。根 `iconLibrary` 是项目选定的图标库（lucide / tabler / phosphor），同样只在 init 选定，add 照它解析 `icons` 依赖；旧配置缺少 `iconLibrary` 时按 lucide 继续可用。根 `version` 是项目共享的 Litefy 版本，与 `changelog/ui.md` 最新小节一致（组件版本；npm 包版本是 CLI 本体版本，两轨分开）：`init` 创建配置时写入；`add` 成功安装或覆盖资源、`repair` 成功恢复文件时更新。`rm` 与 `clean` 不改变该版本，旧配置缺少任一字段时仍可继续使用，后续写入配置时补齐。根 `skill` 记录 AI 技能的落盘路径，由 `init` / `install` 写入、`update` / `repair` 刷新，`uninstall` 连同技能目录一并删除。
+根 `scheme` 是项目选定的风格方案：只在 `litefy init` 交互选定（或选「暂不」= 纯 headless）时写入，add 不能改；每次 `add` 按它自动整包同步该方案样式表。根 `iconLibrary` 是项目选定的图标库（lucide / tabler / phosphor，三库各一套 35 个成品字形），同样只在 init 选定，add 照它解析 `icons` 与 `icon-*` 依赖到 `ui/icons/`；旧配置缺少 `iconLibrary` 时按 lucide 继续可用。根 `version` 是项目共享的 Litefy 版本，与 `changelog/ui.md` 最新小节一致（组件版本；npm 包版本是 CLI 本体版本，两轨分开）：`init` 创建配置时写入；`add` 成功安装或覆盖资源、`repair` 成功恢复文件时更新。`rm` 与 `clean` 不改变该版本，旧配置缺少任一字段时仍可继续使用，后续写入配置时补齐。根 `skill` 记录 AI 技能的落盘路径，由 `init` / `install` 写入、`update` / `repair` 刷新，`uninstall` 连同技能目录一并删除。
 
 ## AI 技能
 
@@ -42,7 +42,7 @@
 条目逐名等于 `packages/cli/registry.json`，文档不参与判定。
 
 - 组件 73：条目附 `skin` 字段，`add` 时骨架与皮肤一起落位
-- 图标适配器 3：`icons`（默认 lucide）与 `icons/tabler`、`icons/phosphor`，均落盘同名 `icons.tsx`、不进 barrel，只随 `-i, --icon-library` 选项安装
+- 图标库 3：`icons/lucide`、`icons/tabler`、`icons/phosphor`——每库 35 个成品字形条目（`icons/<lib>/icon-<kebab>`），只落 `ui/icons/icon-<kebab>.tsx`（与 `components/` 平级，绝不进 components），没有桶、不进 barrel；按 `litefy.json` 的 `iconLibrary` 取，`init` 选库时 35 个文件一次落盘，后续 add 只补用到的那几个（本来就有则覆盖）
 - 纯样式皮肤 5：`badge` `callout` `card` `color-swatch` `paper`（无骨架，安装即皮肤文件本体）
 - 钩子 17：`use-chart-palette` `use-combobox` `use-drag` `use-floating-panel` `use-image-status` `use-load-more` `use-motion-preference` `use-pagination` `use-panel-focus` `use-reduced-motion` `use-remote-pagination` `use-remote-sort` `use-scroll-spy` `use-spin` `use-theme` `use-upload-monitor` `use-virtual-scroll`
 - 工具 11：`chart-kit` `chart-paint` `cn` `combobox-query` `date-math` `extract-image-files` `filter-query` `floating-position` `is-icon-only` `scheme-duration` `trap-tab-key`
@@ -53,6 +53,8 @@
 ## 拉取来源
 
 `add` / `install` / `repair` / `update` 从分发站点按需取源码文件：registry 与条目内容统一走 `https://litefy.top/r/`（单通道，站点不可达即报错，无离线兜底——宁可装不上，不装过时内容）。`rm` / `clean` 需联网读 registry，`uninstall` 全程离线。
+
+开发/内网环境有两个环境变量出口：`LITEFY_REGISTRY` 把 registry 索引换成指定 JSON 文件；`LITEFY_CONTENT_BASE` 把条目 URL 的 `https://litefy.top/r/` 前缀改写到指定源（如本地站点 dev 服务起的 `http://localhost:5173/r`）——两者配合可端到端试装未发布的改动。
 
 ## License
 

@@ -18,6 +18,7 @@ interface AdapterEntry {
   files?: string[];
   installAs?: string;
   barrel?: false;
+  dependence?: string[];
   dependencies?: string[];
 }
 
@@ -85,13 +86,16 @@ async function init(options: InitOptions): Promise<void> {
   const registry = await loadRegistry();
 
   let flagIconLibrary = options.iconLibrary;
-  if (flagIconLibrary !== undefined && flagIconLibrary !== "lucide" && !registry[`icons/${flagIconLibrary}`]) {
+  const libsInRegistry = [
+    ...new Set(
+      Object.keys(registry)
+        .filter((key) => key.startsWith("icons/"))
+        .map((key) => key.slice("icons/".length).split("/")[0]),
+    ),
+  ];
+  if (flagIconLibrary !== undefined && !libsInRegistry.includes(flagIconLibrary)) {
     logger.error(
-      `Icon library "${flagIconLibrary}" not found in registry. Available: ${
-        ["lucide", ...Object.keys(registry)
-          .filter((key) => key.startsWith("icons/"))
-          .map((key) => key.slice("icons/".length))].join(", ")
-      }`,
+      `Icon library "${flagIconLibrary}" not found in registry. Available: ${libsInRegistry.join(", ")}`,
     );
     return;
   }
@@ -134,7 +138,7 @@ async function init(options: InitOptions): Promise<void> {
       questions.push({
         type: "list",
         name: "iconLibrary",
-        message: "Icon library (the adapter lands as components/icons.tsx):",
+        message: "Icon library (35 prebuilt glyph files land in ui/icons):",
         choices: [
           { name: "lucide (default, zero npm dependencies)", value: "lucide" },
           { name: "tabler", value: "tabler" },
@@ -219,9 +223,9 @@ async function init(options: InitOptions): Promise<void> {
 
   await writeLitefyConfig(cwd, config);
   logger.success(`Generated ${configPath}`);
-  if (iconLibrary !== "lucide") {
-    logger.info(`Icon library set to ${iconLibrary} — the ${iconLibrary} adapter installs below.`);
-  }
+  logger.info(
+    `Icon library: ${iconLibrary} — its 35 prebuilt glyph files install into ui/icons below.`,
+  );
   if (scheme) logger.info(`Scheme set to ${scheme} — every add syncs its index.css automatically.`);
 
   const baseDir = path.dirname(path.resolve(cwd, componentsPath));
@@ -243,24 +247,29 @@ async function init(options: InitOptions): Promise<void> {
   await fs.ensureFile(skinIndex);
   logger.info("Created components/index.ts, utils/index.ts & skins/index.ts barrel skeletons");
 
-  // A non-lucide choice made here installs the adapter now: it lands as the same
-  // components/icons.tsx (overwritable — this is the project-wide pick), so later
-  // component adds resolve the `icons` dependence to it and imports stay untouched.
-  let pmDependencies = [...BASE_DEPENDENCIES];
-  if (iconLibrary !== "lucide") {
-    const adapterKey = `icons/${iconLibrary}`;
-    const adapterEntry = registry[adapterKey] as AdapterEntry | undefined;
-    if (adapterEntry) {
-      const result = await addSingle(adapterKey, adapterEntry, componentsPath, cwd, {
-        overwrite: true,
-      });
-      if (result.ok && !config.components.installed.includes(adapterKey)) {
-        config.components.installed.push(adapterKey);
+  // The chosen library always installs here — lucide included: it is one of the
+  // three equal prebuilt sets, not a special case. There is no bucket: each of
+  // the 35 glyphs is its own file (ui/icons/icon-*.tsx), and later component
+  // adds pull just the glyphs their skeleton imports.
+  const pmDependencies = new Set<string>(BASE_DEPENDENCIES);
+  {
+    const glyphKeys = Object.keys(registry)
+      .filter((key) => key.startsWith(`icons/${iconLibrary}/`))
+      // CLI ships to consumer machines (Node 18 has no Array#toSorted).
+      // oxlint-disable-next-line unicorn/no-array-sort
+      .sort();
+    if (!glyphKeys.length) {
+      logger.warn(`Icon library "${iconLibrary}" has no glyph files in registry, skipped.`);
+    }
+    for (const key of glyphKeys) {
+      const entry = registry[key] as AdapterEntry | undefined;
+      if (!entry) continue;
+      const result = await addSingle(key, entry, componentsPath, cwd, { overwrite: true });
+      if (result.ok && !config.components.installed.includes(key)) {
+        config.components.installed.push(key);
         await writeLitefyConfig(cwd, config);
       }
-      pmDependencies.push(...(adapterEntry.dependencies ?? []));
-    } else {
-      logger.warn(`Icon adapter "${adapterKey}" not found in registry, staying on lucide.`);
+      for (const dep of entry.dependencies ?? []) pmDependencies.add(dep);
     }
   }
 
@@ -287,14 +296,15 @@ async function init(options: InitOptions): Promise<void> {
 
   logger.info(`Using package manager: ${pm}`);
 
-  logger.step(`Installing ${pmDependencies.join(", ")} with ${pm}...`);
+  const pmList = [...pmDependencies];
+  logger.step(`Installing ${pmList.join(", ")} with ${pm}...`);
   try {
-    await installDependencies(pm, pmDependencies);
+    await installDependencies(pm, pmList);
     logger.success("Dependencies installed successfully!");
   } catch (error) {
     logger.error(error instanceof Error ? error.message : String(error));
     logger.warn("Dependency installation failed, please install manually.");
-    logger.info(`  ${pm} add ${pmDependencies.join(" ")}`);
+    logger.info(`  ${pm} add ${pmList.join(" ")}`);
   }
 
   // A scheme picked here travels in litefy.json: every later add syncs its index.css.

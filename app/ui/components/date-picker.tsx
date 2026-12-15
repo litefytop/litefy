@@ -1,8 +1,8 @@
 "use client";
 import * as React from "react";
-import { CalendarIcon } from "./icon-calendar";
-import { CheckIcon } from "./icon-check";
-import { XIcon as CloseIcon } from "./icon-x";
+import { CalendarIcon } from "../icons/icon-calendar";
+import { CheckIcon } from "../icons/icon-check";
+import { XIcon as CloseIcon } from "../icons/icon-x";
 import { type CalendarClassNames, type CalendarRange, type CalendarView, Calendar } from "./calendar";
 import { Field } from "./field";
 import { PickerContent } from "./picker";

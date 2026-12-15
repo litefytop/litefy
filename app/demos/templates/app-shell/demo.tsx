@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Avatar, Button, DropdownMenu, List, Sidebar, Tree } from "@/ui/skins";
-import { Bell, CreditCard, LogOut, MoreVertical, UserRound, Users } from "@/components/icons";
+import { MoreHorizontalIcon } from "@/ui/icons/icon-more-horizontal";
 
 const USER = {
   name: "Ada Lovelace",
@@ -31,19 +31,19 @@ const ACCOUNT_ITEMS = [
   {
     group: "账户",
     items: [
-      { label: "账户设置", icon: <UserRound />, shortcut: "⌘," },
-      { label: "通知偏好", icon: <Bell /> },
+      { label: "账户设置", shortcut: "⌘," },
+      { label: "通知偏好" },
     ],
   },
   {
     group: "工作区",
     items: [
-      { label: "成员管理", icon: <Users /> },
-      { label: "账单", icon: <CreditCard /> },
+      { label: "成员管理" },
+      { label: "账单" },
     ],
   },
   {
-    items: [{ label: "退出登录", icon: <LogOut />, destructive: true }],
+    items: [{ label: "退出登录", destructive: true }],
   },
 ];
 
@@ -141,7 +141,7 @@ function SidebarUserCell() {
             <span className="w-full truncate text-sm font-strong text-foreground">{USER.name}</span>
             <span className="w-full truncate text-xs font-field typo-secondary">{USER.email}</span>
           </span>
-          <MoreVertical className="size-4 shrink-0" aria-hidden />
+          <MoreHorizontalIcon className="size-4 shrink-0" aria-hidden />
         </>
       }
     />

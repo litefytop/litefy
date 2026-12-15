@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { ChevronRightIcon } from "./icon-chevron-right";
+import { ChevronRightIcon } from "../icons/icon-chevron-right";
 import { showFloatingPanel, useFloatingPosition, useMergedPanelRef } from "../utils/floating-position";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 type HTMLAttrs<T> = Omit<T, "className"> & {

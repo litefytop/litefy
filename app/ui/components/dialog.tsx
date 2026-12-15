@@ -1,11 +1,11 @@
 "use client";
 import * as React from "react";
 import { createRoot } from "react-dom/client";
-import { CircleCheckIcon } from "./icon-circle-check";
-import { CircleHelpIcon } from "./icon-circle-help";
-import { CircleXIcon } from "./icon-circle-x";
-import { TriangleAlertIcon } from "./icon-triangle-alert";
-import { XIcon } from "./icon-x";
+import { CircleCheckIcon } from "../icons/icon-circle-check";
+import { CircleHelpIcon } from "../icons/icon-circle-help";
+import { CircleXIcon } from "../icons/icon-circle-x";
+import { TriangleAlertIcon } from "../icons/icon-triangle-alert";
+import { XIcon } from "../icons/icon-x";
 import { trapTabKey } from "../utils/trap-tab-key";
 export type DialogRootProps = Omit<React.ComponentProps<"dialog">, "className"> & {
     className?: string;

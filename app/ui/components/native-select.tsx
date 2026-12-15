@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { ChevronDownIcon } from "./icon-chevron-down";
+import { ChevronDownIcon } from "../icons/icon-chevron-down";
 import { Field } from "./field";
 import type { SelectOption, SelectOptionGroup } from "./select";
 import { TooltipContent, useTooltipWiring } from "./tooltip";

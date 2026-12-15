@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { applyFilters, cn } from "@/ui";
-import { XIcon } from "@/ui/components/icon-x";
+import { XIcon } from "@/ui/icons/icon-x";
 import {
   Button,
   CheckListBox,

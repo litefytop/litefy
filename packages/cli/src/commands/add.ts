@@ -5,6 +5,7 @@ import logger from "../utils/logger";
 import {
   getFileNameFromUrl,
   loadRegistry,
+  resolveIconDependency,
   resolveRegistryName,
 } from "../utils/registry";
 import { writeBarrelIndex, writeSkinBarrelIndex } from "../utils/barrel";
@@ -141,14 +142,15 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
       continue;
     }
     // Direct `icons` installs resolve through the project-wide pick stored in
-    // litefy.json (set during init) — the icon library is not an add option.
-    if (name === "icons" && iconLibrary !== "lucide") {
-      const adapterKey = `icons/${iconLibrary}`;
+    // litefy.json (set during init). lucide is not a special case — it has its own
+    // 35-file set, so the remap runs for every library including the default.
+    if (name === "icons") {
+      const adapterKey = `icons/${iconLibrary || "lucide"}`;
       if (!registry[adapterKey]) {
         logger.error(
           `Icon library "${iconLibrary}" not found in registry (entry ${adapterKey}). Available: ${
             Object.keys(registry)
-              .filter((key) => key.startsWith("icons/"))
+              .filter((key) => key.startsWith("icons/") && !key.slice("icons/".length).includes("/"))
               .map((key) => key.slice("icons/".length))
               .join(", ") || "(none)"
           }`,
@@ -167,13 +169,11 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
       logger.error(`"${name}" is managed by Litefy (init / update) and cannot be added.`);
       continue;
     }
-    // The project-wide icon adapter lands as `icons.tsx` and is overwritable
-    // without --overwrite: litefy.json pins this project to that adapter, so
-    // re-syncing it is expected (ui/components.md contract). Bare lucide installs
-    // (dependence resolution without a pinned library) keep skip-if-exists so a
-    // hand-written adapter is never clobbered.
+    // Icon entries land in ui/icons/ and are overwritable without --overwrite:
+    // litefy.json pins this project to one library, so re-syncing that library's
+    // files is expected (ui/icons contract). Everything else keeps skip-if-exists.
     const entryOptions =
-      iconLibrary !== "lucide" && (name === "icons" || name.startsWith("icons/"))
+      name === "icons" || name.startsWith("icons/")
         ? { ...options, overwrite: true }
         : options;
     const result = await addSingle(name, entry, targetDirFor(entry), cwd, entryOptions);
@@ -197,11 +197,12 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
 
     for (const dep of entry.dependence ?? []) {
       if (processed.has(dep)) continue;
-      // Icon adapters: `icons` resolves to the library pinned in litefy.json at
-      // init (ui/components.md contract). The file lands as `icons.tsx` either
-      // way, so skeleton imports stay untouched.
-      const depName =
-        dep === "icons" && iconLibrary !== "lucide" ? `icons/${iconLibrary}` : dep;
+      // Icon glyphs: `icons` resolves to the bucket of the library pinned in
+      // litefy.json at init (ui/icons contract), a per-glyph dep (icon-check …)
+      // to that library's prebuilt glyph file. Both land in ui/icons, so
+      // skeleton imports stay untouched; a library lacking a glyph ships its own
+      // inlined fallback under the same file name.
+      const depName = resolveIconDependency(dep, iconLibrary, registry);
       if (!registry[depName]) {
         if (depName !== dep) {
           logger.error(

@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { ChevronDownIcon } from "./icon-chevron-down";
+import { ChevronDownIcon } from "../icons/icon-chevron-down";
 import { CollapseRoot } from "./collapse";
 import type { CollapseRootProps } from "./collapse";
 

@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
-import { ChevronLeftIcon } from "./icon-chevron-left";
-import { ChevronRightIcon } from "./icon-chevron-right";
+import { ChevronLeftIcon } from "../icons/icon-chevron-left";
+import { ChevronRightIcon } from "../icons/icon-chevron-right";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 export type TabsOrientation = "horizontal" | "vertical";
 const EDGE = 3;

@@ -1,9 +1,9 @@
 "use client";
-import { CircleCheckIcon } from "./icon-circle-check";
-import { CircleHelpIcon } from "./icon-circle-help";
-import { Loader2Icon } from "./icon-loader2";
-import { TriangleAlertIcon } from "./icon-triangle-alert";
-import { XIcon } from "./icon-x";
+import { CircleCheckIcon } from "../icons/icon-circle-check";
+import { CircleHelpIcon } from "../icons/icon-circle-help";
+import { Loader2Icon } from "../icons/icon-loader2";
+import { TriangleAlertIcon } from "../icons/icon-triangle-alert";
+import { XIcon } from "../icons/icon-x";
 import React, { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { useSpin } from "../utils/use-spin";
 import { getSchemeDurationMs } from "../utils/scheme-duration";

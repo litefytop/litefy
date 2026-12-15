@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { MinusIcon } from "./icon-minus";
+import { MinusIcon } from "../icons/icon-minus";
 import { Checkbox, type CheckboxClassNames } from "./checkbox";
 import { useVirtualScroll } from "../utils/use-virtual-scroll";
 

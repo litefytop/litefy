@@ -1,7 +1,25 @@
-import { createFilledIcon, createIcon } from "../ui/components/icon-base";
+import { createFilledIcon, createIcon } from "../ui/icons/icon-base";
+import { ArrowLeftIcon } from "../ui/icons/icon-arrow-left";
+import { ArrowRightIcon } from "../ui/icons/icon-arrow-right";
+import { ArrowUpDownIcon } from "../ui/icons/icon-arrow-up-down";
+import { CalendarIcon } from "../ui/icons/icon-calendar";
+import { CheckIcon } from "../ui/icons/icon-check";
+import { ChevronDownIcon } from "../ui/icons/icon-chevron-down";
+import { ChevronLeftIcon } from "../ui/icons/icon-chevron-left";
+import { ChevronRightIcon } from "../ui/icons/icon-chevron-right";
+import { ChevronUpIcon } from "../ui/icons/icon-chevron-up";
+import { ChevronsLeftIcon } from "../ui/icons/icon-chevrons-left";
+import { ChevronsRightIcon } from "../ui/icons/icon-chevrons-right";
+import { CircleCheckIcon } from "../ui/icons/icon-circle-check";
+import { Loader2Icon } from "../ui/icons/icon-loader2";
+import { MinusIcon } from "../ui/icons/icon-minus";
+import { PlusIcon } from "../ui/icons/icon-plus";
+import { SearchIcon } from "../ui/icons/icon-search";
+import { TriangleAlertIcon } from "../ui/icons/icon-triangle-alert";
+import { XIcon } from "../ui/icons/icon-x";
 
 /* 站点字形面：ui 字形以 <Name>Icon 导出，此处转成站点沿用的短名再导出，
-   站点业务只认这份名字表，不直接引用 ui 字形名。 */
+   站点业务只认这份名字表，不直接引用 ui 字形名。逐文件导入，不走任何桶。 */
 export {
   ArrowLeftIcon as ArrowLeft,
   ArrowRightIcon as ArrowRight,
@@ -21,7 +39,7 @@ export {
   SearchIcon as Search,
   TriangleAlertIcon as TriangleAlert,
   XIcon as X,
-} from "../ui/components/icons";
+};
 
 export const Settings = createIcon("Settings", [ [ "path", {  d: "M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915", key: "1i5ecw"  } ], ["circle", {  cx: "12", cy: "12", r: "3", key: "1v7zrd"  }] ]);
 export const Sparkles = createIcon("Sparkles", [ [ "path", {  d: "M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z", key: "1s2grr"  } ], ["path", {  d: "M20 2v4", key: "1rf3ol"  }], ["path", {  d: "M22 4h-4", key: "gwowj6"  }], ["circle", {  cx: "4", cy: "20", r: "2", key: "6kqj1y"  }] ]);

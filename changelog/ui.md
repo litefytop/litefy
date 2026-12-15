@@ -2,6 +2,13 @@
 
 Components, skins and schemes — the source consumers pull through the registry (`npx litefy add` / `npx litefy update`). This version is the `version` field in `litefy.json` and what `litefy update` compares against; it is separate from the npm package version, which belongs to the CLI track (`changelog/cli.md`). Newest first: each release adds a `## x.y.z` section at the top, and `litefy update` reads the first heading as the latest version.
 
+## 0.13.0
+
+- Breaking: the icon face moves out of `components/` into its own sibling folder `ui/litefy/icons/` — one glyph per file, `icon-<kebab>.tsx`, and **no bucket** (the old `components/icons.tsx` aggregate is gone; there is no `icons/index.tsx`). Skeletons import `../icons/icon-<kebab>`, so a project that hand-edited imports into the old path must re-point them; `litefy add` / `repair` restore the rest.
+- All three icon libraries now ship the identical shape: 35 prebuilt glyph files and nothing else, generated from a single map. `lucide` is no longer a special case — it lands as its own 35 inline-SVG files with zero npm dependencies, `tabler` and `phosphor` land as thin wrappers over their own package (installed automatically). `litefy init -i <lib>` drops those 35 files; `add` tops up only the glyphs a skeleton needs, at 0.73 KB per glyph instead of 6.6 KB for the whole set.
+- A library that lacks a glyph ships an inlined fallback under the same file name (today: `icon-list-filter` on phosphor), so the named import on every skeleton slot always resolves.
+- Templates: the installer now rewrites every site alias to the sibling lane the consumer actually has (`../skins`, `../utils`, `../icons`, `..`), so an installed template compiles as-is — no `@/` alias set-up and no `@/components/icons` stub needed. The three template demos now deep-import their glyphs (`@/ui/icons/icon-<kebab>`) and the installer rewrites that prefix to `../icons/`.
+
 ## 0.12.0
 
 - Add the `app-shell` template (layout category): a persistent workspace shell — the `Sidebar` skin as the sidebar container, carrying a brand block, a `Tree` vertical nav and a footer user block (`Avatar` + name/email lines opened through a `DropdownMenu` whose `data-variant="text"` trigger spans the whole cell), with the content pane beside it; on narrow screens the sidebar folds away entirely and a topbar avatar (pure-icon trigger) opens the same menu. `npx litefy add templates/app-shell`.

@@ -4,13 +4,13 @@
 
 ## 组合
 
-- [icon-base](./components/icon-base.md) — 使用其 `createFilledIcon`、`createIcon`、`IconNode`、`IconProps`
-- [icons](./components/icons.md) — 使用其 `icons`、`IconName`
+- [icon-base](./icons/icon-base.md) — 使用其 `createFilledIcon`、`createIcon`、`IconNode`、`IconProps`
+- [icons](./icons/index.md) — 图标目录的 35 个字形文件（逐文件引用，桶不存在）
 
 ## 步骤
 
 1. 入口只做再导出：`export *` 与具名再导出，零运行时代码、零顶层初始化。
-2. 引用通道：库内部与站点业务一律走深路径（`@/ui/components/<name>`、`@/ui/utils/<name>`）；只有同一文件要取三个以上骨架或工具、且它们都被用满时，才允许走桶。`app/ui/**` 内部禁止运行时导入 `@/ui`、`@/ui/utils`、`@/ui/components`（类型导入与 `export type` 放行）。
+2. 引用通道：库内部与站点业务一律走深路径（`@/ui/components/<name>`、`@/ui/icons/<name>`、`@/ui/utils/<name>`）；只有同一文件要取三个以上骨架或工具、且它们都被用满时，才允许走桶。`app/ui/**` 内部禁止运行时导入 `@/ui`、`@/ui/utils`、`@/ui/components`、`@/ui/icons`（类型导入与 `export type` 放行；`@/ui/icons` 已无桶，任何再导出整套字形的模块都不存在）。
 3. 顶层零可观察副作用。必须执行的初始化二选一：
    - 性能约束：调用点前置 `/* @__PURE__ */`（`cn(...)`、`new Set/Map`、`Object.assign`、`Object.fromEntries`、`React.memo`、`React.createContext`、`createIcon` 系）——保摇树，删除即整体不可摇。
    - 把初始化收进 `initXxx()`，再以 `/* @__PURE__ */ initXxx();` 触发：模块被引用才执行，未被引用时可整段摘除。

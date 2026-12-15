@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "prebuild": "node scripts/sync-factory-snapshot.mjs && pnpm node scripts/copy-registry.js && node scripts/sync-sources.mjs && node scripts/build-page-trees.mjs && node scripts/check-i18n-sync.mjs && node scripts/check-doc-format.mjs",
+    "prebuild": "node scripts/sync-factory-snapshot.mjs && pnpm node scripts/gen-icon-glyphs.mjs --check && pnpm node scripts/copy-registry.js && node scripts/sync-sources.mjs && node scripts/build-page-trees.mjs && node scripts/check-i18n-sync.mjs && node scripts/check-doc-format.mjs",
     "predev": "node scripts/sync-factory-snapshot.mjs",
+    "icons:gen": "node scripts/gen-icon-glyphs.mjs",
     "build": "react-router build",
     "dev": "react-router dev",
     "lint": "oxlint app packages/cli/src packages/theme-tint/src scripts tests",

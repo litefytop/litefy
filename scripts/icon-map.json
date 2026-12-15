@@ -1,0 +1,429 @@
+{
+  "$comment": "字形契约真源：scripts/gen-icon-glyphs.mjs 据此生成 packages/cli/adapters/glyphs/<lib>/icon-*.tsx 与各库 icons-<lib>.tsx 桶。手改作废——改本表后重跑 pnpm icons:gen。sources 记录各库的实际导出名（tabler 带 Icon 前缀，phosphor 为原导出名）；fallback 里的库表示该库缺此字形，生成时内联 lucide 定义。",
+  "order": [
+    "arrowDown",
+    "arrowLeft",
+    "arrowRight",
+    "arrowUp",
+    "arrowUpDown",
+    "calendar",
+    "check",
+    "chevronDown",
+    "chevronLeft",
+    "chevronRight",
+    "chevronUp",
+    "chevronsLeft",
+    "chevronsRight",
+    "circleAlert",
+    "circleCheck",
+    "circleInfo",
+    "circleHelp",
+    "circleX",
+    "eye",
+    "eyeOff",
+    "gripVertical",
+    "listFilter",
+    "loader",
+    "minus",
+    "moreHorizontal",
+    "moveHorizontal",
+    "plus",
+    "search",
+    "sparkle",
+    "triangleAlert",
+    "close",
+    "copy",
+    "rotateCcw",
+    "thumbsDown",
+    "thumbsUp"
+  ],
+  "glyphs": [
+    {
+      "name": "arrowDown",
+      "file": "icon-arrow-down",
+      "export": "ArrowDownIcon",
+      "sources": {
+        "lucide": "ArrowDown",
+        "tabler": "ArrowDown",
+        "phosphor": "ArrowDown"
+      },
+      "fallback": []
+    },
+    {
+      "name": "arrowLeft",
+      "file": "icon-arrow-left",
+      "export": "ArrowLeftIcon",
+      "sources": {
+        "lucide": "ArrowLeft",
+        "tabler": "ArrowLeft",
+        "phosphor": "ArrowLeft"
+      },
+      "fallback": []
+    },
+    {
+      "name": "arrowRight",
+      "file": "icon-arrow-right",
+      "export": "ArrowRightIcon",
+      "sources": {
+        "lucide": "ArrowRight",
+        "tabler": "ArrowRight",
+        "phosphor": "ArrowRight"
+      },
+      "fallback": []
+    },
+    {
+      "name": "arrowUp",
+      "file": "icon-arrow-up",
+      "export": "ArrowUpIcon",
+      "sources": {
+        "lucide": "ArrowUp",
+        "tabler": "ArrowUp",
+        "phosphor": "ArrowUp"
+      },
+      "fallback": []
+    },
+    {
+      "name": "arrowUpDown",
+      "file": "icon-arrow-up-down",
+      "export": "ArrowUpDownIcon",
+      "sources": {
+        "lucide": "ArrowUpDown",
+        "tabler": "ArrowsUpDown",
+        "phosphor": "ArrowsDownUp"
+      },
+      "fallback": []
+    },
+    {
+      "name": "calendar",
+      "file": "icon-calendar",
+      "export": "CalendarIcon",
+      "sources": {
+        "lucide": "Calendar",
+        "tabler": "Calendar",
+        "phosphor": "Calendar"
+      },
+      "fallback": []
+    },
+    {
+      "name": "check",
+      "file": "icon-check",
+      "export": "CheckIcon",
+      "sources": {
+        "lucide": "Check",
+        "tabler": "Check",
+        "phosphor": "Check"
+      },
+      "fallback": []
+    },
+    {
+      "name": "chevronDown",
+      "file": "icon-chevron-down",
+      "export": "ChevronDownIcon",
+      "sources": {
+        "lucide": "ChevronDown",
+        "tabler": "ChevronDown",
+        "phosphor": "CaretDown"
+      },
+      "fallback": []
+    },
+    {
+      "name": "chevronLeft",
+      "file": "icon-chevron-left",
+      "export": "ChevronLeftIcon",
+      "sources": {
+        "lucide": "ChevronLeft",
+        "tabler": "ChevronLeft",
+        "phosphor": "CaretLeft"
+      },
+      "fallback": []
+    },
+    {
+      "name": "chevronRight",
+      "file": "icon-chevron-right",
+      "export": "ChevronRightIcon",
+      "sources": {
+        "lucide": "ChevronRight",
+        "tabler": "ChevronRight",
+        "phosphor": "CaretRight"
+      },
+      "fallback": []
+    },
+    {
+      "name": "chevronUp",
+      "file": "icon-chevron-up",
+      "export": "ChevronUpIcon",
+      "sources": {
+        "lucide": "ChevronUp",
+        "tabler": "ChevronUp",
+        "phosphor": "CaretUp"
+      },
+      "fallback": []
+    },
+    {
+      "name": "chevronsLeft",
+      "file": "icon-chevrons-left",
+      "export": "ChevronsLeftIcon",
+      "sources": {
+        "lucide": "ChevronsLeft",
+        "tabler": "ChevronsLeft",
+        "phosphor": "CaretDoubleLeft"
+      },
+      "fallback": []
+    },
+    {
+      "name": "chevronsRight",
+      "file": "icon-chevrons-right",
+      "export": "ChevronsRightIcon",
+      "sources": {
+        "lucide": "ChevronsRight",
+        "tabler": "ChevronsRight",
+        "phosphor": "CaretDoubleRight"
+      },
+      "fallback": []
+    },
+    {
+      "name": "circleAlert",
+      "file": "icon-circle-alert",
+      "export": "CircleAlertIcon",
+      "sources": {
+        "lucide": "CircleAlert",
+        "tabler": "AlertCircle",
+        "phosphor": "WarningCircle"
+      },
+      "fallback": []
+    },
+    {
+      "name": "circleCheck",
+      "file": "icon-circle-check",
+      "export": "CircleCheckIcon",
+      "sources": {
+        "lucide": "CircleCheck",
+        "tabler": "CircleCheck",
+        "phosphor": "CheckCircle"
+      },
+      "fallback": []
+    },
+    {
+      "name": "circleInfo",
+      "file": "icon-circle-info",
+      "export": "CircleInfoIcon",
+      "sources": {
+        "lucide": "CircleInfo",
+        "tabler": "InfoCircle",
+        "phosphor": "Info"
+      },
+      "fallback": []
+    },
+    {
+      "name": "circleHelp",
+      "file": "icon-circle-help",
+      "export": "CircleHelpIcon",
+      "sources": {
+        "lucide": "CircleHelp",
+        "tabler": "Help",
+        "phosphor": "Question"
+      },
+      "fallback": []
+    },
+    {
+      "name": "circleX",
+      "file": "icon-circle-x",
+      "export": "CircleXIcon",
+      "sources": {
+        "lucide": "CircleX",
+        "tabler": "CircleX",
+        "phosphor": "XCircle"
+      },
+      "fallback": []
+    },
+    {
+      "name": "eye",
+      "file": "icon-eye",
+      "export": "EyeIcon",
+      "sources": {
+        "lucide": "Eye",
+        "tabler": "Eye",
+        "phosphor": "Eye"
+      },
+      "fallback": []
+    },
+    {
+      "name": "eyeOff",
+      "file": "icon-eye-off",
+      "export": "EyeOffIcon",
+      "sources": {
+        "lucide": "EyeOff",
+        "tabler": "EyeOff",
+        "phosphor": "EyeSlash"
+      },
+      "fallback": []
+    },
+    {
+      "name": "gripVertical",
+      "file": "icon-grip-vertical",
+      "export": "GripVerticalIcon",
+      "sources": {
+        "lucide": "GripVertical",
+        "tabler": "GripVertical",
+        "phosphor": "DotsSixVertical"
+      },
+      "fallback": []
+    },
+    {
+      "name": "listFilter",
+      "file": "icon-list-filter",
+      "export": "ListFilterIcon",
+      "sources": {
+        "lucide": "ListFilter",
+        "tabler": "ListDetails",
+        "phosphor": "ListFilter"
+      },
+      "fallback": [
+        "phosphor"
+      ]
+    },
+    {
+      "name": "loader",
+      "file": "icon-loader2",
+      "export": "Loader2Icon",
+      "sources": {
+        "lucide": "Loader2",
+        "tabler": "Loader2",
+        "phosphor": "CircleNotch"
+      },
+      "fallback": []
+    },
+    {
+      "name": "minus",
+      "file": "icon-minus",
+      "export": "MinusIcon",
+      "sources": {
+        "lucide": "Minus",
+        "tabler": "Minus",
+        "phosphor": "Minus"
+      },
+      "fallback": []
+    },
+    {
+      "name": "moreHorizontal",
+      "file": "icon-more-horizontal",
+      "export": "MoreHorizontalIcon",
+      "sources": {
+        "lucide": "MoreHorizontal",
+        "tabler": "Dots",
+        "phosphor": "DotsThree"
+      },
+      "fallback": []
+    },
+    {
+      "name": "moveHorizontal",
+      "file": "icon-move-horizontal",
+      "export": "MoveHorizontalIcon",
+      "sources": {
+        "lucide": "MoveHorizontal",
+        "tabler": "ArrowsHorizontal",
+        "phosphor": "ArrowsHorizontal"
+      },
+      "fallback": []
+    },
+    {
+      "name": "plus",
+      "file": "icon-plus",
+      "export": "PlusIcon",
+      "sources": {
+        "lucide": "Plus",
+        "tabler": "Plus",
+        "phosphor": "Plus"
+      },
+      "fallback": []
+    },
+    {
+      "name": "search",
+      "file": "icon-search",
+      "export": "SearchIcon",
+      "sources": {
+        "lucide": "Search",
+        "tabler": "Search",
+        "phosphor": "MagnifyingGlass"
+      },
+      "fallback": []
+    },
+    {
+      "name": "sparkle",
+      "file": "icon-sparkle",
+      "export": "SparkleIcon",
+      "sources": {
+        "lucide": "Sparkle",
+        "tabler": "Sparkles",
+        "phosphor": "Sparkle"
+      },
+      "fallback": []
+    },
+    {
+      "name": "triangleAlert",
+      "file": "icon-triangle-alert",
+      "export": "TriangleAlertIcon",
+      "sources": {
+        "lucide": "TriangleAlert",
+        "tabler": "AlertTriangle",
+        "phosphor": "Warning"
+      },
+      "fallback": []
+    },
+    {
+      "name": "close",
+      "file": "icon-x",
+      "export": "XIcon",
+      "sources": {
+        "lucide": "X",
+        "tabler": "X",
+        "phosphor": "X"
+      },
+      "fallback": []
+    },
+    {
+      "name": "copy",
+      "file": "icon-copy",
+      "export": "CopyIcon",
+      "sources": {
+        "lucide": "Copy",
+        "tabler": "Copy",
+        "phosphor": "Copy"
+      },
+      "fallback": []
+    },
+    {
+      "name": "rotateCcw",
+      "file": "icon-rotate-ccw",
+      "export": "RotateCcwIcon",
+      "sources": {
+        "lucide": "RotateCcw",
+        "tabler": "Rotate2",
+        "phosphor": "ArrowCounterClockwise"
+      },
+      "fallback": []
+    },
+    {
+      "name": "thumbsDown",
+      "file": "icon-thumbs-down",
+      "export": "ThumbsDownIcon",
+      "sources": {
+        "lucide": "ThumbsDown",
+        "tabler": "ThumbDown",
+        "phosphor": "ThumbsDown"
+      },
+      "fallback": []
+    },
+    {
+      "name": "thumbsUp",
+      "file": "icon-thumbs-up",
+      "export": "ThumbsUpIcon",
+      "sources": {
+        "lucide": "ThumbsUp",
+        "tabler": "ThumbUp",
+        "phosphor": "ThumbsUp"
+      },
+      "fallback": []
+    }
+  ]
+}

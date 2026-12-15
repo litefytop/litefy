@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { ChevronRightIcon } from "./icon-chevron-right";
+import { ChevronRightIcon } from "../icons/icon-chevron-right";
 import { ListBox, stepListBoxIndex, type ListBoxClassNames } from "./listbox";
 import { PopoverContent } from "./popover";
 import { Field } from "./field";

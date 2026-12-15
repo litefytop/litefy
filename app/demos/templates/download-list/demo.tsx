@@ -1,7 +1,8 @@
 "use client";
 
 import { Button, Disclosure, List } from "@/ui/skins";
-import { Copy, FileText, Package } from "@/components/icons";
+import { ArrowDownIcon } from "@/ui/icons/icon-arrow-down";
+import { CopyIcon } from "@/ui/icons/icon-copy";
 
 interface Download {
   id: string;
@@ -85,11 +86,7 @@ const REACTIONS = [
 function renderName(row: Download) {
   return (
     <span className="inline-flex min-w-0 items-center gap-2">
-      {row.sha256 ? (
-        <Package className="size-4 shrink-0 typo-secondary" />
-      ) : (
-        <FileText className="size-4 shrink-0 typo-secondary" />
-      )}
+      <ArrowDownIcon className="size-4 shrink-0 typo-secondary" />
       <a href={row.url} className="min-w-0 truncate font-strong text-primary-independent">
         {row.name}
       </a>
@@ -109,7 +106,7 @@ function renderChecksum(row: Download) {
         data-variant="text"
         aria-label={`Copy checksum of ${row.name}`}
         className="shrink-0 px-1 hover:no-underline"
-        icon={<Copy aria-hidden />}
+        icon={<CopyIcon aria-hidden />}
         onClick={() => navigator.clipboard?.writeText(`sha256:${hash}`)}
       />
     </span>

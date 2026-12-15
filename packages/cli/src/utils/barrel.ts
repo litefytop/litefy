@@ -3,6 +3,11 @@ import path from "node:path";
 import { getFileNameFromUrl } from "./registry";
 import type { Registry } from "../commands/add";
 
+/* Consumer-side ui/index.ts. Components and utils only: the icon folder is a
+   deep-import surface (one glyph per file, ui/icons/icon-<kebab>), and nothing in
+   the icon folder is distributed as a barrel-visible module. Re-exporting the
+   glyphs — or a factory file consumers do not receive — would be a dangling
+   import at best and the whole 35-glyph set in the bundle at worst. */
 export const UI_BARREL_INDEX_SOURCE = `export * from "./components";
 export * from "./utils";
 `;

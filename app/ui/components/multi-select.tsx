@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { CheckIcon } from "./icon-check";
+import { CheckIcon } from "../icons/icon-check";
 import { PopoverContent, usePopoverTrigger } from "./popover";
 import { FormField, type FieldClassNames, type FieldValidateResult } from "./form-field";
 import { Field } from "./field";

@@ -1,8 +1,8 @@
 "use client";
 import * as React from "react";
-import { ListFilterIcon } from "./icon-list-filter";
-import { PlusIcon } from "./icon-plus";
-import { XIcon } from "./icon-x";
+import { ListFilterIcon } from "../icons/icon-list-filter";
+import { PlusIcon } from "../icons/icon-plus";
+import { XIcon } from "../icons/icon-x";
 import { ButtonRoot } from "./button";
 import { Popover } from "./popover";
 import type { FilterOperator, FilterRule } from "../utils/filter-query";

@@ -2,7 +2,10 @@
 
 只记文档站自身的变更：页面、路由、壳层、导航、站点样式与构建接线。组件与方案源码归组件日志 `changelog/ui.md`，CLI 归 `changelog/cli.md`，施工前的目标态归 `.agents/blueprints/`。最新在最上，按日期小节，只写已经做完的事，不写计划与待办。跨年后把旧年小节原样移入 `changelog/site/<year>.md`，只迁不删；不按文件个数轮替。
 
-## 2026-12-14
+## 2026-12-15
+
+- 站内图标面随组件 0.13.0 迁移（用户定 2026-12-15）：35 个字形从 `app/ui/components/` 迁到 `app/ui/icons/`，改为逐文件引入并删除旧桶 `icons.tsx`；全站组件的图标引入改为 `../icons/icon-*` 相对路径，三库（lucide / tabler / phosphor）对等，站点演示桶只住 `packages/cli/adapters/glyphs/<lib>/`。构建接线新增 `scripts/icon-map.json`（字形正本）与 `scripts/gen-icon-glyphs.mjs`（三库成品生成，prebuild 带 `--check` 门禁），`check-icon-adapters.mjs` 重写为清单 / 导出名 / 桶键序三重比对；`copy-registry.js` 把三库条目并入分发 registry。
+- 图标适配器演练页（icon-adapter-playground）按新契约改写：字形网格改从 `app/ui/icons` 逐文件取，演示桶改用三库分目录。
 
 - 部署链路换主源（用户定 2026-12-14）：GitHub 直推 + Cloudflare 自动部署接管——删除 `scripts/deploy-pages.mjs` 的 deploy hook 触发链路与 `deploy:pages` 脚本、`.github/workflows/main.yaml` 的每日 Gitee 同步（直推后同步会把 GitHub 重置回 Gitee 旧状态），本地移除 Gitee remote、远程改走 SSH 443。发布闸门落在 build：攒批未清零（如英文翻译欠账）时门禁报错拦下部署、半成品不上线，真正发布先清零攒批、`pnpm build` 通过再推；闸门说明同步进根 `AGENTS.md`「命令」节、`delivery` 技能与 `docs-writing` 验收细则。
 
