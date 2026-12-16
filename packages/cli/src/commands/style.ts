@@ -120,7 +120,23 @@ export async function styleInstall(scheme: string, options: AddOptions): Promise
   const result = await addSingle(presetKey, entry, config.styles.path, cwd, { ...options, overwrite: true });
   if (!result.ok) return;
 
-  config.styles.installed = [presetKey];
+  const designKey = `${prefix}design`;
+  const designEntry = registry[designKey];
+  let changed = result.changed;
+  const installed = [presetKey];
+  if (designEntry) {
+    const designResult = await addSingle(designKey, designEntry, config.styles.path, cwd, {
+      ...options,
+      overwrite: true,
+    });
+    if (!designResult.ok) return;
+    changed ||= designResult.changed;
+    installed.push(designKey);
+  } else {
+    logger.warn(`[style] ${designKey} missing from registry, skipping design.md`);
+  }
+
+  config.styles.installed = installed;
 
   const legacyBaseCss = path.resolve(cwd, config.styles.path, "base.css");
   if (await fs.pathExists(legacyBaseCss)) {
@@ -132,13 +148,13 @@ export async function styleInstall(scheme: string, options: AddOptions): Promise
       );
     }
   }
-  if (result.changed) {
+  if (changed) {
     const componentVersion = await fetchComponentVersion(registry);
     if (componentVersion) config.version = componentVersion;
     else logger.warn("Could not read the component version from the changelog — litefy.json keeps its previous version.");
   }
 
   await fs.writeJson(configPath, config, { spaces: 2 });
-  logger.success(`Scheme "${scheme}" styles installed into ${config.styles.path}.`);
+  logger.success(`Scheme "${scheme}" styles installed into ${config.styles.path} (index.css + design.md).`);
   logger.info(`Import it into your Tailwind CSS entry after @import "tailwindcss" (Tailwind first).`);
 }

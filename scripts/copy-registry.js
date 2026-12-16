@@ -369,7 +369,11 @@ async function generateRegistry() {
   const walkSkill = (dir) =>
     readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
       const full = path.join(dir, entry.name);
-      return entry.isDirectory() ? walkSkill(full) : entry.name.endsWith(".md") ? [full] : [];
+      return entry.isDirectory()
+        ? walkSkill(full)
+        : entry.name.endsWith(".md") || entry.name.endsWith(".mjs")
+          ? [full]
+          : [];
     });
   for (const file of walkSkill(skillDir)) {
     const rel = path.relative(skillDir, file).split(path.sep).join("/");

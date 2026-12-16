@@ -4,6 +4,7 @@ import * as React from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import TableBasicDemo from "../app/demos/table/basic";
+import TableFilterDemo from "../app/demos/table/filter";
 import DataTableFilterDemo from "../app/demos/data-table/filter";
 
 vi.hoisted(() => {
@@ -58,6 +59,22 @@ describe("table demos render", () => {
         expect(container.textContent).toContain("Design review");
         expect(container.querySelector("th [data-head-action]")).toBeNull();
         expect(container.querySelector("[data-sortable]")).toBeNull();
+    });
+
+    it("self-assembled filter table narrows rows through the toolbar search", () => {
+        const container = mount(<TableFilterDemo />);
+        expect(container.querySelectorAll("tbody tr")).toHaveLength(5);
+        expect(container.querySelector("[data-sortable]")).toBeNull();
+        expect(container.querySelector("[data-filterable]")).toBeNull();
+        const search = container.querySelector<HTMLInputElement>('input[type="search"]');
+        expect(search).not.toBeNull();
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+        act(() => {
+            setter?.call(search, "zip");
+            search?.dispatchEvent(new Event("input", { bubbles: true }));
+        });
+        expect(container.querySelectorAll("tbody tr")).toHaveLength(1);
+        expect(container.textContent).toContain("7-Zip");
     });
 
     it("data-table demos mount with their own entry points", () => {

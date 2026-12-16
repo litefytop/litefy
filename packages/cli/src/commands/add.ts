@@ -153,7 +153,7 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
 
     const entry = registry[name];
     if (entry.type === "asset") {
-      logger.error(`"${name}" is managed by Litefy (init / update) and cannot be added.`);
+      logger.error(`"${name}" is managed by Litefy (syncs with the scheme on init / add / update) and cannot be added.`);
       continue;
     }
     const entryOptions =

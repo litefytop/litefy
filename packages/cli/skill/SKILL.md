@@ -31,6 +31,15 @@ This skill is the home of Litefy usage. Read the file that covers the task befor
 
 Each reference states when to use a part, its variants and states, and the traps. The developer's own decisions always win; these notes apply when the developer has not specified how to build the UI.
 
+## Checks
+
+After writing or editing TSX or CSS that uses Litefy tokens, run both checks from the project root (Node 18+, no install needed):
+
+- `node .agents/skills/litefy/scripts/check-color-pairing.mjs` — same-state role clash, background and text role pairing, state backgrounds requiring their paired foreground, and `@utility` definitions hiding color values.
+- `node .agents/skills/litefy/scripts/check-text-background.mjs` — `text-<role>-fg` only beside its same-role `bg-<role>`, bare `text-<role>` rejected (use `text-<role>-independent` or `foreground`).
+
+Each accepts `--root <dir>` (default: cwd, walking up to `litefy.json`), scans the project source root derived from `litefy.json`, and exits non-zero on findings. Fix findings instead of hiding them; where a rule targets a non-text visual, add an inline `color-pairing-ignore` comment on that line.
+
 ## Core defaults
 
 - Compose installed components instead of hand-written HTML + Tailwind; pick either finished components or low-level parts, never both, and never put a component's own parts inside it.
@@ -46,9 +55,9 @@ Each reference states when to use a part, its variants and states, and the traps
 ## Documentation
 
 - Structure docs (headless API, slots, a11y): index at https://litefy.top/en/llms.txt, full text at https://litefy.top/en/llms-full.txt, single pages at https://litefy.top/en/docs/<slug>.md (use /zh/ for Chinese).
-- Look reference per style scheme: https://litefy.top/r/app/ui/schemes/<scheme>/design.md
-- Headless project (no `scheme` in litefy.json): structure docs only — ignore design.md; pure-style components (callout / card / badge) are unavailable.
-- Project with a scheme: structure docs plus that scheme's design.md.
+- Design language (skin projects only): read the scheme's `design.md` installed in the project — styles lane, default `src/ui/litefy/styles/design.md`, path from `litefy.json` `styles.path`. Visual values and class names follow it.
+- Headless project (no `scheme` in litefy.json): there is no design.md; structure docs only — pure-style components (callout / card / badge) are unavailable.
+- Project with a scheme: structure docs plus that project's design.md.
 
 ## Updating
 

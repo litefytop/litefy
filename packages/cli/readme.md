@@ -14,11 +14,11 @@
 
 | 命令 | 做什么 | 联网 |
 |------|--------|------|
-| `litefy init` | 生成 `litefy.json`，逐步交互选定：先选图标库（lucide / tabler / phosphor 三库对等，各 35 个成品字形；lucide 是默认值、内联 SVG 零 npm 依赖），再选方案（minimal / neo-brutalist / neon-gradient / flat-minimal / 暂不=纯 headless），随后建 `ui/litefy/{components,skins,styles,utils}` 与聚合 barrel、装依赖，并把所选库的 35 个图标文件落进 `ui/litefy/icons/`；也支持 `-s` / `-i` 参数直接选定、跳过对应提问 | 装依赖与样式表时 |
+| `litefy init` | 生成 `litefy.json`，逐步交互选定：先选图标库（lucide / tabler / phosphor 三库对等，各 35 个成品字形；lucide 是默认值、内联 SVG 零 npm 依赖），再选方案（minimal / neo-brutalist / neon-gradient / flat-minimal / 暂不=纯 headless），随后建 `ui/litefy/{components,skins,styles,utils}` 与聚合 barrel、装依赖，并把所选库的 35 个图标文件落进 `ui/litefy/icons/`；选了方案则把该方案 `index.css` 与 `design.md` 一起装进 `ui/litefy/styles/`；也支持 `-s` / `-i` 参数直接选定、跳过对应提问 | 装依赖与样式表时 |
 | `litefy add [components...]` | 下载组件骨架并随装对应皮肤，解析每条 `dependence` 带出依赖；图标库与方案均以 `litefy.json` 里 init 时选定的值为准，add 不能修改；纯样式组件（callout / card / badge 等）没有骨架，直接安装皮肤文件 | 是 |
 | `litefy install` | 一次性装上 registry 的全部条目；图标库与方案同样只随 init 选定 | 是 |
 | `litefy rm <names...>` | 删除已装文件（含随装皮肤）并更新配置与导出 | 否 |
-| `litefy repair` | 以 `installed` 清单为真相源补拉缺失文件、重建导出 | 是 |
+| `litefy repair` | 以 `installed` 清单为真相源补拉缺失文件、重建导出；方案样式表或 `design.md` 缺失时整包补拉 | 是 |
 | `litefy update` | 比对 `litefy.json` 版本与 registry 最新版本（`ai/changelog`）；落后则按 `installed` 清单整包重拉覆盖（不要求 `-o`）、重写 AI 技能，输出旧→新版本间的变更小节，末行提示把输出交给 AI 做迁移检查；已是最新则提示退出 | 是 |
 | `litefy prompt` | 打印给 AI 编码助手的完整接入指令（默认英文，`-l, --lang zh` 切中文）；指令正本随 CLI 源码发版（`src/prompt/text.ts`），`npx litefy@latest prompt` 取到的永远是最新版，智能体接入页的可复制引导句只让 AI 运行它 | 首次拉包时 |
 | `litefy clean` | 修剪配置里本地已不存在的记录 | 否 |
@@ -30,13 +30,13 @@
 
 ## litefy.json
 
-四层各自记 `path` 与 `installed`，导出文件由 CLI 整份重写。默认父目录 `./src`，即 `./src/ui/litefy/components`、`…/skins`、`…/utils`、`…/styles`；样式表按别名 `@/ui/litefy/styles/index.css` 接进你的 Tailwind 入口，皮肤从 `@/ui/litefy/skins` 引用（与骨架分桶，避免成品名互相遮蔽）。
+四层各自记 `path` 与 `installed`，导出文件由 CLI 整份重写。默认父目录 `./src`，即 `./src/ui/litefy/components`、`…/skins`、`…/utils`、`…/styles`；`styles/` 放方案 `index.css` 与 `design.md`（选了方案才有），样式表按别名 `@/ui/litefy/styles/index.css` 接进你的 Tailwind 入口，皮肤从 `@/ui/litefy/skins` 引用（与骨架分桶，避免成品名互相遮蔽）。
 
 根 `scheme` 是项目选定的风格方案：只在 `litefy init` 交互选定（或选「暂不」= 纯 headless）时写入，add 不能改；每次 `add` 按它自动整包同步该方案样式表。根 `iconLibrary` 是项目选定的图标库（lucide / tabler / phosphor，三库各一套 35 个成品字形），同样只在 init 选定，add 照它解析 `icons` 与 `icon-*` 依赖到 `ui/icons/`；旧配置缺少 `iconLibrary` 时按 lucide 继续可用。根 `version` 是项目共享的 Litefy 版本，与 `changelog/ui.md` 最新小节一致（组件版本；npm 包版本是 CLI 本体版本，两轨分开）：`init` 创建配置时写入；`add` 成功安装或覆盖资源、`repair` 成功恢复文件时更新。`rm` 与 `clean` 不改变该版本，旧配置缺少任一字段时仍可继续使用，后续写入配置时补齐。根 `skill` 记录 AI 技能的落盘路径，由 `init` / `install` 写入、`update` / `repair` 刷新，`uninstall` 连同技能目录一并删除。
 
 ## AI 技能
 
-`init` 与 `install` 默认把技能装到 `.agents/skills/litefy/`（Qoder、Cursor、Codex、Gemini 等工具自动发现该目录；Claude Code 自行复制到 `.claude/skills/`）：`SKILL.md` 是入口，`usage.md` 收跨组件默认用法，`references/` 按族收逐组件用法（动作、表单、导航、数据、反馈、浮层、图表，外加纯样式类与场景模板）。技能正文是给 AI 的消费规则：先消费已安装清单、文档入口（llms.txt / 每页 .md / design.md）、UI 用法（先读入口与对应族的 references 再生成）、以及更新指令（用户要求更新时运行 `npx litefy update` 并按输出做迁移检查）。技能文件不含版本号；项目版本以 `litefy.json` 根 `version` 为准，正文有一句话指向。不用 CLI 的工程可以换通用安装器：`npx skills add https://github.com/litefytop/litefy/tree/main/packages/cli/skill`，落到同一目录。
+`init` 与 `install` 默认把技能装到 `.agents/skills/litefy/`（Qoder、Cursor、Codex、Gemini 等工具自动发现该目录；Claude Code 自行复制到 `.claude/skills/`）：`SKILL.md` 是入口，`usage.md` 收跨组件默认用法，`references/` 按族收逐组件用法（动作、表单、导航、数据、反馈、浮层、图表，外加纯样式类与场景模板），`scripts/` 带两份配色自检脚本（`check-color-pairing.mjs` 查同状态撞色、背景与文字色成套、utility 不藏配色；`check-text-background.mjs` 查配对前景必须落在同角色背景上、禁止裸 `text-<role>`，纯 Node 内建、读 `litefy.json` 推导源码根）。技能正文是给 AI 的消费规则：先消费已安装清单、文档入口（llms.txt / 每页 .md）、工程内随方案安装的 `styles/design.md`、UI 用法（先读入口与对应族的 references 再生成，改完跑 `scripts/` 下的自检）、以及更新指令（用户要求更新时运行 `npx litefy update` 并按输出做迁移检查）。技能文件不含版本号；项目版本以 `litefy.json` 根 `version` 为准，正文有一句话指向。不用 CLI 的工程可以换通用安装器：`npx skills add https://github.com/litefytop/litefy/tree/main/packages/cli/skill`，落到同一目录。
 
 ## 可装资源
 
@@ -47,9 +47,9 @@
 - 纯样式皮肤 5：`badge` `callout` `card` `color-swatch` `paper`（无骨架，安装即皮肤文件本体）
 - 钩子 12：`use-chart-palette` `use-dominant-color` `use-drag` `use-floating-panel` `use-load-more` `use-motion-preference` `use-pagination` `use-remote-pagination` `use-spin` `use-theme` `use-upload-monitor` `use-virtual-scroll`（组件专属的状态内核不单独建 hook 条目，随组件文件分发）
 - 工具 11：`chart-kit` `chart-paint` `cn` `combobox-query` `date-math` `extract-image-files` `filter-query` `floating-position` `is-icon-only` `scheme-duration` `trap-tab-key`
-- 样式表 8：每案两条 `style/<scheme>/base` 与 `style/<scheme>/preset`（同一份 `index.css`，整包交付）——minimal / neo-brutalist / neon-gradient / flat-minimal
+- 样式表与设计语言 12：每案三条 `style/<scheme>/base` 与 `style/<scheme>/preset`（同一份 `index.css`，整包交付）及 `style/<scheme>/design`（`design.md`，随方案与 `index.css` 一并落进 `styles/`，不可单独 `add`）——minimal / neo-brutalist / neon-gradient / flat-minimal
 
-方案以整体为单位安装：不存在按组件拆分的样式条目。组件条目即「骨架 + 皮肤」成对交付，控件上的类按该方案 `design.md` 的规定生效。
+方案以整体为单位安装：不存在按组件拆分的样式条目。组件条目即「骨架 + 皮肤」成对交付，控件上的类按工程 `styles/design.md` 的规定生效；`add` / `update` / `repair` 同步方案时一并覆盖刷新该文件，AI 读工程内文件即可，不依赖线上直链。
 
 ## 拉取来源
 

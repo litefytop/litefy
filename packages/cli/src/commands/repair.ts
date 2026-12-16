@@ -3,12 +3,13 @@ import fs from "fs-extra";
 import logger from "../utils/logger";
 import { getFileNameFromUrl, loadRegistry } from "../utils/registry";
 import { writeBarrelIndex } from "../utils/barrel";
-import { addSingle, entryFileUrls, type Registry, type RegistryEntry } from "./style";
+import { addSingle, entryFileUrls, styleInstall, type Registry, type RegistryEntry } from "./style";
 import { installSkill, skillFilePaths } from "../utils/skill";
 import { fetchComponentVersion } from "../utils/changelog";
 
 interface LitefyConfig {
   version?: string;
+  scheme?: string;
   skill?: {
     path: string;
   };
@@ -120,6 +121,28 @@ export async function repair() {
     else logger.warn("Could not read the component version from the changelog — litefy.json keeps its previous version.");
   }
   await fs.writeJson(configPath, config, { spaces: 2 });
+
+  if (config.scheme) {
+    const schemeKeys = [`style/${config.scheme}/preset`, `style/${config.scheme}/design`];
+    let schemeMissing = false;
+    for (const key of schemeKeys) {
+      const entry = registry[key];
+      if (!entry) continue;
+      for (const url of entryFileUrls(entry)) {
+        const fileName = entry.installAs ?? getFileNameFromUrl(url);
+        if (!(await fs.pathExists(path.resolve(cwd, config.styles.path, fileName)))) {
+          schemeMissing = true;
+          break;
+        }
+      }
+      if (schemeMissing) break;
+    }
+    if (schemeMissing) {
+      logger.info(`[repair] missing scheme file, restoring ${config.scheme}`);
+      await styleInstall(config.scheme, { overwrite: true });
+    }
+  }
+
   logger.success("Repair finished");
 }
 

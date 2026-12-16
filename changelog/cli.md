@@ -2,6 +2,12 @@
 
 The command-line tool itself. The version number matches `packages/cli/package.json` and the npm package; components, skins and schemes are a separate track (`changelog/ui.md`). Both tracks shared version numbers up to 0.2.1 and are independent since.
 
+## 0.3.1
+
+- Install each scheme's `design.md` alongside `index.css`: `init`, `add`, `update` and `repair` write `styles/design.md` with the same forced-overwrite sync as the stylesheet, so the design language always travels with the scheme.
+- The AI skill and `litefy prompt` now point to the project-local `styles/design.md` (path from `litefy.json` `styles.path`) instead of the site URL.
+- Ship two color-rule checks inside the AI skill (`scripts/check-color-pairing.mjs`, `scripts/check-text-background.mjs`): they derive the source root from `litefy.json`, run on plain Node with no dependencies, and are referenced from `SKILL.md` and `litefy prompt`; the repo gates call the same logic.
+
 ## 0.3.0
 
 - Add `litefy prompt`: prints the complete AI onboarding instructions for this CLI version (`-l, --lang <zh|en>`, default `en`; unsupported languages exit non-zero with the available list). The instruction text ships inside the CLI package, so `npx litefy@latest prompt` always returns the latest version; the agents page copies a one-line bootstrap telling an AI to run it and falls back to `llms.txt` when commands cannot be executed.

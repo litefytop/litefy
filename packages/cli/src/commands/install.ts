@@ -13,7 +13,10 @@ interface InstallOptions {
 async function install(options: InstallOptions): Promise<void> {
   const registry = await loadRegistry();
   const names = Object.keys(registry).filter(
-    (name) => !name.startsWith("icons/") && !name.startsWith("ai/"),
+    (name) =>
+      !name.startsWith("icons/") &&
+      !name.startsWith("ai/") &&
+      registry[name].type !== "asset",
   );
   logger.step(`Installing all ${names.length} entries from registry...`);
   await add(names, options);

@@ -47,10 +47,11 @@ For an existing React 19+, TypeScript, Tailwind CSS 4 project, follow these four
 | --- | --- | --- | --- |
 | `llms.txt` | `/{lang}/llms.txt` | Doc navigation index | All |
 | `llms-full.txt` | `/{lang}/llms-full.txt` | Full component docs | All |
-| `design.md` | `https://litefy.top/r/app/ui/schemes/<scheme>/design.md` | Color, typography, spacing and interaction states | Skin projects |
+| `design.md` | `ui/litefy/styles/design.md` (installed with the scheme; [source](https://litefy.top/r/app/ui/schemes/<scheme>/design.md)) | Color, typography, spacing and interaction states | Skin projects |
 | `SKILL.md` | [source](https://litefy.top/r/packages/cli/skill/SKILL.md) | Consumption rules, doc entry points, update commands | Installed by CLI |
 | `usage.md` | [source](https://litefy.top/r/packages/cli/skill/usage.md) | Cross-component default usage | Installed by CLI |
 | `references/*.md` | [source](https://litefy.top/r/packages/cli/skill/references/forms.md) | Per-component usage by family, utility classes and templates | Installed by CLI |
+| `scripts/*.mjs` | [source](https://litefy.top/r/packages/cli/skill/scripts/check-color-pairing.mjs) | Color-rule checks: same-state clash, background/text pairing, utilities hiding colors, paired foregrounds beside their background | Installed by CLI |
 
 `<scheme>` is the skin in use; skill files carry no version — read `version` from `litefy.json`.
 

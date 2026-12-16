@@ -59,7 +59,7 @@ The field shell and the mechanics of the three label layouts are documented in [
 
 ## Tokens and Customization
 
-26. Semantic tokens only (`bg-background`, `text-primary-independent`, etc.) — never literal color values; the concrete values live in the chosen scheme's design.md. Each role has three tiers: the base token is the background color, `<role>-fg` is the paired foreground that may appear only over its same-role background (`bg-<role>`), and `text-<role>-independent` is the standalone text tier for brand/status text sitting on the canvas — bare `text-<role>` is gate-blocked.
+26. Semantic tokens only (`bg-background`, `text-primary-independent`, etc.) — never literal color values; the concrete values live in the chosen scheme's design.md installed in the styles lane (`litefy.json` `styles.path`, default `src/ui/litefy/styles/design.md`). Each role has three tiers: the base token is the background color, `<role>-fg` is the paired foreground that may appear only over its same-role background (`bg-<role>`), and `text-<role>-independent` is the standalone text tier for brand/status text sitting on the canvas — bare `text-<role>` is gate-blocked.
 27. The focus ring uses the scheme's `focus-visible:focus-ring` — never hand-written ring styles.
 28. Interactive elements keep a 44px hit area (`min-h-control` and its family) — never shrink it.
 29. Customize only through explicit channels: props, `className`, `classNames.<slot>`; override width only when changing a semantic default, never re-stating defaults; control width and height are fixed — content-driven adaptive sizing is forbidden.

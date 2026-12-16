@@ -175,6 +175,20 @@ export async function update() {
   }
 
   await installSkill(registry, cwd, config);
+
+  if (config.scheme) {
+    const designEntry = registry[`style/${config.scheme}/design`];
+    const designFile = path.resolve(cwd, config.styles.path, designEntry?.installAs ?? "design.md");
+    if (designEntry && !(await fs.pathExists(designFile))) {
+      try {
+        await styleInstall(config.scheme, {});
+        config = (await fs.readJson(configPath)) as LitefyConfig;
+      } catch (error) {
+        logger.warn(`Style sync failed: ${error instanceof Error ? error.message : String(error)}`);
+      }
+    }
+  }
+
   await fs.writeJson(configPath, config, { spaces: 2 });
 
   if (outdated && config.version === latest) {

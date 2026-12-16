@@ -2000,6 +2000,21 @@
     "url": "https://litefy.top/r/packages/cli/skill/references/utilities.md",
     "installAs": "references/utilities.md"
   },
+  "ai/skill/scripts/check-color-pairing.mjs": {
+    "type": "asset",
+    "url": "https://litefy.top/r/packages/cli/skill/scripts/check-color-pairing.mjs",
+    "installAs": "scripts/check-color-pairing.mjs"
+  },
+  "ai/skill/scripts/check-text-background.mjs": {
+    "type": "asset",
+    "url": "https://litefy.top/r/packages/cli/skill/scripts/check-text-background.mjs",
+    "installAs": "scripts/check-text-background.mjs"
+  },
+  "ai/skill/scripts/lib/project.mjs": {
+    "type": "asset",
+    "url": "https://litefy.top/r/packages/cli/skill/scripts/lib/project.mjs",
+    "installAs": "scripts/lib/project.mjs"
+  },
   "ai/skill": {
     "type": "asset",
     "url": "https://litefy.top/r/packages/cli/skill/SKILL.md",
