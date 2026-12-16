@@ -40,6 +40,10 @@ A selectable list with scrolling and keyboard navigation; max width defaults to 
 | `styles` | `{ root?: React.CSSProperties; empty?: React.CSSProperties; groups?: React.CSSProperties; item?: React.CSSProperties; groupHeader?: React.CSSProperties }` | `root` the inner list, `empty` the empty state, `groups` the group container, `item` and `groupHeader` rows and headers |
 | `bare` | `boolean` | Drops the panel shell (border, background, padding) and renders only the scroll area, for embedding in an existing popover, defaults to `false` |
 | `pointerHighlight` | `boolean` | Writes the same highlight index on pointer enter, defaults to `true`; reading-only lists pass `false` and let rows show their own hover feedback |
+| `isSelected` | `(item: T, index: number) => boolean` | Check-mode predicate: once provided, the list renders with multi-select semantics — row `aria-selected` reads the checked state, the viewport gets `aria-multiselectable`, and checking (`data-selected`) is fully separate from highlighting (`data-highlighted`) |
+| `onToggleCheck` | `(item: T, index: number) => void` | Check toggle: in check mode, `Space` / `Enter` and full-row clicks both fire it; the panel stays open and `onSelect` is not called |
+| `autoFocus` | `boolean` | Focuses the viewport on mount so standalone pages skip one click; popover hosts should not pass it — panel children stay mounted, and open/close handoff is covered by the panel's first-focusable rule; defaults to `false` |
+| `aria-label` | `string` | Accessible name for the viewport |
 
 Disabled rows use `bg-disabled`, `text-disabled-fg` and `cursor-not-allowed`, with no opacity or grayscale filter.
 
@@ -76,12 +80,15 @@ Row dividers are the scheme's call (never forced); pair with [ScrollShadow](/en/
 | --- | --- |
 | `ArrowDown` | Moves the highlight to the next item — the first when none; the highlighted row scrolls into view |
 | `ArrowUp` | Moves the highlight to the previous item — the last when none; the highlighted row scrolls into view |
-| `Enter` / `Space` | Selects the highlighted item |
+| `Enter` / `Space` | Single-select: selects the highlighted item; check mode (`isSelected` provided): toggles the highlighted row's check and keeps the panel open |
+
+When keyboard focus enters the viewport (e.g. via `Tab`) with no highlight yet, the first enabled item highlights automatically; pointer clicks do not trigger this.
 
 ## Data Attributes
 
 | Attribute | Description |
 | --- | --- |
 | `[data-highlighted]` | On each item — present when the keyboard highlight lands on it |
+| `[data-selected]` | On checked items in check mode (`isSelected` provided) — the row also carries `aria-selected="true"` |
 | `[data-disabled]` | On disabled items — the row also carries `aria-disabled="true"` |
 | `[data-ordered]` | On the root — present when the list is ordered |

@@ -4,13 +4,8 @@ import { Button } from "./button";
 import { Loader2Icon } from "../icons/icon-loader2";
 import { useSpin } from "../utils/use-spin";
 
-/* 表单：容器（提交编排、取值、重置）与字段行为（FormField 校验状态机）同住一个模块。
-   字段的排版（label / 描述 / 错误行）住在 ./field 的 FieldShell 里，控件自己做；
-   FormField 只负责登记、监听与产出 { invalid, error } 两个普通 props，控件不认识它。 */
 
-/** 表单控件里能被 Form 取值 / 写值的元素。 */
 export type FormElement = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-/** 单个字段的值；多值字段（勾选组）是数组。 */
 export type FormValue = string | number | string[] | number[] | null;
 
 export type FieldValidateResult =
@@ -19,20 +14,17 @@ export type FieldValidateResult =
   | boolean
   | null
   | undefined;
-/** FormField 交给控件的两个普通 props：一个标记破坏态，一个给错误文案。 */
 export type FieldState = {
   invalid: boolean;
   error: React.ReactNode;
 };
 export interface FormFieldProps {
-  /** 登记名，与控件的 name 一致；Form 取值与 setValues 都按它找控件。 */
   name: string;
   validate?: (value: string) => FieldValidateResult | Promise<FieldValidateResult>;
   validateTrigger?: "submit" | "change" | "blur";
   children: (field: FieldState) => React.ReactNode;
 }
 type FieldError = { text: string; markInvalid: boolean } | null;
-/** 容器持有的一份字段校验句柄：提交时逐个跑，结果落到该字段自己的错误态。 */
 export type FieldApi = {
   validate: (value: string) => Promise<{ ok: boolean; message: string; markInvalid: boolean }>;
   setError: (error: FieldError) => void;
@@ -71,8 +63,6 @@ const writeNativeValue = (el: FormElement, value: string) => {
   else el.value = value;
 };
 
-/* 按名字取控件：表单自己的 elements 就是那张表，不必再维护一份注册表。
-   一个名字可以对应多个控件（勾选组、单选组）。 */
 const controlsNamed = (form: HTMLFormElement | null, name: string): FormElement[] => {
   if (!form) return [];
   const found: FormElement[] = [];
@@ -270,8 +260,6 @@ export function FormSubmit({ children, className, loadingIcon, ...props }: FormS
   );
 }
 
-/* 字段机制：label / description / 校验状态机 / id 与无障碍 id 生成，渲染权交给调用方的
-   render-prop（控件据此拼自己的外壳）。不读表单数据，只向容器登记一份校验句柄。 */
 
 const normalize = (
   result: FieldValidateResult,

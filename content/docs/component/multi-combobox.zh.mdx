@@ -1,6 +1,6 @@
 ---
 title: MultiCombobox 多选组合框
-description: 输入检索候选、选中落到列表的多值组合框——输入常驻、候选居中、已选沉底，为姓名这类长值设计，不做内联 chip。
+description: 普通摘要按钮触发器的多值组合框——打开面板后输入检索候选，已选以单行横向滚动 chip 呈现，不做内联 chip 输入。
 ---
 
 ## 安装
@@ -11,6 +11,31 @@ description: 输入检索候选、选中落到列表的多值组合框——输�
 
 <ComponentPreview name="multi-combobox-basic" />
 
+触发器是普通按钮、字段脸，与 MultiSelect 触发钮同款：显示 `Selected (n)`（空态显示 `texts.triggerPlaceholder`）。打开面板后焦点落到检索输入框；连续选值面板保持展开，点击外部或 Esc 关闭。
+
+已选区是单行横向滚动的 chip 行——每个值一枚 44px 小 chip（长值在 `max-w-40` 内截断），行上的 × 直接删；表头保留计数与 `Clear`。输入常驻最上、候选居中、已选沉底。
+
+候选视口定高：短候选列表留白而不是收缩，选值、删值过程中面板几何不动——连续删除 chip 时点击位置不漂移。
+
+### 原子零件
+
+面板与触发器的每一块都导出为零件（范式同 PickerRoot / PickerInput）：完整件 `MultiCombobox` 替你拼装；自带触发器与浮层的宿主——DataTable 筛选面板的文字列——围着 [useMultiCombobox](/zh/docs/utils/use-multi-combobox) hook 用同一批零件自行拼装：
+
+<ComponentPreview name="multi-combobox-panel" />
+
+| 零件 | 渲染内容 | 槽位 |
+| --- | --- | --- |
+| `MultiComboboxRoot` | 面板容器 div | `root` |
+| `MultiComboboxSearch` | 检索区 + combobox 输入框 | `searchSection`、`input` |
+| `MultiComboboxList` | 候选视口（包 ListBox） | `list`、`option`、`empty` |
+| `MultiComboboxHints` | 键盘提示行 | `footer`、`hint`、`hintKey` |
+| `MultiComboboxSelected` | 已选区（计数 + `Clear` + chip 行）；空时渲染 `null` | `selectedSection`…`removeButton` |
+| `MultiComboboxChip` | 单枚已选 chip 行 | `selectedRow`、`selectedText`、`removeButton` |
+| `MultiComboboxSummary` | 触发器摘要——`Selected (n)` 或占位文案，带 `data-empty` | `summary` |
+| `MultiComboboxChevron` | 触发器 chevron 图标 | `chevron` |
+
+全部零件共享同一份扁平 `MultiComboboxClassNames` 槽位表；每个零件只取自己渲染的槽。
+
 ## API 参考
 
 ### MultiCombobox
@@ -19,29 +44,35 @@ description: 输入检索候选、选中落到列表的多值组合框——输�
 | --- | --- | --- |
 | `value` / `defaultValue` | `string[]` | 已选值；受控 / 非受控，默认 `[]` |
 | `onValueChange` | `(values: string[]) => void` | 选中、删除、清空都回调 |
+| `open` / `defaultOpen` / `onOpenChange` | `boolean` | 面板开合；受控 / 非受控 |
+| `alignX` | `"start" \| "center" \| "end"` | 面板对触发器的对齐，默认 `"start"` |
+| `placement` | `FloatingPlacement` | 覆盖浮动定位（side / align / gap / matchWidth） |
+| `renderTrigger` | `(values: string[]) => React.ReactNode` | 自绘触发钮内容，替换默认摘要按钮 |
 | `options` | `string[]` | 本地候选；与 `fetcher` 二选一 |
 | `fetcher` | `(params) => Promise<{ list, total }>` | 远程候选，`params` 为 `{ keyword, page, size }` |
 | `pageSize` | `number` | 单页候选条数，默认 `20` |
 | `debounceMs` | `number` | 远程检索防抖，默认 `300` |
 | `placeholder` | `string` | 输入占位，默认同 `texts.searchText` |
 | `empty` | `React.ReactNode` | 候选空态 |
-| `disabled` | `boolean` | 禁用，默认 `false` |
+| `disabled` | `boolean` | 禁用触发器与面板，默认 `false` |
 | `texts` | `Partial<MultiComboboxTexts>` | 文案覆盖 |
-| `classNames` / `styles` | 槽位 | 已选列表与候选列表可单独覆盖样式 |
+| `classNames` / `styles` | 槽位 | 面板、触发器与任一零件槽都可单独覆盖样式 |
 
 #### MultiComboboxTexts
 
 | 键 | 默认值 | 描述 |
 | --- | --- | --- |
-| `selectedLabel` | `Selected` | 已选区标题（后接计数） |
+| `selectedLabel` | `Selected` | 已选区标题与触发器摘要（后接计数） |
 | `clearText` | `Clear` | 清空已选 |
-| `removeLabel` | `Remove` | 删除单值钮名称前缀 |
+| `removeLabel` | `Remove` | 已选行删除钮名称前缀 |
 | `searchText` | `Search values` | 输入框占位与名称 |
 | `emptyText` / `loadingText` | `No matches` / `Loading...` | 候选空态 / 加载态 |
+| `triggerPlaceholder` | `Select values` | 触发器空态占位文案 |
 
 ## 数据属性
 
 | 属性 | 描述 |
 | --- | --- |
+| `[data-empty]` | 触发钮与其摘要 span——没有已选值 |
 | `[data-highlighted]` | 候选行——键盘或指针高亮中 |
 | `aria-selected` | 候选行——恒为 `false`，已选值不在候选里重复出现 |

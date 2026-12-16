@@ -124,6 +124,16 @@
       "cn"
     ]
   },
+  "check-list-box": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/check-list-box.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/check-list-box.tsx",
+    "dependence": [
+      "listbox",
+      "checkbox",
+      "cn"
+    ]
+  },
   "checkbox": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/checkbox.tsx",
@@ -222,6 +232,7 @@
       "checkbox",
       "date-picker",
       "multi-combobox",
+      "use-multi-combobox",
       "cn"
     ]
   },
@@ -527,9 +538,11 @@
     "skin": "https://litefy.top/r/app/ui/skins/multi-combobox.tsx",
     "dependence": [
       "icon-x",
+      "icon-chevron-down",
       "button",
       "listbox",
-      "use-remote-pagination",
+      "popover",
+      "use-multi-combobox",
       "cn"
     ]
   },
@@ -574,7 +587,8 @@
     "dependence": [
       "field",
       "number-value",
-      "cn"
+      "cn",
+      "tooltip"
     ]
   },
   "number-stepper": {
@@ -586,6 +600,7 @@
       "icon-plus",
       "number-value",
       "cn",
+      "tooltip",
       "field"
     ]
   },
@@ -699,7 +714,6 @@
       "use-floating-panel",
       "floating-position",
       "field",
-      "tooltip",
       "listbox",
       "cn"
     ]
@@ -1030,6 +1044,14 @@
     "type": "hook",
     "url": "https://litefy.top/r/app/ui/utils/use-motion-preference.ts"
   },
+  "use-multi-combobox": {
+    "type": "hook",
+    "url": "https://litefy.top/r/app/ui/utils/use-multi-combobox.ts",
+    "dependence": [
+      "listbox",
+      "use-remote-pagination"
+    ]
+  },
   "use-pagination": {
     "type": "hook",
     "url": "https://litefy.top/r/app/ui/utils/use-pagination.ts"
@@ -1077,15 +1099,6 @@
     "type": "skin",
     "url": "https://litefy.top/r/app/ui/skins/badge.tsx",
     "dependence": [
-      "cn"
-    ]
-  },
-  "check-list-box": {
-    "type": "skin",
-    "url": "https://litefy.top/r/app/ui/skins/check-list-box.tsx",
-    "dependence": [
-      "checkbox",
-      "listbox",
       "cn"
     ]
   },

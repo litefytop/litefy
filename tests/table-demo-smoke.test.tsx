@@ -5,9 +5,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import TableBasicDemo from "../app/demos/table/basic";
 import DataTableFilterDemo from "../app/demos/data-table/filter";
-import DataTableFilterBarDemo from "../app/demos/data-table/filter-bar";
 
-/* jsdom 桩：Popover / 动效 / matchMedia / ResizeObserver / dialog。 */
 vi.hoisted(() => {
     (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
     window.matchMedia ??= ((query: string) => ({
@@ -28,7 +26,7 @@ vi.hoisted(() => {
         delete this.dataset.popoverOpen;
     };
     elementProto.animate ??= function () {
-        return { finished: Promise.resolve(), cancel() { /* noop */ } };
+        return { finished: Promise.resolve(), cancel() { } };
     };
     const dialogProto = HTMLDialogElement.prototype as unknown as Record<string, unknown>;
     dialogProto.showModal ??= function (this: HTMLDialogElement) {
@@ -38,9 +36,9 @@ vi.hoisted(() => {
         this.removeAttribute("open");
     };
     globalThis.ResizeObserver ??= class {
-        observe() { /* noop */ }
-        unobserve() { /* noop */ }
-        disconnect() { /* noop */ }
+        observe() { }
+        unobserve() { }
+        disconnect() { }
     } as unknown as typeof ResizeObserver;
 });
 
@@ -66,17 +64,11 @@ describe("table demos render", () => {
         const filter = mount(<DataTableFilterDemo />);
         expect(filter.textContent).toContain("Design review");
         expect(filter.querySelectorAll("th [data-head-action] [aria-label^='Filter']").length).toBe(6);
-        // data-sortable 只标非枚举列；两枚枚举列走排序面板，不计入
         expect(filter.querySelectorAll("th[data-sortable]").length).toBe(4);
-        const bar = mount(<DataTableFilterBarDemo />);
-        expect(bar.textContent).toContain("Design review");
-        expect(bar.querySelector("[aria-label='Filter tasks']")).toBeTruthy();
-        // 自组装条不使用列头筛选入口
-        expect(bar.querySelectorAll("th [data-head-action] [aria-label^='Filter']").length).toBe(0);
     });
 
-    it("advanced filter uses a compact trigger aligned with the column picker", () => {
-        for (const Demo of [DataTableFilterDemo, DataTableFilterBarDemo]) {
+    it("advanced filter uses a standard trigger aligned with the column picker", () => {
+        for (const Demo of [DataTableFilterDemo]) {
             const container = mount(<Demo />);
             const columns = container.querySelector("[aria-label='View']") as HTMLButtonElement;
             const advanced = Array.from(container.querySelectorAll("button")).find(
@@ -84,8 +76,10 @@ describe("table demos render", () => {
             ) as HTMLButtonElement;
             expect(columns).toBeTruthy();
             expect(advanced).toBeTruthy();
-            expect(columns.className).toContain("h-7");
-            expect(advanced.className).toContain("h-7");
+            expect(columns.className).toContain("h-control");
+            expect(advanced.className).toContain("h-control");
+            expect(columns.className).not.toContain("h-7");
+            expect(advanced.className).not.toContain("h-7");
         }
     });
 });

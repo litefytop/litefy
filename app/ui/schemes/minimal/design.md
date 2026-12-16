@@ -111,10 +111,10 @@ typography:
     fontWeight: 500
     lineHeight: 1.25rem
 rounded:
-  sm: 8px
+  sm: 10px
   md: 12px
-  lg: 16px
-  xl: 24px
+  lg: 14px
+  xl: 18px
   full: 9999px
   pill: 9999px
 spacing:
@@ -123,7 +123,6 @@ spacing:
 heights:
   control: 2.75rem
   field: 2.75rem
-  compact: 1.75rem
 borders:
   control: 0px
   hair: 1px
@@ -138,7 +137,7 @@ motion:
 
 ## 总览
 
-1. 整体观感：扁平的浅灰中性面、发丝软边界、扩散柔影、8–24px 大圆角、亮档近黑（暗档近白）的一支品牌色、充裕留白、零多余颜色；字段族整面统一background——壳与内层件同面。识别点七条：**单色优先、发丝软边界、扩散柔影、同色muted、大圆角阶梯、一处品牌色、留白分层**。
+1. 整体观感：扁平的浅灰中性面、发丝软边界、扩散柔影、6–18px 大圆角、亮档近黑（暗档近白）的一支品牌色、充裕留白、零多余颜色；字段族整面统一background——壳与内层件同面。识别点七条：**单色优先、发丝软边界、扩散柔影、同色muted、大圆角阶梯、一处品牌色、留白分层**。
 2. 设计意图：柔和极简是「极简骨架 × 软表面」的混合语言——骨架层无色即品牌，颜色永远携带含义，说不出某块颜色标的是哪种状态或动作，它就不该出现；表面层借轻新拟态的思路表达凹凸（muted底色沉一阶），不做高对比立体。层级由字号、留白、边界线与凹凸沉浮建立，禁止靠降低透明度或调淡文字表达；服务信息密度高的产品界面（工具、控制台、文档、表单）。
 3. 权威分工：文件头 YAML 块是 token **数值的唯一权威**；本方案 `index.css` 的 `@theme` 是其实现，两边逐档对齐，不一致以 YAML 为准并报告冲突。组件槽位与角色档位归 `.agents/blueprints/ui/skins/<name>.md`；通用外观律归 delivery 技能；无障碍下限归 ui-rules 技能——本文件只答方案数值与方案语言边界。
 4. 冲突裁决：用户明确要求 > 本规范 > 模型自己的品味；用户要求违反硬性禁令时，先说明并给出合规替代，再按用户最终决定执行。代码审计只记录问题、不自动修复，等待指令处理。
@@ -179,11 +178,11 @@ motion:
 3. `main` 是 container 不是 block；方案不给页面级裸元素挂全局样式，留白由 markup 自己写数字、按断点给档。
 4. Layout 断点三档：40rem / 48rem / 64rem；长文栏自己的 80rem 分界线归 Toc，不占三档。容器查询断点按用途归族：紧凑布局族 28rem（Pagination）。新用途先归族，不发明新值。
 5. 尺寸与布局：优先 max-width 自适应，内容列 `margin-inline: auto`（正文 `max-w-[40em]` 行宽车道、页面框 `max-w-320` 80rem）；宽度与高度走 `--spacing` 数字乘道、随案缩放，`--container-*` 只任 `@container` 断点不作宽度 utility，不设跨案恒定盒、不写 rem 定值（唯一 em 例外是正文行宽），同一元素只挂一枚宽度 utility；定档件取 16n 单位、浮层宽度对视口负责，六条车道与选道顺序见 delivery `references/skin-rules.md` 第 16 条；浮层自带默认尺寸且不随内容跳动；自由尺寸走内联覆盖。
-6. 命中区：`--height-field`（输入类带框壳）与 `--height-control`（其余一切可交互盒）同值 2.75rem（44px），语义分开为的是两类密度能各自调整；紧凑档 `--height-compact` 1.75rem（28px），由组件 `size="compact"` 就地重答进两枚高度令牌、不新增档位通道。三条车道（整盒 `min-height` 到 44 / 伪元素外扩 / 行内文字豁免）、外扩互压 12px 判据、连体组内层让位、输入壳热区细则见 ui-rules 技能 `operable.md` 8–12、23–25 条；禁止为组件开 `data-size` 尺寸阶梯。
+6. 命中区：`--height-field`（输入类带框壳）与 `--height-control`（其余一切可交互盒）同值 2.75rem（44px），语义分开为的是两类密度能各自调整；取消紧凑档，面板内各组件按自身标准 44px 档作答、不再压令牌。三条车道（整盒 `min-height` 到 44 / 伪元素外扩 / 行内文字豁免）、外扩互压 12px 判据、连体组内层让位、输入壳热区细则见 ui-rules 技能 `operable.md` 8–12、23–25 条；禁止为组件开 `data-size` 尺寸阶梯。
 
 ## Elevation & Depth
 
-1. 阴影严格分级，与圆角一一配对，语义四级住 `--elevation-*`：`faint`（sm，发丝元素、极小占位）/ `subtle`（sm，小标签、紧凑行内控件、轻悬浮）/ `base`（md，按钮、输入框、标准卡片静止态）/ `elevated`（xl，弹窗、抽屉、浮层、顶级面板）；第五枚 `--elevation-pressed` 按压内阴影只归组件层。出厂答引擎纯墨版（用户定 2026-12-11；单一权威律下本文件是出厂令牌唯一权威，引擎出厂快照由 scripts/sync-factory-snapshot.mjs 从本文件生成，派生律输出与静态 CSS 逐槽一致由 tests/factory-face-sync.test.ts 锁定）：色源唯一 `--shadow-ink`（日/夜同墨 slate-900 `oklch(20.8% 0.042 265.755)`），日档浓度 5/6/4、8/6、10/6、10%，夜档同形 ×5（钳 ≤75%）、影子恒墨色不反相（引擎 `INK_NIGHT_BOOST` 同律，柔和扩散、弥散不锐利，见蓝图 `ui/schemes.md`「逐案签名」第 5 条）；语义四级之外的自造档位与任意值阴影一律不出现。轻提示角色 `shadow-hint`（Tooltip / Toast 皮肤点名）答 `elevated` 同值，不另设第五档。选中/未选中环 `shadow-checked`（昼阅读 `primary` 强色档）与 `shadow-unchecked`（Radio / Checkbox / ColorSwatch）是 blur 0 双环不是阴影，几何四案同构、足迹同档，不占阴影档位。
+1. 阴影严格分级，与圆角一一配对，语义四级住 `--elevation-*`：`faint`（sm，发丝元素、极小占位）/ `subtle`（sm，小标签、紧凑行内控件、轻悬浮）/ `base`（md，按钮、输入框、标准卡片静止态）/ `elevated`（弹窗、抽屉、浮层、顶级面板）；第五枚 `--elevation-pressed` 按压内阴影只归组件层。出厂答引擎纯墨版（用户定 2026-12-11；单一权威律下本文件是出厂令牌唯一权威，引擎出厂快照由 scripts/sync-factory-snapshot.mjs 从本文件生成，派生律输出与静态 CSS 逐槽一致由 tests/factory-face-sync.test.ts 锁定）：色源唯一 `--shadow-ink`（日/夜同墨 slate-900 `oklch(20.8% 0.042 265.755)`），日档浓度 5/6/4、8/6、10/6、10%，夜档同形 ×5（钳 ≤75%）、影子恒墨色不反相（引擎 `INK_NIGHT_BOOST` 同律，柔和扩散、弥散不锐利，见蓝图 `ui/schemes.md`「逐案签名」第 5 条）；语义四级之外的自造档位与任意值阴影一律不出现。轻提示角色 `shadow-hint`（Tooltip / Toast 皮肤点名）答 `elevated` 同值，不另设第五档。选中/未选中环 `shadow-checked`（昼阅读 `primary` 强色档）与 `shadow-unchecked`（Radio / Checkbox / ColorSwatch）是 blur 0 双环不是阴影，几何四案同构、足迹同档，不占阴影档位。
 2. 焦点（机制值，`index.css` 的 `--focus-*`）：1px outline 加 3px 50% 透明光晕，昼夜同读 `primary` 强色档（亮暗档画布可读）；invalid / destructive 在亮档转 `destructive-fg`、暗档转 `destructive`，轮廓与光晕同形。零间隙网格控件（日历日期格）另有内画档 `focus-ring-inset`：outline 与光晕同形内画（offset 取 `--focus-offset` 负值、光晕读 `--focus-glow-inset`），聚焦足迹不超 44×44 控件盒。方案不设全局 `:focus-visible` 兜底——每个可聚焦件由皮肤显式挂 `focus-visible:focus-ring`（destructive 挂 `focus-ring-destructive`），内层件不挂即无环；环是方案层机制，皮肤只挂角色类、不自绘样式。常态或选中已外挂双环的控件（Checkbox / Radio / ColorSwatch / CardSelect 的 `shadow-unchecked` / `shadow-checked`，占 2px 画布间隙 + 2px 外环）挂 `focus-ring-halo`：只画 1px outline、offset 取 `--focus-offset` + 4px，让开状态环足迹再留 2px 空隙，静置环与焦点环两层共存（`focus-ring` 的 box-shadow 会顶掉状态环，见 `ui/schemes.md`「共享角色类」第 6 条）。
 3. 边界系统（发丝是唯一宽度）：全局中性组件默认边框 = `var(--border)`；品牌交互组件统一走 Brand 色板。输入类规范形态「边框 + `base` 阴影」成套，边框不裸用；裸边框只给微小指示器（Checkbox / Radio / Steps marker）、虚线占位、分隔结构线、浮层内嵌面板。
 4. 边框与阴影二选一：带边框的盒子再叠大阴影即 Ghost card，出现即改。
@@ -203,8 +202,8 @@ motion:
 
 ## Shapes
 
-1. 圆角四档加胶囊，永远与阴影档一致：`sm` 8px 行内标签 / `md` 12px 输入与字段族触发件 / `lg` 16px 独立区块卡 / `xl` 24px 大卡与浮层外壳 / `full` 装饰圆（时间线节点、徽标圆点）/ `pill` 胶囊（进度条、开关轨道、单选框——形状语义车道；用户定 2026-12-10：按钮族回归圆角阶梯不成圆，紧凑档较宽松同族降一档，形状语义控件跟随方案圆角不解耦，直角方案下圆形车道答 0）。
-2. 本方案重映射为柔和阶梯（`xs`/`sm`/`md`/`lg`/`xl` = 4/8/12/16/24px，出厂 base 12px；编辑器四档 0/6/12/18 只写 `--radius-md`，出厂落「中」12px，其余档由派生律得出；单一权威律下 `@theme` 的圆角令牌是唯一权威，编辑器出厂快照经 sync 脚本读它，用户定 2026-12-11；`@theme` 显式声明，不再依赖核心默认刻度）；只用这几档，`2xl` / `3xl` / `4xl` 属别的风格语言，本方案不出现。静态的 `rounded-full` 谁也答不成 0，所以胶囊写 `rounded-pill`，由各方案回答。
+1. 圆角四档加胶囊，永远与阴影档一致：`sm` 10px 行内标签 / `md` 12px 输入与字段族触发件 / `lg` 14px 独立区块卡与浮层外壳（浮层自 2026-12-16 抄 shadcn DialogContent / DrawerContent 的 rounded-lg 档，对话卡族从 xl 降到 lg） / `xl` 18px 大卡 / `full` 装饰圆（时间线节点、徽标圆点）/ `pill` 胶囊（进度条、开关轨道、单选框——形状语义车道；用户定 2026-12-10：按钮族回归圆角阶梯不成圆，紧凑档较宽松同族降一档，形状语义控件跟随方案圆角不解耦，直角方案下圆形车道答 0）。
+2. 本方案重映射为柔和阶梯（`xs`/`sm`/`md`/`lg`/`xl` = 6/10/12/14/18px，出厂 base 12px；派生律抄 shadcn——单基准 `--radius-md`、小阶差收束：xs −6 / sm −2 / lg +2 / xl +6，sm→xl 总跨度 8px 与 shadcn 的 `sm=base−4 / md=base−2 / lg=base / xl=base+4` 一致，弹层不再比基准翻倍（用户定 2026-12-16）；编辑器四档 0/6/12/18 只写 `--radius-md`，出厂落「中」12px，其余档由派生律得出；单一权威律下 `@theme` 的圆角令牌是唯一权威，编辑器出厂快照经 sync 脚本读它，用户定 2026-12-11；`@theme` 显式声明，不再依赖核心默认刻度）；只用这几档，`2xl` / `3xl` / `4xl` 属别的风格语言，本方案不出现。静态的 `rounded-full` 谁也答不成 0，所以胶囊写 `rounded-pill`，由各方案回答。
 3. 连体控制组（拼接输入 + 按钮）内角压平为 0，只保留首尾端帽。
 4. 轨道族（滑块 / 进度条 / 开关轨）：半径一律胶囊 `pill`、无额外描边、纯色块，未填充底挂 `bg-border` 对比线（读 `--color-border`，用户定 2026-11-26，见 Elevation 第 8 条）、填充 `primary`；轨道一律连续条，格子形态不进本方案——输入滑块的反馈靠值气泡与按压，不靠格子与速度波。
 
@@ -216,7 +215,7 @@ motion:
 
    1. Input / Select 触发器 / 字段壳：`background` 背景色 + `foreground` 前景色，`md` 圆角 + `base` 阴影，`--height-field` 下限。
    2. Card：`background` 背景色 + `foreground` 前景色，`lg` 圆角，盒内 `p-4`（固定档，体量差异由圆角档承担），流体尺寸。
-   3. 浮层（Dialog / Drawer / Menu / Popover / Tooltip / 命令面板）：浮层背景 `popover`（shadcn 别名槽，与画布同值，靠描边与阴影分离）+ `foreground` 文字色，`xl` 圆角 + `border-frame` 描边 + `elevated` 阴影——浮层一律带框，无框派不出现。
+   3. 浮层（Dialog / Drawer / Menu / Popover / Tooltip / 命令面板）：浮层背景 `popover`（shadcn 别名槽，与画布同值，靠描边与阴影分离）+ `foreground` 文字色，`lg` 圆角 + `border-frame` 描边 + `elevated` 阴影——浮层一律带框，无框派不出现；对话卡族（Dialog / Drawer / Command / FilterCombobox）自 2026-12-16 抄 shadcn 浮层档答 `lg`，Tooltip / Toc 浮签等轻浮层按各自蓝图档位。
    4. bar 形态容器（顶栏 / 侧栏 / 底栏 / hero）：`muted` 背景色 + `muted-fg` 前景色，靠边界线分区，不叠阴影。
    5. 状态块与状态标签：静态背景取 `<status>` 静置背景色，文字取对应 `<status>-fg`；状态色只用于状态，不作装饰、不当大面积背景色。
    6. Toc：长文栏 80rem 分界线归它自己，不占 Layout 三档断点。
@@ -225,7 +224,7 @@ motion:
 ## Do / Don't（方案语言边界）
 
 1. 品牌色稀缺：一屏一个主操作，`primary` 禁止大面积铺面；状态色只用于状态，不当装饰、不当层级。
-2. 阴影档与圆角档成对出现；边框与阴影二选一——「边框 + 大阴影」叠用即 Ghost card，出现即改；静态 Card 加 hover 动效同禁。
+2. 阴影档与圆角档成对出现（浮层对话卡例外：`lg` 圆角配 `elevated` 阴影，自 2026-12-16 抄 shadcn DialogContent rounded-lg——浮起的层级感归阴影承担，圆角跟基准走）；边框与阴影二选一——「边框 + 大阴影」叠用即 Ghost card，出现即改；静态 Card 加 hover 动效同禁。
 3. 焦点环原样保留——它是无障碍的下限。
 4. 亮 / 暗两档镜像同一套语义，暗档靠提亮浮层表面与白亮环表达深度；禁止白色模糊外发光。
 5. 层级禁止表达成透明度调深浅 / 灰字弱化；非当前态的弱化（图例隐藏、降权图标）按背景配对选择 `foreground` / `muted-fg`，或用图形差异表达，不用 opacity——透明度只出现在 Motion §6 的豁免清单里（日历外月见其第六条）。

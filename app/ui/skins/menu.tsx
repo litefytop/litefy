@@ -6,8 +6,6 @@ import { popoverWidthClasses } from "./popover";
 
 const rootClasses = "m-0 p-0 list-none text-foreground";
 
-// 组间分隔线由骨架渲染的 separator 承担（header 之后、每个分组之前各一条），组内条目之间不加线，
-// 保证「同组无线、跨组有线」的层级可读性
 const itemClasses = "m-0";
 
 const headerClasses = "m-0 p-1";
@@ -30,9 +28,6 @@ const itemButtonFaceClasses = /* @__PURE__ */ cn(
     "hover:bg-accent hover:text-accent-fg data-active:bg-accent data-active:text-accent-fg",
 );
 
-// destructive 行保留 accent 悬停背景，文字用独立前景档 destructive-independent（destructive 是浅红的背景色档，
-// 单独当文字对比不达标；独立前景档才是没有配对背景时的文字色）；
-// 单独成串是长度门禁强制的拆分（并入 face 即超 300），经 menuItemButtonClasses 拼接
 const itemButtonDestructiveClasses = /* @__PURE__ */ cn(
   "data-destructive:text-destructive-independent data-destructive:hover:text-destructive-independent",
   "data-destructive:data-active:text-destructive-independent",

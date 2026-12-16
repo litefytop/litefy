@@ -4,15 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 interface DemoFitBoxProps {
   children: ReactNode;
-  /**
-   * fill：填满定高容器并垂直居中（示例墙预览区）。
-   * auto：宽度受限时等比缩放，高度随缩放结果（模板画廊整页画布）。
-   */
   fit?: "fill" | "auto";
-  /**
-   * 档位阶梯（fill 用）：连续缩放比向下取最近档位——同档同倍数，档位由 demo
-   * 自身尺寸决定，与其它卡无关，滚动加载不触发重排。低于全部档位时取最小档兜底。
-   */
   scaleLadder?: number[];
 }
 

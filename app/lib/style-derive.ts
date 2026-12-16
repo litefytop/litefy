@@ -1,6 +1,3 @@
-/* Site-side door to the published engine (`packages/theme-tint`) — one
-   implementation, no local copy. The editor, the root sync, the panel swatch
-   and the CSS export all read the law from here. */
 export {
   apply,
   CHART_ANCHOR,

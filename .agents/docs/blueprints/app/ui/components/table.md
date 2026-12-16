@@ -38,7 +38,7 @@
 - 表体单元格带 `data-label`（取该列字符串 `header`；非字符串表头不发）——消费方自建窄屏形态时的列名数据来源，皮肤自身不换形
 - 根 div 合并 `styles.wrapper`；`styles.table` 给两个 `table`
 - `headExtra`：thead 尾渲染的额外行节点（消费方自带 `<tr>`）；批量行已废除——表格不出第二行
-- `classNames` / `styles` 槽位：`table / col / caption / frame / head / headContent / headRow / headCell / headLabel / headActions / body / row / cell / cellCollapse / empty` 双方通用（`headActions` 只由 DataTable 的表头操作行消费）；数据操作槽 `filterButton / filterPanel / sortGroup / sequenceList / sequenceRow / panelInput / valueSearch / valueList / valueRow / numberList / numberRow / addCondition / conditionRow / panelFooter / toolbar / columnsButton / columnsPanel / columnsRow / columnsRowLabel / dragHandle / date / checkbox / multiCombobox` 由 DataTable 消费，`sortIcon / panelTabs / panelTab / panelBody` 暂留（行选择 / 面板分页未重建）；`date` / `checkbox` / `multiCombobox` 是控制槽（对象，非字符串），皮肤整包注入嵌套件皮肤，消费方可在其上细调；`styles: wrapper / table`；`caption` 作用于卡片上方说明块、`frame` 作用于卡片容器
+- `classNames` / `styles` 槽位：`table / col / caption / frame / head / headContent / headRow / headCell / headLabel / headActions / body / row / cell / cellCollapse / empty` 双方通用（`headActions` 只由 DataTable 的表头操作行消费）；数据操作槽 `filterButton / filterPanel / sortGroup / sortButton / sequenceList / sequenceRow / panelInput / valueSearch / valueList / valueRow / numberList / numberRow / addCondition / conditionRow / panelFooter / toolbar / columnsButton / columnsPanel / columnsRow / columnsRowLabel / dragHandle / date / checkbox / multiCombobox` 由 DataTable 消费（`sortButton` 是枚举列排序面板内的升序 / 降序快捷钮槽，标准 44px 命中区，用户定 2026-12-16），`sortIcon / panelTabs / panelTab / panelBody` 暂留（行选择 / 面板分页未重建）；`date` / `checkbox` / `multiCombobox` 是控制槽（对象，非字符串），皮肤整包注入嵌套件皮肤，消费方可在其上细调；`styles: wrapper / table`；`caption` 作用于卡片上方说明块、`frame` 作用于卡片容器
 - `dragHandle`：列顺序行与枚举序列行共用的拖柄槽（`data-drag-handle` 原生 button），指针拖拽内核 `utils/use-drag`，触屏靠 `touch-action: none` 起拖，不依赖 HTML5 拖放
 - 键盘：Table 自身无可聚焦通路；消费方经 `render` / `header` 渲染的可聚焦元素自然进入 Tab 序
 
@@ -46,7 +46,7 @@
 
 - 渲染管线（Table）：`data → 列渲染`；`data` 不被原地修改；过滤后为空走空态分支（Table 无过滤，数据即空即走）
 - 斑马纹：`zebra?: boolean`（默认 `false`，双方可用）；开启后奇数数据行 `<tr>` 带 `data-zebra="odd"`，按数据索引而非 DOM 位置标记——占位行、空态行不参与，虚拟滚动切片不错位；样式归皮肤
-- 性能约束：虚拟滚动——`virtual?: boolean`（默认 `false`）+ `rowHeight?: number`（默认 45 = 44px 控件档行高 + 1px 行分隔，须与皮肤实际行距一致）；基于 `useVirtualScroll`（utils）只渲染可见区间 + 上下各 8 行 overscan；滚动监听与容器 ref 挂在体容器上，与列宽测量用的同一个 ref 合并（体容器同时是可用宽来源），hook 的定高 style 不使用；`tbody` 两端渲染 `aria-hidden` 占位行（单格 `colSpan`、内联 height，不带行类与边框）；空态走空态分支不切片；约束：行高必须恒定，内容换行会错位（fixed 布局 + 长文本需业务自行控制单行）
+- 性能约束：虚拟滚动——`virtual?: boolean`（默认 `false`）+ `rowHeight?: number`（默认 45 = 44px 控件档行高 + 1px 行分隔，须与皮肤实际行距一致）+ `bodyHeight?: number`（表体滚动视口高度 px，用户定 2026-12-16：虚拟可见行数按它除以行高向上取整、体容器同步写 inline maxHeight，不传走皮肤缺省档）；基于 `useVirtualScroll`（utils）只渲染可见区间 + 上下各 8 行 overscan；滚动监听与容器 ref 挂在体容器上，与列宽测量用的同一个 ref 合并（体容器同时是可用宽来源），hook 的定高 style 不使用；`tbody` 两端渲染 `aria-hidden` 占位行（单格 `colSpan`、内联 height，不带行类与边框）；空态走空态分支不切片；约束：行高必须恒定，内容换行会错位（fixed 布局 + 长文本需业务自行控制单行）
 - 单元格折叠（双方可用）：`column.collapse: true` 的数据列单元格内容包进内部 `CollapseCell`（`<button type="button">`，`classNames.cellCollapse` 槽）——折叠态单行 CSS 省略（纯 CSS 起始，首渲染零抖动）；`title` 原生提示仅在截断态出现（骨架测 `scrollWidth > clientWidth` 判定，只控 title 显隐不写回尺寸，`ResizeObserver` 随容器宽与内容重测）；点击完全展开（`data-expanded`，多行完整展示）且不回收、展开后无提示；展开改变行高，与 `virtual` 定高约束互斥，虚拟表格不应对可展开行开启 `collapse`
 - 行 key：行身份单一由 `rowKey?: (row: T) => string` 提供，行 React key 与选择键同源——React key 取 `rowKey?.(row) ?? i`；`getKey` 不再存在（与 ListBox/Masonry 的项级 `getKey` 分域并存）
 - 空态：可见行集为空时渲染单行 `td colSpan={可见列数}`，内容 `empty ?? (loading ? "Loading..." : "No data")`

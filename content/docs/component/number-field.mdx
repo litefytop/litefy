@@ -68,6 +68,7 @@ The bare internal input, to place inside a plain `div` when building a custom pa
 | `ArrowUp` / `ArrowDown` | Steps the value by `step`, clamped to `min` / `max` — native browser behavior |
 | `Wheel` (focused) | Wheel stepping, handled natively by the browser |
 | `Blur` | Normalizes the edited value (non-numbers cleared, positive integers rounded, clamped to `min` / `max`) |
+| `Delete` / `Backspace` / `Cut` | Clearing the field emits `undefined` through `onValueChange` (controlled value syncs to empty); illegal intermediate states like `1e` still wait for blur normalization |
 
 ## Data Attributes
 

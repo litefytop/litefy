@@ -36,22 +36,6 @@ const labelDisabledClasses = /* @__PURE__ */ cn(
 const textClasses =
   "group-has-[:checked]/label:not-group-has-[:indeterminate]/label:line-through";
 
-/* 密集行档（仅内部消费：data-table-filter 面板值清单、check-list-box 行）：直角 14px、无外环光环，
-   选中仍实心填满——整串组档，不叠覆盖类；不作为公开尺寸档位暴露 */
-const indicatorDenseClasses =
-  "relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-none border-hair bg-background " +
-  "text-foreground motion-frame data-selected:border-0 data-selected:bg-primary data-selected:text-primary-fg " +
-  "has-[:focus-visible]:focus-ring";
-const labelDenseClasses =
-  "group/label flex min-h-7 cursor-pointer select-none items-center gap-x-2 font-field text-foreground";
-
-export const checkboxDensePartClasses = {
-  input: inputClasses,
-  indicator: indicatorDenseClasses,
-  icon: iconClasses,
-  text: textClasses,
-  label: labelDenseClasses,
-};
 
 
 export const checkboxPartClasses = {

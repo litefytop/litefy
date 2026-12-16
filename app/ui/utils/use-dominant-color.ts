@@ -1,10 +1,5 @@
 import { useEffect, useState } from "react";
 
-/* Dominant color of an image, computed client-side: draw to a small canvas,
-   bucket pixels into 4-bit-per-channel bins and average the largest bin.
-   Needs a CORS-readable image (crossOrigin="anonymous"); a tainted canvas or
-   failed load keeps the fallback. Effects never run during SSR, so the hook
-   is server-safe: it just returns the fallback until the image loads. */
 export function useDominantColor(src: string, fallback = "#e0e0e0") {
   const [color, setColor] = useState(fallback);
   useEffect(() => {
@@ -42,7 +37,6 @@ export function useDominantColor(src: string, fallback = "#e0e0e0") {
           const toHex = (v: number) => Math.round(v / best.n).toString(16).padStart(2, "0");
           setColor(`#${toHex(best.r)}${toHex(best.g)}${toHex(best.b)}`);
         } catch {
-          /* tainted canvas — keep the fallback color */
         }
       },
       { once: true },

@@ -1,4 +1,3 @@
-/** 检查结果的几种输出（终端文本、Markdown、JSON），以及规则清单的输出。 */
 import { cmpStrings, JUDGMENT, splitLines, strip } from "./core.mjs";
 import { RULES, RULE_MAP } from "./rules.mjs";
 
@@ -9,11 +8,10 @@ export const MODE_LABELS = {
 const SEV_TEXT = { error: "错误", warning: "警告", info: "提示" };
 const SEV_TAG = { error: "[E]", warning: "[W]", info: "[I]" };
 const SEV_ORDER = { error: 0, warning: 1, info: 2 };
-const MAX_PER_RULE = 8;   // 同一条规则在终端里最多列这么多处，其余只报数量
+const MAX_PER_RULE = 8;
 
 export const isOk = (ctx) => ctx.count("error") === 0;
 
-/** 规则编号 → [前缀, 序号]，用来给规则排序。 */
 function ruleKey(ruleId) {
   const at = ruleId.lastIndexOf("-");
   return [ruleId.slice(0, at), Number(ruleId.slice(at + 1))];
@@ -27,12 +25,10 @@ function compareKeys(a, b) {
   return 0;
 }
 
-/** 按规则编号排序：先比前缀，再比序号。 */
 export function byRuleId(ids) {
   return [...ids].sort((x, y) => compareKeys(ruleKey(x), ruleKey(y)));
 }
 
-/** 发现的输出顺序：级别、规则编号、位置、行号。 */
 export function sortedFindings(ctx) {
   return [...ctx.findings].sort((f, g) => compareKeys(
     [SEV_ORDER[f.severity], ...ruleKey(f.id), f.path, f.line || 0],
@@ -75,7 +71,6 @@ export function textReport(ctx, version) {
     }
     const rule = RULE_MAP[rid];
     out.push(`  ${SEV_TAG[sev]} ${rid}  ${rule.title}` + (items.length > 1 ? `（${items.length} 处）` : ""));
-    // 同一条规则里的发现轻重不同时（比如必需的章节和建议的章节），给每一条标上级别。
     const mixed = new Set(items.map((f) => f.severity)).size > 1;
     let lastFix = null;
     for (const f of items.slice(0, MAX_PER_RULE)) {
@@ -134,7 +129,6 @@ export function jsonReport(ctx, version) {
   };
 }
 
-// ── 规则清单 ──────────────────────────────────────────────────────────────────
 
 function areas() {
   return [...new Set(RULES.map((r) => r.area))];

@@ -28,13 +28,11 @@ import { NavBar } from "@/ui/skins";export const links: LinksFunction = () => [
 export const meta: MetaFunction = () => [
   { title: "Neo-brutalist — Litefy UI" },
 ];
-// Fixed law-card demo colors only — not scheme palette values. Swatches and
-// contrast pairs read the live tokens from ../ui/schemes/neo-brutalist/index.css.
-const GREEN = "#bbf451"; // SectionHead hover on the dark laws band
-const PINK_N = "#f6339a"; // pink-500
-const GREEN_N = "#7ccf00"; // lime-500
-const CYAN_N = "#00b8db"; // cyan-500
-const ORANGE_N = "#ff6900"; // orange-500
+const GREEN = "#bbf451";
+const PINK_N = "#f6339a";
+const GREEN_N = "#7ccf00";
+const CYAN_N = "#00b8db";
+const ORANGE_N = "#ff6900";
 const SECTION = "scroll-mt-16 border-b-4 border-border px-2 py-8 md:px-4 md:py-12";
 const HEADLINE = "typo-h1 uppercase";
 const EYEBROW = "mb-2 block typo-overline";

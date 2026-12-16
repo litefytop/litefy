@@ -1,54 +1,34 @@
-import { CheckboxGroup as CheckboxGroupHeadless } from "../components/checkbox";
-import type { CheckboxOptionConfig } from "../components/checkbox";
-import { mergeSlots, cn } from "../utils/cn";import { checkboxClasses, checkboxPartClasses } from "./checkbox";
-import { listBoxFrameClasses, listBoxViewportClasses } from "./listbox";
+import { CheckListBox as CheckListBoxSkeleton } from "../components/check-list-box";
+import type { CheckListBoxProps } from "../components/check-list-box";
+import { CheckIcon } from "../icons/icon-check";
+import { cn } from "../utils/cn";
+import { checkboxDisabledPartClasses, checkboxPartClasses } from "./checkbox";
+import { listBoxClasses, listBoxItemDisabledClasses, listBoxPanelRowClasses, listBoxViewportClasses, listBoxWidthClasses } from "./listbox";
 
-export interface CheckListBoxProps {
-    options: CheckboxOptionConfig[];
-    value?: string[];
-    defaultValue?: string[];
-    onChange?: (values: string[]) => void;
-    disabled?: boolean;
-    bare?: boolean;
-    "aria-label"?: string;
-    className?: string;
-    classNames?: { viewport?: string };
-}
+export type { CheckListBoxOptionConfig, CheckListBoxOptionGroup, CheckListBoxProps } from "../components/check-list-box";
 
-const rowHoverClasses = "hover:bg-accent hover:text-accent-fg";
-
-export function CheckListBox({ options, value, defaultValue, onChange, disabled, bare = false, className, classNames, ...props }: CheckListBoxProps) {
-    /* 行横向内间距对齐 listBox 行档（用户定 2026-12-10）：px-3；
-       框为直角，不再为圆角补偿间距，行距即内容与框边的呼吸感。 */
-    const rowPadClasses = "px-3";
-    return (
-        <div
-            className={
-                [
-                    listBoxViewportClasses,
-                    bare ? undefined : listBoxFrameClasses,
-                    "max-w-[20rem]",
-                    classNames?.viewport,
-                    className,
-                ].filter(Boolean).join(" ") || undefined
-            }
-        >
-            <CheckboxGroupHeadless
-                {...props}
-                options={options.map((option) => {
-                    const off = disabled || option.disabled;
-                    return {
-                        ...option,
-                        classNames: checkboxClasses(off, { label: off ? rowPadClasses : cn(rowPadClasses, rowHoverClasses) }),
-                    };
-                })}
-                common={{ classNames: mergeSlots(checkboxPartClasses, { label: rowPadClasses }) }}
-                value={value}
-                defaultValue={defaultValue}
-                onChange={onChange}
-                disabled={disabled}
-                classNames={{ root: "flex flex-col" }}
-            />
-        </div>
-    );
+export function CheckListBox({ options, value, defaultValue, onChange, disabled, bare = false, "aria-label": ariaLabel, className, classNames, ...props }: CheckListBoxProps & { bare?: boolean; classNames?: { viewport?: string } }) {
+    const viewportBase = bare ? listBoxViewportClasses : listBoxClasses.viewport;
+    return (<CheckListBoxSkeleton
+      {...props}
+      options={options}
+      value={value}
+      defaultValue={defaultValue}
+      onChange={onChange}
+      disabled={disabled}
+      aria-label={ariaLabel}
+      renderItem={(option) => {
+          const off = disabled || option.disabled;
+          return (<span className="flex min-h-control min-w-0 items-center gap-x-4">
+        <span aria-hidden="true" className={cn("shrink-0", off ? checkboxDisabledPartClasses.indicator : cn(checkboxPartClasses.indicator, "group-data-[selected]/check:bg-primary group-data-[selected]/check:text-primary-fg"))}>
+          <CheckIcon className="size-3 stroke-3 opacity-0 transition-opacity duration-sm ease-frame group-data-[selected]/check:opacity-100"/>
+        </span>
+        <span className={cn("min-w-0 flex-1 truncate", off && "text-disabled-fg")}>{option.label}</span>
+      </span>);
+      }}
+      className={cn(viewportBase, listBoxWidthClasses.sm, "focus-visible:focus-ring outline-none", className, classNames?.viewport)}
+      classNames={{
+          item: ({ disabled: rowDisabled }) => rowDisabled ? listBoxItemDisabledClasses : cn(listBoxPanelRowClasses, "group/check"),
+      }}
+    />);
 }

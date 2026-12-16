@@ -49,7 +49,6 @@ function alpha(s: string | undefined): number {
   return v === null ? 1 : Math.min(1, Math.max(0, v));
 }
 
-// CSS Color 4 通道：% 按满量程换算，none 按 0
 function cssChannel(s: string, percentMax: number): number | null {
   const t = s.trim();
   if (t === "none") return 0;
@@ -189,7 +188,6 @@ function hslToSrgb(h: number, s: number, l: number): [number, number, number] {
   return [clamp01(r + m), clamp01(g + m), clamp01(b + m)];
 }
 
-// CIE Lab 参考白（D50）与 Bradford 色适应 D50→D65、XYZ D65 → 线性 sRGB 矩阵（CSS Color 4）
 const LAB_D50_WHITE = [0.9642956764295677, 1, 0.8251046025104602];
 const BRADFORD_D50_TO_D65 = [
   [0.9554734216, -0.02309845491, 0.06325924319],
@@ -210,7 +208,6 @@ function mul3x3(m: number[][], v: number[]): [number, number, number] {
   ];
 }
 
-// CIE Lab（L 0–1，D50 白点）→ 线性 sRGB，超出色域钳制
 function labToSrgb(L: number, a: number, b: number): [number, number, number] {
   const l100 = L * 100;
   const fy = (l100 + 16) / 116;
@@ -288,6 +285,4 @@ export function toRgbString(c: RGBA): string {
   return c.a < 1 ? `rgb(${n(c.r)} ${n(c.g)} ${n(c.b)} / ${Math.round(c.a * 100)}%)` : `rgb(${n(c.r)} ${n(c.g)} ${n(c.b)})`;
 }
 
-/* sRGB → OKLCH runs the engine's matrix backwards; the engine owns it so the
-   editor (normalising a typed hex) and the derived law never disagree. */
 export { srgbToOklch } from "litefy-theme-tint";

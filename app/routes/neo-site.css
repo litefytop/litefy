@@ -1,7 +1,3 @@
-/* Site layer for the neo-brutalist home and docs routes — same shape as
-   app/global.css, same rules: business utilities are written in the one channel
-   both entries generate, business styles stay inside @layer utilities, and a page
-   loads exactly one scheme. Only the imported scheme stylesheet differs. */
 @import "../styles/shiki.css";
 
 @import "tailwindcss" source(none);

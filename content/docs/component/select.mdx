@@ -51,8 +51,9 @@ Writing `tabIndex={-1}` on the trigger takes it out of the tab order; once progr
 | `disabled` | `boolean` | Natively disables the trigger and forces the panel closed, defaults to `false` |
 | `className` | `string` | Trigger class; defaults to `w-full min-w-0 max-w-[20rem]` (max 20rem) |
 | `style` | `React.CSSProperties` | Inline style on the trigger |
-| `classNames` | `{ panel?; label?; option?; value?; chevron?; empty?; suffix?; hint?; hintKey? }` — all `string` | `panel` styles the panel; `hint` styles the keyboard-hint tooltip shell and `hintKey` the keycaps inside it; the rest are group label, option, value, chevron, the suffix box around the chevron and the empty state |
+| `classNames` | `{ panel?; list?; footer?; label?; option?; value?; chevron?; empty?; suffix?; hint?; hintKey? }` — all `string` | `panel` styles the outer panel; `list` the inner scroll list; `footer` the keyboard-hint row at the bottom, `hint` its hint group and `hintKey` the keycaps; the rest are group label, option, value, chevron, the suffix box around the chevron and the empty state |
 | `styles` | `{ panel? }` — all `React.CSSProperties` | Panel inline style; the panel caps at 20rem and at viewport width minus 1rem |
+| `matchTriggerWidth` | `boolean` | Whether the panel locks to the trigger width, defaults to `true`; set it to `false` to let the panel widen with content (`DropdownSelect` uses this mode) |
 | `...props` | `React.ComponentProps<"button">` | Other native button props pass to the trigger, such as `id`, `aria-describedby`, `aria-required`, `tabIndex` — there is no `required`; your own `aria-haspopup` replaces the default `listbox`. `ref` points at the trigger; `onKeyDown` runs before the component's list keys, and `preventDefault()` takes those keys over |
 
 ### SelectOption
@@ -82,7 +83,7 @@ Writing `tabIndex={-1}` on the trigger takes it out of the tab order; once progr
 
 The focus ring appears only for keyboard focus, never on mouse open; while open the frame border turns primary and the chevron follows.
 
-The keyboard hint pops above the trigger whenever it takes focus (`↑` `↓` Move · `↵` Select · `esc` Close, click focus included) and hides on blur; touch and narrow screens don't show it. The hint takes no space in the panel and doesn't scroll with the option list.
+A keyboard hint row sits at the bottom of the panel (`↑` `↓` Move · `↵` Select · `esc` Close), pinned below the scrolling list and never scrolling with the options; it wraps when the width runs out, and the panel caps its total height by shrinking only the list viewport; touch and narrow screens don't show it.
 
 ## Data Attributes
 

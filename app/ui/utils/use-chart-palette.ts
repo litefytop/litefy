@@ -73,8 +73,6 @@ function readVarColor(name: string, parent?: HTMLElement | null, fallback: Probe
     return parsed ? { raw: normalized, oklch: parsed } : fallback;
 }
 function computePalette(mode: ChartPaletteMode, count: number, parent?: HTMLElement | null): string[] {
-    /* 图表取色的唯一锚是 `--chart`（品牌可以无彩，图表不许；编辑器按档可改）。
-       三档的色值一律来自 chart-codes 的固定色码，不做插值（用户定 2026-12-12）。 */
     const chart = readVarColor(CHART_VAR, parent, ANCHOR_PROBE);
     if (mode === "mono")
         return buildSeries(chart.oklch, readVarColor(BACKGROUND_VAR, parent, PAPER_PROBE).oklch, count);

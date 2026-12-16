@@ -39,12 +39,6 @@ const LABELS = {
   },
 } as const;
 
-/* 编辑入口长在可编辑行的行尾动作位（用户定 2026-12-14）：原先压在四个风格下方的整宽按钮
-   会被读成风格区的通用操作，暗示预设也能编辑；就近挂回「自定义」行、贴 trailing edge 后
-   歧义自消，也符合行内动作的惯例。只有可编辑行带图标，色板随之左移一格，正是“这行不一样”
-   的信号。按模板的 editable 渲染，不硬编码 slug，将来新增可编辑风格时入口逻辑现成。
-   行是 role="option" 的可点项，入口必须挡住 click 与 Enter/Space 的冒泡，
-   否则点编辑会顺手触发一次切换风格的导航；方向键不挡，焦点在入口上时 ↑↓ 仍可移高亮。 */
 const styleEditEntryClasses =
   "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm opacity-60 hover:opacity-100 focus-visible:focus-ring";
 
@@ -76,8 +70,6 @@ function StyleEditEntry({
   );
 }
 
-/* The custom slot's showcase is the theme editor itself, so the custom row is
-   selectable everywhere — on a preset showcase it lands on `/{lang}/showcase/custom`. */
 type Lang = keyof typeof LABELS;
 
 const STYLESHEET_TIMEOUT = 2000;
@@ -117,9 +109,6 @@ function waitForStylesheets(before: Map<HTMLLinkElement, string>) {
   ]);
 }
 
-/* Switch feedback moved in with the panel: a route swap re-links a new scheme
-   stylesheet, so the overlay holds until the sheet is parsed (and at least one
-   medium duration), then lifts. */
 function useStyleSwitchFeedback() {
   const { pathname } = useLocation();
   const navigation = useNavigation();

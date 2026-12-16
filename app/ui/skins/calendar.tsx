@@ -24,12 +24,6 @@ const titleDisabledClasses = /* @__PURE__ */ cn(buttonVariants.disabledText, "te
 const titleRowClasses = "flex flex-1 items-center justify-center gap-x-2";
 
 
-/* The panel body height is pinned to the days grid (weekday row + six 44px
-   week rows). Month/year grids carry data-view, so they stretch to exactly
-   that height — rows share it via flex-1 and cells fill the taller rows via
-   the grid default stretch (day cells only set min-height). All three views
-   therefore render the same panel height: switching views never resizes the
-   popover or triggers a reposition. */
 const gridClasses =
   "grid grid-cols-1 [&[data-view]]:flex [&[data-view]]:h-[calc(6*var(--width-control)+2rem)] [&[data-view]]:flex-col [&[data-view]_[role=row]]:flex-1";
 
@@ -53,11 +47,6 @@ export const calendarDayBaseClasses = dayBaseClasses;
 
 export const calendarInPanelClasses = rootInPanelClasses;
 
-/* A top-layer popover has its own sizing: it must never be squeezed down to the
-   width of a narrow trigger (e.g. a date filter inside a table header cell).
-   The panel is pinned to the seven-cell grid width so day cells stay 44×44 in
-   every view; the popover hugs that width, and only a very narrow viewport
-   caps it (horizontal scrolling is preferred over compressing the grid). */
 export const calendarPopoverWidthClasses =
   "w-max max-w-[calc(100vw_-_1rem)] overflow-x-auto";
 

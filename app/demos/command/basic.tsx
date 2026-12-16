@@ -5,9 +5,6 @@ import {
   FilePlus,
   FolderPlus,
   House,
-  Keyboard,
-  LogOut,
-  Moon,
   Search,
   Settings,
   UserRound,
@@ -15,26 +12,37 @@ import {
 
 const items = [
   {
-    group: "Actions",
+    group: "Create",
     items: [
-      { label: "Create file", value: "new-file", icon: <FilePlus />, shortcut: "⌘N" },
-      { label: "Create folder", value: "new-folder", icon: <FolderPlus />, shortcut: "⇧⌘N" },
+      {
+        label: "Create file",
+        description: "New blank file in the workspace",
+        value: "new-file",
+        icon: <FilePlus />,
+        shortcut: "⌘N",
+      },
+      {
+        label: "Create folder",
+        description: "Organize files into a new folder",
+        value: "new-folder",
+        icon: <FolderPlus />,
+        shortcut: "⇧⌘N",
+      },
     ],
   },
   {
-    group: "Navigation",
+    group: "Navigate",
     items: [
       { label: "Go home", value: "home", icon: <House /> },
-      { label: "Open settings", value: "settings", icon: <Settings />, shortcut: "⌘,", keywords: ["preferences"] },
-      { label: "View profile", value: "profile", icon: <UserRound /> },
-    ],
-  },
-  {
-    group: "Preferences",
-    items: [
-      { label: "Toggle theme", value: "theme", icon: <Moon />, keywords: ["dark", "light"] },
-      { label: "Keyboard shortcuts", value: "shortcuts", icon: <Keyboard />, shortcut: "⌘/" },
-      { label: "Sign out", value: "sign-out", icon: <LogOut />, disabled: true },
+      {
+        label: "Open settings",
+        description: "Theme, language and account",
+        value: "settings",
+        icon: <Settings />,
+        shortcut: "⌘,",
+        keywords: ["preferences"],
+      },
+      { label: "View profile", meta: "2h ago", value: "profile", icon: <UserRound /> },
     ],
   },
 ];

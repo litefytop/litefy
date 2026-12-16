@@ -35,14 +35,14 @@
 - 面板关闭即放弃当前草稿回到 `field` 阶段，已提交规则保留；关闭途径：backdrop 点击、Esc（Dialog cancel）、`focusInput` 之外无其他
 - 已提交规则以普通列表行显示在面板内的条件列表里（不在 bar 内，**无 chip 外观**）：`option` / `optionLabel` 槽着装的纯文本行 + 行尾移除钮（`chipRemove` 槽，close 图标，取 `X`，独立可访问名）——无边框、无背景、无 hover 下划线；条件行**可像候选一样选择**：`↑` / `↓` 移动高亮（`data-highlighted="true"`）、`Enter` 编辑高亮条件、`Del` 删除高亮条件、鼠标 `mousemove` 跟随高亮、点击行编辑（点行内按钮除外）；编辑即回填为草稿继续输入，候选随之替换条件列表；点击输入区任意空白处聚焦输入框
 - 面板高度固定：面板为 flex 列 + 固定高（皮肤 `h-[min(24rem,calc(100dvh_-_3rem))]`），列表区（`list` 槽，**常驻**）`flex-1 min-h-0 overflow-y-auto` 占满 bar / status / footer 之外的剩余空间，条件或候选超出即在列表区内滚动——输入过程中面板高度恒定不跳变，列表为空时 footer 仍钉在面板底部
-- 输入区 / 列表区容器与 cmd 同款**不带背景色**：bar 与列表区透明融进面板（皮肤不铺 recessed 面），输入条单行 `flex-wrap`（input group 容器）：搜索图标前缀（`prefix` 槽，**size-11 触控目标 11 基**，`flex items-center justify-center`，负边距出血盖住 bar 内距）→ 草稿 chip（虚线）→ 输入框 → 确认钮 / 放弃钮（跟随内容换行）——**group 内容只含确认与放弃两钮**（`data-field-trailing` 仅 submit / cancel 发射）；清空钮（`clear` 槽，取 `RotateCcw` 图标，`texts.clearText` 作可访问名，点击清空全部规则回到 `field`）是 group 容器的**后缀段**：**size-11 触控目标 11 基**、负边距出血盖住 bar 内距与右端圆角（`-my-1 -mr-2 rounded-l-none rounded-r-md`），背景与面板同色（`bg-background`）；有已提交规则时显示；结果数不在面板内显示，`resultCount` 仅供状态区 `role="status"` 的 sr-only 播报
+- 输入区 / 列表区容器与 cmd 同款**不带背景色**：bar 与列表区透明融进面板（皮肤不铺 recessed 面），输入条单行 `flex-wrap`（input group 容器）：搜索图标前缀（`prefix` 槽，**size-11 触控目标 11 基**，`flex items-center justify-center`，负左边距出血盖住 bar 内距）→ 草稿 chip（虚线）→ 输入框 → 确认钮 / 放弃钮（跟随内容换行，标准 44px）——**group 内容只含确认与放弃两钮**（`data-field-trailing` 仅 submit / cancel 发射）；清空钮（`clear` 槽，取 `RotateCcw` 图标，`texts.clearText` 作可访问名，点击清空全部规则回到 `field`）是 group 容器的**后缀段**：**size-11 触控目标 11 基**、负右边距出血盖住 bar 内距与右端圆角（`-mr-2`），背景与面板同色（`bg-background`）；有已提交规则时显示；结果数不在面板内显示，`resultCount` 仅供状态区 `role="status"` 的 sr-only 播报
 - trigger 按钮：`aria-expanded` / `aria-haspopup="dialog"`（与 Command 的 trigger 同款，不做 aria-controls）；面板打开时聚焦输入框，`focusInput` ref 方法在面板未开时先开面板再聚焦
 
 ### 行为 / 状态
 
 - props：`fields`、`value` / `defaultValue`（`FilterRule[]`）、`onChange`、`texts`、`separators`、`fetcher` + `onResult` / `onError`（可选，沿用 AbortController 竞态）、`resultCount`（仅供状态区 sr-only 播报）、`renderOption`、`dialogClassNames` / `dialogStyles`（直通 Dialog，`content` 与 `panel` 槽拼接）、`classNames`、`styles`、`ref`
 - 组件内部只持有面板开合、阶段、草稿文本、active 索引、loading、error；查询正本只有 `rules`
-- 入口紧凑由皮肤承担（见 `.agents/docs/blueprints/app/ui/skins/filter-combobox.md`）：trigger 即 compact outline 按钮档，与列选择器同款同高——组件只有紧凑一档（表格专用件，用户定 2026-12-10，loose 字段框档与 `size` prop 已删）；骨架不感知尺寸档、不改任何交互与 aria
+- 入口外观由皮肤承担（见 `.agents/docs/blueprints/app/ui/skins/filter-combobox.md`）：trigger 为标准 44px outline 按钮，与列选择器同款同高——紧凑档已取消，组件没有 `size` prop；骨架不感知尺寸档、不改任何交互与 aria
 - 面板关闭即放弃草稿；`disabled` 不改变面板开合，只是原生禁用 trigger 与全部控件并由 JS 阻断编辑链路（候选不渲染、focusInput 与开面板无效），面板开着时被禁用即冻结在禁用外观
 - 候选列表有条目才渲染；面板由 Dialog 的 showModal / close 控制开合，Dialog 内容保持挂载
 - 提交链路：`toFilterParams` 风格的扁平规则数组 + 新 `AbortController` + `onResult` / `onError`，`AbortError` 不写状态不回调
@@ -57,8 +57,8 @@
 ### 表格筛选入口（约定，用户定 2026-12-01）
 
 - 数据表格已按重构约定删除（用户定 2026-12-10），筛选入口待定：本组件作为独立组件产出 `FilterRule[]`，消费方把它放在表格上方或工具栏，`value` / `onChange` 直传规则状态，经 `applyFilters` 或后端生效
-- 作为高级筛选外挂在表格工具栏（筛选方案实验 A / B / C 即此形态，用户定 2026-12-10 三方案定案：C 的表级条件条也外挂高级筛选）：trigger 即紧凑 outline 按钮，与列选择器同款同高、避免一高一低；原「方案 D」独立形态退场（它只挂高级筛选、不叠加列头普通筛选，不够），但本组件本身仍是三方案的高级筛选实现，不删
-- 独立使用仍合法（trigger 自行悬于表格上方，同为紧凑档）
+- 作为高级筛选外挂在表格工具栏（筛选方案实验 A / B / C 即此形态，用户定 2026-12-10 三方案定案：C 的表级条件条也外挂高级筛选）：trigger 即标准 outline 按钮，与列选择器同款同高、避免一高一低；原「方案 D」独立形态退场（它只挂高级筛选、不叠加列头普通筛选，不够），但本组件本身仍是三方案的高级筛选实现，不删
+- 独立使用仍合法（trigger 自行悬于表格上方，同为标准 44px 档）
 - 重置走面板内 clear（RotateCcw 清空全部规则）；高频字段靠 `fields` 的 `aliases` 缩短输入路径
 - 控件形态配合：cell 变体仅限 list/settings 行；普通表单垂直 label——筛选区不再有独立控件形态
 - 未来扩展口：`FilterRule[]` / `toFilterParams` 值契约在数据层与其他筛选形态可组合，新形态不推翻本约定

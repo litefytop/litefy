@@ -27,10 +27,10 @@ export default function Demo() {
           <span>Selected: {SELECTED}</span>
         </>
       }
-      summary={`Showing ${(pagination.index - 1) * pageSize + 1}–${Math.min(
+      summary={`${(pagination.index - 1) * pageSize + 1} to ${Math.min(
         pagination.index * pageSize,
         TOTAL_ITEMS,
-      )} of ${TOTAL_ITEMS.toLocaleString()} items`}
+      )} of ${TOTAL_ITEMS}`}
     />
   );
 }

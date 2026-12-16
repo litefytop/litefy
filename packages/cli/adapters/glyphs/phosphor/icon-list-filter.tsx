@@ -1,6 +1,3 @@
-/* 字形文件：icon-list-filter（phosphor 面）——由 scripts/gen-icon-glyphs.mjs 依据
-   scripts/icon-map.json 生成，请勿手改；改映射请改表后跑 pnpm icons:gen。
-   phosphor 无对应字形，按契约回退内联 lucide 定义（与 lucide 面同源）。 */
 import type { ComponentProps } from "react";
 
 export function ListFilterIcon({ className, children, ...rest }: ComponentProps<"svg">) {

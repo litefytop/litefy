@@ -5,8 +5,7 @@ import { cn } from "../utils/cn";
 
 export const buttonLayoutClasses = "inline-flex items-center justify-center";
 
-const buttonIconFaceClasses = "control-text motion-frame";
-const buttonInlineFaceClasses = /* @__PURE__ */ cn(buttonIconFaceClasses, "[&_svg]:size-4");
+const buttonInlineFaceClasses = /* @__PURE__ */ cn("control-text motion-frame", "[&_svg]:size-4");
 const buttonTextLayoutClasses = "h-control gap-x-2 text-nowrap";
 
 export const buttonInlineClasses = /* @__PURE__ */ cn(
@@ -23,13 +22,6 @@ export const buttonTextFieldClasses = /* @__PURE__ */ cn(
   "max-w-[20rem]",
 );
 
-/* 密集档（仅面板内部消费：data-table 列头/工具条、filter-combobox 触发钮、dropdown-select 触发行）：
-   h-7 小尺寸帧，不作为公开尺寸档位暴露 */
-const buttonDenseFrameClasses = /* @__PURE__ */ cn(
-  buttonLayoutClasses,
-  "rounded-sm max-w-[20rem] h-7 gap-x-2 text-nowrap px-2 [&_svg]:size-3.5",
-  buttonIconFaceClasses,
-);
 
 export const buttonTextFaceClasses =
   "cursor-pointer text-foreground px-2 " +
@@ -97,25 +89,6 @@ function pickVariant(props: Record<string, unknown>): ButtonVariant {
     : "primary";
 }
 
-function denseFace(variant: ButtonVariant): string {
-  if (variant === "text")
-    return /* @__PURE__ */ cn(buttonDenseFrameClasses, buttonTextFaceClasses);
-  if (variant === "destructiveText")
-    return /* @__PURE__ */ cn(buttonDenseFrameClasses, buttonDangerTextFaceClasses);
-  if (variant === "disabledText")
-    return /* @__PURE__ */ cn(buttonDenseFrameClasses, buttonDisabledTextFaceClasses);
-  return /* @__PURE__ */ cn(buttonVariants[variant], buttonDenseFrameClasses);
-}
-
-export const buttonDenseVariants: Record<ButtonVariant, string> = {
-  primary: denseFace("primary"),
-  outline: denseFace("outline"),
-  text: denseFace("text"),
-  destructiveText: denseFace("destructiveText"),
-  destructive: denseFace("destructive"),
-  disabled: denseFace("disabled"),
-  disabledText: denseFace("disabledText"),
-};
 
 export function Button({ className, icon, status, children, ...props }: ButtonProps) {
   return (

@@ -18,8 +18,6 @@ import { SearchIcon } from "../ui/icons/icon-search";
 import { TriangleAlertIcon } from "../ui/icons/icon-triangle-alert";
 import { XIcon } from "../ui/icons/icon-x";
 
-/* 站点字形面：ui 字形以 <Name>Icon 导出，此处转成站点沿用的短名再导出，
-   站点业务只认这份名字表，不直接引用 ui 字形名。逐文件导入，不走任何桶。 */
 export {
   ArrowLeftIcon as ArrowLeft,
   ArrowRightIcon as ArrowRight,

@@ -12,7 +12,6 @@ const BLUE_600 = parseOklch("oklch(54.6% 0.245 262.881)")!;
 const PAPER = parseOklch("oklch(98.5% 0 0)")!;
 const NIGHT = parseOklch("oklch(21.5% 0.04 243)")!;
 
-/* 四套方案的真实锚与底：档序在每套底上都要可辨（亮底 ≥1.5:1，暗底 2:1–8:1）。 */
 const SCHEMES = [
   {
     name: "flat-minimal 日",
@@ -119,7 +118,6 @@ describe("chart-codes", () => {
         const ratio = contrastRatio(parseOklch(value)!, scheme.background);
         const floor = scheme.background.l >= 0.5 ? 1.5 : 2;
         expect(ratio).toBeGreaterThanOrEqual(floor - 1e-6);
-        /* 首档就是锚，只核下限；其余档暗底还要压住上限，别亮成高光。 */
         if (index > 0 && scheme.background.l < 0.5) {
           expect(ratio).toBeLessThanOrEqual(8 + 1e-6);
         }

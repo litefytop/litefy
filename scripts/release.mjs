@@ -3,12 +3,6 @@ import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-/* Release orchestration for the CLI package (distribution/cli.md). Component
-   updates do NOT flow through here — they ship by editing app/ui, adding a
-   section to changelog/ui.md and pushing (the site build mirrors them into
-   public/r/). This script is for CLI-body changes only: bump the npm version,
-   optionally open a section in changelog/cli.md, regenerate the registry. npm
-   publish and git pushes stay manual. */
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");

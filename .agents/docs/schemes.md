@@ -19,7 +19,7 @@
 3. 圆角是方案签名、运行期不可调（用户定 2026-12-04 回归「签名圆角锁死」）：不设 `data-radius` 切换入口，无对应运行期存储键；圆角只在各案 `@theme` 阶梯里定值。
 4. `--radius-field-inner` 各案答 `max(0px, calc(var(--radius-md) - var(--border-width-frame)))`，随方案圆角自动归零。
 5. `--radius-check` 各案答 `min(var(--radius-xs), var(--spacing))`（上限 4px）：16px 方框类小控件（Checkbox 指示器）读它——运行期放大圆角时 `--radius-xs` 会顶到半高，方框被画成圆形、与 Radio 混读（用户定 2026-12-10）；圆形车道只归 `--radius-pill`。
-6. 紧凑降档与控件族禁胶囊（用户定 2026-12-10）：控件族（按钮、分页、分段簇、chips）圆角读圆角阶梯、不固定胶囊——胶囊答满 9999px 时 sm / md / lg 各档控件全成胶囊、阶梯失去区分度。紧凑档较宽松同族降一档：按钮 regular `rounded-md` / compact `rounded-sm`，文字钮族（Toggle 按下钮、pagination 页码钮）`rounded-sm`，容器壳随成员档（ToggleGroup capsule 条、capsules 胶囊簇壳 `rounded-md`），小尺寸 chips `rounded-sm`。`rounded-pill` 只归形状语义车道（radio、switch 轨道与拇指、进度 / 滑块轨道、装饰圆点）；形状语义控件跟随方案圆角、不参考 shadcn 的字面量解耦——radio / checkbox 在直角方案下直角，辨识靠选中态与形态语义（用户定 2026-12-10）。
+6. 控件族禁胶囊（用户定 2026-12-10；紧凑档已取消，全库单一 44px 档）：控件族（按钮、分页、分段簇、chips）圆角读圆角阶梯、不固定胶囊——胶囊答满 9999px 时 sm / md / lg 各档控件全成胶囊、阶梯失去区分度。按钮 `rounded-md`，文字钮族（Toggle 按下钮、pagination 页码钮）`rounded-sm`，容器壳随成员档（ToggleGroup capsule 条、capsules 胶囊簇壳 `rounded-md`），小尺寸 chips `rounded-sm`。`rounded-pill` 只归形状语义车道（radio、switch 轨道与拇指、进度 / 滑块轨道、装饰圆点）；形状语义控件跟随方案圆角、不参考 shadcn 的字面量解耦——radio / checkbox 在直角方案下直角，辨识靠选中态与形态语义（用户定 2026-12-10）。
 
 ## 皮肤行为契约
 
@@ -50,7 +50,7 @@
 
 ## 浮层与面板
 
-1. 浮层面板是小卡片档：圆角取 `rounded-md`，内边距自带圆角补偿 `p-[calc(var(--radius-md)/2)]`（补偿取圆角档一半，角弧整体收进内边距内；无圆角方案自然归零、行贴边）。补偿值不设跨文件共享变量，各组件面板串内联自带——每个组件的面板只并一个变量，禁两变量合并；Popover 容器本体维持零内边距契约（外壳不取），command 面板是对话框卡、保留 Dialog 原生 `rounded-xl` 与 `p-4`，日历 `p-3` 自有律不变。
+1. 浮层面板是小卡片档：圆角取 `rounded-md`，内边距自带圆角补偿 `p-[calc(var(--radius-md)/2)]`（补偿取圆角档一半，角弧整体收进内边距内；无圆角方案自然归零、行贴边）。补偿值不设跨文件共享变量，各组件面板串内联自带——每个组件的面板只并一个变量，禁两变量合并；Popover 容器本体维持零内边距契约（外壳不取），command 面板是对话框卡、保留 Dialog 原生 `rounded-lg` 与 `p-4`，日历 `p-3` 自有律不变。
 2. 浮层内嵌列表律：圆角只归浮层面板，内嵌列表视口不设自身圆角、不继承面板圆角、不带背景色（透明融进面板），行 hover 由面板内边距兜住不被角部裁剪。
 3. 浮层宽度车道（下拉两车道 / Dialog 28rem / Drawer 24rem / 上限 `min(20rem, calc(100vw_-_1rem))`）正本在 delivery `references/skin-rules.md` 第 16 条。
 
@@ -73,7 +73,7 @@
 3. 入口接线：7 条样式入口（`app/global.css` 与 6 个 route CSS）先 `@import` 基底，再 `@import` 对应方案 `index.css`。分发（registry / CLI）里方案项含共享基底文件。
 4. `bg-*` 家族本体固定两行：`background-color: var(--color-<角色>)` + `background-image: var(--fill-<角色>, none)`；`bg-disabled` 的 image 通道固定 `none`；`bg-primary` / `bg-primary-hover` 额外读 `--bg-primary-*` 位移档。primary 三令牌的方案分工（用户定 2026-12-05）：`--primary` 强色变体走 solid 方案（控件激活面 + 品牌文字 / marker / 描边；阅读面激活 toc / tree / listbox 是品牌文字 + marker、不铺包裹底），`--primary-fg` 为强色块配对前景；分工细则见 `.agents/docs/blueprints/app/ui/schemes/base.md` 职责 4。四案各答 primary 三件 + `--fill-*`，不重写本体。渐变方向随形态定、不随方案定（用户定 2026-12-12）：落在面积上的填充走对角——`--fill-primary` 30deg 三段对称（青→粉→青，循环不跳档），其余族 135deg 向右下；落在细长条上的填充走长轴，并收敛成一枚专属槽 `--fill-column` / `--fill-column-hover`（竖向 180deg，滚动条拇指、TOC 当前节 thumb、Tree 激活 marker 三处共读，停靠点与品牌渐变同源、三点对称使 16px 短件与整条长件读出同一条流动）。`bg-column` 本体两行同族：`background-color: var(--color-column)`（= `--primary`）+ `background-image: var(--fill-column, none)`；未答该槽的方案自动退回实色 primary，滚动条回退链 `--fill-column → --border`。横向件留在 `--fill-primary`（30deg 沿横轴，FloatingToc 激活条即此）。方向是值里的一个角度、不占令牌槽，因此「统一成一个角度」既省不下令牌，也会破坏上述两处几何；要统一的是这条规则，不是那个数字。
 5. `@utility` 只声明结构、几何、动效与机制值，不写 `background-color` / `color` 配色；配色一律由皮肤 class 串显式给出（机制值例外：`--paper-surface` / `--paper-ink` 属物理常量非色板槽，随 `paper` 系入本类，见 `ui/schemes/paper.md`）。单组件角色不占全局 utility（`tree-item` / `field-label-float` / `drawer-static-motion` 已回写各自皮肤）；跨组件角色（`kbd` / `chip` / `card` / `card-button` / `capsules` / `texture-dots` / `texture-grid` / `paper-*` / `pure-icon` / `field-invalid` / `focus-ring` / `focus-ring-halo` / `motion-frame` / `typo-*` / `bg-*` / `shadow-*` 系 / `control-label` / `control-text` / `case-label` / `font-label` / `lift` / `crush` / `press-frame` / `thumb-hit` / `line-cap` / `line-join`）保留，`chip` 正本见 `.agents/docs/blueprints/app/ui/schemes/chip.md`、`card` / `card-button` 正本见 `.agents/docs/blueprints/app/ui/schemes/card.md`、`texture-*` 正本见 `ui/schemes/texture.md`、`paper` 系正本见 `ui/schemes/paper.md`、`capsules` 正本见 `.agents/docs/blueprints/app/ui/schemes/capsules.md`（用户定 2026-12-11：card、Group 皮肤组件与 Paper 三件去组件化，卡框 / 可点态 / 胶囊壳 / 纸型档位升为共享类，配色仍由消费方组合；用户定 2026-12-12：chip 随 chip-group 皮肤去常量导出，升为共享类）。
-6. `index.css` 六块定序：① `:root` / `.dark` 令牌与机制值；② 色梯块（历史兼容）；③ `@custom-variant`（各案随基底共享，仅补丁差异时重答）；④ `@theme` 个案重答；⑤ 方案专属 `@utility` 覆盖（neo 硬阴影、neon 滚动条渐变等）；⑥ `@layer base` 补丁。几何令牌全端恒定，无媒体 ramp，`--height-control` / `--height-field` 2.75rem（44×44，AAA）、`--height-compact` 1.75rem（28px，紧凑档由组件 `size="compact"` 就地重答进两枚高度令牌，不写字面值、不新增档位通道）；间距走 `--spacing` 数字乘道，不自造命名刻度。每案 `:root` 必须在令牌末尾闭合，`.dark` 与色梯块均为顶层选择器——否则浏览器把它们当根块后代，`<html class="dark">` 匹配不到（2026-12-06 修复 neon 的此结构缺陷）。
+6. `index.css` 六块定序：① `:root` / `.dark` 令牌与机制值；② 色梯块（历史兼容）；③ `@custom-variant`（各案随基底共享，仅补丁差异时重答）；④ `@theme` 个案重答；⑤ 方案专属 `@utility` 覆盖（neo 硬阴影、neon 滚动条渐变等）；⑥ `@layer base` 补丁。几何令牌全端恒定，无媒体 ramp，`--height-control` / `--height-field` 2.75rem（44×44，AAA），已取消紧凑档（无 `--height-compact`，面板内组件各按自身标准 44px 档作答）；间距走 `--spacing` 数字乘道，不自造命名刻度。每案 `:root` 必须在令牌末尾闭合，`.dark` 与色梯块均为顶层选择器——否则浏览器把它们当根块后代，`<html class="dark">` 匹配不到（2026-12-06 修复 neon 的此结构缺陷）。
 
 ## 逐案签名
 

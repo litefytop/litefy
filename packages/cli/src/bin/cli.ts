@@ -80,10 +80,6 @@ program
   .description("Uninstall: remove all local litefy files and litefy.json (dangerous)")
   .action(async () => await uninstall());
 
-// Commander does not catch rejections from async action handlers itself —
-// without this, thrown errors (e.g. registry unreachable) print a raw stack.
-// The CJS entry (tsconfig module CommonJS) cannot use top-level await, so the
-// promise chain is the only way to surface a clean single-line error.
 // eslint-disable-next-line unicorn/prefer-top-level-await
 program.parseAsync().catch((error) => {
   logger.error(error instanceof Error ? error.message : String(error));

@@ -27,7 +27,6 @@ export interface ComboboxProps extends Omit<React.ComponentProps<"input">, "valu
     debounceMs?: number;
     leading?: React.ReactNode;
     trailing?: React.ReactNode;
-    /** 浮动标签：空值时的唯一文案（不提供 placeholder，与字段控件同律）。 */
     label?: React.ReactNode;
     className?: string;
     classNames?: {
@@ -160,7 +159,6 @@ export function Combobox({ options, fetcher, value: controlledValue, defaultValu
     </Picker>);
 }
 
-/* Picker 家族（用户定 2026-12-15：picker 没有独立文档页，与它唯一的消费者 combobox 合并为一个文件） */
 export interface PickerRootProps extends Omit<React.ComponentProps<"div">, "className"> {
     className?: string;
     anchorName?: string;
@@ -179,7 +177,6 @@ export function PickerInput({ "aria-expanded": ariaExpanded = false, "aria-contr
 export interface PickerContentProps extends Omit<React.ComponentProps<"div">, "className"> {
     className?: string;
     anchorName?: string;
-    /** 下拉列表需要跟随锚点宽度；日历等自有尺寸的面板应传 false，避免被窄字段压缩。 */
     matchWidth?: boolean;
 }
 export function PickerContent({ className, anchorName, matchWidth = true, ref, ...props }: PickerContentProps) {
@@ -210,7 +207,6 @@ export interface PickerProps extends Omit<PickerInputProps, "value" | "defaultVa
     onOpenChange?: (open: boolean) => void;
     leading?: React.ReactNode;
     trailing?: React.ReactNode;
-    /** 浮动标签：由 Field 外壳绘制，空值未聚焦时停在值线上承担空态文案（不提供 placeholder）。 */
     label?: React.ReactNode;
     children?: React.ReactNode;
     panelRef?: React.Ref<HTMLDivElement>;

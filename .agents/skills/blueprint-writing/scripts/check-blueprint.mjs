@@ -1,20 +1,4 @@
 #!/usr/bin/env node
-/** check-blueprint：校验源代码文件的蓝图已存在。blueprint-writing 技能的开工门禁。
-
-    node check-blueprint.mjs <源文件路径...> [--root <项目根>]
-
-    蓝图路径按固定规则拼凑：.agents/docs/blueprints/<源文件相对目录>/<源文件名去扩展名>.md，
-    即蓝图路径镜像源文件路径，只换根目录与后缀（app/ui/x/button.tsx → .agents/docs/blueprints/app/ui/x/button.md；
-    项目根文件 → .agents/docs/blueprints/<文件名>.md）。
-    所有项目统一、零参数规则，与创建侧 new-blueprint.mjs 同源，互为闭环。
-    只做存在性校验，不做任何语义判断；支持一次传多个源文件，
-    任一蓝图缺失即退出码 1，并列出全部缺失项（不逐个停）。
-    豁免域（源文件存在但免蓝图，逐条 skip）：app/demos/、app/generated/、
-    app/ui/components/icon-*.tsx——demo 与生成件不写蓝图（用户定 2026-12-13）。
-    转正进项目 scripts/ 后可在 CI 或 prebuild 的门禁链里调用。
-
-    零第三方依赖，需要 Node.js 18+。
- */
 import fs from "node:fs";
 import path from "node:path";
 
@@ -33,7 +17,6 @@ const fail = (msg) => {
 
 if (!files.length) fail("用法：node check-blueprint.mjs <源文件路径...> [--root <项目根>]");
 
-// 豁免域（用户定 2026-12-13）：demo、生成代码与自动生成的图标件免蓝图
 const EXEMPT = [
   (p) => p.startsWith("app/demos/"),
   (p) => p.startsWith("app/generated/"),

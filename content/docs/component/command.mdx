@@ -1,6 +1,6 @@
 ---
 title: Command
-description: Dialog-style command palette — a trigger button (or an app shortcut) opens a dialog with a search input above a keyboard-navigable filtered list.
+description: Dialog-style command palette — a trigger button (or an app shortcut) opens a dialog with a search input above a keyboard-navigable filtered list; the panel height is fixed and never follows the result count.
 ---
 
 ## Installation
@@ -25,22 +25,22 @@ The finished palette: the trigger opens a `<dialog>` with a search field above a
 
 | Prop | Type | Description |
 | :--- | :--- | :--- |
-| `items` | `(CommandItemConfig \| CommandGroupConfig)[]` | Commands or grouped commands |
+| `items` | `(CommandItemConfig \| CommandGroupConfig)[]` | Commands or grouped commands; grouping is item-level opt-in — groups and flat items mix freely, omit `group` and the list is simply flat |
 | `trigger` | `React.ReactNode` | Trigger content, rendered as a `type="button"` that opens the dialog: it carries `aria-haspopup="dialog"` (override by writing the native attribute) and `aria-expanded`, and every other native button prop you pass lands on it; omitted means you control `open` yourself |
 | `disabled` | `boolean` | Disables the trigger button only — items inside are unchanged; uses `bg-disabled`, `text-disabled-fg` and `cursor-not-allowed` |
-| `open` | `boolean` | Controlled dialog state; pair with `onOpenChange` for app-level hotkeys (such as `⌘K`) — the panel never binds global keys |
+| `open` | `boolean` | Controlled dialog state; pair with `onOpenChange` for app-level hotkeys (such as `⌘K`) — the panel never binds global keys; the keyword resets on every open |
 | `defaultOpen` | `boolean` | Initial state (uncontrolled), defaults to `false` |
 | `onOpenChange` | `(open: boolean) => void` | Dialog state callback |
 | `onSelect` | `(item: CommandItemConfig) => void` | Fires when a command is selected, then the dialog closes |
 | `filter` | `(item, keyword) => boolean` | Custom filter over the lowercased keyword; omitted matches the lowercased `value`, string `label` and `keywords` by substring. Whenever the keyword is non-empty, disabled items leave the list regardless of the filter's answer |
-| `onKeywordChange` | `(keyword: string) => void` | Fires on every keyword change, including the reset on open. For external sources (server or static index), send the keyword out, fetch results, pass prefiltered `items` with `filter={() => true}` so nothing filters twice |
-| `renderItem` | `(item, { highlighted, disabled }) => React.ReactNode` | Custom row; omitted renders icon + label + shortcut. A custom row replaces the whole default structure, so the icon / label / shortcut slots exist only with the built-in row |
+| `onKeywordChange` | `(keyword: string) => void` | Fires on every typed change — the on-open reset does **not** go through the callback (it only clears the skeleton's internal keyword); external-source hosts reset their own keyword when `open` flips true (render-phase open-flip pattern), then send the keyword out, fetch results, and pass prefiltered `items` with `filter={() => true}` so nothing filters twice |
+| `renderItem` | `(item, { highlighted, disabled }) => React.ReactNode` | Custom row; omitted renders icon + a label/description pair + trailing meta and shortcut. A custom row replaces the whole default structure, so the row slots exist only with the built-in row |
 | `placeholder` | `string` | Search placeholder and the dialog's accessible name |
-| `empty` | `React.ReactNode` | Empty-state node; passing `null` renders no list at all when there are no rows (compact initial state: just the input row and the hint footer), defaults to `"No results"` |
+| `empty` | `React.ReactNode` | Empty-state copy; defaults to `"No results"`. Passing `null` only suppresses the copy when there are no rows — the viewport always renders and the panel height stays fixed by the viewport (the compact initial state is gone) |
 | `hints` | `{ navigate?; open?; close?: React.ReactNode } \| null` | Footer hint copy beside the `↑` `↓` / `↵` / `esc` keys; `null` hides the footer, defaults to English key hints; the footer is hidden on touch or narrow screens |
 | `trailing` | `React.ReactNode` | Trailing content in the input row (such as a loading spinner), passed to the inner `Input`'s trailing slot |
 | `className` | `string` | Custom class on the `<dialog>` shell; does not set the command content width |
-| `classNames` | `trigger` / `content` / `input` / `field` / `searchIcon` / `list` / `root` / `footer` / `hint` / `hintKey` / `rows` / `item` / `label` / `itemIcon` / `itemLabel` / `shortcut` / `empty` | `content` sets the command area, matching the Dialog content width (`min(28rem, calc(100% - 2rem))`); `input` is the search shell, `field` the inner Input slot, `list` the scroll viewport |
+| `classNames` | `trigger` / `content` / `input` / `field` / `searchIcon` / `list` / `root` / `footer` / `hint` / `hintKey` / `rows` / `item` / `label` / `itemIcon` / `itemBody` / `itemLabel` / `itemDescription` / `itemMeta` / `shortcut` / `empty` | `content` sets the command area, matching the Dialog content width (`min(28rem, calc(100% - 2rem))`); `input` is the search shell, `field` the inner Input slot, `list` the fixed-height scroll viewport |
 | `styles` | `content` / `item` / `label` | Inline styles for content, items and group headers; `styles.content` drives the content width |
 | `dialogClassNames` | `Dialog`'s `classNames` | Classes for the outer dialog parts; its `content` merges with `classNames.content` |
 | `dialogStyles` | `Dialog`'s `styles` | Inline styles for the outer dialog parts; `content` is taken over by `styles.content`, so style the content area there |
@@ -52,7 +52,9 @@ One command; grouped items use the same shape.
 
 | Prop | Type | Description |
 | :--- | :--- | :--- |
-| `label` | `React.ReactNode` | Row label |
+| `label` | `React.ReactNode` | Row label (first line) |
+| `description` | `React.ReactNode` | Row description (second line, the HeroUI suggested two-line row); omitted falls back to a single line |
+| `meta` | `React.ReactNode` | Trailing secondary info (such as a timestamp), rendered before the shortcut cap |
 | `value` | `string` | Stable key and default filter text |
 | `icon` | `React.ReactNode` | Leading icon |
 | `shortcut` | `React.ReactNode` | Shortcut hint rendered on the right as native `<kbd>` caps; hidden on touch or narrow screens |
@@ -83,7 +85,7 @@ Context provider and container: holds the keyword, flattens groups into rows, fi
 | `items` | `(CommandItemConfig \| CommandGroupConfig)[]` | Commands or grouped commands |
 | `open` | `boolean` | It does not show or hide anything — on `true` it clears the keyword and focuses the input, which is its only role in the finished panel |
 | `filter` | `(item, keyword) => boolean` | Custom filter over the lowercased keyword; omitted matches `value`, string `label` and `keywords` by substring |
-| `onKeywordChange` | `(keyword: string) => void` | Fires on every keyword change, including resets |
+| `onKeywordChange` | `(keyword: string) => void` | Fires on every typed change (the on-open reset does not go through the callback); external-source hosts reset their own keyword when `open` flips true |
 | `onSelect` | `(item: CommandItemConfig) => void` | Fires when a row is selected; closes nothing itself |
 | `className` | `string` | Container custom class |
 | `...props` | `React.ComponentProps<"div">` | All native div props (except `className` and `onSelect`) |
@@ -106,12 +108,12 @@ The trailing `trailing` slot holds state-dependent extras (the finished panel pu
 
 #### CommandList
 
-Built on `List`: one `<li>` per row and one header per group; `className` lands on the scroll viewport, so give it a fixed-height box when composing yourself.
+Built on `List`: one `<li>` per row and one header per group; `className` lands on the fixed-height scroll viewport — the viewport always renders, long lists scroll inside and short ones leave whitespace, so the panel height never follows the result count.
 
 | Prop | Type | Description |
 | :--- | :--- | :--- |
-| `empty` | `React.ReactNode` | Empty-state node; `null` renders no list at all when there are no rows, defaults to `"No results"` |
-| `renderItem` | `(item, { highlighted, disabled }) => React.ReactNode` | Custom row; omitted renders icon + label + shortcut |
+| `empty` | `React.ReactNode` | Empty-state copy, defaults to `"No results"`; passing `null` only suppresses the copy when there are no rows, the viewport stays |
+| `renderItem` | `(item, { highlighted, disabled }) => React.ReactNode` | Custom row; omitted renders icon + a label/description pair + trailing meta and shortcut |
 | `className` | `string` | Custom class on the list scroll viewport |
 | `classNames` | `item` / `label` | Row and group header |
 | `styles` | `item` / `label` | Inline styles for the same two parts |

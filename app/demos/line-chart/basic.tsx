@@ -32,5 +32,12 @@ const series: LineChartSeriesConfig[] = [
 ];
 
 export default function Demo() {
-  return <LineChart data={data} series={series} height={260} />;
+  return (
+    <LineChart
+      className="card bg-card p-4 text-card-fg"
+      data={data}
+      series={series}
+      height={260}
+    />
+  );
 }

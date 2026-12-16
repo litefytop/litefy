@@ -1,10 +1,4 @@
 #!/usr/bin/env node
-// UI 桶副作用门禁：扫描 app/ui/**/*.{ts,tsx}
-// 规则 1：库内与站点对 `@/ui`、`@/ui/utils` 的运行时导入/再导出 → 报错（类型导入放行）
-// 规则 2：模块顶层可调用表达式（const/let 初始化、裸调用语句）未前置 `/* @__PURE__ */` → 报错
-// 规则 3：被摇树拉进来的绑定若顶层读了导入值的属性（`X.prop` 作为顶层对象字面量属性值），
-//         整块不可摇 → 报错，要求改成函数体内部读取
-// 规则 1 与 3 静态可判；规则 2 覆盖 new / Object.assign / 工厂调用 / React.memo 等写法。
 
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -44,7 +38,6 @@ function checkFile(file) {
   const rel = relative(join(ROOT, ".."), file).split("\\").join("/");
 
   for (const stmt of sf.statements) {
-    // 规则 1：运行时桶导入 / 再导出
     if (ts.isImportDeclaration(stmt) && stmt.importClause) {
       const spec = stmt.moduleSpecifier.text;
       if (BARRELS.has(spec) && !stmt.importClause.isTypeOnly) {
@@ -58,7 +51,6 @@ function checkFile(file) {
       }
     }
 
-    // 规则 2：顶层可调用表达式未加纯标注
     if (ts.isVariableStatement(stmt)) {
       for (const decl of stmt.declarationList.declarations) {
         const init = decl.initializer;
@@ -66,7 +58,6 @@ function checkFile(file) {
         if (isCallLike(init) && !hasPureBefore(sf, init)) {
           errors.push(`${rel}:${lineOf(sf, decl)} 顶层调用未加 /* @__PURE__ */（${init.getText(sf).slice(0, 40)}）`);
         }
-        // 规则 3：顶层对象字面量（含 Object.assign 的实参对象）属性值读导入绑定属性
         const literal = ts.isObjectLiteralExpression(init)
           ? init
           : isCallLike(init)

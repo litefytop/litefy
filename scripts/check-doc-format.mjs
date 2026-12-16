@@ -1,21 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
-// 硬约束 1：组件文档用法节首个 demo 前只允许一行概括（恰好一个非空段落）。
-// 长度限制按语言：中文 ≤ 100 字符，英文 ≤ 200 字符（同等内容英文约为中文两倍）。
-// 规则正本：.agents/skills/docs-writing/references/doc-format.md 第 2 条。
-// 中文正本 (*.zh.mdx) 全查；英文 (*.mdx) 只查白名单内（已登记双语同步）的篇目。
-// utils 文档暂不门禁：其用法节多为多段说明，属存量欠账，随各自改版收敛。
-//
-// 硬约束 2：demo 根容器按 .agents/skills/ui-docs/references/demo-format.md 容器节组织——
-// 根元素为普通 DOM 元素时 className 必须带居中令牌（items-center / justify-center / mx-auto），
-// 铺满舞台的根（h-full + w-full）与直接返回组件的 demo 豁免。
-//
-// 硬约束 3：utils 文档统一模板（规则正本：.agents/skills/docs-writing/references/doc-format.md 第 4 条）——
-// a) 禁止 <ComponentPreview>，工具函数没有 live demo，配对用法演示归组件文档；
-// b) 用法节必须存在，且恰好包含 1 个可复制代码块；
-// c) 全文任意两个代码块之间必须有文字，否则合并为一个；
-// d) 安装节首行必须是 <Installation name="与文件名一致" />，不允许裸 npx 代码块。
 
 const LIMITS = { zh: 100, en: 200 };
 const docsDir = join(process.cwd(), "content", "docs");
@@ -64,7 +49,6 @@ for (const f of readdirSync(join(docsDir, "component"))) {
   }
 }
 
-// demo 根容器居中检查
 for (const dir of readdirSync(demosDir)) {
   for (const f of readdirSync(join(demosDir, dir))) {
     if (!f.endsWith(".tsx")) continue;
@@ -86,8 +70,6 @@ for (const dir of readdirSync(demosDir)) {
   }
 }
 
-// utils 文档统一模板：安装 → 用法（一行概括 + 恰好 1 个可复制代码块）→ API 参考；
-// 全文任意两个代码块之间必须有文字，否则合并为一个。
 for (const f of readdirSync(join(docsDir, "utils"))) {
   if (!f.endsWith(".mdx")) continue;
   const file = join(docsDir, "utils", f);
@@ -107,8 +89,6 @@ for (const f of readdirSync(join(docsDir, "utils"))) {
   if (first !== expected) {
     failures.push(`${file}：安装节首行必须是 ${expected}（实际为 ${first ?? "缺失"}）`);
   }
-  // 用法节：默认恰好 1 个代码块；多用法格式（chart-kit 一类函数集合）也合法——
-  // 每个代码块各自处于一个独立的 ### 小节，且小节标题与围栏之间有一行说明文字
   const usageStart = lines.findIndex((l) => l.trim() === usageHeading);
   if (usageStart === -1) {
     failures.push(`${file}：缺少用法节（${usageHeading}）`);
@@ -148,7 +128,6 @@ for (const f of readdirSync(join(docsDir, "utils"))) {
       }
     }
   }
-  // 全文任意两个代码块之间必须有文字（标题、表格、段落都算），否则合并为一个
   let state = "outside";
   let closeAt = -1;
   for (let i = 0; i < lines.length; i++) {

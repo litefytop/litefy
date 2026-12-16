@@ -11,17 +11,13 @@ description: 带排序、列顺序与列显隐的数据表格——列头筛选�
 
 <ComponentPreview name="data-table-basic" />
 
-### 自组装筛选条
-
-<ComponentPreview name="data-table-filter-bar" />
-
 ## API 参考
 
 ### 高阶组件
 
 #### DataTable
 
-数据表格。继承 [Table](/zh/docs/component/table) 的全部 props（`caption` / `empty` / `loading` / `headExtra` / `rowKey` / `zebra` / `virtual` / `rowHeight` / `classNames` / `styles`），另加：
+数据表格。继承 [Table](/zh/docs/component/table) 的全部 props（`caption` / `empty` / `loading` / `headExtra` / `rowKey` / `zebra` / `virtual` / `rowHeight` / `bodyHeight` / `classNames` / `styles`），另加：
 
 | 属性 | 类型 | 描述 |
 | --- | --- | --- |
@@ -39,7 +35,7 @@ description: 带排序、列顺序与列显隐的数据表格——列头筛选�
 | `defaultVisibleColumns` | `string[]` | 非受控初始可见列，默认全部 |
 | `onVisibleColumnsChange` | `(keys: string[]) => void` | 可见列变化回调 |
 | `toolbar` | `boolean` | 是否渲染工具栏列显隐钮，默认 `true` |
-| `toolbarExtra` | `React.ReactNode` | 工具栏右侧外挂内容（如 FilterCombobox、自组装筛选条） |
+| `toolbarExtra` | `React.ReactNode` | 工具栏右侧外挂内容（如 FilterCombobox） |
 | `texts` | `Partial<TableTexts>` | 文案覆盖 |
 
 `FilterRule` 与 `FilterOperator` 的契约见 `utils/filter-query`：`{ id, field, operator, value }`，`field` 取 `column.key`；面板写 `is`（值数组）、数字 `gt` / `lt`（单值，可同列两条）或日期 `between` / `before` / `after`。

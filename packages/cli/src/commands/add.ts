@@ -70,7 +70,6 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
     logger.error("Nothing to add. Pass component names to install.");
     return;
   }
-  // `style` 不是指令：方案只在 init 交互选定，add 不提供任何安装/切换入口。
   if (selectNames[0] === "style") {
     logger.error('"style" is not a command. The style scheme is picked during "litefy init".');
     return;
@@ -82,24 +81,17 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
 
   if (!(await fs.pathExists(configPath))) {
     logger.info("litefy.json not found, running init automatically...");
-    // Init is stepwise interactive (icon library → scheme): these are project-wide
-    // one-time picks, so they must be answered even when add carries -y.
     await init({});
   }
 
   const config = (await fs.readJson(configPath)) as LitefyConfig;
-  // Old configs predate the skins lane: default it next to components (posix form —
-  // the paths land in litefy.json and are read back cross-platform).
   config.skins =
     config.skins ??
     {
       path: path.posix.join(path.posix.dirname(config.components.path), "skins"),
       installed: [],
     };
-  // Old configs predate the icon-library field: default to the lucide adapter.
   const iconLibrary = config.iconLibrary ?? "lucide";
-  // Old configs predate the templates lane: default it next to components
-  // (posix form — the paths land in litefy.json and are read back cross-platform).
   config.templates =
     config.templates ??
     {
@@ -141,9 +133,6 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
       logger.error(`Not found in registry: ${raw}`);
       continue;
     }
-    // Direct `icons` installs resolve through the project-wide pick stored in
-    // litefy.json (set during init). lucide is not a special case — it has its own
-    // 35-file set, so the remap runs for every library including the default.
     if (name === "icons") {
       const adapterKey = `icons/${iconLibrary || "lucide"}`;
       if (!registry[adapterKey]) {
@@ -163,15 +152,10 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
     processed.add(name);
 
     const entry = registry[name];
-    // Asset entries (the AI skill, the changelog) are managed by init / update
-    // themselves — they never land in the ui lanes or barrels.
     if (entry.type === "asset") {
       logger.error(`"${name}" is managed by Litefy (init / update) and cannot be added.`);
       continue;
     }
-    // Icon entries land in ui/icons/ and are overwritable without --overwrite:
-    // litefy.json pins this project to one library, so re-syncing that library's
-    // files is expected (ui/icons contract). Everything else keeps skip-if-exists.
     const entryOptions =
       name === "icons" || name.startsWith("icons/")
         ? { ...options, overwrite: true }
@@ -183,8 +167,6 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
     const installedList = installedListFor(entry);
     if (!installedList.includes(name)) installedList.push(name);
 
-    // The look ships with the skeleton: drop the skin next to the component's
-    // skins dir and record its base for the skins barrel.
     if (entry.skin) {
       const skinEntry: RegistryEntry = { type: "skin", url: entry.skin };
       const skinResult = await addSingle(`${name} skin`, skinEntry, config.skins.path, cwd, options);
@@ -197,11 +179,6 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
 
     for (const dep of entry.dependence ?? []) {
       if (processed.has(dep)) continue;
-      // Icon glyphs: `icons` resolves to the bucket of the library pinned in
-      // litefy.json at init (ui/icons contract), a per-glyph dep (icon-check …)
-      // to that library's prebuilt glyph file. Both land in ui/icons, so
-      // skeleton imports stay untouched; a library lacking a glyph ships its own
-      // inlined fallback under the same file name.
       const depName = resolveIconDependency(dep, iconLibrary, registry);
       if (!registry[depName]) {
         if (depName !== dep) {
@@ -239,7 +216,6 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
 
   await installNpmDependencies(registry, processed, cwd, options);
 
-  // 方案已在配置中（init 选定）→ 每次 add 自动整包同步样式
   if (config.scheme) {
     try {
       await styleInstall(config.scheme, options);
@@ -256,7 +232,6 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
   logger.success("Process finished.");
 }
 
-/** npm 依赖：按本次安装的 registry 条目收集 dependencies（外部包），去重后入 package.json。 */
 
 async function installNpmDependencies(
   registry: Registry,

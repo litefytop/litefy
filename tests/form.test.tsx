@@ -8,8 +8,6 @@ import { Form, FormField, type FormRef, type FormValues } from "../app/ui/compon
 import { Input } from "../app/ui/components/input";
 import { RadioGroup } from "../app/ui/components/radio";
 
-/* 表单命令式接口（setValues / reset / 提交取值）的行为守卫：容器不维护元素注册表，
-   全靠 form.elements 按 name 找控件、靠原生事件把值送进 React，这里逐条钉住。 */
 vi.hoisted(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   window.matchMedia ??= ((query: string) => ({

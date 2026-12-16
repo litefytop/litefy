@@ -1,9 +1,3 @@
-/* icons 桶（tabler 面）——由 scripts/gen-icon-glyphs.mjs 依据 scripts/icon-map.json 生成，
-   请勿手改；改映射请改表后跑 pnpm icons:gen。
-
-   落盘为 ui/icons/index.tsx（litefy init --icon-library tabler）。字形数据全在同目录的
-   icon-*.tsx 成品文件里，本文件只做契约面：工厂 / 类型 / 字形再导出 + IconName、
-   icons、sourceNames 两张名字表。三库导出面逐项一致，且零本地依赖。 */
 import * as React from "react";
 
 export type IconNode = [tag: string, attrs: Record<string, string | number>];

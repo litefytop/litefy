@@ -3,13 +3,6 @@ import { i18n, siteDefaultLanguage } from "./i18n";
 
 export const LANGUAGES: string[] = [...i18n.languages];
 
-/* Swatch literals: a swatch never paints a runtime variable — the panel lives
-   inside the lane's own page, so `var(--primary)` would resolve to the lane the
-   panel happens to sit on and all four swatches would come out identical.
-   Values are the lane's light-mode `:root` originals, copied verbatim.
-   自定义槽不抄字面量：出厂身份直接读引擎出厂快照（单一权威律，源头是
-   minimal index.css，用户定 2026-12-11）；预设三套仍逐案抄录自己的字面。
-   identity 只答四色——形状签名（圆角）曾在预留槽里，从未被消费，已撤。 */
 export interface StyleIdentity {
   primary: string;
   accent: string;
@@ -23,8 +16,6 @@ export interface StyleTemplate {
   desc: { zh: string; en: string };
   tags: { zh: [string, string]; en: [string, string] };
   pathPrefix: string;
-  /* Only the default slot (`pathPrefix: ""`) is editable in the theme editor;
-     the three preset lanes are one-piece faces. */
   editable: boolean;
   identity: StyleIdentity;
 }
@@ -115,8 +106,6 @@ export function findStyleTemplateByPath(pathname: string): StyleTemplate {
   return hit ?? STYLE_TEMPLATES[0];
 }
 
-/* CSS lives under the scheme's own directory name; the default slot keeps
-   reading `schemes/minimal` (its factory face). */
 export function schemeDir(template: StyleTemplate): string {
   return template.editable ? "minimal" : template.slug;
 }
@@ -139,8 +128,6 @@ export function toSchemeHref(pathname: string, href: string): string {
   return `${prefix}${href}`;
 }
 
-/* The theme editor is the custom slot's showcase itself (`/:lang/showcase/custom`)
-   — entrances always point at the prefix-less path, never at the lane they sit on. */
 export function editorHref(lang: string): string {
   return `/${lang}/showcase/custom`;
 }

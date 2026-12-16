@@ -133,7 +133,6 @@ spacing:
 heights:
   control: 2.75rem
   field: 2.75rem
-  compact: 1.75rem
 borders:
   control: 1px
   hair: 1px
@@ -190,7 +189,7 @@ motion:
 3. `main` 是 container 不是 block；方案不给页面级裸元素挂全局样式，留白由 markup 自己写数字、按断点给档。
 4. Layout 断点三档：40rem / 48rem / 64rem；长文栏自己的 80rem 分界线归 Toc，不占三档。容器查询断点按用途归族：紧凑布局族 28rem。新用途先归族，不发明新值。
 5. 尺寸与布局：优先 max-width 自适应，内容列 `margin-inline: auto`；宽度与高度走 `--spacing` 数字乘道、随案缩放，`--container-*` 只任 `@container` 断点不作宽度 utility，不设跨案恒定盒、不写 rem 定值（唯一 em 例外是正文行宽），同一元素只挂一枚宽度 utility；定档件取 16n 单位、浮层宽度对视口负责，六条车道与选道顺序见 delivery `references/skin-rules.md` 第 16 条；浮层自带默认尺寸且不随内容跳动；自由尺寸走内联覆盖。
-6. 命中区：`--height-field`（输入类带框壳）与 `--height-control`（其余一切可交互盒）同值 2.75rem（44px），语义分开为的是两类密度能各自调整；紧凑档 `--height-compact` 1.75rem（28px），由组件 `size="compact"` 就地重答进两枚高度令牌、不新增档位通道。三条车道、外扩互压 12px 判据、连体组内层让位、输入壳热区细则见 ui-rules 技能 `operable.md` 8–12、23–25 条；禁止为组件开 `data-size` 尺寸阶梯。
+6. 命中区：`--height-field`（输入类带框壳）与 `--height-control`（其余一切可交互盒）同值 2.75rem（44px），语义分开为的是两类密度能各自调整；取消紧凑档，面板内各组件按自身标准 44px 档作答、不再压令牌。三条车道、外扩互压 12px 判据、连体组内层让位、输入壳热区细则见 ui-rules 技能 `operable.md` 8–12、23–25 条；禁止为组件开 `data-size` 尺寸阶梯。
 
 ## Elevation & Depth
 

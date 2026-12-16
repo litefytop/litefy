@@ -1,27 +1,16 @@
 "use client";
 import * as React from "react";
 import { XIcon } from "../icons/icon-x";
+import { ChevronDownIcon } from "../icons/icon-chevron-down";
 import { ButtonRoot } from "./button";
-import { ListBox, useListBoxNavigation } from "./listbox";
-import { useRemotePagination } from "../utils/use-remote-pagination";
+import { ListBox } from "./listbox";
+import { Popover, type PopoverAlignX } from "./popover";
+import { useMultiCombobox, type MultiComboboxFetcher } from "../utils/use-multi-combobox";
+import { type FloatingPlacement } from "../utils/floating-position";
+import { cn } from "../utils/cn";
 
-/* 内嵌式多值组合框（用户定 2026-12-10）：输入检索候选、选中落到下方「已选」列表。
-   不做内联 chip——姓名一类的值很长，横向滚动删尾不便、换行会撑高面板；也不管浮层与确认，
-   宿主（DataTable 的筛选面板）用 Popover 包住它，并自行给 Reset / Apply。
-   版式（用户定 2026-12-10 体验反馈）：输入常驻最上不随选择移动，候选紧接其后便于阅读，已选沉底；
-   两者各自滚动、各自语义——候选是 listbox option（选中即加入），已选行是删除钮，不进同一个 listbox。
-   候选列表复用 ListBox（role=listbox + 高亮 + 滚到底加载），输入框用 role=combobox 关联。 */
 
-export interface MultiComboboxFetcherParams {
-    keyword: string;
-    page: number;
-    size: number;
-}
-
-export type MultiComboboxFetcher = (params: MultiComboboxFetcherParams) => Promise<{
-    list: string[];
-    total: number;
-}>;
+export type { MultiComboboxFetcher, MultiComboboxFetcherParams } from "../utils/use-multi-combobox";
 
 export interface MultiComboboxTexts {
     selectedLabel: string;
@@ -30,18 +19,11 @@ export interface MultiComboboxTexts {
     searchText: string;
     emptyText: string;
     loadingText: string;
+    triggerPlaceholder: string;
 }
 
 export interface MultiComboboxClassNames {
     root?: string;
-    selectedSection?: string;
-    selectedHeader?: string;
-    selectedTitle?: string;
-    clearButton?: string;
-    selectedList?: string;
-    selectedRow?: string;
-    selectedText?: string;
-    removeButton?: string;
     searchSection?: string;
     input?: string;
     list?: string;
@@ -50,6 +32,24 @@ export interface MultiComboboxClassNames {
     footer?: string;
     hint?: string;
     hintKey?: string;
+    selectedSection?: string;
+    selectedHeader?: string;
+    selectedTitle?: string;
+    clearButton?: string;
+    selectedList?: string;
+    selectedRow?: string;
+    selectedText?: string;
+    removeButton?: string;
+    trigger?: string;
+    summary?: string;
+    chevron?: string;
+    popover?: string;
+}
+
+export interface MultiComboboxStyles {
+    root?: React.CSSProperties;
+    selectedList?: React.CSSProperties;
+    list?: React.CSSProperties;
 }
 
 export interface MultiComboboxProps {
@@ -60,17 +60,19 @@ export interface MultiComboboxProps {
     fetcher?: MultiComboboxFetcher;
     pageSize?: number;
     debounceMs?: number;
+    open?: boolean;
+    defaultOpen?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    alignX?: PopoverAlignX;
+    placement?: FloatingPlacement;
+    renderTrigger?: (values: string[]) => React.ReactNode;
     placeholder?: string;
     empty?: React.ReactNode;
     disabled?: boolean;
     texts?: Partial<MultiComboboxTexts>;
     className?: string;
     classNames?: MultiComboboxClassNames;
-    styles?: {
-        root?: React.CSSProperties;
-        selectedList?: React.CSSProperties;
-        list?: React.CSSProperties;
-    };
+    styles?: MultiComboboxStyles;
 }
 
 const EMPTY_VALUES: string[] = [];
@@ -82,10 +84,169 @@ const DEFAULT_TEXTS: MultiComboboxTexts = {
     searchText: "Search values",
     emptyText: "No matches",
     loadingText: "Loading...",
+    triggerPlaceholder: "Select values",
 };
 
-const noopFetcher = (): Promise<{ list: string[]; total: number }> =>
-    Promise.resolve({ list: [], total: 0 });
+
+export function MultiComboboxSummary({ classNames, values, selectedLabel = "Selected", placeholder = "Select values" }: {
+    classNames?: MultiComboboxClassNames;
+    values: string[];
+    selectedLabel?: string;
+    placeholder?: string;
+}) {
+    return (<span data-empty={values.length === 0 || undefined} className={classNames?.summary}>
+      {values.length > 0 ? `${selectedLabel} (${values.length})` : placeholder}
+    </span>);
+}
+
+export function MultiComboboxChevron({ classNames }: {
+    classNames?: MultiComboboxClassNames;
+}) {
+    return <ChevronDownIcon aria-hidden className={classNames?.chevron} />;
+}
+
+
+export function MultiComboboxRoot({ classNames, style, children }: {
+    classNames?: MultiComboboxClassNames;
+    style?: React.CSSProperties;
+    children: React.ReactNode;
+}) {
+    return (<div className={classNames?.root} style={style}>
+      {children}
+    </div>);
+}
+
+export interface MultiComboboxSearchProps {
+    classNames?: MultiComboboxClassNames;
+    keyword: string;
+    onKeywordChange: (keyword: string) => void;
+    onKeyDown: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+    onFocus?: () => void;
+    listId: string;
+    highlightIndex: number | null;
+    placeholder?: string;
+    ariaLabel?: string;
+    disabled?: boolean;
+    inputRef?: React.Ref<HTMLInputElement>;
+}
+
+export function MultiComboboxSearch({ classNames, keyword, onKeywordChange, onKeyDown, onFocus, listId, highlightIndex, placeholder, ariaLabel, disabled = false, inputRef }: MultiComboboxSearchProps) {
+    return (<div className={classNames?.searchSection}>
+      <input
+        type="text"
+        role="combobox"
+        aria-expanded="true"
+        aria-controls={listId}
+        aria-activedescendant={highlightIndex === null ? undefined : `${listId}-${highlightIndex}`}
+        aria-label={ariaLabel}
+        placeholder={placeholder}
+        value={keyword}
+        disabled={disabled}
+        ref={inputRef}
+        onChange={(event) => onKeywordChange(event.target.value)}
+        onKeyDown={onKeyDown}
+        onFocus={onFocus}
+        className={classNames?.input}
+      />
+    </div>);
+}
+
+export interface MultiComboboxListProps {
+    classNames?: MultiComboboxClassNames;
+    style?: React.CSSProperties;
+    id: string;
+    items: string[];
+    highlightIndex: number | null;
+    onHighlightChange: React.Dispatch<React.SetStateAction<number | null>>;
+    onSelect: (item: string) => void;
+    onScrollBottom?: () => void;
+    empty?: React.ReactNode;
+}
+
+export function MultiComboboxList({ classNames, style, id, items, highlightIndex, onHighlightChange, onSelect, onScrollBottom, empty }: MultiComboboxListProps) {
+    return (<ListBox
+      id={id}
+      items={items}
+      getKey={(item) => item}
+      renderItem={(item) => item}
+      highlightIndex={highlightIndex}
+      onHighlightChange={onHighlightChange}
+      onSelect={onSelect}
+      onScrollBottom={onScrollBottom}
+      empty={empty}
+      style={style}
+      classNames={{ viewport: classNames?.list, item: classNames?.option, empty: classNames?.empty }}
+    />);
+}
+
+export function MultiComboboxHints({ classNames }: {
+    classNames?: MultiComboboxClassNames;
+}) {
+    return (<div data-hint-footer="" aria-hidden className={classNames?.footer}>
+      <span data-hint="" className={classNames?.hint}>
+        <kbd data-hint-key="" className={classNames?.hintKey}>↑</kbd>
+        <kbd data-hint-key="" className={classNames?.hintKey}>↓</kbd>
+        <span>Move</span>
+      </span>
+      <span data-hint="" className={classNames?.hint}>
+        <kbd data-hint-key="" className={classNames?.hintKey}>↵</kbd>
+        <span>Select</span>
+      </span>
+      <span data-hint="" className={classNames?.hint}>
+        <kbd data-hint-key="" className={classNames?.hintKey}>⌫</kbd>
+        <span>Delete</span>
+      </span>
+    </div>);
+}
+
+export function MultiComboboxChip({ classNames, value, removeLabel = "Remove", onRemove }: {
+    classNames?: MultiComboboxClassNames;
+    value: string;
+    removeLabel?: string;
+    onRemove: (value: string) => void;
+}) {
+    return (<li className={classNames?.selectedRow}>
+      <span className={classNames?.selectedText}>{value}</span>
+      <ButtonRoot
+        type="button"
+        data-variant="text"
+        data-pure-icon
+        aria-label={`${removeLabel} ${value}`}
+        className={classNames?.removeButton}
+        onClick={() => onRemove(value)}
+      >
+        <XIcon aria-hidden />
+      </ButtonRoot>
+    </li>);
+}
+
+export function MultiComboboxSelected({ classNames, style, values, selectedLabel = "Selected", clearText = "Clear", removeLabel = "Remove", onClear, onRemove }: {
+    classNames?: MultiComboboxClassNames;
+    style?: React.CSSProperties;
+    values: string[];
+    selectedLabel?: string;
+    clearText?: string;
+    removeLabel?: string;
+    onClear: () => void;
+    onRemove: (value: string) => void;
+}) {
+    if (values.length === 0)
+        return null;
+    return (<div className={classNames?.selectedSection}>
+      <div className={classNames?.selectedHeader}>
+        <span className={classNames?.selectedTitle}>
+          {selectedLabel} ({values.length})
+        </span>
+        <ButtonRoot type="button" data-variant="text" className={classNames?.clearButton} onClick={onClear}>
+          {clearText}
+        </ButtonRoot>
+      </div>
+      <ul className={classNames?.selectedList} style={style}>
+        {values.map((item) => (<MultiComboboxChip key={item} classNames={classNames} value={item} removeLabel={removeLabel} onRemove={onRemove} />))}
+      </ul>
+    </div>);
+}
+
 
 export function MultiCombobox({
     value: controlledValue,
@@ -93,8 +254,14 @@ export function MultiCombobox({
     onValueChange,
     options,
     fetcher,
-    pageSize = 20,
-    debounceMs = 300,
+    pageSize,
+    debounceMs,
+    open: controlledOpen,
+    defaultOpen = false,
+    onOpenChange,
+    alignX = "start",
+    placement,
+    renderTrigger,
     placeholder,
     empty,
     disabled = false,
@@ -104,150 +271,94 @@ export function MultiCombobox({
     styles,
 }: MultiComboboxProps) {
     const labels = { ...DEFAULT_TEXTS, ...texts };
-    const listId = React.useId();
     const [innerValue, setInnerValue] = React.useState<string[]>(defaultValue);
     const values = controlledValue ?? innerValue;
-    const [keyword, setKeyword] = React.useState("");
-    const [highlight, setHighlight] = React.useState<number | null>(null);
-    const remote = useRemotePagination({ fetcher: fetcher ?? noopFetcher, debounceMs, pageSize });
-    const { search } = remote;
+    const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen);
+    const open = disabled ? false : (controlledOpen ?? uncontrolledOpen);
 
-    /* 远程候选按需取首页：DataTable 会为每个文字列预先渲染一个面板，挂载即拉全量首页太浪费 */
-    const loadFirstPage = () => {
-        if (fetcher && keyword === "" && remote.data.length === 0)
-            search("");
-    };
-
-    const commit = React.useCallback((next: string[]) => {
+    const handleValueChange = (next: string[]) => {
         if (controlledValue === undefined)
             setInnerValue(next);
         onValueChange?.(next);
-    }, [controlledValue, onValueChange]);
-
-    const add = React.useCallback((raw: string) => {
-        const text = raw.trim();
-        if (text === "")
-            return;
-        if (!values.includes(text))
-            commit([...values, text]);
-        setKeyword("");
-        setHighlight(null);
-        if (fetcher)
-            search("");
-    }, [values, commit, fetcher, search]);
-
-    const remove = React.useCallback((text: string) => {
-        commit(values.filter((item) => item !== text));
-        setHighlight(null);
-    }, [values, commit]);
-
-    const candidates = React.useMemo(() => {
-        const source = fetcher
-            ? remote.data
-            : (options ?? []).filter((item) => keyword.trim() === "" || item.toLowerCase().includes(keyword.trim().toLowerCase()));
-        return source
-            .filter((item) => !values.includes(item))
-            .slice(0, fetcher ? source.length : pageSize);
-    }, [fetcher, remote.data, options, keyword, values, pageSize]);
-
-    /* 键盘与 ListBox 同一内核（用户定 2026-12-12）：↑↓ 环绕、Enter 选高亮项都由 useListBoxNavigation 自答，
-       这里只补输入框特有的两件事——空输入 Backspace 删末尾已选、无高亮时 Enter 落自由值。 */
-    const navigation = useListBoxNavigation<string>({
-        items: candidates,
-        highlightIndex: highlight,
-        onHighlightChange: setHighlight,
-        onSelect: (item) => add(item),
-    });
-
-    const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-        if (event.key === "Backspace" && keyword === "" && values.length > 0) {
-            event.preventDefault();
-            remove(values.at(-1) ?? "");
-            return;
-        }
-        if (event.key === "Enter" && highlight === null) {
-            event.preventDefault();
-            if (keyword.trim() !== "")
-                add(keyword);
-            return;
-        }
-        navigation.handleKeyDown(event);
     };
 
-    return (<div className={className ? `${classNames?.root ?? ""} ${className}` : classNames?.root} style={styles?.root}>
-      <div className={classNames?.searchSection}>
-        <input
-          type="text"
-          role="combobox"
-          aria-expanded="true"
-          aria-controls={listId}
-          aria-activedescendant={highlight === null ? undefined : `${listId}-${highlight}`}
-          aria-label={labels.searchText}
+    const handleOpenChange = React.useCallback((next: boolean) => {
+        if (disabled && next)
+            return;
+        if (controlledOpen === undefined)
+            setUncontrolledOpen(next);
+        onOpenChange?.(next);
+    }, [disabled, controlledOpen, onOpenChange]);
+
+    const multi = useMultiCombobox({
+        value: values,
+        onValueChange: handleValueChange,
+        options,
+        fetcher,
+        pageSize,
+        debounceMs,
+    });
+
+    const inputRef = React.useRef<HTMLInputElement>(null);
+    React.useEffect(() => {
+        if (open)
+            inputRef.current?.focus();
+    }, [open]);
+
+    const trigger = renderTrigger
+        ? renderTrigger(values)
+        : (<>
+            <MultiComboboxSummary classNames={classNames} values={values} selectedLabel={labels.selectedLabel} placeholder={labels.triggerPlaceholder} />
+            <MultiComboboxChevron classNames={classNames} />
+          </>);
+
+    return (<Popover
+      trigger={trigger}
+      open={open}
+      onOpenChange={handleOpenChange}
+      alignX={alignX}
+      placement={placement}
+      disabled={disabled}
+      aria-haspopup="dialog"
+      data-empty={values.length === 0 || undefined}
+      classNames={{ trigger: cn(classNames?.trigger, className), content: classNames?.popover }}
+    >
+      <MultiComboboxRoot classNames={classNames} style={styles?.root}>
+        <MultiComboboxSearch
+          classNames={classNames}
+          keyword={multi.keyword}
+          onKeywordChange={multi.setKeyword}
+          onKeyDown={multi.handleKeyDown}
+          onFocus={multi.loadFirstPage}
+          listId={multi.listId}
+          highlightIndex={multi.highlightIndex}
           placeholder={placeholder ?? labels.searchText}
-          value={keyword}
+          ariaLabel={labels.searchText}
           disabled={disabled}
-          onChange={(event) => {
-                setKeyword(event.target.value);
-                setHighlight(null);
-                if (fetcher)
-                    search(event.target.value);
-            }}
-          onKeyDown={handleKeyDown}
-          onFocus={loadFirstPage}
-          className={classNames?.input}
+          inputRef={inputRef}
         />
-      </div>
-      <ListBox
-        id={listId}
-        items={candidates}
-        getKey={(item) => item}
-        renderItem={(item) => item}
-        highlightIndex={highlight}
-        onHighlightChange={setHighlight}
-        onSelect={(item) => add(item)}
-        onScrollBottom={fetcher && remote.hasMore && !remote.loading ? remote.loadMore : undefined}
-        empty={empty ?? (remote.loading ? labels.loadingText : labels.emptyText)}
-        style={styles?.list}
-        classNames={{ viewport: classNames?.list, item: classNames?.option, empty: classNames?.empty }}
-      />
-      <div data-hint-footer="" aria-hidden className={classNames?.footer}>
-        <span data-hint="" className={classNames?.hint}>
-          <kbd data-hint-key="" className={classNames?.hintKey}>↑</kbd>
-          <kbd data-hint-key="" className={classNames?.hintKey}>↓</kbd>
-          <span>Move</span>
-        </span>
-        <span data-hint="" className={classNames?.hint}>
-          <kbd data-hint-key="" className={classNames?.hintKey}>↵</kbd>
-          <span>Select</span>
-        </span>
-        <span data-hint="" className={classNames?.hint}>
-          <kbd data-hint-key="" className={classNames?.hintKey}>⌫</kbd>
-          <span>Delete</span>
-        </span>
-      </div>
-      {values.length > 0 && (<div className={classNames?.selectedSection}>
-          <div className={classNames?.selectedHeader}>
-            <span className={classNames?.selectedTitle}>
-              {labels.selectedLabel} ({values.length})
-            </span>
-            <ButtonRoot type="button" data-variant="text" className={classNames?.clearButton} onClick={() => commit([])}>
-              {labels.clearText}
-            </ButtonRoot>
-          </div>
-          <ul className={classNames?.selectedList} style={styles?.selectedList}>
-            {values.map((item) => (<li key={item} className={classNames?.selectedRow}>
-                <span className={classNames?.selectedText}>{item}</span>
-                <ButtonRoot
-                  type="button"
-                  data-variant="text"
-                  aria-label={`${labels.removeLabel} ${item}`}
-                  className={classNames?.removeButton}
-                  onClick={() => remove(item)}
-                >
-                  <XIcon aria-hidden />
-                </ButtonRoot>
-              </li>))}
-          </ul>
-        </div>)}
-    </div>);
+        <MultiComboboxList
+          classNames={classNames}
+          style={styles?.list}
+          id={multi.listId}
+          items={multi.candidates}
+          highlightIndex={multi.highlightIndex}
+          onHighlightChange={multi.setHighlightIndex}
+          onSelect={multi.add}
+          onScrollBottom={fetcher && multi.hasMore && !multi.loading ? multi.loadMore : undefined}
+          empty={empty ?? (multi.loading ? labels.loadingText : labels.emptyText)}
+        />
+        <MultiComboboxHints classNames={classNames} />
+        <MultiComboboxSelected
+          classNames={classNames}
+          style={styles?.selectedList}
+          values={values}
+          selectedLabel={labels.selectedLabel}
+          clearText={labels.clearText}
+          removeLabel={labels.removeLabel}
+          onClear={multi.clear}
+          onRemove={multi.remove}
+        />
+      </MultiComboboxRoot>
+    </Popover>);
 }

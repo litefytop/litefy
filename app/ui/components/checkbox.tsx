@@ -122,8 +122,6 @@ export interface UseCheckboxGroupSelectionOptions {
     onChange?: (values: string[]) => void;
     name?: string;
 }
-/* 组内已勾选值从 DOM 读，而不是从闭包里的旧数组推：Form.setValues 会在同一帧里
-   连点多个勾选框，闭包里的数组不会跟着更新，推出来的结果会丢值。 */
 const checkedValuesOf = (root: HTMLElement | null): string[] =>
     root
         ? Array.from(root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]:checked')).map((el) => el.value)
@@ -135,8 +133,6 @@ export function useCheckboxGroupSelection({ value, defaultValue = EMPTY_VALUES, 
     const selectedSet = React.useMemo(() => new Set(value$), [value$]);
     const rootRef = React.useRef<HTMLDivElement>(null);
     const initialRef = React.useRef(defaultValue);
-    /* 原生 reset 只改 DOM、不派发 change，React 收不到；非受控组监听所在表单的
-       reset 事件，把内部状态拉回初始值，否则界面与状态会各说各话。 */
     React.useEffect(() => {
         if (isControlled)
             return;

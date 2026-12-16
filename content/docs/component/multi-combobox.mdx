@@ -1,6 +1,6 @@
 ---
 title: MultiCombobox
-description: A multi-value combobox that filters candidates by typing and collects picks in a list below—input stays on top, candidates in the middle, selected values at the bottom, with no inline chips.
+description: A multi-value combobox with a plain summary trigger—opening the panel filters candidates by typing, picked values scroll horizontally as one chip row, with no inline chips in the input.
 ---
 
 ## Installation
@@ -11,6 +11,31 @@ description: A multi-value combobox that filters candidates by typing and collec
 
 <ComponentPreview name="multi-combobox-basic" />
 
+The trigger is a plain field-face button, like MultiSelect's: it shows `Selected (n)` (empty state shows `texts.triggerPlaceholder`). Opening the panel drops focus into the search input; the panel stays open while picking and closes on outside click or Escape.
+
+The selected section is a single horizontally scrolling chip row—one 44px chip per value (long values truncate at `max-w-40`), each row removing on its ×; the heading keeps the count and `Clear`. The search input stays on top, candidates follow, selected values sit at the bottom.
+
+The candidate viewport has a fixed height: short lists leave whitespace instead of shrinking, so the panel geometry never moves while picking or removing—consecutive chip deletions keep landing where you aim.
+
+### Atomic parts
+
+Every piece of the panel and the trigger is exported as a part (like PickerRoot / PickerInput): the complete `MultiCombobox` assembles them for you, and hosts that own the trigger and the floating layer—the DataTable filter panel's text column—assemble the same parts around the [useMultiCombobox](/en/docs/utils/use-multi-combobox) hook instead:
+
+<ComponentPreview name="multi-combobox-panel" />
+
+| Part | Renders | Slots |
+| --- | --- | --- |
+| `MultiComboboxRoot` | Panel container div | `root` |
+| `MultiComboboxSearch` | Search section + combobox input | `searchSection`, `input` |
+| `MultiComboboxList` | Candidate viewport wrapping ListBox | `list`, `option`, `empty` |
+| `MultiComboboxHints` | Keyboard hint row | `footer`, `hint`, `hintKey` |
+| `MultiComboboxSelected` | Selected section (count + `Clear` + chip rows); renders `null` when empty | `selectedSection`…`removeButton` |
+| `MultiComboboxChip` | One selected chip row | `selectedRow`, `selectedText`, `removeButton` |
+| `MultiComboboxSummary` | Trigger summary—`Selected (n)` or the placeholder, carries `data-empty` | `summary` |
+| `MultiComboboxChevron` | Trigger chevron icon | `chevron` |
+
+All parts share the same flat `MultiComboboxClassNames` slot table; each takes only the slots it renders.
+
 ## API Reference
 
 ### MultiCombobox
@@ -19,29 +44,35 @@ description: A multi-value combobox that filters candidates by typing and collec
 | --- | --- | --- |
 | `value` / `defaultValue` | `string[]` | Selected values; controlled or uncontrolled, defaults to `[]` |
 | `onValueChange` | `(values: string[]) => void` | Fires on select, remove and clear |
+| `open` / `defaultOpen` / `onOpenChange` | `boolean` | Controlled panel open state |
+| `alignX` | `"start" \| "center" \| "end"` | Panel alignment against the trigger, defaults to `"start"` |
+| `placement` | `FloatingPlacement` | Overrides the floating placement (side / align / gap / matchWidth) |
+| `renderTrigger` | `(values: string[]) => React.ReactNode` | Replaces the default summary-button trigger content |
 | `options` | `string[]` | Local candidates; use either this or `fetcher` |
 | `fetcher` | `(params) => Promise<{ list, total }>` | Remote candidates with `{ keyword, page, size }` |
 | `pageSize` | `number` | Candidates per page, defaults to `20` |
 | `debounceMs` | `number` | Remote search debounce, defaults to `300` |
 | `placeholder` | `string` | Input placeholder, defaults to `texts.searchText` |
 | `empty` | `React.ReactNode` | Empty state for the candidate list |
-| `disabled` | `boolean` | Disables the input, defaults to `false` |
+| `disabled` | `boolean` | Disables the trigger and the panel, defaults to `false` |
 | `texts` | `Partial<MultiComboboxTexts>` | Text overrides |
-| `classNames` / `styles` | slots | Override styles for the selected list and candidate list |
+| `classNames` / `styles` | slots | Override styles for any panel, trigger or part slot |
 
 #### MultiComboboxTexts
 
 | Key | Default | Description |
 | --- | --- | --- |
-| `selectedLabel` | `Selected` | Selected list heading (count follows) |
+| `selectedLabel` | `Selected` | Selected-section heading and the trigger's summary (count follows) |
 | `clearText` | `Clear` | Clears all selected values |
-| `removeLabel` | `Remove` | Prefix of a row's remove button label |
+| `removeLabel` | `Remove` | Prefix of a chip row's remove button label |
 | `searchText` | `Search values` | Input placeholder and accessible name |
 | `emptyText` / `loadingText` | `No matches` / `Loading...` | Empty and loading text |
+| `triggerPlaceholder` | `Select values` | Trigger copy when nothing is picked |
 
 ## Data Attributes
 
 | Attribute | Description |
 | --- | --- |
+| `[data-empty]` | Trigger button and its summary span—nothing is picked |
 | `[data-highlighted]` | Candidate row—highlighted by keyboard or pointer |
 | `aria-selected` | Candidate row—always `false`, selected values never repeat in the candidate list |

@@ -19,7 +19,7 @@ Field shell: controls that take `label` / `description` render their own field s
 
 - Text input with before/after slots.
 - `type` whitelist is deliberate: `text | email | url | tel | search`. Password fields are `password`, one-time codes are `input-otp`, numeric input is `number-field` — never hand-write them.
-- There is no compact size tier: dense rows (toolbars, filter panels) style their own height via the `--height-control` token override, not a size prop.
+- There is no compact size tier: panels (toolbars, filter panels, popovers) do not shrink their children via token overrides — every component inside a panel keeps its own standard 44px sizing, and panel skins write those sizes explicitly per part.
 - A prefix keeps the label permanently floated.
 
 ## Textarea
@@ -53,7 +53,8 @@ Field shell: controls that take `label` / `description` render their own field s
 
 - Popover + listbox selection showing the selected option in the trigger; `options` are flat or grouped.
 - Use it for a long list of unrelated values in a form. Form choices among a few values are `radio` (or `switch` when the choice is a boolean preference); tab-like switching of views is `segment` / `toggle` at any count.
-- `DropdownSelect` swaps the trigger for a plain text button with no suffix chevron and no reserved room on its right (value always visible, panel widens with content) — the trigger for topbars and sidebars. In a narrow cell (a 4rem table column, a compact toolbar slot) this is the picker to use: the field form keeps its suffix reserve, so a tight width cannot show the value in full.
+- `DropdownSelect` swaps the trigger for a plain text button with no suffix chevron and no reserved room on its right (value always visible, panel widens with content) — the trigger for topbars and sidebars. For any narrow selector (a 4rem table column, a compact toolbar slot, a tight sidebar switcher) this is the picker to use, never a squeezed `Select`: the field form keeps its suffix reserve so a tight width cannot show the value in full, and its panel matches the trigger width, where the bottom keyboard-hint footer has to wrap line by line; the DropdownSelect panel keeps a `min-w-40` floor and widens with content.
+- Both forms pin the keyboard-hint footer at the panel bottom, outside the scrolling list: it never scrolls with the options and wraps when space runs out. Keep `Select` at widths where its field label, value and chevron fit; do not narrow it just to fit a cell.
 - `disabled` natively disables the trigger, force-closes the controlled panel, and blocks opening, selecting and keyboard handling.
 
 ## NativeSelect
@@ -74,9 +75,11 @@ Field shell: controls that take `label` / `description` render their own field s
 
 ## MultiCombobox
 
-- Keyword search collects values into the "selected" list at the bottom; delete one at its row, Clear empties all.
+- The trigger is a plain field-face button like MultiSelect's: `Selected (n)`, or `texts.triggerPlaceholder` when empty; the panel opens through Popover and drops focus into the search input.
+- The selected section is one horizontally scrolling chip row (44px chips, long values truncate at `max-w-40`); delete one at its row (or `Backspace` on an empty input), `Clear` empties all, and picking keeps the panel open.
 - `options` are static candidates matched by containment; a remote source passes `fetcher({ keyword, page, size })`, which debounces 300ms and pages on scroll.
 - A typed value that matches no candidate becomes a free value on Enter.
+- Built from atomic parts (PickerRoot-style): trigger content `MultiComboboxSummary` / `MultiComboboxChevron`, panel parts `MultiComboboxRoot` / `MultiComboboxSearch` / `MultiComboboxList` / `MultiComboboxHints` / `MultiComboboxSelected` / `MultiComboboxChip`, state in the `useMultiCombobox` hook. Hosts owning their own trigger (like a filter panel) assemble the same parts + hook in their own `Popover` — there is no embeddable `MultiComboboxPanel` component.
 
 ## FilterCombobox
 

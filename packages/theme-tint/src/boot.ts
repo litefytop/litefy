@@ -1,17 +1,3 @@
-/* The first-paint twin of `layerCss()`: same snapshot, same law, emitted before
-   anything renders. It is a string on purpose — it has to run inside `<head>`
-   ahead of hydration, where no module has loaded yet. The unit test
-   `tests/style-tint-boot.test.ts` holds its output equal to `layerCss()` for the
-   same snapshot; change one and the other must follow. Legacy v1 snapshots
-   (single shelf) are migrated on read: stored colours land on the light shelf,
-   the dark one falls back to the same fixed default as `DARK_SHELF` — no
-   derivation, night needs its own pick. All six shadow series share the one
-   user-picked colour (`--shadow-ink`) and are boosted ×5 at night (clamped
-   ≤75%) — same law as the engine's `INK_NIGHT_BOOST` — so shadows read via
-   lightness difference instead of inverting. The shadow colour is per-shelf:
-   light reads `shadow.color`, dark reads `shadow.darkColor` (falling back to
-   `shadow.color`), matching the engine's `derive()`. 内联回退值（默认夜档 /
-   兼容墨色）从生成的出厂令牌插值，单一权威律同引擎（用户定 2026-12-11）。 */
 import { CHART_ANCHOR, DEFAULT_SHADOW_INK, DARK_SHELF } from "./engine";
 
 export const CUSTOM_STYLE_BOOT_SCRIPT = `(function(){try{
@@ -81,8 +67,8 @@ function V(mode){var c=mode==="dark"?dk:lite,T=SH(mode);return {
 "--foreground":FG(c.background),"--primary-fg":FG(c.primary),
 "--muted-fg":FG(c.muted),"--accent-fg":FG(c.accent),
 "--primary-hover":HOV(c.primary,mode),"--chart":(mode==="dark"?(chD||chL):chL)||${JSON.stringify(CHART_ANCHOR)},
-"--radius-xs":Math.max(0,md-8)+"px","--radius-sm":Math.max(0,md-4)+"px","--radius-md":md+"px",
-"--radius-lg":(md?md+4:0)+"px","--radius-xl":(md?md+12:0)+"px",
+"--radius-xs":Math.max(0,md-6)+"px","--radius-sm":Math.max(0,md-2)+"px","--radius-md":md+"px",
+"--radius-lg":(md?md+2:0)+"px","--radius-xl":(md?md+6:0)+"px",
 "--radius-pill":(md?"9999px":"0px"),
 "--shadow-ink":mode==="dark"?(s.shadow.darkColor||s.shadow.color||${JSON.stringify(DEFAULT_SHADOW_INK)}):(s.shadow.color||${JSON.stringify(DEFAULT_SHADOW_INK)}),
 "--elevation-faint":T[sh].faint,"--elevation-subtle":T[sh].subtle,"--elevation-base":T[sh].base,

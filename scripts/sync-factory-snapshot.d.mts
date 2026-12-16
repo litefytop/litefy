@@ -1,6 +1,3 @@
-/* Type declarations for scripts/sync-factory-snapshot.mjs (imported by
-   tests/factory-face-sync.test.ts). The parser is the single-source reader of
-   the factory face — see the .mjs header for the law. */
 export interface FactoryFace {
   series: string;
   light: { primary: string; muted: string; accent: string; background: string };

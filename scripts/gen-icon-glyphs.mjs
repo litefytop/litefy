@@ -1,19 +1,4 @@
 #!/usr/bin/env node
-/* 字形面代码生成器。真源 = scripts/icon-map.json，产出两样东西：
-
-   1. packages/cli/adapters/glyphs/<lib>/icon-<kebab>.tsx —— 每库 35 个成品字形文件，
-      内容是该库的薄包装（默认 16px）；该库缺的字形（fallback）生成自包含的
-      SVG 组件，内联与 lucide 同源的路径。
-   2. packages/cli/adapters/glyphs/<lib>/index.tsx —— 该库的桶（契约面）：
-      自带工厂/类型，从 35 个字形文件再导出 + IconName / icons / sourceNames。
-
-   三库全部走同一条路径（lucide 不是特例，只是它的成品是内联 SVG、零 npm 依赖）。
-   分发时统一落进消费方的 ui/icons/：桶 = ui/icons/index.tsx，字形 =
-   ui/icons/icon-<kebab>.tsx，`..` 由 registry 的 installAs 决定。
-   消费方 `litefy init -i <lib>` 挑一套成品拉走，拿到就是最终代码，不再跑生成。
-
-   用法：pnpm icons:gen（写盘） | node scripts/gen-icon-glyphs.mjs --check（只校验漂移）
-*/
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -25,34 +10,16 @@ const GLYPHS_DIR = join(root, "packages/cli/adapters/glyphs");
 const FACE_DIR = join(root, "app/ui/icons");
 const CHECK = process.argv.includes("--check");
 
-/* lucide 没有 npm 依赖：它的字形数据就在 FACE_DIR，生成的是内联 SVG 副本。 */
 const pkgOf = { tabler: "@tabler/icons-react", phosphor: "@phosphor-icons/react" };
 
-/* 每库导入名：tabler 的导出形如 IconChevronDown，phosphor 直接用原导出名。 */
 const importNameOf = (lib, glyph) =>
   lib === "tabler" ? `Icon${glyph.sources[lib]}` : glyph.sources[lib];
 
-/* lucide 面全部走内联；其他库只有缺项才回退。 */
 const isFallback = (lib, glyph) => lib === "lucide" || glyph.fallback.includes(lib);
 
-const glyphHeader = (lib, glyph, kind) =>
-  `/* 字形文件：${glyph.file}（${lib} 面）——由 scripts/gen-icon-glyphs.mjs 依据
-   scripts/icon-map.json 生成，请勿手改；改映射请改表后跑 pnpm icons:gen。
-   ${kind} */`;
-
-/* 薄包装：默认 16px（三库同尺寸），size/className/children/aria 全透传。
-   刻意不写 `X.displayName = "X"`——那是顶层赋值副作用，会让整份字形文件不可摇，
-   桶一被引用就 35 个全量（实测单字形 1.5KB → 16.7KB）。函数声明自带名字，
-   React DevTools 读 function.name 即显示 CheckIcon，无需赋值。门禁
-   scripts/check-icon-adapters.mjs 会拦住回填。 */
 function wrapperSource(lib, glyph) {
   const importName = importNameOf(lib, glyph);
   return [
-    glyphHeader(
-      lib,
-      glyph,
-      `来源：${pkgOf[lib]} 的 ${importName}。默认 16px（三库同尺寸），调用方传 size 即覆盖。`,
-    ),
     `import { ${importName} } from "${pkgOf[lib]}";`,
     `import type { ComponentProps } from "react";`,
     "",
@@ -72,9 +39,6 @@ function wrapperSource(lib, glyph) {
   ].join("\n");
 }
 
-/* 字形来源：lucide 是内联 SVG（数据在 app/ui/icons/icon-*.tsx，零 npm 依赖），
-   tabler / phosphor 是薄包装该库导出；该库缺的字形一律回退内联 lucide 路径。
-   三条线产出的文件形状完全一致：35 个 icon-<kebab>.tsx + 1 个 index.tsx 桶。 */
 function fallbackSource(lib, glyph) {
   const face = readFileSync(join(FACE_DIR, `${glyph.file}.tsx`), "utf8");
   const filled = face.match(/createFilledIcon\("[^"]+", "([^"]+)"\)/u);
@@ -90,13 +54,7 @@ function fallbackSource(lib, glyph) {
         return `      <${tag} ${attrsSource} />`;
       });
 
-  const kind =
-    lib === "lucide"
-      ? "lucide 面：内联 SVG（零 npm 依赖），数据与站点自用字形同源。"
-      : `${lib} 无对应字形，按契约回退内联 lucide 定义（与 lucide 面同源）。`;
-
   return [
-    glyphHeader(lib, glyph, kind),
     `import type { ComponentProps } from "react";`,
     "",
     `export function ${glyph.export}({ className, children, ...rest }: ComponentProps<"svg">) {`,
@@ -124,8 +82,6 @@ function fallbackSource(lib, glyph) {
   ].join("\n");
 }
 
-/* 桶：自带工厂与类型，字形全部来自同目录 icon-*.tsx。自包含的意义是它零本地依赖——
-   落盘为 ui/icons/index.tsx 时不会去拽 icon-base，仓库内 tsc 也能直接解析。 */
 function bucketSource(lib) {
   const glyphs = map.order.map((name) => map.glyphs.find((g) => g.name === name));
   const imports = glyphs.map((g) => `import { ${g.export} } from "./${g.file}";`);
@@ -135,12 +91,6 @@ function bucketSource(lib) {
   const sourceEntries = glyphs.map((g) => `  ${g.name}: "${g.sources[lib]}",`);
 
   return [
-    `/* icons 桶（${lib} 面）——由 scripts/gen-icon-glyphs.mjs 依据 scripts/icon-map.json 生成，`,
-    "   请勿手改；改映射请改表后跑 pnpm icons:gen。",
-    "",
-    `   落盘为 ui/icons/index.tsx（litefy init --icon-library ${lib}）。字形数据全在同目录的`,
-    `   icon-*.tsx 成品文件里，本文件只做契约面：工厂 / 类型 / 字形再导出 + IconName、`,
-    "   icons、sourceNames 两张名字表。三库导出面逐项一致，且零本地依赖。 */",
     'import * as React from "react";',
     "",
     "export type IconNode = [tag: string, attrs: Record<string, string | number>];",
@@ -233,7 +183,6 @@ for (const lib of LIBS) {
   writes.set(join(GLYPHS_DIR, lib, "index.tsx"), bucketSource(lib));
 }
 
-/* 旧布局的桶（adapters/icons-<lib>.tsx）已废弃，生成时清掉。 */
 const LEGACY = LIBS.map((lib) => join(root, `packages/cli/adapters/icons-${lib}.tsx`));
 
 if (CHECK) {

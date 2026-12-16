@@ -3,6 +3,7 @@ import * as React from "react";
 import { FieldShell, useFieldIds, type FieldClassNames } from "./field";
 import { normalizeNumberValue } from "../utils/number-value";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
+import { TooltipContent, useTooltipWiring } from "./tooltip";
 
 export type NumberRootProps = Omit<React.ComponentProps<"input">, "className"> & {
   className?: string;
@@ -31,6 +32,8 @@ export type NumberFieldProps = Omit<
     leading?: string;
     trailing?: string;
     root?: SlotClassName;
+    hint?: string;
+    hintKey?: string;
   };
   styles?: {
     leading?: React.CSSProperties;
@@ -95,14 +98,18 @@ export function NumberField(props: NumberFieldProps) {
     },
     [disabled, isControlled, positiveInteger, onValueChange],
   );
-  /* 原生路（用户定 2026-12-10）：输入过程不发中间事件——原生对非法中间态（如 "1e"）
-     返回空串，统一等失焦归一裁决，避免把受控值打空；合法数字即时发射 */
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value;
-    if (raw === "" || Number.isNaN(Number(raw))) return;
+    if (raw === "") {
+      const inputType = (e.nativeEvent as InputEvent).inputType ?? "";
+      if (inputType.startsWith("delete") || inputType === "insertFromPaste") {
+        emitChange(raw);
+      }
+      return;
+    }
+    if (Number.isNaN(Number(raw))) return;
     emitChange(raw);
   };
-  /* 失焦归一读 DOM 现值（非法中间态在 .value 里是空串） */
   const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
     const current = e.currentTarget.value;
     const normalized = normalizeNumberValue(current, { positiveInteger, min, max });
@@ -113,8 +120,16 @@ export function NumberField(props: NumberFieldProps) {
   };
   const state = { disabled: disabled ?? false };
   const ids = useFieldIds(rest.id);
+  const uid = React.useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "");
+  const hintId = `kbd-hint-${uid}`;
+  const hintAnchor = `--kbd-hint-${uid}`;
+  const hintWiring = useTooltipWiring({ popoverId: hintId, anchorName: hintAnchor, delay: 0 });
   const describedBy =
-    [error ? ids.alertId : description !== undefined ? ids.hintId : undefined, rest["aria-describedby"]]
+    [
+      error ? ids.alertId : description !== undefined ? ids.hintId : undefined,
+      hintId,
+      rest["aria-describedby"],
+    ]
       .filter(Boolean)
       .join(" ") || undefined;
   return (
@@ -148,8 +163,14 @@ export function NumberField(props: NumberFieldProps) {
         max={max}
         step={step}
         onChange={handleChange}
-        onFocus={rest.onFocus}
-        onBlur={handleBlur}
+        onFocus={(e: React.FocusEvent<HTMLInputElement>) => {
+          rest.onFocus?.(e);
+          if (e.currentTarget.matches(":focus-visible")) hintWiring.focus();
+        }}
+        onBlur={(e: React.FocusEvent<HTMLInputElement>) => {
+          hintWiring.blur();
+          handleBlur(e);
+        }}
         onKeyDown={rest.onKeyDown}
         id={ids.id}
         placeholder={label !== undefined ? undefined : rest.placeholder}
@@ -159,6 +180,25 @@ export function NumberField(props: NumberFieldProps) {
         className={resolveSlotClassName(classNames?.root, state)}
         style={styles?.root}
       />
+      <span
+        aria-hidden
+        data-anchor-name={hintAnchor}
+        className="pointer-events-none absolute right-0 top-0 size-0"
+      />
+      <TooltipContent
+        id={hintId}
+        anchorName={hintAnchor}
+        delay={0}
+        aria-hidden
+        data-float-side="top"
+        data-float-align="end"
+        data-float-gap={8}
+        className={classNames?.hint}
+      >
+        <kbd className={classNames?.hintKey}>↑</kbd>
+        <kbd className={classNames?.hintKey}>↓</kbd>
+        <span>Step</span>
+      </TooltipContent>
     </FieldShell>
   );
 }

@@ -20,17 +20,17 @@ vi.hoisted(() => {
   })) as unknown as typeof window.matchMedia;
   const elementProto = Element.prototype as unknown as Record<string, unknown>;
   elementProto.animate ??= function () {
-    return { finished: Promise.resolve(), cancel() { /* noop */ } };
+    return { finished: Promise.resolve(), cancel() { } };
   };
   const htmlProto = HTMLElement.prototype as unknown as Record<string, unknown>;
-  htmlProto.showPopover ??= function () { /* noop */ };
-  htmlProto.hidePopover ??= function () { /* noop */ };
+  htmlProto.showPopover ??= function () { };
+  htmlProto.hidePopover ??= function () { };
   htmlProto.togglePopover ??= function () { return true; };
   function resizeObserverStub() {
     return {
-      observe() { /* noop */ },
-      unobserve() { /* noop */ },
-      disconnect() { /* noop */ },
+      observe() { },
+      unobserve() { },
+      disconnect() { },
     };
   }
   globalThis.ResizeObserver ??= resizeObserverStub as unknown as typeof ResizeObserver;
@@ -65,8 +65,6 @@ describe("form demos interaction", () => {
     const texts = alerts.map((el) => el.textContent);
     expect(texts).toContain("Name is required");
     expect(texts).toContain("Password is required");
-    // 错误覆层必须锚进字段根（Field 的孩子），而不是字段壳的兄弟节点——
-    // 否则 absolute inset-0 漂到最近的远处定位祖先，整块预览区被覆层吞掉。
     for (const alert of alerts) {
       expect(alert.parentElement?.dataset.invalid).toBe("true");
     }

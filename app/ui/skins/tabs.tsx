@@ -8,7 +8,6 @@ const rootVerticalClasses = "flex w-full min-w-0 flex-row";
 const listLayoutHorizontalClasses = "group flex min-w-0 items-center";
 const listLayoutVerticalClasses = "group flex min-w-0 flex-col items-stretch";
 
-/* line 横向：条底发丝线走满条宽，触发件常驻 2px 标示线占位 */
 const listLineHorizontalClasses = /* @__PURE__ */ cn(
   listLayoutHorizontalClasses,
   "gap-x-2 border-b border-border",
@@ -18,7 +17,6 @@ const listLineVerticalClasses = /* @__PURE__ */ cn(
   "gap-y-2 border-e border-border",
 );
 
-/* button：条无描边无底色，块状页签 */
 const listButtonHorizontalClasses = /* @__PURE__ */ cn(
   listLayoutHorizontalClasses,
   "gap-x-2",
@@ -28,7 +26,6 @@ const listButtonVerticalClasses = /* @__PURE__ */ cn(
   "gap-y-2",
 );
 
-/* card：发丝线以条内 before 伪元素绘制（条 relative 锚定），先于定位触发件绘制——激活页自铺底色盖住相连段 */
 const listCardHorizontalClasses = /* @__PURE__ */ cn(
   listLayoutHorizontalClasses,
   "relative gap-x-2 items-stretch",
@@ -42,7 +39,6 @@ const listCardVerticalClasses = /* @__PURE__ */ cn(
 
 const scrollerClasses =
   "flex min-w-0 flex-1 items-center gap-x-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
-/* card 横向滚动轨：条目撑满条高 + 1px 底部内距容纳 -mb-px 探出，避免被裁切 */
 const scrollerCardHorizontalClasses =
   "flex min-w-0 flex-1 items-stretch gap-x-2 overflow-x-auto pb-px [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
@@ -60,7 +56,6 @@ const scrollDisabledClasses = /* @__PURE__ */ cn(
 const scrollClassesByState = ({ disabled }: SlotState) =>
   disabled ? scrollDisabledClasses : scrollClasses;
 
-/* line 触发件：文字态变体——未选中次要文字，hover 转主文字 + 灰线现形，激活主文字加粗 + primary 标示线 */
 const triggerLineLayoutHorizontalClasses =
   "relative flex min-h-control items-center border-b-2 border-b-transparent px-4 py-2";
 const triggerLineLayoutVerticalClasses =
@@ -80,7 +75,6 @@ const triggerLineVerticalClasses = /* @__PURE__ */ cn(
   "data-[state=active]:border-s-primary data-[state=active]:bg-primary data-[state=active]:text-primary-fg data-[state=active]:font-strong",
 );
 
-/* button 触发件：块状 pill——hover accent 对，激活 primary 对（solid） */
 const triggerButtonLayoutClasses =
   "relative flex min-h-control items-center rounded-md px-4 py-2";
 const triggerButtonClasses = /* @__PURE__ */ cn(
@@ -91,7 +85,6 @@ const triggerButtonClasses = /* @__PURE__ */ cn(
   "data-[state=active]:bg-primary data-[state=active]:text-primary-fg data-[state=active]:font-strong",
 );
 
-/* card 触发件：页签卡——常驻 -mb-px/-me-px 探进滚动轨内距贴住条内发丝线，激活页铺底盖线与内容体相连 */
 const triggerCardLayoutHorizontalClasses =
   "relative flex min-h-control items-center -mb-px rounded-t-md border-x border-t border-transparent px-4 py-2";
 const triggerCardLayoutVerticalClasses =
@@ -136,8 +129,6 @@ const contentClasses = "w-full p-4 text-base leading-body";
 type TabsVariant = "line" | "button" | "card";
 type TabsAxis = "horizontal" | "vertical";
 
-/* 变体 × 方向拍成查表（用户定 2026-12-13）：每格各就各位，槽位只做一次索引，
-   不再靠嵌套三元逐层选串；将来加变体只加一行，六个分支不会指数膨胀 */
 const triggerClassesByVariant: Record<TabsVariant, Record<TabsAxis, string>> = {
   line: { horizontal: triggerLineHorizontalClasses, vertical: triggerLineVerticalClasses },
   card: { horizontal: triggerCardHorizontalClasses, vertical: triggerCardVerticalClasses },

@@ -1,7 +1,7 @@
 import { Password as PasswordHeadless } from "../components/password";
 import type { PasswordProps } from "../components/password";
 import { cn, mergeSlots } from "../utils/cn";
-import { fieldChromeClasses, fieldFloatingLabelClasses } from "./field";
+import { fieldChromeClasses, fieldLabelClasses } from "./field";
 import {
   fieldClassesByState,
   fieldInputClasses,
@@ -10,7 +10,6 @@ import {
 
 export type { PasswordProps } from "../components/password";
 
-/* 键帽配色与 tooltip 浮泡串本皮肤自答（提示串归消费方，用户定 2026-12-14） */
 const hintKeyClasses = "kbd bg-muted text-muted-fg";
 const hintTooltipClasses = /* @__PURE__ */ cn(
   "pointer-events-none m-0 border-0 bg-transparent p-0",
@@ -44,23 +43,16 @@ export const passwordPartClasses = {
 };
 
 export function Password({ className, classNames, disabled, label, ...props }: PasswordProps) {
-  const floating = Boolean(label);
   return (
     <PasswordHeadless
       {...props}
       disabled={disabled}
       label={label}
       fieldClassNames={mergeSlots(
-        floating
-          ? {
-              ...fieldChromeClasses,
-              label: /* @__PURE__ */ cn(
-                "block select-none text-sm control-label",
-                fieldFloatingLabelClasses,
-                disabled && "text-disabled-fg",
-              ),
-            }
-          : fieldChromeClasses,
+        {
+          ...fieldChromeClasses,
+          label: fieldLabelClasses(disabled),
+        },
         props.fieldClassNames,
       )}
       className={/* @__PURE__ */ cn(fieldClassesByState(disabled), className)}

@@ -11,7 +11,6 @@ import {
 } from "./collapse";
 import type { CollapseVariant } from "./collapse";
 
-/* 条目外框（bordered 档）：cn 不可嵌套，拍平成两个常量供条目分支直取 */
 const itemFrameClasses = /* @__PURE__ */ cn(collapseFrameClasses, collapseItemClasses);
 const itemFrameDisabledClasses = /* @__PURE__ */ cn(collapseFrameClasses, collapseItemClasses, collapseDisabledItemClasses);
 

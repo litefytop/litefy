@@ -46,7 +46,6 @@ export function DocsArticle({
   markdownUrl?: string;
   githubPath?: string;
   tree?: Root;
-  /* 组件条目的 slug（如 data-table）：有正反依赖时在正文末尾出「相关组件」模块 */
   slug?: string;
   children: React.ReactNode;
 }) {

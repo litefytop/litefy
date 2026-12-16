@@ -48,8 +48,6 @@ export async function uninstall() {
   if (await fs.pathExists(styleDir)) await fs.remove(styleDir);
   if (templateDir && (await fs.pathExists(templateDir))) await fs.remove(templateDir);
 
-  // The AI skill lives outside ui/litefy (.agents/skills/litefy): remove its
-  // own folder, then let empty ancestors (.agents/skills, .agents) go too.
   if (config.skill) {
     const skillDir = path.dirname(path.resolve(cwd, config.skill.path));
     if (await fs.pathExists(skillDir)) {

@@ -1,7 +1,3 @@
-/** 内置检查规则。`agent_stds.mjs rules` 打印规则清单；references/rules.md 由它生成。
-
-分工：能用文件和文本确定的事实交给这里；需要读懂项目才能判断的，列在 core.JUDGMENT 里交给模型。
- */
 import fs from "node:fs";
 import path from "node:path";
 
@@ -12,51 +8,45 @@ import {
 } from "./core.mjs";
 import { RULES, RULE_MAP } from "./rules.mjs";
 
-export { RULES, RULE_MAP };   // 规则目录，自测和命令行入口要用
+export { RULES, RULE_MAP };
 
-// 永远不进这些目录，即使用户从 standard.toml 的 ignore_dirs 里删掉了它们。
 export const HARD_IGNORE = new Set([".git", ".hg", ".svn", "node_modules"]);
 
 const isTable = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
-const fullMatch = (s) => new RegExp(String.raw`^${s}$`, "u");   // 整串匹配
+const fullMatch = (s) => new RegExp(String.raw`^${s}$`, "u");
 const lineAt = (text, index) => (text.slice(0, index).match(/\n/g) ?? []).length + 1;
 
-// ── 登记发现 ──────────────────────────────────────────────────────────────────
 
-/** 登记发现；标题、级别、修法缺省取规则目录里的定义。 */
 function report(ctx, ruleId, title = null, { severity = null, fix = null, ...rest } = {}) {
   const r = RULE_MAP[ruleId];
   return ctx.add(ruleId, severity || r.severity, title || r.title, { fix: fix || r.fix, ...rest });
 }
 
-// ── 项目扫描 ──────────────────────────────────────────────────────────────────
 
 class SkillDir {
   constructor(root, dir, skillMd, variant) {
-    this.root = root;            // 所属 skills 根（相对项目根）
+    this.root = root;
     this.path = dir;
-    this.skillMd = skillMd;      // 精确名为 SKILL.md 的文件
-    this.variant = variant;      // 仅大小写不同的文件名（skill.md 等）
+    this.skillMd = skillMd;
+    this.variant = variant;
   }
 }
 
 class Scan {
   constructor() {
     this.agentsMd = [];
-    this.variants = [];    // 仅大小写不同的 AGENTS.md 变体
+    this.variants = [];
     this.docsMd = [];
     this.skills = [];
-    this.stray = [];       // skills 目录里不成形的目录
-    this.config = [];      // 要查密钥和个人路径的文本文件
+    this.stray = [];
+    this.config = [];
   }
 }
 
 const TEXT_SUFFIXES = new Set([".md", ".toml", ".json", ".yaml", ".yml", ".txt", ".py", ".js", ".mjs", ".cjs", ".ts",
   ".sh", ".ps1", ".cfg", ".ini", ".xml", ".csv", ".env"]);
-// 根目录下属于通用协议、要查密钥和个人路径的配置文件。其它 agent 的专属配置不在检查范围内（J-05）。
 const ROOT_CONFIG = [".agents/mcp.json"];
 
-/** 目录本身或其子目录里有没有 SKILL.md（含大小写变体）；用来区分分组目录和不成形的目录。 */
 function hasSkillMdDeep(dir, seen = new Set()) {
   const real = realKey(dir);
   if (seen.has(real)) return false;
@@ -76,11 +66,6 @@ function hasSkillMdDeep(dir, seen = new Set()) {
   return false;
 }
 
-/** 发现 skill：目录里有 SKILL.md 就是 skill，否则是分组目录或不成形的目录。
- *
- * 链接到别处的目录照样算：Codex 等会跟随技能目录的符号链接。
- * seen 记走进过的真实目录，链接成环时不会无限递归。
- */
 function walkSkills(sc, base, rootRel, seen = new Set()) {
   let names;
   try {
@@ -166,7 +151,6 @@ export function scanProject(ctx) {
   return sc;
 }
 
-// ── AGENTS.md ─────────────────────────────────────────────────────────────────
 
 function readForCheck(ctx, ruleId, p) {
   let text;
@@ -190,10 +174,9 @@ const PMS = new Set(["npm", "pnpm", "yarn", "bun"]);
 const PM_BUILTINS = new Set(["install", "i", "ci", "add", "remove", "rm", "update", "up", "upgrade", "run", "exec", "dlx",
   "init", "link", "unlink", "publish", "pack", "prune", "store", "cache", "config", "set", "get",
   "outdated", "root", "workspace", "ws", "why", "ls", "list", "help", "version", "create", "env"]);
-const SCRIPT_ALIASES = new Set(["start", "test"]);   // `pnpm test` 这类写法直接跑同名脚本
-const MAKE_LINE_RE = /^([A-Za-z0-9_][^:=#]*?) *(?::+|[+?!-]=|=)/;   // 目标行：build: / a b: / VAR = x
+const SCRIPT_ALIASES = new Set(["start", "test"]);
+const MAKE_LINE_RE = /^([A-Za-z0-9_][^:=#]*?) *(?::+|[+?!-]=|=)/;
 
-/** 从 start 向上找到项目根为止，第一个叫 names 之一的文件。 */
 function nearest(ctx, start, names) {
   let d = start;
   for (;;) {
@@ -232,11 +215,6 @@ function makeTargets(ctx, start) {
   return targets;
 }
 
-/** AGENTS-06：行内代码和 shell 代码块里，明确指向某个脚本或 make 目标的命令必须真实存在。
- *
- * 只判定高置信度的写法（`pm run x`、`pm test`、`make x`）。`pnpm vite` 这种不带 run 的写法
- * 可能是在跑 node_modules/.bin 里的可执行文件，无法仅凭 package.json 判断，交给模型（J-01）。
- */
 function checkCommands(ctx, p, md) {
   const scripts = packageScripts(ctx, path.dirname(p));
   const targets = makeTargets(ctx, path.dirname(p));
@@ -273,7 +251,6 @@ function checkCommands(ctx, p, md) {
 
 const SCHEME_RE = /^[a-zA-Z][a-zA-Z0-9+.\-]*:/;
 
-/** Markdown 链接指向的文件必须存在（相对链接；先按本文件所在目录解析，再按项目根）。 */
 function checkLinks(ctx, ruleId, p, md) {
   for (const [no, target] of links(md)) {
     const pathPart = unquote(target.split("#", 1)[0]);
@@ -289,13 +266,11 @@ const FILE_EXTS = new Set(["md", "json", "toml", "yaml", "yml", "txt", "xml", "h
   "ts", "tsx", "js", "jsx", "mjs", "cjs", "py", "go", "rs", "java", "kt", "rb", "php", "cs",
   "c", "h", "cpp", "hpp", "sh", "ps1", "bat", "vue", "svelte", "swift", "m", "dart", "lua"]);
 const KNOWN_FILES = new Set(["Makefile", "Dockerfile", "Jenkinsfile", "LICENSE", "CMakeLists.txt", "Procfile", "Justfile"]);
-// 这些目录里的文件通常是构建产物或本地环境，不在仓库里，不值得报。
 const GENERATED_DIRS = new Set(["dist", "build", "out", "output", "tmp", "temp", "coverage", "node_modules", "venv", "target",
   "__pycache__", "generated", ".venv", ".cache", ".next", ".nuxt", ".turbo"]);
-// 这些文件名主干通常只是举例，不是真实文件。
 const PLACEHOLDER_STEMS = new Set(["xxx", "example", "sample", "foo", "bar", "baz", "your", "todo", "placeholder", "filename"]);
 
-const FILE_TOKEN_RE = fullMatch(String.raw`[\p{L}\p{M}\p{N}_.\-/]+`);   // 像路径的标记：不含空格、反引号、通配符、占位符
+const FILE_TOKEN_RE = fullMatch(String.raw`[\p{L}\p{M}\p{N}_.\-/]+`);
 const VERSION_LIKE_RE = fullMatch(String.raw`[vV]?\d[\d.]*`);
 
 function looksLikeFile(token) {
@@ -310,7 +285,6 @@ function looksLikeFile(token) {
   return !parts.slice(0, -1).some((part) => GENERATED_DIRS.has(part.toLowerCase()) || part.startsWith("."));
 }
 
-/** AGENTS-08：行内代码里看起来像文件路径的标记应当真实存在。只查文件，不查目录。 */
 function checkFileRefs(ctx, p, md) {
   for (const [no, token] of inlineCode(md)) {
     if (looksLikeFile(token) && !exists(path.resolve(path.dirname(p), token)) && !exists(path.resolve(ctx.root, token))) {
@@ -387,7 +361,6 @@ function checkSize(ctx, p, text) {
   }
 }
 
-// ── Skills ────────────────────────────────────────────────────────────────────
 
 const BUNDLED_REF_RE = new RegExp(String.raw`(?:\./)?(references|scripts|assets)/[\p{L}\p{M}\p{N}_.\-]+(?:/[\p{L}\p{M}\p{N}_.\-]+)*`, "gu");
 
@@ -396,9 +369,8 @@ function checkSkills(ctx) {
     report(ctx, "SKILL-01", `${relPosix(ctx.root, d)} 既没有 SKILL.md，也不包含子 skill`, { path: d });
   }
   const names = new Map();
-  const checked = new Set();   // 检查过的真实目录
+  const checked = new Set();
   for (const s of ctx.scan.skills) {
-    // 多个位置链接到同一个目录时只有一个 skill：只检查发现顺序里最靠前的那一处，不走链接重复报。
     const real = realKey(s.path);
     if (checked.has(real)) continue;
     checked.add(real);
@@ -411,7 +383,6 @@ function checkSkills(ctx) {
   ctx.settle(RULES.filter((r) => r.id.startsWith("SKILL-") && r.id !== "SKILL-01").map((r) => r.id), ctx.scan.skills.length > 0);
 }
 
-/** 检查一个 skill 目录，返回它的名字（取自 frontmatter，没有则用目录名）。 */
 function checkSkill(ctx, s) {
   const scfg = ctx.std.skills;
   const folder = path.basename(s.path);
@@ -473,7 +444,6 @@ function checkSkill(ctx, s) {
       line: fm.lines[unknown[0]] ?? null,
       detail: "这些字段不在 Agent Skills 标准里，不认识它们的 agent 会忽略。" });
   }
-  // 标准里只有 metadata 是「字符串键到字符串值」的映射，可以带子键；其它字段下出现嵌套都不合标准。
   const nested = Object.keys(fm.nested).filter((k) => k !== "metadata");
   if (nested.length) {
     report(ctx, "SKILL-06", `skill ${label} 的 ${nested.join(", ")} 下有嵌套字段，标准里只有 metadata 可以带子键`,
@@ -496,16 +466,13 @@ function checkSkill(ctx, s) {
   const bundledRoots = ctx.scan.skills.filter((x) => x.skillMd).map((x) => x.path);
   for (const ref of sorted(new Set([...text.matchAll(BUNDLED_REF_RE)].map((m) => m[0].replace(/[.,;:]+$/, ""))))) {
     if (exists(path.join(s.path, ref))) continue;
-    // 项目根回退：SKILL.md 可以引用项目自己的脚本与文档（门禁脚本通常在项目根 scripts/）。
     if (exists(path.join(ctx.root, ref))) continue;
-    // 兄弟技能回退：跨技能引用（「X 技能的 references/…」）按同一相对路径在任意技能目录下找，文件真实存在就不算悬空。
     if (bundledRoots.some((p) => exists(path.join(p, ref)))) continue;
     report(ctx, "SKILL-08", `skill ${label} 引用的随附文件不存在：${ref}`, { path: s.skillMd });
   }
   for (const sub of scfg.bundled_dirs ?? []) {
     const base = path.join(s.path, sub);
     if (!isDir(base)) continue;
-    // 只看目录下的第一层文件：脚本包的内部模块、下划线开头的私有文件不需要在正文里点名。
     for (const p of iterFiles(base)) {
       const file = path.basename(p);
       if (path.dirname(p) !== base || file.startsWith("_")) continue;
@@ -526,7 +493,6 @@ function checkDuplicates(ctx, names) {
   }
 }
 
-// ── docs ──────────────────────────────────────────────────────────────────────
 
 function checkDocs(ctx) {
   const dcfg = ctx.std.docs;
@@ -572,9 +538,7 @@ function checkDocs(ctx) {
   ctx.settle(RULES.filter((r) => r.id.startsWith("DOCS-") && r.id !== "DOCS-01").map((r) => r.id));
 }
 
-// ── 通用 ──────────────────────────────────────────────────────────────────────
 
-// 词边界按 Unicode 的「单词字符」判断。JS 的 \b 只认 ASCII 字母数字，「密钥sk-…」这种中文紧挨着的情况会误判，所以自己写前后断言。
 const WORD = String.raw`[\p{L}\p{M}\p{N}_]`;
 const B0 = `(?<!${WORD})`;
 const B1 = `(?!${WORD})`;
@@ -592,8 +556,7 @@ const ASSIGNED_RE = new RegExp(
   + `["']?${WS_CLASS}*[:=]${WS_CLASS}*["']?([A-Za-z0-9+/_\\-=.:~]{12,})`, "giu");
 const SECRET_PLACEHOLDERS = ["your", "replace", "example", "xxx", "changeme", "change_me", "placeholder", "todo",
   "dummy", "secret", "token", "password", "apikey", "api_key", "sample", "insert"];
-const NOT_IN_USER_DIR = "[^" + WS_CLASS.slice(1, -1) + "\\\\/:\"'`]+";   // 用户目录之后到空白、分隔符、引号为止
-// 下面两个用户目录在源码里拆成两段写：否则这条规则会匹配到本文件。
+const NOT_IN_USER_DIR = "[^" + WS_CLASS.slice(1, -1) + "\\\\/:\"'`]+";
 const PERSONAL_PATH_RE = new RegExp(
   "(?<![A-Za-z0-9_./\\\\])(?:[A-Za-z]:[\\\\/]Users[\\\\/]" + NOT_IN_USER_DIR
   + "|/ho" + "me/" + NOT_IN_USER_DIR + "|/Us" + "ers/" + NOT_IN_USER_DIR + ")", "g");
@@ -606,7 +569,6 @@ function looksLikeSecret(v) {
 
 const mask = (v) => `${v.slice(0, 4)}…（共 ${v.length} 字符）`;
 
-/** 返回 [[行号, 类型, 脱敏后的值]], …]。只报高置信度的命中，并且永远不输出完整的密钥。 */
 export function scanSecrets(text) {
   const hits = [];
   for (const [label, rx] of SECRET_PATTERNS) {
@@ -618,7 +580,6 @@ export function scanSecrets(text) {
   return hits;
 }
 
-/** 个人机器的绝对路径：[[行号, 路径], …]。 */
 export function findPersonalPaths(text) {
   return [...text.matchAll(PERSONAL_PATH_RE)].map((m) => [lineAt(text, m.index), m[0]]);
 }
@@ -670,9 +631,7 @@ function checkGeneric(ctx) {
   ctx.settle(["SEC-01", "SEC-02"], sc.config.length > 0);
 }
 
-// ── 入口 ──────────────────────────────────────────────────────────────────────
 
-/** 对一个项目跑完全部规则。 */
 export function runChecks(ctx) {
   ctx.ignore = new Set([...HARD_IGNORE, ...(ctx.std.paths?.ignore_dirs ?? [])]);
   ctx.scan = scanProject(ctx);

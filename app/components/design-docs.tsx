@@ -8,7 +8,6 @@ interface DesignDocsProps {
   className?: string;
 }
 
-/* 当前车道只展示自己那份 design.md，代码块直出（blueprint: site/widgets/design-docs.md） */
 export function DesignDocs({ className }: DesignDocsProps) {
   const tpl = findStyleTemplateByPath(useLocation().pathname);
   return <CodeSource path={`${UI_ROOT}schemes/${schemeDir(tpl)}/design.md`} className={className} />;

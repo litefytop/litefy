@@ -1,13 +1,3 @@
-/** 最小 TOML 解析器，遵循 TOML 1.0。
-
-Node 没有内置的 TOML 支持，所以自己实现，零依赖。
-覆盖 standard.toml、standardize-agents.toml 会用到的全部写法：
-注释、四种字符串、整数、浮点数、布尔值、数组、内联表、表、表数组、点分键。
-日期时间原样返回字符串（这个工具用不到它的值）。
-
-解析失败时抛出 TomlError，消息里带行号和列号。
- */
-
 export class TomlError extends Error {
   constructor(message, line, col) {
     super(`第 ${line} 行第 ${col} 列：${message}`);
@@ -25,7 +15,7 @@ class Parser {
     this.i = 0;
     this.root = table();
     this.cur = this.root;
-    this.defined = new Set();   // 用 [table] 明确声明过的表，用来发现重复定义
+    this.defined = new Set();
   }
 
   fail(message) {
@@ -136,7 +126,6 @@ class Parser {
     this.cur = this.navigate(keys, true);
   }
 
-  /** 沿着键路径找到（必要时创建）目标表。 */
   navigate(keys, arrayTable) {
     let node = this.root;
     const lastElement = (arr) => {
@@ -148,7 +137,6 @@ class Parser {
       const last = k === keys.length - 1;
       const has = Object.hasOwn(node, key);
       if (last && arrayTable) {
-        // [[a]]：每次都往数组里追加一个新表
         if (!has) node[key] = [];
         else if (!Array.isArray(node[key])) this.fail(`键 ${key} 已经有一个值，不能再当表数组用`);
         const element = table();
@@ -178,7 +166,6 @@ class Parser {
     if (c === "{") return this.parseInlineTable();
     const start = this.i;
     while (!this.eof() && !/[\s,#[\]{}]/.test(this.peek())) this.i++;
-    // 日期和时间之间可以有一个空格：1979-05-27 07:32:00
     if (/^\d{4}-\d{2}-\d{2}$/.test(this.s.slice(start, this.i)) && this.peek() === " " && /^\d{2}:/.test(this.s.slice(this.i + 1, this.i + 4))) {
       this.i++;
       while (!this.eof() && !/[\s,#[\]{}]/.test(this.peek())) this.i++;
@@ -249,7 +236,6 @@ class Parser {
       let j = this.i;
       while (this.s[j] === " " || this.s[j] === "\t") j++;
       if (this.s[j] === "\n" || this.s[j] === "\r") {
-        // 行尾的反斜杠：连同换行和下一行开头的空白一起去掉
         this.i = j;
         while (/[\s]/.test(this.s[this.i] || "")) this.i++;
       } else {
@@ -307,7 +293,6 @@ class Parser {
   }
 }
 
-/** 把 TOML 文本解析成普通对象。 */
 export function parseToml(source) {
   return new Parser(source).parse();
 }

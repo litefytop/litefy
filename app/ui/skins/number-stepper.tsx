@@ -33,6 +33,13 @@ const stepperDisabledClasses = /* @__PURE__ */ cn(stepperLayoutClasses, "pointer
 
 const stepperIconClasses = "size-4";
 
+const hintKeyClasses = "kbd bg-muted text-muted-fg";
+const hintTooltipClasses = /* @__PURE__ */ cn(
+  "pointer-events-none m-0 border-0 bg-transparent p-0",
+  "items-center gap-x-2 text-xs text-foreground",
+  "hidden pointer-fine:min-sm:[&:popover-open]:flex",
+);
+
 const shellStepperLayoutClasses = "inline-flex w-fit max-w-full [&>*]:m-0 rounded-md border-frame";
 
 const shellStepperClasses = /* @__PURE__ */ cn(
@@ -61,6 +68,8 @@ export function stepperSkinProps({
         isDisabled ? stepperValueDisabledClasses : stepperValueClasses,
       stepper: ({ disabled: isDisabled }) => (isDisabled ? stepperDisabledClasses : stepperClasses),
       stepperIcon: stepperIconClasses,
+      hint: hintTooltipClasses,
+      hintKey: hintKeyClasses,
     },
   };
 }

@@ -6,7 +6,6 @@ interface StyleStylesheetsProps {
   className?: string;
 }
 
-/* 共享基底 + 当前车道瘦方案文件两块直出代码（blueprint: site/widgets/source.md） */
 export function StyleStylesheets({ className }: StyleStylesheetsProps) {
   const tpl = findStyleTemplateByPath(useLocation().pathname);
   return (

@@ -13,7 +13,7 @@ export default function Demo() {
   return (
     <div className="flex w-full items-center justify-center">
       <div className="w-64">
-        <MultiCombobox defaultValue={["Ada Lovelace"]} options={NAMES} placeholder="Search people..." />
+        <MultiCombobox defaultValue={["Ada Lovelace", "Grace Hopper"]} options={NAMES} placeholder="Search people..." />
       </div>
     </div>
   );

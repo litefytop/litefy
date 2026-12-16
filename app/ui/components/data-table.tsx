@@ -22,15 +22,6 @@ import {
     type TableTexts,
 } from "./table";
 
-/* 数据表格（用户定 2026-12-10 重建，筛选方案 A 定稿；2026-12-11 筛面板拆成独立条目；
-   2026-12-12 列顺序落地）：
-   两行表头制——第一行列标题（单行截断），第二行固定「排序 + 筛选」两枚 icon 钮，按钮定宽、标题截断。
-   排序按列分形态：非枚举列（无 options）循环 升 → 降 → 无；枚举列开排序面板，
-   正序 / 倒序快捷 + 拖动自定义顺序。列显隐与列顺序同挂工具栏「View」面板，
-   拖柄走 useDrag 指针内核（触屏可用），外加 ArrowUp / ArrowDown 键盘路径；toolbarExtra 挂在表上方工具栏。
-   筛选面板不在本文件：列头漏斗由 `filter` 组件位渲染，传 `DataTableFilter`（或其皮肤）才出钮，
-   不传则列上 filterable 无效、筛选完全由宿主自己组合——这样不用面板的宿主不必下载
-   DatePicker / MultiCombobox / 浮层定位（拆前约 107KB 陪跑）。 */
 
 export interface DataTableProps<T> extends TableProps<T> {
     sort?: SortState<T>;
@@ -39,7 +30,6 @@ export interface DataTableProps<T> extends TableProps<T> {
     defaultFilters?: FilterRule[];
     onFiltersChange?: (rules: FilterRule[]) => void;
     remoteFilters?: boolean;
-    /* 列头筛选面板的组件位（如 DataTableFilter）：不传则不出漏斗、不渲染面板 */
     filter?: React.ComponentType<DataTableFilterProps<T>>;
     columnOrder?: string[];
     defaultColumnOrder?: string[];
@@ -93,7 +83,6 @@ const moveItem = <T,>(items: T[], from: number, to: number): T[] => {
 
 const SCROLL_EDGE = 24;
 
-/* 插入线：拖动行自身的前后槽不画线（拖回原位视同无操作） */
 const dropMark = (draggingIndex: number | null, dropIndex: number | null, index: number): "before" | "after" | undefined => {
     if (draggingIndex === null || dropIndex === null)
         return undefined;
@@ -104,9 +93,6 @@ const dropMark = (draggingIndex: number | null, dropIndex: number | null, index:
     return undefined;
 };
 
-/* 行拖拽内核（列顺序与枚举序列共用）：指针起拖、插入位提示、松手提交。
-   HTML5 拖放在触屏不派发 dragstart，这里统一走 useDrag 的指针捕获；
-   只有拖柄设 touch-action: none（皮肤），行体不拦滚动。 */
 function useRowDrag(length: number, onMove: (from: number, to: number) => void) {
     const rowRefs = React.useRef<Array<HTMLElement | null>>([]);
     const onMoveRef = React.useRef(onMove);
@@ -151,7 +137,6 @@ function useRowDrag(length: number, onMove: (from: number, to: number) => void) 
         }
     }, []);
 
-    /* 指针停在上/下边缘时按帧滚面板，滚动后行位置变了要重算插入位 */
     const tick = React.useCallback(function frame() {
         const scroller = scrollRef.current;
         if (!scroller) {
@@ -256,6 +241,12 @@ function SortMenu({ field, header, options, sequence, onSort, texts, classNames 
         onSort({ key: field, direction: "asc", sequence: next });
     };
     const drag = useRowDrag(order.length, commit);
+    const applyShortcut = (direction: "asc" | "desc") => {
+        const next = order.toSorted((a, b) => (direction === "asc" ? COLLATOR.compare(a, b) : COLLATOR.compare(b, a)));
+        setOrder(next);
+        onSort({ key: field, direction: "asc", sequence: next });
+        setOpen(false);
+    };
     return (<Popover
       open={open}
       onOpenChange={openPanel}
@@ -266,20 +257,16 @@ function SortMenu({ field, header, options, sequence, onSort, texts, classNames 
       classNames={{ trigger: classNames?.filterButton, content: classNames?.filterPanel }}
     >
       <div className={classNames?.sortGroup}>
-        <ButtonRoot type="button" data-variant="text" aria-label={texts.sortAscendingText} className={classNames?.filterButton} onClick={() => {
-            onSort({ key: field, direction: "asc" });
-            setOpen(false);
-        }}>
+        {}
+        <ButtonRoot type="button" data-variant="text" data-pure-icon aria-label={texts.sortAscendingText} className={classNames?.sortButton ?? classNames?.filterButton} onClick={() => applyShortcut("asc")}>
           <ArrowUpIcon aria-hidden />
         </ButtonRoot>
-        <ButtonRoot type="button" data-variant="text" aria-label={texts.sortDescendingText} className={classNames?.filterButton} onClick={() => {
-            onSort({ key: field, direction: "desc" });
-            setOpen(false);
-        }}>
+        <ButtonRoot type="button" data-variant="text" data-pure-icon aria-label={texts.sortDescendingText} className={classNames?.sortButton ?? classNames?.filterButton} onClick={() => applyShortcut("desc")}>
           <ArrowDownIcon aria-hidden />
         </ButtonRoot>
       </div>
       <div className={classNames?.sequenceList} data-sortable-scroll="">
+        {}
         {order.map((value, index) => (<div
           key={value}
           data-sortable-row=""
@@ -288,13 +275,13 @@ function SortMenu({ field, header, options, sequence, onSort, texts, classNames 
           data-drop={dropMark(drag.draggingIndex, drag.dropIndex, index)}
           ref={drag.setRowRef(index)}
           className={classNames?.sequenceRow}
+          onPointerDown={drag.handlePointerDown}
         >
           <button
             type="button"
             data-drag-handle=""
             aria-label={`${value}, ${texts.sequenceHandleText}`}
             className={classNames?.dragHandle}
-            onPointerDown={drag.handlePointerDown}
             onKeyDown={(event) => drag.handleKeyDown(event, index)}
           >
             <GripVerticalIcon aria-hidden />
@@ -378,6 +365,7 @@ export function DataTable<T extends object>({
     zebra = false,
     virtual = false,
     rowHeight = DEFAULT_ROW_HEIGHT,
+    bodyHeight,
     className,
     classNames,
     styles,
@@ -433,7 +421,6 @@ export function DataTable<T extends object>({
             setInternalOrder(next);
         onColumnOrderChange?.(next);
     };
-    /* 顺序按 key 解析：不存在的 key 忽略，未列出的列按 columns 原序补尾 */
     const orderedColumns = React.useMemo(() => {
         const byKey = new Map<string, TableColumn<T>>(columns.map((column) => [column.key, column]));
         const seen = new Set<string>();
@@ -481,7 +468,6 @@ export function DataTable<T extends object>({
                 return column.compare(a, b);
             return COLLATOR.compare(textOf(a, sort.key), textOf(b, sort.key));
         });
-        /* 倒序整表反转（与实验壳同口径）：并列项的相对次序也一并翻转 */
         return sort.direction === "desc" ? ascending.toReversed() : ascending;
     }, [filteredRows, sort, columns]);
 
@@ -584,6 +570,7 @@ export function DataTable<T extends object>({
       zebra={zebra}
       virtual={virtual}
       rowHeight={rowHeight}
+      bodyHeight={bodyHeight}
       headExtra={headExtra}
       selectable={false}
       selectedSet={EMPTY_SELECTION_SET}

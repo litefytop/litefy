@@ -1,6 +1,6 @@
 ---
-title: ListBox 列表
-description: 支持键盘导航、高亮、选中与滚动到底回调的选择列表容器
+title: ListBox 选择列表
+description: 可独立使用的选择列表——键盘导航、高亮、选中、勾选模式与滚动到底回调
 ---
 
 ## 安装
@@ -40,6 +40,10 @@ description: 支持键盘导航、高亮、选中与滚动到底回调的选择�
 | `styles`            | `{ root?: React.CSSProperties; empty?: React.CSSProperties; groups?: React.CSSProperties; item?: React.CSSProperties; groupHeader?: React.CSSProperties }` | `root` 控制内层列表，`empty` 控制空态，`groups` 控制分组容器；`item` 与 `groupHeader` 控制行与组标题 |
 | `bare` | `boolean` | 去掉面板外壳（边框、背景、内边距），只渲染滚动区，用于嵌进已有浮层，默认 `false` |
 | `pointerHighlight` | `boolean` | 指针进入行即写入同一个高亮索引，默认 `true`；阅读型列表传 `false`，改由行自身 hover 出反馈 |
+| `isSelected` | `(item: T, index: number) => boolean` | 勾选模式判定：提供即按多选清单渲染——行 `aria-selected` 读勾选态，视口挂 `aria-multiselectable`，勾选（`data-selected`）与高亮（`data-highlighted`）分家 |
+| `onToggleCheck` | `(item: T, index: number) => void` | 勾选切换：勾选模式下 `Space` / `Enter` 与整行点击都触发，面板不关、不触发 `onSelect` |
+| `autoFocus` | `boolean` | 挂载即聚焦视口，独立页省一次点击；浮层宿主勿传——面板子件常驻挂载，开合交接由浮层首焦点规则兜底，默认 `false` |
+| `aria-label` | `string` | 视口可访问名 |
 
 禁用行使用 `bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`，不叠加透明度或灰度滤镜。
 
@@ -76,12 +80,15 @@ description: 支持键盘导航、高亮、选中与滚动到底回调的选择�
 | --- | --- |
 | `ArrowDown` | 高亮移动到下一项——无高亮时移到第一项；高亮项会自动滚动到可视区域 |
 | `ArrowUp` | 高亮移动到上一项——无高亮时移到最后一项；高亮项会自动滚动到可视区域 |
-| `Enter` / `Space` | 选中当前高亮项 |
+| `Enter` / `Space` | 单选：选中当前高亮项；勾选模式（传入 `isSelected`）：切换当前高亮行的勾选且面板不关 |
+
+键盘把焦点交给视口（如 `Tab` 进入）且尚无高亮时，首个可用项自动高亮；指针点击不触发。
 
 ## 数据属性
 
 | 属性 | 描述 |
 | --- | --- |
 | `[data-highlighted]` | 位于每个条目上——键盘高亮落在该项上时存在 |
+| `[data-selected]` | 位于勾选模式（传入 `isSelected`）的已选条目上——该行同时带 `aria-selected="true"` |
 | `[data-disabled]` | 位于禁用条目上——该行同时带 `aria-disabled="true"` |
 | `[data-ordered]` | 位于根元素上——列表有序时存在 |

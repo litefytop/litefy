@@ -5,10 +5,6 @@ import { popoverClasses } from "./popover";
 import { buttonVariants } from "./button";
 
 
-/* Button group of 44px cells: the item wrapper owns the height, the rendered
-   child (anchor / button) stretches to fill it, so hover paint covers the
-   whole cell instead of just the text line. Dividers and the frame stay with
-   the consumer. */
 const itemClasses =
   "flex h-11 min-w-0 items-center whitespace-nowrap " +
   "[&>*]:flex [&>*]:h-full [&>*]:min-w-0 [&>*]:items-center [&>*]:whitespace-nowrap";

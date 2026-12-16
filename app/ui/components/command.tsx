@@ -10,6 +10,8 @@ import type { SlotClassName } from "../utils/cn";
 export type CommandItemConfig = {
     label: React.ReactNode;
     value?: string;
+    description?: React.ReactNode;
+    meta?: React.ReactNode;
     icon?: React.ReactNode;
     shortcut?: React.ReactNode;
     keywords?: string[];
@@ -47,12 +49,18 @@ type CommandRenderItemState = {
     disabled: boolean;
 };
 export type CommandRenderItem = (item: CommandItemConfig, state: CommandRenderItemState) => React.ReactNode;
-function defaultRenderItem(item: CommandItemConfig, { disabled }: CommandRenderItemState, classNames?: Pick<CommandListClassNames, "itemIcon" | "itemLabel" | "shortcut">) {
+function defaultRenderItem(item: CommandItemConfig, { disabled }: CommandRenderItemState, classNames?: Pick<CommandListClassNames, "itemIcon" | "itemBody" | "itemLabel" | "itemDescription" | "itemMeta" | "shortcut">) {
     return (<>
     {item.icon && (<span className={classNames?.itemIcon} aria-hidden>
         {item.icon}
       </span>)}
-    <span className={classNames?.itemLabel} data-disabled={disabled || undefined}>{item.label}</span>
+    <span className={classNames?.itemBody}>
+      <span className={classNames?.itemLabel} data-disabled={disabled || undefined}>{item.label}</span>
+      {item.description && (<span className={classNames?.itemDescription} data-disabled={disabled || undefined}>
+          {item.description}
+        </span>)}
+    </span>
+    {item.meta && <span className={classNames?.itemMeta}>{item.meta}</span>}
     {item.shortcut && (<kbd className={classNames?.shortcut}>
         {item.shortcut}
       </kbd>)}
@@ -205,7 +213,10 @@ export interface CommandListClassNames {
     item?: SlotClassName;
     label?: string;
     itemIcon?: string;
+    itemBody?: string;
     itemLabel?: string;
+    itemDescription?: string;
+    itemMeta?: string;
     shortcut?: string;
     empty?: string;
 }
@@ -221,15 +232,13 @@ export interface CommandListProps extends Omit<React.ComponentProps<"div">, "chi
 }
 export function CommandList({ empty, renderItem, className, classNames, styles, ...props }: CommandListProps) {
     const { rows, listId, highlightIndex, setHighlightIndex, selectRow } = useCommandContext();
-    if (rows.length === 0 && empty === null)
-        return null;
     const hasGroups = rows.some((row) => row.group !== null);
     const render = renderItem ?? ((item, state) => defaultRenderItem(item, state, classNames));
     return (<div {...props}>
       <ListBox id={listId} items={rows} getKey={(row, index) => row.item.value ?? index} getGroup={hasGroups ? (row) => row.group ?? "" : undefined} renderGroupHeader={hasGroups ? (group) => group : undefined} renderItem={(row, index) => render(row.item, {
             highlighted: highlightIndex === index,
             disabled: Boolean(row.item.disabled),
-        })} isItemDisabled={(row) => Boolean(row.item.disabled)} empty={empty ?? "No results"} highlightIndex={highlightIndex} onHighlightChange={setHighlightIndex} onSelect={selectRow} className={className} classNames={{ root: classNames?.rows, item: classNames?.item, groupHeader: classNames?.label, empty: classNames?.empty }} styles={{ item: styles?.item, groupHeader: styles?.label }}/>
+        })} isItemDisabled={(row) => Boolean(row.item.disabled)} empty={empty === null ? undefined : empty ?? "No results"} highlightIndex={highlightIndex} onHighlightChange={setHighlightIndex} onSelect={selectRow} className={className} classNames={{ root: classNames?.rows, item: classNames?.item, groupHeader: classNames?.label, empty: classNames?.empty }} styles={{ item: styles?.item, groupHeader: styles?.label }}/>
     </div>);
 }
 export interface CommandProps extends Omit<React.ComponentProps<"button">, "children" | "className" | "style" | "type" | "onSelect"> {
@@ -266,7 +275,10 @@ export interface CommandProps extends Omit<React.ComponentProps<"button">, "chil
         item?: SlotClassName;
         label?: string;
         itemIcon?: string;
+        itemBody?: string;
         itemLabel?: string;
+        itemDescription?: string;
+        itemMeta?: string;
         shortcut?: string;
         empty?: string;
     };
@@ -302,7 +314,7 @@ export function Command({ items, trigger, open: controlledOpen, defaultOpen = fa
         }} className={classNames?.root}>
           <CommandInput placeholder={placeholder} className={classNames?.input} inputClassNames={classNames?.field} classNames={{ icon: classNames?.searchIcon }} trailing={trailing}/>
 
-          <CommandList empty={empty} renderItem={renderItem} className={classNames?.list} classNames={{ rows: classNames?.rows, item: classNames?.item, label: classNames?.label, itemIcon: classNames?.itemIcon, itemLabel: classNames?.itemLabel, shortcut: classNames?.shortcut, empty: classNames?.empty }} styles={{ item: styles?.item, label: styles?.label }}/>
+          <CommandList empty={empty} renderItem={renderItem} className={classNames?.list} classNames={{ rows: classNames?.rows, item: classNames?.item, label: classNames?.label, itemIcon: classNames?.itemIcon, itemBody: classNames?.itemBody, itemLabel: classNames?.itemLabel, itemDescription: classNames?.itemDescription, itemMeta: classNames?.itemMeta, shortcut: classNames?.shortcut, empty: classNames?.empty }} styles={{ item: styles?.item, label: styles?.label }}/>
           {hints !== null && <CommandFooter navigate={hints?.navigate} open={hints?.open} close={hints?.close} className={classNames?.footer} classNames={{ hint: classNames?.hint, hintKey: classNames?.hintKey }}/>}
         </CommandRoot>
       </Dialog>

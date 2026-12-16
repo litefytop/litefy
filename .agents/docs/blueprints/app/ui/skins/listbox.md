@@ -1,6 +1,6 @@
 # ListBox 皮肤（app/ui/skins/listbox.tsx）
 
-做什么：ListBox 皮肤——`ListBox`、`OrderedListBox`，以及供宿主装配的 `listBoxClasses` / `listBoxPartClasses` / `listBoxViewportClasses` / `listBoxFrameClasses` / `listBoxItemClasses` / `listBoxRowClasses` / `listBoxPanelRowClasses` / `listBoxOptionActiveClasses`。
+做什么：ListBox 皮肤——`ListBox`、`OrderedListBox`，以及供宿主装配的 `listBoxClasses` / `listBoxPartClasses` / `listBoxViewportClasses` / `listBoxFrameClasses` / `listBoxItemClasses` / `listBoxRowClasses` / `listBoxPanelRowClasses` / `listBoxOptionActiveClasses` / `listBoxItemDisabledClasses`。
 
 ## 组合
 
@@ -16,7 +16,7 @@
 3. 高亮一条车道（用户定 2026-12-12：全部统一，不再按宿主分道）：
    - `listBoxOptionActiveClasses`：只写 `data-[highlighted=true]`（`accent` 背景 + 配对前景 `accent-fg`）——全库唯一高亮配方。指针接管由骨架内建（`.agents/docs/blueprints/app/ui/components/listbox.md`），所以任何宿主都不写 `hover:` 半边、也不再各挑一条道；旧的两条车道与「面板宿主自己拼行串」的做法作废。
    - `listBoxPanelRowClasses`：`listBoxRowClasses` + 上面那条，面板宿主直取（`listBoxClasses.item` 即它——宿主整包透传 `listBoxClasses` 也不会丢高亮）；宿主不得再自拼高亮串，只在需要改布局时叠布局类。
-   - 独立列表阅读档（用户定 2026-12-05，仅 `ListBox` / `OrderedListBox` 自身使用）：选中行读品牌字、不铺包裹底，hover 自出 `accent` 填充（`listBoxItemClasses` 自带）；骨架对这两个组件传 `pointerHighlight={false}`，指针不挪高亮，键盘与 hover 各自发声。
+   - 独立列表行（用户定 2026-12-16 修订，收编 2026-12-05 阅读档）：键盘高亮与指针 hover 共吃共享 accent 车道，隐形键盘档取消；接管列表（默认）hover 由骨架指针接管写同一 `highlightIndex`，`pointerHighlight={false}` 的阅读型列表保留 hover: 半边作指针反馈。`listBoxItemDisabledClasses` 为禁用行车道，供兄弟皮肤装配行槽复用。
 4. 行：regular 档 `px-3 py-snug`——行保持块布局（内容任意），44 下限由 padding 反解行盒而非 min-height（min-height 会把单行顶居中）；`text-sm` + `font-field`；行分隔 `border-b-hair` 发丝档（一边 0 一边整划，末行无线）；高亮观感按第 3 条（面板档铺 `accent` 底、阅读档读品牌字）。禁用态由 ListBox 自答。
 5. 紧凑档位 `size`：`"regular"`（默认）与 `"compact"` 两档。compact 是密集行档——行 `px-2 py-1`（28px 行高，padding 反解同 regular 机制）、去行分隔线（组内不画 `border-b-hair`，末行无线随之消失）、组头同紧凑 `px-2 py-1`；高亮车道、阅读档、禁用机制与宽度车道全部沿用 regular。紧凑档服务表格布局旁的密集面板（筛选面板、列选择器一类），宿主仍可用 `bare` 决定是否自带框。
 6. 组头：底色条（底色方案自答）+ `py-snug` 与行同高（44 命中梯，同高不同权）+ `text-sm leading-5`（与行同节奏，不另设小字号）+ `control-label`（label 比交互正文大，字族字重双轴区分） + `foreground` 文字色，同款下分隔。

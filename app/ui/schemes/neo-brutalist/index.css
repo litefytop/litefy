@@ -4,8 +4,6 @@
   --paper-surface: #fafafa;
   --paper-ink: #0a0a0a;
 
-  /* Fill lane (blueprint rule 4) — pure-colour scheme: every role answers none,
-     so the isomorphic bg-* utilities render exactly like no fill. */
   --fill-background: none;
   --fill-muted: none;
   --fill-primary: none;
@@ -20,21 +18,17 @@
   --fill-warning: none;
   --fill-warning-hover: none;
   --swipe-action-w: 4rem;
-  --background: oklch(98.5% 0 none); /* 日档中性白 ≈ #fafafa，暖纸 96% 偏暗（用户定 2026-12-07） */
+  --background: oklch(98.5% 0 none); 
   --foreground: #0a0a0a;
   --muted: oklch(89.7% 0.196 126.665);
   --muted-fg: #0a0a0a;
-  --disabled: oklch(92.2% 0 none); /* 禁用档固定中性灰 200 档，不随身份色 muted 走 */
+  --disabled: oklch(92.2% 0 none); 
   --disabled-fg: oklch(43.9% 0 none);
   --accent: oklch(90.5% 0.182 98.111);
-  /* Typography lane / secondary ink (blueprint ui/schemes/typography.md 档 16):
-     the canvas's weaker ink — annotations, readings, inactive rows. Not the
-     muted surface's ink: muted-fg pairs with g-muted only. */
   --typo-secondary-color: #525252;
   --typo-secondary-color-dark: #d4d4d4;
   --border: #0a0a0a;
 
-  /* shadcn-aligned alias slots (schemes.md target state 2026-12-04 rule 2) */
   --card: var(--background);
   --card-fg: var(--foreground);
   --popover: var(--background);
@@ -42,13 +36,8 @@
   --input: var(--border);
   --shadow-color: var(--foreground);
 
-  /* primary family answers the user-set 2026-12-05 trio: --primary is the
-     strong variant — the solid lane (bg-primary + text-primary-fg)
-     and the brand text / marker / stroke colour; the foreground pairs with
-     the strong block. */
   --primary: oklch(64.5% 0.246 16.439);
   --primary-hover: oklch(71.2% 0.194 13.428);
-  /* Chart anchor: acid lime-500, decoupled from the brand rose (user 2026-12-12). */
   --chart: oklch(76.8% 0.233 130.85);
   --primary-fg: #0a0a0a;
   --accent-fg: #0a0a0a;
@@ -64,9 +53,6 @@
   --warning-hover: oklch(94.5% 0.129 101.54);
   --success: oklch(87.1% 0.15 154.449);
   --success-hover: oklch(92.5% 0.084 155.995);
-  /* Primary solid (64.5%) only clears 3.6:1 as text on the pale canvas, so the
-     independent text tier deepens the same rose to 52% (5.73:1); night rides
-     the hover stop (5.11:1) like every other independent answer. */
   --text-primary-independent: oklch(52% 0.22 16.439);
   --text-destructive-independent: var(--destructive-fg);
   --text-info-independent: var(--info-fg);
@@ -105,7 +91,6 @@
   --duration-lg: 200ms;
 
 
-  /* Substrate answer slots — shared utilities read these. */
   --typo-title-weight: var(--font-weight-black);
   --typo-display-weight: var(--font-weight-black);
   --typo-section-weight: var(--font-weight-bold);
@@ -133,35 +118,19 @@
 .dark {
   color-scheme: dark;
 
-  /* Night board keeps the DAY identity palette — no hue inversion (user call
-     2026-12-07, replaces the rCmm dark-surface ruling): only background and
-     foreground trade lightness (warm near-black stone-900 canvas ≈ #1a1815,
-     paper-white text) and the border flips to paper so outlines survive on
-     the dark canvas. Muted stays lime-300, accent yellow-300, primary
-     rose-500 with ink foreground — the acid-green bar carries the pop against
-     the dark canvas, and primary blocks read at full daytime strength. */
-  --background: oklch(28% 0.006 56.043); /* night canvas lifted to L28 — below the near-black band so the derived track keeps a visible groove */
+  --background: oklch(28% 0.006 56.043); 
   --foreground: #fafafa;
   --muted: oklch(89.7% 0.196 126.665);
   --muted-fg: #0a0a0a;
-  --disabled: oklch(26.9% 0 none); /* 禁用档固定中性灰 800 档 */
+  --disabled: oklch(26.9% 0 none); 
   --disabled-fg: oklch(70.8% 0 none);
   --accent: oklch(90.5% 0.182 98.111);
   --border: #fafafa;
-  /* Night pins the hard-shadow ink (user call 2026-12-10, 方案 2: shadows stay
-     ink on both shelves, read via lightness difference — never invert). Day
-     reads --foreground (#0a0a0a); night keeps that same ink literally instead
-     of following the flipped paper foreground, and the white border above
-     carries the boundary duty. */
   --shadow-color: #0a0a0a;
   --primary: oklch(64.5% 0.246 16.439);
   --primary-hover: oklch(71.2% 0.194 13.428);
   --primary-fg: #0a0a0a;
   --accent-fg: #0a0a0a;
-  /* Night keeps a strong solid brand block on the dark canvas; the hover tier
-     lifts one family stop lighter so the ink foreground keeps clearing AA. */
-  /* Night retargets the checked ring at the strong block (visible on the
-     dark canvas), mirroring the day answer. */
   --shadow-checked: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
   --text-primary-independent: var(--primary-hover);
   --text-destructive-independent: var(--destructive-hover);
@@ -170,8 +139,6 @@
   --text-warning-independent: var(--warning-hover);
 }
 
-/* ③ Theme presets — design values only. Colour mapping, variants, role
-   utilities and the reading-scope base contract live in ../base.css. */
 @theme {
 
   --font-sans: Inter, system-ui, sans-serif;
@@ -252,7 +219,6 @@
   --padding-loose: calc((var(--height-control) - 1.625rem) / 2);
   --height-control: 2.75rem;
   --height-field: 2.75rem;
-  --height-compact: 1.75rem;
   --min-width-control: var(--height-control);
   --width-control: var(--height-control);
   --size-control: var(--height-control);
@@ -272,17 +238,12 @@
   --font-weight-emphasis: 700;
   --font-weight-strong: 900;
   --inset-hit: 0.375rem;
-  /* Hover never translates the box: a lift slides the hit area off a pointer
-     resting on the edge, oscillating :hover. The deepening glow carries hover;
-     the displacement channel is press-only (crush lands on the shadow). */
   --translate-lift: 0rem;
   --translate-crush: 0.25rem;
   --transition-duration-frame: 150ms;
   --ease-frame: ease-out;
 }
 
-/* ④ Signature patches — reduced motion, selection and this scheme's lattice
-   wave. Swipe-hint keyframes and print takeover are shared in base.css. */
 
 @layer base {
   ::selection {
@@ -291,8 +252,6 @@
   }
 }
 
-/* Reduced motion — unlayered: the duration tokens live in an unlayered :root
-   block, so zeroing must sit outside @layer base to outrank them. */
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion="full"]) {
     --duration-sm: 0ms;
@@ -336,4 +295,3 @@
   }
 }
 
-/* ⑤ Runtime palette ramps and tokens stay above; no second component source. */

@@ -25,18 +25,15 @@ interface CollapseGroupBaseProps extends CollapseRootProps {
     items: CollapseItemConfig[];
     disabled?: boolean;
     common?: CollapseGroupCommon;
-    /** 组级内容展开方向：`down`（默认）面板在触发器下方展开；`up` 面板在触发器上方展开；item 级 `direction` 可覆盖 */
     direction?: "up" | "down";
 }
 export interface CollapseGroupMultipleProps extends CollapseGroupBaseProps {
-    /** 默认多开模式：各项独立展开 */
     accordion?: false;
     defaultActiveKeys?: string[];
     activeKeys?: string[];
     onKeyChange?: (keys: string[]) => void;
 }
 export interface CollapseGroupAccordionProps extends CollapseGroupBaseProps {
-    /** 手风琴模式：同一时间最多展开一项，点击已展开项可将其收起（允许全部关闭） */
     accordion: true;
     defaultActiveKeys?: string;
     activeKeys?: string | undefined;

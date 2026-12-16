@@ -107,7 +107,6 @@ layout:
   spacing-base: 0.25rem
   height-control: 2.75rem
   height-field: 2.75rem
-  height-compact: 1.75rem
   stroke: 4px
   padding-control-x: 0.75rem
   padding-panel: 1.5rem

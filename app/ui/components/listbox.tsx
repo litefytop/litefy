@@ -8,6 +8,8 @@ export type ListBoxNavigationProps<T> = {
     onSelect?: (item: T, index: number) => void;
     onScrollBottom?: () => void;
     isItemDisabled?: (item: T, index: number) => boolean;
+    isSelected?: (item: T, index: number) => boolean;
+    onToggleCheck?: (item: T, index: number) => void;
 };
 export type ListBoxNavigation = {
     rootRef: React.RefObject<HTMLDivElement | null>;
@@ -16,9 +18,6 @@ export type ListBoxNavigation = {
     handleKeyDown: (e: React.KeyboardEvent<HTMLElement>) => void;
     handleScroll: (e: React.UIEvent<HTMLElement>) => void;
 };
-/* 高亮步进的正本（用户定 2026-12-12）：↑↓ 环绕移动并跳过禁用项，`current` 为 null 时落到首 / 末个可用项。
-   除 ListBox 自身外，自己持有高亮索引的宿主（Cascader 把触发钮当焦点主，面板不让焦）也复用它，
-   不再各写一份环绕规则。 */
 export function stepListBoxIndex(length: number, current: number | null, delta: 1 | -1, isDisabled?: (index: number) => boolean): number | null {
     if (length === 0)
         return null;
@@ -31,10 +30,7 @@ export function stepListBoxIndex(length: number, current: number | null, delta: 
     }
     return null;
 }
-/* 全库唯一的键盘高亮内核（用户定 2026-12-12：ListBox 全系统一，不再各宿主自写）：
-   ↑↓ 环绕移高亮并跳过禁用行、Enter/Space 选中、受控/非受控双模、滚动到底回调。
-   输入框驱动的宿主（Combobox / Command / MultiCombobox）经 useCombobox 复用同一份逻辑。 */
-export function useListBoxNavigation<T>({ items, highlightIndex: controlledHighlight, onHighlightChange, onSelect, onScrollBottom, isItemDisabled }: ListBoxNavigationProps<T>): ListBoxNavigation {
+export function useListBoxNavigation<T>({ items, highlightIndex: controlledHighlight, onHighlightChange, onSelect, onScrollBottom, isItemDisabled, isSelected, onToggleCheck }: ListBoxNavigationProps<T>): ListBoxNavigation {
     const rootRef = React.useRef<HTMLDivElement | null>(null);
     const [uncontrolledHighlight, setUncontrolledHighlight] = React.useState<number | null>(null);
     const isControlled = controlledHighlight !== undefined;
@@ -54,7 +50,7 @@ export function useListBoxNavigation<T>({ items, highlightIndex: controlledHighl
         if (highlightIndex === null)
             return;
         const el = rootRef.current?.querySelector<HTMLElement>("[data-highlighted='true']");
-        el?.scrollIntoView({ block: "nearest", behavior: "instant" });
+        el?.scrollIntoView?.({ block: "nearest", behavior: "instant" });
     }, [highlightIndex]);
     const moveHighlight = (delta: 1 | -1) => {
         const next = stepListBoxIndex(items.length, highlightIndex, delta, isItemDisabled === undefined
@@ -78,7 +74,11 @@ export function useListBoxNavigation<T>({ items, highlightIndex: controlledHighl
             if (highlightIndex >= items.length)
                 return;
             e.preventDefault();
-            if (!isItemDisabled?.(items[highlightIndex], highlightIndex))
+            if (isItemDisabled?.(items[highlightIndex], highlightIndex))
+                return;
+            if (typeof isSelected === "function")
+                onToggleCheck?.(items[highlightIndex], highlightIndex);
+            else
                 onSelect?.(items[highlightIndex], highlightIndex);
         }
     };
@@ -91,8 +91,7 @@ export function useListBoxNavigation<T>({ items, highlightIndex: controlledHighl
             onScrollBottom();
         }
     };
-    return { rootRef, highlightIndex, setHighlightIndex, handleKeyDown, handleScroll };
-}
+    return { rootRef, highlightIndex, setHighlightIndex, handleKeyDown, handleScroll };}
 export interface ListBoxClassNames {
     viewport?: string;
     item?: SlotClassName;
@@ -123,8 +122,11 @@ export interface ListBoxProps<T> {
     onScrollBottom?: () => void;
     onItemMouseMove?: (item: T, index: number) => void;
     isItemDisabled?: (item: T, index: number) => boolean;
-    /** 指针进入行即写入同一 highlightIndex（默认 true，高亮单源）；阅读型列表传 false，由行自身 hover 出反馈 */
     pointerHighlight?: boolean;
+    isSelected?: (item: T, index: number) => boolean;
+    onToggleCheck?: (item: T, index: number) => void;
+    autoFocus?: boolean;
+    "aria-label"?: string;
     className?: string;
     style?: React.CSSProperties;
     classNames?: ListBoxClassNames;
@@ -146,7 +148,7 @@ function groupItems<T>(items: T[], getGroup: (item: T, index: number) => string)
     });
     return Array.from(map.entries());
 }
-function ListBoxView<T>({ ordered = false, size = "lg", id, items, getKey, getGroup, renderGroupHeader, renderItem, empty, highlightIndex, onHighlightChange, onSelect, onScrollBottom, onItemMouseMove, isItemDisabled, pointerHighlight = true, className, style, classNames = EMPTY_CLASS_NAMES, styles = EMPTY_STYLES, }: ListBoxProps<T> & {
+function ListBoxView<T>({ ordered = false, size = "lg", id, items, getKey, getGroup, renderGroupHeader, renderItem, empty, highlightIndex, onHighlightChange, onSelect, onScrollBottom, onItemMouseMove, isItemDisabled, isSelected, onToggleCheck, autoFocus, pointerHighlight = true, "aria-label": ariaLabel, className, style, classNames = EMPTY_CLASS_NAMES, styles = EMPTY_STYLES, }: ListBoxProps<T> & {
     ordered?: boolean;
 }) {
     const controller = useListBoxNavigation({
@@ -156,26 +158,51 @@ function ListBoxView<T>({ ordered = false, size = "lg", id, items, getKey, getGr
         onSelect,
         onScrollBottom,
         isItemDisabled,
+        isSelected,
+        onToggleCheck,
     });
+    React.useLayoutEffect(() => {
+        if (autoFocus)
+            controller.rootRef.current?.focus();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+    const handleViewportFocus = (e: React.FocusEvent<HTMLDivElement>) => {
+        if (controller.highlightIndex !== null)
+            return;
+        let keyboardFocus = false;
+        try {
+            keyboardFocus = e.currentTarget.matches(":focus-visible");
+        }
+        catch {
+        }
+        if (!keyboardFocus)
+            return;
+        const first = items.findIndex((item, index) => !isItemDisabled?.(item, index));
+        if (first !== -1)
+            controller.setHighlightIndex(first);
+    };
     const hasGroup = !ordered && typeof getGroup === "function" && typeof renderGroupHeader === "function";
     const Tag = ordered ? "ol" : "ul";
     const generatedId = React.useId();
     const listBaseId = id ?? generatedId;
-    /* 高亮索引可能来自上一批 items（结果集变短 / 清空后受控方 state 尚未回收）：越界按无高亮处理，
-       不得把 undefined 当行交给 isItemDisabled —— 宿主直读行字段，越界读取会在渲染期抛错。 */
     const activeIndex = controller.highlightIndex !== null && controller.highlightIndex >= 0 && controller.highlightIndex < items.length
         ? controller.highlightIndex
         : null;
     const activeDescendant = activeIndex === null || isItemDisabled?.(items[activeIndex], activeIndex)
         ? undefined
         : `${listBaseId}-${activeIndex}`;
-    const viewport = (content: React.ReactNode) => (<div ref={controller.rootRef} id={listBaseId} data-size={size} role="listbox" aria-activedescendant={activeDescendant} tabIndex={0} onKeyDown={controller.handleKeyDown} onScroll={controller.handleScroll} className={[classNames.viewport, className].filter(Boolean).join(" ") || undefined} style={style}>
+    const viewport = (content: React.ReactNode) => (<div ref={controller.rootRef} id={listBaseId} data-size={size} role="listbox" aria-multiselectable={typeof isSelected === "function" || undefined} aria-label={ariaLabel} aria-activedescendant={activeDescendant} tabIndex={0} onKeyDown={controller.handleKeyDown} onFocus={handleViewportFocus} onScroll={controller.handleScroll} className={[classNames.viewport, className].filter(Boolean).join(" ") || undefined} style={style}>
       {content}
     </div>);
     const row = (item: T, index: number) => {
         const disabled = isItemDisabled?.(item, index) ?? false;
-        return (<li id={`${listBaseId}-${index}`} key={getKey?.(item, index) ?? index} role="option" aria-selected={controller.highlightIndex === index} data-highlighted={controller.highlightIndex === index || undefined} data-disabled={disabled || undefined} aria-disabled={disabled || undefined} onClick={disabled ? undefined : () => onSelect?.(item, index)} onMouseMove={disabled ? undefined : () => {
-                /* 指针接管内建（用户定 2026-12-12）：hover 与键盘写同一个 highlightIndex，任何时刻只亮一行 */
+        const checked = isSelected?.(item, index) ?? false;
+        return (<li id={`${listBaseId}-${index}`} key={getKey?.(item, index) ?? index} role="option" aria-selected={typeof isSelected === "function" ? checked : controller.highlightIndex === index} data-selected={typeof isSelected === "function" && checked ? "" : undefined} data-highlighted={controller.highlightIndex === index || undefined} data-disabled={disabled || undefined} aria-disabled={disabled || undefined} onClick={disabled ? undefined : () => {
+                if (typeof isSelected === "function")
+                    onToggleCheck?.(item, index);
+                else
+                    onSelect?.(item, index);
+            }} onMouseMove={disabled ? undefined : () => {
                 if (pointerHighlight && controller.highlightIndex !== index)
                     controller.setHighlightIndex(index);
                 onItemMouseMove?.(item, index);

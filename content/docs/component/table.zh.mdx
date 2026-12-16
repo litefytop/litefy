@@ -45,6 +45,7 @@ description: 共享同一渲染引擎的纯展示表格——列渲染、caption
 | `zebra` | `boolean` | 按数据顺序给奇数行着色，默认 `false` |
 | `virtual` | `boolean` | 只渲染行的可见窗口，默认 `false` |
 | `rowHeight` | `number` | 虚拟滚动的行距；必须与实际行高一致，默认 `45`（44px 控件高行 + 1px 分隔线） |
+| `bodyHeight` | `number` | 表体滚动视口高度（px）：虚拟滚动的可见行数按它除以行高取，体容器同步限高；不传走皮肤缺省档 |
 | `className` | `string` | 自定义类名，加在外层包裹上；默认 `w-full min-w-0` |
 | `classNames` | `table` / `col` / `caption` / `frame` / `head` / `headContent` / `headRow` / `headCell` / `headLabel` / `body` / `row` / `cell` / `cellCollapse` / `empty` | 各部件自定义类 |
 | `styles` | `{ wrapper?, table? }` | 外层包裹与两张表的行内样式 |

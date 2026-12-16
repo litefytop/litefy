@@ -13,9 +13,6 @@ export interface UseComboboxReturn {
     handleKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => void;
     reset: () => void;
 }
-/* 输入框驱动的列表导航（用户定 2026-12-12：全库一套内核）：
-   ↑↓ / Enter 全交给 useListBoxNavigation，本层只做输入框特有的取舍——
-   面板未开或列表为空不处理，空格放行给输入法。 */
 export function useCombobox<T>({ open, items, isItemDisabled, onSelect, }: UseComboboxOptions<T>): UseComboboxReturn {
     const navigation = useListBoxNavigation<T>({
         items,

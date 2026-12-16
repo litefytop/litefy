@@ -70,6 +70,7 @@ description: 数值输入框——原生 `type=number`（触发器、滚轮与�
 | `ArrowUp` / `ArrowDown` | 按 `step` 步进数值，受 `min` / `max` 钳制——归浏览器原生行为 |
 | `Wheel`（聚焦后） | 滚轮步进，由浏览器原生处理 |
 | `Blur` | 失焦时规范化编辑后的数值（非数字清空、正整数取整、钳位到 `min` / `max`） |
+| `Delete` / `Backspace` / `Cut` | 清空输入框时经 `onValueChange` 发射 `undefined`（受控值同步为空）；`1e` 等非法中间态仍等失焦裁决 |
 
 ## 数据属性
 

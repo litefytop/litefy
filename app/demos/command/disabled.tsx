@@ -1,12 +1,12 @@
 "use client";
 
 import { Command } from "@/ui/skins";
-import { House, LogOut, Settings } from "@/components/icons";
+import { House, Settings, UserRound } from "@/components/icons";
 
 const items = [
   { label: "Go home", value: "home", icon: <House /> },
   { label: "Open settings", value: "settings", icon: <Settings />, shortcut: "⌘," },
-  { label: "Sign out", value: "sign-out", icon: <LogOut /> },
+  { label: "View profile", value: "profile", icon: <UserRound /> },
 ];
 
 export default function Demo() {

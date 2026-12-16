@@ -58,22 +58,16 @@ export function Cascader({ tree, disabled, width, className, classNames, chevron
             mountedRef.current = true;
             return;
         }
-        /* 隐藏域变化要自己派 change，字段机制靠它重验（与 Select 同款） */
         if (name)
             hiddenRef.current?.dispatchEvent(new CustomEvent("change", { bubbles: true, detail: selected?.value }));
     }, [selected, name]);
     const triggerRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
     const levels = React.useMemo(() => [{ items: tree, id: "root" }, ...path.map((node) => ({ items: node.children ?? [], id: node.value }))], [path, tree]);
-    /* 每层高亮由触发钮驱动（用户定 2026-12-12：触发钮是焦点主，面板不再抢焦点）：
-       层级作键，指针接管与键盘走同一个索引；项目换树后旧索引越界的，读数时按 null 兜底 */
     const [highlights, setHighlights] = React.useState<Record<number, number | null>>({});
     const highlightAt = (level: number, length: number) => {
         const value = highlights[level];
         return value === undefined || value === null || value >= length ? null : value;
     };
-    /* 焦点永远回到「驱动面板的那枚面包屑」（用户定 2026-12-12）：面板 L 挂在面包屑 L-1 上（L 为 0 时挂空态触发钮），
-       所以进下级落新面包屑、选完叶子落已选面包屑、← 退级落上一级；目标按钮随渲染卸载时向下探到最近的可聚焦面包屑，
-       焦点不会掉到 body */
     const pendingFocus = React.useRef<number | null>(null);
     const requestFocus = (crumb: number) => {
         pendingFocus.current = Math.max(0, crumb);
@@ -81,8 +75,6 @@ export function Cascader({ tree, disabled, width, className, classNames, chevron
     React.useEffect(() => {
         if (pendingFocus.current === null)
             return;
-        /* 一次交互可能拆成多个提交（面板开合与面包屑重挂不总在同一提交里），
-           焦点放到下一帧再打分，取到的才是最终 DOM，不会落在已卸载的旧触发钮上 */
         const frame = requestAnimationFrame(() => {
             const target = pendingFocus.current;
             if (target === null)
@@ -98,7 +90,6 @@ export function Cascader({ tree, disabled, width, className, classNames, chevron
         });
         return () => cancelAnimationFrame(frame);
     });
-    /* 点面包屑即重选该级：path 截到它、面板换成同级的兄弟列表；被点的按钮随截断卸载，焦点交给上一枚 */
     const handleTriggerClick = (index: number) => {
         if (disabled)
             return;
@@ -107,10 +98,6 @@ export function Cascader({ tree, disabled, width, className, classNames, chevron
         setOpenLevel((prev) => (prev === index ? null : index));
         requestFocus(index - 1);
     };
-    /* 触发钮是焦点主（用户定 2026-12-12）：面板不抢焦点，键位全在触发钮上，与 Combobox / Select 同一套。
-       面包屑 i 驱动「它下面那层面板」——i+1 已展开就操作 i+1（选完分支焦点落在新面包屑，再按 ↓ 直接在这一级走），
-       否则操作 i（重选本级）。↑↓ 开面板并移高亮、↵ 选中高亮项（无高亮则开合）、→ 进下级或提交叶子、
-       ← 退一级并放弃本级已选、esc 关面板、Tab 放行 */
     const handleTriggerKeyDown = (index: number) => (e: React.KeyboardEvent<HTMLButtonElement>) => {
         if (disabled || e.defaultPrevented)
             return;
@@ -122,7 +109,6 @@ export function Cascader({ tree, disabled, width, className, classNames, chevron
             setPath((prev) => prev.slice(0, level));
             setSelected(null);
             setOpenLevel(level);
-            /* 打开第 level 层面板会把该级面包屑换成兄弟列表（自己卸载自己），焦点交给上一枚 */
             requestFocus(level - 1);
             if (seed !== null)
                 setHighlights((prev) => ({ ...prev, [level]: stepListBoxIndex(levels[level]?.items.length ?? 0, null, seed) }));
@@ -162,8 +148,6 @@ export function Cascader({ tree, disabled, width, className, classNames, chevron
                 if (drive === 0)
                     return;
                 e.preventDefault();
-                /* ← 回上层即放弃本级已选（用户定 2026-12-12）：path 截到上一级、清 selected，
-                   面包屑与打开的面板层级始终同一深度 */
                 setPath((prev) => prev.slice(0, drive - 1));
                 setSelected(null);
                 setOpenLevel(drive - 1);
@@ -180,9 +164,6 @@ export function Cascader({ tree, disabled, width, className, classNames, chevron
                 setOpenLevel(null);
         }
     };
-    /* 选择按「面板层级」定位，不按 path 当前长度（用户定 2026-12-12 修 bug）：← 回上层后 path 仍留深
-       层节点，若按 path.length 追加就会在更深的下标处再叠一级，反复 ←/→ 能把 path 叠过树的深度上限；
-       按 level 截断后追加，path 长度恒等于所选层级 + 1。空 children 数组按叶子处理，不生成空面板。 */
     const handleSelect = (node: CascaderNode, level: number) => {
         if (disabled)
             return;
@@ -195,26 +176,20 @@ export function Cascader({ tree, disabled, width, className, classNames, chevron
             setSelected(node);
             setOpenLevel(null);
         }
-        /* 两种情形落点同一枚面包屑：分支成为 path[level]，叶子成为索引 path.length 的已选面包屑（同样等于 level） */
         requestFocus(level);
     };
-    /* 面板级键盘（用户定 2026-12-11）：↑↓ 移高亮与 Enter/Space 选中由内嵌 ListBox 自答；
-       → 同 Enter（进下级或提交叶子）；← 回上一层级；Esc 关闭并归还焦点到触发钮 */
     const handlePanelKeyDown = (level: number) => (e: React.KeyboardEvent<HTMLDivElement>) => {
         if (disabled || e.defaultPrevented)
             return;
         if (e.key === "Escape") {
             e.preventDefault();
             setOpenLevel(null);
-            /* 面板 L 的归属面包屑是 L-1（L 为 0 时是空态触发钮） */
             requestFocus(level - 1);
             return;
         }
         if (e.key === "ArrowLeft") {
             if (level > 0) {
                 e.preventDefault();
-                /* ← 回上层即放弃本级已选（用户定 2026-12-12）：path 截到上一级、清 selected，
-                   面包屑与打开的面板层级始终同一深度 */
                 setPath((prev) => prev.slice(0, level - 1));
                 setSelected(null);
                 setOpenLevel(level - 1);
@@ -282,8 +257,6 @@ export function Cascader({ tree, disabled, width, className, classNames, chevron
           </div>)}
       </PopoverContent>);
     });
-    /* 字段壳（用户定 2026-12-15）：label / 描述 / 错误行的排版住在 ./field 的 FieldShell，控件自己做；
-       校验状态由 FormField 经 render-prop 落成 invalid / error 两个普通 props。面板是字段框的兄弟节点。 */
     const ids = useFieldIds(props.id);
     const describedBy = error ? ids.alertId : description !== undefined ? ids.hintId : props["aria-describedby"];
     return (<>

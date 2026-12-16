@@ -3,12 +3,13 @@ import { create } from "@orama/orama";
 import { createTokenizer } from "@orama/tokenizers/mandarin";
 import { useDocsSearch } from "fumadocs-core/search/client";
 import { oramaStaticClient } from "fumadocs-core/search/client/orama-static";
+import type { Item, Root } from "fumadocs-core/page-tree";
 import { Loader2, Search } from "@/components/icons";
 import * as React from "react";
 import { useLocation, useNavigate } from "react-router";
 import { toSchemeHref } from "@/lib/style-templates";
 import { cn } from "@/ui/utils/cn";
-import type { CommandItemConfig } from "../ui/components/command";
+import type { CommandConfig, CommandItemConfig } from "../ui/components/command";
 import { useSpin } from "../ui/utils/use-spin";
 import { useSiteSkin } from "./site-skin";
 
@@ -20,6 +21,7 @@ const LABELS = {
     close: "Close",
     searchDocs: "Search docs",
     noResults: "No results found",
+    pages: "Pages",
   },
   zh: {
     placeholder: "搜索文档…",
@@ -28,6 +30,7 @@ const LABELS = {
     close: "关闭",
     searchDocs: "搜索文档",
     noResults: "没有匹配的结果",
+    pages: "页面",
   },
 } as const;
 
@@ -59,24 +62,96 @@ function createSearchClient(locale: string) {
   });
 }
 
+function navItemsFromTree(tree: Root, pagesLabel: string): CommandConfig[] {
+  const pages: CommandItemConfig[] = [];
+  const groups = new Map<string, CommandItemConfig[]>();
+  const push = (group: string, item: Item) => {
+    if (!item.url) return;
+    const rows = groups.get(group) ?? [];
+    rows.push({ value: item.url, label: item.name });
+    groups.set(group, rows);
+  };
+  for (const node of tree.children ?? []) {
+    if (node.type === "separator") continue;
+    if (node.type === "page") {
+      pages.push({ value: node.url, label: node.name });
+      continue;
+    }
+    if (typeof node.name !== "string") continue;
+    if (node.index) push(node.name, node.index);
+    for (const child of node.children ?? []) {
+      if (child.type === "page") push(node.name, child);
+      else if (child.type === "folder" && child.index) push(node.name, child.index);
+    }
+  }
+  const out: CommandConfig[] = [];
+  if (pages.length > 0) out.push({ group: pagesLabel, items: pages });
+  for (const [group, items] of groups) out.push({ group, items });
+  return out;
+}
+
+function buildItems(data: unknown): CommandItemConfig[] {
+  if (!Array.isArray(data)) return [];
+  const seen = new Set<string>();
+  const rows: CommandItemConfig[] = [];
+  for (const [i, item] of data.entries()) {
+    const rec = item as unknown as {
+      content?: unknown;
+      breadcrumbs?: unknown[];
+      url?: unknown;
+      type?: unknown;
+    };
+    if (rec.type === "text") continue;
+    const title =
+      typeof rec.content === "string" || typeof rec.content === "number"
+        ? String(rec.content).replaceAll(/<\/?mark>/gu, "")
+        : `Result ${i + 1}`;
+    const breadcrumb = Array.isArray(rec.breadcrumbs)
+      ? rec.breadcrumbs.map(String).join(" / ")
+      : undefined;
+    const url = typeof rec.url === "string" ? rec.url : "";
+    const value = url || `result-${i}`;
+    if (seen.has(value)) continue;
+    seen.add(value);
+    rows.push({
+      value,
+      label: (
+        <span className="block">
+          <span className="block truncate text-sm">{title}</span>
+          {breadcrumb && (
+            <span className="block truncate text-xs">{breadcrumb}</span>
+          )}
+        </span>
+      ),
+    });
+  }
+  return rows;
+}
+
 export function DocsSearchDialog({
   open,
   onOpenChange,
   locale,
+  tree,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   locale: string;
+  tree?: Root;
 }) {
   const { Command } = useSiteSkin();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [keyword, setKeyword] = React.useState("");
+  const [prevOpen, setPrevOpen] = React.useState(open);
+  if (open !== prevOpen) {
+    setPrevOpen(open);
+    if (open) setKeyword("");
+  }
   const { setSearch, query } = useDocsSearch({
     client: createSearchClient(locale),
   });
 
-  /* 页面加载即后台预热索引（拉 JSON + 建内存库），首次搜索零等待；见蓝图 site/shell/docs-search.md。 */
   React.useEffect(() => {
     const warm = () => {
       void Promise.resolve(createSearchClient(locale).search("")).catch(() => {});
@@ -89,58 +164,28 @@ export function DocsSearchDialog({
     return () => window.clearTimeout(id);
   }, [locale]);
 
-  const items = React.useMemo<CommandItemConfig[]>(() => {
-    const data = query.data;
-    if (!Array.isArray(data)) return [];
-    const seen = new Set<string>();
-    const rows: CommandItemConfig[] = [];
-    for (const [i, item] of data.entries()) {
-      const rec = item as unknown as {
-        content?: unknown;
-        breadcrumbs?: unknown[];
-        url?: unknown;
-        type?: unknown;
-      };
-      /* 服务端已只索引标题，这里再兜底过滤正文碎片（description/text），
-         防止本地缓存的旧索引把段落、表格、行内代码当成结果展示。 */
-      if (rec.type === "text") continue;
-      const title =
-        typeof rec.content === "string" || typeof rec.content === "number"
-          ? String(rec.content).replaceAll(/<\/?mark>/gu, "")
-          : `Result ${i + 1}`;
-      const breadcrumb = Array.isArray(rec.breadcrumbs)
-        ? rec.breadcrumbs.map(String).join(" / ")
-        : undefined;
-      const url = typeof rec.url === "string" ? rec.url : "";
-      const value = url || `result-${i}`;
-      if (seen.has(value)) continue;
-      seen.add(value);
-      rows.push({
-        value,
-        label: (
-          <span className="block">
-            <span className="block truncate text-sm">{title}</span>
-            {breadcrumb && (
-              <span className="block truncate text-xs">{breadcrumb}</span>
-            )}
-          </span>
-        ),
-      });
-    }
-    return rows;
-  }, [query.data]);
-
   const hasKeyword = keyword.trim().length > 0;
+  const suggested = React.useMemo<CommandConfig[]>(
+    () =>
+      tree
+        ? navItemsFromTree(tree, LABELS[locale === "zh" ? "zh" : "en"].pages)
+        : [],
+    [tree, locale],
+  );
+  const items = React.useMemo<CommandConfig[]>(
+    () => (hasKeyword ? buildItems(query.data) : suggested),
+    [hasKeyword, suggested, query.data],
+  );
   const empty =
-    !hasKeyword || query.isLoading
-      ? null
-      : LABELS[locale === "zh" ? "zh" : "en"].noResults;
+    hasKeyword && !query.isLoading
+      ? LABELS[locale === "zh" ? "zh" : "en"].noResults
+      : null;
 
   return (
     <Command
       open={open}
       onOpenChange={onOpenChange}
-      items={hasKeyword ? items : []}
+      items={items}
       filter={() => true}
       onKeywordChange={(next) => {
         setKeyword(next);

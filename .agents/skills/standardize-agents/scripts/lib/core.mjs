@@ -1,7 +1,3 @@
-/** 公共库：标准清单、文本读取、Markdown 与 frontmatter 解析、目录遍历、gitignore 匹配。
-
-只依赖 Node 内置模块；需要 Node 18 及以上。
- */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,7 +13,6 @@ export const TEMPLATES_DIR = path.join(SKILL_ROOT, "assets", "templates");
 
 export const IS_WINDOWS = process.platform === "win32";
 
-// 脚手架查不了、要靠模型或人判断的检查项。check 的输出会列出它们，供 SKILL.md 的流程逐条处理。
 export const JUDGMENT = [
   ["J-01", "AGENTS.md 写的是否属实",
    "对照 package.json、Makefile、pyproject.toml、CI 配置，确认命令、路径、约定与仓库现状一致。"
@@ -34,14 +29,12 @@ export const JUDGMENT = [
 ];
 
 export class ToolError extends Error {
-  /** 标准清单或运行环境有问题，无法继续（退出码 2）。 */
   constructor(message) {
     super(message);
     this.name = "ToolError";
   }
 }
 
-// ── 标准清单 ──────────────────────────────────────────────────────────────────
 
 export function loadStandard(file) {
   const p = file || STANDARD_PATH;
@@ -60,7 +53,6 @@ export function loadStandard(file) {
   }
 }
 
-// ── 发现结果 ──────────────────────────────────────────────────────────────────
 
 export class Finding {
   constructor(id, severity, title, detail = "", path = "", line = null, fix = "") {
@@ -83,16 +75,14 @@ export class Finding {
   }
 }
 
-/** 一次检查的全部输入与输出。 */
 export class Context {
   constructor(root, std, select = []) {
     this.root = root;
     this.std = std;
-    this.select = select;          // 只跑这些前缀的规则；空 = 全部
+    this.select = select;
     this.findings = [];
     this.passed = new Set();
-    this.info = {};                // 摘要信息（模式、agent 列表等），报告时输出
-    // 以下两项由 checks.runChecks 填充
+    this.info = {};
     this.ignore = new Set();
     this.scan = null;
   }
@@ -105,7 +95,6 @@ export class Context {
     return !this.wanted(ruleId) || (this.std.levels ?? {})[ruleId] === "off";
   }
 
-  /** 登记一条发现。级别取 [levels] 里的覆盖值；被关掉的规则直接跳过。 */
   add(ruleId, defaultSeverity, title = null, { detail = "", path = null, line = null, fix = null } = {}) {
     if (this.disabled(ruleId)) return false;
     const level = (this.std.levels ?? {})[ruleId] ?? defaultSeverity;
@@ -114,7 +103,6 @@ export class Context {
     return true;
   }
 
-  /** 规则适用且没有发现问题。 */
   ok(ruleId) {
     if (!this.disabled(ruleId)) this.passed.add(ruleId);
   }
@@ -123,7 +111,6 @@ export class Context {
     return this.findings.some((f) => f.id === ruleId);
   }
 
-  /** 规则适用且没有发现问题，就记为通过。 */
   settle(ruleIds, applicable = true) {
     if (!applicable) return;
     for (const ruleId of ruleIds) {
@@ -136,21 +123,16 @@ export class Context {
   }
 }
 
-// ── 文本小工具 ────────────────────────────────────────────────────────────────
-// 空白、换行、排序都不沿用 JS 的默认行为，在这里明确定义：正则里的空白也要用同一套（WS），否则两处判断会不一致。
 
-// 空白字符。比 JS 的 \s 多几个文件分隔符（\x1c-\x1f），少 BOM。
 const WS = String.raw`\t\n\x0b\x0c\r\x1c-\x1f\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000`;
-const S = `[${WS}]`;                       // 用在正则里的空白类；要嵌进字符类时用 WS（不带方括号）
+const S = `[${WS}]`;
 export const WS_CLASS = S;
 const LEAD_WS = new RegExp(`^${S}+`);
 const TRAIL_WS = new RegExp(`${S}+$`);
 const WS_RUN = new RegExp(`${S}+`);
 export const strip = (s) => s.replace(LEAD_WS, "").replace(TRAIL_WS, "");
-/** 按空白切成词：连续的空白算一个分隔符，不产生空串。 */
 export const splitWs = (s) => (strip(s) === "" ? [] : strip(s).split(WS_RUN));
 
-/** 把 \r\n、\r、\n、\v、\f、\x1c-\x1e、\x85、\u2028、\u2029 都当作换行；结尾的换行不产生空行。 */
 const LINE_BREAK = /\r\n|[\n\r\v\f\x1c\x1d\x1e\u0085\u2028\u2029]/;
 export function splitLines(s) {
   if (s === "") return [];
@@ -159,10 +141,8 @@ export function splitLines(s) {
   return parts;
 }
 
-/** 字符数（按码点）。JS 的 .length 数的是 UTF-16 码元，一个 emoji 会算成 2。 */
 export const charLen = (s) => Array.from(s).length;
 
-/** 按码点比较两个字符串。JS 默认的 sort 按的是 UTF-16 码元，emoji 这类增补平面的字符会排到中文前面。 */
 export function cmpStrings(a, b) {
   const x = Array.from(a);
   const y = Array.from(b);
@@ -174,16 +154,13 @@ export function cmpStrings(a, b) {
 }
 export const sorted = (items, key = (x) => x) => [...items].sort((a, b) => cmpStrings(key(a), key(b)));
 
-/** 把 TOML 值转成字符串，用在把 default_agents 的每一项当名字比较的地方（类型写错时，提示里能看到写了什么）。 */
 export function tomlStr(v) {
   return typeof v === "string" ? v : JSON.stringify(v) ?? String(v);
 }
 
-// ── 路径与文件 ────────────────────────────────────────────────────────────────
 
 const toPosix = (p) => p.split(path.sep).join("/");
 
-/** 相对项目根的 POSIX 路径。传进来的本来就是相对路径（比如 "AGENTS.md"），或不在项目内的，原样返回。 */
 export function relPosix(root, p) {
   const given = String(p);
   if (!path.isAbsolute(given)) return toPosix(given);
@@ -192,7 +169,6 @@ export function relPosix(root, p) {
   return outside ? toPosix(path.resolve(given)) : toPosix(rel);
 }
 
-/** 路径的身份：解析链接、还原真实大小写之后，在不区分大小写的系统上再统一大小写。 */
 export function realKey(p) {
   try {
     const real = fs.realpathSync.native(p);
@@ -205,13 +181,10 @@ export function realKey(p) {
 
 const normalized = (p) => (IS_WINDOWS ? path.resolve(p).toLowerCase() : path.resolve(p));
 
-/** 路径的去重键：Windows 上不区分大小写，和文件系统保持一致。 */
 export const pathKey = (p) => normalized(p);
 
-/** 两个路径是否指向同一处（不解析链接）。 */
 export const samePath = (a, b) => pathKey(a) === pathKey(b);
 
-/** p 是否等于 d，或位于 d 之下（不解析链接）。 */
 export function isUnder(p, d) {
   const a = normalized(p);
   const b = normalized(d);
@@ -223,10 +196,9 @@ const ERRNO_TEXT = {
   EACCES: [13, "Permission denied"], ENOTDIR: [20, "Not a directory"], EISDIR: [21, "Is a directory"],
 };
 
-/** 文件系统错误的说明，形如 `[Errno 13] Permission denied: 'C:\\path'`。 */
 export function osError(e, p) {
   let code = e.code;
-  if (code === "EISDIR" && IS_WINDOWS) code = "EACCES";   // Windows 上读目录报的是「拒绝访问」
+  if (code === "EISDIR" && IS_WINDOWS) code = "EACCES";
   const known = ERRNO_TEXT[code];
   if (!known) return `${e.code ?? "文件系统错误"}：${e.message}`;
   return `[Errno ${known[0]}] ${known[1]}: '${String(p).replace(/\\/g, "\\\\")}'`;
@@ -255,7 +227,6 @@ export function isDir(p) {
   }
 }
 
-/** 文件名连大小写也完全一致。Windows 不区分大小写，stat() 分辨不出 agents.md 和 AGENTS.md。 */
 export function exactName(file) {
   try {
     return fs.readdirSync(path.dirname(file)).includes(path.basename(file));
@@ -264,13 +235,11 @@ export function exactName(file) {
   }
 }
 
-/** 文件名的后缀：最后一个点之后的部分，开头的点不算。所以 `.env` 没有后缀，`.env.local` 的后缀是 `.local`。 */
 export function fileSuffix(name) {
   const i = name.lastIndexOf(".");
   return i > 0 && i < name.length - 1 ? name.slice(i) : "";
 }
 
-/** URL 链接里的 %XX 解码：连续的 %XX 按 UTF-8 解码，写得不规范的片段原样保留。 */
 export function unquote(s) {
   if (!s.includes("%")) return s;
   const parts = s.split("%");
@@ -297,15 +266,12 @@ export function unquote(s) {
   return out;
 }
 
-// ── 文本 ──────────────────────────────────────────────────────────────────────
 
 const strictUtf8 = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
 const lenientUtf8 = new TextDecoder("utf-8", { fatal: false, ignoreBOM: true });
 
-/** 按 UTF-8 解码字节，解不了的字节换成 U+FFFD；开头的 BOM 保留为字符。 */
 export const decodeLenient = (data) => lenientUtf8.decode(data);
 
-/** 读取文本文件并保留原始换行。返回 [内容, 问题]，问题是 "bom" 或 "not-utf8"。 */
 export function readText(file) {
   const raw = fs.readFileSync(file);
   let data = raw;
@@ -330,7 +296,7 @@ function* walkDir(dir, rootKey, seen) {
   }
   const dirnames = [];
   const filenames = [];
-  const links = [];   // dirnames 里指向目录的链接（Windows 上含目录联接）
+  const links = [];
   for (const ent of entries) {
     if (ent.isDirectory()) {
       dirnames.push(ent.name);
@@ -341,7 +307,7 @@ function* walkDir(dir, rootKey, seen) {
       try {
         st = fs.statSync(path.join(dir, ent.name));
       } catch {
-        filenames.push(ent.name);   // 失效的链接
+        filenames.push(ent.name);
         continue;
       }
       if (st.isDirectory()) {
@@ -356,7 +322,6 @@ function* walkDir(dir, rootKey, seen) {
   for (const name of [...dirnames]) {
     const full = path.join(dir, name);
     if (links.includes(name)) {
-      // 只跟随指向遍历起点内部的链接目录，并且每个真实目录只走一次：链接到外部的大目录或链接成环都不会失控。
       const key = realKey(full);
       if (!key.startsWith(rootKey + path.sep) || seen.has(key)) continue;
       seen.add(key);
@@ -365,13 +330,11 @@ function* walkDir(dir, rootKey, seen) {
   }
 }
 
-/** 依次产出 [目录, 子目录名列表, 文件名列表]。调用方可以在两次产出之间修改子目录列表，遍历会照着改过的走。 */
 export function* osWalk(top) {
   const rootKey = realKey(top);
   yield* walkDir(top, rootKey, new Set([rootKey]));
 }
 
-/** 按名字排序遍历目录下的文件，跳过 ignore 里的目录名。 */
 export function* iterFiles(root, ignore = new Set(), maxBytes = null) {
   for (const [dir, dirnames, filenames] of osWalk(root)) {
     const kept = sorted(dirnames.filter((d) => !ignore.has(d)));
@@ -388,7 +351,6 @@ export function* iterFiles(root, ignore = new Set(), maxBytes = null) {
   }
 }
 
-// ── Markdown ──────────────────────────────────────────────────────────────────
 
 const HEADING_RE = new RegExp(`^ {0,3}(#{1,6})${S}+(.*?)${S}*#*${S}*$`);
 const FENCE_OPEN_RE = /^ {0,3}(`{3,}|~{3,})(.*)$/;
@@ -428,7 +390,6 @@ export function scanMarkdown(text) {
   return { headings, fences, prose };
 }
 
-/** 行内代码：[[行号, 内容], …]。 */
 export function inlineCode(md) {
   const out = [];
   for (const [no, ln] of md.prose) {
@@ -437,7 +398,6 @@ export function inlineCode(md) {
   return out;
 }
 
-/** Markdown 链接与图片的目标：[[行号, 目标], …]。 */
 export function links(md) {
   const out = [];
   for (const [no, ln] of md.prose) {
@@ -446,7 +406,6 @@ export function links(md) {
   return out;
 }
 
-/** shell 代码块里的命令行（去掉注释与提示符）：[[行号, 命令], …]。 */
 export function shellLines(md) {
   const out = [];
   for (const f of md.fences) {
@@ -462,7 +421,6 @@ export function shellLines(md) {
   return out;
 }
 
-/** 每个标题及其正文行（到下一个同级或更高级标题为止）：[[标题, 正文行], …]。 */
 export function sectionBodies(md) {
   const out = [];
   for (let i = 0; i < md.headings.length; i++) {
@@ -474,7 +432,6 @@ export function sectionBodies(md) {
   return out;
 }
 
-// ── YAML frontmatter ──────────────────────────────────────────────────────────
 
 const FM_KEY_RE = new RegExp(`^([A-Za-z0-9_][A-Za-z0-9_.\\-]*)${S}*:(.*)$`);
 const FM_CLOSE_RE = new RegExp(`^-{3,}${S}*$`);
@@ -511,11 +468,6 @@ function scalar(s) {
   return strip(m ? s.slice(0, m.index) : s);
 }
 
-/** 解析 SKILL.md 顶部的 YAML frontmatter。
- *
- * 覆盖实践中会用到的子集：扁平的 `key: value`、引号、`>` / `|` 块标量、行内列表，
- * 以及一层缩进的子键（归到父字段下）。识别不了的行记入 unparsed，由调用方决定轻重。
- */
 export function parseFrontmatter(text) {
   const lines = splitLines(text);
   const fm = { fields: dict(), lines: dict(), nested: dict(), unparsed: [], body: "", error: null };
@@ -573,9 +525,7 @@ export function parseFrontmatter(text) {
   return fm;
 }
 
-// ── gitignore ─────────────────────────────────────────────────────────────────
 
-/** 返回 [托管块之外的条目, 托管块之内的条目]。 */
 export function splitGitignore(text, start, end) {
   const own = [];
   const block = [];
@@ -589,7 +539,6 @@ export function splitGitignore(text, start, end) {
   return [own, block];
 }
 
-// fnmatch 的通配符翻译：* 匹配任何字符，? 匹配单个字符，[...] 是字符集合，! 在集合开头表示取反。
 function fnmatchPattern(pat) {
   let re = "";
   for (let i = 0; i < pat.length; i++) {
@@ -604,13 +553,13 @@ function fnmatchPattern(pat) {
       if (j < pat.length && pat[j] === "]") j++;
       while (j < pat.length && pat[j] !== "]") j++;
       if (j >= pat.length) {
-        re += "\\[";            // 没有闭合的 [：按字面量处理
+        re += "\\[";
         continue;
       }
       let stuff = pat.slice(i + 1, j);
       i = j;
       if (!stuff) {
-        re += "(?!)";           // 空集合：不匹配任何字符
+        re += "(?!)";
       } else if (stuff === "!") {
         re += ".";
       } else {
@@ -648,7 +597,6 @@ function matchEntry(p, e) {
   return dirOnly && p.split("/").slice(0, -1).some((part) => fnmatchCase(part, e));
 }
 
-/** 简化版 gitignore 匹配：最后匹配的条目生效，支持 ! 取反、/ 锚定、目录前缀、* 通配。 */
 export function gitignoreMatches(p, entries) {
   p = p.replace(/^\/+|\/+$/g, "");
   let hit = false;

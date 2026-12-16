@@ -138,12 +138,8 @@ export interface PaginationProps {
     page: number;
     totalPages: number;
     onPageChange?: (page: number) => void;
-    siblingCount?: number;
-    /* 状态栏（AG Grid 同款，用户定 2026-12-10）：独立一行渲染在 controls 上方，
-       总行数 / 已选数等表级统计由消费方拼装；summary 保留给内联范围类摘要 */
     statusBar?: React.ReactNode;
-    /* 页大小选择器（AG Grid 同款，用户定 2026-12-10）：pageSizeOptions 非空才渲染，
-       换档只回调 onPageSizeChange，页码与数据重置由消费方裁决 */
+    pageSizeLabel?: React.ReactNode;
     pageSize?: number;
     pageSizeOptions?: number[];
     onPageSizeChange?: (size: number) => void;
@@ -151,47 +147,50 @@ export interface PaginationProps {
     className?: string;
     classNames?: {
         statusBar?: string;
+        pageSizeLabel?: string;
         pageSize?: string;
+        body?: string;
+        summary?: string;
         controls?: string;
+        actions?: string;
         nav?: SlotClassName;
         boundary?: SlotClassName;
-        pages?: string;
-        page?: string;
-        ellipsis?: string;
-        summary?: string;
         pageInput?: string;
         pageTotal?: string;
     };
     styles?: {
         statusBar?: React.CSSProperties;
+        pageSizeLabel?: React.CSSProperties;
         pageSize?: React.CSSProperties;
+        body?: React.CSSProperties;
+        summary?: React.CSSProperties;
         controls?: React.CSSProperties;
+        actions?: React.CSSProperties;
         nav?: React.CSSProperties;
         boundary?: React.CSSProperties;
-        pages?: React.CSSProperties;
-        page?: React.CSSProperties;
-        ellipsis?: React.CSSProperties;
-        summary?: React.CSSProperties;
         pageInput?: React.CSSProperties;
         pageTotal?: React.CSSProperties;
     };
 }
-export function Pagination({ page, totalPages, onPageChange, siblingCount = 1, statusBar, pageSize, pageSizeOptions, onPageSizeChange, summary, className, classNames, styles, }: PaginationProps) {
+export function Pagination({ page, totalPages, onPageChange, statusBar, pageSizeLabel, pageSize, pageSizeOptions, onPageSizeChange, summary, className, classNames, styles, }: PaginationProps) {
     const atStart = page <= 1;
     const atEnd = page >= totalPages;
     const hasSummary = summary !== null && summary !== undefined;
     const hasStatusBar = statusBar !== null && statusBar !== undefined;
     const hasPageSize = (pageSizeOptions?.length ?? 0) > 0;
+    const selectId = React.useId();
+    const showLabel = hasPageSize && pageSizeLabel !== null;
     return (<PaginationRoot className={className}>
       {hasStatusBar && (<div role="status" className={classNames?.statusBar} style={styles?.statusBar}>
           {statusBar}
         </div>)}
-      {hasSummary && (<PaginationSummary className={classNames?.summary} style={styles?.summary}>
-          {summary}
-        </PaginationSummary>)}
       <div className={classNames?.controls} style={styles?.controls}>
+        {showLabel && (<label htmlFor={selectId} className={classNames?.pageSizeLabel} style={styles?.pageSizeLabel}>
+            {pageSizeLabel ?? "Page size"}
+          </label>)}
         {hasPageSize && (<select
-          aria-label="Page size"
+          id={selectId}
+          aria-label={showLabel ? undefined : "Page size"}
           value={pageSize}
           className={classNames?.pageSize}
           style={styles?.pageSize}
@@ -199,13 +198,19 @@ export function Pagination({ page, totalPages, onPageChange, siblingCount = 1, s
         >
           {pageSizeOptions!.map((size) => (<option key={size} value={size}>{size}</option>))}
         </select>)}
-        <PaginationFirst disabled={atStart} onClick={() => onPageChange?.(1)} className={classNames?.boundary} style={styles?.boundary}/>
-        <PaginationPrev disabled={atStart} onClick={() => onPageChange?.(page - 1)} className={classNames?.nav} style={styles?.nav}/>
-        <PaginationPages page={page} totalPages={totalPages} siblingCount={siblingCount} onPageChange={onPageChange} className={classNames?.pages} style={styles?.pages} classNames={{ page: classNames?.page, ellipsis: classNames?.ellipsis }} styles={{ page: styles?.page, ellipsis: styles?.ellipsis }}/>
-        <PaginationPageInput page={page} totalPages={totalPages} onPageChange={onPageChange} className={classNames?.pageInput} style={styles?.pageInput}/>
-        <span className={classNames?.pageTotal} style={styles?.pageTotal}>{`/ ${totalPages}`}</span>
-        <PaginationNext disabled={atEnd} onClick={() => onPageChange?.(page + 1)} className={classNames?.nav} style={styles?.nav}/>
-        <PaginationLast disabled={atEnd} onClick={() => onPageChange?.(totalPages)} className={classNames?.boundary} style={styles?.boundary}/>
+        <div className={classNames?.body} style={styles?.body}>
+          {hasSummary && (<PaginationSummary className={classNames?.summary} style={styles?.summary}>
+              {summary}
+            </PaginationSummary>)}
+          <div className={classNames?.actions} style={styles?.actions}>
+            <PaginationFirst disabled={atStart} onClick={() => onPageChange?.(1)} className={classNames?.boundary} style={styles?.boundary}/>
+            <PaginationPrev disabled={atStart} onClick={() => onPageChange?.(page - 1)} className={classNames?.nav} style={styles?.nav}/>
+            <PaginationPageInput page={page} totalPages={totalPages} onPageChange={onPageChange} className={classNames?.pageInput} style={styles?.pageInput}/>
+            <span className={classNames?.pageTotal} style={styles?.pageTotal}>{`/ ${totalPages}`}</span>
+            <PaginationNext disabled={atEnd} onClick={() => onPageChange?.(page + 1)} className={classNames?.nav} style={styles?.nav}/>
+            <PaginationLast disabled={atEnd} onClick={() => onPageChange?.(totalPages)} className={classNames?.boundary} style={styles?.boundary}/>
+          </div>
+        </div>
       </div>
     </PaginationRoot>);
 }

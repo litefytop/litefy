@@ -1,7 +1,3 @@
-/** 脚手架：按标准在项目里创建缺失的文件，新增 skill。
-
-原则：只创建缺失的文件。已经存在的一律保留。
- */
 import fs from "node:fs";
 import path from "node:path";
 
@@ -10,13 +6,12 @@ import { exists, readText, relPosix, TEMPLATES_DIR, ToolError } from "./core.mjs
 export const DEFAULT_SKILL_DESCRIPTION = "<<待填写: 这个 skill 做什么、什么时候用。把触发场景写在前面>>";
 
 export class Action {
-  /** status：create 新建 ｜ keep 保留 ｜ regenerate 重新生成 ｜ conflict 冲突，保留不动 */
   constructor(filePath, content, status, note = "") {
     this.path = filePath;
     this.content = content;
     this.status = status;
     this.note = note;
-    this.changed = false;   // 重新生成时内容确实变了
+    this.changed = false;
   }
 }
 
@@ -41,7 +36,6 @@ function existing(file) {
   }
 }
 
-/** 返回要落地的文件动作：只创建 AGENTS.md 和 docs/ 里缺失的文件。 */
 export function plan(root, std, name) {
   const docs = std.docs;
   const docsDir = docs.dir ?? "docs";
@@ -52,10 +46,10 @@ export function plan(root, std, name) {
   for (const f of docsFiles) {
     let content;
     try {
-      content = render(`docs/${f}`, { project_name: name });   // 模板目录固定 docs/，落位目录由 docs.dir 决定
+      content = render(`docs/${f}`, { project_name: name });
     } catch (e) {
       if (e.code !== "ENOENT") throw e;
-      content = `# ${path.basename(f, path.extname(f))}\n\n${placeholder}: 待编写>>\n`;   // 清单里加了文档但没有对应模板：给一个骨架
+      content = `# ${path.basename(f, path.extname(f))}\n\n${placeholder}: 待编写>>\n`;
     }
     contents.push([path.join(root, docsDir, f), content]);
   }
@@ -64,7 +58,6 @@ export function plan(root, std, name) {
   return actions;
 }
 
-/** 写入要新建的文件，返回实际动过的动作。 */
 export function apply(actions, root, dryRun) {
   const written = actions.filter((a) => a.status === "create");
   if (!dryRun) {
@@ -73,7 +66,6 @@ export function apply(actions, root, dryRun) {
   return written;
 }
 
-/** 写入要新建或重新生成的文件，并记下内容是否真的变了。 */
 export function applyActions(actions, dryRun) {
   if (dryRun) return;
   for (const a of actions) {
@@ -85,7 +77,6 @@ export function applyActions(actions, dryRun) {
   }
 }
 
-/** 每个动作一行，供命令行输出。 */
 export function describe(actions, root, dryRun) {
   const verb = dryRun ? "将" : "已";
   return actions.map((a) => {

@@ -196,20 +196,18 @@ function SingleCardGroup({
   common,
   "aria-label": ariaLabel,
 }: CardSelectSingleGroupProps) {
-  const { value$, handleSelect } = useRadioGroupSelection({
+  const { value$, handleSelect, rootRef } = useRadioGroupSelection({
     value,
     defaultValue,
     onValueChange,
     name,
   });
   const labelId = `${React.useId()}-label`;
-  // name 缺省时生成唯一 name：原生 radio 分组按「同 form owner + 同 name」划分，
-  // 无 form 时是文档级——多组同名会让组间受控回写与原生互斥互相覆盖（点击被吞）。
-  // 方向键导航只要求组内共享 name，不依赖具体取值。
   const autoName = React.useId();
   const groupName = name ?? autoName;
   return (
     <div
+      ref={rootRef}
       role="radiogroup"
       aria-label={label === undefined ? ariaLabel : undefined}
       aria-labelledby={label === undefined ? undefined : labelId}
@@ -253,7 +251,7 @@ function MultipleCardGroup({
   common,
   "aria-label": ariaLabel,
 }: CardSelectMultipleGroupProps) {
-  const { selectedSet, handleToggle } = useCheckboxGroupSelection({
+  const { selectedSet, handleToggle, rootRef } = useCheckboxGroupSelection({
     value,
     defaultValue,
     onChange,
@@ -262,6 +260,7 @@ function MultipleCardGroup({
   const labelId = `${React.useId()}-label`;
   return (
     <div
+      ref={rootRef}
       role="group"
       aria-label={label === undefined ? ariaLabel : undefined}
       aria-labelledby={label === undefined ? undefined : labelId}

@@ -38,8 +38,6 @@ function downloadCss(filename: string, css: string) {
   URL.revokeObjectURL(url);
 }
 
-/* Preset showcases only: opens a dialog showing that lane's full stylesheet
-   snapshot with copy / export actions; the CSS is pulled on demand. */
 export function CopyStyleCss({ slug, lang }: { slug: string; lang: "zh" | "en" }) {
   const { Button } = useSiteSkin();
   const t = LABELS[lang] ?? LABELS.en;

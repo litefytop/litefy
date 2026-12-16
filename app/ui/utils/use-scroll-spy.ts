@@ -1,13 +1,5 @@
 "use client";
 import * as React from "react";
-/**
- * Which of the given document ids are on screen right now.
- *
- * An id is active when its element sits fully inside the viewport; when none does, the one whose
- * top edge is nearest the viewport top carries the reading, so a long block that fills the screen
- * still reports its start. Targets are looked up by id on every pass, so entries may be mounted,
- * reordered or removed without re-registering anything.
- */
 export function useScrollSpy(ids: readonly string[]): string[] {
     const [activeIds, setActiveIds] = React.useState<string[]>([]);
     React.useEffect(() => {

@@ -4,8 +4,6 @@
   --paper-surface: #fafafa;
   --paper-ink: #0a0a0a;
 
-  /* Fill lane (blueprint rule 4) — pure-colour scheme: every role answers none,
-     so the isomorphic bg-* utilities render exactly like no fill. */
   --fill-background: none;
   --fill-muted: none;
   --fill-primary: none;
@@ -24,31 +22,21 @@
   --foreground: oklch(17.5% 0.032 243);
   --muted: oklch(95.1% 0.018 236);
   --muted-fg: oklch(29.4% 0.066 243.157);
-  --disabled: oklch(92.2% 0 none); /* 禁用档固定中性灰 200 档，不随 muted 走 */
+  --disabled: oklch(92.2% 0 none); 
   --disabled-fg: oklch(43.9% 0.066 243.157);
-  --accent: oklch(90.1% 0.058 230.902); /* wall cell sky-200 — the derived sky-300 tint read too vivid as a row hover (user 2026-12-14) */
+  --accent: oklch(90.1% 0.058 230.902); 
   --accent-fg: oklch(29.4% 0.066 243.157);
-  /* Typography lane / secondary ink (blueprint ui/schemes/typography.md 档 16):
-     the canvas's weaker ink — annotations, readings, inactive rows. Not the
-     muted surface's ink: muted-fg pairs with g-muted only. */
   --typo-secondary-color: oklch(45% 0.045 243);
   --typo-secondary-color-dark: oklch(76% 0.035 236);
   --border: color-mix(in oklab, var(--foreground) 14%, transparent);
 
-  /* shadcn-aligned alias slots (schemes.md target state 2026-12-04 rule 2) */
   --card: var(--background);
   --card-fg: var(--foreground);
   --popover: var(--background);
   --popover-fg: var(--foreground);
   --input: var(--border);
 
-  /* primary family answers the user-set 2026-12-05 trio: --primary is the
-     strong variant — the solid lane (bg-primary + text-primary-fg)
-     and the brand text / marker / stroke colour; the foreground pairs with
-     the strong block. */
   --primary: oklch(39.1% 0.09 240.876);
-  /* Chart anchor: the brand azure itself — chromatic at both shelves, and not
-     re-pointed by the brand lens (charts do not follow brand swaps). */
   --chart: oklch(39.1% 0.09 240.876);
   --primary-fg: oklch(99.2% 0.005 236);
   --primary-hover: oklch(37.9% 0.078 243.435);
@@ -63,9 +51,6 @@
   --transition-frame-properties:
     color, background-color, border-color, outline-color, text-decoration-color, fill, stroke,
     filter, box-shadow;
-  /* Zero-shadow identity (design.md Elevation §1): every shadow role answers
-     none; the utilities still generate, so switching schemes changes looks,
-     never availability. shadow-checked is a flat selection ring, not a shadow. */
   --shadow-frame: none;
   --shadow-frame-hover: none;
   --shadow-frame-focus: none;
@@ -103,7 +88,6 @@
   --duration-lg: 480ms;
 
 
-  /* Substrate answer slots — shared utilities read these. */
   --typo-title-weight: var(--font-weight-strong);
   --typo-section-weight: var(--font-weight-semibold);
   --typo-title-tracking: var(--tracking-tight);
@@ -124,25 +108,17 @@
 
 .dark {
   color-scheme: dark;
-  --background: oklch(28% 0.04 243); /* night canvas lifted to L28 — below the near-black band so the derived track keeps a visible groove */
+  --background: oklch(28% 0.04 243); 
   --foreground: oklch(96% 0.012 236);
   --muted: oklch(16.5% 0.03 243);
   --muted-fg: oklch(90.1% 0.058 230.902);
-  --disabled: oklch(26.9% 0 none); /* 禁用档固定中性灰 800 档 */
+  --disabled: oklch(26.9% 0 none); 
   --disabled-fg: oklch(70.8% 0.058 230.902);
-  --accent: oklch(37.9% 0.078 237.323); /* derived: brand default night hue */
+  --accent: oklch(37.9% 0.078 237.323); 
   --accent-fg: oklch(90.1% 0.058 230.902);
   --border: color-mix(in oklab, var(--foreground) 14%, transparent);
 
-  /* The soft primary trio is mode-constant (same answer as the semantic
-     tints); night only retargets the stroke roles at the tint. The solid
-     lane lifts to the lighter azure block so the strong voice stays visible
-     on the dark canvas. */
-  /* Night lifts the strong block to a lighter azure + deep ink and answers
-     the fill lane with a dark azure chip so bright text-primary-independent stays
-     readable; stroke roles read the strong block. */
   --primary: oklch(68.5% 0.169 237.323);
-  /* Night chart anchor answers the night brand azure (same hue, lifted L). */
   --chart: oklch(68.5% 0.169 237.323);
   --primary-fg: oklch(16.5% 0.03 243);
   --primary-hover: oklch(74.6% 0.16 232.661);
@@ -157,8 +133,6 @@
   --text-warning-independent: var(--warning-hover);
 }
 
-/* ③ Theme presets — design values only. Colour mapping, variants, role
-   utilities and the reading-scope base contract live in ../base.css. */
 @theme {
 
   --shadow-*: initial;
@@ -206,7 +180,6 @@
   --padding-panel: 1.5rem;
   --height-control: 2.75rem;
   --height-field: 2.75rem;
-  --height-compact: 1.75rem;
   --min-width-control: var(--height-control);
   --width-control: var(--height-control);
   --size-control: var(--height-control);
@@ -232,8 +205,6 @@
   --ease-frame: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ④ Signature patches — reduced motion, selection and this scheme's lattice
-   wave. Swipe-hint keyframes and print takeover are shared in base.css. */
 
 @layer base {
   ::selection {
@@ -242,8 +213,6 @@
   }
 }
 
-/* Reduced motion — unlayered: the duration tokens live in an unlayered :root
-   block, so zeroing must sit outside @layer base to outrank them. */
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion="full"]) {
     --duration-sm: 0ms;
@@ -290,4 +259,3 @@
   }
 }
 
-/* ⑤ Runtime palette ramps and tokens stay above; no second component source. */

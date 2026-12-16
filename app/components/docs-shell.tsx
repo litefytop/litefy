@@ -10,8 +10,6 @@ import { SidebarPanel } from "./docs-sidebar";
 import { ShellFloatingBar } from "./shell-header";
 import { toSchemeHref } from "@/lib/style-templates";
 
-/* 壳层门面：TocHeading 类型与三个组件对外仍从本模块导入（外部 import 路径不变）；
-   实现分驻 docs-sidebar / shell-header / docs-article / home-shell，本文件不重复定义。 */
 export { DocsArticle } from "./docs-article";
 export { HomeShell } from "./home-shell";
 
@@ -112,7 +110,6 @@ export function DocsShell({
         try {
           sessionStorage.setItem(`litefy.docs-scroll:${location.pathname}`, String(el.scrollTop));
         } catch {
-          // Storage unavailable: scroll restoration silently degrades to top.
         }
       });
     };
@@ -190,7 +187,7 @@ export function DocsShell({
           </div>
         )}
       </main>
-      <DocsSearchDialog open={searchOpen} onOpenChange={setSearchOpen} locale={locale} />
+      <DocsSearchDialog open={searchOpen} onOpenChange={setSearchOpen} locale={locale} tree={navTree} />
     </div>
   );
 }

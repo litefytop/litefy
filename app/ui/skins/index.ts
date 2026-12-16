@@ -12,7 +12,6 @@ export type { BreadcrumbProps } from "@/ui";
 export {
   Button,
   buttonVariants,
-  buttonDenseVariants,
   type ButtonVariant,
 } from "./button";
 export { cn } from "../utils/cn";
@@ -175,11 +174,17 @@ export {
   isValueOperator,
   isRangeOperator,
 } from "../utils/combobox-query";
-export { fieldChromeClasses, fieldFloatingLabelClasses } from "./field";
+export { fieldChromeClasses, fieldFloatingLabelClasses, fieldLabelClasses } from "./field";
 export { Image } from "./image";
 export type { ImageProps } from "@/ui";
-export { MultiCombobox } from "./multi-combobox";
-export type { MultiComboboxProps } from "@/ui";
+export { MultiCombobox, multiComboboxClassNames } from "./multi-combobox";
+export type {
+  MultiComboboxProps,
+  MultiComboboxClassNames,
+  MultiComboboxTexts,
+  MultiComboboxFetcher,
+  MultiComboboxFetcherParams,
+} from "@/ui";
 export { Input } from "./input";
 export type { InputProps } from "@/ui";
 export { LatticeLoader } from "./lattice-loader";

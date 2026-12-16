@@ -1,6 +1,4 @@
 #!/usr/bin/env node
-// 发版覆盖检查：上个组件日志提交之后是否还有未入日志的分发面变更。
-// 规则见 .agents/docs/cli-distribution.md（「发版覆盖检查」条）。
 import { execSync } from "node:child_process";
 
 const CHANGELOG = "changelog/ui.md";

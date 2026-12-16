@@ -1,67 +1,33 @@
-/*
- * Neon Gradient — the scheme stylesheet.
- *
- * Cyan brand (the flow's own blue), gradient family fills, contrast borders,
- * family-coloured elevation and JetBrains Mono as the terminal face. Two tiers, but only the
- * canvas moves (blueprint `ui/schemes.md` 第 16 条): the day tier is a pale
- * purple canvas with the amber-700 wire and same-family soft shadows, the night
- * tier is a deep blue canvas with the yellow-400 wire and family glows. Brand
- * and semantic families answer one saturated neon set in both tiers, so the
- * day/night toggle never repaints a button, a chip or a status block.
- * Everything here is what a utility string cannot express, in six blocks
- * (blueprint `ui/schemes.md` 第 8 条).
- *
- *   - --radius-* is answered big (rounded-2xl/3xl territory); `rounded-none` is a
- *     forbidden class in this style. Family fills are ALL gradients, painted by
- *     re-declared `bg-*` utilities (blueprint rule 4 lane); the solid tokens stay
- *     underneath as fallback and derivation source.
- */
-
-/* ① Tokens — the style's own numbers. Day tier: pale purple canvas. */
-
 :root {
   color-scheme: light;
   --litefy-scheme: "neon-gradient";
 
-  /* Paper mechanism values — physical constants, not palette slots. */
   --paper-surface: oklch(98.5% 0 0);
   --paper-ink: oklch(14.5% 0 0);
 
-  /* Canvas ladder — the only palette slots the day/night toggle moves. */
-  --background: oklch(97.5% 0.015 325); /* pale purple canvas */
-  --foreground: oklch(25% 0.09 325); /* deep purple ink */
-  --muted: #e9d5ff; /* purple-200 — the pastel muted gradient's solid fallback */
+  --background: oklch(97.5% 0.015 325); 
+  --foreground: oklch(25% 0.09 325); 
+  --muted: #e9d5ff; 
   --muted-fg: oklch(38% 0.1 325);
-  --disabled: oklch(92.2% 0 none); /* 禁用档固定中性灰 200 档，不随 muted 走 */
+  --disabled: oklch(92.2% 0 none); 
   --disabled-fg: oklch(43.9% 0 none);
-  /* Typography lane / secondary ink (blueprint ui/schemes/typography.md 档 16):
-     the canvas's weaker ink — annotations, readings, inactive rows. Not the
-     muted surface's ink: muted-fg pairs with g-muted only. */
   --typo-secondary-color: oklch(46% 0.07 325);
   --typo-secondary-color-dark: #c4b5fd;
-  --border: #b45309; /* amber-700 — the contrast wire on a light canvas (4.65:1) */
+  --border: #b45309; 
 
-  /* shadcn-aligned alias slots (schemes.md target state 2026-12-04 rule 2) */
   --card: var(--background);
   --card-fg: var(--foreground);
   --popover: var(--background);
   --popover-fg: var(--foreground);
   --input: var(--border);
 
-  /* Brand and semantic families — one saturated neon set for both tiers
-     (blueprint `ui/schemes.md` 第 16 条); `.dark` does not restate the
-     strong block. --primary is the strong variant — the solid lane
-     (bg-primary + text-primary-fg, riding the --fill-primary flow)
-     and the brand text / marker / stroke colour. */
-  --accent: #f472b6; /* pink-400 */
+  --accent: #f472b6; 
   --accent-fg: #0f0a1e;
-  --primary: #22d3ee; /* cyan-400 — the flow's own blue, lifted out as the brand */
-  --chart: #22d3ee; /* the chart anchor: always chromatic, never the wire colours */
-  --primary-hover: #ec4899; /* pink-500 — the flow's other stop, the hover paint */
-  --primary-fg: #0f0a1e; /* deep ink: white reads only 1.8:1 on the cyan-400 flow stop */
+  --primary: #22d3ee; 
+  --chart: #22d3ee; 
+  --primary-hover: #ec4899; 
+  --primary-fg: #0f0a1e; 
 
-  /* Semantic four — the hover step is the same family one shade deeper, and the
-     block ink stays the deep `#0f0a1e`. */
   --destructive: #f87171;
   --destructive-fg: #0f0a1e;
   --destructive-hover: #fb7185;
@@ -75,17 +41,12 @@
   --warning-fg: #0f0a1e;
   --warning-hover: #d97706;
 
-  /* Independent status text answers the canvas it sits on: the neon stops read
-     1.55–2.68 on the pale canvas, so the day tier answers the same hue families
-     at 800 depth (5.21–8.05 across the three canvas tiers). */
   --text-primary-independent: #155e75;
   --text-destructive-independent: #991b1b;
   --text-info-independent: #075985;
   --text-success-independent: #166534;
   --text-warning-independent: #92400e;
 
-  /* Focus, link and scrollbar follow the canvas — cyan-400 would read 1.72:1
-     on pale purple. */
   --ring: #0e7490;
   --focus-outline: 2px solid #0e7490;
   --focus-offset: 2px;
@@ -94,18 +55,9 @@
   --focus-glow-inset: inset 0 1px 6px rgba(14, 116, 144, 0.35);
 
   --link: #0e7490;
-  /* Columnar lane: one fill for every vertical line/column piece — scrollbar
-     thumb, toc thumb, tree marker. Symmetric three stops so a short piece reads
-     the same flow as a long one; 700 depth by day so it holds on the pale
-     canvas. */
   --fill-column: linear-gradient(180deg, #be185d, #0e7490, #be185d);
   --fill-column-hover: linear-gradient(180deg, #0e7490, #be185d, #0e7490);
 
-  /* Fill lane (blueprint rule 4) — values come from design.md `gradients` YAML.
-     Brand, hover and the semantic families answer the neon set in both tiers;
-     only the muted fill re-depths with the canvas. The brand fill keeps the
-     cyclic 30deg flow at 200% size; hover slides position. --fill-background
-     stays undeclared: the canvas is solid. */
   --fill-primary: linear-gradient(30deg, #22d3ee, #ec4899, #22d3ee);
   --fill-primary-hover: var(--fill-primary);
   --fill-muted: linear-gradient(135deg, #e9d5ff, #fbcfe8, #fecdd3);
@@ -119,11 +71,6 @@
   --fill-info: linear-gradient(135deg, #22d3ee, #3b82f6);
   --fill-info-hover: linear-gradient(135deg, #3b82f6, #22d3ee);
 
-  /* Glows have no physical basis on a light canvas — same-family coloured soft
-     shadows instead: pink for controls, cyan for cards, both deepen on hover.
-     A purple card shadow would sink into the purple muted surface the cards sit
-     on, so the card family answers the cyan brand. The press stays an inset
-     activation, never a movement. */
   --text-transform-label: uppercase;
   --transition-frame-properties:
     color, background-color, border-color, background-position, box-shadow;
@@ -147,8 +94,6 @@
 
   --press-filter: none;
 
-  /* Raw numbers: border-4 is the floor; the six spacing steps are Tailwind's
-     own 4px scale, so the named steps answer it directly. */
   --stroke: 4px;
   --pad-block: 3rem;
   --duration-sm: 150ms;
@@ -156,7 +101,6 @@
   --duration-lg: 300ms;
 
 
-  /* Substrate answer slots — shared utilities read these. */
   --typo-title-weight: var(--font-weight-black);
   --typo-display-weight: var(--font-weight-black);
   --typo-section-weight: var(--font-weight-bold);
@@ -181,23 +125,18 @@
   --scrollbar-color: var(--primary);
 }
 
-/* Night tier: deep blue canvas, yellow-400 wire, family glows. Brand and the
-   semantic four are not restated — they answer the same neon values here. */
 .dark {
   --ring: #22d3ee;
   color-scheme: dark;
 
-  --background: oklch(32% 0.06 262); /* deep blue canvas — L32 keeps the derived track a readable groove (ΔL 0.096, on par with day) */
+  --background: oklch(32% 0.06 262); 
   --foreground: #fafafa;
-  --muted: #a855f7; /* purple-500 — the muted gradient's solid fallback */
-  --muted-fg: #0f0a1e; /* deep ink on the bright purple chip (4.90:1) — surface text only, never on the canvas */
+  --muted: #a855f7; 
+  --muted-fg: #0f0a1e; 
   --disabled: oklch(43.9% 0 none);
   --disabled-fg: #e9d5ff;
-  --border: #fbbf24; /* yellow-400 — the contrast wire (7.63:1) */
+  --border: #fbbf24; 
 
-  /* Night answers the fill lane with a bright purple chip; its ink is deep by
-     definition, so muted-fg is surface text only — anything on the
-     canvas reads foreground. The strong block and strokes are restated above. */
 
   --text-primary-independent: var(--primary);
   --text-destructive-independent: var(--destructive);
@@ -213,16 +152,10 @@
   --link: #22d3ee;
   --fill-column: linear-gradient(180deg, #ec4899, #22d3ee, #ec4899);
   --fill-column-hover: linear-gradient(180deg, #22d3ee, #ec4899, #22d3ee);
-  /* The night wire is yellow-400 (7.63:1) — far too loud as a 1px ring around
-     a 10px thumb, and it made the bar read as a second system next to the
-     canvas-derived rails. The ring follows the canvas by night; the day tier
-     keeps its amber-700 wire, which stays quiet on a pale canvas. */
   --scrollbar-thumb-border: 1px solid var(--background);
 
   --fill-muted: linear-gradient(135deg, #a855f7, #ec4899, #f43f5e);
 
-  /* Family-coloured elevation: pink for controls, cyan for cards (the brand
-     family), cyan for focus; the press is electric activation — inset white. */
   --shadow-frame: 0 0 10px rgba(236, 72, 153, 0.5);
   --shadow-frame-hover: 0 0 14px rgba(236, 72, 153, 0.7);
   --shadow-frame-focus: 0 0 10px rgba(34, 211, 238, 0.3);
@@ -236,12 +169,9 @@
   --shadow-hint: 0 0 8px rgba(34, 211, 238, 0.3);
 }
 
-/* ③ Theme presets — design values only. Colour mapping, variants, role
-   utilities and the reading-scope base contract live in ../base.css. */
 @theme {
 
   --font-sans: "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
-  /* JetBrains Mono — the terminal face. */
   --font-mono:
     "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     "Courier New", monospace;
@@ -275,8 +205,6 @@
   --font-weight-emphasis: 700;
   --font-weight-strong: 800;
 
-  /* Shadow namespace dropped: glow values live in the :root roles above; faint /
-     subtle / base survive for scheme-neutral files. */
   --shadow-*: initial;
   --shadow-faint: var(--shadow-hint);
   --shadow-subtle: var(--shadow-hint);
@@ -295,8 +223,6 @@
     }
   }
 
-  /* Large rounding everywhere (design.md rule 7): buttons md (12px ≈ rounded-xl),
-     cards lg (16px ≈ rounded-2xl), shells xl/2xl; pills fully round. */
   --radius-*: initial;
   --radius: 0.375rem;
   --radius-xs: 0.375rem;
@@ -318,7 +244,6 @@
 
   --height-control: 2.75rem;
   --height-field: 2.75rem;
-  --height-compact: 1.75rem;
 
   --min-width-control: var(--height-control);
   --width-control: var(--height-control);
@@ -343,8 +268,6 @@
   --ease-frame: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ④ Signature patches — reduced motion, selection and this scheme's lattice
-   wave. Swipe-hint keyframes and print takeover are shared in base.css. */
 
 @layer base {
   ::selection {
@@ -353,8 +276,6 @@
   }
 }
 
-/* Reduced motion — unlayered: the duration tokens live in an unlayered :root
-   block, so zeroing must sit outside @layer base to outrank them. */
 
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion="full"]) {
@@ -400,4 +321,3 @@
   }
 }
 
-/* ⑤ Runtime palette ramps and tokens stay above; no second component source. */

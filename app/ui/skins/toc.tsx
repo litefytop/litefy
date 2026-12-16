@@ -2,14 +2,6 @@ import { Toc as TocHeadless } from "../components/toc";
 import type { TocProps } from "../components/toc";
 import { cn, mergeSlots } from "../utils/cn";
 
-/* The two shapes are both in the DOM; the loaded scheme decides which one shows
-   at which width. 80rem is the docs reading column's own break, not a Tailwind stop.
-   Every look the two styles disagree on is a role name: the item's indent ladder
-   (every depth shares the sidebar row's field voice; only the indent differs) and
-   active pair (activation is the brand text reading, same as tree — the left-edge
-   thumb is the active range's only indicator, the text reads primary, no wrap), the status pill's voice and focus shadow, and the panel's bounds.
-   The headless writes the thumb's `transform` inline (measured offset + scale); the
-   class only states where the transform is anchored and how fast it retimes. */
 const railClasses =
   "hidden xl:block sticky top-8 self-start w-56 shrink-0 text-sm leading-5";
 
@@ -43,8 +35,6 @@ const statusClasses = /* @__PURE__ */ cn(
 const chevronClasses =
   "size-4 shrink-0 text-inherit transition-transform duration-sm data-[open=true]:rotate-180";
 
-/* The narrow-screen disclosure: same floating-panel recipe as every other panel in
-   this scheme, and it is its own scroller — the list can be longer than the viewport. */
 const panelClasses = /* @__PURE__ */ cn(
   "xl:hidden min-w-32 max-w-[min(--spacing(64),calc(100vw_-_--spacing(8)))] max-h-[min(--spacing(96),60vh)] overflow-auto",
   "rounded-xl border-frame border-border p-1 bg-background text-foreground shadow-elevated",
@@ -52,8 +42,6 @@ const panelClasses = /* @__PURE__ */ cn(
 
 const ringClasses = "size-5 shrink-0";
 
-/* The ring's contract: the track is the quiet surface, the arc is the brand — the
-   lightness step between them is the reading, in both schemes. */
 const ringTrackClasses = "fill-none stroke-track-line stroke-1.5";
 
 const ringProgressClasses =

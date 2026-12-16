@@ -9,13 +9,11 @@ import { PopoverContent } from "./popover";
 import { usePanelFocus } from "../utils/use-panel-focus";
 import { currentDate, isSameDate, startOfMonth, toISODate } from "../utils/date-math";
 
-/** 区间模式（`mode="range"`）的值，两端都是 Date 对象；单端未选为 null。 */
 export interface DateRange {
     start: Date | null;
     end: Date | null;
 }
 
-/** 面板顶部快捷区间行的一项；`value` 形态须与 `mode` 匹配（single 认 `Date`，range 认 `DateRange`）。 */
 export interface DatePickerPreset {
     label: string;
     value: Date | DateRange;
@@ -54,28 +52,21 @@ export interface DatePickerStyles {
 }
 
 export interface DatePickerProps {
-    /** `single`（默认）点一次选一天；`range` 点两次选出起止区间。 */
     mode?: "single" | "range";
     value?: Date | null | DateRange;
     defaultValue?: Date | null | DateRange;
     onValueChange?: (value: Date | null | DateRange) => void;
-    /** 浮动标签：空值未聚焦时停在值线上，是唯一的空态文案（不提供 placeholder）。 */
     label?: React.ReactNode;
-    /** range 模式显示文本的分隔符。 */
     separator?: string;
-    /** range 模式内置清除钮的可访问名。 */
     clearText?: string;
-    /** range 模式起点晚于终点的提示文案。 */
     invalidText?: string;
     weekdayLabels?: string[];
     monthLabels?: string[];
     isDateDisabled?: (date: Date) => boolean;
     firstDayOfWeek?: 0 | 1;
-    /** 日历旁挂 list 的快捷区间行；语义换算由消费方完成，本组件只提交值。 */
     presets?: DatePickerPreset[];
     disabled?: boolean;
     invalid?: boolean;
-    /** 字段行尾的附加节点（如调用方自带的清除钮）。 */
     trailing?: React.ReactNode;
     onKeyDown?: React.KeyboardEventHandler<HTMLElement>;
     className?: string;
@@ -94,7 +85,6 @@ function rangeSignature(value: DateRange): string {
     return `${value.start ? toISODate(value.start) : ""}|${value.end ? toISODate(value.end) : ""}`;
 }
 
-/* 快捷项选中态：值与快捷项逐端 isSameDate 相等（形态与 mode 不匹配视为未选中）。 */
 function presetMatches(preset: DatePickerPreset, value: Date | null | DateRange): boolean {
     if (preset.value instanceof Date) {
         return value instanceof Date && value !== null && isSameDate(preset.value, value);
@@ -162,7 +152,6 @@ export function DatePicker({
         if (!next) setHoveredDate(null);
     };
 
-    /* 受控值来自外部时同步暂存态。 */
     const signature = range ? rangeSignature(rangeValue) : singleValue ? toISODate(singleValue) : "";
     const [prevSignature, setPrevSignature] = React.useState(signature);
     if (signature !== prevSignature) {

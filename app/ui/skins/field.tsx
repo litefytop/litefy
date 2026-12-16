@@ -2,26 +2,19 @@ import { Field as FieldHeadless } from "../components/field";
 import type { FieldProps } from "../components/field";
 import { cn, mergeSlots } from "../utils/cn";
 
-// 字段框形态（字段控件装配 headless Field，fieldset 式外壳；group 胶囊形态见 ./group）
 export const fieldBaseClasses =
   "relative flex min-h-control w-full min-w-0 max-w-[20rem] items-center motion-frame";
 
-/* 帧基串：描边 + 透明面，焦点环另挂两条车道（见下方 fieldClasses / fieldKeyboardClasses） */
 export const fieldFrameBaseClasses = /* @__PURE__ */ cn(
   fieldBaseClasses,
   "rounded-md border-frame border-border borderless:border-0 text-foreground shadow-none",
 );
 
-/* 焦点环车道（用户定 2026-12-11）：输入类件走这条——指针聚焦也出环，输入框点击即聚焦，
-   环是唯一的聚焦提示，不能省。 */
 export const fieldClasses = /* @__PURE__ */ cn(
   fieldFrameBaseClasses,
   "focus-within:focus-ring field-invalid group cursor-text",
 );
 
-/* 触发类件的键盘车道：只认键盘聚焦出环（与 checkbox / radio / switch / card-select 同车道），
-   鼠标点开不出环；破坏性环同车道自答——field-invalid 的破坏性环钉在 :focus-within，
-   指针聚焦也会红，这条车道不吃它。 */
 export const fieldKeyboardClasses = /* @__PURE__ */ cn(
   fieldFrameBaseClasses,
   "has-[:focus-visible]:focus-ring group cursor-text",
@@ -63,8 +56,6 @@ export const fieldInputDisabledClasses = /* @__PURE__ */ cn(
 
 export const fieldContentClasses = "flex min-w-0 grow basis-0 self-stretch";
 
-/* suffix 槽覆层车道（壳三槽归 field，用户定 2026-12-14）：Select / NativeSelect 箭头覆层盒，
-   绝对定位贴 end 缘不吃 -my-px */
 export const fieldSuffixOverlayClasses =
   "pointer-events-none absolute inset-y-0 end-0 inline-flex min-h-[var(--height-field)] min-w-[var(--height-field)] items-center justify-center overflow-hidden px-3";
 
@@ -74,13 +65,18 @@ export const fieldPartClasses = {
   suffix: fieldTrailingClasses,
 };
 
-// 浮动标签（MUI outlined 式：浮起后垂直居中嵌进上边线，bg 遮出 notch；label 44px 框内下行时与输入文字同行；
-// 值区 padding 恒定——文字全程钉在同一位置，浮起的只有标签，杜绝聚焦瞬间 padding 突变的抖动）
 export const fieldFloatingLabelClasses =
   "absolute start-3 top-0 z-10 origin-left text-sm leading-5 " +
   "translate-y-3 transition-[translate,scale,padding] duration-sm ease-frame " +
   "group-data-[float=up]:-translate-y-2.5 group-data-[float=up]:scale-75 " +
   "group-data-[float=up]:bg-background group-data-[float=up]:px-1.5";
+
+export const fieldLabelClasses = (disabled?: boolean) =>
+  /* @__PURE__ */ cn(
+    "block select-none text-sm control-label",
+    fieldFloatingLabelClasses,
+    disabled && "text-disabled-fg",
+  );
 
 export const fieldChromeClasses = {
   root: "w-full min-w-0 max-w-[20rem] [&>*+*]:mt-1",
@@ -93,7 +89,6 @@ export const fieldChromeClasses = {
     "bg-background text-sm leading-5 font-field text-destructive-independent truncate transition-opacity duration-sm opacity-0 data-[error=true]:opacity-100",
 };
 
-// 独立可用的字段框：直接包住值区（filled 由消费方维护时用受控字段控件更省心）
 export function Field({ className, classNames, disabled, label, ...props }: FieldProps) {
   return (
     <FieldHeadless
@@ -102,15 +97,7 @@ export function Field({ className, classNames, disabled, label, ...props }: Fiel
       disabled={disabled}
       className={/* @__PURE__ */ cn(fieldClassesByState(disabled), className)}
       classNames={mergeSlots(
-        label !== null && label !== undefined
-          ? {
-              label: /* @__PURE__ */ cn(
-                "block select-none text-sm control-label",
-                fieldFloatingLabelClasses,
-                disabled && "text-disabled-fg",
-              ),
-            }
-          : {},
+        label !== null && label !== undefined ? { label: fieldLabelClasses(disabled) } : {},
         classNames,
       )}
     />

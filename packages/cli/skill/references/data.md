@@ -13,11 +13,12 @@
 - Presentation only: no sorting, no column filters, no toolbar, no selection column — those belong to DataTable.
 - `caption` is for a read-only table that stands alone; interactive data tables omit it.
 - `zebra` stays correct under virtual scrolling.
-- `virtual` renders only the visible window and `rowHeight` must match the real row pitch (default 45 = 44px row + 1px divider); keep rows single-line. `collapse: true` columns truncate to one line and expand on click — which changes row height, so never combine with `virtual`.
+- `virtual` renders only the visible window and `rowHeight` must match the real row pitch (default 45 = 44px row + 1px divider); keep rows single-line. `collapse: true` columns truncate to one line and expand on click — which changes row height, so never combine with `virtual`. `bodyHeight` caps the body scroll viewport in px and drives the virtual visible window; without it the skin's default cap applies.
 
 ## DataTable
 
-- `data` + `columns`; `sortable` puts a sort button on the column, `filterable` exposes the funnel, and `toolbarExtra` hosts a hand-built filter bar when columns are set `filterable: false`.
+- `data` + `columns`; `sortable` puts a sort button on the column and `filterable` exposes the funnel — mount `DataTableFilter` on the `filter` slot rather than hand-building filter rows.
+- Toolbar filter controls stay on a single row: let overflow scroll horizontally instead of wrapping — stacked toolbar rows eat into the table's content height.
 
 ## DataTableFilter
 

@@ -5,13 +5,6 @@ import { describe, expect, it } from "vitest";
 import { derive, FACTORY_SNAPSHOT, parseOklch } from "litefy-theme-tint";
 import { extractBlock, parseFactoryFace } from "../scripts/sync-factory-snapshot.mjs";
 
-/* 单一权威律（用户定 2026-12-11）：出厂令牌只写在
-   app/ui/schemes/minimal/index.css，引擎出厂快照由脚本从它生成。本测试锁两
-   件事——
-   1. 新鲜度：生成物 factory-snapshot.gen.ts 与当前 index.css 逐槽一致
-      （改了 CSS 没重跑 scripts/sync-factory-snapshot.mjs 就会红）；
-   2. 派生律：引擎 derive() 对出厂快照的输出与静态 CSS 的 :root / .dark /
-      @theme 逐槽一致——引擎律漂了或 CSS 改得不符律，都会在这里红。 */
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -27,8 +20,6 @@ function parseVars(blockBody: string): Record<string, string> {
   return vars;
 }
 
-/* CSS 槽值可能是单层 var() 引用，解一层再比对；颜色槽做语义比对（formatOklch 的定点舍入与 CSS 手写精度
-   可以不同），其余槽做压平空白后的字面比对。 */
 function expectSameToken(token: string, derivedValue: string, vars: Record<string, string>) {
   const raw = vars[token.slice(2)];
   expect(raw, `${token} exists in the static factory face`).toBeDefined();

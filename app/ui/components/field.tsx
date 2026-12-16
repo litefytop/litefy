@@ -45,7 +45,6 @@ export interface FieldStyles {
   error?: React.CSSProperties;
 }
 
-/** 字段 id 组：控件自己拥有，label / 描述 / 错误行共用同一根。 */
 export function useFieldIds(id?: string) {
   const autoId = React.useId();
   const fieldId = id ?? autoId;
@@ -126,12 +125,6 @@ export interface FieldShellProps extends FieldProps {
   fieldStyles?: FieldStyles;
 }
 
-/* 字段壳（用户定 2026-12-15）：label / 描述 / 错误覆层的排版与无障碍接线。纯展示，不认识表单、
-   不做校验——校验状态由 FormField 经 render-prop 落成 invalid / error 两个普通 props，
-   控件只依赖 ./field 这一层，不引 ./form。 */
-/* 错误覆层（用户定 2026-12-15）：不设独立错误行——错误文案作为 Field 的最后一个孩子
-   （inset-0 锚进字段根，与浮动标签 / suffix 覆层同车道），整面盖住值区顶替内容；
-   聚焦期间 aria-hidden + opacity 归零，看一眼即走，不留常驻错误字段。 */
 export function FieldShell({
   required,
   description,

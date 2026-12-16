@@ -51,7 +51,6 @@ export interface CollapseProps extends Omit<CollapseRootProps, "className" | "st
     open?: boolean;
     defaultOpen?: boolean;
     onOpenChange?: (open: boolean) => void;
-    /** 内容展开方向：`down`（默认）面板在触发器下方展开；`up` 面板在触发器上方展开 */
     direction?: "up" | "down";
     itemKey?: string;
     classNames?: {

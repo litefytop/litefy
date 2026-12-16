@@ -22,19 +22,13 @@ export interface DisclosureProps
     extends Omit<React.ComponentProps<"details">, "className" | "style" | "open"> {
     className?: string;
     style?: React.CSSProperties;
-    /** 原生互斥分组名：同名披露件组成手风琴组，同一时间最多展开一项（可全部收起），由浏览器接管（Chrome 126+ / Safari 17.2+ / Firefox 130+） */
     name?: string;
     disabled?: boolean;
     label?: React.ReactNode | ((open: boolean) => React.ReactNode);
-    /** 展开收起图标；缺省渲染 `ChevronDown`（随原生 open 态旋转），传 `null` 不渲染图标 */
     icon?: React.ReactNode | ((open: boolean) => React.ReactNode) | null;
-    /** 初始展开状态（非受控），映射原生 `open` 属性；开合状态由 DOM 接管，不支持受控 */
     defaultOpen?: boolean;
-    /** 开合通知回调：仅监听原生 toggle 事件，无法反向控制状态 */
     onOpenChange?: (open: boolean) => void;
-    /** 监听原生 toggle 事件 */
     onToggle?: React.ReactEventHandler<HTMLDetailsElement>;
-    /** 内容展开方向：`down`（默认）内容在触发器下方展开；`up` 内容在触发器上方展开——骨架仅输出 `data-direction`，视觉翻转由皮肤以 `flex-col-reverse` 完成（原生 details 会把首个 summary 渲染在盒子顶部，DOM 重排无法翻转视觉顺序） */
     direction?: "up" | "down";
     itemKey?: string;
     classNames?: DisclosureClassNames;
@@ -130,11 +124,8 @@ export interface DisclosureGroupProps extends CollapseRootProps {
     items: DisclosureItemConfig[];
     disabled?: boolean;
     common?: DisclosureGroupCommon;
-    /** 手风琴模式：组内每项挂同一原生 `name`，同一时间最多展开一项（可全部收起）；默认各项独立展开 */
     accordion?: boolean;
-    /** 初始展开项（非受控）；item 级 `defaultOpen` 优先 */
     defaultActiveKeys?: string[];
-    /** 组级内容展开方向；item 级 `direction` 可覆盖 */
     direction?: "up" | "down";
 }
 

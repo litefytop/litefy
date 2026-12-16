@@ -1,13 +1,12 @@
 import { MultiSelect as MultiSelectHeadless } from "../components/multi-select";
 import type { MultiSelectProps } from "../components/multi-select";
 import { cn, mergeSlots, mergeStateSlots, type SlotState } from "../utils/cn";
-import { fieldChromeClasses, fieldFloatingLabelClasses } from "./field";
+import { fieldChromeClasses, fieldLabelClasses } from "./field";
 import {
   fieldClassesByState,
 } from "./field";
 import { listBoxOptionActiveClasses } from "./listbox";
 
-/* 键帽配色与提示行本皮肤自答（提示串归消费方，用户定 2026-12-14） */
 const hintFooterClasses = /* @__PURE__ */ cn(
   "flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-1",
   "pointer-coarse:hidden max-sm:hidden",
@@ -59,16 +58,10 @@ export function MultiSelect({
       disabled={disabled}
       label={label}
       fieldClassNames={mergeSlots(
-        hasLabel
-          ? {
-              ...fieldChromeClasses,
-              label: /* @__PURE__ */ cn(
-                "block select-none text-sm control-label",
-                fieldFloatingLabelClasses,
-                disabled && "text-disabled-fg",
-              ),
-            }
-          : fieldChromeClasses,
+        {
+          ...fieldChromeClasses,
+          label: fieldLabelClasses(disabled),
+        },
         fieldClassNames,
       )}
       className={/* @__PURE__ */ cn(disabled ? triggerDisabledClasses : triggerClasses, className)}

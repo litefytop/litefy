@@ -12,7 +12,7 @@
 
 ### 行为 / 状态
 
-- 导出 `Password` 与基础件 `PasswordField`（`FieldShell` 的别名，用户定 2026-12-15；用户定 2026-12-09 由 PasswordGroup 改名）/ `PasswordRoot`（input）/ `PasswordToggle`（button）；`PasswordField` 把 toggle 作 `Field.suffix`、壳拼出的 `<label>` 作 `Field.label` 浮层（浮起嵌进上边线豁口），输入区为 `PasswordRoot`，`filled` / `disabled` / `invalid` 传入 Field 驱动 `data-float`（用户定 2026-12-09）
+- 导出 `Password` 与基础件 `PasswordField`（`FieldShell` 的别名，用户定 2026-12-15；用户定 2026-12-09 由 PasswordGroup 改名）/ `PasswordRoot`（input）/ `PasswordToggle`（button）；`PasswordField` 把 toggle 作 `Field.suffix`、壳拼出的 `<label>` 作 `Field.label` 浮层（浮起嵌进上边线豁口），输入区为 `PasswordRoot`，`filled` / `disabled` / `invalid` 传入 Field 驱动 `data-float`（用户定 2026-12-09）；非受控输入经 `onInput` 实时跟踪是否有值（同 Input / Textarea），输入后失焦 `data-float` 仍为 `up`，标签不会落回值线压住文字
 - `PasswordRoot` 按 `visible` 输出 `type=password | text`，未传 `id` 时用 `useId` 补齐；`autoComplete` 缺省 `"current-password"`（外部值优先）
 - `visible` 受控 / `defaultVisible` 非受控（默认 false）；按钮点击与 Ctrl 单击共用同一 toggle：非受控才落状态，始终回调 `onVisibleChange(next)`
 - Ctrl 手势：`keydown` 仅按 Control 时置标记（其他键清除，左右 Control 都识别），`keyup` 命中标记即切换；外部 `onKeyDown` / `onKeyUp` 先执行，`defaultPrevented` 则跳过；`disabled` 时不切换

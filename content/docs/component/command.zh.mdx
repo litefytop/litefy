@@ -1,6 +1,6 @@
 ---
 title: Command 命令面板
-description: 对话框式命令面板——点击触发器（或应用快捷键）唤起对话框，上方为搜索输入框，下方为可键盘导航的筛选列表。
+description: 对话框式命令面板——点击触发器（或应用快捷键）唤起对话框，上方为搜索输入框，下方为可键盘导航的筛选列表；面板高度固定，不随结果数变化。
 ---
 
 ## 安装
@@ -23,26 +23,26 @@ description: 对话框式命令面板——点击触发器（或应用快捷键�
 
 #### Command
 
-成品命令面板：触发按钮打开 `<dialog>`，上方搜索框、下方筛选列表；头部行被隐藏，可访问名称由 `placeholder` 提供，`Escape` 仍可关闭。
+成品命令面板：触发按钮打开 `<dialog>`，上方搜索框、下方作用域页签与筛选列表；头部行被隐藏，可访问名称由 `placeholder` 提供，`Escape` 仍可关闭。
 
 | 属性                 | 类型                                                                                                       | 描述                                                                                                                                                                   |
 | ------------------ | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `items`            | `(CommandItemConfig \| CommandGroupConfig)[]`                                                            | 命令或分组命令                                                                                                                                                              |
+| `items`            | `(CommandItemConfig \| CommandGroupConfig)[]`                                                            | 命令或分组命令；分组是条目级 opt-in，分组与平铺混排合法，不传 `group` 就是纯平铺列表                                                                                                                              |
 | `trigger`          | `React.ReactNode`                                                                                        | 触发器内容，渲染为一个打开对话框的 `type="button"`：它带 `aria-haspopup="dialog"`（直接写原生属性即可覆写）与 `aria-expanded`，你传入的其余原生按钮属性全部落在它身上；省略则自行控制 `open`                                       |
 | `disabled`         | `boolean`                                                                                                | 禁用触发按钮，仅阻止按钮打开面板，不改变面板内条目的行为；使用 `bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`                                                                                                                                                |
-| `open`             | `boolean`                                                                                                | 受控对话框状态；与 `onOpenChange` 配对就能接应用级热键（如 `⌘K`）——面板自己从不绑定全局按键                                                                                                            |
+| `open`             | `boolean`                                                                                                | 受控对话框状态；与 `onOpenChange` 配对就能接应用级热键（如 `⌘K`）——面板自己从不绑定全局按键；每次打开重置关键词                                                                                                            |
 | `defaultOpen`      | `boolean`                                                                                                | 初始状态（非受控），默认 `false`                                                                                                                                                 |
 | `onOpenChange`     | `(open: boolean) => void`                                                                                | 对话框状态回调                                                                                                                                                              |
 | `onSelect`         | `(item: CommandItemConfig) => void`                                                                      | 命令被选中时触发，随后对话框关闭                                                                                                                                                     |
 | `filter`           | `(item, keyword) => boolean`                                                                             | 对小写化后的关键词做自定义筛选；省略时按行的 `value`、字符串 `label` 和 `keywords` 拼成的小写文本做子串匹配。只要关键词非空，禁用项就会被移出列表，与筛选器的返回值无关                                                                   |
-| `onKeywordChange`  | `(keyword: string) => void`                                                                              | 关键词每次变化都触发，包含对话框打开时的重置。外部数据源（服务端或静态索引搜索）就用它：把关键词送出去、取回结果，再传入已经筛好的 `items` 并配 `filter={() => true}`，避免筛两遍                                                             |
-| `renderItem`       | `(item, { highlighted, disabled }) => React.ReactNode`                                                   | 自定义行渲染；省略时一行是图标 + label + 快捷键。自定义会整块替换默认结构，因此图标 / 标签 / 快捷键那几个槽位只在沿用内置行时存在                                                                                            |
+| `onKeywordChange`  | `(keyword: string) => void`                                                                              | 用户每次输入都触发。注意**打开面板时的重置不走回调**（重置只清骨架内部关键词）——外部数据源宿主自己跟着 `open` 翻转重置关键词（渲染期 `open !== prevOpen` 样板），再把关键词送出去、取回结果，传入已经筛好的 `items` 并配 `filter={() => true}`，避免筛两遍                                                             |
+| `renderItem`       | `(item, { highlighted, disabled }) => React.ReactNode`                                                   | 自定义行渲染；省略时一行是图标 + 标签/描述两行 + 右侧 meta 与快捷键。自定义会整块替换默认结构，因此行内那几个槽位只在沿用内置行时存在                                                                                            |
 | `placeholder`      | `string`                                                                                                 | 搜索框占位文案，同时作为对话框的可访问名称                                                                                                                                                |
-| `empty`            | `React.ReactNode`                                                                                        | 空状态节点；显式传 `null` 且列表无行时整个列表不渲染（紧凑初始态：面板只剩输入行与键盘说明脚注），默认 `"No results"`                                                                                               |
+| `empty`            | `React.ReactNode`                                                                                        | 空状态文案；缺省 `"No results"`。显式传 `null` 只表示无行时不渲染空态文案——列表视口恒渲染，面板高度由视口固定，不随结果数坍塌（紧凑初始态已移除）                                                                                              |
 | `hints`            | `{ navigate?; open?; close?: React.ReactNode } \| null`                                                  | 键盘说明脚注的文字（`↑` `↓` / `↵` / `esc` 键帽旁），传 `null` 整体隐藏脚注，默认 英文键位说明；移动端（触屏或窄屏）整条脚注不显示                                                                                                       |
 | `trailing`         | `React.ReactNode`                                                                                        | 输入行尾部内容（如搜索加载时的 spinner），透传给内部 `Input` 的尾槽                                                                                                                           |
 | `className`        | `string`                                                                                                 | 自定义类名，作用于 `<dialog>` 壳；不控制命令内容区宽度                                                                                                                              |
-| `classNames`       | `trigger` / `content` / `input` / `field` / `searchIcon` / `list` / `root` / `footer` / `hint` / `hintKey` / `rows` / `item` / `label` / `itemIcon` / `itemLabel` / `shortcut` / `empty` | `content` 控制命令内容区，宽度与 Dialog 内容区一致（`min(28rem, calc(100% - 2rem))`）；`input` 是搜索框外壳，`field` 是内部 Input 槽位，`list` 是滚动视口；其余为对应区域类名 |
+| `classNames`       | `trigger` / `content` / `input` / `field` / `searchIcon` / `list` / `root` / `footer` / `hint` / `hintKey` / `rows` / `item` / `label` / `itemIcon` / `itemBody` / `itemLabel` / `itemDescription` / `itemMeta` / `shortcut` / `empty` | `content` 控制命令内容区，宽度与 Dialog 内容区一致（`min(28rem, calc(100% - 2rem))`）；`input` 是搜索框外壳，`field` 是内部 Input 槽位，`list` 是固定高度的滚动视口；其余为对应区域类名 |
 | `styles`           | `content` / `item` / `label`                                                                             | 内容区、列表项与分组头内联样式；内容区宽度由 `styles.content` 控制                                                                                                                                                              |
 | `dialogClassNames` | `Dialog` 的 `classNames`                                                                                  | 外层对话框各部分的类名；它的 `content` 会与 `classNames.content` 合并                                                                                                                                                                                                 |
 | `dialogStyles`     | `Dialog` 的 `styles`                                                                                      | 外层对话框各部分的内联样式；`content` 会被 `styles.content` 接管，内容区请使用 `styles.content`                                                                                                                                                                             |
@@ -52,14 +52,16 @@ description: 对话框式命令面板——点击触发器（或应用快捷键�
 
 一条命令的结构；分组内的条目用的也是它。
 
-| 属性         | 类型                | 描述                                 |
-| ---------- | ----------------- | ---------------------------------- |
-| `label`    | `React.ReactNode` | 行标签                                |
-| `value`    | `string`          | 稳定键名与默认筛选文案                        |
-| `icon`     | `React.ReactNode` | 行首图标                               |
-| `shortcut` | `React.ReactNode` | 快捷键提示，右侧渲染为原生 `<kbd>` 键帽，外观由当前方案提供；移动端（触屏或窄屏）不显示 |
-| `keywords` | `string[]`        | 仅用于筛选的补充关键词                        |
-| `disabled` | `boolean`         | 逐项禁用：使用 `bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`，不可选中且键盘导航跳过；关键词非空时整行从列表移除 |
+| 属性            | 类型                | 描述                                 |
+| ------------- | ----------------- | ---------------------------------- |
+| `label`       | `React.ReactNode` | 行标签（第一行）                           |
+| `description` | `React.ReactNode` | 行描述（第二行，HeroUI suggested 同款双行条目）；省略时退化为单行 |
+| `meta`        | `React.ReactNode` | 右侧次要信息（如时间戳），渲染在快捷键帽之前             |
+| `value`       | `string`          | 稳定键名与默认筛选文案                        |
+| `icon`        | `React.ReactNode` | 行首图标                               |
+| `shortcut`    | `React.ReactNode` | 快捷键提示，右侧渲染为原生 `<kbd>` 键帽，外观由当前方案提供；移动端（触屏或窄屏）不显示 |
+| `keywords`    | `string[]`        | 仅用于筛选的补充关键词                        |
+| `disabled`    | `boolean`         | 逐项禁用：使用 `bg-disabled`、`text-disabled-fg` 与 `cursor-not-allowed`，不可选中且键盘导航跳过；关键词非空时整行从列表移除 |
 
 #### CommandGroupConfig
 
@@ -85,7 +87,7 @@ Context 提供者与面板容器：持有关键词、把分组摊平成行、执
 | `items`           | `(CommandItemConfig \| CommandGroupConfig)[]` | 命令或分组命令                                                              |
 | `open`            | `boolean`                                     | 这里不负责显隐——它变为 `true` 时容器清空关键词并聚焦输入框，成品面板对它就只有这一个用法                    |
 | `filter`          | `(item, keyword) => boolean`                  | 对小写化后的关键词做自定义筛选；省略时按行的 `value`、字符串 `label` 和 `keywords` 拼成的小写文本做子串匹配 |
-| `onKeywordChange` | `(keyword: string) => void`                   | 关键词每次变化都触发，包含重置                                                      |
+| `onKeywordChange` | `(keyword: string) => void`                   | 用户每次输入都触发（打开面板时的重置不走回调）；外部数据源宿主自己跟着 `open` 翻转重置关键词 |
 | `onSelect`        | `(item: CommandItemConfig) => void`           | 行被选中时触发；什么都不会自行关闭                                                    |
 | `className`       | `string`                                      | 容器自定义类名                                                              |
 | `...props`        | `React.ComponentProps<"div">`                 | 支持全部原生 div 属性（`className` 与 `onSelect` 除外）                           |
@@ -108,12 +110,12 @@ Context 提供者与面板容器：持有关键词、把分组摊平成行、执
 
 #### CommandList
 
-内部由 `List` 实现：每行一个 `<li>`，每个分组一个分区头；`className` 落在列表滚动视口，自行拼装时给它固定高度的框。
+内部由 `List` 实现：每行一个 `<li>`，每个分组一个分区头；`className` 落在固定高度的列表滚动视口——视口恒渲染，行数多时内滚、行数少时留白，面板高度不随结果数变化。
 
 | 属性           | 类型                                                     | 描述                                               |
 | ------------ | ------------------------------------------------------ | ------------------------------------------------ |
-| `empty`      | `React.ReactNode`                                      | 空状态节点；显式传 `null` 且列表无行时整个列表不渲染，默认 `"No results"` |
-| `renderItem` | `(item, { highlighted, disabled }) => React.ReactNode` | 自定义行渲染；省略时一行是图标 + label + 快捷键                    |
+| `empty`      | `React.ReactNode`                                      | 空状态文案，默认 `"No results"`；显式传 `null` 只表示无行时不渲染空态文案，视口保持不变 |
+| `renderItem` | `(item, { highlighted, disabled }) => React.ReactNode` | 自定义行渲染；省略时一行是图标 + 标签/描述两行 + 右侧 meta 与快捷键                    |
 | `className`  | `string`                                               | 自定义类名，作用于列表的滚动视口                                 |
 | `classNames` | `item` / `label`                                       | 单行与分组头                                           |
 | `styles`     | `item` / `label`                                       | 同上两个部分的内联样式                                      |

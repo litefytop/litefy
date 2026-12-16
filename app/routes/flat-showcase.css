@@ -1,9 +1,3 @@
-/*
- * Tailwind entry for the flat-minimal showcase route — same shape as neo-showcase.css:
- * owns the tailwindcss import, composes the flat-minimal scheme theme layer, and scans
- * the shared skins lane plus the route's own source and the shared chrome it
- * renders (appearance panel, palette grid, style menu, 404 fallback, icons).
- */
 @import "tailwindcss" source(none);
 @import "../ui/schemes/base.css";
 @import "../ui/schemes/flat-minimal/index.css";

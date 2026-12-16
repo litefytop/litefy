@@ -1,9 +1,3 @@
-/* Tailwind CSS 的默认色板（v4 的 oklch 原值），逐档抄自 tailwindcss/theme.css。
-   主题编辑器的颜色墙读这一份：22 个色相家族 × 11 档明度（50 → 950）。
-   唯一偏离原值的一格：zinc-50 由 `oklch(98.5% 0 none)` 微调为
-   `oklch(98.6% 0 none)`——原值与 neutral-50 逐位相同，色墙命中名只能靠平手序
-   猜家族（用户定 2026-12-12：色板 242 格两两唯一，同值只微调一格）。 */
-
 export const TAILWIND_SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
 
 export type PaletteShade = (typeof TAILWIND_SHADES)[number];

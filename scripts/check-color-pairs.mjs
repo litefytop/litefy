@@ -1,21 +1,4 @@
 #!/usr/bin/env node
-// 色板成对门禁：扫 app/ui/schemes/*/index.css 的 :root 与 .dark 色板段（蓝图 .agents/docs/schemes.md「词表」2026-12-04）
-// 规则 1 字面性：核心色板令牌只答字面色值——hex 或 oklch 三元组；color-mix()、alpha 斜杠、
-//         指向另一枚色板令牌的 var() 都算衍生，报错；border 是机制值通道（豁免），只核图形可见性；
-//         shadcn 对齐别名槽（card / popover / input / ring）允许 var() 引用，不核字面性
-// 规则 1a 纯黑纯白禁令（用户定 2026-12-04）：墨答 neutral-950 #0a0a0a、纸白答 #fafafa；
-//         paper 纸面机制值同核；阴影等带 alpha 机制值不在色板扫描范围，天然豁免
-// 规则 2 成套（含补全律）：每枚背景档必须有它的配对前景档，缺档直接报错（不再静默跳过）；
-//         实测 ≥4.5:1 为 AA 硬下限；accent 为交互态（hover + 弱强调面），与 fg 成套
-// 规则 3 车道可辨：交互态 accent 对每枚静止背景 OKLab 距离 ≥0.08；
-//         同族深化 <role> → <role>-hover ≥0.06；彩色方案 accent 彩度 C ≥0.08，中性方案改核明度步 ≥5 个 L 点（用户定 2026-12-05：从 8 下调，5 点肉眼已可分辨；此判据是项目自定，非 WCAG 1.4.11 的 3:1）
-//         规则 4 禁用档：disabled 始终保持中性灰（彩度 C ≤0.02，不随表面档走）；禁用填充沉向静态背景是
-//         预期语义，对两层底色与交互态都不设门禁阈值（用户定 2026-11-26），错开一阶由
-//         elevation.md 禁用档判据与各案 design.md 实测记录约束；
-// 规则 5 图表锚定色（用户定 2026-12-12）：--chart 每案每档必须彩色（C ≥0.02），:root 缺令牌即报错——
-//         品牌可以无彩，图表系列不许落成灰；该令牌不设 -foreground、不入成对与 AA 核。
-// 机制值（focus、elevation、shadow、text-<status>-independent 别名）不参与本门禁。
-// 未迁移方案的违规按 EXEMPT 名单逐条登记并带原因。
 
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
@@ -38,13 +21,11 @@ const PALETTE = [
   "border",
 ];
 
-// shadcn 对齐别名槽：允许 var() 引用（同值兼容），不核字面性；成对律仍核
 const ALIAS = new Set([
   "card", "card-fg",
   "popover", "popover-fg",
 ]);
 
-// 背景档 → 配对前景档（补全律的正方清单；-hover 档由主体 -foreground 兼任配对）
 const PARTNER = new Map([
   ["background", ["foreground"]],
   ["card", ["card-fg"]],
@@ -64,12 +45,9 @@ const PARTNER = new Map([
   ["disabled", ["disabled-fg"]],
 ]);
 
-// 悬停/强调面可能压上的静止背景（跨车道核可见性）
 const LANE_BASES = ["background", "muted"];
-// 同族深化档：静置背景 → 悬停背景
 const ROLES = ["primary", "destructive", "info", "success", "warning"];
 
-// 方案色板性质（第 24 条车道可辨律）：彩色核彩度，中性以明度步替代
 const KIND = new Map([
   ["neo-brutalist", "chromatic"],
   ["neon-gradient", "chromatic"],
@@ -77,7 +55,6 @@ const KIND = new Map([
   ["flat-minimal", "neutral"],
 ]);
 
-// 违规登记（方案名 → { literal: 令牌名[], pair: "背景档"[], lane: "车道名"[], reason }）
 const EXEMPT = new Map([
   ["flat-minimal", {
     literal: [], pair: [], lane: ["primary×primary-hover"],
@@ -120,7 +97,6 @@ function oklchToRgb(L, C, Hdeg) {
   ].map((c) => clamp01(linearToSrgb(clamp01(c))));
 }
 
-// OKLab（Ottosson）：用于车道距离与彩度，对比度只用相对亮度
 function oklab(rgb) {
   const [r, g, b] = rgb.map((c) => srgbToLinear(clamp01(c)));
   const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
@@ -145,7 +121,6 @@ function lightness(rgb) {
   return +(oklab(rgb)[0] * 100).toFixed(1);
 }
 
-// 返回 "literal"（可算的字面色）| "derived"（运算或引用）| "unknown"
 function classify(raw) {
   const v = raw.trim();
   if (/^#[0-9a-f]{3,4}$/iu.test(v) || /^#[0-9a-f]{6}$/iu.test(v)) {
@@ -196,7 +171,6 @@ function varsOf(body) {
   return out;
 }
 
-// 解析到可计算的字面色；引用链只跟 var()，禁止色板令牌互指由规则 1 单独判
 function rgbOf(vars, name, seen = new Set()) {
   const raw = vars.get(name);
   if (!raw || seen.has(name)) return null;
@@ -220,7 +194,6 @@ for (const scheme of schemes) {
 
   for (const tier of [["day", day], ["night", merged]]) {
     const vars = tier[1];
-    // 规则 1a：纯黑纯白禁令——墨答 #0a0a0a、纸白答 #fafafa（paper 纸面同核）
     for (const token of [...PALETTE, "paper-surface", "paper-ink"]) {
       if (!vars.has(token)) continue;
       const raw = vars.get(token).trim().toLowerCase();
@@ -235,7 +208,6 @@ for (const scheme of schemes) {
         problems.push(`${scheme}/index.css [${tier[0]}] 规则1a 纯黑纯白禁令：--${token} = ${vars.get(token).trim()}（墨答 #0a0a0a / 纸白答 #fafafa）`);
       }
     }
-    // 规则 1：字面性（border 为机制值通道豁免；shadcn 别名槽允许 var 引用）
     for (const token of PALETTE) {
       if (!vars.has(token) || token === "border" || ALIAS.has(token)) continue;
       const c = classify(vars.get(token));
@@ -245,7 +217,6 @@ for (const scheme of schemes) {
         problems.push(`${scheme}/index.css [${tier[0]}] 规则1 色板令牌 --${token} 非字面值：${why}`);
       }
     }
-    // 规则 2：成套与补全——背景档在，配对前景档就必须在，且两档比值达标（多伙伴取可达最大值）
     for (const [bg, fgs] of PARTNER) {
       if (!vars.has(bg)) continue;
       if (!PALETTE.includes(bg)) continue;
@@ -273,7 +244,6 @@ for (const scheme of schemes) {
         problems.push(`${scheme}/index.css [${tier[0]}] 规则2 成套对 ${fgs.join(" / ")}×${bg} 实测 ${ratio}:1，低于 AA ${FLOOR}:1`);
       }
     }
-    // 规则 3：车道可辨——悬停档对三档静止背景核可见性
     const kind = KIND.get(scheme);
     const checkLanes = (subject) => {
       const rgb = rgbOf(vars, subject);
@@ -307,7 +277,6 @@ for (const scheme of schemes) {
         }
       }
     }
-    // 规则 4：禁用档只核中性彩度；车道可辨已撤销（用户定 2026-11-26，禁用填充沉向静态背景是预期语义）
     if (vars.has("disabled")) {
       const disabled = rgbOf(vars, "disabled");
       if (disabled) {
@@ -317,8 +286,6 @@ for (const scheme of schemes) {
         }
       }
     }
-    // 规则 5：图表锚定色必须彩色（用户定 2026-12-12）——品牌可以无彩，图表系列不许落成灰；
-    //         每档各核：:root 必须有 --chart，.dark 若重述也必须彩色（未重述则沿用日档）
     if (!vars.has("chart")) {
       if (tier[0] === "day") {
         problems.push(`${scheme}/index.css [day] 规则5 图表锚定色：:root 缺 --chart（图表系列不许无彩，每案必须规定一枚彩色）`);

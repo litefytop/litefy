@@ -1,12 +1,4 @@
 #!/usr/bin/env node
-/** standardize-agents 的命令行入口。
-
-    node agent_stds.mjs check <项目目录>        审计
-    node agent_stds.mjs init  <项目目录>        搭建脚手架
-    node agent_stds.mjs rules                  规则清单
-
-零第三方依赖，需要 Node.js 18 及以上。完整用法见 --help。
- */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -59,7 +51,6 @@ const OPTIONS = {
 const GLOBAL_OPTIONS = { "--standard": "standard" };
 const FLAGS = new Set(["dryRun"]);
 
-/** 解析命令行。支持 `--format json`、`--format=json`、`--dry-run` 这些常见写法；--standard 放在子命令前后都行。 */
 function parseArgs(argv) {
   const opts = { standard: null, format: null, select: null, name: null, description: null,
     title: null, dryRun: false, command: null, positional: [] };
@@ -114,7 +105,6 @@ function parseArgs(argv) {
   return opts;
 }
 
-/** 读一个 TOML 文件：读不了、解不了都按「无法继续」处理。 */
 function readToml(file, problem) {
   let text;
   try {
@@ -131,17 +121,12 @@ function readToml(file, problem) {
   }
 }
 
-/** 读取标准清单和项目根目录。项目根目录如果有 standardize-agents.toml，用它的 [levels] 覆盖全局级别。
- *
- * create=true 时项目目录不存在就创建（预演除外）。
- */
 function openProject(args, create = false) {
   const std = loadStandard(args.standard);
-  // new-skill 的第一个位置参数是 skill 名，项目目录是第二个；其它子命令项目目录是第一个。缺省为当前目录。
   const project = args.positional[args.command === "new-skill" ? 1 : 0] ?? ".";
   let root;
   try {
-    root = fs.realpathSync.native(project);   // 解析链接、还原真实大小写，和 Path.resolve() 一致
+    root = fs.realpathSync.native(project);
   } catch {
     root = path.resolve(project);
   }
@@ -246,7 +231,6 @@ export function main(argv = process.argv.slice(2)) {
   }
 }
 
-// 作为脚本直接运行时执行（被 import 时不执行）。
 if (process.argv[1] && isMain(process.argv[1])) {
   const [major] = process.versions.node.split(".").map(Number);
   if (major < MIN_NODE) {
@@ -262,7 +246,6 @@ if (process.argv[1] && isMain(process.argv[1])) {
   }
 }
 
-/** argv[1] 是不是本文件。两边都按真实路径比较：技能目录经常是通过链接安装的（比如 ~/.agents/skills 下的目录联接）。 */
 function isMain(entry) {
   const real = (p) => {
     try {

@@ -6,8 +6,6 @@ import { siteSkin } from "@/components/site-skin-bundle";
 import { CUSTOM_STYLE_SLUG } from "@/lib/style-templates";
 import { AppearanceView, appearanceMeta } from "./appearance-view";
 
-/* The custom slot's showcase is the theme editor itself: `custom` renders the
-   editor, any other slug goes home. */
 export const links: LinksFunction = () => [{ rel: "stylesheet", href: globalHref }];
 
 export const meta: MetaFunction = appearanceMeta();

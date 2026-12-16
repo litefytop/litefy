@@ -4,13 +4,6 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-// security-audit: CVE gate over `pnpm audit --json` for the whole workspace.
-// - Threshold via --level=<low|moderate|high|critical> (default: high).
-// - Known-unfixable advisories go in security-allowlist.json at the repo root:
-//     { "<module>": [{ "reason": "why it is accepted", "expires": "YYYY-MM-DD" }] }
-//   Every entry carries an expiry; once past the date the exemption lapses and
-//   the finding fails the gate again (re-review cadence is enforced, not optional).
-// - Exit 1 when any finding at/above the level is not allowlisted.
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");

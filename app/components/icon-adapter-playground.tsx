@@ -10,7 +10,6 @@ import { copyText } from "../lib/clipboard";
 
 type IconSet = typeof lucideAdapter;
 
-/* 展示的就是分发物：三套成品文件本身，lucide 不再走站点自用面。 */
 const sets: Record<"lucide" | "tabler" | "phosphor", IconSet> = {
   lucide: lucideAdapter as unknown as IconSet,
   tabler: tablerAdapter as unknown as IconSet,

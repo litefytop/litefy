@@ -10,6 +10,11 @@ const options = [
       { label: "React", value: "react" },
       { label: "Vue", value: "vue" },
       { label: "Angular", value: "angular" },
+      { label: "Svelte", value: "svelte" },
+      { label: "Solid", value: "solid" },
+      { label: "Next.js", value: "next" },
+      { label: "Nuxt", value: "nuxt" },
+      { label: "Astro", value: "astro" },
     ],
   },
   {
@@ -18,6 +23,11 @@ const options = [
       { label: "Node.js", value: "node" },
       { label: "Python", value: "python" },
       { label: "Go", value: "go" },
+      { label: "Rust", value: "rust" },
+      { label: "Java", value: "java" },
+      { label: "Ruby", value: "ruby" },
+      { label: "PHP", value: "php" },
+      { label: "Elixir", value: "elixir" },
     ],
   },
 ];

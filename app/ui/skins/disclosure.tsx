@@ -14,7 +14,6 @@ import { cn, mergeSlots } from "../utils/cn";
 
 export type DisclosureVariant = "bordered" | "borderless";
 
-/* bordered 触发行：卡片框内的行头，两端对齐、文案左对齐，去除原生 marker */
 const summaryBaseClasses =
   "flex min-h-control list-none items-center justify-between gap-x-2 px-3 py-3 text-left " +
   "text-sm font-label leading-label tracking-label case-label [&::-webkit-details-marker]:hidden";
@@ -24,7 +23,6 @@ const iconMotionClasses =
 
 const bodyBaseClasses = "text-sm leading-body font-medium";
 
-/* 条目外框（bordered 档）：cn 不可嵌套，拍平成两个常量供条目分支直取 */
 const itemFrameClasses = /* @__PURE__ */ cn(collapseFrameClasses, collapseItemClasses);
 const itemFrameDisabledClasses = /* @__PURE__ */ cn(collapseFrameClasses, collapseItemClasses, collapseDisabledItemClasses);
 

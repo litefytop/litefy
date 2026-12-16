@@ -11,17 +11,13 @@ description: Data table with sorting, column order and visibility — the header
 
 <ComponentPreview name="data-table-basic" />
 
-### Self-assembled filter bar
-
-<ComponentPreview name="data-table-filter-bar" />
-
 ## API Reference
 
 ### High-level Components
 
 #### DataTable
 
-A data table. Inherits every [Table](/en/docs/component/table) prop (`caption` / `empty` / `loading` / `headExtra` / `rowKey` / `zebra` / `virtual` / `rowHeight` / `classNames` / `styles`), plus:
+A data table. Inherits every [Table](/en/docs/component/table) prop (`caption` / `empty` / `loading` / `headExtra` / `rowKey` / `zebra` / `virtual` / `rowHeight` / `bodyHeight` / `classNames` / `styles`), plus:
 
 | Prop | Type | Description |
 | :--- | :--- | :--- |
@@ -39,7 +35,7 @@ A data table. Inherits every [Table](/en/docs/component/table) prop (`caption` /
 | `defaultVisibleColumns` | `string[]` | Initial visible columns when uncontrolled, defaults to all |
 | `onVisibleColumnsChange` | `(keys: string[]) => void` | Fires on visible column change |
 | `toolbar` | `boolean` | Whether to render the column visibility button, defaults to `true` |
-| `toolbarExtra` | `React.ReactNode` | Extra content at the toolbar's right end (FilterCombobox, a self-assembled filter bar) |
+| `toolbarExtra` | `React.ReactNode` | Extra content at the toolbar's right end (e.g. FilterCombobox) |
 | `texts` | `Partial<TableTexts>` | Copy overrides |
 
 `FilterRule` and `FilterOperator` follow `utils/filter-query`: `{ id, field, operator, value }` with `field` taken from `column.key`; the panel writes `is` (value array), numeric `gt` / `lt` (single value, two rules per column allowed) or date `between` / `before` / `after`.

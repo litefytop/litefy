@@ -1,7 +1,7 @@
 import { Textarea as TextareaHeadless } from "../components/textarea";
 import type { TextareaProps } from "../components/textarea";
 import { cn, mergeSlots } from "../utils/cn";
-import { fieldChromeClasses, fieldFloatingLabelClasses } from "./field";
+import { fieldChromeClasses, fieldLabelClasses } from "./field";
 import { fieldClassesByState } from "./field";
 
 const fieldTextareaLayoutClasses =
@@ -19,7 +19,6 @@ export const fieldTextareaDisabledClasses = /* @__PURE__ */ cn(
 );
 
 export function Textarea({ className, disabled, label, fieldClassNames, ...props }: TextareaProps) {
-  const floating = label !== undefined;
   const valueClasses = disabled ? fieldTextareaDisabledClasses : fieldTextareaClasses;
   return (
     <TextareaHeadless
@@ -36,16 +35,10 @@ export function Textarea({ className, disabled, label, fieldClassNames, ...props
         root: valueClasses,
       }}
       fieldClassNames={mergeSlots(
-        floating
-          ? {
-              ...fieldChromeClasses,
-              label: /* @__PURE__ */ cn(
-                "block select-none text-sm control-label",
-                fieldFloatingLabelClasses,
-                disabled && "text-disabled-fg",
-              ),
-            }
-          : fieldChromeClasses,
+        {
+          ...fieldChromeClasses,
+          label: fieldLabelClasses(disabled),
+        },
         fieldClassNames,
       )}
     />

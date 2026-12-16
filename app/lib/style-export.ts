@@ -1,9 +1,6 @@
 import { exportCss, FACTORY_SNAPSHOT, type CustomStyleSnapshot } from "@/lib/style-derive";
 import { schemeDir, type StyleTemplate } from "@/lib/style-templates";
 
-/* shadcn-style single-shot distribution: one self-contained stylesheet per
-   style, nothing bundled across styles. The scheme files are pulled as raw
-   text on demand, so a copy never costs the page its bundle. */
 const sheets = import.meta.glob<string>("/app/ui/schemes/**/*.css", {
   query: "?raw",
   import: "default",

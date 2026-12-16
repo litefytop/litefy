@@ -8,7 +8,6 @@ export interface TemplateCopy {
   title: { en: string; zh: string };
   desc: { en: string; zh: string };
   category: string;
-  /** 缩略呈现：page = 包 64rem 桌面画布；panel = 面板本体原尺寸 */
   thumb: "page" | "panel";
   parts: TemplatePart[];
 }

@@ -105,7 +105,6 @@ describe("class-length merged output", () => {
               try {
                 renderToStaticMarkup(React.createElement(exported as React.ComponentType<object>, props));
               } catch {
-                // Missing required props are not unresolved class strings.
               }
             }
           } else if (!name.startsWith("use")) {
@@ -113,13 +112,11 @@ describe("class-length merged output", () => {
               try {
                 (exported as (...args: object[]) => unknown)(props);
               } catch {
-                // Variant factories with incompatible signatures are skipped.
               }
             }
           }
         }
       } catch {
-        // Import failures are not unresolved class strings.
       }
     }
 
@@ -153,9 +150,6 @@ describe("class-length merged output", () => {
     }
     const output = path.resolve("temp/class-length-merged-vitest.txt");
     fs.writeFileSync(output, lines.join("\n"), "utf8");
-    // 报告制 + 存量白名单（用户定 2026-12-11）：超 300 只登记供审核，不自动删类——
-    // 长串多是状态配对与语义类的叠加，删类会直接丢样式。存量登记在 baseline，
-    // 只有「新出现的来源」才判失败；存量长度变化不报警，避免每次编辑都炸。
     const baselinePath = path.resolve("tests/class-length.baseline.json");
     const current = [...cn, ...jsx].map((entry) => ({ source: entry.source, length: entry.text.length }));
     const longest = current.map((entry) => entry.length);

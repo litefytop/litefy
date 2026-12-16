@@ -1,6 +1,6 @@
 ---
 title: DropdownSelect
-description: A button-triggered selector — the value stays on the trigger and the panel widens with content, for topbars, sidebars and narrow cells
+description: A button-triggered selector — the value stays on the trigger and the panel widens with content, for topbars and sidebars
 ---
 
 ## Installation
@@ -12,12 +12,6 @@ description: A button-triggered selector — the value stays on the trigger and 
 `DropdownSelect` swaps the trigger for a plain text button with no suffix chevron: the value stays on the trigger, and the panel is not locked to the trigger width.
 
 <ComponentPreview name="dropdown-select-basic" />
-
-### Narrow cell
-
-Give the shell a width on `classNames.field` to squeeze it — the value truncates but still reads, and nothing is reserved on the right. Use this form when the value must be readable but the suffix no longer fits; the field form always reserves room for its suffix.
-
-<ComponentPreview name="dropdown-select-narrow" />
 
 ### Disabled
 
@@ -44,7 +38,7 @@ The button-triggered form built on the `Select` headless core: panel, options an
 | `disabled`      | `boolean`                                       | Natively disables the trigger and forces the panel closed, defaults to `false`                      |
 | `className`     | `string`                                        | Trigger class; defaults to fitting its content                                                       |
 | `style`         | `React.CSSProperties`                           | Inline style on the trigger                                                                        |
-| `classNames`    | `{ panel?; label?; option?; value?; empty?; field?; hint?; hintKey? }` | Custom class per slot, each a `string`; `hint` is the keyboard-hint tooltip shell and `hintKey` the keycaps inside it, popping on keyboard focus like `Select`                                        |
+| `classNames`    | `{ panel?; list?; footer?; label?; option?; value?; empty?; field?; hint?; hintKey? }` | Custom class per slot, each a `string`; `list` is the inner scroll list, `footer` the bottom keyboard-hint row (doesn't scroll with the list, wraps when narrow), `hint` the hint group and `hintKey` the keycaps, shared with `Select` |
 | `styles`        | `{ panel? }` — each `React.CSSProperties`       | Inline style on the panel                                                                          |
 | `...props`      | `React.ComponentProps<"button">`                | Other native button props pass to the trigger; `ref` points at the trigger and `onKeyDown` runs before the list keys |
 

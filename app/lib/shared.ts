@@ -10,7 +10,6 @@ export const gitConfig = {
   branch: "main",
 };
 
-/** 跨文件共享的 UI 标签字典（用户定 2026-12-11：文案一律字典，禁语言三元与按语言分支的工厂）。 */
 const SHARED_LABELS = {
   tabsScroll: {
     en: { prevLabel: "Scroll tabs left", nextLabel: "Scroll tabs right" },
@@ -33,7 +32,6 @@ const SHARED_LABELS = {
 
 export type SharedLabelKey = keyof typeof SHARED_LABELS;
 
-/** 按字典键与归一语言取标签；lang 非 zh 一律回 en。 */
 export function labelsOf<K extends SharedLabelKey>(
   key: K,
   lang: string,

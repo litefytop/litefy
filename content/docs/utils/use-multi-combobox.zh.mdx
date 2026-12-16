@@ -1,0 +1,66 @@
+---
+title: use-multi-combobox
+description: 多值组合框的状态原子——值、关键词、高亮、候选与增删清收进一个 hook
+---
+
+## 安装
+
+<Installation name="use-multi-combobox" />
+
+## 用法
+
+MultiCombobox 背后的状态原子。自带触发器与浮层的宿主（比如 DataTable 筛选面板的文字列）用
+[MultiCombobox 零件](/zh/docs/component/multi-combobox) 围着这个 hook 拼装面板，不再内嵌面板组件。
+
+```tsx
+import {
+  MultiComboboxHints,
+  MultiComboboxList,
+  MultiComboboxRoot,
+  MultiComboboxSearch,
+  MultiComboboxSelected,
+  Popover,
+  useMultiCombobox,
+} from "@/ui";
+
+const multi = useMultiCombobox({ value: draft, onValueChange: setDraft, options: NAMES });
+
+<MultiComboboxRoot>
+  <MultiComboboxSearch listId={multi.listId} keyword={multi.keyword} onKeywordChange={multi.setKeyword}
+    onKeyDown={multi.handleKeyDown} highlightIndex={multi.highlightIndex} />
+  <MultiComboboxList id={multi.listId} items={multi.candidates} highlightIndex={multi.highlightIndex}
+    onHighlightChange={multi.setHighlightIndex} onSelect={multi.add} />
+  <MultiComboboxHints />
+  <MultiComboboxSelected values={draft} onClear={multi.clear} onRemove={multi.remove} />
+</MultiComboboxRoot>
+```
+
+## API Reference
+
+### useMultiCombobox
+
+#### Options
+
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `value` / `onValueChange` | `string[]` / `(values: string[]) => void` | 必填的受控值——恒为受控，状态归宿主持有 |
+| `options` | `string[]` | 本地候选；与 `fetcher` 二选一 |
+| `fetcher` | `(params) => Promise<{ list, total }>` | 远程候选，入参 `{ keyword, page, size }`；首页由 `loadFirstPage` 懒加载 |
+| `pageSize` | `number` | 每页候选数，默认 `20` |
+| `debounceMs` | `number` | 远程搜索防抖，默认 `300` |
+
+#### Returns
+
+| Member | Type | Description |
+| :--- | :--- | :--- |
+| `values` | `string[]` | 当前值（镜像 `value`） |
+| `keyword` / `setKeyword` | `string` / `(keyword: string) => void` | 检索关键词；设置会重置高亮并触发远程搜索 |
+| `candidates` | `string[]` | 匹配候选剔除已选后的列表，本地模式按 `pageSize` 截断 |
+| `highlightIndex` / `setHighlightIndex` | `number \| null` / setter | 高亮位置——直接喂给 MultiComboboxList |
+| `add` | `(value: string) => void` | 加入一个值（去空白、去重），清空关键词并重拉远程候选 |
+| `remove` | `(value: string) => void` | 删除一个值 |
+| `clear` | `() => void` | 清空全部已选 |
+| `handleKeyDown` | `(event) => void` | 输入框键盘接线：↑↓ / Enter 走 ListBox 内核；空输入按 Backspace 删末尾已选；无高亮时 Enter 落自由值 |
+| `loadFirstPage` | `() => void` | 拉取一次远程首页（输入框聚焦或面板打开时调用） |
+| `loading` / `hasMore` / `loadMore` | 分页 | 远程分页状态——把 `hasMore` / `loadMore` 接到 MultiComboboxList 的 `onScrollBottom` |
+| `listId` | `string` | 候选列表 id——`aria-controls` / `aria-activedescendant` 经它接线 |

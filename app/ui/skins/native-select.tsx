@@ -3,14 +3,12 @@ import type { NativeSelectProps } from "../components/native-select";
 import { cn, mergeSlots } from "../utils/cn";
 import {
   fieldClassesByState,
-  fieldFloatingLabelClasses,
+  fieldLabelClasses,
   fieldSuffixOverlayClasses,
 } from "./field";
 
 export type { NativeSelectProps } from "../components/native-select";
 
-/* 键帽配色与 tooltip 浮泡串本皮肤自答（提示串归消费方，用户定 2026-12-14）；
-   提示显形由骨架的 tooltip 接线，元素本身不挂 peer */
 const hintKeyClasses = "kbd bg-muted text-muted-fg";
 const hintTooltipClasses = /* @__PURE__ */ cn(
   "pointer-events-none m-0 border-0 bg-transparent p-0",
@@ -18,12 +16,10 @@ const hintTooltipClasses = /* @__PURE__ */ cn(
   "hidden pointer-fine:min-sm:[&:popover-open]:flex",
 );
 
-/* 原生 select 元素本体：appearance-none 去 UA 箭头（覆层 chevron 接管），pe 补偿同 Select 触发钮 */
 const selectElementClasses =
   "h-control w-full min-w-0 appearance-none border-0 bg-transparent ps-3 pe-[var(--height-field)] text-left " +
   "font-field text-sm leading-5 outline-none cursor-pointer";
 
-/* 壳体三槽就地组装（skins/field.md 第 2 条键盘环车道）：无 data-open，不接展开态描边 */
 const chevronClasses =
   "size-4 shrink-0 transition-transform duration-sm data-[open=true]:rotate-180 data-[open=true]:text-primary-independent";
 const shellFieldClasses = (disabled: boolean | undefined) =>
@@ -46,11 +42,7 @@ export function NativeSelect({ className, classNames, label, disabled, ...props 
       classNames={mergeSlots(
         {
           field: shellFieldClasses(disabled),
-          label: /* @__PURE__ */ cn(
-            "block select-none text-sm control-label",
-            fieldFloatingLabelClasses,
-            disabled && "text-disabled-fg",
-          ),
+          label: fieldLabelClasses(disabled),
           suffix: fieldSuffixOverlayClasses,
           chevron: chevronClasses,
           hint: hintTooltipClasses,

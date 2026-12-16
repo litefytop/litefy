@@ -223,7 +223,7 @@ spacing:
 
 3. 留白没有命名档代持，直接写数字尺度：单基础值 `--spacing` 0.25rem（4px 栅格，与其他案同构，全部乘道落整像素），语义档只作文档约定（`xs`≡1 / `sm`≡2 / `md`≡3 / `lg`≡4 / `xl`≡6 / `2xl`≡8）；基础值之外的自造档位禁止，禁止手写固定 px。粗野体量只由签名角色令牌承载（`--stroke` 2px、`--shadow-brutal-*` 硬偏移、`--pad-block` 3 / 4 / 5rem 三档），不由基础值承载。少数内联样式读 `--pad-block`（3rem / 4rem / 5rem），必须与区块节奏三档同值。
 4. 断点两档：48rem / 64rem（Tailwind 的 `md` / `lg` 前缀，写在 utility 串上，不是令牌）；长文栏自己的 80rem 分界线不占这两档。
-5. 命中区：`--height-control` 2.75rem 常量，全端恒定；紧凑档不设方案级档位——组件 `size="compact"` 就地重答 `--height-compact`（1.75rem，`ui/schemes.md`「风格包形态」第 6 条）；三条车道、外扩互压 12px 判据、连体组让位、输入壳热区细则见 ui-rules 技能 `operable.md` 8–12、23–25 条；可点行保持块级布局用 `py-tight|snug|loose` 反解（行盒 1.2 / 1.25 / 1.625rem）；禁止为组件开 `data-size` 尺寸阶梯，禁止为组件新造令牌命名空间。
+5. 命中区：`--height-control` 2.75rem 常量，全端恒定；取消紧凑档，面板内各组件按自身标准 44px 档作答、不再压令牌；三条车道、外扩互压 12px 判据、连体组让位、输入壳热区细则见 ui-rules 技能 `operable.md` 8–12、23–25 条；可点行保持块级布局用 `py-tight|snug|loose` 反解（行盒 1.2 / 1.25 / 1.625rem）；禁止为组件开 `data-size` 尺寸阶梯，禁止为组件新造令牌命名空间。
 6. 内容宽度走 `--spacing` 数字乘道：说明文本与正文列 `max-w-168`（42rem），窄栏 `max-w-144`（36rem）；`--container-*` 只任 `@container` 断点不作宽度 utility。同一元素只挂一枚宽度 utility。
 
 ## Elevation & Depth

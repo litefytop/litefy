@@ -28,12 +28,12 @@ vi.hoisted(() => {
   })) as unknown as typeof window.matchMedia;
   const elementProto = Element.prototype as unknown as Record<string, unknown>;
   elementProto.animate ??= function () {
-    return { finished: Promise.resolve(), cancel() { /* noop */ } };
+    return { finished: Promise.resolve(), cancel() { } };
   };
   (elementProto as unknown as { scrollTo?: () => void }).scrollTo ??= () => undefined;
   const htmlProto = HTMLElement.prototype as unknown as Record<string, unknown>;
-  htmlProto.showPopover ??= function () { /* noop */ };
-  htmlProto.hidePopover ??= function () { /* noop */ };
+  htmlProto.showPopover ??= function () { };
+  htmlProto.hidePopover ??= function () { };
   htmlProto.togglePopover ??= function () { return true; };
   const dialogProto = HTMLDialogElement.prototype as unknown as Record<string, unknown>;
   dialogProto.showModal ??= function (this: HTMLDialogElement) {
@@ -44,16 +44,16 @@ vi.hoisted(() => {
   };
   function resizeObserverStub() {
     return {
-      observe() { /* noop */ },
-      unobserve() { /* noop */ },
-      disconnect() { /* noop */ },
+      observe() { },
+      unobserve() { },
+      disconnect() { },
     };
   }
   function intersectionObserverStub() {
     return {
-      observe() { /* noop */ },
-      unobserve() { /* noop */ },
-      disconnect() { /* noop */ },
+      observe() { },
+      unobserve() { },
+      disconnect() { },
       takeRecords() { return []; },
       root: null,
       rootMargin: "",

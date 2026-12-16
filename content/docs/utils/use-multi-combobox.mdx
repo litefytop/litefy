@@ -1,0 +1,65 @@
+---
+title: use-multi-combobox
+description: State atom for a multi-value combobox — values, keyword, highlight, candidates and add / remove / clear in one hook
+---
+
+## Installation
+
+<Installation name="use-multi-combobox" />
+
+## Usage
+
+The state atom behind MultiCombobox. Hosts that own the trigger and the floating layer—like the DataTable filter panel's text column—assemble their panel from the [MultiCombobox parts](/en/docs/component/multi-combobox) around this hook instead of embedding a panel component.
+
+```tsx
+import {
+  MultiComboboxHints,
+  MultiComboboxList,
+  MultiComboboxRoot,
+  MultiComboboxSearch,
+  MultiComboboxSelected,
+  Popover,
+  useMultiCombobox,
+} from "@/ui";
+
+const multi = useMultiCombobox({ value: draft, onValueChange: setDraft, options: NAMES });
+
+<MultiComboboxRoot>
+  <MultiComboboxSearch listId={multi.listId} keyword={multi.keyword} onKeywordChange={multi.setKeyword}
+    onKeyDown={multi.handleKeyDown} highlightIndex={multi.highlightIndex} />
+  <MultiComboboxList id={multi.listId} items={multi.candidates} highlightIndex={multi.highlightIndex}
+    onHighlightChange={multi.setHighlightIndex} onSelect={multi.add} />
+  <MultiComboboxHints />
+  <MultiComboboxSelected values={draft} onClear={multi.clear} onRemove={multi.remove} />
+</MultiComboboxRoot>
+```
+
+## API Reference
+
+### useMultiCombobox
+
+#### Options
+
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `value` / `onValueChange` | `string[]` / `(values: string[]) => void` | Required controlled values—always controlled, the host owns the state |
+| `options` | `string[]` | Local candidates; use either this or `fetcher` |
+| `fetcher` | `(params) => Promise<{ list, total }>` | Remote candidates with `{ keyword, page, size }`; the first page loads lazily on `loadFirstPage` |
+| `pageSize` | `number` | Candidates per page, defaults to `20` |
+| `debounceMs` | `number` | Remote search debounce, defaults to `300` |
+
+#### Returns
+
+| Member | Type | Description |
+| :--- | :--- | :--- |
+| `values` | `string[]` | The current values (mirrors `value`) |
+| `keyword` / `setKeyword` | `string` / `(keyword: string) => void` | Search keyword; setting it resets the highlight and fires the remote search |
+| `candidates` | `string[]` | Matched candidates minus the already-picked values, capped at `pageSize` locally |
+| `highlightIndex` / `setHighlightIndex` | `number \| null` / setter | Highlight position—feed straight into MultiComboboxList |
+| `add` | `(value: string) => void` | Adds a value (trims, dedupes), clears the keyword and reloads remote candidates |
+| `remove` | `(value: string) => void` | Removes one value |
+| `clear` | `() => void` | Removes all values |
+| `handleKeyDown` | `(event) => void` | Input keyboard wiring: ↑↓ / Enter go through the ListBox kernel; Backspace on an empty input removes the last value; Enter with no highlight commits the typed free value |
+| `loadFirstPage` | `() => void` | Fetches the remote first page once (call on input focus or panel open) |
+| `loading` / `hasMore` / `loadMore` | pagination | Remote pagination state—wire `hasMore` / `loadMore` to MultiComboboxList's `onScrollBottom` |
+| `listId` | `string` | Id for the candidate list—wire `aria-controls` / `aria-activedescendant` through it |

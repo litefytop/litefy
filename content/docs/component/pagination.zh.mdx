@@ -1,6 +1,6 @@
 ---
 title: Pagination 分页器
-description: 受控的页码导航——按可用宽度自动切形态：跳页输入加翻页钮是基线档，够宽才换成页码列表，摘要永不裁剪。纯视图组件，状态交给 usePagination。
+description: 受控的页码导航——AG Grid 同款四区范式：页大小标签 + 选择器、内联摘要与动作簇（首 / 上 / 跳页输入 / 总页数 / 下 / 末），状态栏独立成行。纯视图组件，状态交给 usePagination。
 ---
 
 ## 安装
@@ -24,28 +24,30 @@ description: 受控的页码导航——按可用宽度自动切形态：跳页�
 | `page`         | `number`                                                  | 当前页（1 起） **必填**                         |
 | `totalPages`   | `number`                                                  | 总页数 **必填**                              |
 | `onPageChange` | `(page: number) => void`                                  | 任意按钮点击时触发                               |
-| `onPageSizeChange` | `(size: number) => void`                                  | 换页大小时触发；页码与数据重置由消费方裁决             |
-| `pageSize`         | `number`                                                  | 当前页大小，搭配 `pageSizeOptions` 使用                |
-| `pageSizeOptions`  | `number[]`                                                | 页大小候选清单（AG Grid 同款的选择器）；非空才渲染，位于控件簇最左     |
-| `siblingCount` | `number`                                                  | 当前页两侧展示的页码数量，超出部分折叠为省略号，默认 `1`          |
+| `pageSizeLabel` | `React.ReactNode`                                       | 页大小标签（AG Grid 同款 label 区），缺省 `"Page size"`；传 `null` 关闭可见标签，选择器回落 `aria-label` |
+| `pageSize`         | `number`                                              | 当前页大小，搭配 `pageSizeOptions` 使用                |
+| `pageSizeOptions`  | `number[]`                                            | 页大小候选清单（AG Grid 同款的选择器）；非空才渲染，与标签同区 |
+| `onPageSizeChange` | `(size: number) => void`                              | 换页大小时触发；页码与数据重置由消费方裁决             |
 | `statusBar`    | `React.ReactNode`                                         | 状态栏插槽（AG Grid 同款）：独立一行渲染在控件簇上方，总行数 / 已选数等表级统计由消费方拼装，行容器带 `role="status"`；不传即不渲染 |
-| `summary`      | `React.ReactNode`                                         | 分页统计文本插槽；不传即不渲染这一行                      |
+| `summary`      | `React.ReactNode`                                         | message 区（AG Grid 同款）：范围摘要（如 `1 to 25 of 500`）内联渲染在选择器与动作簇之间；不传即不渲染 |
 | `className`    | `string`                                                  | 自定义类名，作用于根 `nav`                        |
-| `classNames`   | `{ statusBar?, pageSize?, controls?, nav?, boundary?, pages?, page?, ellipsis?, summary?, pageInput?, pageTotal? }` | 逐件自定义类名：`statusBar` 给状态栏行，`pageSize` 给页大小选择器，`nav` 给上一页 / 下一页，`boundary` 给首页 / 末页，`pageInput` 给跳页输入，`pageTotal` 给总页数；`nav` 与 `boundary` 接收 `({ disabled }) => string`，到达首尾边界时为 `true`，其余槽为固定类名 |
+| `classNames`   | `{ statusBar?, pageSizeLabel?, pageSize?, body?, summary?, controls?, actions?, nav?, boundary?, pageInput?, pageTotal? }` | 逐件自定义类名：`statusBar` 给状态栏行，`pageSizeLabel` 给页大小标签，`pageSize` 给页大小选择器，`body` 给 message + actions 车道，`summary` 给 message 区，`actions` 给动作簇容器，`nav` 给上一页 / 下一页，`boundary` 给首页 / 末页，`pageInput` 给跳页输入，`pageTotal` 给总页数；`nav` 与 `boundary` 接收 `({ disabled }) => string`，到达首尾边界时为 `true`，其余槽为固定类名 |
 | `styles`       | 与 `classNames` 同名的十一个键                                     | 同一批部件的自定义行内样式                           |
 
-形态按分页条自身的可用宽度切两档，由容器查询裁决，没有形态 prop；单行还是两行不看档宽，由 flex 换行的真实容纳判定决定：
+组合条按 AG Grid 同款四区范式排布，单行还是多行由 flex 换行的真实容纳判定决定：
 
-| 可用宽度        | 出现的内容                                                                |
-| ------------- | --------------------------------------------------------------------- |
-| `< 48rem`     | 首页、上一页、跳页输入、总页数、下一页、末页                                    |
-| `≥ 48rem`     | 上一页、页码（带省略号）、下一页；首页与末页由页码列首末项承担，跳页输入与总页数退出 |
+| 分区              | 内容                                                                |
+| --------------- | --------------------------------------------------------------------- |
+| `label`         | 页大小标签，仅在选择器出现时渲染，缺省 `"Page size"`          |
+| `pagesize select` | 原生 `<select>`，`pageSizeOptions` 非空才出现，换档只回调 `onPageSizeChange` |
+| `message`       | `summary` 插槽，内联渲染在选择器与动作簇之间，永不裁剪                 |
+| `actions`       | 首页、上一页、跳页输入、总页数（`/ N`）、下一页、末页；动作簇右靠，装不下整簇换行 |
 
-- 宽度按分页条容器查询，不看视口。
-- 页码档 `grow justify-between`：首页靠列首、末页靠列尾，中间页码与省略号摊开。
-- `statusBar` 独立一行（`role="status"` 播报）；摘要挤不进同行时整段移到首行，两者都不裁剪文本。
-- `pageSizeOptions` 非空时最左多一枚原生 `<select>`，换档只回调 `onPageSizeChange`。
-- 控件方格 28px 紧凑档，窄容器内翻页钮换行不溢出。
+- `statusBar` 独立一行（`role="status"` 播报），表级统计由消费方拼装，与四区互不挤占。
+- 桌面整条一行：message 紧跟选择器，actions 右靠；窄容器时 message + actions 整车道换行成第二行，两区永不拆行。
+- 页码列退出组合件：需要页码列表时自组原子件 `PaginationPages`。
+- 首尾边界按钮原生 `disabled`：不响应点击、不进 Tab 序。
+- 控件走标准 44px 档，窄容器内翻页钮换行不溢出。
 
 ### 可组合组件
 
@@ -54,15 +56,13 @@ description: 受控的页码导航——按可用宽度自动切形态：跳页�
 | `PaginationRoot` | `<nav>` | `aria-label="pagination"` | 行容器 |
 | `PaginationFirst` | `Button` | `aria-label="First page"` | 跳转首页（`ChevronsLeft`） |
 | `PaginationPrev` | `Button` | `aria-label="Previous page"` | 上一页（`ChevronLeft`） |
-| `PaginationPages` | `<div>` | - | 页码按钮 + 省略号 |
+| `PaginationPages` | `<div>` | - | 页码按钮 + 省略号（独立原子件，组合件不再内置） |
 | `PaginationNext` | `Button` | `aria-label="Next page"` | 下一页（`ChevronRight`） |
 | `PaginationLast` | `Button` | `aria-label="Last page"` | 跳转末页（`ChevronsRight`） |
 | `PaginationEllipsis` | `<span>` | - | 折叠页码标记（`MoreHorizontal`） |
 | `PaginationSummary` | `<span>` | - | 分页文本插槽 |
 
-总页数与跳页输入走 `classNames.pageTotal` / `pageInput`，当前页带 `aria-current="page"`。
-
-首尾边界按钮原生 `disabled`，不响应点击、不进 Tab 序。
+总页数与跳页输入走 `classNames.pageTotal` / `pageInput`，当前页由 `PaginationPages` 的页码按钮以 `aria-current="page"` 标注。
 
 ## 键盘交互
 
@@ -70,7 +70,7 @@ description: 受控的页码导航——按可用宽度自动切形态：跳页�
 
 | 按键 | 描述 |
 | --- | --- |
-| `Tab` | 按 DOM 顺序依次到达可见控件：首页、上一页、页码按钮（`≥ 48rem`）或跳页输入（`< 48rem`）、下一页、末页。被折叠省略的页码、当前档隐藏的控件、触到首尾边界的按钮都不在 Tab 序里 |
+| `Tab` | 按 DOM 顺序依次到达可见控件：页大小选择器、跳页输入、各翻页钮。未渲染的控件（无 `pageSizeOptions` 时的选择器、无 `summary` 的摘要、触到首尾边界的按钮）都不在 Tab 序里 |
 | `Enter` / `Space` | 原生激活当前聚焦的按钮，每个按钮都会触发一次 `onPageChange` |
 | `Enter` | 在跳页输入里提交页码；越界或非数字输入回退当前页，失焦同样提交 |
 
@@ -80,4 +80,4 @@ description: 受控的页码导航——按可用宽度自动切形态：跳页�
 | --- | --- |
 | `[data-pure-icon]` | 位于首页、上一页、下一页、末页四个按钮上——其子内容只有一个图标、不含文字（来自 [Button](/zh/docs/component/button)） |
 
-`nav`、`boundary`、页码容器、省略号、跳页输入与分页文本都不带 `data-*`；当前页由 `aria-current="page"` 标注，而不是数据属性。
+`nav`、`boundary`、动作簇、跳页输入与分页文本都不带 `data-*`；当前页由 `aria-current="page"` 标注，而不是数据属性。

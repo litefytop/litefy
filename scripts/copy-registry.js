@@ -11,9 +11,6 @@ const srcComponentDir = path.resolve(__dirname, "../app/ui");
 const registryRoot = path.resolve(__dirname, "../packages/cli/registry.json");
 const BASELINE_NPM_DEPS = new Set(["react", "react-dom"]);
 
-/* Registry URLs resolve to the distribution site — the single channel for
-   registry and entry content (distribution/cli.md). jsDelivr is out of the
-   chain entirely; the site build mirrors the same tree into public/r/. */
 const REGISTRY_URL_BASE = "https://litefy.top/r/";
 const repoUrl = (repoPath) => `${REGISTRY_URL_BASE}${repoPath}`;
 
@@ -33,8 +30,6 @@ function scanLocalImports(filePath) {
   const deps = new Set();
   const visit = (node) => {
     if (ts.isImportDeclaration(node) || (ts.isExportDeclaration(node) && node.moduleSpecifier)) {
-      /* 纯类型导入不进 dependence：按需分发是按文件闭包取件的，把 `import type` 算进去
-         会让消费者多下一个运行时根本用不到的模块（native-select 曾因此拖进整个 select）。 */
       const clause = node.importClause;
       if (ts.isImportDeclaration(node) && clause?.isTypeOnly) return;
       if (
@@ -118,13 +113,8 @@ async function generateRegistry() {
   const utilDir = path.join(srcComponentDir, "utils");
   const skinDir = path.join(srcComponentDir, "skins");
 
-  /* The export map mirrors what the consumer barrels actually expose: files the
-     barrels do not re-export (icons.tsx — its glyph components collide with real
-     component names like Calendar) stay out of the map. */
   const reexportedBases = (dir) => {
     const indexSource = readFileSync(path.join(dir, "index.ts"), "utf8");
-    /* The skins barrel uses named re-exports (`export { Card } from "./card"`),
-       the components/utils barrels use star re-exports — both point at "./x". */
     return new Set(
       [...indexSource.matchAll(/from "\.\/([\w-]+)"/gu)].map((m) => m[1]),
     );
@@ -162,8 +152,6 @@ async function generateRegistry() {
   const compExportMap = buildExportMap(compDir, compIncluded);
   const utilExportMap = buildExportMap(utilDir, utilIncluded);
   const barrelExportMap = new Map([...compExportMap, ...utilExportMap]);
-  /* Templates import composed names (Card, buttonVariants …) that only the skins
-     barrel exposes, so their scan resolves through the skins map too. */
   const skinExportMap = buildExportMap(skinDir, reexportedBases(skinDir));
   const templateExportMap = new Map([...barrelExportMap, ...skinExportMap]);
 
@@ -173,20 +161,13 @@ async function generateRegistry() {
   const skinFileName = new Map(skinFiles.map((f) => [path.basename(f, path.extname(f)), f]));
   const skinUrl = (base) => repoUrl(`app/ui/skins/${skinFileName.get(base)}`);
 
-  /* Which components does each skin serve? The headless parts it RENDERS as JSX —
-     aliased `@/ui` imports resolved through the component export map and filtered to
-     components without their own same-name skin (that filter keeps a skin like
-     color-swatch — which composes SegmentGroup — from being read as the segment's
-     look). Mere helper imports (createIcon, cn) are not renders. A skin serving
-     components attaches to them via the `skin` field; one serving none is a
-     standalone skin entry. */
   const scanSkinImports = (filePath) => {
     const source = readFileSync(filePath, "utf8");
     const kind = filePath.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
     const sf = ts.createSourceFile(filePath, source, ts.ScriptTarget.Latest, true, kind);
-    const uiAliases = new Map(); // local alias -> component base
+    const uiAliases = new Map();
     const local = new Set();
-    const shared = new Set(); // ../utils/* and ../components/* — utils like cn and cross-lane skeletons
+    const shared = new Set();
     const jsxTags = new Set();
     const visit = (node) => {
       if (ts.isImportDeclaration(node)) {
@@ -194,7 +175,6 @@ async function generateRegistry() {
         const bindings = node.importClause?.namedBindings;
         if (spec === "@/ui" && bindings && ts.isNamedImports(bindings)) {
           for (const elt of bindings.elements) {
-            // Aliased imports (`X as Y`) carry the original export in propertyName.
             const comp = barrelExportMap.get(elt.propertyName?.text ?? elt.name.text);
             if (comp) uiAliases.set(elt.name.text, comp);
           }
@@ -223,7 +203,7 @@ async function generateRegistry() {
   };
 
   const skinServes = new Map();
-  const compRenderers = new Map(); // component base -> skins rendering it as JSX
+  const compRenderers = new Map();
   for (const fname of skinFiles) {
     const base = path.basename(fname, path.extname(fname));
     const { served, uiAliases, local, shared } = scanSkinImports(path.join(skinDir, fname));
@@ -236,13 +216,9 @@ async function generateRegistry() {
   }
   const compBases = new Set(compFiles.map((f) => path.basename(f, path.extname(f))));
   const skinOf = new Map();
-  // 1:1: a skin named after its component (button.tsx → button).
   for (const base of skinBases) {
     if (compBases.has(base)) skinOf.set(base, base);
   }
-  // Cross mappings only when the render is unique: a single skin rendering
-  // NumberField IS number-field's look, while a shared helper like icons is
-  // rendered by many skins and must not be attached to an arbitrary one.
   for (const [comp, renderers] of compRenderers) {
     if (renderers.size !== 1 || skinBases.has(comp)) continue;
     const base = [...renderers][0];
@@ -256,10 +232,6 @@ async function generateRegistry() {
     const deps = new Set();
     for (const d of scanLocalImports(filePath)) deps.add(d);
     for (const d of scanBarrelImports(filePath, barrelExportMap, name)) deps.add(d);
-    // The skin ships with the component; its own relative imports that are skins
-    // rather than components (cn / slots) ride along as skin entries. Its
-    // `../utils/*` and `../components/*` imports (cn, cross-lane skeletons) are
-    // runtime imports of the installed pair, so they ride along as dependence.
     const skinBase = skinOf.get(name);
     if (skinBase) {
       const skinInfo = skinServes.get(skinBase);
@@ -314,9 +286,6 @@ async function generateRegistry() {
     counts[type] += 1;
   }
 
-  /* Pure-style skins (no skeleton counterpart) get their own entries — add callout
-     installs the skin file itself, so a skin-only component never fails. Skins of
-     skeleton components ride on the component entry's `skin` field instead. */
   for (const [base, { serves, uiAliases, local, shared }] of skinServes) {
     if (serves.size || compBases.has(base) || registry[base]) continue;
     const deps = new Set();
@@ -339,16 +308,7 @@ async function generateRegistry() {
     counts.skin += 1;
   }
 
-  /* 图标面：仓库自用字形在 app/ui/icons/（不参与分发）。分发出去的是三套成品
-     （lucide / tabler / phosphor），每套 35 个字形文件，落盘到消费方 ui/icons/——
-     components/ 里只留骨架与皮肤。没有桶：一个字形一个模块，引谁装谁。 */
   const adaptersDir = path.resolve(__dirname, "../packages/cli/adapters");
-  /* One directory per library: exactly 35 prebuilt glyph files. Each one installs
-     into the consumer's ui/icons/ — a sibling of ui/components/, never inside it
-     (skeletons import `../icons/icon-*`). `../icons` in installAs is resolved
-     against the components dir, and add/clean/repair all go through the same
-     expression, so the paths stay consistent. A lib-level index.tsx exists only
-     for the site demo and is deliberately never registered. */
   const glyphsRoot = path.join(adaptersDir, "glyphs");
   if (existsSync(glyphsRoot)) {
     for (const libDir of await fsp.readdir(glyphsRoot, { withFileTypes: true })) {
@@ -358,8 +318,6 @@ async function generateRegistry() {
       for (const glyphFile of await fsp.readdir(libPath, { withFileTypes: true })) {
         if (!glyphFile.isFile() || !glyphFile.name.endsWith(".tsx")) continue;
         const base = path.basename(glyphFile.name, path.extname(glyphFile.name));
-        /* index.tsx 是桶，走下面的契约条目（icons/<lib>，带 installAs 与 35 项
-           dependence）；此处跳过，否则会多出一个没有 installAs 的同 url 孪生条目。 */
         if (base === "index") continue;
         const filePath = path.join(libPath, glyphFile.name);
         const localDeps = scanLocalImports(filePath);
@@ -375,10 +333,6 @@ async function generateRegistry() {
         counts.component += 1;
       }
 
-      /* No bucket entry: every glyph is its own file, and nothing ships a module
-         that re-exports all 35 (importing such a module would put the whole set
-         in the bundle). The repo still keeps a lib-level index.tsx for the site
-         demo page, but it is never distributed. */
     }
   }
 
@@ -389,13 +343,6 @@ async function generateRegistry() {
       const scheme = schemeEntry.name;
       const cdn = (f) => repoUrl(`app/ui/schemes/${scheme}/${f}`);
 
-      // One scheme = one self-contained stylesheet on the distribution face.
-      // The repo keeps the cross-scheme grammar as a single source
-      // (app/ui/schemes/base.css; the site build and the theme-editor export
-      // compose it themselves); sync-sources.mjs writes base in front of the
-      // scheme layer when mirroring /r/, so the served index.css — and the CLI
-      // download — is complete on its own. The looks live in
-      // app/ui/skins/*.tsx, one copy shared by every scheme.
       const themeCss = cdn("index.css");
       registry[`style/${scheme}/base`] = {
         type: "css",
@@ -406,9 +353,6 @@ async function generateRegistry() {
         url: themeCss,
       };
       counts.css += 2;
-      // The per-scheme design language file is reference-only: served through
-      // the same /r/ channel as every entry, never installed (type asset is
-      // add-blocked) — docs and the AI skill link straight at it.
       if (existsSync(path.join(schemesDir, scheme, "design.md"))) {
         registry[`style/${scheme}/design`] = {
           type: "asset",
@@ -419,17 +363,8 @@ async function generateRegistry() {
     }
   }
 
-  /* AI-facing distribution assets (distribution/cli.md): the skill files are
-     static — no version line inside; the version track lives in the component
-     changelog top section and litefy.json root version, which the SKILL.md body
-     points at. `ai/changelog` serves the component track only; the CLI track
-     (`changelog/cli.md`) is not distributed. */
   const changelogPath = path.resolve(__dirname, "../changelog/ui.md");
   const changelogSource = existsSync(changelogPath) ? readFileSync(changelogPath, "utf8") : "";
-  /* One entry per skill file, keyed by its path inside the skill directory:
-     `ai/skill` is SKILL.md, every other file is `ai/skill/<relative path>`.
-     That covers `usage.md`, the per-family reference files and anything added
-     later — the CLI installs the whole set from these keys. */
   const skillDir = path.resolve(__dirname, "../packages/cli/skill");
   const walkSkill = (dir) =>
     readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -454,12 +389,6 @@ async function generateRegistry() {
     counts.asset += 1;
   }
 
-  /* Page templates (distribution/cli.md): one entry per portable demo
-     composition. Named imports from the ui barrels resolve to registry base
-     names via the export maps, so dependence pulls skeletons (with skins) and
-     hooks along. Demos importing anything outside react / @/ui* are site-only
-     (they read site libs the consumer project does not have) and get no
-     entry. */
   const scanTemplateImports = (filePath) => {
     const source = readFileSync(filePath, "utf8");
     const sf = ts.createSourceFile(filePath, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -468,9 +397,6 @@ async function generateRegistry() {
     const visit = (node) => {
       if (ts.isImportDeclaration(node) && node.moduleSpecifier) {
         const spec = node.moduleSpecifier.text;
-        /* A template may reach the icon files one by one (`@/ui/icons/icon-<kebab>`);
-           there is no bucket alias, since nothing ships a module that re-exports
-           all 35 glyphs. */
         const GLYPH_SPEC = "@/ui/icons/";
         const isGlyph = spec.startsWith(GLYPH_SPEC);
         if (!isGlyph && !["react", "@/ui", "@/ui/skins", "@/ui/utils"].includes(spec)) {
@@ -478,9 +404,6 @@ async function generateRegistry() {
           return;
         }
         const clause = node.importClause;
-        /* A glyph import is one file: the dependence is that exact file
-           (`icon-<kebab>`), never a bucket. The CLI rewrites the spec to
-           `../icons/icon-<kebab>` for installed templates. */
         if (isGlyph) {
           deps.add(spec.slice(GLYPH_SPEC.length));
         } else if (spec !== "react" && clause && !clause.isTypeOnly && clause.namedBindings && ts.isNamedImports(clause.namedBindings)) {
@@ -523,10 +446,7 @@ async function generateRegistry() {
   await fsp.mkdir(path.dirname(registryRoot), { recursive: true });
   await fsp.writeFile(registryRoot, JSON.stringify(registry, null, 2) + "\n");
 
-  /* 文档「相关组件」模块的数据源：每个条目的正反依赖（组件条目才有意义），
-     只留组件本身与组件的依赖，过滤掉模板 / 样式 / 资源这类非组件条目。 */
   const relationsRoot = path.resolve(__dirname, "../app/generated/component-relations.ts");
-  /* 字形（icon-*）与字形工厂只是内部原语，不进「相关组件」——那不是要读者跳转的组件页 */
   const isComponent = (name) =>
     registry[name]?.type === "component" && !name.startsWith("icon-") && name !== "icon-base";
   const relations = {};

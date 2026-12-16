@@ -16,13 +16,17 @@ import {
 } from "../utils/date-math";
 import { Checkbox, type CheckboxClassNames } from "./checkbox";
 import { DatePicker, type DatePickerClassNames, type DatePickerPreset, type DateRange } from "./date-picker";
-import { MultiCombobox, type MultiComboboxClassNames } from "./multi-combobox";
+import {
+    MultiComboboxHints,
+    MultiComboboxList,
+    MultiComboboxRoot,
+    MultiComboboxSearch,
+    MultiComboboxSelected,
+    type MultiComboboxClassNames,
+} from "./multi-combobox";
+import { useMultiCombobox, type MultiComboboxFetcher } from "../utils/use-multi-combobox";
 import type { TableColumn, TableTexts } from "./table";
 
-/* 列头筛选面板（用户定 2026-12-11 从 data-table 拆出为独立条目）：确认式草稿面板——
-   列头漏斗打开，底部 Reset 只清草稿、Apply 才落规则。四种列型的能力全住本模块：枚举列
-   搜索 + 勾选、数字列条件行、日期列区间选择器、文字列多值检索（内嵌 MultiCombobox）。
-   值区组件在这里一次接齐，皮肤层只注入各自的槽类名。 */
 
 export interface DataTableFilterClassNames {
     trigger?: string;
@@ -35,6 +39,7 @@ export interface DataTableFilterClassNames {
     numberList?: string;
     numberRow?: string;
     addCondition?: string;
+    removeCondition?: string;
     panelFooter?: string;
     checkbox?: Record<string, string>;
     date?: DatePickerClassNames;
@@ -51,7 +56,6 @@ export interface DataTableFilterProps<T> {
     classNames?: DataTableFilterClassNames;
 }
 
-/* 日期列快捷项：今天 / 未来 7 天 / 本月，现算（跨天打开面板不会停在旧日期）。 */
 const datePresets = (): DatePickerPreset[] => {
     const today = currentDate();
     return [
@@ -65,7 +69,6 @@ const MAX_VALUE_OPTIONS = 500;
 const COLLATOR = /* @__PURE__ */ new Intl.Collator(undefined, { numeric: true });
 const EMPTY_RANGE: DateRange = { start: null, end: null };
 
-/* 回退提示（开发期）：日期 / 文字列没有对应子能力槽时值区退化为枚举勾选（面板打开时提示一次） */
 
 const textOf = <T extends object>(row: T, field: string): string =>
     String((row as Record<string, unknown>)[field] ?? "");
@@ -116,8 +119,6 @@ const dateRuleOf = (field: string, range: DateRange): FilterRule | null => {
     return null;
 };
 
-/* 数字条件行（用户定 2026-12-10，同日补 ≥ / ≤）：四操作符各至多一行，
-   大于族 + 小于族齐备即区间，不再设 between——所有数字条件都是「选择器 + 单值」同款格式 */
 type NumberCondition = { operator: "gt" | "gte" | "lt" | "lte"; value: string };
 
 const NUMBER_OPERATORS = ["gt", "gte", "lt", "lte"] as const;
@@ -144,8 +145,6 @@ const numberRuleList = (field: string, conditions: NumberCondition[]): FilterRul
         .filter((item) => item.value.trim() !== "" && Number.isFinite(Number(item.value)))
         .map((item) => ({ id: ruleIdOf(field, item.operator), field, operator: item.operator, value: item.value }));
 
-/* 值行自带一份（不复用 table.tsx 的 ValueRow）：面板不该为了一个勾选行把整个表格引擎
-   拉进按需闭包。整行是 Checkbox 的原生 label，点文案即切换。 */
 function FilterValueRow({ text, checked, onToggle, rowClass, checkboxClassNames }: {
     text: string;
     checked: boolean;
@@ -156,6 +155,50 @@ function FilterValueRow({ text, checked, onToggle, rowClass, checkboxClassNames 
     return (<Checkbox classNames={checkboxClassNames} className={rowClass} checked={checked} onCheckedChange={onToggle}>
       <span className="min-w-0 flex-1 truncate">{text}</span>
     </Checkbox>);
+}
+
+function TextValueEditor({ values, onValuesChange, options, fetcher, classNames, texts }: {
+    values: string[];
+    onValuesChange: (values: string[]) => void;
+    options?: string[];
+    fetcher?: MultiComboboxFetcher;
+    classNames?: MultiComboboxClassNames;
+    texts: { selectedLabel: string; clearText: string; removeLabel: string; searchText: string; emptyText: string };
+}) {
+    const multi = useMultiCombobox({ value: values, onValueChange: onValuesChange, options, fetcher, pageSize: 50 });
+    return (<MultiComboboxRoot classNames={classNames}>
+      <MultiComboboxSearch
+        classNames={classNames}
+        keyword={multi.keyword}
+        onKeywordChange={multi.setKeyword}
+        onKeyDown={multi.handleKeyDown}
+        onFocus={multi.loadFirstPage}
+        listId={multi.listId}
+        highlightIndex={multi.highlightIndex}
+        ariaLabel={texts.searchText}
+        placeholder={texts.searchText}
+      />
+      <MultiComboboxList
+        classNames={classNames}
+        id={multi.listId}
+        items={multi.candidates}
+        highlightIndex={multi.highlightIndex}
+        onHighlightChange={multi.setHighlightIndex}
+        onSelect={multi.add}
+        onScrollBottom={fetcher && multi.hasMore && !multi.loading ? multi.loadMore : undefined}
+        empty={multi.loading ? "Loading..." : texts.emptyText}
+      />
+      <MultiComboboxHints classNames={classNames} />
+      <MultiComboboxSelected
+        classNames={classNames}
+        values={values}
+        selectedLabel={texts.selectedLabel}
+        clearText={texts.clearText}
+        removeLabel={texts.removeLabel}
+        onClear={multi.clear}
+        onRemove={multi.remove}
+      />
+    </MultiComboboxRoot>);
 }
 
 export function DataTableFilter<T extends object>({ column, data, header, rules, onChange, texts, classNames }: DataTableFilterProps<T>) {
@@ -196,7 +239,6 @@ export function DataTableFilter<T extends object>({ column, data, header, rules,
         setConditions((prev) => {
             if (prev[index] === undefined)
                 return prev;
-            /* 目标操作符已被其他行占用时对调两行的操作符，保证每操作符至多一行 */
             const clash = prev.findIndex((item, i) => i !== index && item.operator === next.operator);
             if (clash >= 0 && prev[index].operator !== next.operator)
                 return prev.map((item, i) => (i === index ? next : i === clash ? { ...item, operator: prev[index].operator } : item));
@@ -216,12 +258,8 @@ export function DataTableFilter<T extends object>({ column, data, header, rules,
         setConditions((prev) => prev.filter((_, i) => i !== index));
     };
     const reset = () => {
-        if (isDate)
-            setRange(EMPTY_RANGE);
-        else if (isNumber)
-            setConditions(echoConditions());
-        else
-            setDraft([]);
+        onChange(withColumnRules(rules, field, []));
+        setOpen(false);
     };
     const apply = () => {
         const next = isDate
@@ -253,12 +291,11 @@ export function DataTableFilter<T extends object>({ column, data, header, rules,
             presets={datePresets()}
             classNames={classNames?.date}
           />
-        </div>) : isText ? (<MultiCombobox
-          value={draft}
-          onValueChange={setDraft}
+        </div>) : isText ? (<TextValueEditor
+          values={draft}
+          onValuesChange={setDraft}
           options={column.options ?? values}
           fetcher={column.filterFetcher}
-          pageSize={50}
           classNames={classNames?.text}
           texts={{
               selectedLabel: texts.selectedValuesText,
@@ -292,8 +329,9 @@ export function DataTableFilter<T extends object>({ column, data, header, rules,
                   <ButtonRoot
                     type="button"
                     data-variant="text"
+                    data-pure-icon
                     aria-label={texts.removeConditionText}
-                    className={classNames?.trigger}
+                    className={classNames?.removeCondition ?? classNames?.trigger}
                     onClick={() => removeCondition(index)}
                   >
                     <XIcon aria-hidden />

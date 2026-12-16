@@ -1,13 +1,3 @@
-/* Shared scheme substrate — imported by every compiled CSS entry before the
-   selected scheme's index.css.
-
-   This file owns the cross-scheme grammar only: custom variants, the colour
-   namespace reset and one-to-one theme mapping, role utilities, the global base
-   contract and the shared swipe-hint keyframes. Design values, runtime ramps and
-   signature patches stay in `app/ui/schemes/<slug>/index.css`. Utilities that
-   differ visually read scheme-owned tokens here, so no component keeps a
-   scheme-specific source file. */
-
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant upcoming (&[data-state="upcoming"]);
 @custom-variant quiet (&:is([data-variant="outline"], [data-variant="trigger"], [aria-haspopup]));
@@ -25,8 +15,6 @@
   }
 }
 
-/* Colour namespace: one reset + one mapping for all schemes. Shadow / radius /
-   typography presets are scheme-owned and live in each index.css. */
 @theme {
   --color-*: initial;
 
@@ -76,7 +64,6 @@
   --animate-swipe-hint: swipe-hint-nudge 5s var(--ease-frame) infinite;
 }
 
-/* ---------- Role utilities ---------- */
 
 @utility case-label {
   text-transform: var(--text-transform-label);
@@ -121,8 +108,6 @@
   }
 }
 
-/* --motion-frame-duration / --crush-transition-delay are scheme-owned answers
-   for the neon per-property flow and minimal's settle-then-sink press. */
 @utility motion-frame {
   transition-property: var(--transition-frame-properties);
   transition-duration: var(--motion-frame-duration, var(--transition-duration-frame));
@@ -143,7 +128,6 @@
   @apply hover:lift hover:shadow-frame-hover active:crush active:shadow-frame-active;
 }
 
-/* 面状轨道的上缘内阴影：与六套 elevation 同源的 --shadow-ink，凹槽恒比画布沉。 */
 @utility shadow-track {
   box-shadow: var(--track-inset);
 }
@@ -210,11 +194,6 @@
   box-shadow: var(--focus-glow-inset);
 }
 
-/* Halo lane: controls whose resting / checked state already paints an outer
-   double ring (shadow-unchecked / shadow-checked: 2px canvas gap + 2px ring,
-   0-4px of footprint in every scheme). focus-ring's box-shadow would overwrite
-   that ring, so focus only draws an outline and steps beyond the footprint —
-   the state ring and the focus ring coexist instead of trading places. */
 @utility focus-ring-halo {
   outline: var(--focus-outline);
   outline-offset: calc(var(--focus-offset) + 4px);
@@ -236,8 +215,6 @@
   stroke-linejoin: var(--stroke-join);
 }
 
-/* Typography lane: one set of utilities, scheme-owned weights / tracking /
-   quote and code recipes. No extra rhythm lives here. */
 @utility typo-h1 {
   font-family: var(--font-sans);
   font-size: var(--text-h1);
@@ -323,11 +300,6 @@
   padding-inline: var(--typo-quote-padding, 0 1rem);
 }
 
-/* 次要文字档：画布上的次级墨（说明、读数、未选中、注记）。
-   与 muted-fg 分工明确——后者是「次要背景上的墨」，只在铺了
-   bg-muted 系的面上用；本档答的是「画布上的弱化文字」，随日 / 夜换值。
-   值走 --typo-secondary-color / -dark 两槽（机制值通道，同 --link 先例，
-   不是色板槽位，不进色板门禁）。 */
 @utility typo-secondary {
   color: var(--typo-secondary-color, var(--foreground));
   &:where(.dark, .dark *) {
@@ -367,12 +339,6 @@
     color: var(--typo-link-color-dark, var(--typo-link-color, var(--primary)));
   }
 
-  /* 导航档链接观感（blueprint ui/schemes/typography.md 链接档观感 1）：
-     静置无下划线、hover 下划线；行尾 ArrowUpRight 箭头——mask 内联 SVG，
-     ::after 是 atomic inline，不吃文字下划线。链接整体不内折行：
-     white-space: nowrap 让文本与箭头同生共死，折行时整枚链接换行。
-     React 侧站点件的文字导航经 PageNav text 变体的 link 槽单挂；toc / 侧栏等
-     壳层导航在 .typography 作用域之外，不受影响。 */
   text-decoration-line: none;
   &:hover {
     text-decoration-line: underline;
@@ -393,10 +359,6 @@
   }
 }
 
-/* 正文档链接观感（同蓝图链接档观感 2）：导航档全部观感 + 常显下划线——
-   长文里颜色不足以识别链接（实测：minimal 主色与正文 1.19:1、flat-minimal
-   浅色 2.14:1，均低于靠颜色可辨所需的 3:1），箭头只标终点不标起点。
-   本档唯一增量是下划线：静置即显，hover 抬高一档。 */
 @utility typo-inline-link {
   @apply typo-link;
   text-decoration-line: underline;
@@ -406,8 +368,6 @@
   }
 }
 
-/* Kbd is a static keycap shape. Colors are given by each consumer's class
-   string: bg-muted text-muted-fg, hover:bg-accent hover:text-accent-fg. */
 @utility kbd {
   display: inline-flex;
   vertical-align: middle;
@@ -427,9 +387,6 @@
   box-shadow: var(--shadow-subtle);
 }
 
-/* Chip is an inline label shell: geometry, hairline and typography only.
-   Colors (bg-background text-foreground, bg-primary text-primary-fg, ...)
-   stay in the consumer's class string, same as kbd and card. */
 @utility chip {
   display: inline-flex;
   align-items: center;
@@ -444,9 +401,6 @@
   text-decoration-line: none;
 }
 
-/* Card is a static card surface: structure, radius, hairline border and block
-   shadow only. Colors (bg-card / text-card-fg) stay in the consumer's
-   class string so disabled / checked overrides keep the known bg-* cascade. */
 @utility card {
   display: block;
   width: 100%;
@@ -456,9 +410,6 @@
   box-shadow: var(--shadow-block);
 }
 
-/* Clickable-card states for buttons and links sitting on a `card` surface.
-   @apply keeps every state single-source with the utilities (press-frame's
-   block-shadow sibling); variant specificity beats the card base layer. */
 @utility card-button {
   font: inherit;
   @apply cursor-pointer text-left motion-frame;
@@ -468,12 +419,6 @@
   @apply hover:data-[variant=text]:border-border;
 }
 
-/* Paper is a real sheet at physical paper size — classes only, no component.
-   Always white with black ink (mechanism values, identical in every scheme and
-   both color modes) so dark mode never reaches the printer. The size suffix
-   carries size + orientation; no suffix means portrait, the same reading as
-   `@page { size: A4 }`. Consumers swap the class to change paper, never to
-   shrink one: a sheet is a closed set of physical boxes. */
 @utility paper {
   background-color: var(--paper-surface);
   color: var(--paper-ink);
@@ -605,20 +550,25 @@
   min-height: 279.4mm;
 }
 
-/* Mono is an opt-in add-on composable with any paper class: grayscale the
-   whole sheet so token colors, gradient fills and JS-painted chart palettes
-   inside collapse to luminance. On screen and in print alike — the preview
-   shows exactly what a B&W printer will lay down, and a color printer still
-   gets the mono the consumer asked for. The sheet itself is already
-   near-white / near-black; this tames only the colored content inside. */
 @utility paper-mono {
-  filter: grayscale(1);
+  & *,
+  & ::before,
+  & ::after {
+    background-color: var(--paper-surface) !important;
+    background-image: none !important;
+    color: var(--paper-ink) !important;
+    border-color: var(--paper-ink) !important;
+    accent-color: var(--paper-ink) !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  & img,
+  & canvas,
+  & svg {
+    filter: grayscale(1);
+  }
 }
 
-/* Capsules is a segmented-cluster shell: zero-gap horizontal grid, seam rules
-   collapse child corners, container radius and shadow stay on the shell and
-   children lose their own shadow and hover lift. Colors and child faces are
-   given by each consumer's class string (e.g. outline buttons). */
 @utility capsules {
   display: grid;
   width: fit-content;
@@ -649,12 +599,6 @@
   }
 }
 
-/* Texture family: opt-in surface patterns. Painted on ::before so the element
-   keeps the bg-* family's own background-image channel (--fill-*), and the
-   layer inherits the host radius — a card cut, an ellipse corner, a clip. Ink,
-   pitch and stroke weights are mechanism values answered in :root below: no
-   utility carries a literal colour or size. Decorative only — no semantics,
-   no interaction (see delivery references/decoration.md). */
 @utility texture-dots {
   position: relative;
   isolation: isolate;
@@ -704,13 +648,6 @@
   initial-value: 0;
 }
 
-/* Isomorphic bg-* family: solid token as background-color, fill variable as
-   background-image. --fill-* answers are scheme-owned; neon's 200% flow uses
-   the two primary-only position/size answers below. The primary family is
-   the user-set 2026-12-05 trio: --primary is the strong variant — the solid
-   lane (control-owned activation surfaces and icon-grade indicators read
-   bg-primary + text-primary-fg) and the brand text / marker / line
-   / stroke colour; --primary-fg pairs with the strong block. */
 @utility bg-background {
   background-color: var(--color-background);
   background-image: var(--fill-background, none);
@@ -790,26 +727,12 @@
   background-image: var(--fill-warning-hover, none);
 }
 
-/* ---------- Global base contract ---------- */
 
 @layer base {
-  /* 轨道凹槽色：从阅读画布派生固定暗端，与可自选的 muted 解耦（用户定 2026-12-10 方案 B）。
-     台阶固定：凹槽恒取画布 L − 0.09（用户定 2026-12-12），两档同一条定义 ——
-     按比例混深墨的旧写法在深画布上会塌陷（夜档 ΔL = 0.55 ×（画布 L − 0.145），
-     画布 L21% 时只剩 0.04，轨道与画布掉进同一档、细线轨道与 FloatingToc 横条隐形），
-     所以画布再深也恒有一个台阶；画布色仍由各方案自答，轨道跟着 --background 重算。
-     相对色不被支持时退回 color-mix 的旧答案（不会更差）。
-     --track-inset 是面状轨道的上缘暗影，随阴影色槽走，与六套 elevation 同源。 */
   :root {
     --track: color-mix(in oklab, var(--background) 88%, oklch(14.5% 0 none));
-    /* 线状轨道色：细线没有面积，凹槽在近黑画布上无论多深都读不出来，
-       所以线状轨道改「亮暗都要有台阶」——日档走画布之下的暗线（凹痕），
-       夜档走画布之上的亮线（发丝光带），日档 0.16、夜档 0.18，两档都离开画布一档（用户定 2026-12-12）。
-       面状轨道继续读 --track 的凹槽语义（进度 / 滑轨 / 开关，有面积才吃得下内阴影）。 */
     --track-line: color-mix(in oklab, var(--background) 80%, oklch(14.5% 0 none));
     --track-inset: inset 0 1px 2px 0 color-mix(in oklab, var(--shadow-ink, oklch(14.5% 0 none)) 30%, transparent);
-    /* 纹理层机制值：墨色从前景派生（8% 微扰，夜档随前景自动翻白），与色板槽解耦、
-       不逐案定值；刻度四案同源，消费方可按实例内联覆盖 --texture-pitch 调密度。 */
     --texture-ink: color-mix(in oklab, var(--foreground) 8%, transparent);
     --texture-pitch: 12px;
     --texture-dot: 1px;
@@ -844,9 +767,6 @@
     font-family: var(--font-sans);
   }
 
-  /* Classic always-on scrollbars. Standard scrollbar-* properties are kept in
-     the Firefox lane only: setting them non-initially makes Chromium drop the
-     webkit sizing and fall back to overlay scrollbars. */
   *::-webkit-scrollbar {
     width: var(--scrollbar-size, 6px);
     height: var(--scrollbar-size, 6px);
@@ -882,10 +802,6 @@
     }
   }
 
-  /* Password reveal is the library's answer, never the browser's: Edge paints
-     its own eye inside password inputs (::-ms-reveal), which collides with the
-     one-character OTP slot boxes and duplicates Password's own toggle. Blueprint
-     ui/schemes/base.md 职责 8. */
   input[type="password"]::-ms-reveal {
     display: none;
   }

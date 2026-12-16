@@ -1,18 +1,4 @@
 #!/usr/bin/env node
-/** new-blueprint：为目标代码文件生成同名蓝图骨架。blueprint-writing 技能步骤 3 用。
-
-    node new-blueprint.mjs <目标代码文件路径> [--root <项目根>]
-
-    蓝图位置固定：<项目根>/.agents/docs/blueprints/<源文件相对目录>/<模块名>.md，所有项目统一，
-    蓝图路径镜像源文件路径，只换根目录与后缀（app/ui/x/button.tsx → .agents/docs/blueprints/app/ui/x/button.md）。
-    - 模块名 = 路径文件名去掉扩展名（蓝图与代码文件同名，只换目录和后缀）。
-    - 目录 = 源文件的相对目录；项目根文件直接落 .agents/docs/blueprints/ 根。机械规则，与校验侧 check-blueprint.mjs 同源，不另起域名。
-    - 只解析路径字符串：目标代码文件还不存在也可以——蓝图先行，蓝图先于代码出生。
-    - 蓝图已存在时不覆盖（退出码 1）：只创建缺失的文件。
-    - 骨架带占位符，内容填充归 AI（按 SKILL.md 步骤 3），脚本不做任何判断。
-
-    零第三方依赖，需要 Node.js 18+。
- */
 import fs from "node:fs";
 import path from "node:path";
 

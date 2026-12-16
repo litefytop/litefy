@@ -95,8 +95,6 @@ export async function repair() {
     changed ||= result.changed;
   }
 
-  // The skill rides on its own config record, not the ui lanes: restore the
-  // file set when any one of them is gone so AI tools keep discovering them.
   if (config.skill) {
     const skillDir = path.dirname(path.resolve(cwd, config.skill.path));
     const missingSkillFile = (

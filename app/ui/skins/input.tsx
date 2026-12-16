@@ -1,7 +1,7 @@
 import { Input as InputHeadless } from "../components/input";
 import type { InputProps } from "../components/input";
 import { cn, mergeSlots } from "../utils/cn";
-import { fieldChromeClasses, fieldFloatingLabelClasses } from "./field";
+import { fieldChromeClasses, fieldLabelClasses } from "./field";
 import {
   fieldAddonClasses,
   fieldClassesByState,
@@ -23,11 +23,7 @@ export function Input({ className, classNames, disabled, label, leading, trailin
   const floating = Boolean(label);
   const fieldClassNames = {
     ...fieldChromeClasses,
-    label: /* @__PURE__ */ cn(
-      "block select-none text-sm control-label",
-      floating && fieldFloatingLabelClasses,
-      floating && disabled && "text-disabled-fg",
-    ),
+    label: fieldLabelClasses(disabled),
   };
   return (
     <InputHeadless

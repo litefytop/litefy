@@ -196,7 +196,6 @@ export function FilterCombobox({
     const [activeIndex, setActiveIndex] = React.useState(0);
     const [ruleIndex, setRuleIndex] = React.useState(0);
     const [listOpen, setListOpen] = React.useState(false);
-    // field 阶段空输入默认显示已提交条件列表；空格 / → 显式切换到字段名候选列表
     const [fieldListMode, setFieldListMode] = React.useState(false);
     const [editingId, setEditingId] = React.useState<string | null>(null);
     const [validationError, setValidationError] = React.useState<string | null>(null);
@@ -261,7 +260,6 @@ export function FilterCombobox({
         controllerRef.current?.abort();
     }, []);
 
-    // 关闭面板：放弃整条草稿回到 field 阶段，已提交规则保留
     const closePanel = React.useCallback(() => {
         setPanelOpen(false);
         setStage("field");
@@ -409,15 +407,12 @@ export function FilterCombobox({
         return [];
     }, [stage, fields, draft, activeField, resolvedTexts, selectField, selectOperator, commitValueText]);
 
-    // 列表区双态：field 阶段且输入为空 → 已提交条件列表；有输入或进入 operator/value 阶段 → 候选替换条件列表；
-    // 空格 / → 在空输入下显式切换到字段名候选列表
     const showCandidates = listOpen && candidates.length > 0
         && (draft.trim() !== "" || stage !== "field" || fieldListMode);
     const showRulesList = !showCandidates && rules.length > 0 && stage === "field" && draft === "";
     const triggerLabel = rules.length > 0
         ? `${resolvedTexts.triggerText} (${rules.length})`
         : resolvedTexts.triggerText;
-    // 列表容器常驻：空态也占位（面板固定高、footer 钉底不跳），有条目才挂 listbox 语义
     const listProps = showCandidates
         ? {
             id: listId,
@@ -431,7 +426,6 @@ export function FilterCombobox({
         : showRulesList
             ? { role: "listbox" as const, "aria-label": triggerLabel }
             : {};
-    // 条件列表键盘选择：↑/↓ 高亮、Enter 编辑、Del 删除
     const effectiveRuleIndex = rules.length > 0 ? Math.min(ruleIndex, rules.length - 1) : 0;
 
     const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -454,11 +448,9 @@ export function FilterCombobox({
                 setDraft("");
                 setListOpen(true);
             }
-            // field 阶段：不拦截 Esc，交给 Dialog 的 cancel 关闭面板
             return;
         }
         if (stage === "field" && draft === "" && (event.key === " " || event.key === "ArrowRight")) {
-            // 空格 / →：从条件列表切换到字段名候选列表（空格不进草稿）
             event.preventDefault();
             setFieldListMode(true);
             setListOpen(true);
@@ -510,7 +502,7 @@ export function FilterCombobox({
             return;
         }
         if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-            if (stage === "field" && draft === "" && !fieldListMode) return; // 条件列表态下箭头由上面的规则导航处理
+            if (stage === "field" && draft === "" && !fieldListMode) return;
             event.preventDefault();
             setListOpen(true);
             setActiveIndex((index) => {
@@ -522,13 +514,12 @@ export function FilterCombobox({
         }
         if (event.key === "Enter") {
             event.preventDefault();
-            if (!showCandidates) return; // 条件列表态下 Enter 不误选隐藏候选
+            if (!showCandidates) return;
             const item = candidates[activeIndex] ?? candidates[0];
             if (item) item.select();
             return;
         }
         if (event.key === "Backspace" && stage === "field" && draft === "" && fieldListMode) {
-            // 候选模式下退格：回到条件列表，不删规则
             event.preventDefault();
             setFieldListMode(false);
             return;
@@ -544,9 +535,6 @@ export function FilterCombobox({
     const draftFieldLabel = activeField?.label ?? "";
     const draftOperatorLabel = operator ? resolvedTexts.operatorLabels[operator] ?? operator : "";
     const showDraft = stage !== "field" && draftFieldLabel !== "";
-    // 底部提示行（与 cmd footer 同款）：左固定 ↑↓ 键帽，右侧动态提示——
-    // 条件列表态提示编辑与删除；field / operator 阶段提示回车选择与 Esc 取消；
-    // value 阶段沿用 resolveValueHint（日期格式与分隔符键帽，文本无提示）
     const stageHints: FilterValueHint[] = showRulesList
         ? [
             { type: "keys", label: resolvedTexts.enterEditText, keys: ["↵"] },
@@ -737,7 +725,7 @@ export function FilterCombobox({
                     classNames={classNames}
                     styles={styles}
                 />
-                {/* 底部提示行（cmd footer 同款）：左固定 ↑↓，右动态提示随阶段变化；触屏与窄屏整行隐藏 */}
+                {}
                 <div className={classNames?.footer} style={styles?.footer} data-slot="footer">
                     <span className={classNames?.hint} style={styles?.hint} data-slot="hint-arrows" aria-hidden="true">
                         <kbd className={classNames?.hintKey} style={styles?.hintKey}>↑</kbd>

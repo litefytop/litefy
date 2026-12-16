@@ -67,9 +67,6 @@ export function positionFloatingPanel(panel: HTMLElement): void {
         width = resized.width;
         height = resized.height;
     }
-    /* matchMinWidth 机制已撤销（用户定 2026-12-14）：面板下限改由皮肤基类的固定档
-       `min-w-40` 承担（消费方可经 classNames.panel / styles.panel 整体接管），运行期不再
-       量锚宽写任何内联宽度——锚宽下限的保证让位给「固定档 + 随内容自适应」。 */
     const vw = panel.ownerDocument.documentElement.clientWidth;
     const vh = panel.ownerDocument.documentElement.clientHeight;
     let left: number;
@@ -144,8 +141,6 @@ export function useFloatingPosition(panelRef: React.RefObject<HTMLElement | null
             tracking = true;
             win.addEventListener("scroll", schedule, true);
             win.addEventListener("resize", schedule);
-            /* 面板内容高度变化（如日历切视图）不改 scroll/resize，必须由
-               ResizeObserver 触发重定位，否则向上开的浮层会按旧高度悬空。 */
             if (typeof ResizeObserver === "function") {
                 resizeObserver = new ResizeObserver(schedule);
                 resizeObserver.observe(panel);

@@ -60,9 +60,6 @@ const APPS: AppEntry[] = [
   },
 ];
 
-/* Dominant color of each app image, computed client-side by the shared
-   `useDominantColor` hook (@/ui/utils): canvas sampling with a neutral
-   fallback for tainted canvases or failed loads. */
 
 const downloadChip = "chip bg-transparent text-foreground";
 

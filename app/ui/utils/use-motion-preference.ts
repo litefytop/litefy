@@ -53,7 +53,6 @@ function loadFromStorage() {
             mode = parsed.mode;
     }
     catch {
-        /* Storage can be unavailable; the default mode is still a valid state. */
     }
 }
 
@@ -62,7 +61,6 @@ function saveToStorage() {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({ mode }));
     }
     catch {
-        /* Storage can be unavailable; the in-memory mode still applies. */
     }
 }
 

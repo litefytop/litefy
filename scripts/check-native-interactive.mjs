@@ -1,12 +1,4 @@
 #!/usr/bin/env node
-// 原生交互件门禁：扫描业务层 app/{components,routes,demos}/**/*.{ts,tsx}
-// 业务层交互件一律走组件库封装（Button / Select / Switch / Tabs …，UI 本体
-// app/ui/** 不在此列——骨架封装原生件是库的职责）；JSX 里出现原生
-// <button> <input> <select> <textarea> <option> <optgroup> <datalist> 即报错。
-// 布局与静态标签（div / span / nav / aside / a …）不受限；
-// <a> 穿按钮变体是许可用法（component-first 第 2 条）。
-// 确有语义的豁免按下表登记（文件 + 标签级，一行一条带原因）——
-// 新增豁免 = 改这张表 = 有意识的决定，门禁默认拦截一切新增原生交互件。
 
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -17,10 +9,8 @@ const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..", "app");
 const SCAN_DIRS = ["components", "routes", "demos"];
 const SCAN_EXT = new Set([".ts", ".tsx"]);
 
-// 原生交互件禁用清单
 const BANNED = new Set(["button", "input", "select", "textarea", "option", "optgroup", "datalist"]);
 
-// 确有语义的豁免（相对 app 的 posix 路径 → 标签 → 原因）
 const JUSTIFIED = new Map([
   [
     "routes/tools-color-view.tsx",

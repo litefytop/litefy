@@ -1,6 +1,3 @@
-/* 字形文件：icon-arrow-left（lucide 面）——由 scripts/gen-icon-glyphs.mjs 依据
-   scripts/icon-map.json 生成，请勿手改；改映射请改表后跑 pnpm icons:gen。
-   lucide 面：内联 SVG（零 npm 依赖），数据与站点自用字形同源。 */
 import type { ComponentProps } from "react";
 
 export function ArrowLeftIcon({ className, children, ...rest }: ComponentProps<"svg">) {

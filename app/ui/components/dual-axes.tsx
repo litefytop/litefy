@@ -110,8 +110,6 @@ function luminanceOf(value: string): number {
     return oklch ? relativeLuminance(oklch) : Number.NaN;
 }
 
-/* 双轴两色必须深浅分开：折线取锚色（深），柱取同族更亮的一档（用户定 2026-12-12），
-   显式给了 color 的系列保持原样。 */
 function dualAxisColors(series: DualAxesSeries[], palette: string[]): string[] {
     const colors = series.map((item, index) => item.color ?? palette[index % palette.length]);
     const autoBars = series.flatMap((item, index) => (item.type === "bar" && !item.color ? [index] : []));

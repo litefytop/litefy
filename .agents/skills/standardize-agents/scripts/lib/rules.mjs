@@ -1,11 +1,3 @@
-/** 规则目录：每条规则的编号、默认级别、含义、依据和修法。
-
-新增一条规则：在 RULES 里加一项，再到 checks.mjs 写对应的检查函数
-（用 report(ctx, "前缀-编号", …) 登记发现），然后运行 scripts/selftest.mjs ——
-它要求每条规则都有能触发它的用例。
-调整某条规则的轻重或关掉它：不用改这里，改 standard.toml 的 [levels]。
- */
-
 const rule = (id, severity, area, title, why, fix) => ({ id, severity, area, title, why, fix });
 
 export const RULES = [

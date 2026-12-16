@@ -1,7 +1,7 @@
 import { DatePicker as DatePickerHeadless } from "../components/date-picker";
 import type { DatePickerClassNames, DatePickerProps } from "../components/date-picker";
 import { buttonInlineClasses } from "./button";
-import { fieldClassesByState, fieldFloatingLabelClasses } from "./field";
+import { fieldClassesByState, fieldLabelClasses } from "./field";
 import {
   calendarClasses,
   calendarInPanelClasses,
@@ -13,7 +13,7 @@ import { popoverPanelLayoutClasses } from "./popover";
 
 export const datePickerClasses = {
   root: /* @__PURE__ */ cn(fieldClassesByState(false, "keyboard"), "cursor-pointer", "has-[[data-open]]:border-primary"),
-  label: /* @__PURE__ */ cn("block select-none text-sm control-label", fieldFloatingLabelClasses),
+  label: /* @__PURE__ */ fieldLabelClasses(),
   trigger:
     "min-h-field min-w-0 flex-1 flex cursor-pointer items-center border-0 bg-transparent ps-3 p-0 text-left font-field text-sm leading-5 text-foreground outline-none",
   icon: "inline-flex min-h-[var(--height-field)] min-w-[var(--height-field)] shrink-0 items-center justify-center text-foreground",
@@ -23,10 +23,8 @@ export const datePickerClasses = {
   trailingClose: /* @__PURE__ */ cn(
     buttonInlineClasses,
     "mr-2 cursor-pointer text-foreground p-0 focus-visible:focus-ring",
-    "pointer-events-auto size-7 min-h-0 min-w-0",
+    "pointer-events-auto size-control min-h-0 min-w-0",
   ),
-  /* 桌面双列（左 list + 右日历，33 紧凑档）；窄屏改单列纵向并把档位回 44 触控档。
-     双列需 ~379px，窄视口折行会折出畸形窄栏，压缩格子救不了横向越界。 */
   presets: /* @__PURE__ */ cn(
     "[--width-control:2.0625rem] max-sm:[--width-control:var(--height-control)]",
     "flex flex-row flex-wrap items-start gap-x-3",
@@ -41,7 +39,6 @@ export const datePickerClasses = {
     "hover:bg-accent hover:text-accent-fg",
     "disabled:cursor-not-allowed disabled:text-disabled-fg",
     "[&_svg]:size-4 data-[selected=true]:font-strong",
-    /* 窄屏横排 chip：无 hover 可依，命中边界靠描边显形；高度由 min-h-(--width-control) 承 */
     "max-sm:w-auto max-sm:shrink-0 max-sm:justify-center max-sm:whitespace-nowrap",
     "max-sm:rounded-sm max-sm:border-control max-sm:border-border max-sm:px-3",
   ),
@@ -58,13 +55,14 @@ const triggerDisabledClasses =
 const trailingCloseDisabledClasses = /* @__PURE__ */ cn(
   buttonInlineClasses,
   "mr-2 p-0 pointer-events-none",
-  "size-7 min-h-0 min-w-0",
+  "size-control min-h-0 min-w-0",
 );
 
 export function datePickerFieldSkin(disabled?: boolean): typeof datePickerClasses {
   return disabled
     ? {
         ...datePickerClasses,
+        label: /* @__PURE__ */ fieldLabelClasses(true),
         root: rootDisabledClasses,
         trigger: triggerDisabledClasses,
         icon: "inline-flex min-h-[var(--height-field)] min-w-[var(--height-field)] shrink-0 items-center justify-center text-disabled-fg",
@@ -73,8 +71,6 @@ export function datePickerFieldSkin(disabled?: boolean): typeof datePickerClasse
     : datePickerClasses;
 }
 
-/* 完整皮肤 props（字段壳 + calendar 子皮肤）——供组合皮肤（如重建的数据表格筛选面板）把
-   DatePicker 作为 headless 内嵌件时整体注入，避免日历层裸奔成零样式。 */
 export function datePickerSkinProps({
   disabled,
   className,

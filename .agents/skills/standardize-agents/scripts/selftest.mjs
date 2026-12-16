@@ -1,14 +1,4 @@
 #!/usr/bin/env node
-/** 自测：在临时目录里搭出各种项目，验证每条规则该报的报、不该报的不报。
-
-    node scripts/selftest.mjs [--keep]
-
-改过 standard.toml、模板或检查逻辑之后运行。它验证四件事：
-  1. 合规项目零发现 —— 防误报
-  2. 每条规则都至少有一个用例能触发 —— 防漏报，也防规则目录与实现脱节
-  3. 标准清单的改法真的生效（[levels] 覆盖、--select 筛选）
-  4. 命令行入口的退出码与输出格式
- */
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -24,7 +14,7 @@ const STD = loadStandard();
 const ENTRY = path.join(SCRIPTS, "agent_stds.mjs");
 const FILL = "（已填写）";
 const PLACEHOLDER_RE = /<<待填写[^>\n]*>>/g;
-const COMMANDS = {   // 填进「常用命令」「测试」两节的真实命令，对应下面 package.json 里的脚本
+const COMMANDS = {
   ["- 安装依赖：" + FILL]: "- 安装依赖：`pnpm install`",
   ["- 本地开发：" + FILL]: "- 本地开发：`pnpm dev`",
   ["- 构建：" + FILL]: "- 构建：`pnpm run build`",
@@ -33,12 +23,10 @@ const COMMANDS = {   // 填进「常用命令」「测试」两节的真实命�
   ["- 改动代码后必须运行：" + FILL]: "- 改动代码后必须运行：`pnpm test`",
 };
 const DESC = "演示用 skill：当用户提到演示、示例或样例项目时使用。";
-// 「# 项目\n\n## 项目简介\n\n中文内容，用的是 GBK 编码。\n」的 GBK 字节：Node 不能编码 GBK，所以预先算好。
 const GBK_AGENTS_MD = "2320cfeec4bf0a0a232320cfeec4bfbcf2bde90a0ad6d0cec4c4dac8dda3acd3c3b5c4cac72047424b20b1e0c2eba1a30a";
 
 const join = (root, ...parts) => path.join(root, ...parts);
 
-// ── 工具函数 ──────────────────────────────────────────────────────────────────
 
 function write(file, text, encoding = "utf8") {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -54,7 +42,6 @@ function append(file, text) {
   write(file, read(file).replace(/\n+$/, "") + "\n\n" + text.replace(/\n+$/, "") + "\n");
 }
 
-/** 目录下的全部文件（相对路径 → 内容），用来比较一次操作前后有没有改动。 */
 function snapshot(root) {
   const out = new Map();
   for (const p of listFiles(root)) out.set(path.relative(root, p).split(path.sep).join("/"), readBytes(p));
@@ -79,7 +66,6 @@ function copyTree(src, dst) {
   }
 }
 
-/** 在 .agents/skills 下写一个 skill；fields 是 frontmatter 字段。 */
 function skill(root, folder, body = "# 标题\n\n做点什么。\n", fields = {}) {
   const lines = ["---", ...Object.entries({ name: folder, ...fields }).map(([k, v]) => `${k}: ${v}`), "---", ""];
   const file = join(root, ".agents/skills", folder, "SKILL.md");
@@ -89,14 +75,11 @@ function skill(root, folder, body = "# 标题\n\n做点什么。\n", fields = {}
 
 const skillFields = (desc = DESC, extra = {}) => ({ description: desc, ...extra });
 
-/** 建一个指向 target 的目录链接：各 agent 通用的「正本 + 链接」放法。
- * Windows 用 junction（不需要管理员权限，skills CLI 也是这么做的），其它系统用符号链接。 */
 function linkDir(target, link) {
   fs.mkdirSync(path.dirname(link), { recursive: true });
   fs.symlinkSync(target, link, process.platform === "win32" ? "junction" : "dir");
 }
 
-/** 项目外面的一块地方，用来放「正本在项目外、项目里只有链接」的 skill。 */
 function outside(root) {
   const d = join(path.dirname(root), `${path.basename(root)}-outside`);
   fs.mkdirSync(d, { recursive: true });
@@ -108,7 +91,6 @@ function linkedSkillWithoutBody(root) {
   linkDir(join(outside(root), "no-body"), join(root, ".agents/skills/no-body"));
 }
 
-/** 用脚手架搭一个项目并填掉占位符，得到一个合规项目。 */
 function build(root, { fillPlaceholders = true } = {}) {
   fs.mkdirSync(root, { recursive: true });
   const actions = init.plan(root, STD, path.basename(root));
@@ -135,12 +117,10 @@ const audit = (root, std = null, select = []) => checks.runChecks(new Context(ro
 const fired = (ctx) => new Set(ctx.findings.map((f) => f.id));
 const show = (ctx) => ctx.findings.map((f) => `      [${f.severity}] ${f.id} ${f.title} (${f.path})`).join("\n") || "      （无发现）";
 
-/** 造一个合规项目。 */
 function project(root, options) {
   return build(root, options);
 }
 
-/** 把合规项目改造成 agents.md 官网示例那种英文写法 + Makefile 的 Python 项目。 */
 function englishPythonProject(root) {
   remove(join(root, "package.json"));
   write(join(root, "Makefile"), "CC=gcc\n\n.PHONY: install build test\n\ninstall:\n\tpip install -e .\n\n"
@@ -181,16 +161,14 @@ Never commit \`.env\`.
 `);
 }
 
-// ── 用例 ──────────────────────────────────────────────────────────────────────
 
 const AGENTS_MD = (r) => join(r, "AGENTS.md");
 
-// [说明, 搭建函数]：必须零发现。
 const CLEAN = [
   ["合规项目", (r) => project(r)],
   ["英文写法 + Makefile 的 Python 项目", (r) => englishPythonProject(project(r))],
   ["带 references/scripts/assets 且全部被引用的 skill", (r) => (project(r),
-    write(join(r, ".agents/skills/with-files/scripts/pkg/helper.py"), "x = 1"),   // 包的内部模块：不需要被点名
+    write(join(r, ".agents/skills/with-files/scripts/pkg/helper.py"), "x = 1"),
     write(join(r, ".agents/skills/with-files/scripts/_util.py"), "y = 2"),
     write(join(r, ".agents/skills/with-files/SKILL.md"),
       "---\nname: with-files\ndescription: 带随附文件的 skill：当用户需要处理带随附文件的示例时使用。"
@@ -222,7 +200,6 @@ const CLEAN = [
     linkDir(join(outside(r), "demo-skill"), join(r, ".agents/skills/demo-skill")))],
 ];
 
-// [规则, 说明, 改动函数]。改动后目标规则必须触发。
 const CASES = [
   ["AGENTS-01", "根目录没有 AGENTS.md", (r) => remove(AGENTS_MD(r))],
   ["AGENTS-02", "文件名是小写的 agents.md", (r) => (remove(AGENTS_MD(r)), write(join(r, "agents.md"), "# x\n"))],
@@ -272,10 +249,8 @@ const CASES = [
     + '"headers": {"Authorization": "Bearer ' + "abcdef1234567890" + 'abcdef1234567890"}}}}')],
   ["SEC-02", "个人机器的绝对路径", (r) => append(AGENTS_MD(r), "- 本机路径：`C:\\Users\\zhangsan\\work\\project`")],
 ];
-// 这些规则在当前文件系统上造不出触发条件。
 const CASE_INSENSITIVE_ONLY = new Set(["AGENTS-09"]);
 
-// ── 运行 ──────────────────────────────────────────────────────────────────────
 
 class Runner {
   constructor() {
@@ -303,7 +278,6 @@ function caseInsensitiveFs(tmp) {
   return same;
 }
 
-/** cli(...args)：跑命令行入口，返回 [退出码, 输出（标准输出 + 标准错误）]。 */
 function cli(...args) {
   const p = spawnSync(process.execPath, [ENTRY, ...args], { encoding: "buffer", maxBuffer: 64 * 1024 * 1024 });
   return [p.status, p.stdout.toString("utf8") + p.stderr.toString("utf8")];
@@ -336,7 +310,6 @@ function runCases(runner, tmp, firedAll) {
       return;
     }
     hit.add(rule);
-    // 没给具体标题的发现要退回规则目录里的标题，不能退化成规则编号。
     const bare = [...new Set(ctx.findings.filter((f) => f.title === f.id).map((f) => f.id))];
     if (bare.length) runner.fail(`${rule}  ${label} —— 发现的标题退化成了规则编号：${bare.join(", ")}`);
     else runner.ok(`${rule}  ${label}`);
@@ -366,7 +339,7 @@ function runConfig(runner, tmp) {
   const fresh = join(tmp, "config-project");
   fs.mkdirSync(fresh);
   cli("init", fresh);
-  write(join(fresh, ".agents/skills/stray/notes.md"), "x\n");   // 触发 SKILL-01：不成形的目录
+  write(join(fresh, ".agents/skills/stray/notes.md"), "x\n");
   const [rc2, out2] = cli("check", fresh, "--select", "SKILL-01");
   write(join(fresh, "standardize-agents.toml"), '[levels]\n"SKILL-01" = "off"\n');
   const [rc3, out3] = cli("check", fresh);
@@ -400,7 +373,6 @@ function runCli(runner, tmp) {
   if (rc === 0 && out.startsWith("## standardize-agents 检查")) runner.ok("check --format markdown");
   else runner.fail("check --format markdown", out.slice(0, 200));
 
-  // 按字节读：转成文本会抹平换行，查不出换行问题
   const raw = spawnSync(process.execPath, [ENTRY, "rules", "--format", "markdown"], { encoding: "buffer" }).stdout;
   if (raw.toString("latin1").trimStart().startsWith("# ") && !raw.includes(Buffer.from("\r\n"))) {
     runner.ok("rules --format markdown 重定向到文件时用 LF 换行");
@@ -456,7 +428,6 @@ function runCli(runner, tmp) {
   else runner.fail("new-skill 生成的 skill 通过全部 SKILL 规则", show(ctx));
 }
 
-// ── 入口 ──────────────────────────────────────────────────────────────────────
 
 const keep = process.argv.includes("--keep");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "standardize-agents-selftest-"));

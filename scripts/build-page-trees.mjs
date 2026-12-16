@@ -18,7 +18,6 @@ const META_DISPLAY_RE =
   /displayName:\s*\{\s*en:\s*"([^"]+)"(?:\s*,\s*zh:\s*"([^"]+)")?\s*,?\s*\}/u;
 const META_NAME_RE = /name:\s*"([^"]+)"/u;
 const META_ADDED_RE = /addedAt:\s*"(\d{4}-\d{2}-\d{2})"/u;
-/** 「新」标记有效期与同屏上限（经验规则，见 content/component-nav.md） */
 const NEW_WINDOW_DAYS = 14;
 const NEW_LIMIT = 5;
 const DAY_MS = 86_400_000;
@@ -75,7 +74,6 @@ function parseMetaFile(path) {
       const nameMatch = line.match(META_NAME_RE);
       if (nameMatch) currentEntry.name = nameMatch[1];
 
-      // 条目的收尾只看两格缩进的 `},`：四格收尾属于 displayName 一类嵌套对象
       if (/^ {2}\},?\s*$/u.test(line)) {
         finalizeCurrent(i);
         currentKey = null;
@@ -188,7 +186,6 @@ function buildTree(locale) {
         const childDir = join(dir, key);
         const children = buildDir(childDir);
         if (children.length === 0) continue;
-        // 单 index 页目录不折叠：侧栏只出一个菜单项，直达目录页
         if (children.length === 1 && children[0].type === "page") {
           out.push({
             type: "page",
@@ -228,7 +225,6 @@ function pageSlugKey(url) {
   return url.replace(/^\/[a-z]{2}\/docs\//u, "");
 }
 
-/** 派生「新」标记：只读 `_meta.ts` 的 addedAt，过期自动失效，同屏封顶 NEW_LIMIT */
 function markNewPages(tree, now) {
   const pages = collectPages(tree.data.children);
   const fresh = pages.filter((node) => {

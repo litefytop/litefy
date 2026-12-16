@@ -1,6 +1,3 @@
-/* 图表取色的固定色码池：Tailwind 22 族 × 11 档（与编辑器颜色墙同读 tailwind-palette），
-   把任意锚值落成色码，并给出「锚 → 相邻族同档 → 同族明度邻档」的档序列。
-   规则正本见 .agents/blueprints/ui/utils/chart-codes.md（用户定 2026-12-12：只许在固定色码里选）。 */
 import { TAILWIND_FAMILIES, TAILWIND_SHADES, type PaletteShade } from "./tailwind-palette";
 
 export interface Oklch {
@@ -9,7 +6,6 @@ export interface Oklch {
   h: number;
 }
 
-/* ── 色彩度量 ── */
 
 export function srgbToOklch(r: number, g: number, b: number): Oklch {
   const lin = (v: number) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
@@ -28,7 +24,6 @@ export function srgbToOklch(r: number, g: number, b: number): Oklch {
   return { l: L, c, h };
 }
 
-/* oklch 直接转线性 sRGB（WCAG 亮度与色域裁剪共用）。 */
 export function oklchToSrgb({ l, c, h }: Oklch): [number, number, number] {
   const rad = (h * Math.PI) / 180;
   const a = c * Math.cos(rad);
@@ -82,7 +77,6 @@ export function parseOklch(value: string): Oklch | null {
   return { l, c: parseFloat(match[2]), h: parseFloat(match[3]) };
 }
 
-/* ── 码表 ── */
 
 export interface ChartCode {
   family: string;
@@ -114,7 +108,6 @@ function hueGap(a: number, b: number): number {
   return diff > 180 ? 360 - diff : diff;
 }
 
-/* 族坐标取该族 600 档的色相与彩度：600 是图表锚的默认档，彩度也最稳。 */
 const FAMILY_HUE = /* @__PURE__ */ new Map<string, number>(
   TAILWIND_FAMILIES.map(
     (family) => [family.key, parseOklch(family.shades[600])?.h ?? 0] as [string, number],
@@ -127,7 +120,6 @@ const FAMILY_CHROMA = /* @__PURE__ */ new Map<string, number>(
 );
 const SATURATED_CHROMA = 0.05;
 
-/* 锚落码：色相角距压过明度，避免把蓝映射到青；同族内再挑最近明度档。 */
 const HUE_WEIGHT = 0.03;
 
 export function nearestCode(color: Oklch): ChartCode {
@@ -149,7 +141,6 @@ export function nearestCode(color: Oklch): ChartCode {
 
 export function neighborFamilies(family: string, count = 2): string[] {
   const hue = FAMILY_HUE.get(family) ?? 0;
-  /* 锚是有彩族时跳过灰族（slate / gray 的色相贴在蓝上，但它是灰，不配当"相邻色"）。 */
   const colorful = (FAMILY_CHROMA.get(family) ?? 0) >= SATURATED_CHROMA;
   return TAILWIND_FAMILIES.map((entry) => entry.key)
     .filter((key) => key !== family)
@@ -160,7 +151,6 @@ export function neighborFamilies(family: string, count = 2): string[] {
     .slice(0, count);
 }
 
-/* ── 档序 ── */
 
 const GROUP_SIZE = 5;
 const DARK_MIN_RATIO = 2;
@@ -168,7 +158,6 @@ const DARK_MAX_RATIO = 8;
 const LIGHT_MIN_RATIO = 1.5;
 const ANCHOR_NEAR_GAP = 40;
 
-/* 对底闸：暗底要亮得出来又不刺眼，亮底只封下限。首档只核下限（锚本身够亮就保留，不压高光）。 */
 function meetsFloor(background: Oklch, color: Oklch): boolean {
   const ratio = contrastRatio(color, background);
   return background.l >= 0.5 ? ratio >= LIGHT_MIN_RATIO : ratio >= DARK_MIN_RATIO;
@@ -183,7 +172,6 @@ function shadeIndex(shade: PaletteShade): number {
   return TAILWIND_SHADES.indexOf(shade);
 }
 
-/* 族内先沿 dir 找第一枚过闸的档，找不到再翻另一侧；仍找不到回 null。 */
 function fitInFamily(
   family: string,
   from: PaletteShade,
@@ -203,7 +191,6 @@ function fitInFamily(
   return null;
 }
 
-/* 同组内明度至少错开这么多，暖色同明度挨在一起会糊成一片（用户定 2026-12-12）。 */
 const MIN_L_GAP = 0.025;
 
 function pushUnique(out: ChartCode[], code: ChartCode | null) {
@@ -213,8 +200,6 @@ function pushUnique(out: ChartCode[], code: ChartCode | null) {
   out.push(code);
 }
 
-/* 一组 5 个：同色相明度阶梯（靠明度差区分，暖色也不会糊在一起），
-   同族可辨档不够时才用相邻色相补。锚组只核下限；后组若整族都过不了带，返回空组让调用方换族。 */
 function buildGroup(
   step: ChartCode,
   background: Oklch,
@@ -222,8 +207,6 @@ function buildGroup(
   isAnchor: boolean,
 ): ChartCode[] {
   const group: ChartCode[] = [];
-  /* 方向：亮底默认向深（白底要压暗才清楚），但锚本身已经很深（L < 0.5）时改向浅，
-     免得整条阶梯挤到近黑；暗底相反——默认向亮，锚已经很高（L > 0.7）时向深。 */
   const dir =
     background.l >= 0.5 ? (step.oklch.l >= 0.5 ? 1 : -1) : step.oklch.l <= 0.7 ? -1 : 1;
   const floorOk = isAnchor ? meetsFloor(background, step.oklch) : inBand(background, step.oklch);
@@ -232,7 +215,6 @@ function buildGroup(
   if (!lead) return group;
   pushUnique(group, lead);
 
-  /* 明度邻档按「先 dir 侧一步、再另一侧一步」交替取，相邻两档至少差一个档位。 */
   const start = shadeIndex(step.shade);
   for (let offset = 1; offset < TAILWIND_SHADES.length && group.length < GROUP_SIZE; offset++) {
     for (const direction of [dir, -dir]) {
@@ -244,7 +226,6 @@ function buildGroup(
     }
   }
 
-  /* 同族可辨档不够（夜间深档会沉底）才借相邻色相，且只借能过带的档。 */
   for (const neighbor of neighborFamilies(step.family, 2)) {
     if (group.length >= GROUP_SIZE) break;
     const code = fitInFamily(neighbor, step.shade, dir, background);
@@ -262,7 +243,6 @@ export function codeAt(family: string, shade: PaletteShade): ChartCode | null {
   return codesOfFamily(family).find((code) => code.shade === shade) ?? null;
 }
 
-/* fixed 分类色板：8 个交错色相（400 档）打底，超出按角距从族表补 400 档。 */
 export function fixedCodes(anchor: Oklch, count: number): string[] {
   const base = FIXED_FAMILIES.map((family) => codeAt(family, SHADE_400)?.value).filter(
     (value): value is string => Boolean(value),
@@ -274,7 +254,6 @@ export function fixedCodes(anchor: Oklch, count: number): string[] {
   return [...base, ...overflow.slice(0, count - base.length)];
 }
 
-/* anchored 分类色板：首档锚码，其余族表 400 档按角距由近到远；同色相剔除、过近垫后。 */
 export function anchoredSeries(anchorOklch: Oklch, count: number): string[] {
   const anchor = nearestCode(anchorOklch);
   if (count <= 1) return [anchor.value];
@@ -289,7 +268,6 @@ export function anchoredSeries(anchorOklch: Oklch, count: number): string[] {
   ];
 }
 
-/* mono 阶梯：按组铺开，组与组之间换未用族，色相用尽后循环已用序列。 */
 export function buildSeries(anchorOklch: Oklch, background: Oklch, count: number): string[] {
   const anchor = nearestCode(anchorOklch);
   const out: string[] = [];

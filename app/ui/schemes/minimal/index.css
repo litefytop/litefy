@@ -4,8 +4,6 @@
   --paper-surface: oklch(98.5% 0 none);
   --paper-ink: oklch(14.5% 0 none);
 
-  /* Fill lane (blueprint rule 4) — pure-colour scheme: every role answers none,
-     so the isomorphic bg-* utilities render exactly like no fill. */
   --fill-background: none;
   --fill-muted: none;
   --fill-primary: none;
@@ -20,44 +18,27 @@
   --fill-warning: none;
   --fill-warning-hover: none;
   --swipe-action-w: 4rem;
-  /* 日档四槽取 slate 梯（用户定 2026-12-12：浅色档与夜档同族）——画布
-     slate-50 / 次要背景 slate-100 / 强调 slate-300 / 品牌 slate-900。壳层根与
-     侧栏铺 muted、main 铺 background，侧栏与幕布靠色族冷调分开。 */
   --background: oklch(98.4% 0.003 247.858);
   --foreground: oklch(14.5% 0 none);
   --muted: oklch(96.8% 0.007 247.896);
   --muted-fg: oklch(14.5% 0 none);
-  --disabled: oklch(87% 0 none); /* 禁用档固定中性灰 300 档，与悬停档 400 档错开一阶 */
+  --disabled: oklch(87% 0 none); 
   --disabled-fg: oklch(43.9% 0 none);
   --accent: oklch(86.9% 0.022 252.894);
   --accent-fg: oklch(14.5% 0 none);
-  /* Typography lane / secondary ink (blueprint ui/schemes/typography.md 档 16):
-     the canvas's weaker ink — annotations, readings, inactive rows. Not the
-     muted surface's ink: muted-fg pairs with g-muted only. */
   --typo-secondary-color: oklch(45% 0 none);
   --typo-secondary-color-dark: oklch(78% 0 none);
   --border: color-mix(in oklab, var(--accent) 50%, transparent);
 
-  /* shadcn-aligned alias slots (schemes.md target state 2026-12-04 rule 2) */
   --card: var(--background);
   --card-fg: var(--foreground);
   --popover: var(--background);
   --popover-fg: var(--foreground);
   --input: var(--border);
 
-  /* primary family answers the user-set 2026-12-05 trio: --primary is the
-     strong variant — the solid lane (bg-primary + text-primary-fg)
-     and the brand text / marker / stroke colour; the foreground pairs with
-     the strong block. */
   --primary: oklch(20.8% 0.042 265.755);
   --primary-fg: oklch(98.5% 0 none);
-  /* 派生律宽步：基色 L<30% 时日档 +0.22（同 hue / chroma）→ 42.8%，出厂快照
-     派生输出与静态 CSS 逐槽一致，由 tests/factory-face-sync.test.ts 锁定。
-     色相写 265.75 是 formatOklch 两位小数的落点（265.755 → 265.75）。 */
   --primary-hover: oklch(42.8% 0.042 265.75);
-  /* Chart anchor (schemes.md rule 7): the shelf's chart colour is always
-     chromatic — a neutral brand answers blue-600 (user-set 2026-12-12: the
-     default style's chart anchor is fixed at blue-600, day and night). */
   --chart: oklch(54.6% 0.245 262.881);
   --ring: color-mix(in oklab, var(--primary) 50%, transparent);
   --focus-outline: 1px solid var(--primary);
@@ -102,11 +83,6 @@
   --text-info-independent: var(--info-fg);
   --text-success-independent: var(--success-fg);
   --text-warning-independent: var(--warning-fg);
-  /* Elevation 出厂答引擎纯墨版（用户定 2026-12-11）：色源唯一 --shadow-ink
-     （日/夜同墨 slate-900），夜档浓度 ×5 由 .dark 重答。本文件是出厂令牌的
-     唯一权威（用户定 2026-12-11 单一权威律）：引擎出厂快照、默认夜档、boot
-     脚本与外观面板色板全部由 scripts/sync-factory-snapshot.mjs 从本文件
-     生成，同步测试锁定派生律输出与静态 CSS 逐槽一致。阴影系列读下方标记。 */
   /* litefy-shadow-series: soft */
   --shadow-ink: oklch(20.8% 0.042 265.755);
   --elevation-faint: 0 1px 2px 0 color-mix(in oklab, var(--shadow-ink) 5%, transparent);
@@ -128,7 +104,6 @@
   --press-inset-delay: 80ms;
 
 
-  /* Substrate answer slots — shared utilities read these. */
   --translate-lift-x: 0rem;
   --crush-transition-delay: 0s, 0s, 0s, 0s, 0s, 0s, 0s, 0s, 0s, var(--press-inset-delay);
   --typo-title-weight: var(--font-weight-semibold);
@@ -154,15 +129,12 @@
   --foreground: oklch(98.5% 0 none);
   --muted: oklch(44.6% 0.043 257.281);
   --muted-fg: oklch(98.5% 0 none);
-  --disabled: oklch(26.9% 0 none); /* 禁用档固定中性灰 800 档 */
+  --disabled: oklch(26.9% 0 none); 
   --disabled-fg: oklch(70.8% 0 none);
   --accent: oklch(92.9% 0.013 255.508);
   --accent-fg: oklch(14.5% 0 none);
   --border: color-mix(in oklab, var(--accent) 50%, transparent);
 
-  /* Night inverts the strong block (paper block + deep ink) and answers the
-     fill lane with a dark chip so bright text-primary-independent stays readable;
-     stroke roles read the strong block. */
   --primary: oklch(92.9% 0.013 255.508);
   --primary-fg: oklch(14.5% 0 none);
   --primary-hover: oklch(70.9% 0.013 255.508);
@@ -179,8 +151,6 @@
   --text-info-independent: var(--info-hover);
   --text-success-independent: var(--success-hover);
   --text-warning-independent: var(--warning-hover);
-  /* 夜档答引擎 soft 系列浓度 ×5（锦 ≤75%）：影子恒墨色不反相，墨源同
-     --shadow-ink（日/夜同墨，不覆盖日档值）。 */
   --elevation-faint: 0 1px 2px 0 color-mix(in oklab, var(--shadow-ink) 25%, transparent);
   --elevation-subtle:
     0 2px 6px -1px color-mix(in oklab, var(--shadow-ink) 30%, transparent),
@@ -194,8 +164,6 @@
   --elevation-pressed: inset 0 2px 4px 0 color-mix(in oklab, var(--shadow-ink) 50%, transparent);
 }
 
-/* ③ Theme presets — design values only. Colour mapping, variants, role
-   utilities and the reading-scope base contract live in ../base.css. */
 @theme {
 
   --shadow-*: initial;
@@ -205,12 +173,12 @@
   --shadow-elevated: var(--elevation-elevated);
   --shadow-hint: var(--elevation-elevated);
   --radius-*: initial;
-  --radius-xs: 4px;
+  --radius-xs: 6px;
   --radius-check: min(var(--radius-xs), var(--spacing));
-  --radius-sm: 8px;
+  --radius-sm: 10px;
   --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
   --radius-pill: 9999px;
   --font-sans: "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
   --font-mono:
@@ -237,7 +205,6 @@
   --padding-loose: calc((var(--height-control) - 1.625rem) / 2);
   --height-control: 2.75rem;
   --height-field: 2.75rem;
-  --height-compact: 1.75rem;
   --min-width-control: var(--height-control);
   --width-control: var(--height-control);
   --size-control: var(--height-control);
@@ -263,11 +230,7 @@
   --ease-frame: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ④ Signature patches — reduced motion, selection and this scheme's lattice
-   wave. Swipe-hint keyframes and print takeover are shared in base.css. */
 
-/* Reduced motion — unlayered: the duration tokens live in an unlayered :root
-   block, so zeroing must sit outside @layer base to outrank them. */
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion="full"]) {
     --duration-sm: 0ms;
@@ -314,4 +277,3 @@
   }
 }
 
-/* ⑤ Runtime palette ramps and tokens stay above; no second component source. */

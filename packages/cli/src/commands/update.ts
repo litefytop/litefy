@@ -67,8 +67,6 @@ export async function update() {
   }
 
   let config = (await fs.readJson(configPath)) as LitefyConfig;
-  // Old configs predate the skins lane: default it next to components, same
-  // rule as add (posix form — the paths land in litefy.json cross-platform).
   config.skins =
     config.skins ??
     {
@@ -106,9 +104,6 @@ export async function update() {
     logger.step(`Updating Litefy v${current} → v${latest}`);
     let ok = true;
 
-    // Whole-set re-pull from the installed lists (the update counterpart of
-    // repair, but unconditional and at the new version). The pinned icon
-    // adapter rides in components.installed, so it refreshes here too.
     for (const name of config.components.installed) {
       const entry = registry[name];
       if (!entry) {
@@ -153,8 +148,6 @@ export async function update() {
       }
     }
 
-    // Barrels reflect the refreshed installed lists before the lane state is
-    // persisted — styleInstall reads and writes litefy.json on its own.
     const compIndex = path.resolve(cwd, config.components.path, "index.ts");
     await writeBarrelIndex(compIndex, config.components.installed, registry);
     const utilIndex = path.resolve(cwd, config.utils.path, "index.ts");
@@ -181,14 +174,10 @@ export async function update() {
     }
   }
 
-  // The skill is rewritten (or first-installed) on every run so its rules
-  // stay current even on up-to-date projects.
   await installSkill(registry, cwd, config);
   await fs.writeJson(configPath, config, { spaces: 2 });
 
   if (outdated && config.version === latest) {
-    // Sections are newest-first; include everything newer than the installed
-    // version, unshift reorders them oldest-first for print.
     const pending: Array<{ version: string; body: string }> = [];
     for (const section of sections) {
       if (compareSemver(section.version, current) > 0) pending.unshift(section);

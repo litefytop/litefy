@@ -4,7 +4,7 @@
 
 - The single entry for triggered actions. `variant` defaults to `primary`.
 - `primary` carries priority (submit, confirm); `destructive` marks high-risk actions only; `outline` is for standalone spots (topbar, sidebar, toolbar); `text` sits inline with copy (table row actions, pagination).
-- Buttons are one height (the 44px control token); dense panels assemble their own h-7 trigger classes from `buttonDenseVariants` instead of a size prop. Do not shrink buttons with arbitrary heights.
+- Buttons are one height (the 44px control token); there is no compact or dense button tier, and panel-internal buttons keep the same 44px height as everything else. Do not shrink buttons with arbitrary heights.
 - `icon` and `status` render a two-cell grid (icon slot + label). Icon-only means no `children` and requires `aria-label`.
 - Disabled uses native `disabled` or `aria-disabled`; the component swaps to its own disabled strings — never add `opacity-50` yourself.
 - A link that looks like a button uses `buttonVariants`; never nest `Button` inside `Link`.

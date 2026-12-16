@@ -23,16 +23,12 @@ import {
   type ThemeMode,
 } from "@/lib/style-derive";
 
-/* 配色档位 = 全站主题的解析结果：浅色/深色直接同值，system 偏好在渲染期
-   解析系统偏好（与 useTheme 的 applyTheme 同律）；SSR 无 window 答 light，
-   与 server snapshot 一致，水合不错位。 */
 function resolveShelf(theme: "light" | "dark" | "system"): ThemeMode {
   if (theme !== "system") return theme;
   if (typeof window === "undefined") return "light";
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-/* 圆角只给四档（无 / 小 / 中 / 大），阴影只给系列——数值微调全部收掉。 */
 const RADIUS_PRESETS = [
   { key: "none", px: 0, zh: "无", en: "None" },
   { key: "sm", px: 6, zh: "小", en: "Small" },
@@ -173,8 +169,6 @@ const LABELS = {
   },
 } as const;
 
-/* 对比预览的配对清单：编辑器四个色槽（品牌 / 次要背景 / 强调 / 画布）各就各位，
-   前景色一律取引擎派生的配对 fg。 */
 const CONTRAST_PAIRS = [
   { fg: "foreground", bg: "background", zh: "文字 / 画布", en: "Text / canvas" },
   { fg: "muted-fg", bg: "background", zh: "次要文字 / 画布", en: "Secondary text / canvas" },
@@ -193,9 +187,6 @@ function contrastGradeOf(ratio: number | null): ContrastGrade | null {
   return "fail";
 }
 
-/* 预览卡内的对比行：颜色读运行期令牌而非快照——配对 fg 由引擎派生，编辑器
-   写完根节点令牌后重读。根节点 class 与内联 style 都要盯，引擎写 <style>
-   时盯 head（与 useSchemeDurations 同律）。 */
 function ContrastPreview({ lang }: { lang: "zh" | "en" }) {
   const t = LABELS[lang];
   const [rows, setRows] = useState<
@@ -291,7 +282,6 @@ const MONO_OPTIONS = [
   { value: 'ui-monospace, Consolas, "Courier New", monospace', label: "Consolas" },
 ];
 
-/* 动效演示砖：类串即教学内容，形同各车道 showcase 交互法则 demo（演示砖豁免静态展示律）。 */
 const MOTION_DEMOS = [
   {
     key: "hover",
@@ -302,8 +292,6 @@ const MOTION_DEMOS = [
   { key: "focus", code: "focus-visible:focus-ring motion-frame", brick: "focus-visible:focus-ring" },
 ] as const;
 
-/* 三档时长实读：微反馈 / 小过渡 / 大过渡 = --duration-sm/md/lg 的计算值。
-   减动效偏好下读回 0ms；随根元素 class 与覆盖层变化重读。 */
 function useSchemeDurations() {
   const [durations, setDurations] = useState({ sm: "", md: "", lg: "" });
   useEffect(() => {
@@ -365,12 +353,7 @@ function PreviewCard({
   );
 }
 
-/* 一个槽位收起时只有一行：当前色 + 槽名 + 命中名 + 箭头。点开是整面 Tailwind 颜色墙
-   （22 个色相家族 × 11 档明度），点任一格即写入快照并收起，不需要手调。 */
 
-/* 色板字面量与快照值格式不同（多一位小数、色相两位），按解析后的分量比较；
-   色板 242 格两两唯一（见 tailwind-palette.ts 的 zinc-50 微调），最近的一档
-   就是唯一解，不需要同距平手序。 */
 function colorDistance(a: string, b: string) {
   const x = parseOklch(a);
   const y = parseOklch(b);
@@ -398,18 +381,11 @@ function resolveColor(value: string, lang: "zh" | "en") {
 
 type Slot = "primary" | "muted" | "accent" | "background" | "shadowColor" | "chart";
 
-/* 中性家族（无彩度）：图表色槽的色墙不出它们——图表系列不许落成灰（用户定 2026-12-12）。 */
 const NEUTRAL_FAMILIES = new Set(["slate", "gray", "zinc", "neutral", "stone"]);
 
-/* 主题色与强调色两槽不吃语义四色：状态色要能被读成状态，主题色若与
-   危险 / 信息 / 成功 / 警告同值，状态就失去专属感（用户定 2026-12-12）。
-   画布 / 次要背景 / 阴影色不受限——它们不与状态色竞争语义。 */
 const SEMANTIC_SLOTS = ["destructive", "info", "success", "warning"] as const;
 const SEMANTIC_BLOCKED_SLOTS = new Set<Slot>(["primary", "accent"]);
 
-/* 槽位收起时只有一行（当前色点 + 槽名 + 命中档位 + 右箭头）；点开才挂出弹窗，
-   弹窗里是整面 Tailwind 色墙：22 个色相家族分段、每段 11 档宽度适配网格，点格即应用并关窗。
-   选中态圈中该格下方的档位数字（不落在色块上，色值可能恰好等于画布色）。 */
 function ColorRow({
   label,
   value,
@@ -460,9 +436,6 @@ function ColorWall({
   const families = chromaticOnly
     ? TAILWIND_FAMILIES.filter((family) => !NEUTRAL_FAMILIES.has(family.key))
     : TAILWIND_FAMILIES;
-  /* 语义四色的当前实值（读运行期令牌，不写死档位）：只有需要排除的槽才读，
-     读不到就不排——色墙不能因为令牌缺失而少格。编辑器只在客户端挂载（SPA
-     回退、弹窗打开后才渲染），渲染期读计算值即可，无需订阅主题变化。 */
   const semantic =
     blockSemantic && typeof document !== "undefined"
       ? SEMANTIC_SLOTS.map((slot) =>
@@ -549,20 +522,14 @@ export function AppearanceView() {
   const value: CustomStyleSnapshot = tint.snapshot ?? FACTORY_SNAPSHOT;
   const radius = Math.round(Number.parseFloat(value.radius.base) || 0);
   const [editingColor, setEditingColor] = useState<Slot | null>(null);
-  /* 档位与全站主题是同一个状态（用户定 2026-12-10：配色区的日/夜与外观设置同步）——
-     点夜档即 setTheme("dark")，外观面板同步显示并持久化；面板切深浅编辑器档位
-     跟随。system 偏好在渲染期解析系统偏好（与 useTheme 的 applyTheme 同律）。 */
   const { theme, setTheme } = useTheme();
   const shelf: ThemeMode = resolveShelf(theme);
-  /* 夜档缺省答默认夜档（不做派生）——色墙预选与槽位行都读它，选色才真正落盘。 */
   const shelfColors =
     shelf === "dark" ? (value.colors.dark ?? DARK_SHELF) : value.colors.light;
-  /* 阴影色按档读：夜档取 darkColor（缺省回退日档色），与引擎 derive 同律。 */
   const shadowColor =
     shelf === "dark"
       ? value.shadow.darkColor || value.shadow.color || DEFAULT_SHADOW_INK
       : value.shadow.color || DEFAULT_SHADOW_INK;
-  /* 图表锚按档读（夜档缺省跟随日档），缺省答出厂锚。 */
   const chartColor =
     shelf === "dark"
       ? (value.chart?.dark ?? value.chart?.light ?? CHART_ANCHOR)
@@ -762,9 +729,7 @@ export function AppearanceView() {
           </div>
           </div>
 
-          {/* 预览区只在桌面出现：手机上编辑卡自上而下铺满，滑到底再看预览意义不大。
-              配色档位与全站主题同步——点夜档即切全站深色（html.dark），整个页面
-              就是预览，窄屏宽屏一致；面板切深浅编辑器档位同样跟随。 */}
+          {}
           <div className={cn("card bg-card text-card-fg", "hidden lg:block")}>
             <div className="flex items-center gap-3 bg-muted px-4 py-2.5">
               <div className="flex gap-1.5" aria-hidden="true">

@@ -119,7 +119,7 @@ export default function Demo() {
 
   return (
     <div className="relative flex min-h-[36rem] w-full flex-col overflow-hidden bg-background">
-      {/* 占位应用页：衬托弹窗与页面的层叠关系 */}
+      {}
       <div aria-hidden="true" className="flex flex-1 flex-col">
         <header className="flex h-14 items-center justify-between bg-muted px-4">
           <div className="h-5 w-32 rounded-sm bg-background" />
@@ -134,7 +134,7 @@ export default function Demo() {
         </div>
       </div>
 
-      {/* 遮罩与弹窗打开态为静态组合，与 appearance 系面板 demo 同律 */}
+      {}
       <div aria-hidden="true" className="absolute inset-0 bg-[rgba(0,0,0,0.6)]" />
       <div className="absolute inset-0 grid place-items-center p-4">
         <section

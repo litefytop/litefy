@@ -127,7 +127,6 @@ const TOKEN_PAIRS = [
   "warning",
 ] as const;
 
-// 密度档：改这一处即整页换档，全为数字乘道 class，不新开令牌
 const DENSITIES = {
   compact: {
     sectionGap: "gap-4",

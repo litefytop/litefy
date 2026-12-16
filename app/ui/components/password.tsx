@@ -92,7 +92,14 @@ export const Password = ({ className, style, visible: controlledVisible, default
         [error ? ids.alertId : description !== undefined ? ids.hintId : undefined, hintId, props["aria-describedby"]]
             .filter(Boolean)
             .join(" ") || undefined;
-    const filled = String(props.value ?? props.defaultValue ?? "").length > 0;
+    const [uncontrolledFilled, setUncontrolledFilled] = React.useState(
+        () => String(props.defaultValue ?? "").length > 0,
+    );
+    const filled = props.value !== undefined ? String(props.value).length > 0 : uncontrolledFilled;
+    const handleInput: React.InputEventHandler<HTMLInputElement> = (event) => {
+        setUncontrolledFilled(event.currentTarget.value.length > 0);
+        props.onInput?.(event);
+    };
     return (<PasswordField
       htmlFor={ids.id}
       labelId={ids.labelId}
@@ -109,7 +116,7 @@ export const Password = ({ className, style, visible: controlledVisible, default
       suffix={<PasswordToggle visible={visible} disabled={disabled} onClick={handleToggle} className={classNames?.toggle} style={styles?.toggle} classNames={{ icon: classNames?.toggleIcon }}/>}
       className={className} style={style}
     >
-      <PasswordRoot {...props} disabled={disabled} visible={visible} id={ids.id} placeholder={label !== undefined ? undefined : props.placeholder} autoComplete={props.autoComplete ?? "current-password"} aria-invalid={invalid || undefined} aria-describedby={describedBy} onKeyDown={handleKeyDown} onKeyUp={handleKeyUp} onFocus={(event) => {
+      <PasswordRoot {...props} onInput={handleInput} disabled={disabled} visible={visible} id={ids.id} placeholder={label !== undefined ? undefined : props.placeholder} autoComplete={props.autoComplete ?? "current-password"} aria-invalid={invalid || undefined} aria-describedby={describedBy} onKeyDown={handleKeyDown} onKeyUp={handleKeyUp} onFocus={(event) => {
         props.onFocus?.(event);
         if (event.currentTarget.matches(":focus-visible"))
             hintWiring.focus();

@@ -9,9 +9,6 @@ import { installSkill } from "../utils/skill";
 import { addSingle } from "./style";
 import { fetchComponentVersion } from "../utils/changelog";
 
-// Shape of the icon-adapter registry entry consumed here (structurally
-// compatible with the full RegistryEntry in add.ts, kept local to avoid an
-// import cycle between init and add).
 interface AdapterEntry {
   type: "component";
   url: string;
@@ -80,9 +77,6 @@ async function init(options: InitOptions): Promise<void> {
     return;
   }
 
-  // Flags short-circuit the matching prompt: the project-wide picks (icon
-  // library, scheme) happen at init only — interactively or via flags. Both
-  // flags are validated up front so a typo never half-creates a project.
   const registry = await loadRegistry();
 
   let flagIconLibrary = options.iconLibrary;
@@ -100,7 +94,7 @@ async function init(options: InitOptions): Promise<void> {
     return;
   }
 
-  let flagScheme: string | undefined; // "" = explicitly headless via --style none
+  let flagScheme: string | undefined;
   if (options.style !== undefined) {
     if (options.style === "none") {
       flagScheme = "";
@@ -131,8 +125,6 @@ async function init(options: InitOptions): Promise<void> {
     iconLibrary = flagIconLibrary ?? "lucide";
     scheme = flagScheme || undefined;
   } else {
-    // Stepwise prompts: icon library first, then parent dir, then the style
-    // scheme (headless allowed). A provided flag skips its own question.
     const questions: Record<string, unknown>[] = [];
     if (flagIconLibrary === undefined) {
       questions.push({
@@ -186,8 +178,6 @@ async function init(options: InitOptions): Promise<void> {
   const stylesPath = path.join(uiRoot, "styles");
   const templatesPath = path.join(uiRoot, "templates");
 
-  // Root version = component version (CHANGELOG top section, distribution/cli.md).
-  // A failed fetch leaves the field unset — the next `litefy update` backfills it.
   const componentVersion = await fetchComponentVersion(registry);
   if (!componentVersion) {
     logger.warn("Could not read the component version from the changelog — litefy.json starts without a version.");
@@ -247,15 +237,10 @@ async function init(options: InitOptions): Promise<void> {
   await fs.ensureFile(skinIndex);
   logger.info("Created components/index.ts, utils/index.ts & skins/index.ts barrel skeletons");
 
-  // The chosen library always installs here — lucide included: it is one of the
-  // three equal prebuilt sets, not a special case. There is no bucket: each of
-  // the 35 glyphs is its own file (ui/icons/icon-*.tsx), and later component
-  // adds pull just the glyphs their skeleton imports.
   const pmDependencies = new Set<string>(BASE_DEPENDENCIES);
   {
     const glyphKeys = Object.keys(registry)
       .filter((key) => key.startsWith(`icons/${iconLibrary}/`))
-      // CLI ships to consumer machines (Node 18 has no Array#toSorted).
       // oxlint-disable-next-line unicorn/no-array-sort
       .sort();
     if (!glyphKeys.length) {
@@ -273,9 +258,6 @@ async function init(options: InitOptions): Promise<void> {
     }
   }
 
-  // The AI-facing skill installs by default at init: AI tools auto-discover
-  // .agents/skills/ and its description stays in their context
-  // (distribution/cli.md).
   if (await installSkill(registry, cwd, config)) {
     await writeLitefyConfig(cwd, config);
   }
@@ -307,7 +289,6 @@ async function init(options: InitOptions): Promise<void> {
     logger.info(`  ${pm} add ${pmList.join(" ")}`);
   }
 
-  // A scheme picked here travels in litefy.json: every later add syncs its index.css.
   if (scheme) {
     logger.step(`Installing the ${scheme} stylesheet...`);
     try {

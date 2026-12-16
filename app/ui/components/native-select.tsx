@@ -33,8 +33,6 @@ export function NativeSelect({ options, value: controlledValue, defaultValue = "
     const hintAnchor = `--hint-${uid}`;
     const hintWiring = useTooltipWiring({ popoverId: hintId, anchorName: hintAnchor, delay: 0 });
     const describedBy = [hintId, props["aria-describedby"]].filter(Boolean).join(" ") || undefined;
-    /* 值不在 options 中时，UA 会自动选中并显示首个选项，其文字压住落回值线的浮层标签——
-       commit 阶段强制 selectedIndex=-1 空白显示（蓝图 components/native-select.md 第 9 条，用户定 2026-12-11） */
     const setSelectRef = (node: HTMLSelectElement | null) => {
         if (node && !filled && node.selectedIndex !== -1) {
             node.selectedIndex = -1;

@@ -3,7 +3,7 @@ import * as React from "react";
 import { ButtonRoot } from "./button";
 import { useFloatingPanel } from "../utils/use-floating-panel";
 import { type FloatingPlacement, useFloatingPosition } from "../utils/floating-position";
-type PopoverAlignX = "start" | "end" | "center";
+export type PopoverAlignX = "start" | "end" | "center";
 const alignXMap: Record<PopoverAlignX, Required<FloatingPlacement>> = {
     start: {
         side: "bottom",
@@ -35,7 +35,6 @@ export interface PopoverContentProps extends Omit<React.ComponentProps<"div">, "
     };
     placement?: FloatingPlacement;
     autofocus?: boolean;
-    /** 关闭时若焦点困在面板内（或已掉到 body）就还给打开前的元素；缺省与 `autofocus` 同值 */
     restoreFocus?: boolean;
     className?: string;
     style?: React.CSSProperties;

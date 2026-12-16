@@ -2,9 +2,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 
-/* 站点自用字形面：35 个字形文件，没有 index.tsx —— 任何"全量面"模块都不存在。 */
 const FACE_DIR = "app/ui/icons";
-/* 每库一份分发目录：35 个 icon-<kebab>.tsx 加一个仅供站点演示的 index.tsx（不分发）。 */
 const GLYPHS_ROOT = "packages/cli/adapters/glyphs";
 
 const map = JSON.parse(readFileSync("scripts/icon-map.json", "utf8")).glyphs;
@@ -16,7 +14,6 @@ function fail(message) {
   process.exit(1);
 }
 
-// Extract the key sequence of an object literal `export const <name>... = { ... }` (ends at the first line-start `}`)
 function extractMapKeys(source, file, name) {
   const match = source.match(new RegExp(`export const ${name}[^=]*= \\{([\\s\\S]*?)\\n\\}`, "u"));
   if (!match) fail(`${file}: export const ${name} not found`);
@@ -25,7 +22,6 @@ function extractMapKeys(source, file, name) {
   return keys;
 }
 
-/* 1. 字形文件清单：站点面与三库都必须正好是 map 里的 35 个文件，多一个少一个都红。 */
 function glyphFilesIn(dir) {
   return readdirSync(dir)
     .filter((name) => name.startsWith("icon-") && name.endsWith(".tsx"))
@@ -52,7 +48,6 @@ for (const dir of libDirs) {
   }
 }
 
-/* 2. 每份字形文件必须导出契约名（<Name>Icon），站点面与三库逐一对齐。 */
 const allGlyphFiles = [FACE_DIR, ...libDirs].flatMap((dir) =>
   glyphFilesIn(dir).map((name) => join(dir, name)),
 );
@@ -65,7 +60,6 @@ for (const path of allGlyphFiles) {
   }
 }
 
-/* 3. 三库的名字表（桶，仅站点演示用）键序必须与 map 一致。 */
 const buckets = libDirs
   .map((dir) => join(dir, "index.tsx"))
   .filter((path) => statSync(path, { throwIfNoEntry: false })?.isFile());
@@ -84,9 +78,6 @@ for (const path of buckets) {
   }
 }
 
-/* 4. 摇树门禁：字形与桶文件必须零顶层副作用。`X.displayName = "X"` 这类顶层赋值会让整份
-   模块不可摇（实测单字形 1.5KB → 16.7KB）。字形用带 @__PURE__ 标注的调用或薄包装规避，
-   生成面靠本规则兜住。 */
 const TOP_LEVEL_ASSIGN = /^[A-Za-z_$][\w$]*\.[\w$]+\s*=/u;
 const TOP_LEVEL_CALL = /^[A-Za-z_$][\w$]*\s*\(/u;
 for (const path of [...allGlyphFiles, ...buckets]) {
@@ -99,8 +90,6 @@ for (const path of [...allGlyphFiles, ...buckets]) {
   });
 }
 
-/* 5. 生成物漂移检查：每个库 35 个成品字形文件 + 演示桶都由 scripts/icon-map.json 生成，
-   手改或忘了重跑生成器都在这里红。 */
 try {
   const out = execFileSync(process.execPath, ["scripts/gen-icon-glyphs.mjs", "--check"], {
     encoding: "utf8",

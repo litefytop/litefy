@@ -160,7 +160,6 @@ export async function preloadDocsPage(pathname: string): Promise<void> {
   const langSuffix = lang === "zh" ? ".zh.mdx" : ".mdx";
   const path = `${slugs.length === 0 ? "index" : slugs.join("/")}${langSuffix}`;
   if (mdxFiles.has(path)) await clientLoader.preload(path);
-  // 目录 index 页：/<dir> 解析到 <dir>/index.mdx
   else if (slugs.length > 0) {
     const indexPath = `${[...slugs, "index"].join("/")}${langSuffix}`;
     if (mdxFiles.has(indexPath)) await clientLoader.preload(indexPath);
@@ -194,7 +193,6 @@ export default function DocsView() {
   const isIndexRoot = slugs.length === 0;
   const effectiveSlugs = isIndexRoot ? ["index"] : slugs;
 
-  // 模板章节：画廊页与详情页都不进正文 article，宽度全放开
   if (slugs[0] === "templates" && slugs.length === 1) {
     const labels = TEMPLATE_LABELS[locale];
     const pageTitle = `${labels.templates} - ${appName}`;
@@ -210,7 +208,6 @@ export default function DocsView() {
     );
   }
 
-  // 模板详情：/docs/templates/<slug> 渲染全宽模板框，不进正文 article
   if (slugs[0] === "templates" && slugs.length === 2 && TEMPLATE_SLUGS.includes(slugs[1])) {
     return (
       <DocsShell tree={rawTree} locale={locale}>
@@ -221,7 +218,6 @@ export default function DocsView() {
   }
 
   if (isOverview) {
-    // overview：无正文文案，页面主体只有示例墙
     const pageTitle = `${t.title} - ${appName}`;
     const url = `${siteUrl}/${locale}/docs/overview`;
     return (
@@ -237,7 +233,6 @@ export default function DocsView() {
 
   const basePath = effectiveSlugs.join("/");
   const langSuffix = locale === "zh" ? ".zh.mdx" : ".mdx";
-  // 目录 index 页：/<dir> 解析到 <dir>/index.mdx（getComponent 对缺失路径也返回渲染器，须以文件清单判存）
   const hasPlain = mdxFiles.has(`${basePath}${langSuffix}`);
   const hasIndex = !isIndexRoot && mdxFiles.has(`${basePath}/index${langSuffix}`);
   const resolvedBase = hasPlain ? basePath : hasIndex ? `${basePath}/index` : basePath;
@@ -254,7 +249,6 @@ export default function DocsView() {
     );
   }
 
-  // 兜底：mdx 未就绪或未知路径，同总览页只展示示例墙
   return (
     <DocsShell tree={rawTree} locale={locale}>
       <ExampleWall locale={locale === "zh" ? "zh" : "en"} />

@@ -417,7 +417,6 @@ export function SwipeActions({ primary, info, success, warning, destructive, dir
             const target = e.target;
             const interactive = target instanceof Element && target.closest("a, button, input, select, textarea, label, [role='button']");
             if (!interactive && phase === "idle") {
-                // 点按展开走滑动动画（教学点：先看见滑出再学会拖）；键盘仍走 openNow 直开
                 heading.current = D;
                 setOpenAndNotify(true);
                 setSay(`${n} actions revealed`);

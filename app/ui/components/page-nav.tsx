@@ -13,12 +13,9 @@ export interface PageNavItem {
 }
 
 export interface PageNavProps extends Omit<React.ComponentProps<"nav">, "className" | "children"> {
-  /* 形态：button 页尾按钮（缺省），text 页内文字链接 */
   variant?: PageNavVariant;
-  /* 按钮型：两侧相邻页，缺一侧不渲染该侧 */
   previous?: PageNavItem;
   next?: PageNavItem;
-  /* 文字型：顺序链接清单，空清单整块不渲染 */
   items?: PageNavItem[];
   onNavigate?: (href: string, event: React.MouseEvent<HTMLAnchorElement>) => void;
   previousIcon?: React.ReactNode;
@@ -31,7 +28,6 @@ export interface PageNavProps extends Omit<React.ComponentProps<"nav">, "classNa
     label?: string;
     previousIcon?: string;
     nextIcon?: string;
-    /* 文字型的链接锚点 */
     link?: string;
   };
   styles?: {

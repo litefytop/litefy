@@ -38,7 +38,6 @@ export const UI_ROOT = "app/ui/";
 
 const entries = registry as Record<string, RegistryEntry>;
 
-/* raw 源码是构建期打进包里的静态字符串，缓存后二次进入零闪烁 */
 const codeCache = new Map<string, string>();
 
 const rawFiles: Record<string, () => Promise<string>> = {};
@@ -75,7 +74,6 @@ function langOf(path: string): string {
   return path.endsWith(".tsx") ? "tsx" : "ts";
 }
 
-/* raw 源码按路径加载并缓存，二次进入零闪烁（blueprint: site/widgets/source.md） */
 function useRawCode(path: string): string {
   const [code, setCode] = useState("");
   const codeRef = useRef("");
@@ -217,7 +215,6 @@ interface CodeSourceProps {
   className?: string;
 }
 
-/* 单文件直接态：无列表、无返回钮，定高窗口单内滚，无切换抖动（blueprint: site/widgets/source.md） */
 export function CodeSource({ path, className }: CodeSourceProps) {
   const { cn } = useSiteSkin();
   const zh = (useParams<{ lang?: string }>().lang ?? siteDefaultLanguage) === "zh";

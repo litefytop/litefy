@@ -30,7 +30,7 @@ vi.hoisted(() => {
     })) as unknown as typeof window.matchMedia;
     const elementProto = Element.prototype as unknown as Record<string, unknown>;
     elementProto.animate ??= function () {
-        return { finished: Promise.resolve(), cancel() { /* noop */ } };
+        return { finished: Promise.resolve(), cancel() { } };
     };
     const dialogProto = HTMLDialogElement.prototype as unknown as Record<string, unknown>;
     dialogProto.showModal ??= function (this: HTMLDialogElement) {
@@ -40,9 +40,9 @@ vi.hoisted(() => {
         this.removeAttribute("open");
     };
     globalThis.ResizeObserver ??= class {
-        observe() { /* noop */ }
-        unobserve() { /* noop */ }
-        disconnect() { /* noop */ }
+        observe() { }
+        unobserve() { }
+        disconnect() { }
     } as unknown as typeof ResizeObserver;
 });
 

@@ -2,6 +2,16 @@
 
 只记文档站自身的变更：页面、路由、壳层、导航、站点样式与构建接线。组件与方案源码归组件日志 `changelog/ui.md`，CLI 归 `changelog/cli.md`，施工前的目标态归 `.agents/blueprints/`。最新在最上，按日期小节，只写已经做完的事，不写计划与待办。跨年后把旧年小节原样移入 `changelog/site/<year>.md`，只迁不删；不按文件个数轮替。
 
+## 2026-12-16
+
+- DataTable「自组装筛选条」demo 改单行制（用户定 2026-12-16）：原先逐枚举字段摆 `+ 字段` 钮、条件 chips 随手换行，字段一多工具栏就破行且观感零散；改为枚举候选收进单个 `Filters` 钮（面板内分字段勾选，钮上带已选字段计数），已落条件以紧凑 chips 呈现、放不下横向滚动，整条永不换行；窄屏整条仍落到 View 下方左对齐，条内保持单行。
+- 同条目补顺序约束（用户定 2026-12-16：筛选条件在前，列选择器和高级选项是一起落在右段）：条件区改挂 DataTable 新增的 `toolbarLead` 前置槽（透传节点槽，不发筛选逻辑——自组装不作为自带模式、不给统一规范，消费方按需自己组装或改用内置面板，demo 只示范可行性），列显隐钮与高级筛选 `FilterCombobox` 同归 `toolbarExtra` 右段；骨架随组件日志 0.16.0 同批改两段制。枚举列排序面板的升序 / 降序快捷钮改走 `sortButton` 槽（标准 44px 命中区），不再借列头 24px icon 钮串。
+- 文档站表格文档补虚拟滚动尺寸口径（用户定 2026-12-16）：Table / DataTable API 表新增 `bodyHeight`（表体滚动视口高度，虚拟可见行数按它除以行高取）；枚举排序面板的升序 / 降序快捷钮改为只切方向、保留拖拽自定义顺序。双语同步白名单移出 `component/data-table` 与 `component/table`（英文发版前补齐）。
+- 自组装筛选条 demo 整体删除（用户定 2026-12-16）：`app/demos/data-table/filter-bar.tsx` 与双语文档用法小节、冒烟测试引用一并移除，随批撤销骨架的 `toolbarLead` 槽——自组装筛选不作为自带能力、不给统一规范，消费方确需时用公开件自行拼装；保留 `sortButton` 槽（44px 命中区）、升序 / 降序保留拖拽顺序与 `bodyHeight` 三项修正。
+- CLI 技能补表格工具栏用法（用户定 2026-12-16）：`references/data.md` DataTable 节写明工具栏筛选控件一行制、溢出横向滚动不换行（多行会吃掉表格内容高度），并去掉手拼筛选条的广告位。
+- 枚举排序面板快捷钮语义改定（用户定 2026-12-16，替代同日早先「只切方向」口径）：升序 / 降序直接重排拖拽面板——序列列表按字典序排成正序 / 倒序并落为自定义序列，面板所见即所排。
+- 双语同步清零（2026-12-16）：补齐 `component/select`、`component/dropdown-select`、`component/data-table`、`component/table`、`utility/paper` 五篇英文版（面板底部提示行与 `list` / `footer` 槽、`matchTriggerWidth`、`bodyHeight`、`paper-mono` 黑白口径）；`component/listbox`、`component/check-list-box` 中英同步落焦默认高亮与 `group/check` 指示器口径；五篇回归 `content/docs/sync.json` 白名单。
+
 ## 2026-12-15
 
 - 站内图标面随组件 0.13.0 迁移（用户定 2026-12-15）：35 个字形从 `app/ui/components/` 迁到 `app/ui/icons/`，改为逐文件引入并删除旧桶 `icons.tsx`；全站组件的图标引入改为 `../icons/icon-*` 相对路径，三库（lucide / tabler / phosphor）对等，站点演示桶只住 `packages/cli/adapters/glyphs/<lib>/`。构建接线新增 `scripts/icon-map.json`（字形正本）与 `scripts/gen-icon-glyphs.mjs`（三库成品生成，prebuild 带 `--check` 门禁），`check-icon-adapters.mjs` 重写为清单 / 导出名 / 桶键序三重比对；`copy-registry.js` 把三库条目并入分发 registry。

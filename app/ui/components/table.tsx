@@ -36,7 +36,6 @@ export interface TableColumn<T> {
     filterable?: boolean;
     filterType?: TableFilterType;
     options?: string[];
-    /* 文字列筛选的远程候选（用户定 2026-12-10）：给了就走检索分页，不给就用 options / 数据去重值 */
     filterFetcher?: TableFilterFetcher;
     customSort?: boolean;
 }
@@ -93,6 +92,7 @@ export interface TableClassNames {
     panelTab?: string;
     panelBody?: string;
     sortGroup?: string;
+    sortButton?: string;
     sortOption?: string;
     sequenceList?: string;
     sequenceRow?: string;
@@ -114,6 +114,7 @@ export interface TableProps<T> extends Omit<React.ComponentProps<"div">, "classN
     zebra?: boolean;
     virtual?: boolean;
     rowHeight?: number;
+    bodyHeight?: number;
     className?: string;
     classNames?: TableClassNames;
     styles?: {
@@ -176,8 +177,6 @@ export function ValueRow({ text, checked, onToggle, rowClass, checkboxClassNames
     rowClass?: string;
     checkboxClassNames?: CheckboxClassNames;
 }) {
-    /* 整行是 Checkbox 的原生 label：值文案入 children，点文案即切换，无需先点指示器；
-       选中态由复选框指示器承担，不再叠尾部勾 */
     return (<Checkbox classNames={checkboxClassNames} className={rowClass} checked={checked === true} indicator={checked === "indeterminate" ? <MinusIcon /> : undefined} onCheckedChange={onToggle}>
       <span className="min-w-0 flex-1 truncate">{text}</span>
     </Checkbox>);
@@ -201,6 +200,7 @@ interface TableGridProps<T> {
     zebra: boolean;
     virtual: boolean;
     rowHeight: number;
+    bodyHeight?: number;
     headExtra?: React.ReactNode;
     selectable: boolean;
     selectedSet: Set<string>;
@@ -217,8 +217,9 @@ interface TableGridProps<T> {
     rootProps: Omit<React.ComponentProps<"div">, "className" | "ref">;
     renderHeadCell: (column: TableColumn<T>, index: number) => TableHeadCell;
 }
-export function TableGrid<T extends object>({ rows, columns, caption, empty, loading, zebra, virtual, rowHeight, headExtra, selectable, selectedSet, keyOf, rowLabel, onRowClick, onToggleRow, toolbar, collapsed, frameRef, classNames, className, styles, rootProps, renderHeadCell }: TableGridProps<T>) {
-    const virtualizer = useVirtualScroll({ itemCount: virtual ? rows.length : 0, itemHeight: rowHeight, visibleCount: 10, overscan: 8 });
+export function TableGrid<T extends object>({ rows, columns, caption, empty, loading, zebra, virtual, rowHeight, bodyHeight, headExtra, selectable, selectedSet, keyOf, rowLabel, onRowClick, onToggleRow, toolbar, collapsed, frameRef, classNames, className, styles, rootProps, renderHeadCell }: TableGridProps<T>) {
+    const visibleCount = bodyHeight !== undefined ? Math.max(1, Math.ceil(bodyHeight / rowHeight)) : 10;
+    const virtualizer = useVirtualScroll({ itemCount: virtual ? rows.length : 0, itemHeight: rowHeight, visibleCount, overscan: 8 });
     const startIndex = virtual ? (virtualizer.visibleItems.at(0)?.index ?? 0) : 0;
     const endIndex = virtual ? ((virtualizer.visibleItems.at(-1)?.index ?? -1) + 1) : rows.length;
     const visibleRows = rows.slice(startIndex, endIndex);
@@ -360,7 +361,7 @@ export function TableGrid<T extends object>({ rows, columns, caption, empty, loa
             </thead>
           </TableBase>
         </TableHead>
-        <TableBody className={classNames?.body} style={{ minWidth: totalWidth }} ref={bodyNodeRef} {...(virtual ? { onScroll: virtualizer.containerProps.onScroll } : {})}>
+        <TableBody className={classNames?.body} style={{ minWidth: totalWidth, ...(bodyHeight !== undefined ? { maxHeight: bodyHeight } : {}) }} ref={bodyNodeRef} {...(virtual ? { onScroll: virtualizer.containerProps.onScroll } : {})}>
           <TableBase className={classNames?.table} style={{ ...styles?.table, width: totalWidth }} aria-labelledby={hasCaption ? captionId : undefined}>
               {colGroup}
               <tbody>
@@ -394,7 +395,7 @@ export function TableGrid<T extends object>({ rows, columns, caption, empty, loa
       </div>
     </TableRoot>);
 }
-export function Table<T extends object>({ data, columns, caption, empty, headExtra, rowKey, loading, zebra = false, virtual = false, rowHeight = DEFAULT_ROW_HEIGHT, className, classNames, styles, ...props }: TableProps<T>) {
+export function Table<T extends object>({ data, columns, caption, empty, headExtra, rowKey, loading, zebra = false, virtual = false, rowHeight = DEFAULT_ROW_HEIGHT, bodyHeight, className, classNames, styles, ...props }: TableProps<T>) {
     const keyOf = (row: T, index: number) => rowKey ? rowKey(row) : String(index);
-    return (<TableGrid rootProps={props} rows={data} columns={columns} caption={caption} empty={empty} loading={loading} zebra={zebra} virtual={virtual} rowHeight={rowHeight} headExtra={headExtra} selectable={false} selectedSet={EMPTY_KEY_SET} keyOf={keyOf} rowLabel="Select this row" collapsed={false} classNames={classNames} className={className} styles={styles} renderHeadCell={(column) => ({ content: (<span data-head-label="" className={classNames?.headLabel}>{column.header ?? column.key}</span>) })}/>);
+    return (<TableGrid rootProps={props} rows={data} columns={columns} caption={caption} empty={empty} loading={loading} zebra={zebra} virtual={virtual} rowHeight={rowHeight} bodyHeight={bodyHeight} headExtra={headExtra} selectable={false} selectedSet={EMPTY_KEY_SET} keyOf={keyOf} rowLabel="Select this row" collapsed={false} classNames={classNames} className={className} styles={styles} renderHeadCell={(column) => ({ content: (<span data-head-label="" className={classNames?.headLabel}>{column.header ?? column.key}</span>) })}/>);
 }

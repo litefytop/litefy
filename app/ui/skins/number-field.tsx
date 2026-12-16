@@ -5,7 +5,7 @@ import {
   fieldAddonClasses,
   fieldChromeClasses,
   fieldClassesByState,
-  fieldFloatingLabelClasses,
+  fieldLabelClasses,
   fieldTrailingClasses,
 } from "./field";
 
@@ -25,6 +25,13 @@ const plainValueDisabledClasses = /* @__PURE__ */ cn(plainValueFaceClasses, "poi
 const plainTextClasses = "text-sm leading-5 font-field";
 const plainLeadingClasses = /* @__PURE__ */ cn(fieldAddonClasses, plainTextClasses);
 const plainTrailingClasses = /* @__PURE__ */ cn(fieldTrailingClasses, plainTextClasses);
+
+const hintKeyClasses = "kbd bg-muted text-muted-fg";
+const hintTooltipClasses = /* @__PURE__ */ cn(
+  "pointer-events-none m-0 border-0 bg-transparent p-0",
+  "items-center gap-x-2 text-xs text-foreground",
+  "hidden pointer-fine:min-sm:[&:popover-open]:flex",
+);
 
 const shellChromeClasses =
   "relative min-h-[calc(var(--height-field)+2px)] items-stretch motion-frame";
@@ -61,15 +68,13 @@ export function numberFieldSkinProps({
         isDisabled ? plainValueDisabledClasses : plainValueClasses,
       leading: plainLeadingClasses,
       trailing: plainTrailingClasses,
+      hint: hintTooltipClasses,
+      hintKey: hintKeyClasses,
     },
     fieldClassNames: floating
       ? {
           ...fieldChromeClasses,
-          label: /* @__PURE__ */ cn(
-            fieldChromeClasses.label,
-            fieldFloatingLabelClasses,
-            disabled && "text-disabled-fg",
-          ),
+          label: fieldLabelClasses(disabled),
         }
       : fieldChromeClasses,
   };

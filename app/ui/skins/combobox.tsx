@@ -2,10 +2,9 @@ import { Combobox as ComboboxHeadless, Picker as PickerHeadless } from "../compo
 import type { ComboboxProps, PickerProps } from "../components/combobox";
 import { cn, mergeSlots } from "../utils/cn";
 import { popoverPanelLayoutClasses } from "./popover";
-import { fieldClasses, fieldDisabledClasses, fieldFloatingLabelClasses } from "./field";
+import { fieldClasses, fieldDisabledClasses, fieldLabelClasses } from "./field";
 import { listBoxClasses, listBoxPanelRowClasses, listBoxViewportClasses } from "./listbox";
 
-/* 键帽配色与提示行本皮肤自答（提示串归消费方，用户定 2026-12-14） */
 const hintFooterClasses = /* @__PURE__ */ cn(
   "flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-1",
   "pointer-coarse:hidden max-sm:hidden",
@@ -29,7 +28,7 @@ const inputDisabledClasses = /* @__PURE__ */ cn(
   "pointer-events-none placeholder:text-inherit",
 );
 
-const labelClasses = /* @__PURE__ */ cn("block select-none text-sm control-label", fieldFloatingLabelClasses);
+const labelClasses = /* @__PURE__ */ fieldLabelClasses();
 
 const leadingClasses = "inline-flex w-control shrink-0 self-stretch items-center justify-center";
 
@@ -38,9 +37,6 @@ const trailingClasses =
 
 const viewportInPanel = /* @__PURE__ */ cn(listBoxViewportClasses, "max-h-64 border-0");
 
-/* 面板行（用户定 2026-12-12：车道收口）：直接取共享的面板行串（行底版 + 高亮单源），
-   不再自拼，也不再有误吃独立列表品牌字配方、键盘高亮只剩字色变化的问题；
-   指针由 ListBox 骨架接管同一 highlightIndex，这里不写 hover: 半边。 */
 const panelRowClasses = listBoxPanelRowClasses;
 
 const rootClasses = /* @__PURE__ */ cn(fieldClasses, rootLayoutClasses);
@@ -72,7 +68,6 @@ export function Combobox({ className, classNames, disabled, ...props }: Combobox
   );
 }
 
-/* Picker 皮肤（用户定 2026-12-15：并入 combobox，picker 没有独立文档页） */
 
 const pickerRootClasses = "group relative w-full min-w-0 max-w-[20rem] text-foreground";
 
@@ -105,7 +100,7 @@ export const pickerClasses = {
   root: pickerRootClasses,
   input: pickerInputClasses,
   trailing: pickerTrailingClasses,
-  label: /* @__PURE__ */ cn("block select-none text-sm control-label", fieldFloatingLabelClasses),
+  label: /* @__PURE__ */ fieldLabelClasses(),
   content: pickerContentClasses,
 };
 
@@ -120,6 +115,7 @@ export function Picker({ className, classNames, disabled, ...props }: PickerProp
           input: disabled ? pickerInputDisabledClasses : pickerInputClasses,
           trailing: pickerTrailingClasses,
           popover: pickerContentClasses,
+          label: fieldLabelClasses(disabled),
         },
         classNames,
       )}

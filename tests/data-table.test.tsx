@@ -5,7 +5,6 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import FilterDemo from "../app/demos/data-table/filter";
 
-/* jsdom 桩：Popover 的 popover API / 动效 / matchMedia / ResizeObserver / dialog。 */
 vi.hoisted(() => {
     (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
     window.matchMedia ??= ((query: string) => ({
@@ -26,7 +25,7 @@ vi.hoisted(() => {
         delete this.dataset.popoverOpen;
     };
     elementProto.animate ??= function () {
-        return { finished: Promise.resolve(), cancel() { /* noop */ } };
+        return { finished: Promise.resolve(), cancel() { } };
     };
     const dialogProto = HTMLDialogElement.prototype as unknown as Record<string, unknown>;
     dialogProto.showModal ??= function (this: HTMLDialogElement) {
@@ -36,9 +35,9 @@ vi.hoisted(() => {
         this.removeAttribute("open");
     };
     globalThis.ResizeObserver ??= class {
-        observe() { /* noop */ }
-        unobserve() { /* noop */ }
-        disconnect() { /* noop */ }
+        observe() { }
+        unobserve() { }
+        disconnect() { }
     } as unknown as typeof ResizeObserver;
 });
 
@@ -105,7 +104,7 @@ function pressEnter(input: HTMLElement): void {
 }
 
 describe("data-table", () => {
-    it("confirm panel filters rows only after Apply, and Reset clears the draft", () => {
+    it("confirm panel filters rows only after Apply, and Reset clears all rules at once", () => {
         const container = mount(<FilterDemo />);
         const statusTh = thByText(container, "Status");
         click(statusTh.querySelector("[aria-label='Filter Status']")!);
@@ -116,7 +115,18 @@ describe("data-table", () => {
         expect(rowTexts(container).some((row) => row.includes("Release notes"))).toBe(false);
         click(statusTh.querySelector("[aria-label='Filter Status']")!);
         click(buttonByText(statusTh, "Reset"));
-        click(buttonByText(statusTh, "Apply"));
+        expect(rowTexts(container)).toHaveLength(10);
+    });
+
+    it("number panel: Reset clears applied conditions at once", () => {
+        const container = mount(<FilterDemo />);
+        const pointsTh = thByText(container, "Points");
+        click(pointsTh.querySelector("[aria-label='Filter Points']")!);
+        typeInto(pointsTh.querySelector<HTMLInputElement>("input[type='number']")!, "5");
+        click(buttonByText(pointsTh, "Apply"));
+        expect(rowTexts(container)).toHaveLength(5);
+        click(pointsTh.querySelector("[aria-label='Filter Points']")!);
+        click(buttonByText(pointsTh, "Reset"));
         expect(rowTexts(container)).toHaveLength(10);
     });
 
@@ -172,7 +182,7 @@ describe("data-table", () => {
         click(statusTh.querySelector("[aria-label='Sort Status']")!);
         click(statusTh.querySelector("[aria-label='Sort descending']")!);
         expect(statusTh.dataset.sorted).toBe("true");
-        expect(rowTexts(container)[0]).toContain("Ship release");
+        expect(rowTexts(container)[0]).toContain("API integration");
         click(statusTh.querySelector("[aria-label='Sort Status']")!);
         click(statusTh.querySelector("[aria-label='Sort ascending']")!);
         expect(rowTexts(container)[0]).toContain("Design review");
@@ -215,7 +225,6 @@ describe("data-table", () => {
         expect(rowTexts(container)).toHaveLength(5);
         click(pointsTh.querySelector("[aria-label='Filter Points']")!);
         click(buttonByText(pointsTh, "Add condition"));
-        /* 「添加条件」按 gt → gte → lt → lte 顺序补未用的操作符：第二行是 ≥ */
         const gteInput = pointsTh.querySelector<HTMLInputElement>("input[type='number'][aria-label='≥ Points']");
         expect(gteInput).toBeTruthy();
         typeInto(gteInput!, "13");
@@ -226,7 +235,6 @@ describe("data-table", () => {
         expect(pointsTh.querySelector<HTMLInputElement>("input[type='number'][aria-label='≥ Points']")!.value).toBe("13");
         const selects = Array.from(pointsTh.querySelectorAll<HTMLSelectElement>("select"));
         expect(selects).toHaveLength(2);
-        /* 每操作符至多一行：被其他行占用的操作符选项禁用 */
         expect(selects[0].querySelector<HTMLOptionElement>("option[value='gte']")!.disabled).toBe(true);
         expect(selects[1].querySelector<HTMLOptionElement>("option[value='gt']")!.disabled).toBe(true);
         expect(selects[0].querySelector<HTMLOptionElement>("option[value='gt']")!.disabled).toBe(false);

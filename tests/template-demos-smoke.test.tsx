@@ -22,17 +22,17 @@ vi.hoisted(() => {
   })) as unknown as typeof window.matchMedia;
   const elementProto = Element.prototype as unknown as Record<string, unknown>;
   elementProto.animate ??= function () {
-    return { finished: Promise.resolve(), cancel() { /* noop */ } };
+    return { finished: Promise.resolve(), cancel() { } };
   };
   const htmlProto = HTMLElement.prototype as unknown as Record<string, unknown>;
-  htmlProto.showPopover ??= function () { /* noop */ };
-  htmlProto.hidePopover ??= function () { /* noop */ };
+  htmlProto.showPopover ??= function () { };
+  htmlProto.hidePopover ??= function () { };
   htmlProto.togglePopover ??= function () { return true; };
   function resizeObserverStub() {
     return {
-      observe() { /* noop */ },
-      unobserve() { /* noop */ },
-      disconnect() { /* noop */ },
+      observe() { },
+      unobserve() { },
+      disconnect() { },
     };
   }
   globalThis.ResizeObserver ??= resizeObserverStub as unknown as typeof ResizeObserver;

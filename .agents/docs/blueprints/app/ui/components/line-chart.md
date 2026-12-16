@@ -15,7 +15,7 @@
 
 - `data` 为 `[x 轴数组, ...各系列数组]` 元组；`series` 配置 `label`/`type`（`line|area`）/`stroke`/`width`/`fill`/`value`（数值格式化）/`show`；`height` 默认 240，`time` 默认 true
 - 无障碍：canvas 输出 `role="img"` 与 `aria-label`——`label` prop 优先，缺省取各系列 `label` 以 `, ` 连接，全空回退 `"LineChart"`；canvas 不可聚焦，逐点读取由 tooltip 与图例承担
-- 系列颜色：`config.stroke` 优先，否则由 `useChartPalette`（utils/use-chart-palette，`count = max(1, series.length)`、`defaultMode = count ≤ 2 ? "mono" : "fixed"`、`probeParentRef` 指向 wrap）按 index 取色——≤2 系列走 `mono` 同族阶梯（单系列即 `--chart` 原值，双系列为同族弱档 + 原值），≥3 系列走 `fixed` 分类色板；消费者经 `--chart-palette-mode` 仍可强制换档（判据与解析顺序见 use-chart-palette.md 第 3 / 4 条）；`show === false` 或 `hidden` 集合命中的系列不参与绘制与 tooltip
+- 系列颜色：`config.stroke` 优先，否则由 `useChartPalette`（utils/use-chart-palette，`count = max(1, series.length)`、`defaultMode = count ≤ 5 ? "mono" : "fixed"`、`probeParentRef` 指向 wrap）按 index 取色——≤5 系列走 `mono` 同族阶梯（用户定 2026-12-16：5 个颜色以内一律同色板，不按系列数切档；单系列即 `--chart` 原值），≥6 系列才走 `fixed` 分类色板；消费者经 `--chart-palette-mode` 仍可强制换档（判据与解析顺序见 use-chart-palette.md 第 3 / 4 条）；`show === false` 或 `hidden` 集合命中的系列不参与绘制与 tooltip
 - 性能约束：绘制管线 `draw` 指针帧缓存——DPR 适配（backing 尺寸 + `setTransform`）；x 域取 `viewRef` 缩放视窗，否则取数据首尾（非 time 模式外扩 0.5）；`dataWindow`/`computeYDomain`/`niceTicks`/`niceTimeTicks`/`scaleLinear`/`seriesPoints`/`decimate`/`minPositiveDelta`/`nearestIndex` 均来自 utils/chart-kit；数据、系列、可见性、主题、尺寸或视窗未变化时，指针帧复用缓存的基础画布，只重绘十字线与选区，不重复扫描 Y 域、分配全量点对象或执行 LTTB
 - y 轴：`computeYDomain` 求域后用 `niceTicks` 扩展并生成刻度，刻度数随 `height` 调整；绘图矩形与网格/标签绘制用 utils/chart-paint 的 `computePlotRect`/`drawYAxisGrid`/`drawXAxisLabels`/`drawAxes`（坐标轴颜色取 `--border`）
 - x 轴刻度：time 模式用 `niceTimeTicks`（文本 `m/d`），否则 `niceTicks` 数字标签；刻度数随绘图宽度钳制 2–8

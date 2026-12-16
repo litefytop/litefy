@@ -120,7 +120,7 @@ function MembersSection() {
         page={page}
         totalPages={totalPages}
         onPageChange={pagination.goTo}
-        summary={`Showing ${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, rows.length)} of ${rows.length}`}
+        summary={`${(page - 1) * PAGE_SIZE + 1} to ${Math.min(page * PAGE_SIZE, rows.length)} of ${rows.length}`}
       />
     </div>
   );

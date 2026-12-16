@@ -5,8 +5,6 @@ import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
 
 export type SliderVariant = "default" | "cell";
 
-/* 两套外观各自成面（用户定 2026-12-13 拆冲突域）：default（裸轨）与 cell（单元格轨）
-   各写各的槽位与根布局，不在槽里按 variant 三元选择——加第三套外观时只加一个面，不改既有面 */
 type SliderFaceArgs = { vertical: boolean; hideIndicator: boolean };
 
 const cellThumbLayoutClasses =
@@ -65,7 +63,6 @@ const fillClassesByState = (normal: string, disabledClasses: string) =>
 const thumbClassesByState = (normal: string, disabledClasses: string) =>
   ({ disabled }: SlotState) => (disabled ? disabledClasses : normal);
 
-/* 面 = 根布局 + 槽位 + 骨架行为参数（labelPlacement）。皮肤不再在槽里猜 variant */
 const sliderFaces: Record<
   SliderVariant,
   {

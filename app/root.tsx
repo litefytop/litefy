@@ -41,7 +41,6 @@ export function Layout(props?: { children?: React.ReactNode }) {
   );
 }
 
-// router 水合未初始化窗口期渲染骨架屏（四条 docs 路由 clientLoader.hydrate = true）
 export { HydrateFallback };
 
 const MARKDOWN_DOCS = new RegExp(`^(?:/[a-z-]+)?/(${LANGUAGES.join("|")})/docs/(.+)\\.md$`, "u");
@@ -74,8 +73,6 @@ function ScrollKeeper() {
   return null;
 }
 
-/* The custom slot is the only place the override layer lives: on a preset lane
-   the layer drops out and the scheme's own tokens answer again. */
 function CustomStyleSync() {
   const location = useLocation();
 

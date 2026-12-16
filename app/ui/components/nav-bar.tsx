@@ -4,8 +4,6 @@ import { ButtonRoot } from "./button";
 import { ChevronDownIcon } from "../icons/icon-chevron-down";
 import { PopoverContent, usePopoverTrigger } from "./popover";
 import type { FloatingPlacement } from "../utils/floating-position";
-/* Button-group semantics: cells connect edge to edge (no gap); dividers and
-   the frame are consumer answers. Height lives in the skin (44px cells). */
 const GAP = "0rem";
 const ROOT_STYLE: React.CSSProperties = {
     display: "flex",
@@ -31,8 +29,6 @@ export interface NavBarProps<T> extends Omit<React.ComponentProps<"nav">, "child
     renderItem: (item: T, index: number) => React.ReactNode;
     getKey?: (item: T, index: number) => React.Key;
     more?: React.ReactNode;
-    /** Row (horizontal, default) or stack (vertical). Only the row collapses
-        overflowing items into the more panel; the stack renders every item. */
     orientation?: "horizontal" | "vertical";
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
@@ -98,9 +94,6 @@ export function NavBar<T>({ items, renderItem, getKey, more = "more", orientatio
             return;
         row.forEach((node) => { node.style.display = ""; });
         trigger.style.display = "";
-        // Stretch the root inline for one read so the available width is the row's
-        // allotted space even when the root hugs its content (fit-content styles),
-        // then restore; hiding happens before paint (layout effect / ResizeObserver).
         const previousWidth = root.style.width;
         root.style.width = "100%";
         const computed = getComputedStyle(root);

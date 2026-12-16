@@ -35,7 +35,7 @@ export interface MenuSeparatorProps extends HTMLAttrs<React.ComponentProps<"li">
     className?: string;
 }
 export function MenuSeparator(props: MenuSeparatorProps) {
-    // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-to-interactive-role -- 静态分隔行不可聚焦，li[role="separator"] 是 menu 分隔符的规范 ARIA 写法
+    // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-to-interactive-role
     return <li role="separator" {...props}/>;
 }
 export interface MenuSubContentProps extends HTMLAttrs<React.ComponentProps<"div">> {

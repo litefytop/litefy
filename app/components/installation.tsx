@@ -23,8 +23,6 @@ export function Installation({ name }: InstallationProps) {
   const { pathname } = useLocation();
   const zh = stripSchemePrefix(pathname).startsWith("/zh");
 
-  // Scheme and icon library are picked at `litefy init` and live in the user's
-  // litefy.json — the install command carries no flags (distribution/cli.md).
   const addCommand = `litefy@latest add ${name}`;
 
   const items: TabsOptionConfig[] = [
@@ -35,7 +33,6 @@ export function Installation({ name }: InstallationProps) {
     },
     {
       value: "preview",
-      // Manual installation no longer exists: this tab is source preview only.
       label: LABELS[zh ? "zh" : "en"].preview,
       content: <Source name={name} className="min-h-0 flex-1 h-auto max-h-none" />,
     },

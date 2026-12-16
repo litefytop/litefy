@@ -8,8 +8,6 @@ import {
   type CustomStyleSnapshot,
 } from "litefy-theme-tint";
 
-/* The head script must land exactly what `layerCss()` lands — same variables,
-   same strings — or the first frame would disagree with the rendered app. */
 
 const CUSTOMISED: CustomStyleSnapshot = {
   version: 2,
@@ -26,7 +24,6 @@ const CUSTOMISED: CustomStyleSnapshot = {
   fonts: { sans: "Inter, system-ui, sans-serif", mono: "ui-monospace, Menlo, monospace" },
 };
 
-/* v1 老快照：单套基色。boot 与 readSnapshot 都要读取时迁移：原值落日档，夜档答默认夜档。 */
 const LEGACY_V1 = {
   version: 1 as const,
   colors: {
@@ -46,7 +43,6 @@ const MIGRATED_V2: CustomStyleSnapshot = {
   colors: { light: LEGACY_V1.colors },
 };
 
-/* 夜档选过色的快照：两档各自落值，boot 与 layerCss 都要原样读。 */
 const CUSTOMISED_DARK: CustomStyleSnapshot = {
   ...CUSTOMISED,
   colors: {
@@ -60,7 +56,6 @@ const CUSTOMISED_DARK: CustomStyleSnapshot = {
   },
 };
 
-/* 无圆角档：胶囊一律归零，lg / xl 不因 md = 0 而残留正偏移。 */
 const SHARP: CustomStyleSnapshot = { ...CUSTOMISED, radius: { base: "0px" } };
 
 const SNAPSHOTS = [FACTORY_SNAPSHOT, CUSTOMISED, CUSTOMISED_DARK, SHARP];
@@ -105,7 +100,6 @@ describe("custom-style boot script", () => {
     expect(root).toContain(":root {");
     expect(dark).toContain(".dark {");
     const primary = (block: string) => /--primary: ([^;]+);/u.exec(block)?.[1];
-    /* 默认夜档不做派生：品牌色是固定 slate-200。 */
     expect(primary(dark ?? "")).toBe("oklch(92.9% 0.013 255.508)");
     expect(primary(dark ?? "")).not.toBe(primary(root ?? ""));
   });
@@ -120,7 +114,6 @@ describe("custom-style boot script", () => {
     const ink = (block: string) => /--shadow-ink: ([^;]+);/u.exec(block)?.[1];
     expect(ink(root ?? "")).toBe("oklch(55% 0.18 260)");
     expect(ink(dark ?? "")).toBe("oklch(20% 0.05 255)");
-    /* engine 与 boot 同源，逐字节一致。 */
     expect(text).toBe(layerCss(DUAL));
   });
 
@@ -147,7 +140,6 @@ describe("custom-style boot script", () => {
     const text = runBoot(CUSTOMISED, "/zh") ?? "";
     const [root, dark] = text.split("\n\n");
     const chart = (block: string) => /--chart: ([^;]+);/u.exec(block)?.[1];
-    /* 两档同答出厂锚（蓝 600），老快照不因缺槽掉色。 */
     expect(chart(root ?? "")).toBe("oklch(54.6% 0.245 262.881)");
     expect(chart(dark ?? "")).toBe("oklch(54.6% 0.245 262.881)");
   });
@@ -155,7 +147,6 @@ describe("custom-style boot script", () => {
   it("keeps ink shadows ink and boosts them at night (方案2: no inversion)", () => {
     const text = runBoot(CUSTOMISED, "/zh") ?? "";
     const [root, dark] = text.split("\n\n");
-    /* layered base 日档 8/6 → 夜档 ×5 = 40/30；夜档不再有日档的淡浓度。 */
     expect(root).toContain(
       "--elevation-base: 0 1px 1px color-mix(in oklab, var(--shadow-ink) 8%, transparent)",
     );
@@ -172,15 +163,12 @@ describe("custom-style boot script", () => {
       shadow: { series: "inner", color: "oklch(55% 0.18 260)" },
     };
     const dark = (runBoot(INNER, "/zh") ?? "").split("\n\n")[1] ?? "";
-    /* inner elevated 日档 18% → ×5 = 90，钉在 75。 */
     expect(dark).toContain(
       "--elevation-elevated: inset 0 6px 16px 0 color-mix(in oklab, var(--shadow-ink) 75%, transparent)",
     );
   });
 
   it("drives every series from the shadow colour, boosted at night", () => {
-    /* 六套系列（含 halo / glow）共用阴影色：日档原浓度、夜档同律 ×5 钳 75%，
-       不再有任何系列读 --primary。 */
     for (const series of ["soft", "halo", "glow", "inner", "layered", "elevation"] as const) {
       const SNAP: CustomStyleSnapshot = {
         ...CUSTOMISED,
@@ -193,7 +181,6 @@ describe("custom-style boot script", () => {
       expect(base(root)).not.toContain("var(--primary)");
       expect(base(dark)).toContain("var(--shadow-ink)");
       expect(base(dark)).not.toContain("var(--primary)");
-      /* 日档 5%~36% 的每层浓度，夜档一律 ×5 钳 75%。 */
       const dayAlphas = [...base(root).matchAll(/var\(--shadow-ink\) (\d+)%/gu)].map((m) =>
         Number(m[1]),
       );

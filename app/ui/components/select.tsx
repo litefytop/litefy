@@ -4,7 +4,6 @@ import { ChevronDownIcon } from "../icons/icon-chevron-down";
 import { useFloatingPanel } from "../utils/use-floating-panel";
 import { useFloatingPosition } from "../utils/floating-position";
 import { FieldShell, useFieldIds, type FieldClassNames } from "./field";
-import { TooltipContent, useTooltipWiring } from "./tooltip";
 export type SelectOption = {
     label: string;
     value: string;
@@ -16,6 +15,7 @@ export type SelectOptionGroup = {
 };
 export interface SelectClassNames {
     panel?: string;
+    list?: string;
     label?: string;
     option?: string;
     value?: string;
@@ -23,6 +23,7 @@ export interface SelectClassNames {
     empty?: string;
     field?: string;
     suffix?: string;
+    footer?: string;
     hint?: string;
     hintKey?: string;
 }export interface SelectProps extends Omit<React.ComponentProps<"button">, "onChange" | "value" | "defaultValue" | "children" | "type" | "className" | "style"> {
@@ -33,6 +34,7 @@ export interface SelectClassNames {
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
     align?: "start" | "center" | "end";
+    matchTriggerWidth?: boolean;
     label?: React.ReactNode;
     description?: React.ReactNode;
     invalid?: boolean;
@@ -47,14 +49,11 @@ export interface SelectClassNames {
         panel?: React.CSSProperties;
     };
 }
-export function Select({ options, value: controlledValue, defaultValue = "", onValueChange, label, description, invalid, error, fieldClassNames, disabled, name, className, style, "aria-haspopup": ariaHasPopup, classNames, chevronNode, styles, open: controlledOpen, onOpenChange, align = "center", ref, ...props }: SelectProps) {
+export function Select({ options, value: controlledValue, defaultValue = "", onValueChange, label, description, invalid, error, fieldClassNames, disabled, name, className, style, "aria-haspopup": ariaHasPopup, classNames, chevronNode, styles, open: controlledOpen, onOpenChange, align = "center", matchTriggerWidth = true, ref, ...props }: SelectProps) {
     const isControlled = controlledValue !== undefined;
     const isOpenControlled = controlledOpen !== undefined;
     const uid = React.useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "");
     const anchorName = `--select-${uid}`;
-    const hintId = `hint-${uid}`;
-    const hintAnchor = `--hint-${uid}`;
-    const hintWiring = useTooltipWiring({ popoverId: hintId, anchorName: hintAnchor, delay: 0 });
     const triggerRef = React.useRef<HTMLButtonElement>(null);
     const panelRef = React.useRef<HTMLDivElement>(null);
     const hiddenRef = React.useRef<HTMLInputElement>(null);
@@ -203,34 +202,13 @@ export function Select({ options, value: controlledValue, defaultValue = "", onV
         className={classNames?.field}
         suffix={chevronNode ?? <ChevronDownIcon aria-hidden className={classNames?.chevron} data-open={open || undefined}/>}
       >
-      <button {...props} ref={setTriggerRef} type="button" role="combobox" disabled={disabled} id={ids.id} aria-describedby={describedBy} aria-invalid={invalid || undefined} aria-label={typeof label === "string" ? label : props["aria-label"]} aria-haspopup={ariaHasPopup ?? "listbox"} aria-expanded={open} aria-controls={`${anchorName}-panel`} aria-activedescendant={open && highlightIndex !== null ? `${anchorName}-${highlightIndex}` : undefined} data-open={open || undefined} data-anchor-name={anchorName} onClick={() => !disabled && setOpenState(!open)} onKeyDown={handleTriggerKeyDown} onFocus={(event) => {
-          props.onFocus?.(event);
-          hintWiring.focus();
-        }} onBlur={(event) => {
-          props.onBlur?.(event);
-          hintWiring.blur();
-        }} className={className} style={style}>
+      <button {...props} ref={setTriggerRef} type="button" role="combobox" disabled={disabled} id={ids.id} aria-describedby={describedBy} aria-invalid={invalid || undefined} aria-label={typeof label === "string" ? label : props["aria-label"]} aria-haspopup={ariaHasPopup ?? "listbox"} aria-expanded={open} aria-controls={`${anchorName}-panel`} aria-activedescendant={open && highlightIndex !== null ? `${anchorName}-${highlightIndex}` : undefined} data-open={open || undefined} data-anchor-name={anchorName} onClick={() => !disabled && setOpenState(!open)} onKeyDown={handleTriggerKeyDown} className={className} style={style}>
         <span className={classNames?.value} data-empty={!selectedLabel || undefined}>{selectedLabel ?? ""}</span>
       </button>
-      <span aria-hidden data-anchor-name={hintAnchor} className="pointer-events-none absolute right-0 top-0 size-0"/>
       </FieldShell>
-      <TooltipContent id={hintId} anchorName={hintAnchor} delay={0} aria-hidden data-float-side="top" data-float-align="end" data-float-gap={8} className={classNames?.hint}>
-        <span data-hint="">
-          <kbd data-hint-key="" className={classNames?.hintKey}>↑</kbd>
-          <kbd data-hint-key="" className={classNames?.hintKey}>↓</kbd>
-          <span>Move</span>
-        </span>
-        <span data-hint="">
-          <kbd data-hint-key="" className={classNames?.hintKey}>↵</kbd>
-          <span>Select</span>
-        </span>
-        <span data-hint="">
-          <kbd data-hint-key="" className={classNames?.hintKey}>esc</kbd>
-          <span>Close</span>
-        </span>
-      </TooltipContent>
-      <div ref={panelRef} id={`${anchorName}-panel`} popover="manual" tabIndex={-1} role="listbox" aria-label={typeof label === "string" ? label : undefined} data-float-anchor={anchorName} data-float-side="bottom" data-float-align={align} data-float-gap={4} data-float-match-width="true" className={classNames?.panel} style={styles?.panel}>
-        {flat.length === 0 ? (<div className={classNames?.empty}>
+      <div ref={panelRef} popover="manual" tabIndex={-1} data-float-anchor={anchorName} data-float-side="bottom" data-float-align={align} data-float-gap={4} data-float-match-width={matchTriggerWidth ? "true" : undefined} className={classNames?.panel} style={styles?.panel}>
+        <div id={`${anchorName}-panel`} role="listbox" aria-label={typeof label === "string" ? label : undefined} className={classNames?.list}>
+          {flat.length === 0 ? (<div className={classNames?.empty}>
             No options available
           </div>) : (<>
             {options.map((item) => "options" in item ? (<div key={item.group} role="presentation">
@@ -240,6 +218,22 @@ export function Select({ options, value: controlledValue, defaultValue = "", onV
                   {item.options.map((option) => renderOption(option, flat.findIndex((o) => o.value === option.value)))}
                 </div>) : (renderOption(item, flat.findIndex((o) => o.value === item.value))))}
           </>)}
+        </div>
+        <div data-hint-footer="" aria-hidden className={classNames?.footer}>
+          <span data-hint="" className={classNames?.hint}>
+            <kbd data-hint-key="" className={classNames?.hintKey}>↑</kbd>
+            <kbd data-hint-key="" className={classNames?.hintKey}>↓</kbd>
+            <span>Move</span>
+          </span>
+          <span data-hint="" className={classNames?.hint}>
+            <kbd data-hint-key="" className={classNames?.hintKey}>↵</kbd>
+            <span>Select</span>
+          </span>
+          <span data-hint="" className={classNames?.hint}>
+            <kbd data-hint-key="" className={classNames?.hintKey}>esc</kbd>
+            <span>Close</span>
+          </span>
+        </div>
       </div>
     </>);
 }

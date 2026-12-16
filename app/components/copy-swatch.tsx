@@ -4,8 +4,6 @@ import { Check } from "@/components/icons";
 import { useSiteSkin } from "./site-skin";
 import { copyText } from "@/lib/clipboard";
 
-/* Reads a semantic token's raw value off the root element at call time — never
-   converted to HEX, so a copy always matches the token definition verbatim. */
 function readTokenRaw(token: string) {
   if (typeof window === "undefined") return "";
   return getComputedStyle(document.documentElement).getPropertyValue(token).trim();

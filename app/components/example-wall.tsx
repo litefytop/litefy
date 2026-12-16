@@ -18,7 +18,6 @@ type MetaEntry = { name?: string; displayName?: { en: string; zh: string } };
 type DemoLoaders = ReturnType<typeof useSiteSkin>["demoModules"];
 type DemoLoader = DemoLoaders[string];
 
-/** 生成数据的「新件」集合，键 `section/slug`（派生规则见 content/component-nav.md） */
 const newSlugSet = newSlugs as Record<string, Record<string, true | undefined> | undefined>;
 
 const docByLooseName = new Map<string, { section: string; slug: string }>();
@@ -108,7 +107,6 @@ function sectionTitle(section: string, locale: "en" | "zh") {
   return sectionMeta[section]?.displayName?.[locale] ?? titleize(section);
 }
 
-/** 分组展示：段序读 docs 根 `_meta.ts` 键序（与侧栏一致），段内保持 demo 目录名字母序。 */
 function buildWallGroups(demoModules: DemoLoaders): WallGroup[] {
   const bySection = new Map<string, WallItem[]>();
   for (const item of buildWallItems(demoModules)) {
@@ -258,7 +256,6 @@ const wallContent = {
   },
 } as const;
 
-/** 预览缩放档位（经验规则）：连续缩放比向下取档，同档同倍数，一卡只缩一次。 */
 const SCALE_LADDER = [1, 0.75, 0.5, 0.35, 0.25];
 
 export function ExampleWall({ locale }: { locale: "en" | "zh" }) {

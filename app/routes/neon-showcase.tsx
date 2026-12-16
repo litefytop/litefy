@@ -680,9 +680,6 @@ const DEMO_BRAND =
   "control-text text-primary-fg shadow-frame motion-frame " +
   "hover:bg-primary-hover hover:shadow-frame-hover focus-visible:focus-ring";
 
-/* Inset press light cannot interpolate against the outer glow, so the press
-   piece keeps the 500ms colour flow but answers box-shadow 0ms: lit on press,
-   out on release, with no half-duration discrete flip in between. */
 const DEMO_PRESS =
   "inline-flex h-11 cursor-pointer items-center justify-center rounded-pill border-control border-border bg-primary px-6 " +
   "control-text text-primary-fg shadow-frame " +

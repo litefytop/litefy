@@ -28,10 +28,6 @@ const LABELS = {
 
 const AUTOPLAY_MS = 6000;
 
-/* The default lane has no showcase of its own, so discovery lands here as a
-   gallery of the preset lanes' own home shots — not a list (the set is meant to
-   grow) and not a prompt (user-set 2026-12-06). It advances on its own, and any
-   pointer or focus holds it. */
 export function StyleSwitchCard({ lang = "en" }: { lang?: "zh" | "en" }) {
   const { Button, Image, buttonVariants, cn } = useSiteSkin();
   const motion = useMotionPreference();

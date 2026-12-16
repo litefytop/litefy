@@ -7,10 +7,6 @@ import { pageTrees } from "@/generated/page-trees";
 import { toSchemeHref } from "@/lib/style-templates";
 import { useSiteSkin } from "./site-skin";
 
-/* 文档「相关组件」模块：每页底部以文字导航列出与本条目有依赖关系的其他组件——
-   两个方向的组件合并去重，数据源是 registry 生成的正反依赖表；只链有文档页的条目，
-   按当前语言取显示名。链接清单交给 PageNav 的 text 变体渲染（常驻下划线、行尾箭头），
-   全站导航统一收口 PageNav，不在模块里手写链接观感。 */
 
 const LABELS = {
   en: { related: "Related components" },
@@ -45,7 +41,6 @@ function pagesOf(locale: "en" | "zh") {
   return map;
 }
 
-/** 模块与目录共用的判定：合并去重后只留当前语言有文档页的组件名。 */
 export function relatedComponentNames(slug: string | undefined, locale: string): string[] {
   const lang: "en" | "zh" = locale === "zh" ? "zh" : "en";
   const relations = slug ? componentRelations[slug] : undefined;

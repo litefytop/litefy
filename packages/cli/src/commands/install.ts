@@ -12,10 +12,6 @@ interface InstallOptions {
 
 async function install(options: InstallOptions): Promise<void> {
   const registry = await loadRegistry();
-  // Icon adapters are never blanket-installed: `icons/<lib>` entries exist only
-  // for the project-wide pick stored in litefy.json at init (ui/components.md
-  // contract). Asset entries (the AI skill, the changelog) are not addable —
-  // the skill installs right below through its own lane.
   const names = Object.keys(registry).filter(
     (name) => !name.startsWith("icons/") && !name.startsWith("ai/"),
   );

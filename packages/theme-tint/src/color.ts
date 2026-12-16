@@ -1,8 +1,3 @@
-/* OKLCH parsing, luminance and contrast — self-contained on purpose: the engine
-   ships as its own package and must not import site code. The site's
-   `app/lib/color.ts` keeps its broader CSS-colour parser for labels and copy
-   helpers; both answer the same oklab → sRGB matrix. */
-
 export interface Oklch {
   l: number;
   c: number;
@@ -62,7 +57,6 @@ export function oklchToRgb(color: Oklch): [number, number, number] {
   return [clamp01(linearToSrgb(clamp01(r))), clamp01(linearToSrgb(clamp01(g))), clamp01(linearToSrgb(clamp01(b)))];
 }
 
-/* WCAG relative luminance, straight off the linear-light channels. */
 export function luminance(color: Oklch): number {
   const hue = (color.h * Math.PI) / 180;
   const [r, g, b] = oklabToLinearRgb(color.l, color.c * Math.cos(hue), color.c * Math.sin(hue));
@@ -77,7 +71,6 @@ export function contrastRatio(a: Oklch, b: Oklch): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-/* sRGB 0–1 channels → OKLCH, for colour pickers normalising a hex input. */
 export function srgbToOklch(r: number, g: number, b: number): Oklch {
   const [lr, lg, lb] = [srgbToLinear(clamp01(r)), srgbToLinear(clamp01(g)), srgbToLinear(clamp01(b))];
   const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);

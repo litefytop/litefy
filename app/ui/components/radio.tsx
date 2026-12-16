@@ -130,7 +130,6 @@ export function useRadioGroupSelection({
   const value$ = isControlled ? value : _value;
   const rootRef = React.useRef<HTMLDivElement>(null);
   const initialRef = React.useRef(defaultValue);
-  /* 原生 reset 只改 DOM、不派发 change；非受控组监听所在表单的 reset 事件把状态拉回初始值。 */
   React.useEffect(() => {
     if (isControlled) return;
     const form = rootRef.current?.querySelector("input")?.form ?? null;

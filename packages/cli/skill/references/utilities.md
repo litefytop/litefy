@@ -35,7 +35,7 @@ Pure class names — no install, no component, no interaction. They ride on the 
 
 - Real print sheets on native elements: `paper-a3` / `a4` / `a5` / `b4` / `b5` / `jis-b4` / `jis-b5` / `letter` / `legal` / `tabloid`, each with a `-landscape` form; `paper` alone gives the sheet look and padding without a size.
 - Always white with black ink, on screen and in print. A sheet is a closed physical box: to change size, change the class — never narrow it with `w-full`; content growth uses `min-height`; one element per page with `break-after: page` on all but the last.
-- Stack `paper-mono` on any paper class (`paper-a4 paper-mono`) to grayscale everything inside the sheet — token colors, gradient fills and JS-painted chart palettes collapse to luminance, on screen and in print alike, so the preview matches a B&W printer's output. Opt-in: plain paper keeps colored content for color printers.
+- Stack `paper-mono` on any paper class (`paper-a4 paper-mono`) to flatten everything inside the sheet to white paper with black ink — token colors, gradient fills, textures and shadows drop out and every surface reads pure black on pure white, never gray; bitmaps and JS-painted canvas/SVG palettes grayscale instead, on screen and in print alike. Opt-in: plain paper keeps colored content for color printers.
 - Print CSS declares only `@page { margin: 0 }`; never `@page size` (Chromium locks the dialog's paper and orientation through it).
 - Typography inside comes from `typography` / `typo-*`.
 

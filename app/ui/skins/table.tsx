@@ -53,7 +53,6 @@ const captionClasses =
 
 export const tableRootClasses = rootClasses;
 
-/* 共享观感正本：仅 Table 展示槽；数据操作槽（sortIcon/dragHandle/filterButton/…）在重建的数据表格皮肤里叠加 */
 export const tableClasses: TableClassNames = {
   table: baseClasses,
   col: "",
@@ -72,7 +71,6 @@ export const tableClasses: TableClassNames = {
 };
 
 function tableSkinClassNames(classNames?: TableClassNames): TableClassNames {
-  /* mergeSlots 把每个槽折成字符串，checkbox 是控制槽不属字符串面——单独重挂 */
   const { checkbox: _checkbox, ...slots } = mergeSlots(tableClasses, classNames);
   return {
     ...slots,

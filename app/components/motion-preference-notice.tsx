@@ -43,7 +43,6 @@ function rememberDismissed() {
   try {
     sessionStorage.setItem(DISMISS_KEY, "1");
   } catch {
-    // The banner still hides for this page view when storage is unavailable.
   }
 }
 
@@ -66,7 +65,6 @@ function NoticeBar({
   const reportVisibility = useCallback((node: HTMLDivElement | null) => {
     onVisibilityChange?.(node !== null);
   }, [onVisibilityChange]);
-  // 模态期间整条隐藏但保留盒子，正文不跳。
   const [modalOpen, setModalOpen] = useState(false);
 
   useEffect(() => {

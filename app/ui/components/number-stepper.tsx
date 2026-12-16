@@ -4,6 +4,7 @@ import { MinusIcon } from "../icons/icon-minus";
 import { PlusIcon } from "../icons/icon-plus";
 import { groupThousands, normalizeNumberValue } from "../utils/number-value";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
+import { TooltipContent, useTooltipWiring } from "./tooltip";
 
 export type StepperButtonProps = Omit<
   React.ComponentProps<"button">,
@@ -60,6 +61,8 @@ export type NumberStepperProps = Omit<
     root?: SlotClassName;
     stepper?: SlotClassName;
     stepperIcon?: string;
+    hint?: string;
+    hintKey?: string;
   };
   styles?: {
     root?: React.CSSProperties;
@@ -100,6 +103,12 @@ export function NumberStepper(props: NumberStepperProps) {
   const nodeRef = React.useRef<HTMLInputElement | null>(null);
   const value = isControlled ? String(controlledValue ?? "") : uncontrolledValue;
   const valueRef = React.useRef(value);
+  const uid = React.useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "");
+  const hintId = `kbd-hint-${uid}`;
+  const hintAnchor = `--kbd-hint-${uid}`;
+  const hintWiring = useTooltipWiring({ popoverId: hintId, anchorName: hintAnchor, delay: 0 });
+  const hintDescribedBy =
+    [hintId, rest["aria-describedby"]].filter(Boolean).join(" ") || undefined;
   React.useEffect(() => {
     valueRef.current = value;
   }, [value]);
@@ -130,9 +139,9 @@ export function NumberStepper(props: NumberStepperProps) {
     }
     emitChange(raw);
   };
-  /* 失焦归一读内部真值（text 路无非法中间态） */
   const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
     setFocused(false);
+    hintWiring.blur();
     const normalized = normalizeNumberValue(valueRef.current, { positiveInteger, min, max });
     if (normalized !== valueRef.current) {
       emitChange(normalized);
@@ -227,12 +236,14 @@ export function NumberStepper(props: NumberStepperProps) {
           nodeRef.current = e.currentTarget;
           setFocused(true);
           rest.onFocus?.(e);
+          if (e.currentTarget.matches(":focus-visible")) hintWiring.focus();
         }}
         onBlur={handleBlur}
         onKeyDown={handleKeyDown}
         aria-valuemin={safeMin}
         aria-valuemax={safeMax}
         aria-valuenow={valuenow}
+        aria-describedby={hintDescribedBy}
         className={resolveSlotClassName(classNames?.root, state)}
         style={styles?.root}
       />
@@ -245,6 +256,25 @@ export function NumberStepper(props: NumberStepperProps) {
         classNames={{ icon: classNames?.stepperIcon }}
         style={styles?.stepper}
       />
+      <span
+        aria-hidden
+        data-anchor-name={hintAnchor}
+        className="pointer-events-none absolute left-1/2 top-0 size-0"
+      />
+      <TooltipContent
+        id={hintId}
+        anchorName={hintAnchor}
+        delay={0}
+        aria-hidden
+        data-float-side="top"
+        data-float-align="center"
+        data-float-gap={8}
+        className={classNames?.hint}
+      >
+        <kbd className={classNames?.hintKey}>↑</kbd>
+        <kbd className={classNames?.hintKey}>↓</kbd>
+        <span>Step</span>
+      </TooltipContent>
     </div>
   );
 }

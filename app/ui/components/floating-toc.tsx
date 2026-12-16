@@ -80,7 +80,6 @@ export interface FloatingTocContentProps extends Omit<React.ComponentProps<"div"
 }
 export function FloatingTocContent({ placement, className, ...props }: FloatingTocContentProps) {
     const { placement: side, open, onOpenChange, contentProps, anchorName, panelId, mode } = useFloatingTocContext();
-    // 负 gap 让面板外缘与触发器外缘齐平、完整盖住横条；-32 对应皮肤触发器宽度（p-2 + 最宽横条 w-4）
     const derived: FloatingPlacement = { side: side === "right" ? "left" : "right", align: "center", gap: -32 };
     return (<PopoverContent {...props} {...contentProps} id={panelId} open={open} onOpenChange={onOpenChange} anchorName={anchorName} placement={{ ...derived, ...placement }} autofocus={mode !== "hover"} className={className}/>);
 }

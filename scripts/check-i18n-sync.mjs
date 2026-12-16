@@ -1,6 +1,3 @@
-// 双语同步闸门（prebuild 最后一步）：
-// content/docs/sync.json 白名单记录"中英已同步"的 slug。
-// 白名单外存在 *.zh.mdx 文档 → fail；白名单内缺任一语言文件 → fail。
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
 

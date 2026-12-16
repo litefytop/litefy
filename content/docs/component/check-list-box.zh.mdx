@@ -1,6 +1,6 @@
 ---
 title: CheckListBox 勾选清单
-description: listbox 外观的行式多选复选清单，行 hover、整组勾选语义。
+description: listbox 外观的行式多选清单，方向键导航 + 勾选，勾选与高亮分家。
 ---
 
 ## 安装
@@ -15,13 +15,19 @@ description: listbox 外观的行式多选复选清单，行 hover、整组勾�
 
 <ComponentPreview name="check-list-box-disabled" />
 
+## 实现说明
+
+勾选清单复用 [ListBox](/zh/docs/component/listbox) 的键盘内核与勾选模式（2026-12-16）：viewport 独占焦点，`↑` / `↓` 环绕移高亮，`Space` / `Enter` 切勾选——键盘交互与 ListBox 单选一致。行不再是可聚焦的原生 checkbox，指示器复用 checkbox 的 indicator 外观（行挂 `group/check`，勾选答案经 `group-data-[selected]/check` 车道写入）；视口挂 `aria-multiselectable`，行 `aria-selected` 读勾选态。
+
+代价：不再参与原生表单提交，也不监听表单 reset；需要 `FormData` 提交的场合用 MultiSelect。
+
 ## API 参考
 
 ### CheckListBox
 
 | 属性           | 类型                                    | 描述                                                              |
 | :----------- | :------------------------------------ | :-------------------------------------------------------------- |
-| `options`    | `{ label: string; value: string; disabled?: boolean }[]` | 选项数据数组，逐行一个复选框                       |
+| `options`    | `{ label: string; value: string; disabled?: boolean }[] \| { group: string; options: ... }[]` | 选项数据数组，逐行一个勾选项；支持 `{ group, options }` 分组条目 |
 | `value`      | `string[]`                            | 受控选中值                                                           |
 | `defaultValue` | `string[]`                          | 默认选中值（非受控），默认 `[]`                                          |
 | `onChange`   | `(values: string[]) => void`          | 值变化回调                                                          |
@@ -29,15 +35,18 @@ description: listbox 外观的行式多选复选清单，行 hover、整组勾�
 | `bare`       | `boolean`                             | 为真时去掉外框与阴影，供 Popover / Dialog 等宿主内嵌，默认 `false`（外框本身为直角）          |
 | `className`  | `string`                              | 自定义类名，作用于视口；宽度上限 20rem，父容器更窄时自动收缩                      |
 | `classNames` | `{ viewport?: string }`               | 视口自定义类名                                                        |
-| `...props`   | —                                     | 其余属性透传给内部 `CheckboxGroup`，如 `aria-label`                        |
+| `aria-label` | `string`                              | 视口可访问名                                                        |
 
 ## 键盘交互
 
 | 按键 | 描述 |
 | --- | --- |
-| `Space` / `Enter` | 原生切换当前聚焦的复选框 |
-| `Tab` | 在各行复选框之间移动焦点 |
+| `ArrowDown` / `ArrowUp` | 高亮环绕移动，跳过禁用行；高亮行自动滚动进可视区 |
+| `Space` / `Enter` | 切换当前高亮行的勾选，面板不关 |
+| `Tab` | 在控件之间移动焦点，不逐行停留 |
+
+键盘把焦点交给视口（如 `Tab` 进入）且尚无高亮时，首个可用项自动高亮；指针点击不触发。
 
 ## 数据属性
 
-选中与禁用状态由行内原生 `<input type="checkbox">` 承载；行 hover 高亮挂在 label 行，禁用行不带高亮。
+勾选态由行自身的 `data-selected` 承载（同时带 `aria-selected="true"`）；皮肤行挂 `group/check`，指示器经 `group-data-[selected]/check` 复用 checkbox 的车道；键盘高亮走 `data-highlighted`，与勾选互不干扰；禁用行带 `data-disabled` 与 `aria-disabled="true"`，不带高亮与 hover。

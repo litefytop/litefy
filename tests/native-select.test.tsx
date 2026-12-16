@@ -18,9 +18,9 @@ vi.hoisted(() => {
         dispatchEvent: () => false,
     })) as unknown as typeof window.matchMedia;
     globalThis.ResizeObserver ??= class {
-        observe() { /* noop */ }
-        unobserve() { /* noop */ }
-        disconnect() { /* noop */ }
+        observe() { }
+        unobserve() { }
+        disconnect() { }
     } as unknown as typeof ResizeObserver;
 });
 

@@ -1,5 +1,4 @@
 // @vitest-environment jsdom
-// number-field / number-stepper 拆分后的渲染与交互自测
 import { describe, expect, it, vi } from "vitest";
 import * as React from "react";
 import { act } from "react";
@@ -20,10 +19,14 @@ vi.hoisted(() => {
         dispatchEvent: () => false,
     })) as unknown as typeof window.matchMedia;
     globalThis.ResizeObserver ??= class {
-        observe() { /* noop */ }
-        unobserve() { /* noop */ }
-        disconnect() { /* noop */ }
+        observe() { }
+        unobserve() { }
+        disconnect() { }
     } as unknown as typeof ResizeObserver;
+    if (typeof HTMLElement.prototype.showPopover !== "function") {
+        HTMLElement.prototype.showPopover = function showPopover() {};
+        HTMLElement.prototype.hidePopover = function hidePopover() {};
+    }
 });
 
 function mount(node: React.ReactNode): HTMLElement {
@@ -43,6 +46,31 @@ function getInput(container: HTMLElement): HTMLInputElement {
 
 function getButtons(container: HTMLElement): HTMLButtonElement[] {
     return [...container.querySelectorAll("button")];
+}
+
+function fireInput(input: HTMLInputElement, value: string, inputType?: string) {
+    const setter = Object.getOwnPropertyDescriptor(
+        window.HTMLInputElement.prototype,
+        "value",
+    )!.set!;
+    act(() => {
+        setter.call(input, value);
+        input.dispatchEvent(new InputEvent("input", { inputType, bubbles: true }));
+    });
+}
+
+function ControlledHost({ onLog }: { onLog?: (v: number | string | undefined) => void }) {
+    const [v, setV] = React.useState<number | string | undefined>(5);
+    return (
+        <NumberField
+            value={v}
+            onValueChange={(next: number | string | undefined) => {
+                onLog?.(next);
+                setV(next);
+            }}
+            aria-label="Amount"
+        />
+    );
 }
 
 describe("number-field 拆分自测", () => {
@@ -66,6 +94,67 @@ describe("number-field 拆分自测", () => {
         const invalid = mount(<NumberField label="Quantity" defaultValue={1} invalid />);
         expect(invalid.querySelector("[data-invalid]")).not.toBeNull();
         expect(getInput(invalid).getAttribute("aria-invalid")).toBe("true");
+    });
+
+    it("键盘提示：hint 浮泡渲染（kbd↑↓ + Step）且 aria-describedby 指向它", () => {
+        const field = mount(<NumberField aria-label="Amount" />);
+        const input = getInput(field);
+        const tooltip = field.querySelector<HTMLElement>("[role='tooltip']");
+        expect(tooltip).not.toBeNull();
+        expect(tooltip!.textContent).toContain("Step");
+        expect(input.getAttribute("aria-describedby")!.split(" ")).toContain(tooltip!.id);
+
+        const stepper = mount(<NumberStepper aria-label="Qty" />);
+        const sInput = getInput(stepper);
+        const sTooltip = stepper.querySelector<HTMLElement>("[role='tooltip']");
+        expect(sTooltip).not.toBeNull();
+        expect(sInput.getAttribute("aria-describedby")!.split(" ")).toContain(sTooltip!.id);
+        const merged = mount(<NumberField aria-describedby="custom-desc" />);
+        expect(getInput(merged).getAttribute("aria-describedby")!.split(" ")).toEqual(
+            expect.arrayContaining(["custom-desc"]),
+        );
+    });
+
+    it("受控模式可清空：删除类操作发射 undefined，受控值同步为空", () => {
+        const onLog = vi.fn();
+        const container = mount(<ControlledHost onLog={onLog} />);
+        const input = getInput(container);
+        expect(input.value).toBe("5");
+        fireInput(input, "", "deleteContentBackward");
+        expect(onLog).toHaveBeenCalledWith(undefined);
+        expect(input.value).toBe("");
+        act(() => {
+            input.blur();
+        });
+        expect(onLog).toHaveBeenCalledTimes(1);
+        expect(input.value).toBe("");
+    });
+
+    it("非法中间态（insertText 空串）不误清受控值，继续输入可恢复", () => {
+        const onLog = vi.fn();
+        const container = mount(<ControlledHost onLog={onLog} />);
+        const input = getInput(container);
+        fireInput(input, "", "insertText");
+        expect(onLog).not.toHaveBeenCalled();
+        fireInput(input, "12", "insertText");
+        expect(onLog).toHaveBeenCalledWith("12");
+        expect(input.value).toBe("12");
+        expect(onLog).not.toHaveBeenCalledWith(undefined);
+    });
+
+    it("粘贴非法内容视为有意清空；text 内核的 NumberStepper 清空直通", () => {
+        const onLog = vi.fn();
+        const container = mount(<ControlledHost onLog={onLog} />);
+        fireInput(getInput(container), "", "insertFromPaste");
+        expect(onLog).toHaveBeenCalledWith(undefined);
+
+        const stepperLog = vi.fn();
+        const stepper = mount(
+            <NumberStepper defaultValue={7} onValueChange={stepperLog} aria-label="Qty" />,
+        );
+        fireInput(getInput(stepper), "", "deleteContentBackward");
+        expect(stepperLog).toHaveBeenCalledWith(undefined);
+        expect(getInput(stepper).value).toBe("");
     });
 });
 

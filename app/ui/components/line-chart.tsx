@@ -77,7 +77,7 @@ export function LineChart({ data, series: configs, height = 240, time = true, di
     const tooltipRef = React.useRef<HTMLDivElement>(null);
     const palette = useChartPalette({
         count: Math.max(1, configs.length),
-        defaultMode: configs.length <= 2 ? "mono" : "fixed",
+        defaultMode: configs.length <= 5 ? "mono" : "fixed",
         probeParentRef: wrapRef,
     });
     const [hidden, setHidden] = React.useState<ReadonlySet<number>>(new Set());
