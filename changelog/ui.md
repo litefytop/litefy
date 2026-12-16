@@ -2,6 +2,12 @@
 
 Components, skins and schemes — the source consumers pull through the registry (`npx litefy add` / `npx litefy update`). This version is the `version` field in `litefy.json` and what `litefy update` compares against; it is separate from the npm package version, which belongs to the CLI track (`changelog/cli.md`). Newest first: each release adds a `## x.y.z` section at the top, and `litefy update` reads the first heading as the latest version.
 
+## 0.17.0
+
+- The AI skill ships two color-rule checks under `.agents/skills/litefy/scripts/`: `check-color-pairing.mjs` (same-state role clash, background and text role pairing, state backgrounds requiring their paired foreground, `@utility` definitions hiding color values) and `check-text-background.mjs` (`text-<role>-fg` only beside its same-role `bg-<role>`, bare `text-<role>` rejected). Both resolve the project root and source root from `litefy.json`, accept `--root <dir>`, run on plain Node 18+ with no dependencies, and exit non-zero on findings; the shared helper lives in `scripts/lib/project.mjs` (`ai/skill/scripts/...` registry entries), and the repo gates import the same scripts.
+- `SKILL.md` gains a `Checks` section: after writing or editing TSX or CSS that uses Litefy tokens, run both checks from the project root and fix the findings; where a rule targets a non-text visual, mark that line with an inline `color-pairing-ignore` comment.
+- The skill and `usage.md` point the design language to the scheme's `design.md` installed in the project's styles lane (`litefy.json` `styles.path`, default `src/ui/litefy/styles/design.md`) instead of the site URL; headless projects have no design.md.
+
 ## 0.16.0
 
 - Breaking: `PageNav` is removed from the registry — `components/page-nav.tsx`, `skins/page-nav.tsx` and the `page-nav` entry are gone, along with the `PageNav` / `PageNavProps` barrel exports. Migration: build previous / next links from `Button` or plain anchors; `litefy update` removes the stale files.

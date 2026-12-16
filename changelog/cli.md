@@ -5,6 +5,7 @@ The command-line tool itself. The version number matches `packages/cli/package.j
 ## 0.3.1
 
 - Install each scheme's `design.md` alongside `index.css`: `init`, `add`, `update` and `repair` write `styles/design.md` with the same forced-overwrite sync as the stylesheet, so the design language always travels with the scheme.
+- `litefy install` skips scheme-managed assets instead of trying to add them, and the `litefy add <asset>` error now reads that the entry syncs with the scheme on `init` / `add` / `update`.
 - The AI skill and `litefy prompt` now point to the project-local `styles/design.md` (path from `litefy.json` `styles.path`) instead of the site URL.
 - Ship two color-rule checks inside the AI skill (`scripts/check-color-pairing.mjs`, `scripts/check-text-background.mjs`): they derive the source root from `litefy.json`, run on plain Node with no dependencies, and are referenced from `SKILL.md` and `litefy prompt`; the repo gates call the same logic.
 

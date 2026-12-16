@@ -2,9 +2,12 @@
 
 只记文档站自身的变更：页面、路由、壳层、导航、站点样式与构建接线。组件与方案源码归组件日志 `changelog/ui.md`，CLI 归 `changelog/cli.md`，施工前的目标态归 `.agents/blueprints/`。最新在最上，按日期小节，只写已经做完的事，不写计划与待办。跨年后把旧年小节原样移入 `changelog/site/<year>.md`，只迁不删；不按文件个数轮替。
 
-## 2026-12-16
+## 2026-12-17
 
 - Table 文档新增「工具栏筛选」demo（用户定 2026-12-16）：`app/demos/table/filter.tsx` 示范自行组装筛选表格——筛选条由消费方用 Input 搜索 + Select 分类 + Button 主操作拼装，筛好的行交给纯展示的 Table（无排序、无列头筛选），空态文案承接无结果，状态标签走 `chip` 类；中英 `component/table` 同步挂载在单元格折叠之后，`ui-docs` 的 demo 口径新增 `table/filter` 条目并清掉已删除的 `filter-bar` 旧描述，`table-demo-smoke` 增补搜索筛选断言。
+
+## 2026-12-16
+
 - 智能体接入页 prompt 改为命令引导（用户定 2026-12-16）：页面可复制块不再内嵌整段消费规则，只给一句让 AI 运行 `npx litefy@latest prompt --lang <zh|en>` 的引导（无终端时读 `llms.txt` 兜底）；完整接入指令搬到 CLI 正本 `packages/cli/src/prompt/text.ts`，新增 `litefy prompt` 子命令打印，随 npm 包版本发布；旧 prompt 里 `add -s` 的过时写法一并修正，容器选型 / 承载位置 / 范例等细则不再复写、指向随工程安装的技能；`docs-writing` 指南页规范同步记录。
 - 介绍页右侧目录补显（用户定 2026-12-16）：`docs-view` 读取 TOC 的 store 键对根文档页多拼了一个尾斜杠（`/zh/docs/`），与 `docPageMeta` 写入的 `/zh/docs` 对不上，`/:lang/docs` 的「本页目录」恒为空；键改为与规范路径同形（首页不带尾斜杠），介绍页各节标题随目录列出，四车道同修。
 - 介绍页重写为 shadcn 简介页同款结构（用户定 2026-12-16）：由四段短句扩写为定位段 +「这不是一个组件库」论点 + 六大原则（开放代码 / 骨架与皮肤分离 / 组合 / 分发 / 漂亮的默认值 / AI 就绪）+ 环境要求 + 上游更新问答，纯文字无交互、无代码块；`docs-writing` 指南页规范同步记录；`index` 移出双语同步白名单（英文发版前补齐）。
