@@ -1,12 +1,12 @@
 "use client";
 
+import type { MouseEvent } from "react";
 import { useLocation, useNavigate } from "react-router";
 import type { Root } from "fumadocs-core/page-tree";
 import { componentRelations } from "@/generated/component-relations";
 import { pageTrees } from "@/generated/page-trees";
 import { toSchemeHref } from "@/lib/style-templates";
-import { useSiteSkin } from "./site-skin";
-
+import { cn } from "@/ui";
 
 const LABELS = {
   en: { related: "Related components" },
@@ -17,6 +17,15 @@ export const RELATED_LABELS = {
   en: LABELS.en.related,
   zh: LABELS.zh.related,
 } as const;
+
+const rootClasses = "flex flex-wrap items-center gap-x-4 gap-y-1";
+
+const linkClasses = /* @__PURE__ */ cn(
+  "typo-inline-link focus-visible:focus-ring",
+  "text-foreground hover:text-primary-hover",
+  "hover:[text-underline-offset:calc(var(--spacing)*1)]",
+  "[&::after]:bg-current",
+);
 
 type PageInfo = { name: string; description?: string };
 
@@ -52,31 +61,36 @@ export function relatedComponentNames(slug: string | undefined, locale: string):
 }
 
 export function RelatedComponents({ slug, locale }: { slug?: string; locale: string }) {
-  const { PageNav } = useSiteSkin();
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const lang: "en" | "zh" = locale === "zh" ? "zh" : "en";
   const names = relatedComponentNames(slug, locale);
   if (names.length === 0) return null;
   const pages = pagesOf(lang);
-
   const heading = RELATED_LABELS[lang];
+
+  const navigateTo = (href: string) => (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate(href);
+  };
 
   return (
     <section aria-labelledby="related-components" className="not-typography mt-14 border-t pt-6">
       <h2 id="related-components" className="m-0 typo-h2">
         {heading}
       </h2>
-      <PageNav
-        variant="text"
-        aria-label={heading}
-        className="mt-3 text-sm"
-        items={names.map((name) => ({
-          label: pages.get(`/${lang}/docs/component/${name}`)?.name ?? name,
-          href: toSchemeHref(pathname, `/${lang}/docs/component/${name}`),
-        }))}
-        onNavigate={(href) => navigate(href)}
-      />
+      <nav aria-label={heading} className={cn(rootClasses, "mt-3 text-sm")}>
+        {names.map((name) => {
+          const href = toSchemeHref(pathname, `/${lang}/docs/component/${name}`);
+          const label = pages.get(`/${lang}/docs/component/${name}`)?.name ?? name;
+          return (
+            <a key={name} href={href} aria-label={label} className={linkClasses} onClick={navigateTo(href)}>
+              {label}
+            </a>
+          );
+        })}
+      </nav>
     </section>
   );
 }

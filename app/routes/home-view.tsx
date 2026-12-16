@@ -48,7 +48,7 @@ export const homeContent = {
       schemeLabel: "2 · Scheme",
       schemeTitle: "One self-contained stylesheet per style",
       schemeBody: "Tokens, focus rings, shadows, spacing and every control's look live in a single package. A page loads exactly one of them; switching styles means navigating, not swapping CSS at runtime.",
-      schemeCta: "Open the scheme stylesheets",
+      schemeCta: "View the design language",
     },
   },
   zh: {
@@ -79,7 +79,7 @@ export const homeContent = {
       schemeLabel: "2 · 方案",
       schemeTitle: "每种风格一份自足的样式表",
       schemeBody: "令牌、焦点环、阴影、间距和每个控件的外观都住在同一个包里。一个页面只加载其中一份，换风格靠跳转，而不是运行期替换 CSS。",
-      schemeCta: "打开方案样式表",
+      schemeCta: "查看设计语言",
     },
   },
 } as const;
@@ -137,7 +137,7 @@ function StepsSection({ locale, pathname }: { locale: Locale; pathname: string }
       title: t.schemeTitle,
       body: t.schemeBody,
       cta: t.schemeCta,
-      to: `/${locale}/docs/styles`,
+      to: `/${locale}/docs/agents`,
     },
   ];
 

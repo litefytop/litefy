@@ -19,6 +19,21 @@ description: Input with a filterable dropdown — local options filtered client-
 
 <ComponentPreview name="combobox-disabled" />
 
+## Anatomy
+
+```tsx
+<Combobox>
+  <ComboboxField>
+    <Field>
+      <ComboboxInput />
+    </Field>
+    <ComboboxContent>
+      <ListBox />
+    </ComboboxContent>
+  </ComboboxField>
+</Combobox>
+```
+
 ## API Reference
 
 ### Combobox
@@ -44,11 +59,11 @@ description: Input with a filterable dropdown — local options filtered client-
 | `classNames` | `{ panel?; item?; input?; leading?; trailing?; label?; list?: ListClassNames }` | `input` for the inner input, `panel` for the candidate panel, `list` for the inner list and its slots |
 | `styles` | `{ panel?: React.CSSProperties; item?: React.CSSProperties; leading?: React.CSSProperties }` | Panel, item and prefix styles; no root or input slot. The panel defaults to 20rem max, capped at viewport width minus 1rem |
 
-### Composable Components
+### Parts
 
-#### Picker
+#### ComboboxField
 
-The base under Combobox: a generic input + popover container for custom pickers (installed alongside `litefy add combobox`).
+The field base under Combobox: an input + floating panel container for custom combobox compositions (installed alongside `litefy add combobox`).
 
 | Prop | Type | Description |
 | :--- | :--- | :--- |
@@ -62,12 +77,12 @@ The base under Combobox: a generic input + popover container for custom pickers 
 | `matchPanelWidth` | `boolean` | Panel matches the input width, defaults to `true` |
 | `disabled` | `boolean` | Natively disables the input and closes the panel, defaults to `false` |
 | `children` | `React.ReactNode` | Panel content |
-| `panelRef` | `React.Ref<HTMLDivElement>` | Receives the panel element, for [usePanelFocus](/en/docs/utils/use-panel-focus) |
+| `panelRef` | `React.Ref<HTMLDivElement>` | Receives the panel element for focus management |
 | `className` / `style` | - | Applied to the root container |
 | `classNames` / `styles` | `{ input? / trailing? / label? / popover? }` | Per-part overrides |
 | `...props` | `React.ComponentProps<"input">` | Remaining native input props |
 
-Panel keyboard wiring goes through hooks: [useCombobox](/en/docs/utils/use-combobox) for a highlighted list, [usePanelFocus](/en/docs/utils/use-panel-focus) with `panelRef` for real focusable controls (focus returns to the input on close).
+Panel keyboard wiring and highlighting are answered by the component's built-in state core; custom panels with real focusable controls can use `panelRef` to manage focus themselves (focus returns to the input on close).
 
 ## Keyboard Interactions
 
@@ -85,6 +100,6 @@ During IME composition, `onValueChange` and remote search are suspended until co
 
 | Attribute | Description |
 | --- | --- |
-| `[data-open]` | On the root — present while the panel is open (from the underlying Picker) |
+| `[data-open]` | On the root — present while the panel is open (from the underlying ComboboxField) |
 | `[data-disabled]` | On the root — present while the whole combobox is disabled |
 | `[data-highlighted]` | On the highlighted row — pointer hover and keyboard write the same highlight |

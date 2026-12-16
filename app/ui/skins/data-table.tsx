@@ -3,6 +3,7 @@ import type { DataTableProps } from "../components/data-table";
 import type { TableClassNames } from "../components/table";
 import { cn, mergeSlots } from "../utils/cn";
 import { checkboxPartClasses } from "./checkbox";
+import { ellipsisPartClasses } from "./ellipsis";
 import { buttonVariants } from "./button";
 import { popoverClasses } from "./popover";
 import { tableClasses, tableRootClasses } from "./table";
@@ -90,10 +91,12 @@ const dataTableClasses: TableClassNames = {
 };
 
 function dataTableSkinClassNames(classNames?: TableClassNames): TableClassNames {
-  const { checkbox: _checkbox, ...slots } = mergeSlots(dataTableClasses, classNames);
+  const { checkbox: _checkbox, ellipsis: _ellipsis, ...rest } = classNames ?? {};
+  const slots = mergeSlots(dataTableClasses, rest);
   return {
     ...slots,
     checkbox: mergeSlots(checkboxPartClasses, classNames?.checkbox),
+    ellipsis: mergeSlots(ellipsisPartClasses, classNames?.ellipsis),
   } as TableClassNames;
 }
 

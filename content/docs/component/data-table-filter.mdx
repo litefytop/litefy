@@ -18,6 +18,27 @@ description: Column header filter panel — confirm-style draft panel with multi
 | Number | Condition rows (operator + number) | `gt` / `gte` / `lt` / `lte`; greater than + less than is a range |
 | Date | Range picker + presets | Both ends `between`, one end `after` / `before` |
 
+## Anatomy
+
+```tsx
+<DataTableFilter>
+  <Popover>
+    <Button />
+    <PopoverContent>
+      <DatePicker />
+      <MultiComboboxRoot>
+        <MultiComboboxSearch />
+        <MultiComboboxList />
+        <MultiComboboxHints />
+        <MultiComboboxSelected />
+      </MultiComboboxRoot>
+      <Checkbox />
+      <Button />
+    </PopoverContent>
+  </Popover>
+</DataTableFilter>
+```
+
 ## API Reference
 
 ### DataTableFilter

@@ -1,22 +1,21 @@
 # CheckListBox 皮肤（app/ui/skins/check-list-box.tsx）
 
-做什么：CheckListBox 皮肤——纯样式层（用户定 2026-12-16：样式复用在皮肤层，逻辑见 [check-list-box 骨架](../components/check-list-box.md)）。行视口借 [listbox](./listbox.md) 皮肤车道承担框与滚动，行内容只注入 checkbox 的 indicator 观感与标签排版，不写任何逻辑。
+做什么：CheckListBox 皮肤——行式复选清单。框与滚动复用 [listbox](./listbox.md) 皮肤的视口类串，逻辑复用 [checkbox](./checkbox.md) 骨架的 `CheckboxGroup`；复选框保留浏览器原生外观，只用 `accent-primary` 取主色令牌，不叠自定义指示器。逻辑见 [check-list-box 骨架](../components/check-list-box.md)。
 
 ## 组合
 
-- [listbox](./listbox.md) — 使用其 `listBoxClasses`、`listBoxViewportClasses`、`listBoxSizeClasses`、`listBoxPanelRowClasses`、`listBoxItemDisabledClasses`
-- [checkbox](./checkbox.md) — 使用其 `checkboxPartClasses`、`checkboxDisabledPartClasses`
-- [cn](../utils/cn.md) — 使用其 `cn`
-- [check-list-box](../components/check-list-box.md) — 使用其 `CheckListBox` 骨架、`CheckListBoxProps`
+- [checkbox](../components/checkbox.md) — 使用其 `CheckboxGroup` 骨架（不经 checkbox 皮肤，避免套用自定义指示器）
+- [listbox](./listbox.md) — 使用其 `listBoxClasses`、`listBoxViewportClasses`、`listBoxWidthClasses`
+- [check-list-box](../components/check-list-box.md) — 使用其 `CheckListBoxOptionConfig`、`CheckListBoxOptionGroup`、`CheckListBoxProps`
+- [cn](../utils/cn.md) — 使用其 `cn`、`mergeSlots`
 
 ## 步骤
 
-1. 视口：默认独立形态自带框——`listBoxClasses.viewport` + `listBoxSizeClasses.sm`（宽上限 20rem）+ `focus-visible:focus-ring`；`bare`（默认 false）为真时取 `listBoxViewportClasses` 滚动半不带框，供 Popover / Dialog 宿主内嵌。
-2. 行槽：`classNames.item` 走状态函数——禁用行取 `listBoxItemDisabledClasses`，常规行取 `listBoxPanelRowClasses` + `group/check`（给行内指示器提供勾选答案的作用域）。
-3. 指示器：复用 `checkboxPartClasses.indicator` 观感，勾选答案经 `group-data-[selected]/check:bg-primary` / `text-primary-fg` 写入；`CheckIcon` 默认 `opacity-0`，由同车道 `group-data-[selected]/check:opacity-100` 显形；禁用行取 `checkboxDisabledPartClasses.indicator`。
-4. 标签：`min-w-0 flex-1 truncate`，禁用行补 `text-disabled-fg`。
-5. 键盘提示车道：无（用户定 2026-12-11，显形律见 schemes/kbd.md 第 4 条）——键盘交互全部由骨架层提供。
-6. 专属令牌：无。
+1. 视口：`className` 落在组根——默认独立形态 `listBoxClasses.viewport` + `listBoxWidthClasses.sm`（宽上限 20rem）；`bare`（默认 false）为真时换 `listBoxViewportClasses`（无框滚动半，供 Popover / Dialog 宿主内嵌），消费方 `className` 追加在最后。
+2. 行：每个选项传入完整槽位类串——常规行 `flex-row-reverse justify-between` + `flex min-h-control items-center gap-x-4 px-3 py-snug border-b-hair border-border text-sm leading-5 font-field select-none last:border-b-0 cursor-pointer text-foreground hover:bg-accent hover:text-accent-fg motion-frame`；禁用行同布局换 `cursor-not-allowed bg-disabled text-disabled-fg`。行根反向排列：标签文字靠左、复选框靠右。
+3. 复选框：原生 `input[type=checkbox]` 可见——`size-4 shrink-0 accent-primary`（禁用 `cursor-not-allowed accent-primary`）；指示器包装 span 只做 `inline-flex shrink-0 items-center`，内置 Check 图标以 `hidden` 藏掉，不画自绘勾选框。选项自带的 `classNames` 经 `mergeSlots` 后缀覆盖。
+4. 分组条目：`classNames.label`（分组标题）`px-3 py-snug border-b-hair border-border text-sm leading-5 control-label`；`classNames.section` 取 `flex flex-col`；组标签 `block w-full ps-2 mb-1 select-none text-sm control-label`。
+5. 专属令牌：无。
 
 ## 导出
 

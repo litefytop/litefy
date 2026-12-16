@@ -11,6 +11,17 @@ description: Read-only grouped meter after PrimeVue MeterGroup — proportional 
 
 <ComponentPreview name="metergroup-basic" />
 
+## Anatomy
+
+```tsx
+<MeterGroup>
+  <MeterTrack>
+    <MeterSegment />
+  </MeterTrack>
+  <MeterLegend />
+</MeterGroup>
+```
+
 ## API Reference
 
 ### MeterGroup
@@ -27,9 +38,9 @@ Other native props pass through to the root; it is `role="meter"` with `aria-val
 
 Segments lay out by `value / (max − min)`; zero values render none and overflow is clipped by the track. The legend always lists every item with its rounded share, and hovering a segment shows `label · share`. Track and legend are `aria-hidden` and the track color is `muted`.
 
-### Atomic Components
+### Parts
 
-The smallest units for building more complex components. All three are style-free, passing `className` through, so add looks when using them standalone.
+The smallest units of a compound component. All three are style-free, passing `className` through, so add looks when using them standalone.
 
 #### MeterTrack
 

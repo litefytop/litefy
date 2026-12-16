@@ -34,12 +34,12 @@ export function PackageManagerTabs({ command }: PackageManagerTabsProps) {
   ];
 
   return (
-    <div className="not-typography flex h-full flex-col justify-center gap-2 p-4 font-mono text-sm">
-      <ul className="flex flex-col gap-2">
+    <div className="not-typography flex h-full min-h-0 flex-col gap-1 overflow-y-auto overscroll-contain p-2 font-mono text-xs sm:gap-2 sm:p-4 sm:text-sm">
+      <ul className="my-auto flex flex-col gap-1 sm:gap-2">
         {list.map((item) => (
           <li
             key={item.key}
-            className="group flex min-w-0 items-center gap-2 rounded-sm px-2 py-1.5 hover:bg-accent hover:text-accent-fg"
+            className="group flex min-w-0 items-center gap-1.5 rounded-sm px-1.5 py-0 hover:bg-accent hover:text-accent-fg sm:gap-2 sm:px-2 sm:py-1.5"
           >
             <span className="shrink-0">$</span>
             <span className="min-w-0 flex-1 break-all">{item.cmd}</span>

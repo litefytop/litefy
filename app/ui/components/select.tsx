@@ -1,9 +1,10 @@
 "use client";
 import * as React from "react";
 import { ChevronDownIcon } from "../icons/icon-chevron-down";
-import { useFloatingPanel } from "../utils/use-floating-panel";
-import { useFloatingPosition } from "../utils/floating-position";
 import { FieldShell, useFieldIds, type FieldClassNames } from "./field";
+import { ListBox } from "./listbox";
+import { PopoverContent } from "./popover";
+import { Button } from "./button";
 export type SelectOption = {
     label: string;
     value: string;
@@ -55,7 +56,6 @@ export function Select({ options, value: controlledValue, defaultValue = "", onV
     const uid = React.useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "");
     const anchorName = `--select-${uid}`;
     const triggerRef = React.useRef<HTMLButtonElement>(null);
-    const panelRef = React.useRef<HTMLDivElement>(null);
     const hiddenRef = React.useRef<HTMLInputElement>(null);
     const mountedRef = React.useRef(false);
     const [uncontrolledOpen, setUncontrolledOpen] = React.useState(false);
@@ -64,6 +64,18 @@ export function Select({ options, value: controlledValue, defaultValue = "", onV
     const value = isControlled ? controlledValue : uncontrolledValue;
     const open = !disabled && (isOpenControlled ? controlledOpen : uncontrolledOpen);
     const flat = React.useMemo(() => options.flatMap((item) => ("options" in item ? item.options : [item])), [options]);
+    const optionGroup = React.useMemo(() => {
+        const map = new Map<SelectOption, string>();
+        let grouped = false;
+        for (const item of options) {
+            if ("options" in item) {
+                grouped = true;
+                for (const option of item.options)
+                    map.set(option, item.group);
+            }
+        }
+        return grouped ? map : null;
+    }, [options]);
     const selectedLabel = flat.find((option) => option.value === value)?.label ?? null;
     const setOpenState = (next: boolean) => {
         if (disabled && next) return;
@@ -161,26 +173,10 @@ export function Select({ options, value: controlledValue, defaultValue = "", onV
                 break;
         }
     };
-    useFloatingPanel({
-        open,
-        panelRef,
-        anchorRef: triggerRef,
-        onOpenChange: (next) => {
-            if (!next)
-                setOpenState(false);
-        },
-    });
-    useFloatingPosition(panelRef, anchorName);
-    React.useEffect(() => {
-        if (!open || highlightIndex === null)
-            return;
-        panelRef.current
-            ?.querySelector('[data-highlighted="true"]')
-            ?.scrollIntoView({ block: "nearest" });
-    }, [open, highlightIndex]);
-    const renderOption = (option: SelectOption, index: number) => (<div key={option.value} id={`${anchorName}-${index}`} role="option" aria-selected={option.value === value} data-highlighted={highlightIndex === index || undefined} data-selected={option.value === value || undefined} data-disabled={disabled || option.disabled || undefined} aria-disabled={disabled || option.disabled || undefined} onClick={disabled || option.disabled ? undefined : () => commit(option)} onMouseMove={disabled || option.disabled || highlightIndex === index ? undefined : () => setHighlightIndex(index)} className={classNames?.option}>
-      {option.label}
-    </div>);
+    const selectOption = (option: SelectOption | undefined) => {
+        if (option)
+            commit(option);
+    };
     const ids = useFieldIds(props.id);
     const describedBy = error ? ids.alertId : description !== undefined ? ids.hintId : props["aria-describedby"];
     return (<>
@@ -202,23 +198,15 @@ export function Select({ options, value: controlledValue, defaultValue = "", onV
         className={classNames?.field}
         suffix={chevronNode ?? <ChevronDownIcon aria-hidden className={classNames?.chevron} data-open={open || undefined}/>}
       >
-      <button {...props} ref={setTriggerRef} type="button" role="combobox" disabled={disabled} id={ids.id} aria-describedby={describedBy} aria-invalid={invalid || undefined} aria-label={typeof label === "string" ? label : props["aria-label"]} aria-haspopup={ariaHasPopup ?? "listbox"} aria-expanded={open} aria-controls={`${anchorName}-panel`} aria-activedescendant={open && highlightIndex !== null ? `${anchorName}-${highlightIndex}` : undefined} data-open={open || undefined} data-anchor-name={anchorName} onClick={() => !disabled && setOpenState(!open)} onKeyDown={handleTriggerKeyDown} className={className} style={style}>
+      <Button {...props} ref={setTriggerRef} type="button" role="combobox" disabled={disabled} id={ids.id} aria-describedby={describedBy} aria-invalid={invalid || undefined} aria-label={typeof label === "string" ? label : props["aria-label"]} aria-haspopup={ariaHasPopup ?? "listbox"} aria-expanded={open} aria-controls={`${anchorName}-panel`} aria-activedescendant={open && highlightIndex !== null ? `${anchorName}-panel-${highlightIndex}` : undefined} data-open={open || undefined} data-anchor-name={anchorName} onClick={() => !disabled && setOpenState(!open)} onKeyDown={handleTriggerKeyDown} className={className} style={style}>
         <span className={classNames?.value} data-empty={!selectedLabel || undefined}>{selectedLabel ?? ""}</span>
-      </button>
+      </Button>
       </FieldShell>
-      <div ref={panelRef} popover="manual" tabIndex={-1} data-float-anchor={anchorName} data-float-side="bottom" data-float-align={align} data-float-gap={4} data-float-match-width={matchTriggerWidth ? "true" : undefined} className={classNames?.panel} style={styles?.panel}>
-        <div id={`${anchorName}-panel`} role="listbox" aria-label={typeof label === "string" ? label : undefined} className={classNames?.list}>
-          {flat.length === 0 ? (<div className={classNames?.empty}>
-            No options available
-          </div>) : (<>
-            {options.map((item) => "options" in item ? (<div key={item.group} role="presentation">
-                  <div className={classNames?.label}>
-                    {item.group}
-                  </div>
-                  {item.options.map((option) => renderOption(option, flat.findIndex((o) => o.value === option.value)))}
-                </div>) : (renderOption(item, flat.findIndex((o) => o.value === item.value))))}
-          </>)}
-        </div>
+      <PopoverContent open={open} onOpenChange={(next) => {
+            if (!next)
+                setOpenState(false);
+        }} anchorName={anchorName} placement={{ side: "bottom", align, gap: 4, matchWidth: matchTriggerWidth }} autofocus={false} className={classNames?.panel} style={styles?.panel}>
+        <ListBox id={`${anchorName}-panel`} items={flat} getKey={(option) => option.value} renderItem={(option) => option.label} empty="No options available" highlightIndex={highlightIndex} onHighlightChange={setHighlightIndex} onSelect={(option) => selectOption(option)} isItemDisabled={(option) => Boolean(disabled || option.disabled)} isSelected={(option) => option.value === value} getGroup={optionGroup ? (option) => optionGroup.get(option) ?? "" : undefined} renderGroupHeader={optionGroup ? (group) => group : undefined} aria-label={typeof label === "string" ? label : undefined} className={classNames?.list} classNames={{ item: classNames?.option, empty: classNames?.empty, groupHeader: classNames?.label }}/>
         <div data-hint-footer="" aria-hidden className={classNames?.footer}>
           <span data-hint="" className={classNames?.hint}>
             <kbd data-hint-key="" className={classNames?.hintKey}>↑</kbd>
@@ -234,6 +222,6 @@ export function Select({ options, value: controlledValue, defaultValue = "", onV
             <span>Close</span>
           </span>
         </div>
-      </div>
+      </PopoverContent>
     </>);
 }

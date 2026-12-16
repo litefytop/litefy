@@ -1,0 +1,61 @@
+---
+title: Ellipsis 省略文本
+description: 单行省略文本——放不下时行尾出现「查看全文」按钮，点击在浮层内或原地展开完整原文
+---
+
+## 安装
+
+<Installation name="ellipsis" />
+
+## 用法
+
+超出单行时省略并在行尾出现触发钮：默认在浮层内查看全文，`mode="inline"` 原地展开、再点收起。
+
+<ComponentPreview
+  name="ellipsis-basic"
+/>
+
+## API 参考
+
+### 复合组件
+
+开箱即用的复合组件。
+
+#### Ellipsis
+
+| 属性 | 类型 | 说明 |
+| --- | --- | --- |
+| `children` | `React.ReactNode` | 展示文本；浮层或展开态展示同一份完整原文 |
+| `label` | `React.ReactNode` | 收起态触发钮文案，仅在截断或展开/打开时渲染，默认 `"View full text"` |
+| `collapseLabel` | `React.ReactNode` | `mode="inline"` 展开态的「收起」触发钮文案，默认 `"Show less"` |
+| `mode` | `"popover" \| "inline"` | 呈现方式：`popover` 在浮层中查看全文，`inline` 原地展开并撑高宿主，默认 `"popover"` |
+| `open` | `boolean` | 受控状态（popover 为浮层开合，inline 为展开状态）；传值即受控 |
+| `defaultOpen` | `boolean` | 非受控初始状态，默认 `false` |
+| `onOpenChange` | `(open: boolean) => void` | 开合/展开状态变化回调 |
+| `alignX` | `"start" \| "center" \| "end"` | 浮层相对触发钮的横向对齐，默认 `"start"`，仅 `popover` |
+| `placement` | `FloatingPlacement` | 浮层定位覆盖，缺省下方、间距 4px，仅 `popover` |
+| `className` | `string` | 根元素自定义类名，与 `classNames.root` 合并 |
+| `style` | `React.CSSProperties` | 根元素内联样式，后写覆盖 `styles.root` |
+| `classNames` | `{ root?; content?; trigger?; panel?; body? }` | 根、截断内容、触发钮、浮层与浮层正文五槽类名；`inline` 只用前三槽 |
+| `styles` | `{ root?; content?; trigger?; panel?; body? }` | 同上五槽内联样式；`inline` 只用前三槽 |
+| `...props` | `React.ComponentProps<"span">` | 其余 span 原生属性透传到根元素 |
+
+## 键盘交互
+
+| 按键 | 描述 |
+| --- | --- |
+| `Tab` | 截断时聚焦触发钮；未截断时无可聚焦元素 |
+| `Enter` / `Space` | 原生 `<button>` 切换浮层开合（popover）或展开/收起（inline） |
+| `ArrowDown` | 聚焦触发钮时打开浮层，仅 `popover` |
+| `Esc` | 焦点在浮层内时关闭浮层，焦点回到触发钮，仅 `popover` |
+
+## 数据属性
+
+| 属性 | 描述 |
+| --- | --- |
+| `[data-truncated]` | 位于根元素——内容超出单行、当前被省略时存在 |
+| `[data-collapsed]` | 位于根元素——内容处于单行省略态时存在（popover 恒存在） |
+| `[data-expanded]` | 位于根元素——`inline` 模式原地展开时存在 |
+| `[data-ellipsis-content]` | 截断/展开的内容节点 |
+| `[data-ellipsis-trigger]` | 触发钮，截断或浮层打开/展开时存在 |
+| `[data-ellipsis-body]` | 浮层正文容器，仅 `popover` 且浮层打开时挂载 |

@@ -4,7 +4,7 @@
 
 ## 组合
 
-- [button](./button.md) — 使用其 `ButtonRoot`
+- [button](./button.md) — 使用其 `Button`
 - [floating-position](../utils/floating-position.md) — 使用其 `FloatingPlacement`
 - [popover](./popover.md) — 使用其 `PopoverContent`、`usePopoverTrigger`
 

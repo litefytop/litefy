@@ -25,6 +25,21 @@ description: 带可过滤下拉列表的输入框 —— 本地选项客户端�
   name="combobox-disabled"
 />
 
+## 解剖
+
+```tsx
+<Combobox>
+  <ComboboxField>
+    <Field>
+      <ComboboxInput />
+    </Field>
+    <ComboboxContent>
+      <ListBox />
+    </ComboboxContent>
+  </ComboboxField>
+</Combobox>
+```
+
 ## API 参考
 
 ### Combobox
@@ -50,11 +65,11 @@ description: 带可过滤下拉列表的输入框 —— 本地选项客户端�
 | `classNames`    | `{ panel?; item?; input?; leading?; trailing?; label?; list?: ListClassNames }`   | `input` 控制内部输入框，`panel` 控制候选面板，`list` 控制内部列表及其槽位 |
 | `styles`       | `{ panel?: React.CSSProperties; item?: React.CSSProperties; leading?: React.CSSProperties }` | 面板、列表项与前缀内联样式；没有根或输入框样式槽位。面板默认最大宽度 20rem，并受视口宽度减 1rem 限制 |
 
-### 原子组件
+### 部件
 
-#### Picker
+#### ComboboxField
 
-Combobox 的底座：通用 input + popover 容器，用于拼装自定义拾取场景（CLI 随 `litefy add combobox` 一并安装）。
+Combobox 的字段底座：输入框 + 浮层面板容器，用于拼装自定义组合框场景（CLI 随 `litefy add combobox` 一并安装）。
 
 | 属性                       | 类型                                  | 描述                                                           |
 | :----------------------- | :---------------------------------- | :----------------------------------------------------------- |
@@ -68,12 +83,12 @@ Combobox 的底座：通用 input + popover 容器，用于拼装自定义拾取
 | `matchPanelWidth` | `boolean` | 面板宽度与输入框等宽，默认 `true` |
 | `disabled`               | `boolean`                          | 原生禁用输入框并关闭面板，默认 `false`                             |
 | `children`               | `React.ReactNode`                   | 弹出面板内容                                                       |
-| `panelRef`               | `React.Ref<HTMLDivElement>`         | 接收面板元素，配合 [usePanelFocus](/zh/docs/utils/use-panel-focus) 使用 |
+| `panelRef`               | `React.Ref<HTMLDivElement>`         | 接收面板元素，供宿主自管面板内焦点                                     |
 | `className` / `style`    | -                                   | 作用于根容器                                                       |
 | `classNames` / `styles`  | `{ input? / trailing? / label? / popover? }` | 分区覆盖                                                         |
 | `...props`               | `React.ComponentProps<"input">`     | 其余原生 input 属性                                                |
 
-面板键盘用 hook 接线：高亮列表用 [useCombobox](/zh/docs/utils/use-combobox)，真实可聚焦控件用 [usePanelFocus](/zh/docs/utils/use-panel-focus) 配 `panelRef`（关闭时自动交还输入框）。
+面板键盘接线与高亮由组件内置状态内核自答；真实可聚焦控件的自定义面板可用 `panelRef` 自管焦点（关闭时组件自动交还输入框）。
 
 ## 键盘交互
 
@@ -91,6 +106,6 @@ Combobox 的底座：通用 input + popover 容器，用于拼装自定义拾取
 
 | 属性 | 描述 |
 | --- | --- |
-| `[data-open]` | 位于根元素——面板打开期间存在（来自底层 Picker） |
+| `[data-open]` | 位于根元素——面板打开期间存在（来自底层 ComboboxField） |
 | `[data-disabled]` | 位于根元素——整个组合框禁用时存在 |
 | `[data-highlighted]` | 位于当前高亮所在的行上——指针悬停与键盘移动写同一个高亮 |

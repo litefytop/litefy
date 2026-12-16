@@ -19,9 +19,19 @@ description: Vertical timeline display of markers, connectors, time, headings an
   name="timeline-marker"
 />
 
+## Anatomy
+
+```tsx
+<Timeline>
+  <TimelineRoot>
+    <TimelineItem />
+  </TimelineRoot>
+</Timeline>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 #### Timeline
 
@@ -42,7 +52,7 @@ description: Vertical timeline display of markers, connectors, time, headings an
 | `heading` | `React.ReactNode` | Heading |
 | `description` | `React.ReactNode` | Optional description |
 
-### Composable Components
+### Parts
 
 Parts inherit native DOM props; slot `classNames` merge with your `className`, so passing it extends the defaults rather than replacing them.
 

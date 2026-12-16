@@ -20,18 +20,18 @@ const contractOrder = Object.keys(lucideAdapter.icons);
 
 const labels = {
   zh: {
-    title: "适配器验证",
+    title: "图标库预览",
     desc: (n: number) =>
-      `网格展示契约清单全部字形（${n} 项 = 骨架消费面，数量各适配器必须一致），卡片内显示映射后的源库名，点击卡片复制名字——切换适配器即可逐卡核对映射差异。`,
+      `三套图标库共用同一组 ${n} 个字形，点图标复制组件里用的导出名；图标库在 \`litefy init\` 时一次选定，换库须删 \`litefy.json\` 重跑 init。`,
     copied: "已复制",
     lucide: "lucide（默认）",
     tabler: "tabler",
     phosphor: "phosphor",
   },
   en: {
-    title: "Adapter check",
+    title: "Icon library preview",
     desc: (n: number) =>
-      `The grid lists every glyph in the contract surface (${n} — the skeleton's own consumption surface, identical count across adapters); each card shows the mapped source-library name, and clicking a card copies it — flip the adapter to check the mapping card by card.`,
+      `All three libraries share the same ${n} glyphs — click an icon to copy the export name used in components. The icon library is picked once at \`litefy init\`; to switch, delete \`litefy.json\` and run init again.`,
     copied: "Copied!",
     lucide: "lucide (default)",
     tabler: "tabler",
@@ -47,6 +47,19 @@ const glyphEntries = (set: IconSet) =>
         (set.icons as unknown as Record<string, React.ComponentType<{ className?: string }>>)[name],
       ] as [string, React.ComponentType<{ className?: string }>],
   );
+
+const humpParts = (label: string) => label.split(/(?=[A-Z])/u).filter(Boolean);
+
+const HumpLabel = ({ label }: { label: string }) => (
+  <>
+    {humpParts(label).map((part, i) => (
+      <React.Fragment key={part}>
+        {i > 0 ? <wbr /> : null}
+        {part}
+      </React.Fragment>
+    ))}
+  </>
+);
 
 export function IconAdapterPlayground() {
   const { lang } = useParams<{ lang?: string }>();
@@ -82,22 +95,28 @@ export function IconAdapterPlayground() {
         ))}
       </div>
       <div
-        className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3"
+        className="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] justify-items-center gap-x-1 gap-y-2"
         aria-label={t.title}
         data-adapter={mode}
       >
         {glyphEntries(g).map(([name, Icon]) => {
-          const label = (g.sourceNames as Record<string, string>)[name] ?? name;
+          const label = (g.exportNames as Record<string, string>)[name] ?? name;
           return (
             <Button
               key={name}
+              type="button"
               data-variant="text"
               onClick={() => copyLabel(label)}
-              className="min-w-0 h-auto items-start gap-2 rounded-sm border border-border bg-background px-3 py-2 text-start hover:bg-accent hover:no-underline"
+              className="group h-auto w-36 shrink-0 flex-col gap-1 px-0 py-1 text-center hover:no-underline [&_svg]:size-6"
             >
-              <Icon aria-hidden />
-              <span className="font-mono text-sm text-foreground">
-                {copied === label ? t.copied : label}
+              <span
+                aria-hidden
+                className="flex size-14 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-foreground shadow-frame transition-colors group-hover:border-primary"
+              >
+                <Icon />
+              </span>
+              <span className="block w-36 shrink-0 self-center whitespace-normal break-words text-center font-mono text-xs leading-tight">
+                {copied === label ? t.copied : <HumpLabel label={label} />}
               </span>
             </Button>
           );

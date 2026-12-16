@@ -2,7 +2,66 @@
 import * as React from "react";
 import { ChevronDownIcon } from "../icons/icon-chevron-down";
 import { PopoverContent, usePopoverTrigger } from "./popover";
-import { useScrollSpy } from "../utils/use-scroll-spy";
+function useScrollSpy(ids: readonly string[]): string[] {
+    const [activeIds, setActiveIds] = React.useState<string[]>([]);
+    React.useEffect(() => {
+        if (ids.length === 0)
+            return;
+        let frame = 0;
+        const compute = () => {
+            frame = 0;
+            const targets = ids
+                .map((id) => {
+                    const el = document.getElementById(id);
+                    return el ? { id, rect: el.getBoundingClientRect() } : null;
+                })
+                .filter((target): target is { id: string; rect: DOMRect } => target !== null && target.rect.height > 0);
+            if (targets.length === 0) {
+                setActiveIds((prev) => prev.length === 0 ? prev : []);
+                return;
+            }
+            const vh = window.innerHeight;
+            const active = targets.filter(({ rect }) => rect.top >= 0 && rect.bottom <= vh);
+            if (active.length === 0) {
+                let closest: { id: string; rect: DOMRect } | null = null;
+                let min = Number.MAX_VALUE;
+                for (const target of targets) {
+                    const d = Math.abs(target.rect.top);
+                    if (d < min) {
+                        closest = target;
+                        min = d;
+                    }
+                }
+                setActiveIds((prev) => {
+                    const next = closest ? [closest.id] : [];
+                    return prev.length === next.length && prev[0] === next[0] ? prev : next;
+                });
+                return;
+            }
+            setActiveIds((prev) => {
+                const next = active.map(({ id }) => id);
+                return prev.length === next.length && prev.every((v, i) => v === next[i]) ? prev : next;
+            });
+        };
+        const schedule = () => {
+            if (!frame)
+                frame = requestAnimationFrame(compute);
+        };
+        compute();
+        window.addEventListener("scroll", schedule, { passive: true, capture: true });
+        window.addEventListener("resize", schedule);
+        const mounted = new ResizeObserver(schedule);
+        mounted.observe(document.body);
+        return () => {
+            window.removeEventListener("scroll", schedule, { capture: true });
+            window.removeEventListener("resize", schedule);
+            mounted.disconnect();
+            if (frame)
+                cancelAnimationFrame(frame);
+        };
+    }, [ids]);
+    return activeIds;
+}
 export interface TocItem {
     id: string;
     label: React.ReactNode;

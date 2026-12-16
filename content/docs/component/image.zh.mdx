@@ -13,11 +13,23 @@ description: 支持加载状态、加载占位与错误处理的图片组件
   name="image-basic"
 />
 
+## 解剖
+
+```tsx
+<Image>
+  <ImageRoot>
+    <ImagePreview />
+    <ImageView />
+    <ImageZoom />
+  </ImageRoot>
+</Image>
+```
+
 ## API 参考
 
-### 高阶组件
+### 复合组件
 
-开箱即用的成品组件。
+开箱即用的复合组件。
 
 #### Image
 
@@ -38,7 +50,7 @@ description: 支持加载状态、加载占位与错误处理的图片组件
 
 ---
 
-### 可组合组件
+### 部件
 
 #### ImageRoot
 

@@ -9,15 +9,23 @@ description: A button-triggered selector — the value stays on the trigger and 
 
 ## Usage
 
-`DropdownSelect` swaps the trigger for a plain text button with no suffix chevron: the value stays on the trigger, and the panel is not locked to the trigger width.
+Plain-text trigger, no chevron: the value stays on it and the panel is not locked to its width.
 
 <ComponentPreview name="dropdown-select-basic" />
 
 ### Disabled
 
-`disabled` natively disables the trigger, force-closes the controlled panel, and blocks opening, selecting and keyboard handling.
+`disabled` natively disables the trigger, force-closes the panel and blocks selection and keyboard input.
 
 <ComponentPreview name="dropdown-select-disabled" />
+
+## Anatomy
+
+```tsx
+<DropdownSelect>
+  <Select />
+</DropdownSelect>
+```
 
 ## API Reference
 
@@ -59,7 +67,7 @@ The field mechanism is not part of this component: `label` / `description` / `er
 | `group`   | `string`         | Group label text         |
 | `options` | `SelectOption[]` | Options inside the group |
 
-## Keyboard
+## Keyboard Interactions
 
 Shared with `Select`.
 

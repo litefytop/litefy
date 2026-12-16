@@ -19,11 +19,21 @@ description: 垂直时间轴，标记、连接线、时间、标题与描述的�
   name="timeline-marker"
 />
 
+## 解剖
+
+```tsx
+<Timeline>
+  <TimelineRoot>
+    <TimelineItem />
+  </TimelineRoot>
+</Timeline>
+```
+
 ## API 参考
 
-### 高阶组件
+### 复合组件
 
-开箱即用的成品组件。
+开箱即用的复合组件。
 
 #### Timeline
 
@@ -44,7 +54,7 @@ description: 垂直时间轴，标记、连接线、时间、标题与描述的�
 | `heading`     | `React.ReactNode` | 标题                                               |
 | `description` | `React.ReactNode` | 可选的描述文本                                          |
 
-### 可组合组件
+### 部件
 
 零件继承原生 DOM 属性；每个插槽的 `classNames` 覆写会与你传入的 `className` 合并，因此传入 `className` 是扩展默认值而非替换。
 

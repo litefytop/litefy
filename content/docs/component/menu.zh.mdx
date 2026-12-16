@@ -17,11 +17,27 @@ description: 可直接在文档流中使用的菜单组件，支持分组、二�
 
 <ComponentPreview name="menu-disabled" />
 
+## 解剖
+
+```tsx
+<Menu>
+  <MenuRoot>
+    <MenuHeader />
+    <MenuSeparator />
+    <MenuLabel />
+    <MenuItem />
+    <MenuSubContent>
+      <MenuItem />
+    </MenuSubContent>
+  </MenuRoot>
+</Menu>
+```
+
 ## API 参考
 
-### 高阶组件
+### 复合组件
 
-开箱即用的成品组件。
+开箱即用的复合组件。
 
 #### Menu
 
@@ -50,7 +66,7 @@ description: 可直接在文档流中使用的菜单组件，支持分组、二�
 
 ---
 
-### 可组合组件
+### 部件
 
 #### MenuRoot
 

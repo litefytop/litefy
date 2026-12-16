@@ -1,0 +1,61 @@
+---
+title: Ellipsis
+description: Single-line truncation with a trailing trigger that shows the complete original in a floating panel or expands in place
+---
+
+## Installation
+
+<Installation name="ellipsis" />
+
+## Usage
+
+Ellipsizes text that overflows one line and shows a trailing trigger: the default `mode="popover"` opens the full text in a floating panel, `mode="inline"` expands it in place.
+
+<ComponentPreview
+  name="ellipsis-basic"
+/>
+
+## API Reference
+
+### Compound Components
+
+Ready-to-use compound components.
+
+#### Ellipsis
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `children` | `React.ReactNode` | Text to display; the panel or expanded state shows the same full original |
+| `label` | `React.ReactNode` | Trailing trigger label in the collapsed state, rendered only while truncated or open/expanded, defaults to `"View full text"` |
+| `collapseLabel` | `React.ReactNode` | Collapse trigger label while expanded in `mode="inline"`, defaults to `"Show less"` |
+| `mode` | `"popover" \| "inline"` | Presentation: `popover` shows the full text in a floating panel, `inline` expands in place and grows the host, defaults to `"popover"` |
+| `open` | `boolean` | Controlled state (panel open in popover mode, expanded in inline mode); passing it makes the component controlled |
+| `defaultOpen` | `boolean` | Initial state when uncontrolled, defaults to `false` |
+| `onOpenChange` | `(open: boolean) => void` | Called when the open/expanded state changes |
+| `alignX` | `"start" \| "center" \| "end"` | Horizontal alignment of the panel against the trigger, defaults to `"start"`, popover only |
+| `placement` | `FloatingPlacement` | Overrides the floating position (defaults to bottom with a 4px gap), popover only |
+| `className` | `string` | Custom class on the root element, merged after `classNames.root` |
+| `style` | `React.CSSProperties` | Inline style on the root element, overrides `styles.root` |
+| `classNames` | `{ root?; content?; trigger?; panel?; body? }` | Slot classes for the root, content, trigger, panel and panel body; `inline` uses only the first three |
+| `styles` | `{ root?; content?; trigger?; panel?; body? }` | Inline styles for the same five slots; `inline` uses only the first three |
+| `...props` | `React.ComponentProps<"span">` | Remaining native span props pass through to the root element |
+
+## Keyboard Interactions
+
+| Key | Description |
+| --- | --- |
+| `Tab` | Focuses the trigger when truncated; nothing is focusable when the text fits |
+| `Enter` / `Space` | Native `<button>` toggles the panel (popover) or expands/collapses (inline) |
+| `ArrowDown` | Opens the panel while the trigger is focused, popover only |
+| `Esc` | Closes the panel while focus is inside it and returns focus to the trigger, popover only |
+
+## Data Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `[data-truncated]` | On the root element — present while the content overflows one line and is truncated |
+| `[data-collapsed]` | On the root element — present while the content is in the single-line truncated state (always in popover mode) |
+| `[data-expanded]` | On the root element — present while expanded in place in `inline` mode |
+| `[data-ellipsis-content]` | The truncated/expanded content node |
+| `[data-ellipsis-trigger]` | The trigger, present while truncated or while open/expanded |
+| `[data-ellipsis-body]` | The panel body container, mounted only while the panel is open in `popover` mode |

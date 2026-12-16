@@ -54,9 +54,91 @@ function highlightedIndex(viewport: HTMLElement): number | null {
     return index === -1 ? null : index;
 }
 
-function selectedRows(viewport: HTMLElement): HTMLElement[] {
-    return Array.from(viewport.querySelectorAll<HTMLElement>('[role="option"][aria-selected="true"]'));
+function checkboxInputs(container: HTMLElement): HTMLInputElement[] {
+    return Array.from(container.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'));
 }
+
+describe("CheckListBox native checkboxes", () => {
+    it("renders one native checkbox per row and toggles on click", () => {
+        const onChange = vi.fn();
+        const container = mount(<CheckListBox
+            aria-label="Status"
+            onChange={onChange}
+            options={[
+                { label: "Todo", value: "todo" },
+                { label: "Doing", value: "doing" },
+                { label: "Done", value: "done" },
+            ]}
+        />);
+        expect(container.querySelector('[role="group"]')?.getAttribute("aria-label")).toBe("Status");
+        const inputs = checkboxInputs(container);
+        expect(inputs).toHaveLength(3);
+
+        act(() => {
+            inputs[0].click();
+        });
+        expect(inputs[0].checked).toBe(true);
+        expect(onChange).toHaveBeenLastCalledWith(["todo"]);
+
+        act(() => {
+            inputs[1].click();
+        });
+        expect(onChange).toHaveBeenLastCalledWith(["todo", "doing"]);
+
+        act(() => {
+            inputs[0].click();
+        });
+        expect(inputs[0].checked).toBe(false);
+        expect(onChange).toHaveBeenLastCalledWith(["doing"]);
+    });
+
+    it("controlled value drives checked and onChange reports the next array", () => {
+        const onChange = vi.fn();
+        const container = mount(<CheckListBox
+            aria-label="Status"
+            value={["doing"]}
+            onChange={onChange}
+            options={[
+                { label: "Todo", value: "todo" },
+                { label: "Doing", value: "doing" },
+                { label: "Done", value: "done" },
+            ]}
+        />);
+        const inputs = checkboxInputs(container);
+        expect(inputs.map((el) => el.checked)).toEqual([false, true, false]);
+
+        act(() => {
+            inputs[0].click();
+        });
+        expect(onChange).toHaveBeenLastCalledWith(["doing", "todo"]);
+    });
+
+    it("disabled disables every native checkbox", () => {
+        const container = mount(<CheckListBox
+            aria-label="Status"
+            disabled
+            options={[
+                { label: "Todo", value: "todo" },
+                { label: "Doing", value: "doing" },
+            ]}
+        />);
+        expect(checkboxInputs(container).every((el) => el.disabled)).toBe(true);
+    });
+
+    it("renders grouped options under their group headings", () => {
+        const container = mount(<CheckListBox
+            aria-label="Status"
+            options={[
+                { group: "Work", options: [{ label: "Todo", value: "todo" }] },
+                { label: "Home", value: "home" },
+            ]}
+        />);
+        expect(checkboxInputs(container)).toHaveLength(2);
+        expect(container.textContent).toContain("Work");
+        expect(container.textContent).toContain("Todo");
+        expect(container.textContent).toContain("Home");
+    });
+});
 
 describe("ListBox keyboard navigation", () => {
     it("arrow keys move the highlight and Enter selects the highlighted row", () => {
@@ -100,42 +182,3 @@ describe("ListBox keyboard navigation", () => {
     });
 });
 
-describe("CheckListBox on the ListBox skeleton", () => {
-    it("Space toggles the highlighted row and rows carry aria-selected", () => {
-        const container = mount(<CheckListBox
-            aria-label="Status"
-            options={[
-                { label: "Todo", value: "todo" },
-                { label: "Doing", value: "doing" },
-                { label: "Done", value: "done" },
-            ]}
-        />);
-        const viewport = viewportOf(container);
-        viewport.focus();
-        pressKey(viewport, "ArrowDown");
-        expect(highlightedIndex(viewport)).toBe(0);
-
-        pressKey(viewport, " ");
-        expect(selectedRows(viewport).map((row) => row.textContent)).toEqual(["Todo"]);
-        expect(viewport.getAttribute("aria-multiselectable")).toBe("true");
-
-        pressKey(viewport, "ArrowDown");
-        pressKey(viewport, "Enter");
-        expect(selectedRows(viewport).map((row) => row.textContent)).toEqual(["Todo", "Doing"]);
-    });
-
-    it("clicking a row toggles its check", () => {
-        const container = mount(<CheckListBox
-            aria-label="Status"
-            options={[
-                { label: "Todo", value: "todo" },
-                { label: "Doing", value: "doing" },
-            ]}
-        />);
-        const viewport = viewportOf(container);
-        const rows = viewport.querySelectorAll<HTMLElement>('[role="option"]');
-        click(rows[0]);
-        click(rows[0]);
-        expect(selectedRows(viewport)).toHaveLength(0);
-    });
-});

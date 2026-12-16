@@ -27,10 +27,6 @@ export default function Demo() {
           <span>Selected: {SELECTED}</span>
         </>
       }
-      summary={`${(pagination.index - 1) * pageSize + 1} to ${Math.min(
-        pagination.index * pageSize,
-        TOTAL_ITEMS,
-      )} of ${TOTAL_ITEMS}`}
     />
   );
 }

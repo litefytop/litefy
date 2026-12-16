@@ -37,7 +37,11 @@ export const buttonDangerTextFaceClasses =
 export const buttonDisabledTextFaceClasses =
   "text-disabled-fg px-2 cursor-not-allowed";
 
-const frame = /* @__PURE__ */ cn(buttonTextFieldClasses, "px-control-x");
+const frame = /* @__PURE__ */ cn(
+  buttonTextFieldClasses,
+  "px-control-x",
+  "data-[icon-reserve]:[padding-inline:calc(var(--padding-control-x)+0.75rem)]",
+);
 const outlineFaceClasses =
   "cursor-pointer border-hair bg-background text-foreground shadow-frame " +
   blockMotion + " hover:bg-accent hover:text-accent-fg focus-visible:focus-ring";

@@ -17,9 +17,22 @@ description: A toggle switch component with controlled state and freely composab
 
 <ComponentPreview name="switch-disabled" />
 
+## Anatomy
+
+```tsx
+<Switch>
+  <SwitchLabel>
+    <SwitchTrack>
+      <SwitchRoot />
+      <SwitchThumb />
+    </SwitchTrack>
+  </SwitchLabel>
+</Switch>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 Ready-to-use composite component.
 
@@ -38,7 +51,7 @@ Ready-to-use composite component.
 
 ---
 
-### Composable Components
+### Parts
 
 #### SwitchRoot
 

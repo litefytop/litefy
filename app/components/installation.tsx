@@ -42,7 +42,7 @@ export function Installation({ name }: InstallationProps) {
     <Tabs
       {...labelsOf("tabsScroll", zh ? "zh" : "en")}
       options={items}
-      className="flex flex-col aspect-square md:aspect-video overflow-hidden rounded-xl border"
+      className="flex flex-col aspect-[4/3] overflow-hidden rounded-xl border"
       panelClassName="flex min-h-0 flex-1 flex-col overflow-hidden"
       classNames={{ scroller: "justify-center", content: "p-0 rounded-none" }}
     />

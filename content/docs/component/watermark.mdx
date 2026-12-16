@@ -13,9 +13,19 @@ description: Canvas watermark tiling text over content, with a composable two-pa
   name="watermark-basic"
 />
 
+## Anatomy
+
+```tsx
+<Watermark>
+  <WatermarkRoot>
+    <WatermarkCanvas />
+  </WatermarkRoot>
+</Watermark>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 Ready-made composite components.
 
@@ -44,7 +54,7 @@ Composite watermark: root container (looks via `classNames.root`), the tiled can
 
 ---
 
-### Composable Components
+### Parts
 
 #### WatermarkRoot
 

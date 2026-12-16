@@ -5,7 +5,7 @@ import { ArrowUpIcon } from "../icons/icon-arrow-up";
 import { ArrowUpDownIcon } from "../icons/icon-arrow-up-down";
 import { GripVerticalIcon } from "../icons/icon-grip-vertical";
 import { ListFilterIcon } from "../icons/icon-list-filter";
-import { ButtonRoot } from "./button";
+import { Button } from "./button";
 import { Popover } from "./popover";
 import { applyFilters, type FilterRule } from "../utils/filter-query";
 import { useDrag } from "../utils/use-drag";
@@ -30,6 +30,7 @@ export interface DataTableProps<T> extends TableProps<T> {
     defaultFilters?: FilterRule[];
     onFiltersChange?: (rules: FilterRule[]) => void;
     remoteFilters?: boolean;
+    remoteSort?: boolean;
     filter?: React.ComponentType<DataTableFilterProps<T>>;
     columnOrder?: string[];
     defaultColumnOrder?: string[];
@@ -258,12 +259,12 @@ function SortMenu({ field, header, options, sequence, onSort, texts, classNames 
     >
       <div className={classNames?.sortGroup}>
         {}
-        <ButtonRoot type="button" data-variant="text" data-pure-icon aria-label={texts.sortAscendingText} className={classNames?.sortButton ?? classNames?.filterButton} onClick={() => applyShortcut("asc")}>
+        <Button type="button" data-variant="text" data-pure-icon aria-label={texts.sortAscendingText} className={classNames?.sortButton ?? classNames?.filterButton} onClick={() => applyShortcut("asc")}>
           <ArrowUpIcon aria-hidden />
-        </ButtonRoot>
-        <ButtonRoot type="button" data-variant="text" data-pure-icon aria-label={texts.sortDescendingText} className={classNames?.sortButton ?? classNames?.filterButton} onClick={() => applyShortcut("desc")}>
+        </Button>
+        <Button type="button" data-variant="text" data-pure-icon aria-label={texts.sortDescendingText} className={classNames?.sortButton ?? classNames?.filterButton} onClick={() => applyShortcut("desc")}>
           <ArrowDownIcon aria-hidden />
-        </ButtonRoot>
+        </Button>
       </div>
       <div className={classNames?.sequenceList} data-sortable-scroll="">
         {}
@@ -277,7 +278,7 @@ function SortMenu({ field, header, options, sequence, onSort, texts, classNames 
           className={classNames?.sequenceRow}
           onPointerDown={drag.handlePointerDown}
         >
-          <button
+          <Button
             type="button"
             data-drag-handle=""
             aria-label={`${value}, ${texts.sequenceHandleText}`}
@@ -285,7 +286,7 @@ function SortMenu({ field, header, options, sequence, onSort, texts, classNames 
             onKeyDown={(event) => drag.handleKeyDown(event, index)}
           >
             <GripVerticalIcon aria-hidden />
-          </button>
+          </Button>
           <span className="min-w-0 flex-1 truncate">{value}</span>
         </div>))}
       </div>
@@ -331,7 +332,7 @@ function ColumnsMenu({ columns, visible, onChange, onOrderChange, texts, classNa
               ref={drag.setRowRef(index)}
               className={classNames?.columnsRow}
             >
-              <button
+              <Button
                 type="button"
                 data-drag-handle=""
                 aria-label={`${label}, ${texts.sequenceHandleText}`}
@@ -340,7 +341,7 @@ function ColumnsMenu({ columns, visible, onChange, onOrderChange, texts, classNa
                 onKeyDown={(event) => drag.handleKeyDown(event, index)}
               >
                 <GripVerticalIcon aria-hidden />
-              </button>
+              </Button>
               <ValueRow
                 text={label}
                 checked={visible.includes(column.key)}
@@ -375,6 +376,7 @@ export function DataTable<T extends object>({
     defaultFilters,
     onFiltersChange,
     remoteFilters = false,
+    remoteSort = false,
     filter: FilterPanel,
     columnOrder: orderProp,
     defaultColumnOrder,
@@ -448,7 +450,7 @@ export function DataTable<T extends object>({
     );
 
     const rows = React.useMemo(() => {
-        if (!sort)
+        if (!sort || remoteSort)
             return filteredRows;
         const column = columns.find((item) => item.key === sort.key);
         const sequence = sort.sequence;
@@ -469,7 +471,7 @@ export function DataTable<T extends object>({
             return COLLATOR.compare(textOf(a, sort.key), textOf(b, sort.key));
         });
         return sort.direction === "desc" ? ascending.toReversed() : ascending;
-    }, [filteredRows, sort, columns]);
+    }, [filteredRows, sort, columns, remoteSort]);
 
     const toggleSort = (field: string) => {
         if (sort?.key !== field)
@@ -502,7 +504,7 @@ export function DataTable<T extends object>({
                     onSort={notifySort}
                     texts={texts}
                     classNames={classNames}
-                  />) : (<ButtonRoot
+                  />) : (<Button
                     type="button"
                     data-variant="text"
                     aria-label={`Sort ${headerText}`}
@@ -515,7 +517,7 @@ export function DataTable<T extends object>({
                     {active
                         ? sort?.direction === "desc" ? <ArrowDownIcon aria-hidden /> : <ArrowUpIcon aria-hidden />
                         : <ArrowUpDownIcon aria-hidden />}
-                  </ButtonRoot>))}
+                  </Button>))}
                   {filterable && FilterPanel && (<FilterPanel
                     column={column}
                     data={data}

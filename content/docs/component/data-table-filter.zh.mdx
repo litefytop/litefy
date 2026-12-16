@@ -18,6 +18,27 @@ description: 列头筛选面板——确认式草稿面板，文字列多值检�
 | 数字 | 条件行（操作符 + 数字） | `gt` / `gte` / `lt` / `lte`，大于 + 小于即区间 |
 | 日期 | 区间选择器 + 快捷项 | 双端 `between`，单端 `after` / `before` |
 
+## 解剖
+
+```tsx
+<DataTableFilter>
+  <Popover>
+    <Button />
+    <PopoverContent>
+      <DatePicker />
+      <MultiComboboxRoot>
+        <MultiComboboxSearch />
+        <MultiComboboxList />
+        <MultiComboboxHints />
+        <MultiComboboxSelected />
+      </MultiComboboxRoot>
+      <Checkbox />
+      <Button />
+    </PopoverContent>
+  </Popover>
+</DataTableFilter>
+```
+
 ## API 参考
 
 ### DataTableFilter

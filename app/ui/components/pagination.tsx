@@ -2,10 +2,8 @@
 import * as React from "react";
 import { ChevronLeftIcon } from "../icons/icon-chevron-left";
 import { ChevronRightIcon } from "../icons/icon-chevron-right";
-import { ChevronsLeftIcon } from "../icons/icon-chevrons-left";
-import { ChevronsRightIcon } from "../icons/icon-chevrons-right";
 import { MoreHorizontalIcon } from "../icons/icon-more-horizontal";
-import { Button, ButtonRoot } from "./button";
+import { Button } from "./button";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 export interface PaginationRootProps extends Omit<React.ComponentProps<"nav">, "className"> {
     className?: string;
@@ -13,27 +11,16 @@ export interface PaginationRootProps extends Omit<React.ComponentProps<"nav">, "
 export function PaginationRoot(props: PaginationRootProps) {
     return <nav aria-label="pagination" {...props}/>;
 }
-export interface PaginationFirstProps extends Omit<React.ComponentProps<typeof ButtonRoot>, "className"> {
+export interface PaginationPrevProps extends Omit<React.ComponentProps<typeof Button>, "className"> {
     className?: SlotClassName;
 }
-export interface PaginationPrevProps extends Omit<React.ComponentProps<typeof ButtonRoot>, "className"> {
+export interface PaginationNextProps extends Omit<React.ComponentProps<typeof Button>, "className"> {
     className?: SlotClassName;
 }
-export interface PaginationNextProps extends Omit<React.ComponentProps<typeof ButtonRoot>, "className"> {
-    className?: SlotClassName;
-}
-export interface PaginationLastProps extends Omit<React.ComponentProps<typeof ButtonRoot>, "className"> {
-    className?: SlotClassName;
-}
-function PaginationNavButton({ label, children, className, ...props }: PaginationFirstProps & {
+function PaginationNavButton({ label, children, className, ...props }: PaginationPrevProps & {
     label: string;
 }) {
     return (<Button type="button" aria-label={label} {...props} className={resolveSlotClassName(className, { disabled: Boolean(props.disabled) })} icon={children}/>);
-}
-export function PaginationFirst(props: PaginationFirstProps) {
-    return (<PaginationNavButton label="First page" {...props}>
-      <ChevronsLeftIcon />
-    </PaginationNavButton>);
 }
 export function PaginationPrev(props: PaginationPrevProps) {
     return (<PaginationNavButton label="Previous page" {...props}>
@@ -43,11 +30,6 @@ export function PaginationPrev(props: PaginationPrevProps) {
 export function PaginationNext(props: PaginationNextProps) {
     return (<PaginationNavButton label="Next page" {...props}>
       <ChevronRightIcon />
-    </PaginationNavButton>);
-}
-export function PaginationLast(props: PaginationLastProps) {
-    return (<PaginationNavButton label="Last page" {...props}>
-      <ChevronsRightIcon />
     </PaginationNavButton>);
 }
 export interface PaginationEllipsisProps extends Omit<React.ComponentProps<"span">, "className" | "children"> {
@@ -129,9 +111,9 @@ function buildPageItems(page: number, totalPages: number, siblingCount: number):
 export function PaginationPages({ page, totalPages, siblingCount = 1, onPageChange, className, style, classNames, styles, }: PaginationPagesProps) {
     const items = React.useMemo(() => buildPageItems(page, totalPages, siblingCount), [page, totalPages, siblingCount]);
     return (<div className={className} style={style}>
-      {items.map(({ key, page: pageNumber }) => pageNumber === undefined ? (<PaginationEllipsis key={key} className={classNames?.ellipsis} style={styles?.ellipsis}/>) : (<ButtonRoot key={key} type="button" aria-current={pageNumber === page ? "page" : undefined} onClick={() => onPageChange?.(pageNumber)} className={classNames?.page} style={styles?.page}>
+      {items.map(({ key, page: pageNumber }) => pageNumber === undefined ? (<PaginationEllipsis key={key} className={classNames?.ellipsis} style={styles?.ellipsis}/>) : (<Button key={key} type="button" aria-current={pageNumber === page ? "page" : undefined} onClick={() => onPageChange?.(pageNumber)} className={classNames?.page} style={styles?.page}>
             {pageNumber}
-          </ButtonRoot>))}
+          </Button>))}
     </div>);
 }
 export interface PaginationProps {
@@ -154,7 +136,6 @@ export interface PaginationProps {
         controls?: string;
         actions?: string;
         nav?: SlotClassName;
-        boundary?: SlotClassName;
         pageInput?: string;
         pageTotal?: string;
     };
@@ -167,7 +148,6 @@ export interface PaginationProps {
         controls?: React.CSSProperties;
         actions?: React.CSSProperties;
         nav?: React.CSSProperties;
-        boundary?: React.CSSProperties;
         pageInput?: React.CSSProperties;
         pageTotal?: React.CSSProperties;
     };
@@ -203,12 +183,10 @@ export function Pagination({ page, totalPages, onPageChange, statusBar, pageSize
               {summary}
             </PaginationSummary>)}
           <div className={classNames?.actions} style={styles?.actions}>
-            <PaginationFirst disabled={atStart} onClick={() => onPageChange?.(1)} className={classNames?.boundary} style={styles?.boundary}/>
             <PaginationPrev disabled={atStart} onClick={() => onPageChange?.(page - 1)} className={classNames?.nav} style={styles?.nav}/>
             <PaginationPageInput page={page} totalPages={totalPages} onPageChange={onPageChange} className={classNames?.pageInput} style={styles?.pageInput}/>
-            <span className={classNames?.pageTotal} style={styles?.pageTotal}>{`/ ${totalPages}`}</span>
+            <span className={classNames?.pageTotal} style={styles?.pageTotal}>{`of ${totalPages}`}</span>
             <PaginationNext disabled={atEnd} onClick={() => onPageChange?.(page + 1)} className={classNames?.nav} style={styles?.nav}/>
-            <PaginationLast disabled={atEnd} onClick={() => onPageChange?.(totalPages)} className={classNames?.boundary} style={styles?.boundary}/>
           </div>
         </div>
       </div>

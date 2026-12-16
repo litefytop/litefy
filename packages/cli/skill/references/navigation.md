@@ -11,13 +11,10 @@
 
 - Renders `items` in order; the last entry is the current page.
 
-## PageNav
-
-- Two forms: `previous` / `next` buttons for a page foot, and `items` as inline text links inside a page. Navigation is handed back through `onNavigate`.
-
 ## Pagination
 
 - A fully controlled view component; pair it with `usePagination` for the state.
+- The bar runs on a 32px dense tier via local control-size token overrides; all controls in the bar are square-cornered (`rounded-none`); the action cluster keeps only previous / next ghost icon buttons, and the current page is a compact bordered square input followed by `of total` (`x of total`), so any page is reached by typing its number.
 
 ## Pager
 

@@ -11,9 +11,29 @@ description: Data table with sorting, column order and visibility — the header
 
 <ComponentPreview name="data-table-basic" />
 
+## Anatomy
+
+```tsx
+<DataTable>
+  <TableGrid>
+    <TableRoot>
+      <Popover>
+        <Button />
+        <PopoverContent>
+          <Button />
+          <ValueRow />
+        </PopoverContent>
+      </Popover>
+      <TableHead />
+      <TableBody />
+    </TableRoot>
+  </TableGrid>
+</DataTable>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 #### DataTable
 
@@ -23,6 +43,7 @@ A data table. Inherits every [Table](/en/docs/component/table) prop (`caption` /
 | :--- | :--- | :--- |
 | `sort` | `SortState<T>` | Sort state; omitted uses internal state, `null` means no sorting |
 | `onSortChange` | `(sort: SortState<T>) => void` | Fires on sort change, controlled or not |
+| `remoteSort` | `boolean` | Turns off built-in sorting while the sort state still reports and row order comes from remote data; defaults to `false` |
 | `filters` | `FilterRule[]` | Filter rules; omitted uses internal state |
 | `defaultFilters` | `FilterRule[]` | Initial rules when uncontrolled, defaults to `[]` |
 | `onFiltersChange` | `(rules: FilterRule[]) => void` | Fires on rule change, controlled or not |

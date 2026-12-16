@@ -1,13 +1,9 @@
 "use client";
 import * as React from "react";
-import { Radio as RadioHeadless, useRadioGroupSelection } from "./radio";
-import type { RadioProps } from "./radio";
-import {
-  Checkbox as CheckboxHeadless,
-  checkboxGroupArrowNav,
-  useCheckboxGroupSelection,
-} from "./checkbox";
+import { Checkbox } from "./checkbox";
 import type { CheckboxClassNames, CheckboxProps } from "./checkbox";
+import { Radio } from "./radio";
+import type { RadioProps } from "./radio";
 
 export interface CardSelectClassNames extends CheckboxClassNames {
   content?: string;
@@ -61,7 +57,7 @@ export function CardSelect({
   ...props
 }: CardSelectProps) {
   return (
-    <CheckboxHeadless
+    <Checkbox
       {...props}
       classNames={{
         input: classNames?.input,
@@ -77,67 +73,7 @@ export function CardSelect({
         classNames={classNames}
         styles={styles}
       />
-    </CheckboxHeadless>
-  );
-}
-
-interface CardSelectOptionItemProps {
-  label: React.ReactNode;
-  description?: React.ReactNode;
-  classNames?: CardSelectClassNames;
-  styles?: CardSelectStyles;
-}
-function SingleCardItem({
-  label,
-  description,
-  classNames,
-  styles,
-  ...props
-}: CardSelectOptionItemProps & Omit<RadioProps, "children" | "indicator" | "classNames" | "styles">) {
-  return (
-    <RadioHeadless
-      {...props}
-      classNames={{
-        input: classNames?.input,
-        indicator: classNames?.indicator,
-        label: classNames?.label,
-      }}
-      styles={{ indicator: styles?.indicator, label: styles?.label }}
-    >
-      <CardBody
-        label={label}
-        description={description}
-        classNames={classNames}
-        styles={styles}
-      />
-    </RadioHeadless>
-  );
-}
-function MultipleCardItem({
-  label,
-  description,
-  classNames,
-  styles,
-  ...props
-}: CardSelectOptionItemProps & Omit<CheckboxProps, "children" | "lineThrough" | "indicator" | "classNames" | "styles">) {
-  return (
-    <CheckboxHeadless
-      {...props}
-      classNames={{
-        input: classNames?.input,
-        indicator: classNames?.indicator,
-        label: classNames?.label,
-        icon: classNames?.icon,
-      }}
-      styles={{ indicator: styles?.indicator, label: styles?.label }}
-    >
-      <CardBody
-        label={label}
-        description={description}
-        classNames={classNames}
-        styles={styles}
-      />
-    </CheckboxHeadless>
+    </Checkbox>
   );
 }
 
@@ -183,117 +119,121 @@ export type CardSelectGroupProps =
   | CardSelectSingleGroupProps
   | CardSelectMultipleGroupProps;
 
-function SingleCardGroup({
-  options,
-  value,
-  defaultValue,
-  onValueChange,
-  name,
-  disabled,
-  label,
-  className,
-  classNames,
-  common,
-  "aria-label": ariaLabel,
-}: CardSelectSingleGroupProps) {
-  const { value$, handleSelect, rootRef } = useRadioGroupSelection({
-    value,
-    defaultValue,
-    onValueChange,
-    name,
-  });
-  const labelId = `${React.useId()}-label`;
-  const autoName = React.useId();
-  const groupName = name ?? autoName;
-  return (
-    <div
-      ref={rootRef}
-      role="radiogroup"
-      aria-label={label === undefined ? ariaLabel : undefined}
-      aria-labelledby={label === undefined ? undefined : labelId}
-      className={[classNames?.root, className].filter(Boolean).join(" ")}
-    >
-      {label !== undefined && (
-        <span id={labelId} className={classNames?.groupLabel}>
-          {label}
-        </span>
-      )}
-      {options.map((option) => (
-        <SingleCardItem
-          key={option.value}
-          id={option.id}
-          value={option.value}
-          name={groupName}
-          disabled={disabled || option.disabled}
-          checked={value$ === option.value}
-          onCheckedChange={() => handleSelect(option.value)}
-          classNames={option.classNames ?? common?.classNames}
-          styles={option.styles ?? common?.styles}
-          label={option.label}
-          description={option.description}
-        />
-      ))}
-    </div>
-  );
-}
-
 const EMPTY_VALUES: string[] = [];
-function MultipleCardGroup({
-  options,
-  value,
-  defaultValue = EMPTY_VALUES,
-  onChange,
-  name,
-  disabled,
-  label,
-  className,
-  classNames,
-  common,
-  "aria-label": ariaLabel,
-}: CardSelectMultipleGroupProps) {
-  const { selectedSet, handleToggle, rootRef } = useCheckboxGroupSelection({
-    value,
-    defaultValue,
-    onChange,
-    name,
-  });
-  const labelId = `${React.useId()}-label`;
-  return (
-    <div
-      ref={rootRef}
-      role="group"
-      aria-label={label === undefined ? ariaLabel : undefined}
-      aria-labelledby={label === undefined ? undefined : labelId}
-      className={[classNames?.root, className].filter(Boolean).join(" ") || undefined}
-      onKeyDown={checkboxGroupArrowNav}
-    >
-      {label !== undefined && (
-        <span id={labelId} className={classNames?.groupLabel}>
-          {label}
-        </span>
-      )}
-      {options.map((option) => (
-        <MultipleCardItem
-          key={option.value}
-          id={option.id}
-          value={option.value}
-          name={name}
-          disabled={disabled || option.disabled}
-          checked={selectedSet.has(option.value)}
-          onCheckedChange={() => handleToggle(option.value)}
-          classNames={option.classNames ?? common?.classNames}
-          styles={option.styles ?? common?.styles}
-          label={option.label}
-          description={option.description}
-        />
-      ))}
-    </div>
-  );
+
+function checkedValuesOf(root: HTMLElement | null): string[] {
+  return root
+    ? Array.from(root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]:checked')).map(
+        (el) => el.value,
+      )
+    : [];
 }
 
 export function CardSelectGroup(props: CardSelectGroupProps) {
-  if (props.mode === "multiple") {
-    return <MultipleCardGroup {...props} />;
-  }
-  return <SingleCardGroup {...props} />;
+  const { options, disabled, label, className, classNames, common, "aria-label": ariaLabel } = props;
+  const multiple = props.mode === "multiple";
+  const autoName = React.useId();
+  const name = props.name ?? autoName;
+  const labelId = `${React.useId()}-label`;
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const [innerValue, setInnerValue] = React.useState<string | undefined>(
+    props.mode === "multiple" ? undefined : props.defaultValue,
+  );
+  const handleChange = (value: string, checked: boolean) => {
+    if (props.mode !== "multiple") {
+      if (!checked) return;
+      if (props.value === undefined) setInnerValue(value);
+      props.onValueChange?.(value);
+      return;
+    }
+    if (props.value !== undefined) {
+      const next = checked
+        ? [...props.value, value]
+        : props.value.filter((item) => item !== value);
+      props.onChange?.(next);
+      return;
+    }
+    props.onChange?.(checkedValuesOf(rootRef.current));
+  };
+  const isChecked = (value: string): boolean => {
+    if (multiple) {
+      return props.value !== undefined
+        ? props.value.includes(value)
+        : (props.defaultValue ?? EMPTY_VALUES).includes(value);
+    }
+    return (props.value !== undefined ? props.value : innerValue) === value;
+  };
+  return (
+    <div
+      ref={rootRef}
+      role={multiple ? "group" : "radiogroup"}
+      aria-label={label === undefined ? ariaLabel : undefined}
+      aria-labelledby={label === undefined ? undefined : labelId}
+      className={[classNames?.root, className].filter(Boolean).join(" ") || undefined}
+    >
+      {label !== undefined && (
+        <span id={labelId} className={classNames?.groupLabel}>
+          {label}
+        </span>
+      )}
+      {options.map((option) => {
+        const optionClassNames = option.classNames ?? common?.classNames;
+        const optionStyles = option.styles ?? common?.styles;
+        const stateProps = multiple
+          ? props.value !== undefined
+            ? { checked: props.value.includes(option.value) }
+            : { defaultChecked: isChecked(option.value) }
+          : { checked: isChecked(option.value) };
+        const body = (
+          <CardBody
+            label={option.label}
+            description={option.description}
+            classNames={optionClassNames}
+            styles={optionStyles}
+          />
+        );
+        if (multiple) {
+          return (
+            <Checkbox
+              key={option.value}
+              id={option.id}
+              value={option.value}
+              name={name}
+              disabled={disabled || option.disabled}
+              {...stateProps}
+              onCheckedChange={(checked) => handleChange(option.value, checked)}
+              classNames={{
+                input: optionClassNames?.input,
+                indicator: optionClassNames?.indicator,
+                label: optionClassNames?.label,
+                icon: optionClassNames?.icon,
+              }}
+              styles={{ indicator: optionStyles?.indicator, label: optionStyles?.label }}
+            >
+              {body}
+            </Checkbox>
+          );
+        }
+        const radioProps: RadioProps = {
+          id: option.id,
+          value: option.value,
+          name,
+          disabled: disabled || option.disabled,
+          ...stateProps,
+          onCheckedChange: (checked) => handleChange(option.value, checked),
+          classNames: {
+            input: optionClassNames?.input,
+            indicator: optionClassNames?.indicator,
+            label: optionClassNames?.label,
+          },
+          styles: { indicator: optionStyles?.indicator, label: optionStyles?.label },
+        };
+        return (
+          <Radio key={option.value} {...radioProps}>
+            {body}
+          </Radio>
+        );
+      })}
+    </div>
+  );
 }

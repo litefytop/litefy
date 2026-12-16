@@ -21,9 +21,20 @@ description: 拖拽上传区域组件，支持本地校验、拖拽上传，并�
 
 <ComponentPreview name="upload-disabled" />
 
+## 解剖
+
+```tsx
+<Upload>
+  <UploadRoot>
+    <UploadHiddenInput />
+    <UploadDropzone />
+  </UploadRoot>
+</Upload>
+```
+
 ## API 参考
 
-### 高阶组件
+### 复合组件
 
 #### Upload
 
@@ -50,7 +61,7 @@ description: 拖拽上传区域组件，支持本地校验、拖拽上传，并�
 
 ---
 
-### 可组合组件
+### 部件
 
 纯展示零件，不内置状态与交互，供高级使用者自由拼装。
 

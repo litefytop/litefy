@@ -1,11 +1,12 @@
 # MultiCombobox 骨架（app/ui/components/multi-combobox.tsx）
 
-做什么：MultiCombobox 骨架——完整件 + 零件（用户定 2026-12-16：能拆的地方全拆成零件，范式照 Picker / FloatingToc）：多值组合框——输入检索候选、选中后落到「已选」chip 行；状态原子在 [use-multi-combobox](../utils/use-multi-combobox.md)，本文件只管拼装与 DOM。
+做什么：MultiCombobox 骨架——完整件 + 零件（用户定 2026-12-16：能拆的地方全拆成零件，范式照 ComboboxField / FloatingToc）：多值组合框——输入检索候选、选中后落到「已选」chip 行；状态内核 `useMultiCombobox` 住本文件（用户定 2026-12-16：非通用 hook 不独立建 utils 模块，随归属组件分发），本文件管状态内核 + 拼装与 DOM。
 
 ## 组合
 
-- [use-multi-combobox](../utils/use-multi-combobox.md) — 状态原子 `useMultiCombobox`（值 / 候选 / 键盘内核）与 `MultiComboboxFetcher` 类型
-- [button](./button.md) — 使用其 `ButtonRoot`（Clear / 删除钮）
+- [listbox](./listbox.md) — 使用其 `ListBox` 与 `useListBoxNavigation`（状态内核的键盘接线）
+- [use-remote-pagination](../utils/use-remote-pagination.md) — 状态内核用其 `useRemotePagination`（远程候选分页）
+- [button](./button.md) — 使用其 `Button`（Clear / 删除钮）
 - [listbox](./listbox.md) — 使用其 `ListBox`
 - [popover](./popover.md) — 完整件用其 `Popover`、`PopoverAlignX`（`aria-haspopup="dialog"`）
 - [icon-chevron-down](../icons/icon-chevron-down.md) — 使用其 `ChevronDownIcon`
@@ -14,8 +15,8 @@
 
 ## 步骤
 
-- 职责（用户定 2026-12-16 重构，推翻 12-16 前的 `MultiComboboxPanel` 中间件）：触发器子内容零件 Summary / Chevron，面板零件 Root / Search / List / Hints / Selected / Chip；完整件 `MultiCombobox` 自拼面板举起，宿主（DataTableFilter 文字列的 `TextValueEditor`）用同一批零件 + hook 自行拼装——中间件消失。
-- 触发器（用户定 2026-12-16）：字段脸普通按钮、与 MultiSelect 触发钮同款——摘要 `Selected (n)`（复用 `texts.selectedLabel`），空态 `texts.triggerPlaceholder` + `data-empty`；面板走 `Popover` 组合（不用 Picker：那是单值输入字段的机器），新增 `open` / `defaultOpen` / `onOpenChange`、`alignX`（默认 `start`）、`placement`、`renderTrigger`（自绘触发钮内容）；打开后焦点落到检索输入框（浮层骨架只聚焦面板壳），值状态住触发器层（非受控时）、面板始终受控。
+- 职责（用户定 2026-12-16 重构，推翻 12-16 前的 `MultiComboboxPanel` 中间件）：触发器子内容零件 Summary / Chevron，面板零件 Root / Search / List / Hints / Selected / Chip；完整件 `MultiCombobox` 自拼面板举起，宿主（DataTableFilter 文字列的 `TextValueEditor`）用同一批零件 + 状态内核自行拼装——中间件消失。
+- 触发器（用户定 2026-12-16）：字段脸普通按钮、与 MultiSelect 触发钮同款——摘要 `Selected (n)`（复用 `texts.selectedLabel`），空态 `texts.triggerPlaceholder` + `data-empty`；面板走 `Popover` 组合（不用 ComboboxField：那是单值输入字段的机器），新增 `open` / `defaultOpen` / `onOpenChange`、`alignX`（默认 `start`）、`placement`、`renderTrigger`（自绘触发钮内容）；打开后焦点落到检索输入框（浮层骨架只聚焦面板壳），值状态住触发器层（非受控时）、面板始终受控。
 - 值：`value` / `defaultValue` / `onValueChange(values: string[])`——选中即回调，去重、保加入顺序；`Clear` 清空。零件层不持值：`MultiComboboxSelected` / `MultiComboboxChip` 是 props 驱动哑件。
 - 候选（用户定 2026-12-10）：`options` 静态候选或 `fetcher({ keyword, page, size })` 远程检索（内核经 `useRemotePagination`，滚动到底 `loadMore`）；零件 `MultiComboboxList` 包 `ListBox`，`onScrollBottom` 由宿主或完整件接 `hasMore` / `loadMore`。
 - 自由值：输入非空、当前无高亮候选时按 Enter 把输入原文作为精确值加入已选——远程没命中但用户知道值（姓名全称）时仍能落值。
@@ -29,5 +30,6 @@
 ### 导出
 
 - 零件：`MultiComboboxRoot`、`MultiComboboxSearch`、`MultiComboboxList`、`MultiComboboxHints`、`MultiComboboxSelected`、`MultiComboboxChip`、`MultiComboboxSummary`、`MultiComboboxChevron`
-- 类型：`MultiComboboxProps`、`MultiComboboxClassNames`、`MultiComboboxTexts`、`MultiComboboxStyles`、`MultiComboboxSearchProps`、`MultiComboboxListProps`（re-export `MultiComboboxFetcher` / `MultiComboboxFetcherParams`）
+- 类型：`MultiComboboxProps`、`MultiComboboxClassNames`、`MultiComboboxTexts`、`MultiComboboxStyles`、`MultiComboboxSearchProps`、`MultiComboboxListProps`、`MultiComboboxFetcher`、`MultiComboboxFetcherParams`（本模块定义）
+- 状态内核：`useMultiCombobox`、`UseMultiComboboxOptions`、`UseMultiComboboxReturn`（本模块定义，DataTableFilter 文字列复用）
 - 成品：`MultiCombobox`（完整件，零件拼装）

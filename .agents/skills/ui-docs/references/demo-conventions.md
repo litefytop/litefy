@@ -79,19 +79,19 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - dialog：`basic` 触发钮 + 正文段落 + Continue 确认钮，Continue 传 `mx-auto w-full` 水平居中，尺寸档不变（宽度上限由皮肤 20rem 自答），不压缩按钮尺寸；`command` 四类命令式枚举。
 - dropdown-select（用户定 2026-12-13 独立组件）：`basic` 单实例默认档（顶栏 / 侧栏语言切换，值常驻钮上，选项 English / Chinese / Japanese）、`compact` 紧凑档、`narrow` 窄格（紧凑档 + 触发钮 `w-16`，值读全，选项 High / Mid / Low）；三者直接返回组件，只进文档页、不进示例墙。demo 归 `dropdown-select/`，不留在 `select/`。
 - disclosure 六件：`basic` 默认形态、`borderless` 变体单实例、`direction` 单实例 `direction="up"`、`disabled`、`group` 原生 `name` 同名互斥组、`group-accordion` accordion 互斥模式。
+- ellipsis：`basic` 单实例长句（容器 `max-w-sm` 约束宽度触发单行省略，触发钮用默认文案 `View full text`）；只进文档页。
 - drawer：`basic` 默认形态（不传 `drag`）、`expandable` 内置拖拽档（`drag` 布尔，bottom placement，拖拽调高度，骨架自管尺寸）；定制拖拽语义不进 demo，归原子件 `DrawerDrag` + `useDrag` 自组。
 - form 三件：`basic` 单 Form 实例（浮动标签正本）、`fields` 多控件同挂（Input + Select + MultiSelect + FormSubmit，演示「字段串联」——多控件同挂是多控件跟随机制的组成部分，不算多实例违规）、`columns={2}` 让 body 网格出两列 20rem 列轨（随窄容器收缩），标题说明放 `header`、跨列全宽 FormSubmit 放 `footer`——按钮不进字段网格，避免被单列轨挤压；FormSubmit 与操作行放 `footer` 槽。
 - group：`basic` 三枚 outline 按钮拼胶囊 chip（用户定 2026-12-09：group 就是 group——按钮簇 demo 恢复，字段框拆出为 Field 组件；group 页只讲胶囊容器，字段机制不再挂 group 名下）。
 - field：`basic` 无前缀单实例 Input 带 label（label 沉值线当占位、聚焦或有值浮进上边线豁口）+ `prefix` 带 leading/trailing 各一页（用户定 2026-12-09：无前缀与前缀各配一个 demo——前缀在场标签常浮嵌进豁口，插槽落进值区文字带；均直接返回组件，免居中容器豁免）。
 - input 三件：`basic` 前后置插槽、`field` 单实例带 label（浮动标签正本）、`disabled` 带种子值展示禁用观感；三者直接返回组件（免居中容器豁免）。
 - line-chart（用户定 2026-12-16 卡面 demo 并入 basic——卡面是消费方拿 `card` 类做的组合，不算组件能力）：`basic` 四系列时序线叠卡面（`card bg-card p-4 text-card-fg`）、`area` 双系列面积；取色由组件按系列数自答——≤5 系列走 `mono` 同族阶梯、≥6 才走 `fixed` 分类色板（用户定 2026-12-16：5 个颜色以内一律同色板），demo 不传 `stroke`、不设 `--chart-palette-mode`（判据见 ui/components/line-chart.md）。
-- list：`basic` + `vertical` 两个 demo；竖排只放 2 条短标题条目（媒体通栏 + 独立卡面，不带 description），避免 16:9 舞台装不下；`List` 的真实用法以整页模板 `templates/article-list`（富槽位）承载——模板不进示例墙，不占组件 demo 名额。
+- list：`basic` + `vertical` 两个 demo；竖排只放 2 条短标题条目（媒体通栏 + 独立卡面，不带 description），避免 4:3 舞台装不下；`List` 的真实用法以整页模板 `templates/article-list`（富槽位）承载——模板不进示例墙，不占组件 demo 名额。
 - listbox：`basic` 分组任务清单（`ListBox` + 组头）、`compact` 紧凑档（`size="compact"`，28px 行、去行分隔线、组头同步收紧）。
 - masonry：basic 是图片墙——Masonry 挂 Image（skins）条目，高度内联 `aspectRatio` 按图片比例错落、不依赖图片加载；每张传 `previewSrc`（同 seed 低清小图）渐进加载、`fullSrc`（大图）点击放大；图源 picsum.photos，seed 固定。load-more 是懒加载图片墙——照片池 seed 固定 15 张，初始 6 条、哨兵触底每次追加 3 张，池子耗尽 `hasMore` 自动停观察；`root` 指向哨兵最近的滚动容器（预览舞台内滚动按容器相交触发，与浏览器视口无关）；条目内联 `aspectRatio` 预留尺寸（替身后端下发的图片元数据）；滚动加载属数据层编排，API 归 utils/use-load-more 文档。
 - number-field 三件：`basic` 前后置插槽裸用、`field` 双实例（Quantity 裸用带 description、Price 由 `FormField` 包住做 blur 校验且带 prefix）、`disabled` 带种子值展示禁用观感；行内步进器场景归 `number-stepper/`（用户定 2026-12-11 拆分）。
 - number-stepper 两件（用户定 2026-12-11 拆分自 number-field）：`basic` 行内步进器——Card 内购物清单多实例步进（qty 受控 Map + 小计汇总，展示 list 行内批量场景，不进示例墙）、`disabled` 带种子值展示禁用观感。
 - number-range-input 两件：`basic` 受控区间（useState 正本、`startPlaceholder="Min"` / `endPlaceholder="Max"`、`maxLength={5}`）、`disabled` 带种子值展示禁用观感；两者直接返回组件（免居中容器豁免）。
-- page-nav（用户定 2026-12-12）：`basic` 页尾按钮型（`variant="button"`，缺省）——透明底、悬停换 accent 背景色与配对前景色，方向图标走 `previousIcon` / `nextIcon`（缺省内置左右箭头）；`inline` 页内文字型（`variant="text"` + `items`）——同一组件渲染常驻下划线的链接清单（`justify-center` 居中），文档「文字型」节挂载，不进示例墙。
 - password 三件：`basic` 无标签的密码输入框、`field` 单实例带 label（多行域的标签正本）、`disabled` 原生禁用观感；三者直接返回组件（免居中容器豁免）。
 - popover：basic 是自定义内容面板，不是菜单——设置卡式面板（面板标题 + 分节分段控件与开关的通用偏好内容），形态呼应外观与动效面板（`.agents/docs/blueprints/app/components/appearance-panel.md`）但不读写全局主题/动效状态，只演示「内容完全自定义」；`alignX` start/center/end 三实例枚举保留（对齐是 Popover 本体属性，同属性枚举合规），内容面板给固定宽度档，避免塌成菜单宽。
 - progress：basic 根带 `w-full` 通栏承载——示例墙缩放内层列向 `items-center` 只居中不撑宽，无定宽根缩成 fit-content，根内 `w-full` 子件循环解析塌缩成内容宽（轨道空盒贡献 0）；按钮按阶段出：idle 只 `Start`；running 出 `Pause` / `Abort` / `Reset`；paused 首钮换 `Resume`、`Abort` / `Reset` 留守；complete / aborted 只余 `Reset`——终止后 Pause / Abort 无意义，回 idle 须经 Reset。

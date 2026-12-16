@@ -565,7 +565,7 @@ export function FilterCombobox({
 
     return (
         <div {...rest} style={styles?.root ? { ...style, ...styles.root } : style} className={[classNames?.root, className].filter(Boolean).join(" ") || undefined} data-slot="filter-combobox" aria-busy={loading || undefined} data-disabled={disabled || undefined} aria-disabled={disabled || undefined}>
-            <button
+            <Button
                 type="button"
                 disabled={disabled}
                 data-slot="trigger"
@@ -578,7 +578,7 @@ export function FilterCombobox({
             >
                 <SearchIcon aria-hidden="true" />
                 <span className={classNames?.triggerLabel} style={styles?.triggerLabel}>{triggerLabel}</span>
-            </button>
+            </Button>
             <Dialog
                 open={panelOpen}
                 onOpenChange={(open) => { if (!open) closePanel(); }}

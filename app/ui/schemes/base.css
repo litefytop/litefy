@@ -108,6 +108,10 @@
   }
 }
 
+@utility skeleton {
+  @apply motion-safe:animate-pulse;
+}
+
 @utility motion-frame {
   transition-property: var(--transition-frame-properties);
   transition-duration: var(--motion-frame-duration, var(--transition-duration-frame));
@@ -864,7 +868,18 @@
     }
 
     a {
-      @apply typo-inline-link;
+      @apply typo-inline-link focus-visible:focus-ring;
+      color: var(--color-foreground);
+      &:where(.dark, .dark *) {
+        color: var(--color-foreground);
+      }
+      &:hover {
+        color: var(--color-primary-hover);
+        text-underline-offset: calc(var(--spacing) * 1);
+      }
+      &::after {
+        background-color: currentColor;
+      }
     }
   }
 }

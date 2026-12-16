@@ -76,10 +76,7 @@ export function useListBoxNavigation<T>({ items, highlightIndex: controlledHighl
             e.preventDefault();
             if (isItemDisabled?.(items[highlightIndex], highlightIndex))
                 return;
-            if (typeof isSelected === "function")
-                onToggleCheck?.(items[highlightIndex], highlightIndex);
-            else
-                onSelect?.(items[highlightIndex], highlightIndex);
+            (typeof isSelected === "function" ? (onToggleCheck ?? onSelect) : onSelect)?.(items[highlightIndex], highlightIndex);
         }
     };
     const handleScroll = (e: React.UIEvent<HTMLElement>) => {
@@ -191,17 +188,16 @@ function ListBoxView<T>({ ordered = false, size = "lg", id, items, getKey, getGr
     const activeDescendant = activeIndex === null || isItemDisabled?.(items[activeIndex], activeIndex)
         ? undefined
         : `${listBaseId}-${activeIndex}`;
-    const viewport = (content: React.ReactNode) => (<div ref={controller.rootRef} id={listBaseId} data-size={size} role="listbox" aria-multiselectable={typeof isSelected === "function" || undefined} aria-label={ariaLabel} aria-activedescendant={activeDescendant} tabIndex={0} onKeyDown={controller.handleKeyDown} onFocus={handleViewportFocus} onScroll={controller.handleScroll} className={[classNames.viewport, className].filter(Boolean).join(" ") || undefined} style={style}>
+    const multiSelectable = typeof isSelected === "function" && typeof onToggleCheck === "function";
+    const viewport = (content: React.ReactNode) => (<div ref={controller.rootRef} id={listBaseId} data-size={size} role="listbox" aria-multiselectable={multiSelectable || undefined} aria-label={ariaLabel} aria-activedescendant={activeDescendant} tabIndex={0} onKeyDown={controller.handleKeyDown} onFocus={handleViewportFocus} onScroll={controller.handleScroll} className={[classNames.viewport, className].filter(Boolean).join(" ") || undefined} style={style}>
       {content}
     </div>);
     const row = (item: T, index: number) => {
         const disabled = isItemDisabled?.(item, index) ?? false;
         const checked = isSelected?.(item, index) ?? false;
-        return (<li id={`${listBaseId}-${index}`} key={getKey?.(item, index) ?? index} role="option" aria-selected={typeof isSelected === "function" ? checked : controller.highlightIndex === index} data-selected={typeof isSelected === "function" && checked ? "" : undefined} data-highlighted={controller.highlightIndex === index || undefined} data-disabled={disabled || undefined} aria-disabled={disabled || undefined} onClick={disabled ? undefined : () => {
-                if (typeof isSelected === "function")
-                    onToggleCheck?.(item, index);
-                else
-                    onSelect?.(item, index);
+        const groupName = hasGroup ? getGroup!(item, index) : "";
+        return (<li id={`${listBaseId}-${index}`} key={getKey?.(item, index) ?? index} role="option" aria-selected={typeof isSelected === "function" ? checked : controller.highlightIndex === index} data-selected={typeof isSelected === "function" && checked ? "" : undefined} data-highlighted={controller.highlightIndex === index || undefined} data-disabled={disabled || undefined} aria-disabled={disabled || undefined} data-grouped={groupName || undefined} onClick={disabled ? undefined : () => {
+                (typeof isSelected === "function" ? (onToggleCheck ?? onSelect) : onSelect)?.(item, index);
             }} onMouseMove={disabled ? undefined : () => {
                 if (pointerHighlight && controller.highlightIndex !== index)
                     controller.setHighlightIndex(index);
@@ -218,9 +214,9 @@ function ListBoxView<T>({ ordered = false, size = "lg", id, items, getKey, getGr
     if (hasGroup) {
         return viewport(<div className={classNames.groups}>
         {groupItems(items, getGroup!).map(([groupName, groupItemsList]) => (<div key={groupName}>
-            <div className={classNames.groupHeader} style={styles.groupHeader}>
+            {groupName ? (<div className={classNames.groupHeader} style={styles.groupHeader}>
               {renderGroupHeader!(groupName)}
-            </div>
+            </div>) : null}
             <Tag role="presentation" className={classNames.root}>
               {groupItemsList.map(({ item, index }) => row(item, index))}
             </Tag>

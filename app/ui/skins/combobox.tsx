@@ -1,5 +1,5 @@
-import { Combobox as ComboboxHeadless, Picker as PickerHeadless } from "../components/combobox";
-import type { ComboboxProps, PickerProps } from "../components/combobox";
+import { Combobox as ComboboxHeadless, ComboboxField as ComboboxFieldHeadless } from "../components/combobox";
+import type { ComboboxProps, ComboboxFieldProps } from "../components/combobox";
 import { cn, mergeSlots } from "../utils/cn";
 import { popoverPanelLayoutClasses } from "./popover";
 import { fieldClasses, fieldDisabledClasses, fieldLabelClasses } from "./field";
@@ -57,7 +57,7 @@ export function Combobox({ className, classNames, disabled, ...props }: Combobox
         input: /* @__PURE__ */ cn(inputClassesByState(disabled), classNames?.input),
         trailing: /* @__PURE__ */ cn(trailingClasses, classNames?.trailing),
         label: /* @__PURE__ */ cn(labelClasses, disabled && "text-disabled-fg", classNames?.label),
-        panel: /* @__PURE__ */ cn(pickerClasses.content, classNames?.panel),
+        panel: /* @__PURE__ */ cn(comboboxFieldClasses.content, classNames?.panel),
         item: /* @__PURE__ */ cn(panelRowClasses, classNames?.item ?? classNames?.list?.item),
         list: mergeSlots({ ...listBoxClasses, item: panelRowClasses, viewport: viewportInPanel }, classNames?.list),
         footer: hintFooterClasses,
@@ -69,52 +69,52 @@ export function Combobox({ className, classNames, disabled, ...props }: Combobox
 }
 
 
-const pickerRootClasses = "group relative w-full min-w-0 max-w-[20rem] text-foreground";
+const comboboxFieldRootClasses = "group relative w-full min-w-0 max-w-[20rem] text-foreground";
 
-const pickerInputBaseClasses = "w-full min-h-field px-control-x py-2 leading-5 font-field outline-none";
-const pickerInputFaceClasses = "rounded-md border-frame border-border shadow-base";
-const pickerInputTrailingClasses = "data-[trailing=true]:pr-9";
+const comboboxFieldInputBaseClasses = "w-full min-h-field px-control-x py-2 leading-5 font-field outline-none";
+const comboboxFieldInputFaceClasses = "rounded-md border-frame border-border shadow-base";
+const comboboxFieldInputTrailingClasses = "data-[trailing=true]:pr-9";
 
-const pickerInputClasses = /* @__PURE__ */ cn(
-  pickerInputBaseClasses,
-  pickerInputFaceClasses,
-  pickerInputTrailingClasses,
+const comboboxFieldInputClasses = /* @__PURE__ */ cn(
+  comboboxFieldInputBaseClasses,
+  comboboxFieldInputFaceClasses,
+  comboboxFieldInputTrailingClasses,
   "field-invalid cursor-pointer placeholder:text-foreground focus-visible:focus-ring aria-invalid:text-destructive-independent",
 );
 
-const pickerInputDisabledClasses = /* @__PURE__ */ cn(
-  pickerInputBaseClasses,
-  pickerInputFaceClasses,
-  pickerInputTrailingClasses,
+const comboboxFieldInputDisabledClasses = /* @__PURE__ */ cn(
+  comboboxFieldInputBaseClasses,
+  comboboxFieldInputFaceClasses,
+  comboboxFieldInputTrailingClasses,
   "cursor-not-allowed bg-disabled text-disabled-fg placeholder:text-disabled-fg",
 );
 
-const pickerTrailingClasses = "pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 ";
+const comboboxFieldTrailingClasses = "pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 ";
 
-const pickerContentClasses = /* @__PURE__ */ cn(
+const comboboxFieldContentClasses = /* @__PURE__ */ cn(
   "w-fit min-w-0 max-w-[min(20rem,calc(100vw_-_1rem))]",
   popoverPanelLayoutClasses,
 );
 
-export const pickerClasses = {
-  root: pickerRootClasses,
-  input: pickerInputClasses,
-  trailing: pickerTrailingClasses,
+export const comboboxFieldClasses = {
+  root: comboboxFieldRootClasses,
+  input: comboboxFieldInputClasses,
+  trailing: comboboxFieldTrailingClasses,
   label: /* @__PURE__ */ fieldLabelClasses(),
-  content: pickerContentClasses,
+  content: comboboxFieldContentClasses,
 };
 
-export function Picker({ className, classNames, disabled, ...props }: PickerProps) {
+export function ComboboxField({ className, classNames, disabled, ...props }: ComboboxFieldProps) {
   return (
-    <PickerHeadless
+    <ComboboxFieldHeadless
       {...props}
       disabled={disabled}
-      className={/* @__PURE__ */ cn(pickerRootClasses, className)}
+      className={/* @__PURE__ */ cn(comboboxFieldRootClasses, className)}
       classNames={mergeSlots(
         {
-          input: disabled ? pickerInputDisabledClasses : pickerInputClasses,
-          trailing: pickerTrailingClasses,
-          popover: pickerContentClasses,
+          input: disabled ? comboboxFieldInputDisabledClasses : comboboxFieldInputClasses,
+          trailing: comboboxFieldTrailingClasses,
+          popover: comboboxFieldContentClasses,
           label: fieldLabelClasses(disabled),
         },
         classNames,

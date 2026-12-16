@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { ButtonRoot } from "./button";
+import { Button } from "./button";
 import { useFloatingPanel } from "../utils/use-floating-panel";
 import { type FloatingPlacement, useFloatingPosition } from "../utils/floating-position";
 export type PopoverAlignX = "start" | "end" | "center";
@@ -198,9 +198,9 @@ export function Popover({ trigger, open, defaultOpen = false, onOpenChange, alig
         mode,
     });
     return (<>
-      <ButtonRoot {...props} {...triggerProps} disabled={disabled} aria-haspopup={ariaHasPopup ?? "menu"} type="button" className={classNames?.trigger} style={styles?.trigger}>
+      <Button {...props} {...triggerProps} disabled={disabled} aria-haspopup={ariaHasPopup ?? "menu"} type="button" className={classNames?.trigger} style={styles?.trigger}>
         {trigger}
-      </ButtonRoot>
+      </Button>
       <PopoverContent {...contentProps} open={innerOpen} onOpenChange={handleOpenChange} alignX={alignX} placement={placement} anchorName={anchorName} autofocus={mode !== "hover"} onKeyDown={contentKeyDown} className={classNames?.content} style={styles?.content}>
         {children}
       </PopoverContent>

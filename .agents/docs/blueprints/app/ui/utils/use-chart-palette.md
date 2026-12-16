@@ -1,10 +1,10 @@
 # useChartPalette 图表色板（app/ui/utils/use-chart-palette.ts）
 
-做什么：图表取色 hook——canvas 像素与多系列 DOM 场景吃不到 CSS 类，色值在 JS 里从 `--chart` 派生；本文件负责探针读取、档位解析与三档组装，色码表与档序列委托 `.agents/docs/blueprints/app/ui/utils/chart-codes.md`，WCAG 相对亮度比用于锚码落位与档序筛选。
+做什么：图表取色的唯一模块（用户定 2026-12-16：色码池与取色 hook 是同一个工作，合并入本文件）——纯计算的固定色码池：22 个 Tailwind 色相族 × 11 档真值（同读 `./tailwind-palette`，不另抄一份），把任意锚值映射到色码，并按「同色相明度阶梯 → 相邻色相补位 → 换族」给出档序列，色值一律来自色码字面，**不做 OKLCH 插值**（用户定 2026-12-12：不再从任意色码里算，只允许在固定色码里选）；React 取色层：canvas 像素与多系列 DOM 场景吃不到 CSS 类，色值在 JS 里从 `--chart` 派生，负责探针读取、档位解析与三档组装。WCAG 相对亮度比用于锚码落位与档序筛选。边界：不读业务色、不写 CSS 类、不负责绘制。
 
 ## 组合
 
-- [chart-codes](./chart-codes.md) — 使用其 `anchoredSeries`、`buildSeries`、`fixedCodes`、`parseOklch` 等
+- [tailwind-palette](./tailwind-palette.md) — 使用其 `TAILWIND_FAMILIES`、`TAILWIND_SHADES`、`PaletteShade`
 
 ## 步骤
 

@@ -15,9 +15,22 @@ description: Tree-driven multi-level cascader with a breadcrumb trigger and a pa
 
 <ComponentPreview name="cascader-disabled" />
 
+## Anatomy
+
+```tsx
+<Cascader>
+  <FieldShell>
+    <CascaderTrigger />
+  </FieldShell>
+  <PopoverContent>
+    <ListBox />
+  </PopoverContent>
+</Cascader>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 #### Cascader
 
@@ -52,7 +65,7 @@ Tree node shape for the cascader.
 
 ---
 
-### Composable Components
+### Parts
 
 #### CascaderTrigger
 

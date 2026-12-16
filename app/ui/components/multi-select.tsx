@@ -3,6 +3,8 @@ import * as React from "react";
 import { CheckIcon } from "../icons/icon-check";
 import { PopoverContent, usePopoverTrigger } from "./popover";
 import { FieldShell, useFieldIds, type FieldClassNames } from "./field";
+import { ListBox } from "./listbox";
+import { Button } from "./button";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 export interface MultiSelectOption {
     label: string;
@@ -49,7 +51,6 @@ export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange
     const innerValue = isControlled ? value : uncontrolledValue;
     const [open, setOpen] = React.useState(false);
     const [highlight, setHighlight] = React.useState<number | null>(null);
-    const listRef = React.useRef<HTMLUListElement>(null);
     const triggerRef = React.useRef<HTMLButtonElement>(null);
     const hiddenRef = React.useRef<HTMLInputElement>(null);
     const mountedRef = React.useRef(false);
@@ -63,22 +64,7 @@ export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange
             hiddenRef.current?.dispatchEvent(new CustomEvent("change", { bubbles: true, detail: innerValue.join(",") }));
         }
     }, [innerValue, name]);
-    const { groups, flat, flatIndex } = React.useMemo(() => {
-        const map = new Map<string, MultiSelectOption[]>();
-        const flatOptions: MultiSelectOption[] = [];
-        const optionIndexes = new Map<MultiSelectOption, number>();
-        options.forEach((option, index) => {
-            const key = option.group ?? "";
-            const group = map.get(key);
-            if (group)
-                group.push(option);
-            else
-                map.set(key, [option]);
-            flatOptions.push(option);
-            optionIndexes.set(option, index);
-        });
-        return { groups: [...map.entries()], flat: flatOptions, flatIndex: optionIndexes };
-    }, [options]);
+    const hasGroups = options.some((option) => option.group);
     const selectedSet = React.useMemo(() => new Set(innerValue), [innerValue]);
     const setOpenState = (next: boolean) => {
         if (disabled && next)
@@ -89,8 +75,8 @@ export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange
             triggerRef.current?.focus();
             return;
         }
-        const selectedIdx = flat.findIndex((option) => !option.disabled && selectedSet.has(option.value));
-        const firstEnabled = flat.findIndex((option) => !option.disabled);
+        const selectedIdx = options.findIndex((option) => !option.disabled && selectedSet.has(option.value));
+        const firstEnabled = options.findIndex((option) => !option.disabled);
         setHighlight(selectedIdx === -1 ? (firstEnabled === -1 ? null : firstEnabled) : selectedIdx);
     };
     const { triggerProps, contentProps, anchorName } = usePopoverTrigger({
@@ -110,47 +96,6 @@ export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange
             setValue(next);
         onChange?.(next);
     };
-    const move = (delta: 1 | -1) => {
-        if (flat.length === 0)
-            return;
-        setHighlight((prev) => {
-            for (let step = 1; step <= flat.length; step++) {
-                const index = prev === null
-                    ? delta === 1 ? step - 1 : flat.length - step
-                    : (prev + delta * step + flat.length * 2) % flat.length;
-                if (!flat[index].disabled)
-                    return index;
-            }
-            return null;
-        });
-    };
-    const handleListKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-        switch (e.key) {
-            case "ArrowDown":
-                e.preventDefault();
-                move(1);
-                break;
-            case "ArrowUp":
-                e.preventDefault();
-                move(-1);
-                break;
-            case "Enter":
-            case " ":
-                e.preventDefault();
-                if (highlight !== null)
-                    toggle(flat[highlight]);
-                break;
-            case "Escape":
-                e.preventDefault();
-                setOpenState(false);
-                break;
-        }
-    };
-    React.useEffect(() => {
-        if (highlight === null)
-            return;
-        listRef.current?.querySelectorAll("[role='option']")[highlight]?.scrollIntoView({ block: "nearest" });
-    }, [highlight]);
     const valueText = innerValue.length > 0 ? `${innerValue.length} selected` : "";
     const defaultTrigger = (<span className={classNames?.triggerValue} data-empty={innerValue.length === 0 || undefined}>{valueText}</span>);
     const ids = useFieldIds(props.id);
@@ -172,26 +117,20 @@ export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange
         filled={innerValue.length > 0}
         className={classNames?.field}
       >
-        <button {...props} {...triggerProps} ref={setTriggerRef} type="button" role="combobox" aria-haspopup="listbox" aria-expanded={open} aria-controls={listId} aria-label={typeof label === "string" ? label : props["aria-label"]} aria-invalid={invalid || undefined} aria-describedby={describedBy} disabled={disabled} id={ids.id} className={className}>
+        <Button {...props} {...triggerProps} ref={setTriggerRef} type="button" role="combobox" aria-haspopup="listbox" aria-expanded={open} aria-controls={listId} aria-label={typeof label === "string" ? label : props["aria-label"]} aria-invalid={invalid || undefined} aria-describedby={describedBy} disabled={disabled} id={ids.id} className={className}>
           {trigger ?? defaultTrigger}
-        </button>
+        </Button>
       </FieldShell>
-      <PopoverContent {...contentProps} open={open} onOpenChange={setOpenState} placement={{ matchWidth: true }} anchorName={anchorName} onKeyDown={handleListKeyDown} className={classNames?.content}>
-      <ul ref={listRef} id={listId} role="listbox" aria-multiselectable="true" aria-label={typeof label === "string" ? label : undefined} className={classNames?.list} style={styles?.list}>
-        {groups.map(([group, items]) => (<React.Fragment key={group}>
-            {group && (<li role="presentation" className={classNames?.group}>{group}</li>)}
-            {items.map((option) => {
-                const idx = flatIndex.get(option)!;
-                const selected = selectedSet.has(option.value);
-                const itemDisabled = disabled || Boolean(option.disabled);
-                return (<li key={option.value} role="option" aria-selected={selected} aria-disabled={itemDisabled || undefined} data-disabled={itemDisabled || undefined} data-selected={selected || undefined} data-highlighted={!itemDisabled && idx === highlight || undefined} data-grouped={option.group ? "true" : undefined} tabIndex={!itemDisabled && idx === highlight ? 0 : -1} onClick={() => toggle(option)} onMouseMove={() => { if (!itemDisabled) setHighlight(idx); }} className={resolveSlotClassName(classNames?.option, { disabled: itemDisabled })} style={styles?.option}>
-                    <span className="min-w-0 flex-1 truncate">{option.label}</span>
-                    {selected && (checkNode ?? (<CheckIcon aria-hidden data-selected="true" className={resolveSlotClassName(classNames?.check, { disabled: itemDisabled })}/>))}
-                  </li>);
-            })}
-          </React.Fragment>))}
-      </ul>
-      <div data-hint-footer="" aria-hidden className={classNames?.footer}>
+      <PopoverContent {...contentProps} open={open} onOpenChange={setOpenState} placement={{ matchWidth: true }} anchorName={anchorName} className={classNames?.content}>
+        <ListBox id={listId} items={options} getKey={(option) => option.value} renderItem={(option) => {
+            const itemDisabled = disabled || Boolean(option.disabled);
+            const selected = selectedSet.has(option.value);
+            return (<>
+              <span className="min-w-0 flex-1 truncate">{option.label}</span>
+              {selected && (checkNode ?? (<CheckIcon aria-hidden data-selected="true" className={resolveSlotClassName(classNames?.check, { disabled: itemDisabled })}/>))}
+            </>);
+        }} highlightIndex={highlight} onHighlightChange={setHighlight} isItemDisabled={(option) => disabled || Boolean(option.disabled)} isSelected={(option) => selectedSet.has(option.value)} onToggleCheck={(option) => toggle(option)} getGroup={hasGroups ? (option) => option.group ?? "" : undefined} renderGroupHeader={hasGroups ? (group) => group : undefined} aria-label={typeof label === "string" ? label : undefined} className={classNames?.list} style={styles?.list} classNames={{ item: classNames?.option, groupHeader: classNames?.group }} styles={{ item: styles?.option }}/>
+        <div data-hint-footer="" aria-hidden className={classNames?.footer}>
         <span data-hint="" className={classNames?.hint}>
           <kbd data-hint-key="" className={classNames?.hintKey}>↑</kbd>
           <kbd data-hint-key="" className={classNames?.hintKey}>↓</kbd>

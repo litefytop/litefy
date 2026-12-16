@@ -1,5 +1,5 @@
-import { Avatar as AvatarHeadless } from "../components/avatar";
-import type { AvatarProps } from "../components/avatar";
+import * as React from "react";
+import { Image as ImageHeadless, type ImageProps } from "../components/image";
 import { cn, mergeSlots } from "../utils/cn";
 
 const rootClasses =
@@ -10,17 +10,22 @@ const imageClasses = "size-full object-cover";
 const fallbackClasses =
   "flex size-full items-center justify-center bg-muted p-3 text-base control-label text-muted-fg";
 
-const skeletonDefaultClasses = "block size-full bg-muted motion-safe:animate-pulse";
+const skeletonDefaultClasses = "block size-full bg-muted skeleton";
 
 const fallbackDefaultClasses = "block size-full bg-muted";
 
-export function Avatar({ className, classNames, skeleton, fallback, ...props }: AvatarProps) {
+export interface AvatarProps extends Omit<ImageProps, "src" | "className" | "style"> {
+  className?: string;
+  style?: React.CSSProperties;
+  src?: string;
+}
+
+export function Avatar({ className, style, loadingNode, fallback, src, classNames, ...props }: AvatarProps) {
   return (
-    <AvatarHeadless
+    <ImageHeadless
       {...props}
-      className={/* @__PURE__ */ cn(rootClasses, className)}
-      classNames={mergeSlots({ image: imageClasses }, classNames)}
-      skeleton={skeleton ?? <span className={skeletonDefaultClasses} />}
+      src={src ?? ""}
+      loadingNode={loadingNode ?? <span className={skeletonDefaultClasses} />}
       fallback={
         fallback === undefined ? (
           <span className={fallbackDefaultClasses} />
@@ -30,6 +35,9 @@ export function Avatar({ className, classNames, skeleton, fallback, ...props }: 
           fallback
         )
       }
+      className={/* @__PURE__ */ cn(rootClasses, className)}
+      style={style}
+      classNames={mergeSlots({ view: imageClasses }, classNames)}
     />
   );
 }

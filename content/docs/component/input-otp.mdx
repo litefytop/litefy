@@ -27,9 +27,19 @@ description: A one-time-code input with auto-advance, paste support, keyboard na
 
 <ComponentPreview name="input-otp-disabled" />
 
+## Anatomy
+
+```tsx
+<InputOtp>
+  <InputOtpGroup>
+    <InputOtpSlot />
+  </InputOtpGroup>
+</InputOtp>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 #### InputOtp
 
@@ -54,7 +64,7 @@ The OTP input composed of the parts below, encapsulating value state and interac
 
 ---
 
-### Composable Components
+### Parts
 
 Pure display parts with no built-in state or interaction, for advanced users to assemble freely.
 

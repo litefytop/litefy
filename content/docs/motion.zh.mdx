@@ -3,15 +3,9 @@ title: 动画与系统设置
 description: 了解动画为何暂停，以及如何查看和调整系统与应用内的动效设置
 ---
 
-## 为什么动画没有播放
+动画暂停来自系统 `prefers-reduced-motion` 或外观面板的动效设置；Banner 读合并结果，`playing={true}` 不能绕过，应用内「完整动态」忽略系统设置。顶部提示是固定叠层，关闭按标签页会话记忆，不改偏好。
 
-动画暂停可能来自系统 `prefers-reduced-motion`，或本站外观面板的动效设置。
-
-Banner 读两者合并后的结果：系统 `reduce` 或应用内「减少动态」时暂停，`playing={true}` 也不能强制播放；「完整动态」忽略系统设置。
-
-页面顶部提示是固定叠层，关闭按标签页会话记忆，不改任何偏好。
-
-## 查看当前偏好
+## 当前偏好
 
 <MotionPreferenceStatus />
 
@@ -21,20 +15,15 @@ Banner 读两者合并后的结果：系统 `reduce` 或应用内「减少动态
 | 应用内 | 跟随系统 / 减少动态 / 完整动态 | 覆盖系统；完整动态强制播放 |
 | 实际结果 | `paused` / `playing` | 动画组件遵守的有效值 |
 
-`playing` 仍受组件自己的播放开关与悬停约束。
+`playing` 仍受组件播放开关与悬停约束。
 
-## 调整应用内动效
+## 调整与恢复
 
-侧栏底部外观按钮 → 动效，三档即上表第二行；保存在 `localStorage`（`motion-preference-storage`），只影响本站。
+侧栏底部外观按钮 → 动效，三档即上表第二行；存于 `localStorage`（`motion-preference-storage`），只影响本站。
 
-## 恢复动画
-
-首选应用内选 **完整动态**，它优先于系统偏好。系统层：Windows 开启动画效果，macOS 关闭减少动态效果；具体位置见 [MDN](https://developer.mozilla.org/zh-CN/docs/Web/CSS/@media/prefers-reduced-motion)。
-
-检测结果仍是 `reduce` 时，检查开发者工具是否模拟了媒体偏好（Chrome / Edge 的 Rendering 面板 → Emulate CSS media feature prefers-reduced-motion）。
+首选应用内选 **完整动态**（优先于系统设置）；系统层：Windows 开启动画效果，macOS 关闭减少动态效果，见 [MDN](https://developer.mozilla.org/zh-CN/docs/Web/CSS/@media/prefers-reduced-motion)。仍为 `reduce` 时检查开发者工具是否模拟媒体偏好（Chrome / Edge Rendering 面板 → Emulate CSS media feature prefers-reduced-motion）。
 
 ## 给开发者
 
-- 合并应用内设置用 [useMotionPreference](/zh/docs/utils/use-motion-preference)，`reduced` 即应遵守的值；只读系统原始值用 [useReducedMotion](/zh/docs/utils/use-reduced-motion)。
-- 两个 hook 只检测，不改系统设置、不操作动画；服务端与首次 hydration 保守按减少处理。
+- 合并设置用 [useMotionPreference](/zh/docs/utils/use-motion-preference)：`reduced` 为有效值，`systemReduced` 为系统原始值；只检测，不改系统设置与动画，服务端与首次 hydration 保守按减少处理。
 - 皮肤 CSS 按根元素 `data-motion` 区分 `reduce` / `full`。

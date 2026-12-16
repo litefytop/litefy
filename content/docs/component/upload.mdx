@@ -22,9 +22,20 @@ description: Drag-and-drop upload area with local validation, plus a fully decou
 
 <ComponentPreview name="upload-disabled" />
 
+## Anatomy
+
+```tsx
+<Upload>
+  <UploadRoot>
+    <UploadHiddenInput />
+    <UploadDropzone />
+  </UploadRoot>
+</Upload>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 #### Upload
 
@@ -51,7 +62,7 @@ The drag-and-drop area composed of the parts below, owning validation and the fi
 
 ---
 
-### Composable Components
+### Parts
 
 Display-only parts with no state or interaction, for advanced assembly.
 

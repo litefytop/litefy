@@ -13,9 +13,22 @@ description: 自动滚动播放的横幅组件，无缝循环、悬停暂停、�
   name="banner-basic"
 />
 
+## 解剖
+
+```tsx
+<Banner>
+  <BannerViewport>
+    <BannerTrack>
+      <BannerItem />
+    </BannerTrack>
+  </BannerViewport>
+  <BannerClose />
+</Banner>
+```
+
 ## API 参考
 
-### 高阶组件
+### 复合组件
 
 #### Banner
 
@@ -48,7 +61,7 @@ description: 自动滚动播放的横幅组件，无缝循环、悬停暂停、�
 
 ---
 
-### 可组合组件
+### 部件
 
 #### BannerViewport
 

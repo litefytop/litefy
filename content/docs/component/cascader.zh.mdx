@@ -19,11 +19,24 @@ description: 由树形数据驱动的多级级联选择器，由面包屑样式�
   name="cascader-disabled"
 />
 
+## 解剖
+
+```tsx
+<Cascader>
+  <FieldShell>
+    <CascaderTrigger />
+  </FieldShell>
+  <PopoverContent>
+    <ListBox />
+  </PopoverContent>
+</Cascader>
+```
+
 ## API 参考
 
-### 高阶组件
+### 复合组件
 
-开箱即用的成品组件。
+开箱即用的复合组件。
 
 #### Cascader
 
@@ -58,11 +71,11 @@ description: 由树形数据驱动的多级级联选择器，由面包屑样式�
 
 ---
 
-### 可组合组件
+### 部件
 
 #### CascaderTrigger
 
-面包屑样式的触发器按钮；组合组件会为每一级渲染一个。
+面包屑样式的触发器按钮；复合组件会为每一级渲染一个。
 
 | 属性          | 类型                                | 描述                       |
 | :---------- | :-------------------------------- | :----------------------- |

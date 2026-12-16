@@ -3,15 +3,11 @@ title: Installation
 description: Install Litefy components into your React project.
 ---
 
-Source-distributed, installed by CLI; preview components and skins on the [Headless](/en/docs/headless) and [Styles](/en/docs/styles) pages.
+Source-distributed, installed by CLI.
 
 ## Prerequisites
 
-An existing React project with three hard requirements:
-
-- **React 19+**
-- **TypeScript**
-- **Tailwind CSS 4** — Litefy stylesheets are theme layers; utilities come from your entry's scan
+An existing React project: React 19+, TypeScript, Tailwind CSS 4.
 
 ## init
 
@@ -21,37 +17,46 @@ Writes `litefy.json`, creates the `ui/litefy` directory with barrels, and instal
 
 **Options**
 
-- `-y, --yes`: skip prompts and use defaults (lucide + `./src` + pure headless); init triggered by add / install still asks for icon library and scheme
-- `-s, --style <scheme>`: `minimal` / `neo-brutalist` / `neon-gradient` / `flat-minimal`, `none` for pure headless
-- `-i, --icon-library <lib>`: `lucide` / `tabler` / `phosphor`
+```text
+Usage: litefy init [options]
 
-Invalid values fail with the available list before anything is created; `npx litefy@latest init -y -s minimal -i tabler` runs unattended.
-
-> Path fields in `litefy.json` are maintained by the CLI; moving directories means updating imports.
+Options:
+  -y, --yes                 skip prompts and use defaults (lucide + ./src + pure headless); init triggered by add / install still asks for icon library and scheme
+  -s, --style <scheme>      pick the style scheme (minimal | neo-brutalist | neon-gradient | flat-minimal; none = pure headless)
+  -i, --icon-library <lib>  pick the icon library (lucide | tabler | phosphor)
+```
 
 ## add
 
-Downloads skeletons, skins and related hooks / utils, resolves dependencies, installs npm packages and updates barrels.
+Downloads skeletons, skins, hooks and utils, resolves dependencies and updates barrels.
 
 <PackageManagerCard command="litefy@latest add [components...]" />
 
 **Options**
 
-- `-o, --overwrite`: overwrite existing files
-- `-y, --yes`: skip prompts (auto-install npm deps)
+```text
+Usage: litefy add [options] [components...]
 
-Icon library and scheme come from `litefy.json`; each `add` overwrites the whole stylesheet `index.css` with the scheme's copy.
+Options:
+  -o, --overwrite  overwrite existing files
+  -y, --yes        skip prompts (auto-install npm deps)
+```
 
 ## install
 
-Installs every registry entry (components, hooks, utils, stylesheet) — pull the whole library locally.
+Installs every registry entry.
 
 <PackageManagerCard command="litefy@latest install" />
 
 **Options**
 
-- `-o, --overwrite`: overwrite existing files
-- `-y, --yes`: skip prompts
+```text
+Usage: litefy install [options]
+
+Options:
+  -o, --overwrite  overwrite existing files
+  -y, --yes        skip prompts
+```
 
 ## rm
 
@@ -67,23 +72,23 @@ Validates local assets, fetches missing files online and regenerates barrels.
 
 ## update
 
-Compares versions, re-pulls installed assets, rewrites the AI skill files and prints the changelog section.
+Re-pulls installed assets, rewrites the AI skill files and prints the changelog section.
 
 <PackageManagerCard command="litefy@latest update" />
 
 ## clean
 
-Drops stale manifest entries and refreshes the barrel; needs network.
+Drops stale manifest entries and refreshes barrels; needs network.
 
 <PackageManagerCard command="litefy@latest clean" />
 
 ## uninstall
 
-Deletes all Litefy local files and `litefy.json`; hand-written imports in your code must be cleaned up yourself.
+Deletes all Litefy local files and `litefy.json`; clean up hand-written imports yourself.
 
 <PackageManagerCard command="litefy@latest uninstall" />
 
-## litefy.json
+## Configuration
 
 Four sections — `components` / `skins` / `utils` / `styles` — each with `path` and `installed`, defaulting under `./src`.
 
@@ -95,5 +100,3 @@ Wire the stylesheet into your Tailwind entry as `@/ui/litefy/styles/index.css`; 
 | `iconLibrary` | Icon library, written by init only; switching means delete and re-init |
 | `version` | Component version, written by `init`, updated by `add` / `repair` |
 | `skill` | AI skill path, written by `init` / `install`, refreshed by `update` / `repair` |
-
-Older configs missing fields keep working and get backfilled on the next write.

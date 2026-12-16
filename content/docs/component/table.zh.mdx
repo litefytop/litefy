@@ -23,11 +23,28 @@ description: 共享同一渲染引擎的纯展示表格——列渲染、caption
 
 <ComponentPreview name="table-collapse" />
 
+## 解剖
+
+```tsx
+<Table>
+  <TableGrid>
+    <TableRoot>
+      <TableHead>
+        <TableBase />
+      </TableHead>
+      <TableBody>
+        <TableBase />
+      </TableBody>
+    </TableRoot>
+  </TableGrid>
+</Table>
+```
+
 ## API 参考
 
-### 高阶组件
+### 复合组件
 
-开箱即用的成品组件。
+开箱即用的复合组件。
 
 #### Table
 
@@ -47,7 +64,7 @@ description: 共享同一渲染引擎的纯展示表格——列渲染、caption
 | `rowHeight` | `number` | 虚拟滚动的行距；必须与实际行高一致，默认 `45`（44px 控件高行 + 1px 分隔线） |
 | `bodyHeight` | `number` | 表体滚动视口高度（px）：虚拟滚动的可见行数按它除以行高取，体容器同步限高；不传走皮肤缺省档 |
 | `className` | `string` | 自定义类名，加在外层包裹上；默认 `w-full min-w-0` |
-| `classNames` | `table` / `col` / `caption` / `frame` / `head` / `headContent` / `headRow` / `headCell` / `headLabel` / `body` / `row` / `cell` / `cellCollapse` / `empty` | 各部件自定义类 |
+| `classNames` | `table` / `col` / `caption` / `frame` / `head` / `headContent` / `headRow` / `headCell` / `headLabel` / `body` / `row` / `cell` / `ellipsis` / `empty` | 各部件自定义类；`ellipsis` 为透传给 Ellipsis 的槽对象（`root` / `content` / `trigger` / `panel` / `body`） |
 | `styles` | `{ wrapper?, table? }` | 外层包裹与两张表的行内样式 |
 
 #### TableColumn&lt;T&gt;
@@ -62,23 +79,23 @@ description: 共享同一渲染引擎的纯展示表格——列渲染、caption
 | `width` | `number` | 起始宽（px）；低于表头自然宽时抬到自然宽，高于 `maxWidth` 时压到上限 |
 | `minWidth` | `number` | 列宽下限（px），与表头自然宽、64px 兜底取大者 |
 | `maxWidth` | `number` | 列宽上限（px），到顶后不再接收剩余宽度 |
-| `collapse` | `boolean` | 把单元格内容折成单行省略，附原生 `title` 提示（仅在截断时出现）；点击完整展开、不回折；展开改变行高——勿与 `virtual` 同用，默认 `false` |
+| `collapse` | `boolean` | 把单元格内容交给 Ellipsis 单行省略：截断时行尾出现「查看全文」触发钮，点击在浮层内查看全文（可选中复制）；行高不变，可与 `virtual` 同用，默认 `false` |
 | `className` | `string` | 自定义类名，加到该列的表头格与数据格上（自备布局，如长文本截断） |
 
 数据操作字段 `sortable` / `compare` / `filterable` / `filterType` / `options` 由 [DataTable](/zh/docs/component/data-table) 消费。
 
 ---
 
-### 组合组件
+### 部件
 
-| 零件 | 元素 | 发出属性 | 说明 |
+| 部件 | 元素 | 发出属性 | 说明 |
 | --- | --- | --- | --- |
 | `TableRoot` | `<div>` | - | 外层包裹——手工拼装宽内容时的横向滚动兜底 |
 | `TableHead` | `<div>` | - | 表头条；永不滚动 |
 | `TableBody` | `<div>` | - | 表体滚动容器 |
 | `TableBase` | `<table>` | - | 表头条与表体各自渲染的 table 元素（内置 `table-layout: fixed`） |
 
-所有零件接受原生元素属性与 `className`；头与体共享同一份 px `<colgroup>` 与表宽，手工拼装时保持一致。
+所有部件接受原生元素属性与 `className`；头与体共享同一份 px `<colgroup>` 与表宽，手工拼装时保持一致。
 
 滚动契约：卡片容器横向滚动，表体只滚 y 轴并持有滚动条（样式归方案）；列宽按表体内容宽解析，超出容器由卡片容器兜底。
 

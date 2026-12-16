@@ -19,11 +19,25 @@ description: 使用原生 HTML dialog 元素构建的模态对话框组件
   name="dialog-command"
 />
 
+## 解剖
+
+```tsx
+<Dialog>
+  <DialogRoot>
+    <DialogStage>
+      <DialogContent>
+        <DialogClose />
+      </DialogContent>
+    </DialogStage>
+  </DialogRoot>
+</Dialog>
+```
+
 ## API 参考
 
-### 高阶组件
+### 复合组件
 
-开箱即用的成品组件。
+开箱即用的复合组件。
 
 #### Dialog
 
@@ -48,7 +62,7 @@ description: 使用原生 HTML dialog 元素构建的模态对话框组件
 
 ---
 
-### 可组合组件
+### 部件
 
 自行实现开关生命周期时使用零件——与成品不同，零件本身不带焦点圈定。
 
@@ -60,6 +74,15 @@ dialog 元素，渲染为无内置样式与行为的原生 `dialog`。
 | ----------- | -------------------------------- | -------------------------------------------- |
 | `className` | `string`                         | 自定义类名，作用于原生 dialog 元素                        |
 | `...props`  | `React.ComponentProps<"dialog">` | 支持全部 dialog 原生属性（除 `className`）              |
+
+#### DialogStage
+
+滚动定界层：制造至少 1px 的可滚区间，使 `overscroll-behavior: contain` 生效。
+
+| 属性        | 类型                           | 说明                         |
+| ----------- | ------------------------------ | ---------------------------- |
+| `className` | `string`                       | 自定义类名                   |
+| `...props`  | `React.ComponentProps<"div">` | 支持全部 div 原生属性（除 `className`） |
 
 #### DialogClose
 

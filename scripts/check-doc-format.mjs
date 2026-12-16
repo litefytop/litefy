@@ -29,15 +29,45 @@ function paragraphs(text, lang) {
   return collected;
 }
 
+function usageProse(text, lang) {
+  const lines = text.split("\n").map((l) => l.replace(/\r$/u, ""));
+  const heading = lang === "zh" ? "## 用法" : "## Usage";
+  const collected = [];
+  let inUsage = false;
+  let inFence = false;
+  for (const line of lines) {
+    if (!inUsage) {
+      if (line.startsWith(heading)) inUsage = true;
+      continue;
+    }
+    if (line.startsWith("## ")) break;
+    const t = line.trim();
+    if (t.startsWith("```")) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence || !t || t.startsWith("#") || t.startsWith("<") || t.startsWith("|")) continue;
+    collected.push(t);
+  }
+  return collected;
+}
+
 function check(file, lang) {
   const text = readFileSync(file, "utf8");
   const paras = paragraphs(text, lang);
+  const limit = LIMITS[lang];
   if (paras.length === 0) return;
   const total = [...paras.join("")].length;
-  const limit = LIMITS[lang];
   if (paras.length > 1 || total > limit) {
     failures.push(
       `${file}：首个 demo 前 ${paras.length} 段共 ${total} 字（限一段 ≤ ${limit} 字）——demo 已表达的观感与交互不进正文，机制细节归 API 表格`,
+    );
+  }
+  const prose = usageProse(text, lang);
+  const proseTotal = [...prose.join("")].length;
+  if (proseTotal > limit) {
+    failures.push(
+      `${file}：用法节正文共 ${proseTotal} 字（限 ≤ ${limit} 字）——行为与用法细节归 packages/cli/skill/references/，文档页只留安装、demo、API、键盘与数据属性`,
     );
   }
 }

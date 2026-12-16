@@ -6,8 +6,24 @@ import { XIcon as CloseIcon } from "../icons/icon-x";
 import { type CalendarClassNames, type CalendarRange, type CalendarView, Calendar } from "./calendar";
 import { Field } from "./field";
 import { PopoverContent } from "./popover";
-import { usePanelFocus } from "../utils/use-panel-focus";
+import { Button } from "./button";
 import { currentDate, isSameDate, startOfMonth, toISODate } from "../utils/date-math";
+
+function usePanelFocus({ open, panelRef }: { open: boolean; panelRef: React.RefObject<HTMLElement | null> }) {
+    return React.useCallback((e: React.KeyboardEvent<HTMLElement>) => {
+        if (!open)
+            return;
+        if (e.key !== "ArrowDown" && e.key !== "ArrowUp")
+            return;
+        const panel = panelRef.current;
+        if (!panel)
+            return;
+        e.preventDefault();
+        const focusables = Array.from(panel.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+        const target = e.key === "ArrowDown" ? focusables[0] : focusables.at(-1);
+        (target ?? panel).focus();
+    }, [open, panelRef]);
+}
 
 export interface DateRange {
     start: Date | null;
@@ -269,7 +285,7 @@ export function DatePicker({
         presets?.map((preset) => {
             const active = presetMatches(preset, range ? rangeValue : singleValue);
             return (
-                <button
+                <Button
                     key={preset.label}
                     type="button"
                     disabled={disabled}
@@ -281,7 +297,7 @@ export function DatePicker({
                 >
                     {preset.label}
                     {active ? <CheckIcon aria-hidden /> : null}
-                </button>
+                </Button>
             );
         });
 
@@ -323,7 +339,7 @@ export function DatePicker({
                                 </span>
                             ) : null}
                             {range && open ? (
-                                <button
+                                <Button
                                     type="button"
                                     disabled={disabled}
                                     aria-label={clearText}
@@ -331,13 +347,13 @@ export function DatePicker({
                                     onClick={clearValue}
                                 >
                                     <CloseIcon aria-hidden />
-                                </button>
+                                </Button>
                             ) : null}
                         </span>
                     ) : undefined
                 }
             >
-                <button
+                <Button
                     type="button"
                     disabled={disabled}
                     aria-haspopup="dialog"
@@ -355,7 +371,7 @@ export function DatePicker({
                     <span className={classNames?.icon} style={styles?.icon} aria-hidden>
                         <CalendarIcon />
                     </span>
-                </button>
+                </Button>
             </Field>
             <PopoverContent
                 open={open}

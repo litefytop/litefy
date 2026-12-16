@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "prebuild": "node scripts/sync-factory-snapshot.mjs && pnpm node scripts/gen-icon-glyphs.mjs --check && pnpm node scripts/copy-registry.js && node scripts/sync-sources.mjs && node scripts/build-page-trees.mjs && node scripts/check-i18n-sync.mjs && node scripts/check-doc-format.mjs",
+    "prebuild": "node scripts/sync-factory-snapshot.mjs && pnpm node scripts/gen-icon-glyphs.mjs --check && pnpm node scripts/copy-registry.js && node scripts/sync-sources.mjs && node scripts/build-page-trees.mjs && node scripts/check-sidebar-labels.mjs && node scripts/check-i18n-sync.mjs && node scripts/check-doc-format.mjs",
     "predev": "node scripts/sync-factory-snapshot.mjs",
     "icons:gen": "node scripts/gen-icon-glyphs.mjs",
     "build": "react-router build",
@@ -11,7 +11,7 @@
     "lint": "oxlint app packages/cli/src packages/theme-tint/src scripts tests",
     "lint:fix": "oxlint --fix app packages/cli/src packages/theme-tint/src scripts tests",
     "test": "vitest run",
-    "types:check": "react-router typegen && fumadocs-mdx && tsc --noEmit && node scripts/check-blueprint-sync.mjs && node scripts/check-doc-format.mjs && node scripts/check-icon-adapters.mjs && node scripts/check-distribution-shape.mjs && node scripts/check-ui-css.mjs && node scripts/check-ui-side-effects.mjs && node scripts/check-color-pairs.mjs && node scripts/check-color-pairing.mjs && node scripts/check-text-background.mjs && node scripts/check-lane-routes.mjs && node scripts/check-native-interactive.mjs && oxlint app packages/cli/src packages/theme-tint/src scripts tests",
+    "types:check": "react-router typegen && fumadocs-mdx && node scripts/build-page-trees.mjs && node scripts/check-sidebar-labels.mjs && tsc --noEmit && node scripts/check-blueprint-sync.mjs && node scripts/check-doc-format.mjs && node scripts/check-icon-adapters.mjs && node scripts/check-distribution-shape.mjs && node scripts/check-ui-css.mjs && node scripts/check-ui-side-effects.mjs && node scripts/check-color-pairs.mjs && node scripts/check-color-pairing.mjs && node scripts/check-text-background.mjs && node scripts/check-lane-routes.mjs && node scripts/check-native-interactive.mjs && oxlint app packages/cli/src packages/theme-tint/src scripts tests",
     "audit:check": "node scripts/security-audit.mjs",
     "postinstall": "fumadocs-mdx",
     "cli:build": "pnpm --filter=litefy run build",

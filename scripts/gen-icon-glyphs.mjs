@@ -89,6 +89,7 @@ function bucketSource(lib) {
   const iconNameUnion = glyphs.map((g) => `  | "${g.name}"`);
   const iconEntries = glyphs.map((g) => `  ${g.name}: ${g.export},`);
   const sourceEntries = glyphs.map((g) => `  ${g.name}: "${g.sources[lib]}",`);
+  const exportEntries = glyphs.map((g) => `  ${g.name}: "${g.export}",`);
 
   return [
     'import * as React from "react";',
@@ -167,6 +168,10 @@ function bucketSource(lib) {
     "",
     "export const sourceNames: Record<IconName, string> = {",
     ...sourceEntries,
+    "};",
+    "",
+    "export const exportNames: Record<IconName, string> = {",
+    ...exportEntries,
     "};",
     "",
   ].join("\n");

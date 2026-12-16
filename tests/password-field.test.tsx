@@ -4,7 +4,7 @@ import * as React from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { Cascader } from "../app/ui/skins/cascader";
-import { Combobox, Picker } from "../app/ui/skins/combobox";
+import { Combobox, ComboboxField } from "../app/ui/skins/combobox";
 import { DatePicker } from "../app/ui/skins/date-picker";
 import { Input } from "../app/ui/skins/input";
 import { MultiSelect } from "../app/ui/skins/multi-select";
@@ -101,7 +101,7 @@ describe("字段控件浮动标签", () => {
         ["Cascader", <Cascader key="cascader" label="Label" tree={cascaderTree} />],
         ["NumberField", <NumberField key="number-field" label="Label" />],
         ["Combobox", <Combobox key="combobox" label="Label" options={["Alpha", "Beta"]} />],
-        ["Picker", <Picker key="picker" label="Label" />],
+        ["ComboboxField", <ComboboxField key="combobox-field" label="Label" />],
         ["DatePicker", <DatePicker key="date-picker" label="Label" />],
     ])("%s 的浮动标签挂定位类（absolute）", (_name, node) => {
         const container = mount(node);

@@ -320,13 +320,13 @@ export function Chat({
                 <ul className={classNames?.hints}>
                     {hints.map((hint) => (
                         <li key={hint}>
-                            <button
+                            <Button
                                 type="button"
                                 className={classNames?.hint}
                                 onClick={() => onHintClick?.(hint)}
                             >
                                 {hint}
-                            </button>
+                            </Button>
                         </li>
                     ))}
                 </ul>

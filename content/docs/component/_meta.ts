@@ -243,6 +243,14 @@ export default {
     },
     addedAt: "2026-12-13",
   },
+  ellipsis: {
+    name: "Ellipsis",
+    displayName: {
+      en: "Ellipsis",
+      zh: "省略文本",
+    },
+    addedAt: "2026-12-16",
+  },
   field: {
     name: "Field",
     displayName: {
@@ -424,14 +432,6 @@ export default {
       en: "Pager",
       zh: "分页容器",
     },
-  },
-  "page-nav": {
-    name: "Page Nav",
-    displayName: {
-      en: "Page Nav",
-      zh: "页间导航",
-    },
-    addedAt: "2026-12-11",
   },
   pagination: {
     name: "Pagination",

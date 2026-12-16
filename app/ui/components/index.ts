@@ -1,6 +1,5 @@
 export * from "./collapse-group";
 export * from "./animated-content";
-export * from "./avatar";
 export * from "./banner";
 export * from "./bar";
 export * from "./breadcrumb";
@@ -23,6 +22,7 @@ export * from "./command";
 export * from "./context-menu";
 export * from "./dialog";
 export * from "./donut";
+export * from "./ellipsis";
 export * from "./diverging-bar";
 export * from "./drawer";
 export * from "./field";
@@ -62,7 +62,6 @@ export * from "./number-field";
 export * from "./number-stepper";
 
 export * from "./pager";
-export * from "./page-nav";
 export * from "./pagination";
 export * from "./password";
 export * from "./popover";

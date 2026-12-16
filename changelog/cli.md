@@ -2,6 +2,10 @@
 
 The command-line tool itself. The version number matches `packages/cli/package.json` and the npm package; components, skins and schemes are a separate track (`changelog/ui.md`). Both tracks shared version numbers up to 0.2.1 and are independent since.
 
+## 0.3.0
+
+- Add `litefy prompt`: prints the complete AI onboarding instructions for this CLI version (`-l, --lang <zh|en>`, default `en`; unsupported languages exit non-zero with the available list). The instruction text ships inside the CLI package, so `npx litefy@latest prompt` always returns the latest version; the agents page copies a one-line bootstrap telling an AI to run it and falls back to `llms.txt` when commands cannot be executed.
+
 ## 0.2.3
 
 - Add a content-channel override for development and intranets: `LITEFY_CONTENT_BASE` rewrites entry URLs from `https://litefy.top/r/` to a given base (e.g. a locally served site mirror), complementing `LITEFY_REGISTRY` — unpublished changes can be installed end-to-end without deploying.

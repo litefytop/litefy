@@ -15,9 +15,30 @@ description: Native JavaScript Date calendar panel with controlled selection, di
 
 <ComponentPreview name="calendar-disabled" />
 
+## Anatomy
+
+```tsx
+<Calendar>
+  <CalendarRoot>
+    <CalendarHeader>
+      <CalendarNavButton />
+      <CalendarTitleButton />
+      <CalendarNavButton />
+    </CalendarHeader>
+    <CalendarGrid>
+      <CalendarGridRow>
+        <CalendarGridCell />
+      </CalendarGridRow>
+    </CalendarGrid>
+    <CalendarMonthGrid />
+    <CalendarYearGrid />
+  </CalendarRoot>
+</Calendar>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 Ready-to-use composite.
 
@@ -52,7 +73,7 @@ Dates are native `Date`, treated as calendar dates and immutable; callbacks emit
 
 ---
 
-### Composable Components
+### Parts
 
 #### CalendarRoot
 

@@ -29,11 +29,24 @@ description: 卡片选择组件，标题与描述的选项卡片，单选与多�
 
 <ComponentPreview name="card-select-disabled" />
 
+## 解剖
+
+```tsx
+<CardSelect>
+  <Checkbox />
+</CardSelect>
+
+<CardSelectGroup>
+  <Radio />
+  <Checkbox />
+</CardSelectGroup>
+```
+
 ## API 参考
 
-### 封装组件
+### 复合组件
 
-开箱即用的成品组件。
+开箱即用的复合组件。
 
 #### CardSelect
 
@@ -88,14 +101,16 @@ description: 卡片选择组件，标题与描述的选项卡片，单选与多�
 
 | 按键 | 描述 |
 | --- | --- |
-| `Tab` | single 模式下到达同 `name` 卡片组中选中的那一项，未选中时是第一项——原生单选组行为 |
-| `ArrowRight` / `ArrowDown` | single 模式下选中共享 `name` 的下一张卡片——原生，需共享 `name`；multiple 模式下将焦点移到下一张可用卡片，到末尾循环 |
-| `ArrowLeft` / `ArrowUp` | single 模式下选中共享 `name` 的上一张卡片——原生，需共享 `name`；multiple 模式下将焦点移到上一张可用卡片，到开头循环 |
+| `Tab` | single 模式下到达同 `name` 卡片组中选中的那一项，未选中时是第一项——原生单选组行为；multiple 模式逐卡移动焦点 |
+| `ArrowRight` / `ArrowDown` | single 模式下选中共享 `name` 的下一张卡片——原生，需共享 `name`；multiple 模式无（原生复选框用 `Tab` 移焦） |
+| `ArrowLeft` / `ArrowUp` | single 模式下选中共享 `name` 的上一张卡片——原生，需共享 `name`；multiple 模式无 |
 | `Space` | 勾选或切换当前聚焦的卡片——原生 |
 | `Enter` | multiple 模式下同样切换当前聚焦的卡片 |
 
 ## 数据属性
 
-multiple 模式的指示器在选中或半选时带 `data-selected`；single 模式的圆环与卡片选择环由皮肤经 `:has(:checked)` 读内部 input。
+multiple 模式的 Checkbox 指示器包装在选中或半选时带 `data-selected`；卡片选中环由皮肤经 `:has(:checked)` 读内部 input。
+
+复选框 / 单选框保留浏览器原生外观，选中填充色经 `accent-color` 取主色令牌；卡内指示器与文字列垂直居中。
 
 `CardSelectGroup` 根单选取 `role="radiogroup"`、多选取 `role="group"`；传 `label` 时经 `aria-labelledby` 关联。

@@ -173,8 +173,8 @@ export function DocsShell({
         className="flex min-w-0 items-start overflow-y-auto scroll-pt-6 bg-background text-foreground py-4 max-lg:pt-14 px-4 md:px-6 md:py-6 lg:px-8 xl:gap-6 [grid-area:main]"
       >
         {children}
-        {toc.length > 0 && (
-          <div className="sticky top-8 self-start shrink-0">
+        <div className="sticky top-8 hidden w-56 shrink-0 self-start xl:block">
+          {toc.length > 0 && (
             <Toc
               items={toTocItems(toc)}
               title={labelsOf(locale).toc}
@@ -184,8 +184,8 @@ export function DocsShell({
                 status: { top: "1rem" },
               }}
             />
-          </div>
-        )}
+          )}
+        </div>
       </main>
       <DocsSearchDialog open={searchOpen} onOpenChange={setSearchOpen} locale={locale} tree={navTree} />
     </div>

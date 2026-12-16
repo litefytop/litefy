@@ -1,11 +1,63 @@
 "use client";
 import * as React from "react";
-import { ListBox, type ListBoxClassNames } from "./listbox";
+import { ListBox, useListBoxNavigation, type ListBoxClassNames } from "./listbox";
 import { Field } from "./field";
-import { useFloatingPanel } from "../utils/use-floating-panel";
-import { useFloatingPosition, useMergedPanelRef } from "../utils/floating-position";
-import { useCombobox } from "../utils/use-combobox";
+import { PopoverContent } from "./popover";
 import { useRemotePagination } from "../utils/use-remote-pagination";
+
+export interface UseComboboxOptions<T> {
+    open: boolean;
+    items: T[];
+    isItemDisabled?: (item: T) => boolean;
+    onSelect?: (item: T, index: number) => void;
+}
+export interface UseComboboxReturn {
+    highlightIndex: number | null;
+    setHighlightIndex: React.Dispatch<React.SetStateAction<number | null>>;
+    handleKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => void;
+    reset: () => void;
+}
+export function useCombobox<T>({ open, items, isItemDisabled, onSelect, }: UseComboboxOptions<T>): UseComboboxReturn {
+    const navigation = useListBoxNavigation<T>({
+        items,
+        isItemDisabled: isItemDisabled === undefined ? undefined : (item) => isItemDisabled(item),
+        onSelect: (item, index) => onSelect?.(item, index),
+    });
+    const { setHighlightIndex } = navigation;
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (!open || items.length === 0)
+            return;
+        if (e.key === " ")
+            return;
+        navigation.handleKeyDown(e);
+    };
+    const reset = React.useCallback(() => setHighlightIndex(null), [setHighlightIndex]);
+    return { highlightIndex: navigation.highlightIndex, setHighlightIndex, handleKeyDown, reset };
+}
+
+export function useCompositionGuard(onEnd: (text: string) => void) {
+    const composingRef = React.useRef(false);
+    const latestRef = React.useRef("");
+    const onEndRef = React.useRef(onEnd);
+    React.useLayoutEffect(() => {
+        onEndRef.current = onEnd;
+    });
+    const track = React.useCallback((text: string) => {
+        latestRef.current = text;
+    }, []);
+    const isComposing = React.useCallback(() => composingRef.current, []);
+    const handleCompositionStart = React.useCallback(() => {
+        composingRef.current = true;
+    }, []);
+    const handleCompositionEnd = React.useCallback(() => {
+        if (!composingRef.current)
+            return;
+        composingRef.current = false;
+        onEndRef.current(latestRef.current);
+    }, []);
+    return { track, isComposing, handleCompositionStart, handleCompositionEnd };
+}
+
 export type ComboboxFetcher = (params: {
     page: number;
     size: number;
@@ -62,8 +114,6 @@ export function Combobox({ options, fetcher, value: controlledValue, defaultValu
     React.useEffect(() => {
         fetcherRef.current = fetcher;
     });
-    const composingRef = React.useRef(false);
-    const latestRef = React.useRef(defaultValue);
     const initialSearch = remote.search;
     React.useEffect(() => {
         if (fetcherRef.current)
@@ -90,10 +140,18 @@ export function Combobox({ options, fetcher, value: controlledValue, defaultValu
         items,
         onSelect: (item) => commit(item),
     });
+    const composition = useCompositionGuard((finalText) => {
+        if (!isControlled)
+            setValue(finalText);
+        reset();
+        if (fetcher)
+            remote.search(finalText);
+        onValueChange?.(finalText);
+    });
     function commit(item: string) {
         if (!isControlled)
             setValue(item);
-        latestRef.current = item;
+        composition.track(item);
         onValueChange?.(item);
         onCommit?.(item);
         setOpen(false);
@@ -105,30 +163,21 @@ export function Combobox({ options, fetcher, value: controlledValue, defaultValu
             reset();
     };
     const emptyNode = empty ?? (fetcher && remote.loading ? "Loading..." : "No data");
-    return (<Picker {...props} label={label} open={open} onOpenChange={handleOpenChange} value={value} onValueChange={(next) => {
-            latestRef.current = next;
+    return (<ComboboxField {...props} label={label} open={open} onOpenChange={handleOpenChange} value={value} onValueChange={(next) => {
+            composition.track(next);
             if (!isControlled)
                 setValue(next);
-            if (composingRef.current)
+            if (composition.isComposing())
                 return;
             onValueChange?.(next);
             reset();
             if (fetcher)
                 remote.search(next);
         }} onCompositionStart={(e) => {
-            composingRef.current = true;
+            composition.handleCompositionStart();
             onCompositionStartProp?.(e);
         }} onCompositionEnd={(e) => {
-            if (composingRef.current) {
-                composingRef.current = false;
-                const finalText = latestRef.current;
-                if (!isControlled)
-                    setValue(finalText);
-                reset();
-                if (fetcher)
-                    remote.search(finalText);
-                onValueChange?.(finalText);
-            }
+            composition.handleCompositionEnd();
             onCompositionEndProp?.(e);
         }} aria-invalid={invalid || undefined} leading={leading} trailing={trailing} onKeyDown={(e) => {
             onKeyDownProp?.(e);
@@ -156,48 +205,50 @@ export function Combobox({ options, fetcher, value: controlledValue, defaultValu
           <span>Close</span>
         </span>
       </div>
-    </Picker>);
+    </ComboboxField>);
 }
 
-export interface PickerRootProps extends Omit<React.ComponentProps<"div">, "className"> {
+export interface ComboboxRootProps extends Omit<React.ComponentProps<"div">, "className"> {
     className?: string;
     anchorName?: string;
 }
-export function PickerRoot({ className, anchorName, ...props }: PickerRootProps) {
+export function ComboboxRoot({ className, anchorName, ...props }: ComboboxRootProps) {
     return <div {...props} data-anchor-name={anchorName} className={className}/>;
 }
-export interface PickerInputProps extends Omit<React.ComponentProps<"input">, "className"> {
+export interface ComboboxInputProps extends Omit<React.ComponentProps<"input">, "className"> {
     className?: string;
 }
-export function PickerInput({ "aria-expanded": ariaExpanded = false, "aria-controls": ariaControls, ...props }: PickerInputProps) {
+export function ComboboxInput({ "aria-expanded": ariaExpanded = false, "aria-controls": ariaControls, ...props }: ComboboxInputProps) {
     const autoId = React.useId();
     const id = props.id ?? autoId;
     return (<input role="combobox" {...props} aria-expanded={ariaExpanded} aria-controls={ariaControls} id={id}/>);
 }
-export interface PickerContentProps extends Omit<React.ComponentProps<"div">, "className"> {
+export interface ComboboxContentProps extends Omit<React.ComponentProps<"div">, "className"> {
     className?: string;
     anchorName?: string;
     matchWidth?: boolean;
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    autofocus?: boolean;
+    restoreFocus?: boolean;
 }
-export function PickerContent({ className, anchorName, matchWidth = true, ref, ...props }: PickerContentProps) {
-    const panelRef = useMergedPanelRef<HTMLDivElement>(ref);
-    useFloatingPosition(panelRef, anchorName);
-    return (<div ref={panelRef} popover="manual" role="dialog" tabIndex={-1} {...props} data-float-anchor={anchorName} data-float-side="bottom" data-float-align="center" data-float-gap={4} data-float-match-width={matchWidth && anchorName ? "true" : undefined} className={className}/>);
+export function ComboboxContent({ className, anchorName, matchWidth = true, open, onOpenChange, autofocus = false, restoreFocus = true, ...props }: ComboboxContentProps) {
+    return <PopoverContent {...props} open={open} onOpenChange={onOpenChange} anchorName={anchorName} placement={{ side: "bottom", align: "center", gap: 4, matchWidth: matchWidth && Boolean(anchorName) }} autofocus={autofocus} restoreFocus={restoreFocus} className={className}/>;
 }
-export interface PickerClassNames {
+export interface ComboboxFieldClassNames {
     input?: string;
     leading?: string;
     trailing?: string;
     label?: string;
     popover?: string;
 }
-export interface PickerStyles {
+export interface ComboboxFieldStyles {
     input?: React.CSSProperties;
     leading?: React.CSSProperties;
     trailing?: React.CSSProperties;
     popover?: React.CSSProperties;
 }
-export interface PickerProps extends Omit<PickerInputProps, "value" | "defaultValue" | "onChange" | "className"> {
+export interface ComboboxFieldProps extends Omit<ComboboxInputProps, "value" | "defaultValue" | "onChange" | "className"> {
     className?: string;
     value?: string;
     defaultValue?: string;
@@ -211,13 +262,12 @@ export interface PickerProps extends Omit<PickerInputProps, "value" | "defaultVa
     children?: React.ReactNode;
     panelRef?: React.Ref<HTMLDivElement>;
     matchPanelWidth?: boolean;
-    classNames?: PickerClassNames;
-    styles?: PickerStyles;
+    classNames?: ComboboxFieldClassNames;
+    styles?: ComboboxFieldStyles;
 }
-export function Picker({ className, value: controlledValue, defaultValue = "", onValueChange, open: controlledOpen, defaultOpen = false, onOpenChange, disabled, leading, trailing, label, children, panelRef, matchPanelWidth = true, classNames, styles, style, onClick: onClickProp, onKeyDown: onKeyDownProp, "aria-invalid": ariaInvalid, ...props }: PickerProps) {
-    const anchorName = `--picker-${React.useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "")}`;
+export function ComboboxField({ className, value: controlledValue, defaultValue = "", onValueChange, open: controlledOpen, defaultOpen = false, onOpenChange, disabled, leading, trailing, label, children, panelRef, matchPanelWidth = true, classNames, styles, style, onClick: onClickProp, onKeyDown: onKeyDownProp, "aria-invalid": ariaInvalid, ...props }: ComboboxFieldProps) {
+    const anchorName = `--combobox-${React.useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "")}`;
     const panelId = `${anchorName}-panel`;
-    const popoverRef = useMergedPanelRef<HTMLDivElement>(panelRef);
     const [uncontrolledValue, setValue] = React.useState(defaultValue);
     const [uncontrolledOpen, setOpen] = React.useState(defaultOpen);
     const isValueControlled = controlledValue !== undefined;
@@ -231,12 +281,6 @@ export function Picker({ className, value: controlledValue, defaultValue = "", o
             setOpen(next);
         onOpenChange?.(next);
     }, [disabled, isOpenControlled, onOpenChange]);
-    useFloatingPanel({
-        open,
-        panelRef: popoverRef,
-        onOpenChange: handleOpenChange,
-        restoreFocus: true,
-    });
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (!isValueControlled)
             setValue(e.target.value);
@@ -244,7 +288,7 @@ export function Picker({ className, value: controlledValue, defaultValue = "", o
     };
     return (<>
       <Field data-anchor-name={anchorName} style={style} className={className} data-open={open || undefined} data-invalid={ariaInvalid || undefined} data-disabled={disabled || undefined} aria-disabled={disabled || undefined} label={label} filled={value.length > 0} disabled={disabled} invalid={ariaInvalid === true || ariaInvalid === "true"} classNames={{ label: classNames?.label }} prefix={leading ? (<span className={classNames?.leading} style={styles?.leading}>{leading}</span>) : undefined} suffix={trailing ? (<span className={classNames?.trailing} style={styles?.trailing}>{trailing}</span>) : undefined}>
-        <PickerInput {...props} disabled={disabled} aria-invalid={ariaInvalid} style={styles?.input} value={value} aria-expanded={open} aria-controls={panelId} aria-label={typeof label === "string" ? label : props["aria-label"]} onClick={(e) => {
+        <ComboboxInput {...props} disabled={disabled} aria-invalid={ariaInvalid} style={styles?.input} value={value} aria-expanded={open} aria-controls={panelId} aria-label={typeof label === "string" ? label : props["aria-label"]} onClick={(e) => {
             onClickProp?.(e);
             if (!e.defaultPrevented)
                 handleOpenChange(!open);
@@ -262,13 +306,8 @@ export function Picker({ className, value: controlledValue, defaultValue = "", o
             }
         }} data-trailing={trailing ? "true" : undefined} className={classNames?.input}/>
       </Field>
-      <PickerContent ref={popoverRef} id={panelId} anchorName={anchorName} matchWidth={matchPanelWidth} onKeyDown={(e) => {
-            if (e.key === "Escape") {
-                e.preventDefault();
-                handleOpenChange(false);
-            }
-        }} style={styles?.popover} className={classNames?.popover}>
+      <ComboboxContent ref={panelRef} id={panelId} anchorName={anchorName} matchWidth={matchPanelWidth} open={open} onOpenChange={handleOpenChange} style={styles?.popover} className={classNames?.popover}>
         {children}
-      </PickerContent>
+      </ComboboxContent>
     </>);
 }

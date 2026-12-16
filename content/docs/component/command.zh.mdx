@@ -15,11 +15,26 @@ description: 对话框式命令面板——点击触发器（或应用快捷键�
 
 <ComponentPreview name="command-disabled" />
 
+## 解剖
+
+```tsx
+<Command>
+  <Button />
+  <Dialog>
+    <CommandRoot>
+      <CommandInput />
+      <CommandList />
+      <CommandFooter />
+    </CommandRoot>
+  </Dialog>
+</Command>
+```
+
 ## API 参考
 
-### 高阶组件
+### 复合组件
 
-开箱即用的成品组件。
+开箱即用的复合组件。
 
 #### Command
 
@@ -35,7 +50,7 @@ description: 对话框式命令面板——点击触发器（或应用快捷键�
 | `onOpenChange`     | `(open: boolean) => void`                                                                                | 对话框状态回调                                                                                                                                                              |
 | `onSelect`         | `(item: CommandItemConfig) => void`                                                                      | 命令被选中时触发，随后对话框关闭                                                                                                                                                     |
 | `filter`           | `(item, keyword) => boolean`                                                                             | 对小写化后的关键词做自定义筛选；省略时按行的 `value`、字符串 `label` 和 `keywords` 拼成的小写文本做子串匹配。只要关键词非空，禁用项就会被移出列表，与筛选器的返回值无关                                                                   |
-| `onKeywordChange`  | `(keyword: string) => void`                                                                              | 用户每次输入都触发。注意**打开面板时的重置不走回调**（重置只清骨架内部关键词）——外部数据源宿主自己跟着 `open` 翻转重置关键词（渲染期 `open !== prevOpen` 样板），再把关键词送出去、取回结果，传入已经筛好的 `items` 并配 `filter={() => true}`，避免筛两遍                                                             |
+| `onKeywordChange`  | `(keyword: string) => void`                                                                              | 用户每次输入都触发。注意**打开面板时的重置不走回调**（重置只清骨架内部关键词）——外部数据源宿主自己跟着 `open` 翻转重置关键词（渲染期 `open !== prevOpen` 样板），再把关键词送出去、取回结果，传入已经筛好的 `items` 并配 `filter={() => true}`，避免筛两遍；输入法组词期间不触发，组合结束以最终文本补触发一次（与 Combobox 同款输入法保护）                                                            |
 | `renderItem`       | `(item, { highlighted, disabled }) => React.ReactNode`                                                   | 自定义行渲染；省略时一行是图标 + 标签/描述两行 + 右侧 meta 与快捷键。自定义会整块替换默认结构，因此行内那几个槽位只在沿用内置行时存在                                                                                            |
 | `placeholder`      | `string`                                                                                                 | 搜索框占位文案，同时作为对话框的可访问名称                                                                                                                                                |
 | `empty`            | `React.ReactNode`                                                                                        | 空状态文案；缺省 `"No results"`。显式传 `null` 只表示无行时不渲染空态文案——列表视口恒渲染，面板高度由视口固定，不随结果数坍塌（紧凑初始态已移除）                                                                                              |
@@ -74,7 +89,7 @@ description: 对话框式命令面板——点击触发器（或应用快捷键�
 
 ---
 
-### 可组合组件
+### 部件
 
 成品 `Command` 已接线三个零件，不要再把零件写进它的 children；只在自建宿主（Popover、页面区块）里拼装。
 
@@ -87,7 +102,7 @@ Context 提供者与面板容器：持有关键词、把分组摊平成行、执
 | `items`           | `(CommandItemConfig \| CommandGroupConfig)[]` | 命令或分组命令                                                              |
 | `open`            | `boolean`                                     | 这里不负责显隐——它变为 `true` 时容器清空关键词并聚焦输入框，成品面板对它就只有这一个用法                    |
 | `filter`          | `(item, keyword) => boolean`                  | 对小写化后的关键词做自定义筛选；省略时按行的 `value`、字符串 `label` 和 `keywords` 拼成的小写文本做子串匹配 |
-| `onKeywordChange` | `(keyword: string) => void`                   | 用户每次输入都触发（打开面板时的重置不走回调）；外部数据源宿主自己跟着 `open` 翻转重置关键词 |
+| `onKeywordChange` | `(keyword: string) => void`                   | 用户每次输入都触发（打开面板时的重置不走回调；输入法组词期间不触发，组合结束以最终文本补触发一次）；外部数据源宿主自己跟着 `open` 翻转重置关键词 |
 | `onSelect`        | `(item: CommandItemConfig) => void`           | 行被选中时触发；什么都不会自行关闭                                                    |
 | `className`       | `string`                                      | 容器自定义类名                                                              |
 | `...props`        | `React.ComponentProps<"div">`                 | 支持全部原生 div 属性（`className` 与 `onSelect` 除外）                           |

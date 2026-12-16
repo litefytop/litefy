@@ -3,7 +3,7 @@ import * as React from "react";
 import { ListFilterIcon } from "../icons/icon-list-filter";
 import { PlusIcon } from "../icons/icon-plus";
 import { XIcon } from "../icons/icon-x";
-import { ButtonRoot } from "./button";
+import { Button } from "./button";
 import { Popover } from "./popover";
 import type { FilterOperator, FilterRule } from "../utils/filter-query";
 import {
@@ -24,7 +24,7 @@ import {
     MultiComboboxSelected,
     type MultiComboboxClassNames,
 } from "./multi-combobox";
-import { useMultiCombobox, type MultiComboboxFetcher } from "../utils/use-multi-combobox";
+import { useMultiCombobox, type MultiComboboxFetcher } from "./multi-combobox";
 import type { TableColumn, TableTexts } from "./table";
 
 
@@ -326,7 +326,7 @@ export function DataTableFilter<T extends object>({ column, data, header, rules,
                     className={classNames?.panelInput}
                     onChange={(event) => updateCondition(index, { ...condition, value: event.target.value })}
                   />
-                  <ButtonRoot
+                  <Button
                     type="button"
                     data-variant="text"
                     data-pure-icon
@@ -335,10 +335,10 @@ export function DataTableFilter<T extends object>({ column, data, header, rules,
                     onClick={() => removeCondition(index)}
                   >
                     <XIcon aria-hidden />
-                  </ButtonRoot>
+                  </Button>
                 </div>))}
           </div>
-          {conditions.length < NUMBER_OPERATORS.length && (<ButtonRoot
+          {conditions.length < NUMBER_OPERATORS.length && (<Button
             type="button"
             data-variant="text"
             className={classNames?.addCondition}
@@ -346,7 +346,7 @@ export function DataTableFilter<T extends object>({ column, data, header, rules,
           >
             <PlusIcon aria-hidden />
             {texts.addConditionText}
-          </ButtonRoot>)}
+          </Button>)}
         </>) : (<>
           <div className={classNames?.valueSearch}>
             <input
@@ -370,8 +370,8 @@ export function DataTableFilter<T extends object>({ column, data, header, rules,
           </div>
         </>)}
       <div className={classNames?.panelFooter}>
-        <ButtonRoot type="button" data-variant="text" onClick={reset}>Reset</ButtonRoot>
-        <ButtonRoot type="button" onClick={apply}>Apply</ButtonRoot>
+        <Button type="button" data-variant="text" onClick={reset}>Reset</Button>
+        <Button type="button" onClick={apply}>Apply</Button>
       </div>
     </Popover>);
 }

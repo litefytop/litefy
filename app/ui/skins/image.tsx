@@ -10,8 +10,7 @@ const viewClasses = "absolute inset-0 h-full w-full object-cover";
 
 const previewClasses = "absolute inset-0 h-full w-full object-cover";
 
-const skeletonDefaultClasses =
-  "absolute inset-0 bg-muted motion-safe:animate-pulse";
+const skeletonDefaultClasses = "absolute inset-0 bg-muted skeleton";
 
 const zoomClasses =
   "h-dvh w-full max-w-none max-h-none m-0 place-items-center open:grid border-0 bg-transparent p-0 backdrop:bg-[rgba(0,0,0,0.6)]";

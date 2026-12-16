@@ -17,9 +17,25 @@ description: In-flow menu component with groups, submenus and keyboard navigatio
 
 <ComponentPreview name="menu-disabled" />
 
+## Anatomy
+
+```tsx
+<Menu>
+  <MenuRoot>
+    <MenuHeader />
+    <MenuSeparator />
+    <MenuLabel />
+    <MenuItem />
+    <MenuSubContent>
+      <MenuItem />
+    </MenuSubContent>
+  </MenuRoot>
+</Menu>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 Ready-made composite components.
 
@@ -50,7 +66,7 @@ Ready-made composite components.
 
 ---
 
-### Composable Components
+### Parts
 
 #### MenuRoot
 

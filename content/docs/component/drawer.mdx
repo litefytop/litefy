@@ -15,9 +15,24 @@ description: Slide-in panel component with multiple placement options
 
 <ComponentPreview name="drawer-expandable" />
 
+## Anatomy
+
+```tsx
+<Drawer>
+  <DrawerRoot>
+    <DrawerStage>
+      <DrawerWrapper>
+        <DrawerDrag />
+        <DrawerContent />
+      </DrawerWrapper>
+    </DrawerStage>
+  </DrawerRoot>
+</Drawer>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 #### Drawer
 
@@ -42,7 +57,7 @@ Slide-in panel with focus management and keyboard navigation.
 
 ---
 
-### Composable Components
+### Parts
 
 #### DrawerRoot
 
@@ -66,7 +81,7 @@ The sliding body, carrying `data-placement` / `data-size`; position, size clampi
 
 #### DrawerDrag
 
-The drag handle bar (a thin strip with grip marks) for atomic setups with `useDrag`; the finished `Drawer` renders it when `drag` is set.
+The drag handle bar (a thin strip with grip marks) for part-based setups with `useDrag`; the compound `Drawer` renders it when `drag` is set.
 
 | Prop | Type | Description |
 | :--- | :--- | :--- |

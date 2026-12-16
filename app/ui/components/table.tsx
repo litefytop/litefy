@@ -2,6 +2,7 @@
 import * as React from "react";
 import { MinusIcon } from "../icons/icon-minus";
 import { Checkbox, type CheckboxClassNames } from "./checkbox";
+import { Ellipsis, type EllipsisClassNames } from "./ellipsis";
 import { useVirtualScroll } from "../utils/use-virtual-scroll";
 
 export type SortDirection = "asc" | "desc";
@@ -85,7 +86,7 @@ export interface TableClassNames {
     cell?: string;
     empty?: string;
     checkbox?: CheckboxClassNames;
-    cellCollapse?: string;
+    ellipsis?: EllipsisClassNames;
     filterButton?: string;
     filterPanel?: string;
     panelTabs?: string;
@@ -152,24 +153,6 @@ const DEFAULT_ROW_HEIGHT = 45;
 export const MIN_COLUMN_WIDTH = 64;
 export const SELECTION_COLUMN_WIDTH = 44;
 export const INTERACTIVE_ROW_SELECTOR = "button, a, input, select, textarea, label, [role='button'], [data-no-row-select]";
-function CollapseCell({ content, title, className }: { content: React.ReactNode; title?: string; className?: string }) {
-    const [expanded, setExpanded] = React.useState(false);
-    const [truncated, setTruncated] = React.useState(false);
-    const ref = React.useRef<HTMLButtonElement>(null);
-    React.useLayoutEffect(() => {
-        const node = ref.current;
-        if (!node || expanded) {
-            setTruncated(false);
-            return;
-        }
-        const measure = () => setTruncated(node.scrollWidth > node.clientWidth);
-        measure();
-        const observer = new ResizeObserver(() => measure());
-        observer.observe(node);
-        return () => observer.disconnect();
-    }, [expanded]);
-    return (<button type="button" ref={ref} className={className} data-expanded={expanded || undefined} title={truncated ? title : undefined} onClick={() => setExpanded(true)}>{content}</button>);
-}
 export function ValueRow({ text, checked, onToggle, rowClass, checkboxClassNames }: {
     text: string;
     checked: boolean | "indeterminate";
@@ -380,7 +363,7 @@ export function TableGrid<T extends object>({ rows, columns, caption, empty, loa
                 const isSelection = selectable && column.key === SELECTION_KEY;
                 const value = column.render ? column.render(row) : String(row[column.key] ?? "");
                 return (<td key={column.key} data-align={column.align ?? "left"} data-label={isSelection || typeof column.header !== "string" ? undefined : column.header} data-selection-cell={isSelection || undefined} className={[column.className, classNames?.cell].filter(Boolean).join(" ")}>
-                        {isSelection ? (<Checkbox classNames={classNames?.checkbox} aria-label={rowLabel} checked={selectedSet.has(keyOf(row, i))} onCheckedChange={() => onToggleRow?.(keyOf(row, i))}/>) : column.collapse ? (<CollapseCell className={classNames?.cellCollapse} content={value} title={typeof value === "string" ? value : undefined}/>) : value}
+                        {isSelection ? (<Checkbox classNames={classNames?.checkbox} aria-label={rowLabel} checked={selectedSet.has(keyOf(row, i))} onCheckedChange={() => onToggleRow?.(keyOf(row, i))}/>) : column.collapse ? (<Ellipsis classNames={classNames?.ellipsis}>{value}</Ellipsis>) : value}
                       </td>);
             })}
                   </tr>);

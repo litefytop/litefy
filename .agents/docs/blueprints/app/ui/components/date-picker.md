@@ -8,7 +8,6 @@
 - [date-math](../utils/date-math.md) — 使用其 `currentDate`、`isSameDate`、`startOfMonth`、`toISODate`
 - [field](./field.md) — 使用其 `Field`
 - [popover](./popover.md) — 使用其 `PopoverContent`（面板外壳、开合、焦点归还与定位）
-- [use-panel-focus](../utils/use-panel-focus.md) — 使用其 `usePanelFocus`
 
 ## 步骤
 
@@ -33,7 +32,7 @@
   - 选中态：当前值与快捷项逐端 `isSameDate` 相等（区间两端齐备且相等）时该行发 `data-selected` + `aria-pressed`，行尾渲染 `Check` 勾；`invalid` 错误行渲染在快捷容器之下、横贯面板
   - `disabled` 阻断点击；键盘：list DOM 在日历之前，`usePanelFocus` 面板打开时首焦点落第一颗快捷钮
   - 未传 `presets`：行为与旧版完全一致，直接出日历
-- 键盘（触发按钮上）：外部 `onKeyDown` 先行 → `Backspace` 清值 → `Escape` 关闭 → `ArrowDown` 打开 → `usePanelFocus`（utils/use-panel-focus）面板打开时 ArrowDown/ArrowUp 聚焦首/尾可聚焦项；面板内 Escape 经 `PopoverContent` 关闭
+- 键盘（触发按钮上）：外部 `onKeyDown` 先行 → `Backspace` 清值 → `Escape` 关闭 → `ArrowDown` 打开 → 本文件私有内核 `usePanelFocus`（用户定 2026-12-16 从 utils 并入，单消费方不建独立 hook）面板打开时 ArrowDown/ArrowUp 聚焦首/尾可聚焦项；面板内 Escape 经 `PopoverContent` 关闭
 - `Calendar`（components/calendar.tsx）：受控 `visibleMonth` / `view`、`onChange=handleSelect`、`firstDayOfWeek` 默认 0、`isDateDisabled` / `weekdayLabels` / `monthLabels` 透传；区间模式另传 `range=previewRange` 与 `onHoverDateChange`
 - 浮层：`PopoverContent`（`open` / `onOpenChange` 受控、`placement={{ matchWidth: false }}`、`autofocus={false}`、`restoreFocus`）——开合、外部点击、焦点归还与 `data-float-*` 定位协议都由它承担，组件不再自持 `useFloatingPanel`；日期面板不是输入框下拉，不抢首焦点，键盘从触发按钮经 `usePanelFocus` 进入面板
 - 槽位：`classNames.root/trigger/icon/text/label/suffix/trailing/trailingClose/presets/presetList/preset/popover/panel/invalid/calendar`；`styles` 同名（无 suffix / trailingClose / calendar）；`className` 与 `classNames.root` 合并。`presets` 是快捷容器（桌面双列、窄屏单列），`presetList` 是快捷项列表（桌面左列竖排、窄屏横排 chip 条），`preset` 是行（窄屏描边 chip）

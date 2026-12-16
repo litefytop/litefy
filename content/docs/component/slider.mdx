@@ -29,9 +29,24 @@ description: Simulated slider for horizontal and vertical orientations, with poi
 
 <ComponentPreview name="slider-disabled" />
 
+## Anatomy
+
+```tsx
+<Slider>
+  <SliderRoot>
+    <SliderLabel />
+    <SliderTrack>
+      <SliderFill />
+      <SliderThumb />
+    </SliderTrack>
+    <SliderValue />
+  </SliderRoot>
+</Slider>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 #### Slider
 
@@ -62,7 +77,7 @@ The simulated slider composed of the parts below, holding all state and interact
 
 ---
 
-### Composable Components
+### Parts
 
 Display-only parts with no state or interaction, for advanced assembly.
 

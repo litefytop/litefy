@@ -11,6 +11,7 @@ import { repair } from "../commands/repair";
 import { clean } from "../commands/clean";
 import { uninstall } from "../commands/uninstall";
 import updateCommand from "../commands/update";
+import prompt from "../commands/prompt";
 
 program
   .name("litefy")
@@ -59,6 +60,12 @@ program
   .command("rm <names...>")
   .description("Remove specified components/hooks")
   .action(async (names: string[]) => await rm(names));
+
+program
+  .command("prompt")
+  .description("Print the AI onboarding instructions for Litefy (always matches this CLI version)")
+  .option("-l, --lang <lang>", "Instruction language: zh | en", "en")
+  .action((opts) => prompt({ lang: opts.lang }));
 
 program
   .command("update")

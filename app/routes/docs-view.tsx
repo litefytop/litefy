@@ -180,9 +180,10 @@ export default function DocsView() {
   const locale = resolveLocale(routeParams.lang);
   const wildcard = routeParams["*"] ?? "";
   const slugs = wildcard ? wildcard.split("/").filter((v: string) => v.length > 0) : [];
+  const tocPath = `/${locale}/docs${wildcard ? `/${wildcard}` : ""}`;
   const shellToc = useSyncExternalStore(
     subscribeToc,
-    () => tocStore.get(`/${locale}/docs/${wildcard}`) ?? EMPTY_TOC,
+    () => tocStore.get(tocPath) ?? EMPTY_TOC,
     () => EMPTY_TOC,
   );
 

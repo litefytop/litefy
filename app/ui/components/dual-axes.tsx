@@ -2,8 +2,7 @@
 import * as React from "react";
 import { useChartInteraction, chartDimmed } from "../utils/chart-scaffold";
 import { areaPath, bandScale, estimateTextWidth, linePath, scaleLinear } from "../utils/chart-kit";
-import { parseOklch, relativeLuminance } from "../utils/chart-codes";
-import { useChartPalette } from "../utils/use-chart-palette";
+import { parseOklch, relativeLuminance, useChartPalette } from "../utils/use-chart-palette";
 import { ChartLegend, type ChartLegendClassNames } from "./chart-legend";
 
 export type DualAxesSeriesType = "bar" | "line" | "area";

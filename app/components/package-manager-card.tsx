@@ -39,7 +39,7 @@ export function PackageManagerCard({ command }: PackageManagerCardProps) {
   return (
     <div className="relative my-4">
       <Tabs
-        variant="button"
+        variant="line"
         value={active}
         onValueChange={setActive}
         options={list.map((item) => ({
@@ -52,12 +52,12 @@ export function PackageManagerCard({ command }: PackageManagerCardProps) {
           ),
         }))}
         className="overflow-hidden rounded-xl border bg-background"
-        classNames={{ list: "rounded-t-xl bg-muted pe-12 ps-11" }}
+        classNames={{ list: "pe-12 ps-11" }}
         {...labelsOf("tabsScroll", locale)}
       />
       <Terminal
         aria-hidden
-        className="absolute left-3 top-[calc(var(--height-control)/2)] size-4 -translate-y-1/2 text-muted-fg"
+        className="absolute left-3 top-[calc(var(--height-control)/2)] size-4 -translate-y-1/2 text-foreground"
       />
       <Button
         type="button"

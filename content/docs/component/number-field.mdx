@@ -19,9 +19,20 @@ description: Number input on native `type=number` (triggers, wheel and arrow key
 
 <ComponentPreview name="number-field-disabled" />
 
+## Anatomy
+
+```tsx
+<NumberField>
+  <FieldShell>
+    <NumberRoot />
+    <TooltipContent />
+  </FieldShell>
+</NumberField>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 #### NumberField
 
@@ -50,7 +61,7 @@ description: Number input on native `type=number` (triggers, wheel and arrow key
 
 ---
 
-### Composable Components
+### Parts
 
 #### NumberRoot
 

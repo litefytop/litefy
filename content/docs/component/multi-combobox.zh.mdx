@@ -9,36 +9,36 @@ description: 普通摘要按钮触发器的多值组合框——打开面板后�
 
 ## 用法
 
+摘要按钮触发器打开面板，输入检索候选，已选以单行横向滚动 chip 呈现。
+
 <ComponentPreview name="multi-combobox-basic" />
 
-触发器是普通按钮、字段脸，与 MultiSelect 触发钮同款：显示 `Selected (n)`（空态显示 `texts.triggerPlaceholder`）。打开面板后焦点落到检索输入框；连续选值面板保持展开，点击外部或 Esc 关闭。
+## 解剖
 
-已选区是单行横向滚动的 chip 行——每个值一枚 44px 小 chip（长值在 `max-w-40` 内截断），行上的 × 直接删；表头保留计数与 `Clear`。输入常驻最上、候选居中、已选沉底。
-
-候选视口定高：短候选列表留白而不是收缩，选值、删值过程中面板几何不动——连续删除 chip 时点击位置不漂移。
-
-### 原子零件
-
-面板与触发器的每一块都导出为零件（范式同 PickerRoot / PickerInput）：完整件 `MultiCombobox` 替你拼装；自带触发器与浮层的宿主——DataTable 筛选面板的文字列——围着 [useMultiCombobox](/zh/docs/utils/use-multi-combobox) hook 用同一批零件自行拼装：
-
-<ComponentPreview name="multi-combobox-panel" />
-
-| 零件 | 渲染内容 | 槽位 |
-| --- | --- | --- |
-| `MultiComboboxRoot` | 面板容器 div | `root` |
-| `MultiComboboxSearch` | 检索区 + combobox 输入框 | `searchSection`、`input` |
-| `MultiComboboxList` | 候选视口（包 ListBox） | `list`、`option`、`empty` |
-| `MultiComboboxHints` | 键盘提示行 | `footer`、`hint`、`hintKey` |
-| `MultiComboboxSelected` | 已选区（计数 + `Clear` + chip 行）；空时渲染 `null` | `selectedSection`…`removeButton` |
-| `MultiComboboxChip` | 单枚已选 chip 行 | `selectedRow`、`selectedText`、`removeButton` |
-| `MultiComboboxSummary` | 触发器摘要——`Selected (n)` 或占位文案，带 `data-empty` | `summary` |
-| `MultiComboboxChevron` | 触发器 chevron 图标 | `chevron` |
-
-全部零件共享同一份扁平 `MultiComboboxClassNames` 槽位表；每个零件只取自己渲染的槽。
+```tsx
+<MultiCombobox>
+  <MultiComboboxSummary />
+  <MultiComboboxChevron />
+  <Popover>
+    <MultiComboboxRoot>
+      <MultiComboboxSearch />
+      <MultiComboboxList />
+      <MultiComboboxHints />
+      <MultiComboboxSelected>
+        <MultiComboboxChip />
+      </MultiComboboxSelected>
+    </MultiComboboxRoot>
+  </Popover>
+</MultiCombobox>
+```
 
 ## API 参考
 
-### MultiCombobox
+### 复合组件
+
+开箱即用的复合组件。
+
+#### MultiCombobox
 
 | 属性 | 类型 | 描述 |
 | --- | --- | --- |
@@ -68,6 +68,42 @@ description: 普通摘要按钮触发器的多值组合框——打开面板后�
 | `searchText` | `Search values` | 输入框占位与名称 |
 | `emptyText` / `loadingText` | `No matches` / `Loading...` | 候选空态 / 加载态 |
 | `triggerPlaceholder` | `Select values` | 触发器空态占位文案 |
+
+### 部件
+
+状态内核 `useMultiCombobox` 随本组件模块导出；全部零件共享同一份扁平 `MultiComboboxClassNames` 槽位表，每个零件只取自己渲染的槽。
+
+#### MultiComboboxRoot
+
+面板容器 div，槽位 `root`。
+
+#### MultiComboboxSearch
+
+检索区与 combobox 输入框，槽位 `searchSection`、`input`。
+
+#### MultiComboboxList
+
+候选视口（包 ListBox），槽位 `list`、`option`、`empty`。
+
+#### MultiComboboxHints
+
+键盘提示行，槽位 `footer`、`hint`、`hintKey`。
+
+#### MultiComboboxSelected
+
+已选区（计数 + `Clear` + chip 行），空时渲染 `null`；槽位 `selectedSection`…`removeButton`。
+
+#### MultiComboboxChip
+
+单枚已选 chip 行，槽位 `selectedRow`、`selectedText`、`removeButton`。
+
+#### MultiComboboxSummary
+
+触发器摘要——`Selected (n)` 或占位文案，带 `data-empty`；槽位 `summary`。
+
+#### MultiComboboxChevron
+
+触发器 chevron 图标，槽位 `chevron`。
 
 ## 数据属性
 

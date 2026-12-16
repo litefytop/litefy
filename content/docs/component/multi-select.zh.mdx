@@ -19,11 +19,24 @@ description: Popover + listbox 组成的多选控件——分组候选、勾选�
 
 <ComponentPreview name="multi-select-disabled" />
 
+## 解剖
+
+```tsx
+<MultiSelect>
+  <FieldShell>
+    <Button />
+  </FieldShell>
+  <PopoverContent>
+    <ListBox />
+  </PopoverContent>
+</MultiSelect>
+```
+
 ## API 参考
 
-### 高阶组件
+### 复合组件
 
-开箱即用的成品组件。
+开箱即用的复合组件。
 
 #### MultiSelect
 

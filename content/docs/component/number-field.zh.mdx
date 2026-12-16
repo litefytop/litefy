@@ -19,11 +19,22 @@ description: 数值输入框——原生 `type=number`（触发器、滚轮与�
 
 <ComponentPreview name="number-field-disabled" />
 
+## 解剖
+
+```tsx
+<NumberField>
+  <FieldShell>
+    <NumberRoot />
+    <TooltipContent />
+  </FieldShell>
+</NumberField>
+```
+
 ## API 参考
 
-### 高阶组件
+### 复合组件
 
-开箱即用的成品组件。
+开箱即用的复合组件。
 
 #### NumberField
 
@@ -52,7 +63,7 @@ description: 数值输入框——原生 `type=number`（触发器、滚轮与�
 
 ---
 
-### 可组合组件
+### 部件
 
 #### NumberRoot
 

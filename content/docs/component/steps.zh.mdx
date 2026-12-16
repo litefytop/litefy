@@ -17,11 +17,21 @@ description: 受控步骤条，区分已完成、当前与未到达状态，已�
 
 <ComponentPreview name="steps-vertical" />
 
+## 解剖
+
+```tsx
+<Steps>
+  <StepsRoot>
+    <StepsItem />
+  </StepsRoot>
+</Steps>
+```
+
 ## API 参考
 
-### 高阶组件
+### 复合组件
 
-开箱即用的成品组件。
+开箱即用的复合组件。
 
 #### Steps
 
@@ -46,7 +56,7 @@ description: 受控步骤条，区分已完成、当前与未到达状态，已�
 
 `maxIndex` 之外的未来步骤禁用：标记原生 `disabled`，标题改为纯文本。
 
-### 可组合组件
+### 部件
 
 零件的内置 `className` 会与传入的合并——传入 `className` 是扩展默认值而非替换。
 

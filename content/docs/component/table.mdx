@@ -23,9 +23,26 @@ description: Display-only table on the shared render engine — column rendering
 
 <ComponentPreview name="table-collapse" />
 
+## Anatomy
+
+```tsx
+<Table>
+  <TableGrid>
+    <TableRoot>
+      <TableHead>
+        <TableBase />
+      </TableHead>
+      <TableBody>
+        <TableBase />
+      </TableBody>
+    </TableRoot>
+  </TableGrid>
+</Table>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 #### Table
 
@@ -45,7 +62,7 @@ A display-only table.
 | `rowHeight` | `number` | Row pitch for virtual scrolling; must match the real row height, defaults to `45` (44px control row + 1px divider) |
 | `bodyHeight` | `number` | Body scroll viewport height in px: the virtual-scroll visible window is derived from it (divided by `rowHeight`), and the body container caps its height to match; omitted falls back to the skin default |
 | `className` | `string` | Class on the outer wrapper; defaults to `w-full min-w-0` |
-| `classNames` | `table` / `col` / `caption` / `frame` / `head` / `headContent` / `headRow` / `headCell` / `headLabel` / `body` / `row` / `cell` / `cellCollapse` / `empty` | Per-part classes |
+| `classNames` | `table` / `col` / `caption` / `frame` / `head` / `headContent` / `headRow` / `headCell` / `headLabel` / `body` / `row` / `cell` / `ellipsis` / `empty` | Per-part classes; `ellipsis` is the slot object forwarded to Ellipsis (`root` / `content` / `trigger` / `panel` / `body`) |
 | `styles` | `{ wrapper?, table? }` | Inline styles for the wrapper and both tables |
 
 #### TableColumn&lt;T&gt;
@@ -60,14 +77,14 @@ A display-only table.
 | `width` | `number` | Starting width in px; raised to the natural header width when below it, clamped to `maxWidth` when above |
 | `minWidth` | `number` | Column lower bound in px, the greater of this, the natural header width and 64px |
 | `maxWidth` | `number` | Column upper bound in px; once reached it takes no more spare width |
-| `collapse` | `boolean` | Truncates cell content to one line with a native `title` (only when truncated); clicking expands fully and never re-collapses; it changes row height — never combine with `virtual`, defaults to `false` |
+| `collapse` | `boolean` | Hands cell content to Ellipsis for one-line truncation: when truncated a trailing "View full text" trigger opens the full text in a floating panel (selectable, copyable); row height never changes, so it combines with `virtual`, defaults to `false` |
 | `className` | `string` | Class added to that column's header and data cells (bring your own layout, such as long-text truncation) |
 
 Data operation fields `sortable` / `compare` / `filterable` / `filterType` / `options` are consumed by [DataTable](/en/docs/component/data-table).
 
 ---
 
-### Composable Components
+### Parts
 
 | Part | Element | Emitted attributes | Description |
 | --- | --- | --- | --- |

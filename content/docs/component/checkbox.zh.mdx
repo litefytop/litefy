@@ -21,11 +21,24 @@ description: 复选框组件，支持受控、非受控、分组和自定义指�
 
 <ComponentPreview name="checkbox-disabled" />
 
+## 解剖
+
+```tsx
+<Checkbox>
+  <CheckboxLabel>
+    <CheckboxIndicator>
+      <CheckboxRoot />
+      <CheckIcon />
+    </CheckboxIndicator>
+  </CheckboxLabel>
+</Checkbox>
+```
+
 ## API 参考
 
-### 高阶组件
+### 复合组件
 
-开箱即用的成品组件。
+开箱即用的复合组件。
 
 #### Checkbox
 
@@ -86,7 +99,7 @@ description: 复选框组件，支持受控、非受控、分组和自定义指�
 
 ---
 
-### 可组合组件
+### 部件
 
 #### CheckboxRoot
 
@@ -106,7 +119,7 @@ description: 复选框组件，支持受控、非受控、分组和自定义指�
 | 属性          | 类型                             | 描述                                   |
 | :---------- | :----------------------------- | :----------------------------------- |
 | `className` | `string`                       | 自定义 CSS 类                            |
-| `children`  | `React.ReactNode`              | 指示器内容；组合组件默认为空，选中态由方案以实心填充表达         |
+| `children`  | `React.ReactNode`              | 指示器内容；复合组件默认为空，选中态由方案以实心填充表达         |
 | `...props`  | `React.ComponentProps<"span">` | 支持全部 span 原生属性                       |
 
 #### CheckboxLabel

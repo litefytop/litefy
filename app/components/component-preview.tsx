@@ -69,8 +69,8 @@ export function PreviewSkeleton() {
     <div
       className="flex flex-col items-center gap-2 w-full max-w-64"
     >
-      <div className="block rounded-md bg-muted motion-safe:animate-pulse h-6 w-2/3" />
-      <div className="block rounded-md bg-muted motion-safe:animate-pulse h-2 w-full" />
+      <div className="block rounded-md bg-muted skeleton h-6 w-2/3" />
+      <div className="block rounded-md bg-muted skeleton h-2 w-full" />
     </div>
   );
 }
@@ -111,7 +111,7 @@ export function ComponentPreview({
   }
 
   const stage = (
-    <div className="flex w-full min-h-64 overflow-auto bg-background p-2 *:m-auto *:min-w-0 md:h-[round(up,calc(100cqw*9/16),1px)] md:min-h-0">
+    <div className="flex aspect-[4/3] w-full overflow-auto bg-background p-2 *:m-auto *:min-w-0">
       <Suspense fallback={<PreviewSkeleton />}>
         <LazyDemo Demo={getLazyDemo(demo.load)} />
       </Suspense>

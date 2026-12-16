@@ -1,6 +1,6 @@
 ---
 title: use-chart-palette
-description: Series color hook for charts — categorical palette, anchored variant and same-family steps, picked automatically by series count
+description: The single source for chart colors — fixed code pools (nearest code, neighbor families, step series) and the chart series hook (categorical palette, chart-anchored palette and same-family ladder in three modes), picking the mode by series count
 ---
 
 ## Installation
@@ -9,7 +9,11 @@ description: Series color hook for charts — categorical palette, anchored vari
 
 ## Usage
 
-Series color hook: returns a CSS color array of `count` entries (default 8), indexed by series.
+The chart series color hook and the fixed code pool it shares: any anchor is first resolved to a Tailwind code, then stepped by contrast and lightness — no OKLCH interpolation.
+
+### Series colors
+
+Returns a CSS color array of length `count` (default 8), indexed by series.
 
 ```tsx
 import { useChartPalette } from "@/ui";
@@ -19,6 +23,35 @@ const palette = useChartPalette({ count: series.length });
 <path key={i} stroke={palette[i % palette.length]} d={d} />;
 ```
 
+### Nearest code and neighbor families
+
+`nearestCode` maps an anchor to the nearest code (hue angular distance outweighs lightness difference so blue is not mapped to cyan); `neighborFamilies` returns neighbor families by the ring angular distance of each family's 600-shade hue, excluding the gray family.
+
+```tsx
+import { nearestCode, neighborFamilies, parseOklch } from "@/ui";
+
+const anchor = parseOklch("oklch(54.6% 0.245 262.881)");
+// anchor => { l: 0.546, c: 0.245, h: 262.881 }
+
+nearestCode(anchor); // => { family: "blue", shade: 600, value: "oklch(54.6% 0.245 262.881)", oklch: {...} }
+neighborFamilies("blue"); // => ["indigo", "sky"]
+```
+
+### Step series
+
+`buildSeries` generates series colors that pass the background gate — starting from the anchor code, a same-hue lightness ladder in groups of 5, borrowing neighbor hues only when distinguishable same-family steps run short; `fixedCodes` and `anchoredSeries` are two categorical palette shortcuts.
+
+```tsx
+import { anchoredSeries, buildSeries, fixedCodes, parseOklch } from "@/ui";
+
+const background = parseOklch("oklch(98.5% 0 0)");
+const anchor = parseOklch("oklch(54.6% 0.245 262.881)");
+
+buildSeries(anchor, background, 8); // light bg ≥ 1.5:1, dark bg 2–8:1; first step is the anchor code itself
+fixedCodes(anchor, 8); // => red / green / blue / orange / cyan / violet / amber / pink, eight families at shade 400
+anchoredSeries(anchor, 4); // first step is the anchor code, the rest are shade 400 across the table from nearest hue to farthest
+```
+
 ## API Reference
 
 ### useChartPalette
@@ -26,31 +59,69 @@ const palette = useChartPalette({ count: series.length });
 #### Options
 
 | Prop | Type | Description |
-| :--- | :--- | :--- |
+| --- | --- | --- |
 | `mode` | `"fixed" \| "anchored" \| "mono"` | Forces a mode; unset follows the resolution order |
-| `defaultMode` | `"fixed" \| "anchored" \| "mono"` | Component default, `"fixed"`; only applies when neither `mode` nor `--chart-palette-mode` is set and there is more than one series |
+| `defaultMode` | `"fixed" \| "anchored" \| "mono"` | Component factory mode, defaults to `"fixed"`; takes effect only when neither `mode` nor `--chart-palette-mode` is set and the series count is greater than 1 |
 | `count` | `number` | Palette length, defaults to 8 |
 | `probeParentRef` | `RefObject<HTMLElement>` | Token probe parent, defaults to the document root |
 
-#### Mode resolution
+#### Mode resolution order
 
 1. The `mode` option
 2. The probe parent's computed `--chart-palette-mode` (`fixed` / `anchored` / `mono`)
-3. One series → `mono` (the nearest chart color step)
+3. One series → `mono` (returns the chart color's nearest-code value)
 4. `defaultMode`, `fixed` by default
 
-Picking a mode by series count is the consumer's job via `defaultMode` (a line chart uses `count <= 2 ? "mono" : "fixed"`); the hook never decides for the component.
+Picking a mode by series count is expressed by the consumer through its own `defaultMode` (a line chart uses `count <= 2 ? "mono" : "fixed"`); the hook never decides for the component.
 
 #### Color modes
 
 | Mode | Behavior |
-| :--- | :--- |
-| `"fixed"` | Fixed Tailwind steps interleaved (400), first 8 hues at least 80° apart, overflow filled from 22 families by hue distance; suits line charts with 3+ series |
-| `"anchored"` | First step is the nearest `--chart` match, the rest take 400 steps by hue proximity (drop within 1°, defer within 40°); suits radar |
-| `"mono"` | Same-family lightness ladder, 5 per group, first step is the chart anchor; borrows neighbouring hues only when discernible steps run short, and passes the contrast gate (dark 2:1–8:1, light ≥1.5:1); suits donuts, bars, meters |
+| --- | --- |
+| `"fixed"` | Fixed Tailwind codes interleaved (shade 400), the first 8 hues at least 80° apart, overflow filled from 22 families by hue-ring angular distance; suits line charts with 3+ series |
+| `"anchored"` | First step is the nearest-code match for `--chart`, the rest take shade 400 by nearest hue order (drop within 1°, defer within 40°); suits radar |
+| `"mono"` | Same-family lightness ladder, 5 per group, first step is the chart anchor; borrows neighboring hues only when distinguishable steps run short, and passes the background gate (dark bg 2:1–8:1, light bg ≥ 1.5:1); suits large color areas such as donuts, bars and meters |
 
-> `--chart` is separate from brand color: brands may be achromatic, chart series may not. The default scheme answers blue 600; the theme editor's chart slot can replace it per light / dark.
+> `--chart` is separate from brand color: brands may be achromatic, chart series may not. The default scheme answers blue 600; the theme editor's "Chart color" slot can be replaced separately for light / dark.
 
 ### useSameFamilyShades
 
-Same ladder as `mono` (fixed steps, 5 per group); takes a step count and returns that many colors, for intensity-only cases such as Heatmap low-to-high scales.
+The same sequence as `mono` (fixed codes, 5 per group); takes a step count and returns that many colors, for intensity-only cases without a series index (such as Heatmap low-to-high color scales).
+
+Color measurement uses the three `Oklch` components (lightness l / chroma c / hue h in degrees) as the common representation; `oklchToSrgb` outputs linear sRGB (no gamma correction), shared by gamut clipping and luminance calculation.
+
+### Color metrics
+
+| Name | Signature | Description |
+| ---- | ---- | ---- |
+| `parseOklch` | `(value: string): Oklch \| null` | Parses an `oklch()` string; lightness accepts `%`, alpha is ignored; returns `null` for invalid formats. |
+| `srgbToOklch` | `(r: number, g: number, b: number): Oklch` | Converts sRGB (0–1) to OKLCH. |
+| `oklchToSrgb` | `(color: Oklch): [number, number, number]` | Converts OKLCH to linear sRGB without clamping components — gamut checks are done by `clampChroma`. |
+| `clampChroma` | `(color: Oklch): Oklch` | When sRGB gamut cannot hold the color, binary-searches chroma down (16 iterations); returns the color unchanged otherwise. |
+| `relativeLuminance` | `(color: Oklch): number` | WCAG relative luminance: linear sRGB components weighted 0.2126 / 0.7152 / 0.0722. |
+| `contrastRatio` | `(a: Oklch, b: Oklch): number` | WCAG contrast ratio `(Llight + 0.05) / (Ldark + 0.05)`. |
+
+### Code table
+
+| Name | Signature | Description |
+| ---- | ---- | ---- |
+| `CHART_CODES` | `ChartCode[]` | Full code table of 22 families × 11 shades = 242 cells, flattened from `TAILWIND_FAMILIES` at module load. |
+| `codesOfFamily` | `(family: string): ChartCode[]` | Single-family code table, sorted by shade ascending. |
+| `codeAt` | `(family: string, shade: PaletteShade): ChartCode \| null` | Gets a single code; returns `null` when the cell does not exist. |
+| `nearestCode` | `(color: Oklch): ChartCode` | Anchor resolution: minimizes cost `hue angular distance × 0.03 × chromatic weight + \|ΔL\| + \|ΔC\| × 0.5`; anchor chroma ≤ 0.02 counts as gray with no hue. On hit, always uses the code literal, never the original value. |
+| `neighborFamilies` | `(family: string, count?: number): string[]` | Neighbor hue families sorted by ring angular distance of each family's 600-shade hue, 2 by default; chromatic anchors (family chroma ≥ 0.05) skip the gray family. |
+
+### Step series
+
+| Name | Signature | Description |
+| ---- | ---- | ---- |
+| `buildSeries` | `(anchorOklch: Oklch, background: Oklch, count: number): string[]` | Background-gated series colors: start from the anchor code, a same-hue lightness ladder in groups of 5, dropping steps with lightness difference < 0.025; short same-family steps borrow the neighbor family, cycling the used sequence once hues run out. Light gate `≥ 1.5:1`, dark gate `[2, 8]:1`, the anchor step only checks the lower bound. |
+| `fixedCodes` | `(anchor: Oklch, count: number): string[]` | Categorical palette: red / green / blue / orange / cyan / violet / amber / pink eight families at shade 400 as the base; overflow continues from shade 400 across families by angular distance from the anchor family. |
+| `anchoredSeries` | `(anchorOklch: Oklch, count: number): string[]` | First step is the anchor code, the rest take shade 400 across the whole table from nearest hue to farthest; angles ≥ 40° come first, same hues are dropped. |
+
+### Types
+
+| Name | Shape |
+| ---- | ---- |
+| `Oklch` | `{ l: number; c: number; h: number }` |
+| `ChartCode` | `{ family: string; shade: PaletteShade; value: string; oklch: Oklch }` |

@@ -1,6 +1,6 @@
 ---
 title: Pagination
-description: Controlled page navigation in the AG Grid four-zone paradigm — a page-size label plus selector, an inline message, and an action cluster (first / prev / page input / total / next / last), with the status bar on its own row. A pure view, state lives in usePagination.
+description: Controlled page navigation — page-size selector, range summary, and prev / page input / next actions; a pure view component, state lives in usePagination.
 ---
 
 ## Installation
@@ -11,71 +11,81 @@ description: Controlled page navigation in the AG Grid four-zone paradigm — a 
 
 <ComponentPreview name="pagination-basic" />
 
+## Anatomy
+
+```tsx
+<Pagination>
+  <PaginationRoot>
+    <select />
+    <PaginationSummary />
+    <PaginationPrev />
+    <input />
+    <PaginationNext />
+  </PaginationRoot>
+</Pagination>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 #### Pagination
 
 | Prop | Type | Description |
-| -------------- | --------------------------------------------------------- | --------------------------------------- |
+| --- | --- | --- |
 | `page` | `number` | Current page (1-based) — **required** |
 | `totalPages` | `number` | Total pages — **required** |
-| `onPageChange` | `(page: number) => void` | Fires on any button click |
-| `pageSizeLabel` | `React.ReactNode` | Page-size label (the AG Grid label zone), defaults to `"Page size"`; pass `null` to drop the visible label so the select falls back to `aria-label` |
+| `onPageChange` | `(page: number) => void` | Fires on previous / next click or jump input commit |
+| `pageSizeLabel` | `React.ReactNode` | Page-size label, defaults to `"Page size"`; pass `null` to hide the label so the select falls back to `aria-label` |
 | `pageSize` | `number` | Current page size, used with `pageSizeOptions` |
-| `pageSizeOptions` | `number[]` | Page-size candidates (AG Grid style selector); rendered when non-empty, next to the label |
+| `pageSizeOptions` | `number[]` | Page-size candidates; the selector renders only when non-empty |
 | `onPageSizeChange` | `(size: number) => void` | Fires on page-size change; resetting page and data is the consumer's call |
-| `statusBar` | `React.ReactNode` | Status bar slot (AG Grid style): its own row above the cluster, with table-level stats (total rows, selected) composed by the consumer and the row `role="status"`; omitted renders nothing |
-| `summary` | `React.ReactNode` | Message zone (AG Grid style): a range message (e.g. `1 to 25 of 500`) rendered inline between the selector and the actions; omitted renders nothing |
+| `statusBar` | `React.ReactNode` | Status bar slot: its own row above the bar, container with `role="status"`; omitted renders nothing |
+| `summary` | `React.ReactNode` | Range summary slot, inline between the selector and the actions; omitted renders nothing |
 | `className` | `string` | Class on the root `nav` |
-| `classNames` | `{ statusBar?, pageSizeLabel?, pageSize?, body?, summary?, controls?, actions?, nav?, boundary?, pageInput?, pageTotal? }` | Per-part classes: `statusBar` the status row, `pageSizeLabel` the size label, `pageSize` the size selector, `body` the message + actions lane, `summary` the message zone, `actions` the action cluster, `nav` previous / next, `boundary` first / last, `pageInput` the jump input, `pageTotal` the page count; `nav` and `boundary` receive `({ disabled }) => string`, `true` at the ends, the rest are fixed classes |
-| `styles` | the same eleven keys | Inline styles for the same parts |
+| `classNames` | `{ statusBar?, pageSizeLabel?, pageSize?, body?, summary?, controls?, actions?, nav?, pageInput?, pageTotal? }` | Per-part classes: `statusBar` status row, `pageSizeLabel` size label, `pageSize` size selector, `body` summary + actions lane, `summary` summary zone, `controls` controls row, `actions` action cluster, `nav` previous / next, `pageInput` jump input, `pageTotal` page total (`of N`); `nav` receives `({ disabled }) => string`, the rest are fixed classes |
+| `styles` | the same keys as `classNames` | Inline styles for the same parts |
 
-The bar follows the AG Grid four-zone paradigm; one row or several is decided by real flex wrapping:
+The bar lays out four zones in order:
 
 | Zone | What it holds |
-| ------------- | --------------------------------------------------------------------- |
-| `label` | The page-size label, rendered only when the selector appears, defaults to `"Page size"` |
-| `pagesize select` | A native `<select>`, appears when `pageSizeOptions` is non-empty, switching only fires `onPageSizeChange` |
-| `message` | The `summary` slot, inline between the selector and the actions, never clipped |
-| `actions` | First, previous, the page input, the page total (`/ N`), next, last; the cluster hugs the end and wraps whole when out of room |
+| --- | --- |
+| `label` | Page-size label, rendered only when the selector appears, defaults to `"Page size"` |
+| `pagesize select` | Native `<select>`, rendered when `pageSizeOptions` is non-empty; switching only fires `onPageSizeChange` |
+| `message` | The `summary` slot, inline between the selector and the actions |
+| `actions` | Previous, jump input, page total (`of N`), next; paging buttons are `disabled` at the ends |
 
-- `statusBar` is its own row (announced via `role="status"`), composed by the consumer, never competing with the four zones.
-- Desktop keeps everything on one row: the message follows the selector and the actions hug the end; in narrow containers the message + actions lane wraps whole to a second row and the two never split.
-- The page-number list has left the composite: compose the `PaginationPages` atomic yourself when you need one.
-- Boundary buttons are natively `disabled`: no clicks, out of the tab order.
-- Controls sit on the standard 44px tier, and paging buttons wrap instead of overflowing in narrow containers.
+`message` and `actions` share one lane that wraps whole in narrow containers.
 
-### Composable Components
+- The bar runs on a 32px dense tier: the jump input is a bordered square-cornered field with centered digits, read together with the page total as `x of total`; the page-size selector, jump input and paging buttons all have square corners (`rounded-none`), and paging buttons fill with the `accent` surface on hover; the status bar starts at the beginning of its row while the paging controls cluster is end-aligned to the right (items inside the cluster stay packed, not split left and right).
+
+### Parts
 
 | Part | Element | Emitted attributes | Description |
 |------|------|--------|------|
-| `PaginationRoot` | `<nav>` | `aria-label="pagination"` | Row container |
-| `PaginationFirst` | `Button` | `aria-label="First page"` | Jump to first (`ChevronsLeft`) |
+| `PaginationRoot` | `<nav>` | `aria-label="pagination"` | Root container |
 | `PaginationPrev` | `Button` | `aria-label="Previous page"` | Previous (`ChevronLeft`) |
-| `PaginationPages` | `<div>` | - | Page buttons + ellipsis (a standalone atomic, no longer built into the composite) |
+| `PaginationPages` | `<div>` | - | Page buttons + ellipsis (a standalone part, not included in the compound component) |
 | `PaginationNext` | `Button` | `aria-label="Next page"` | Next (`ChevronRight`) |
-| `PaginationLast` | `Button` | `aria-label="Last page"` | Jump to last (`ChevronsRight`) |
 | `PaginationEllipsis` | `<span>` | - | Collapsed-pages marker (`MoreHorizontal`) |
 | `PaginationSummary` | `<span>` | - | Summary text slot |
 
-Page total and jump input go through `classNames.pageTotal` / `pageInput`, and `PaginationPages` marks the current page with `aria-current="page"` on its page buttons.
+`PaginationPages` marks the current page button with `aria-current="page"`.
 
 ## Keyboard Interactions
 
-No key handlers except on the jump input; every button is a native `<button type="button">` and behaves as HTML does.
+No key handlers except on the jump input; every button is a native `<button type="button">`.
 
 | Key | Description |
 | --- | --- |
-| `Tab` | Reaches visible controls in DOM order: the size selector, the jump input, the paging buttons. Controls that never rendered (the selector without `pageSizeOptions`, the message without `summary`, boundary buttons at the ends) stay out |
-| `Enter` / `Space` | Natively activates the focused button, each firing one `onPageChange` |
+| `Tab` | Reaches visible controls in DOM order: the size selector, previous, jump input, next; controls not rendered or disabled (the selector without `pageSizeOptions`, paging buttons at the ends) stay out of the tab order |
+| `Enter` / `Space` | Natively activates the focused button, firing `onPageChange` |
 | `Enter` | Submits the page in the jump input; out-of-range or non-numeric falls back to the current page, and blur submits too |
 
 ## Data Attributes
 
 | Attribute | Description |
 | --- | --- |
-| `[data-pure-icon]` | On the first, previous, next and last buttons — their children are a single icon with no text (from [Button](/en/docs/component/button)) |
+| `[data-pure-icon]` | On the previous and next buttons — their children are a single icon with no text (from [Button](/en/docs/component/button)) |
 
-`nav`, `boundary`, the action cluster, the jump input and the summary carry no `data-*`; the current page is marked by `aria-current="page"`, not a data attribute.
+`nav`, the action cluster, the jump input, the total and the summary carry no `data-*`.

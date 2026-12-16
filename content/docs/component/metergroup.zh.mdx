@@ -11,6 +11,17 @@ description: 参照 PrimeVue MeterGroup 的只读分组量表——`muted` 轨�
 
 <ComponentPreview name="metergroup-basic" />
 
+## 解剖
+
+```tsx
+<MeterGroup>
+  <MeterTrack>
+    <MeterSegment />
+  </MeterTrack>
+  <MeterLegend />
+</MeterGroup>
+```
+
 ## API 参考
 
 ### MeterGroup
@@ -27,9 +38,9 @@ description: 参照 PrimeVue MeterGroup 的只读分组量表——`muted` 轨�
 
 段按 `value / (max − min)` 依序铺开，零值项不渲染段，超宽由轨道裁剪；图例恒列全部项与取整占比，悬停段浮现 `label · 占比`。轨道与图例 `aria-hidden`，轨道色 `muted`。
 
-### 原子组件
+### 部件
 
-原子组件是组件的最小单位，用于构建更复杂的组件。三者零样式，`className` 直通，独立取用时自行补外观。
+部件是复合组件的最小组成单位。三者零样式，`className` 直通，独立取用时自行补外观。
 
 #### MeterTrack
 

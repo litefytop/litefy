@@ -20,16 +20,17 @@ Node.js 20+、pnpm。包管理只用 pnpm（`pnpm-lock.yaml` 是唯一锁文件�
 2. `copy-registry.js` — 扫描 `app/ui/` 生成 `packages/cli/registry.json`
 3. `sync-sources.mjs` — 镜像 registry 指向的源文件进 `packages/cli/sources`（CLI 离线兜底）
 4. `build-page-trees.mjs` — 扫描 `content/docs/` 生成 `app/generated/page-trees.ts`（文档导航数据）
-5. `check-i18n-sync.mjs` + `check-doc-format.mjs` — 双语同步与文档格式门禁
+5. `check-sidebar-labels.mjs` + `check-i18n-sync.mjs` + `check-doc-format.mjs` — 侧栏标题语言、双语同步与文档格式门禁
 
 ## 门禁清单
 
-`pnpm types:check` = `tsc --noEmit` + 九道脚本门禁 + oxlint。各门禁的职责：
+`pnpm types:check` = `tsc --noEmit` + 十二道脚本门禁 + oxlint。各门禁的职责：
 
 | 脚本 | 拦什么 |
 | --- | --- |
 | `check-blueprint-sync.mjs` | 源码导出未在组件蓝图点名 |
 | `check-doc-format.mjs` | 用法节一行概括、demo 根容器居中 |
+| `check-sidebar-labels.mjs` | 侧栏标题语言：zh 纯汉字、en 无汉字，缺 `displayName` 回落正文标题 |
 | `check-icon-adapters.mjs` | 图标适配一致性 |
 | `check-ui-css.mjs` | UI 库 class 冗余（重复 token、无效 relative、冗余 display、无意义 cn 拆分） |
 | `check-color-pairs.mjs` / `check-color-pairing.mjs` / `check-text-background.mjs` | 配色对与文字底色约束 |

@@ -28,7 +28,7 @@ const { mode, setMode } = useMotionPreference();
 | 成员            | 类型                                          | 描述                                                                                                                                              |
 | --------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `mode`          | `"system" \| "reduce" \| "full"`              | 应用内选择，默认 `"system"`                                                                                                                            |
-| `systemReduced` | `boolean`                                     | 浏览器是否报告 `prefers-reduced-motion: reduce`，即 [useReducedMotion](/zh/docs/utils/use-reduced-motion) 的值                                            |
+| `systemReduced` | `boolean`                                     | 浏览器是否报告 `prefers-reduced-motion: reduce`（系统原始偏好）                                            |
 | `reduced`       | `boolean`                                     | 合并结果：`"reduce"` 恒为 `true`，`"full"` 恒为 `false`，`"system"` 时等于 `systemReduced`。Banner 与 `useSpin` 使用该值                                  |
 | `setMode`       | `(mode: "system" \| "reduce" \| "full") => void` | 设置应用内模式并持久化；写入后根元素获得 `data-motion="system \| reduce \| full"`                                                                        |
 

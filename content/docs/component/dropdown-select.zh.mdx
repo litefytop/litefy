@@ -9,15 +9,23 @@ description: 按钮触发的选择器 —— 值常驻触发钮、面板随内�
 
 ## 用法
 
-`DropdownSelect` 把触发件换成不带箭头的纯文字按钮，选中值常驻钮上，面板不锁触发器宽度。
+`DropdownSelect` 触发件换成不带箭头的纯文字按钮，值常驻钮上，面板不锁触发器宽度。
 
 <ComponentPreview name="dropdown-select-basic" />
 
 ### 禁用
 
-`disabled` 原生禁用触发钮，受控 `open` 也被强制关闭，打开、选择与键盘处理全部阻断。
+`disabled` 原生禁用触发钮，受控 `open` 同步强制关闭，选择与键盘处理全部阻断。
 
 <ComponentPreview name="dropdown-select-disabled" />
+
+## 解剖
+
+```tsx
+<DropdownSelect>
+  <Select />
+</DropdownSelect>
+```
 
 ## API 参考
 

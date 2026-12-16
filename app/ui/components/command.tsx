@@ -1,11 +1,11 @@
 "use client";
 import * as React from "react";
 import { SearchIcon } from "../icons/icon-search";
-import { ButtonRoot } from "./button";
+import { Button } from "./button";
 import { Dialog, type DialogProps } from "./dialog";
 import { Input } from "./input";
 import { ListBox } from "./listbox";
-import { useCombobox } from "../utils/use-combobox";
+import { useCombobox, useCompositionGuard } from "./combobox";
 import type { SlotClassName } from "../utils/cn";
 export type CommandItemConfig = {
     label: React.ReactNode;
@@ -75,6 +75,8 @@ interface CommandContextValue {
     highlightIndex: number | null;
     setHighlightIndex: React.Dispatch<React.SetStateAction<number | null>>;
     handleKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => void;
+    handleCompositionStart: (e: React.CompositionEvent<HTMLInputElement>) => void;
+    handleCompositionEnd: (e: React.CompositionEvent<HTMLInputElement>) => void;
     selectRow: (row: CommandRow | undefined) => void;
 }
 const CommandContext = /* @__PURE__ */ React.createContext<CommandContextValue | null>(null);
@@ -97,9 +99,24 @@ export function CommandRoot({ items, open, filter, onKeywordChange, onSelect, cl
     const [keyword, setKeywordState] = React.useState("");
     const onKeywordChangeRef = React.useRef(onKeywordChange);
     const onSelectRef = React.useRef(onSelect);
+    const composition = useCompositionGuard((finalText) => {
+        onKeywordChangeRef.current?.(finalText);
+    });
+    const compositionRef = React.useRef(composition);
+    React.useLayoutEffect(() => {
+        compositionRef.current = composition;
+    });
     const emitKeyword = React.useCallback((next: string) => {
         setKeywordState(next);
-        onKeywordChangeRef.current?.(next);
+        compositionRef.current.track(next);
+        if (!compositionRef.current.isComposing())
+            onKeywordChangeRef.current?.(next);
+    }, []);
+    const handleCompositionStart = React.useCallback(() => {
+        compositionRef.current.handleCompositionStart();
+    }, []);
+    const handleCompositionEnd = React.useCallback(() => {
+        compositionRef.current.handleCompositionEnd();
     }, []);
     const inputRef = React.useRef<HTMLInputElement>(null);
     const listId = React.useId();
@@ -157,8 +174,10 @@ export function CommandRoot({ items, open, filter, onKeywordChange, onSelect, cl
         highlightIndex,
         setHighlightIndex,
         handleKeyDown,
+        handleCompositionStart,
+        handleCompositionEnd,
         selectRow,
-    }), [keyword, emitKeyword, rows, listId, inputRef, highlightIndex, setHighlightIndex, handleKeyDown, selectRow]);
+    }), [keyword, emitKeyword, rows, listId, inputRef, highlightIndex, setHighlightIndex, handleKeyDown, handleCompositionStart, handleCompositionEnd, selectRow]);
     return (<CommandContext.Provider value={contextValue}>
       <div {...props} className={className}>
         {children}
@@ -176,10 +195,10 @@ export interface CommandInputProps extends Omit<React.ComponentProps<"div">, "cl
     };
 }
 export function CommandInput({ placeholder, autoFocus, trailing, className, inputClassNames, classNames, ...props }: CommandInputProps) {
-    const { keyword, setKeyword, rows, listId, inputRef, highlightIndex, handleKeyDown } = useCommandContext();
+    const { keyword, setKeyword, rows, listId, inputRef, highlightIndex, handleKeyDown, handleCompositionStart, handleCompositionEnd } = useCommandContext();
     const activeDescendant = highlightIndex === null ? undefined : `${listId}-${highlightIndex}`;
     return (<div {...props} className={className}>
-      <Input ref={inputRef} role="combobox" aria-autocomplete="list" aria-expanded={rows.length > 0} aria-controls={listId} aria-activedescendant={activeDescendant} autoFocus={autoFocus} leading={<SearchIcon aria-hidden className={classNames?.icon}/>} trailing={trailing} value={keyword} onChange={(e) => setKeyword(e.target.value)} onKeyDown={handleKeyDown} placeholder={placeholder} classNames={inputClassNames}/>
+      <Input ref={inputRef} role="combobox" aria-autocomplete="list" aria-expanded={rows.length > 0} aria-controls={listId} aria-activedescendant={activeDescendant} autoFocus={autoFocus} leading={<SearchIcon aria-hidden className={classNames?.icon}/>} trailing={trailing} value={keyword} onChange={(e) => setKeyword(e.target.value)} onKeyDown={handleKeyDown} onCompositionStart={handleCompositionStart} onCompositionEnd={handleCompositionEnd} placeholder={placeholder} classNames={inputClassNames}/>
     </div>);
 }
 export interface CommandFooterProps extends React.ComponentProps<"div"> {
@@ -301,9 +320,9 @@ export function Command({ items, trigger, open: controlledOpen, defaultOpen = fa
         onOpenChange?.(next);
     };
     return (<>
-      {trigger && (<ButtonRoot {...props} type="button" aria-haspopup={ariaHasPopup ?? "dialog"} aria-expanded={open} onClick={() => setOpen(true)} className={classNames?.trigger}>
+      {trigger && (<Button {...props} type="button" aria-haspopup={ariaHasPopup ?? "dialog"} aria-expanded={open} onClick={() => setOpen(true)} className={classNames?.trigger}>
           {trigger}
-        </ButtonRoot>)}
+        </Button>)}
       <Dialog open={open} onOpenChange={setOpen} aria-label={placeholder} className={className} classNames={{
             ...dialogClassNames,
             content: [dialogClassNames?.content, classNames?.content].filter(Boolean).join(" ") || undefined,

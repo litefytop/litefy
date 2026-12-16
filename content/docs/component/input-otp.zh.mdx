@@ -27,9 +27,19 @@ description: 一次性验证码输入框，支持自动跳格、粘贴填充、�
 
 <ComponentPreview name="input-otp-disabled" />
 
+## 解剖
+
+```tsx
+<InputOtp>
+  <InputOtpGroup>
+    <InputOtpSlot />
+  </InputOtpGroup>
+</InputOtp>
+```
+
 ## API 参考
 
-### 高阶组件
+### 复合组件
 
 #### InputOtp
 
@@ -54,7 +64,7 @@ description: 一次性验证码输入框，支持自动跳格、粘贴填充、�
 
 ---
 
-### 可组合组件
+### 部件
 
 纯展示零件，不内置状态与交互，供高级使用者自由拼装。
 

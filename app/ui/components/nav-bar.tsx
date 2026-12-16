@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { ButtonRoot } from "./button";
+import { Button } from "./button";
 import { ChevronDownIcon } from "../icons/icon-chevron-down";
 import { PopoverContent, usePopoverTrigger } from "./popover";
 import type { FloatingPlacement } from "../utils/floating-position";
@@ -139,7 +139,7 @@ export function NavBar<T>({ items, renderItem, getKey, more = "more", orientatio
     </div>);
     return (<nav {...props} {...overflow} data-orientation={orientation} ref={setRootRef} className={[classNames?.root, className].filter(Boolean).join(" ")} style={{ ...(orientation === "vertical" ? ROOT_VERTICAL_STYLE : ROOT_STYLE), ...styles?.root, ...style }}>
       {items.map((item, index) => renderRow(item, index))}
-      <ButtonRoot ref={moreRef} {...triggerProps} type="button" aria-haspopup={undefined} aria-controls={panelId} data-open={panelOpen || undefined} className={classNames?.more} style={{ ...MORE_STYLE, ...styles?.more, display: shown < items.length ? undefined : "none" }}>{moreContent}</ButtonRoot>
+      <Button ref={moreRef} {...triggerProps} type="button" aria-haspopup={undefined} aria-controls={panelId} data-open={panelOpen || undefined} className={classNames?.more} style={{ ...MORE_STYLE, ...styles?.more, display: shown < items.length ? undefined : "none" }}>{moreContent}</Button>
       <PopoverContent {...contentProps} id={panelId} open={panelOpen} onOpenChange={handleOpenChange} anchorName={anchorName} placement={{ side: "bottom", align: "end", gap: 8, ...placement }} className={classNames?.panel} style={{ ...PANEL_STYLE, display: panelOpen ? "flex" : "none", ...styles?.panel }}>
         {items.slice(shown).map((item, index) => renderPanelItem(item, index))}
       </PopoverContent>

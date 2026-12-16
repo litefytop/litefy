@@ -1,7 +1,7 @@
 export { AnimatedContent } from "./animated-content";
 export type { AnimatedContentProps, AnimatedContentDirection, AnimatedContentDuration } from "@/ui";
 export { Avatar } from "./avatar";
-export type { AvatarProps } from "@/ui";
+export type { AvatarProps } from "./avatar";
 export { Badge, type BadgeProps } from "./badge";
 export { Banner } from "./banner";
 export type { BannerProps } from "@/ui";
@@ -15,7 +15,7 @@ export {
   type ButtonVariant,
 } from "./button";
 export { cn } from "../utils/cn";
-export type { ButtonRootProps, ButtonStatus } from "@/ui";
+export type { ButtonProps, ButtonStatus } from "@/ui";
 export { Calendar } from "./calendar";
 export type { CalendarProps } from "@/ui";
 export { Callout, type CalloutProps } from "./callout";
@@ -74,8 +74,8 @@ export type {
   DisclosureGroupProps,
   DisclosureItemConfig,
 } from "@/ui";
-export { Combobox, Picker } from "./combobox";
-export type { ComboboxProps, ComboboxFetcher } from "@/ui";
+export { Combobox, ComboboxField } from "./combobox";
+export type { ComboboxProps, ComboboxFetcher, ComboboxFieldProps } from "@/ui";
 export { Command } from "./command";
 export { ContextMenu, ContextMenuHost, useContextMenuTrigger } from "./context-menu";
 export type { ContextMenuOpenOptions, ContextMenuTriggerOptions } from "@/ui";
@@ -94,6 +94,8 @@ export type {
 } from "@/ui";
 export { Drawer } from "./drawer";
 export type { DrawerProps } from "@/ui";
+export { Ellipsis, ellipsisPartClasses } from "./ellipsis";
+export type { EllipsisMode, EllipsisProps, EllipsisClassNames, EllipsisStyles } from "@/ui";
 export { DropdownMenu } from "./dropdown-menu";
 export type { DropdownMenuProps } from "@/ui";
 export { DualAxes } from "./dual-axes";
@@ -215,13 +217,10 @@ export { NumberField, numberFieldSkinProps } from "./number-field";
 export type { NumberFieldProps } from "./number-field";
 export { NumberStepper, stepperSkinProps } from "./number-stepper";
 export type { NumberStepperProps } from "./number-stepper";
-export { PageNav } from "./page-nav";
-export type { PageNavProps } from "@/ui";
 export { Pagination } from "./pagination";
 export type { PaginationProps } from "@/ui";
 export { Password } from "./password";
 export type { PasswordProps } from "@/ui";
-export type { PickerProps } from "@/ui";
 export { Popover } from "./popover";
 export type { PopoverProps } from "@/ui";
 export { PreviewCard } from "./preview-card";

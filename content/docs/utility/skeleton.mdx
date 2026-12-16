@@ -1,0 +1,20 @@
+---
+title: Skeleton
+description: Pulsing animation for loading placeholders — a pure style class combined with bg-muted and friends to form skeleton screens, takes no interaction
+---
+
+## Usage
+
+<ComponentPreview name="skeleton-basic" />
+
+## Class Reference
+
+| Class | What it answers |
+| --- | --- |
+| `skeleton` | Pulsing breath animation: `animate-pulse` gated by `motion-safe`, duration and easing follow each scheme's `--animate-pulse` override |
+
+Tint and shape are composed by the consumer — skeleton blocks usually read `bg-muted rounded-md` (the default loading layers of Avatar / Image reference the same class), while width, height and radius follow the content being previewed.
+
+## Keyboard Interactions
+
+`skeleton` is not a control and handles no keys — the loading placeholder is unreachable by keyboard and screen readers; progress announcements are declared by the hosting component.

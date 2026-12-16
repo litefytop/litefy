@@ -3,15 +3,9 @@ title: Motion & System Settings
 description: Why animations pause, and how to inspect and adjust motion settings in the OS and this app
 ---
 
-## Why animations are not playing
+Paused animations come from the OS `prefers-reduced-motion` or the appearance panel's motion setting; Banner reads the merged result — `playing={true}` cannot override it, and in-app **Full** ignores the OS setting. The top banner is a fixed layer; dismissing it is remembered per tab session and changes no preference.
 
-Paused animation can come from the OS `prefers-reduced-motion` or from the app's appearance panel motion setting.
-
-Banner reads the merged result: paused when the OS asks for `reduce` or the app chooses reduce, and `playing={true}` cannot force playback; "full motion" ignores the OS setting.
-
-The banner at the top of the page is a fixed layer; dismissing it is remembered per tab session and changes no preference.
-
-## Inspect the current preference
+## Current preference
 
 <MotionPreferenceStatus />
 
@@ -19,22 +13,17 @@ The banner at the top of the page is a fixed layer; dismissing it is remembered 
 | --- | --- | --- |
 | System preference | `reduce` / `no-preference` | Whether the OS asks for reduced motion |
 | In app | Follow system / Reduce / Full | Overrides the system; full forces playback |
-| Effective | `paused` / `playing` | What animated components obey |
+| Effective | `paused` / `playing` | Value animated components obey |
 
 `playing` still respects each component's own play toggle and hover state.
 
-## Adjust in-app motion
+## Adjust and restore
 
-Sidebar footer appearance button → Motion; the three options are the second row above. Saved in `localStorage` (`motion-preference-storage`) and affects this site only.
+Sidebar footer appearance button → Motion; the three options are row two above. Stored in `localStorage` (`motion-preference-storage`), affects this site only.
 
-## Restore motion
-
-Pick **Full** in the app first — it outranks the OS preference. At OS level: turn on animations in Windows, turn off Reduce motion in macOS; exact paths in [MDN](https://developer.mozilla.org/docs/Web/CSS/@media/prefers-reduced-motion).
-
-If detection still reports `reduce`, check whether devtools emulate the media feature (Chrome / Edge Rendering panel → Emulate CSS media feature prefers-reduced-motion).
+Pick **Full** in the app first — it outranks the OS setting. OS level: turn on animations in Windows, turn off Reduce motion in macOS ([MDN](https://developer.mozilla.org/docs/Web/CSS/@media/prefers-reduced-motion)). If detection still reports `reduce`, check devtools media emulation (Chrome / Edge Rendering panel → Emulate CSS media feature prefers-reduced-motion).
 
 ## For developers
 
-- Merge settings with [useMotionPreference](/en/docs/utils/use-motion-preference); `reduced` is the value to obey. Raw OS value: [useReducedMotion](/en/docs/utils/use-reduced-motion).
-- Both hooks only detect — they change no OS setting and drive no animation; SSR and first hydration assume reduced.
+- Merge settings with [useMotionPreference](/en/docs/utils/use-motion-preference): `reduced` is the value to obey, `systemReduced` is the raw OS value; detection only — changes no OS setting or animation; SSR and first hydration assume reduced.
 - Skin CSS keys off the root `data-motion` attribute: `reduce` / `full`.

@@ -19,9 +19,21 @@ description: Input with leading and trailing slots and validation state
 
 <ComponentPreview name="input-disabled" />
 
+## Anatomy
+
+```tsx
+<Input>
+  <FieldShell>
+    <InputLeading />
+    <InputRoot />
+    <InputTrailing />
+  </FieldShell>
+</Input>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 #### Input
 
@@ -47,7 +59,7 @@ Input with slots and validation support.
 
 ---
 
-### Composable Components
+### Parts
 
 The three parts the composite assembles, for building an input yourself; each takes `className` and passes native props to its element.
 

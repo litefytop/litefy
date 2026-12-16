@@ -11,9 +11,29 @@ description: 带排序、列顺序与列显隐的数据表格——列头筛选�
 
 <ComponentPreview name="data-table-basic" />
 
+## 解剖
+
+```tsx
+<DataTable>
+  <TableGrid>
+    <TableRoot>
+      <Popover>
+        <Button />
+        <PopoverContent>
+          <Button />
+          <ValueRow />
+        </PopoverContent>
+      </Popover>
+      <TableHead />
+      <TableBody />
+    </TableRoot>
+  </TableGrid>
+</DataTable>
+```
+
 ## API 参考
 
-### 高阶组件
+### 复合组件
 
 #### DataTable
 
@@ -23,6 +43,7 @@ description: 带排序、列顺序与列显隐的数据表格——列头筛选�
 | --- | --- | --- |
 | `sort` | `SortState<T>` | 排序态；不传走内部态，`null` 表示无排序 |
 | `onSortChange` | `(sort: SortState<T>) => void` | 排序变化回调，受控 / 非受控都触发 |
+| `remoteSort` | `boolean` | 关掉内置排序执行，排序态仍回调，行序由远端数据接管；默认 `false` |
 | `filters` | `FilterRule[]` | 筛选规则；不传走内部态 |
 | `defaultFilters` | `FilterRule[]` | 非受控初始规则，默认 `[]` |
 | `onFiltersChange` | `(rules: FilterRule[]) => void` | 规则变化回调，受控 / 非受控都触发 |

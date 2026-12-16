@@ -15,9 +15,24 @@ description: Dialog-style command palette — a trigger button (or an app shortc
 
 <ComponentPreview name="command-disabled" />
 
+## Anatomy
+
+```tsx
+<Command>
+  <Button />
+  <Dialog>
+    <CommandRoot>
+      <CommandInput />
+      <CommandList />
+      <CommandFooter />
+    </CommandRoot>
+  </Dialog>
+</Command>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 #### Command
 
@@ -33,7 +48,7 @@ The finished palette: the trigger opens a `<dialog>` with a search field above a
 | `onOpenChange` | `(open: boolean) => void` | Dialog state callback |
 | `onSelect` | `(item: CommandItemConfig) => void` | Fires when a command is selected, then the dialog closes |
 | `filter` | `(item, keyword) => boolean` | Custom filter over the lowercased keyword; omitted matches the lowercased `value`, string `label` and `keywords` by substring. Whenever the keyword is non-empty, disabled items leave the list regardless of the filter's answer |
-| `onKeywordChange` | `(keyword: string) => void` | Fires on every typed change — the on-open reset does **not** go through the callback (it only clears the skeleton's internal keyword); external-source hosts reset their own keyword when `open` flips true (render-phase open-flip pattern), then send the keyword out, fetch results, and pass prefiltered `items` with `filter={() => true}` so nothing filters twice |
+| `onKeywordChange` | `(keyword: string) => void` | Fires on every typed change — the on-open reset does **not** go through the callback (it only clears the skeleton's internal keyword); external-source hosts reset their own keyword when `open` flips true (render-phase open-flip pattern), then send the keyword out, fetch results, and pass prefiltered `items` with `filter={() => true}` so nothing filters twice. Suppressed during IME composition and fired once with the final text on composition end (same composition guard as Combobox) |
 | `renderItem` | `(item, { highlighted, disabled }) => React.ReactNode` | Custom row; omitted renders icon + a label/description pair + trailing meta and shortcut. A custom row replaces the whole default structure, so the row slots exist only with the built-in row |
 | `placeholder` | `string` | Search placeholder and the dialog's accessible name |
 | `empty` | `React.ReactNode` | Empty-state copy; defaults to `"No results"`. Passing `null` only suppresses the copy when there are no rows — the viewport always renders and the panel height stays fixed by the viewport (the compact initial state is gone) |
@@ -72,7 +87,7 @@ Commands under one section header.
 
 ---
 
-### Composable Components
+### Parts
 
 The finished `Command` already wires the three parts — do not put them in its children; compose them only in your own host (Popover, page section).
 
@@ -85,7 +100,7 @@ Context provider and container: holds the keyword, flattens groups into rows, fi
 | `items` | `(CommandItemConfig \| CommandGroupConfig)[]` | Commands or grouped commands |
 | `open` | `boolean` | It does not show or hide anything — on `true` it clears the keyword and focuses the input, which is its only role in the finished panel |
 | `filter` | `(item, keyword) => boolean` | Custom filter over the lowercased keyword; omitted matches `value`, string `label` and `keywords` by substring |
-| `onKeywordChange` | `(keyword: string) => void` | Fires on every typed change (the on-open reset does not go through the callback); external-source hosts reset their own keyword when `open` flips true |
+| `onKeywordChange` | `(keyword: string) => void` | Fires on every typed change (the on-open reset does not go through the callback; suppressed during IME composition and fired once with the final text on composition end); external-source hosts reset their own keyword when `open` flips true |
 | `onSelect` | `(item: CommandItemConfig) => void` | Fires when a row is selected; closes nothing itself |
 | `className` | `string` | Container custom class |
 | `...props` | `React.ComponentProps<"div">` | All native div props (except `className` and `onSelect`) |

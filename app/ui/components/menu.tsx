@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { ChevronRightIcon } from "../icons/icon-chevron-right";
-import { showFloatingPanel, useFloatingPosition, useMergedPanelRef } from "../utils/floating-position";
+import { PopoverContent } from "./popover";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 type HTMLAttrs<T> = Omit<T, "className"> & {
     [key: `data-${string}`]: string | number | null | undefined | true;
@@ -41,11 +41,13 @@ export function MenuSeparator(props: MenuSeparatorProps) {
 export interface MenuSubContentProps extends HTMLAttrs<React.ComponentProps<"div">> {
     anchorName?: string;
     className?: string;
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    autofocus?: boolean;
+    restoreFocus?: boolean;
 }
-export function MenuSubContent({ anchorName, className, style, ref, ...props }: MenuSubContentProps) {
-    const panelRef = useMergedPanelRef<HTMLDivElement>(ref);
-    useFloatingPosition(panelRef, anchorName);
-    return (<div {...props} ref={panelRef} popover="manual" tabIndex={-1} data-float-anchor={anchorName} data-float-side="right" data-float-align="start" data-float-gap={0} className={className} style={style}/>);
+export function MenuSubContent({ anchorName, className, style, open, onOpenChange, autofocus = false, restoreFocus = false, ...props }: MenuSubContentProps) {
+    return (<PopoverContent {...props} open={open} onOpenChange={onOpenChange} anchorName={anchorName} placement={{ side: "right", align: "start", gap: 0 }} autofocus={autofocus} restoreFocus={restoreFocus} className={className} style={style}/>);
 }
 function hasContent(node: React.ReactNode): boolean {
     return node !== null && node !== undefined;
@@ -283,17 +285,6 @@ export function Menu({ items, header, autoFocus, onSelect, onEscape, className, 
         clearTimer();
     }, [clearTimer]);
     React.useEffect(() => {
-        const panel = subPanelRef.current;
-        if (!panel)
-            return;
-        if (hoverSubItem && hoverAnchor) {
-            showFloatingPanel(panel);
-        }
-        else {
-            panel.hidePopover();
-        }
-    }, [hoverSubItem, hoverAnchor]);
-    React.useEffect(() => {
         const handleClickOutside = (e: MouseEvent) => {
             const target = e.target as HTMLElement;
             if (rootPanelRef.current?.contains(target))
@@ -353,7 +344,10 @@ export function Menu({ items, header, autoFocus, onSelect, onEscape, className, 
         : undefined;
     return (<>
       <MenuList ref={rootPanelRef} {...props} items={items} header={header} uid={`${id}-root`} autoFocus={autoFocus} className={className} style={style} itemClassName={itemClassName} classNames={classNames} styles={{ item: styles?.item, label: styles?.label }} onSelect={handleSelect} onEscape={handleEscape} onArrowRight={(entryId, item) => openSub(entryId, item, true)} onItemMouseEnter={handleItemMouseEnter} onItemMouseLeave={handleItemMouseLeave}/>
-      {hoverSubItem && hoverAnchor && !!hoverSubItem.children?.length && (<MenuSubContent ref={subPanelRef} anchorName={hoverAnchor} onMouseEnter={clearTimer} onMouseLeave={handleItemMouseLeave} className={classNames?.sub} style={styles?.sub}>
+      {hoverSubItem && hoverAnchor && !!hoverSubItem.children?.length && (<MenuSubContent ref={subPanelRef} anchorName={hoverAnchor} open={Boolean(hoverSubItem && hoverAnchor)} onOpenChange={(next) => {
+                if (!next)
+                    closeSub();
+            }} onMouseEnter={clearTimer} onMouseLeave={handleItemMouseLeave} className={classNames?.sub} style={styles?.sub}>
           <MenuList autoFocus={subAutoFocus} items={hoverSubItem.children} uid={`${id}-sub`} itemClassName={itemClassName} classNames={{ root: classNames?.root, item: classNames?.item, label: classNames?.label, icon: classNames?.icon, itemText: classNames?.itemText, shortcut: classNames?.shortcut, itemButton: classNames?.itemButton, chevron: classNames?.chevron }} styles={{ item: styles?.item, label: styles?.label }} onSelect={handleSelect} onEscape={handleEscape} onArrowLeft={handleArrowLeft} onItemMouseEnter={clearTimer} onItemMouseLeave={handleItemMouseLeave}/>
         </MenuSubContent>)}
     </>);

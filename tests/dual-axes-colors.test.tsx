@@ -4,7 +4,7 @@ import * as React from "react";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { DualAxes } from "../app/ui/components/dual-axes";
-import { parseOklch, relativeLuminance } from "../app/ui/utils/chart-codes";
+import { parseOklch, relativeLuminance } from "../app/ui/utils/use-chart-palette";
 
 vi.hoisted(() => {
     (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;

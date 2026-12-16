@@ -4,13 +4,12 @@
 
 ## 组合
 
-- [button](./button.md) — 使用其 `ButtonRoot`
+- [button](./button.md) — 使用其 `Button`
 - [checkbox](./checkbox.md) — 使用其 `Checkbox`、`CheckboxClassNames`
 - [date-math](../utils/date-math.md) — 使用其 `addDays`、`currentDate`、`endOfMonth`、`parseISODate`、`startOfMonth`、`toISODate`
 - [date-picker](./date-picker.md) — 使用其 `DatePicker`、`DatePickerPreset`、`DateRange`、`DatePickerClassNames`
 - [filter-query](../utils/filter-query.md) — 使用其 `FilterOperator`、`FilterRule`
-- [multi-combobox](./multi-combobox.md) — 使用其零件 `MultiComboboxRoot` / `MultiComboboxSearch` / `MultiComboboxList` / `MultiComboboxHints` / `MultiComboboxSelected` 与 `MultiComboboxClassNames`
-- [use-multi-combobox](../utils/use-multi-combobox.md) — 使用其 `useMultiCombobox`、`MultiComboboxFetcher`
+- [multi-combobox](./multi-combobox.md) — 使用其零件 `MultiComboboxRoot` / `MultiComboboxSearch` / `MultiComboboxList` / `MultiComboboxHints` / `MultiComboboxSelected`、状态内核 `useMultiCombobox` 与 `MultiComboboxClassNames`、`MultiComboboxFetcher`
 - [popover](./popover.md) — 使用其 `Popover`
 - [table](./table.md) — 使用其 `TableFilterFetcher`、`TableColumn`、`TableTexts`
 
@@ -24,7 +23,7 @@
 - props `DataTableFilterProps<T>`：`column`（`TableColumn<T>`）、`data`（只读行集，用于本地去重取候选值）、`header`（列名字符串，进无障碍名称）、`rules` / `onChange`（规则受控）、`texts`（`TableTexts`，与表格共用一份）、`classNames`（`DataTableFilterClassNames`，面板专属槽）
 - 值区按 `column.filterType` 分派，草稿状态全归本模块持有：日期 `range`、文字 / 枚举 `draft`、数字 `conditions`
 - 日期列：`classNames.conditionRow` 容器里直接渲染 `DatePicker mode="range"`，快捷项（今天 / 未来 7 天 / 本月）由 `datePresets()` 现算传入，槽类名走 `classNames.date`
-- 文字列（用户定 2026-12-16：原子拼装，不再内嵌面板组件）：内部件 `TextValueEditor` 用 `useMultiCombobox` 状态原子 + MultiCombobox 零件（Root / Search / List / Hints / Selected）自拼值区——`pageSize` 50、候选取 `column.options ?? values`、`fetcher` 取 `column.filterFetcher`、文案由 `TableTexts` 映射，槽类名走 `classNames.text`；草稿 / Apply 语义仍归本模块
+- 文字列（用户定 2026-12-16：原子拼装，不再内嵌面板组件）：内部件 `TextValueEditor` 用 multi-combobox 模块的状态内核 `useMultiCombobox` + MultiCombobox 零件（Root / Search / List / Hints / Selected）自拼值区——`pageSize` 50、候选取 `column.options ?? values`、`fetcher` 取 `column.filterFetcher`、文案由 `TableTexts` 映射，槽类名走 `classNames.text`；草稿 / Apply 语义仍归本模块
 - 枚举列：搜索框（`valueSearch` + `panelInput`）+ 值勾选清单（`valueList` / `valueRow`，`FilterValueRow`，整行是 Checkbox 的原生 label，点文案即勾选）；搜索只滤显示项、不滤数据
 - 数字列条件行（用户定 2026-12-10，同日补 ≥ / ≤）：每行 = 操作符选择器（原生 `<select>`，`>` / `≥` / `<` / `≤` 对应 `gt` / `gte` / `lt` / `lte`，缺省用数学符号免国际化，`greaterThanText` 等可覆盖）+ 数字输入（`type="number"`）+ 行尾移除钮（`texts.removeConditionText`）；每操作符至多一行，「添加条件」只补未用的操作符，满四行不再出钮；目标操作符已被占则两行对调
 - 值候选：`column.options` 非空直接用；否则扫 `data` 去重后按 `Intl.Collator(numeric)` 排序

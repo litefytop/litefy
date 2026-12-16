@@ -30,7 +30,7 @@ console.log(`release: bumped packages/cli/package.json to ${version}`);
 if (flags.includes("--changelog")) {
   const source = fs.readFileSync(changelogPath, "utf8");
   const firstSection = /^## \d+\.\d+\.\d+\s*$/mu.exec(source);
-  if (new RegExp(`^## ${version.replaceAll(".", "\\.")}\\s*$`, "mu").test(source)) {
+  if (source.split("\n").some((line) => line.trimEnd() === `## ${version}`)) {
     console.error(`release: changelog/cli.md already has a ${version} section`);
     process.exit(1);
   }

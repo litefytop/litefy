@@ -47,7 +47,7 @@ const emptyClasses = "px-3 py-2 text-sm leading-5 text-foreground";
 const optionClasses = /* @__PURE__ */ cn(
   "flex h-control cursor-pointer select-none items-center px-3 text-sm leading-5",
   listBoxOptionActiveClasses,
-  "data-[selected=true]:font-strong",
+  "data-[selected]:font-strong",
 );
 
 const defaultSlots = {

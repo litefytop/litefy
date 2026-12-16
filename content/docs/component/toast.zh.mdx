@@ -13,9 +13,19 @@ description: 基于 store 命令式 API 的全局轻提示组件
   name="toast-basic"
 />
 
+## 解剖
+
+```tsx
+<ToastRoot>
+  <ToastIcon />
+  <ToastContent />
+  <ToastClose />
+</ToastRoot>
+```
+
 ## API 参考
 
-### 高阶组件
+### 复合组件
 
 #### Toaster
 
@@ -72,7 +82,7 @@ description: 基于 store 命令式 API 的全局轻提示组件
 | `success` | `React.ReactNode \| ((data: T) => React.ReactNode)`        | 成功时替换的消息                         |
 | `error`   | `React.ReactNode \| ((error: unknown) => React.ReactNode)` | 失败时替换的消息                         |
 
-### 可组合组件
+### 部件
 
 装配以下已导出的零件，构建自定义轻提示卡片。
 

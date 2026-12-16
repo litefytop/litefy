@@ -20,6 +20,7 @@
 | `litefy rm <names...>` | 删除已装文件（含随装皮肤）并更新配置与导出 | 否 |
 | `litefy repair` | 以 `installed` 清单为真相源补拉缺失文件、重建导出 | 是 |
 | `litefy update` | 比对 `litefy.json` 版本与 registry 最新版本（`ai/changelog`）；落后则按 `installed` 清单整包重拉覆盖（不要求 `-o`）、重写 AI 技能，输出旧→新版本间的变更小节，末行提示把输出交给 AI 做迁移检查；已是最新则提示退出 | 是 |
+| `litefy prompt` | 打印给 AI 编码助手的完整接入指令（默认英文，`-l, --lang zh` 切中文）；指令正本随 CLI 源码发版（`src/prompt/text.ts`），`npx litefy@latest prompt` 取到的永远是最新版，智能体接入页的可复制引导句只让 AI 运行它 | 首次拉包时 |
 | `litefy clean` | 修剪配置里本地已不存在的记录 | 否 |
 | `litefy uninstall` | 删除全部本地 Litefy 目录与 `litefy.json`；业务代码里手写的 import 要你自己清 | 否 |
 
@@ -44,7 +45,7 @@
 - 组件 73：条目附 `skin` 字段，`add` 时骨架与皮肤一起落位
 - 图标库 3：`icons/lucide`、`icons/tabler`、`icons/phosphor`——每库 35 个成品字形条目（`icons/<lib>/icon-<kebab>`），只落 `ui/icons/icon-<kebab>.tsx`（与 `components/` 平级，绝不进 components），没有桶、不进 barrel；按 `litefy.json` 的 `iconLibrary` 取，`init` 选库时 35 个文件一次落盘，后续 add 只补用到的那几个（本来就有则覆盖）
 - 纯样式皮肤 5：`badge` `callout` `card` `color-swatch` `paper`（无骨架，安装即皮肤文件本体）
-- 钩子 17：`use-chart-palette` `use-combobox` `use-drag` `use-floating-panel` `use-image-status` `use-load-more` `use-motion-preference` `use-pagination` `use-panel-focus` `use-reduced-motion` `use-remote-pagination` `use-remote-sort` `use-scroll-spy` `use-spin` `use-theme` `use-upload-monitor` `use-virtual-scroll`
+- 钩子 12：`use-chart-palette` `use-dominant-color` `use-drag` `use-floating-panel` `use-load-more` `use-motion-preference` `use-pagination` `use-remote-pagination` `use-spin` `use-theme` `use-upload-monitor` `use-virtual-scroll`（组件专属的状态内核不单独建 hook 条目，随组件文件分发）
 - 工具 11：`chart-kit` `chart-paint` `cn` `combobox-query` `date-math` `extract-image-files` `filter-query` `floating-position` `is-icon-only` `scheme-duration` `trap-tab-key`
 - 样式表 8：每案两条 `style/<scheme>/base` 与 `style/<scheme>/preset`（同一份 `index.css`，整包交付）——minimal / neo-brutalist / neon-gradient / flat-minimal
 

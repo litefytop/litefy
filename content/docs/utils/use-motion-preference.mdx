@@ -28,7 +28,7 @@ const { mode, setMode } = useMotionPreference();
 | Member | Type | Description |
 | :--- | :--- | :--- |
 | `mode` | `"system" \| "reduce" \| "full"` | In-app choice, defaults to `"system"` |
-| `systemReduced` | `boolean` | Whether the browser reports `prefers-reduced-motion: reduce`, i.e. the value of [useReducedMotion](/en/docs/utils/use-reduced-motion) |
+| `systemReduced` | `boolean` | Whether the browser reports `prefers-reduced-motion: reduce` (the raw OS preference) |
 | `reduced` | `boolean` | Merged result: `"reduce"` is always `true`, `"full"` always `false`, `"system"` equals `systemReduced`. Banner and `useSpin` read this |
 | `setMode` | `(mode: "system" \| "reduce" \| "full") => void` | Sets and persists the in-app mode; the root element then carries `data-motion="system \| reduce \| full"` |
 

@@ -15,9 +15,23 @@ description: Modal dialog component built on the native HTML dialog element
 
 <ComponentPreview name="dialog-command" />
 
+## Anatomy
+
+```tsx
+<Dialog>
+  <DialogRoot>
+    <DialogStage>
+      <DialogContent>
+        <DialogClose />
+      </DialogContent>
+    </DialogStage>
+  </DialogRoot>
+</Dialog>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 #### Dialog
 
@@ -42,7 +56,7 @@ No top-right close button by default; configure it with `close`. Esc is always b
 
 ---
 
-### Composable Components
+### Parts
 
 Use the parts when you drive the open lifecycle yourself — unlike the composite, they bring no focus trapping.
 
@@ -54,6 +68,15 @@ The dialog element, rendered as a native `dialog` with no built-in styles or beh
 | :--- | :--- | :--- |
 | `className` | `string` | Custom class on the native dialog |
 | `...props` | `React.ComponentProps<"dialog">` | All native dialog props (except `className`) |
+
+#### DialogStage
+
+Scroll boundary layer: creates at least a 1px scrollable area so `overscroll-behavior: contain` takes effect.
+
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `className` | `string` | Custom class |
+| `...props` | `React.ComponentProps<"div">` | All native div props (except `className`) |
 
 #### DialogClose
 

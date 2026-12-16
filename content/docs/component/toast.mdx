@@ -13,9 +13,19 @@ description: Global toast with a store-based imperative API
   name="toast-basic"
 />
 
+## Anatomy
+
+```tsx
+<ToastRoot>
+  <ToastIcon />
+  <ToastContent />
+  <ToastClose />
+</ToastRoot>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 #### Toaster
 
@@ -72,7 +82,7 @@ Options accepted by every imperative method.
 | `success` | `React.ReactNode \| ((data: T) => React.ReactNode)` | Message replacing it on success |
 | `error` | `React.ReactNode \| ((error: unknown) => React.ReactNode)` | Message replacing it on failure |
 
-### Composable Components
+### Parts
 
 Assemble the exported parts below into a custom toast card.
 

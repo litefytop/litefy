@@ -27,9 +27,24 @@ description: Card selection with title and description; single and multi groups 
 
 <ComponentPreview name="card-select-disabled" />
 
+## Anatomy
+
+```tsx
+<CardSelect>
+  <Checkbox />
+</CardSelect>
+
+<CardSelectGroup>
+  <Radio />
+  <Checkbox />
+</CardSelectGroup>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
+
+Ready-to-use composite components.
 
 #### CardSelect
 
@@ -77,21 +92,23 @@ description: Card selection with title and description; single and multi groups 
 | `value` | `string` | Unique value |
 | `description` | `React.ReactNode` | Card description; omitted renders the title only |
 | `disabled` | `boolean` | Disables the card, defaults to `false` |
-| `classNames` | `CardSelectClassNames` | Per-card slots, outranking `common` |
-| `styles` | `CardSelectStyles` | Per-card styles, outranking `common` |
+| `classNames` | `CardSelectClassNames` | Per-card part class names, outranking `common` |
+| `styles` | `CardSelectStyles` | Per-card part styles, outranking `common` |
 
 ## Keyboard Interactions
 
 | Key | Description |
 | --- | --- |
-| `Tab` | Single mode reaches the checked card of the shared `name`, or the first when none — native radio behavior |
-| `ArrowRight` / `ArrowDown` | Single mode checks the next card sharing `name` — native, requires a shared `name`; multiple mode moves focus to the next available card, wrapping at the end |
-| `ArrowLeft` / `ArrowUp` | Single mode checks the previous card sharing `name`; multiple mode moves focus to the previous available card, wrapping at the start |
+| `Tab` | Single mode reaches the checked card among those sharing `name`, or the first when none — native radio group behavior; multiple mode moves focus card by card |
+| `ArrowRight` / `ArrowDown` | Single mode checks the next card sharing `name` — native, requires a shared `name`; none in multiple mode (native checkboxes move focus with `Tab`) |
+| `ArrowLeft` / `ArrowUp` | Single mode checks the previous card sharing `name` — native, requires a shared `name`; none in multiple mode |
 | `Space` | Checks or toggles the focused card — native |
 | `Enter` | In multiple mode, also toggles the focused card |
 
 ## Data Attributes
 
-Multiple-mode indicators carry `data-selected` when checked or mixed; single-mode ring and card selection ring read the inner input via `:has(:checked)` in the skin.
+In multiple mode the Checkbox indicator wrapper carries `data-selected` when checked or mixed; the card selection ring is read from the inner input by the skin via `:has(:checked)`.
+
+Checkboxes / radios keep the browser's native appearance, with the checked fill taking the primary token through `accent-color`; indicators inside cards are vertically centered with the text column.
 
 The `CardSelectGroup` root takes `role="radiogroup"` in single mode and `role="group"` in multiple; passing `label` links it through `aria-labelledby`.

@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams } from "react-router";
-import { useMotionPreference, useReducedMotion, type MotionMode } from "@/ui/utils";
+import { useMotionPreference, type MotionMode } from "@/ui/utils";
 
 const MODE_LABELS: Record<"zh" | "en", Record<MotionMode, string>> = {
   zh: { system: "跟随系统", reduce: "减少动态", full: "完整动态" },
@@ -26,8 +26,8 @@ const LABELS = {
 } as const;
 
 export function MotionPreferenceStatus() {
-  const systemReduced = useReducedMotion();
   const motion = useMotionPreference();
+  const systemReduced = motion.systemReduced;
   const { lang } = useParams<{ lang?: string }>();
   const zh = lang === "zh";
   const systemValue = systemReduced ? "reduce" : "no-preference";

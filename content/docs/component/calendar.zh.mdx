@@ -17,11 +17,32 @@ description: 基于原生 JavaScript Date 的日历面板组件，支持受控�
 
 <ComponentPreview name="calendar-disabled" />
 
+## 解剖
+
+```tsx
+<Calendar>
+  <CalendarRoot>
+    <CalendarHeader>
+      <CalendarNavButton />
+      <CalendarTitleButton />
+      <CalendarNavButton />
+    </CalendarHeader>
+    <CalendarGrid>
+      <CalendarGridRow>
+        <CalendarGridCell />
+      </CalendarGridRow>
+    </CalendarGrid>
+    <CalendarMonthGrid />
+    <CalendarYearGrid />
+  </CalendarRoot>
+</Calendar>
+```
+
 ## API 参考
 
-### 高阶组件
+### 复合组件
 
-开箱即用的组合组件。
+开箱即用的复合组件。
 
 #### Calendar
 
@@ -54,7 +75,7 @@ description: 基于原生 JavaScript Date 的日历面板组件，支持受控�
 
 ---
 
-### 可组合组件
+### 部件
 
 #### CalendarRoot
 
@@ -136,7 +157,7 @@ description: 基于原生 JavaScript Date 的日历面板组件，支持受控�
 | `range`          | `{ start: Date \| null; end: Date \| null }` | 日期区间，驱动起止格与区间内格子的高亮，与 `value` 并行                 |
 | `isDateDisabled` | `(date: Date) => boolean`               | 返回 `true` 禁用该日期                          |
 | `disabled`       | `boolean`                               | 禁用整周的日期格子，默认 `false`              |
-| `onSelect`       | `(date: Date) => void`                  | 格子点击时触发；组合组件会过滤非当月日期                     |
+| `onSelect`       | `(date: Date) => void`                  | 格子点击时触发；复合组件会过滤非当月日期                     |
 | `onNavigate`     | `(date: Date) => void`                  | 方向键移动到网格中不存在的日期时触发                       |
 | `onHoverDateChange` | `(date: Date \| null) => void`       | 悬停日期变化时触发，指针离开网格传 `null`，用于区间预览              |
 | `firstDayOfWeek` | `0 \| 1`                                | 星期表头顺序，默认 `0`                            |

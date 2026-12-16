@@ -1,14 +1,9 @@
 import { CardSelect as CardSelectHeadless, CardSelectGroup as CardSelectGroupHeadless } from "../components/card-select";
 import type { CardSelectClassNames, CardSelectGroupProps, CardSelectMultipleGroupProps, CardSelectProps, CardSelectSingleGroupProps } from "../components/card-select";
 import { cn, mergeSlots } from "../utils/cn";
-import { radioDisabledPartClasses, radioPartClasses } from "./radio";
-import {
-  checkboxDisabledPartClasses,
-  checkboxPartClasses,
-} from "./checkbox";
 
 const rootLayoutClasses =
-  "flex w-full min-w-0 max-w-[24rem] items-start gap-x-4 p-4 text-left select-none";
+  "flex w-full min-w-0 max-w-[24rem] items-center gap-x-4 p-4 text-left select-none";
 
 const cardClasses = "card bg-card text-card-fg";
 
@@ -27,45 +22,24 @@ const rootDisabledClasses = /* @__PURE__ */ cn(
   "cursor-not-allowed bg-disabled text-disabled-fg",
 );
 
-const radioIndicatorClasses =
-  "group relative inline-flex size-4 shrink-0 items-center justify-center rounded-pill bg-background shadow-unchecked " +
-  "border-hair motion-frame " +
-  "has-[:checked]:border-0 has-[:checked]:bg-primary has-[:checked]:shadow-checked";
-
-const checkboxIndicatorClasses =
-  "relative inline-flex size-4 shrink-0 items-center justify-center rounded-xs border-hair bg-background shadow-unchecked " +
-  "text-foreground motion-frame " +
-  "data-selected:border-0 data-selected:bg-primary data-selected:text-primary-fg data-selected:shadow-checked";
-
+const inputClasses = "size-4 shrink-0 cursor-pointer accent-primary";
+const inputDisabledClasses = "size-4 shrink-0 cursor-not-allowed accent-primary";
+const indicatorClasses = "inline-flex shrink-0 items-center";
 const indicatorHiddenClasses = "sr-only";
+const iconClasses = "hidden";
 
 const contentClasses = "flex min-w-0 flex-col gap-1";
 const titleClasses = "text-sm leading-5 font-field";
 const descriptionClasses = "text-xs leading-4";
 
 function cardPartClasses(
-  semantics: "radio" | "checkbox",
   options: { disabled?: boolean; indicator?: boolean } = {},
 ): CardSelectClassNames {
   const { disabled, indicator = true } = options;
-  const source = disabled
-    ? semantics === "radio"
-      ? radioDisabledPartClasses
-      : checkboxDisabledPartClasses
-    : semantics === "radio"
-      ? radioPartClasses
-      : checkboxPartClasses;
-  const enabledIndicator =
-    semantics === "radio" ? radioIndicatorClasses : checkboxIndicatorClasses;
-  const indicatorClasses = !indicator
-    ? indicatorHiddenClasses
-    : disabled
-      ? source.indicator
-      : enabledIndicator;
   return {
-    input: source.input,
-    indicator: indicatorClasses,
-    icon: checkboxPartClasses.icon,
+    input: disabled ? inputDisabledClasses : inputClasses,
+    indicator: indicator ? indicatorClasses : indicatorHiddenClasses,
+    icon: iconClasses,
     label: disabled ? rootDisabledClasses : rootClasses,
     content: contentClasses,
     title: titleClasses,
@@ -94,7 +68,7 @@ export function CardSelect({
       disabled={disabled}
       styles={styles}
       classNames={mergeSlots(
-        cardPartClasses("checkbox", { disabled, indicator }),
+        cardPartClasses({ disabled, indicator }),
         classNames,
       )}
     />
@@ -113,11 +87,10 @@ export function CardSelectGroup({
   disabled,
   ...props
 }: CardSelectGroupSkinProps) {
-  const semantics = props.mode === "multiple" ? "checkbox" : "radio";
   const mappedOptions = options.map((option) => ({
     ...option,
     classNames: mergeSlots(
-      cardPartClasses(semantics, {
+      cardPartClasses({
         disabled: disabled || option.disabled,
         indicator,
       }),
@@ -134,7 +107,7 @@ export function CardSelectGroup({
   const groupCommon = {
     ...common,
     classNames: mergeSlots(
-      cardPartClasses(semantics, { disabled, indicator }),
+      cardPartClasses({ disabled, indicator }),
       common?.classNames,
     ),
   };
@@ -161,3 +134,5 @@ export function CardSelectGroup({
     />
   );
 }
+
+export type { CardSelectClassNames, CardSelectGroupProps, CardSelectMultipleGroupProps, CardSelectProps, CardSelectSingleGroupProps };

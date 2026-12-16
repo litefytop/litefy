@@ -21,11 +21,23 @@ description: 支持前后置插槽和验证状态的输入框组件
 
 <ComponentPreview name="input-disabled" />
 
+## 解剖
+
+```tsx
+<Input>
+  <FieldShell>
+    <InputLeading />
+    <InputRoot />
+    <InputTrailing />
+  </FieldShell>
+</Input>
+```
+
 ## API 参考
 
-### 高阶组件
+### 复合组件
 
-开箱即用的成品组件。
+开箱即用的复合组件。
 
 #### Input
 
@@ -51,7 +63,7 @@ description: 支持前后置插槽和验证状态的输入框组件
 
 ---
 
-### 可组合组件
+### 部件
 
 成品内部组装的三个零件，用于自己拼装输入框；每个零件都接收 `className`，并把原生属性透传到对应元素上。
 

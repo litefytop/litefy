@@ -1,6 +1,6 @@
 # 健壮与语义（WCAG 4.1 / ARIA 使用边界）
 
-1. 原生优先：`<button>`、`<input>`、`<dialog>`（`dialog.tsx` 走 `showModal`）、`popover`（`menu`、`picker`、`select`、`popover`、`toast`、`tooltip`）能用原生就用，`role` 只在换不出原生标签时补
+1. 原生优先：`<button>`、`<input>`、`<dialog>`（`dialog.tsx` 走 `showModal`）、`popover`（`menu`、`combobox`、`select`、`popover`、`toast`、`tooltip`）能用原生就用，`role` 只在换不出原生标签时补
 2. `role` 不许覆盖原生语义：给 `<button>` 写 `role="button"`、给 `<a href>` 写 `role="link"` 都是负收益，删掉
 3. 名 / 角色 / 值三件齐（4.1.2）：自造控件必须报出三者——滑块给 `aria-valuenow` / `min` / `max`（`slider.tsx`），展开件给 `aria-expanded` + `aria-controls`，选中件给 `aria-selected` / `aria-checked`，禁用件给 `aria-disabled`
 4. 状态走 `aria-*`，外观走 `data-*`：`data-*` 只做皮肤钩子，不承载语义；同一状态两边都发时以 `aria-*` 为准

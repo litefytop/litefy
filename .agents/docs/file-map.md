@@ -52,6 +52,7 @@ description: AI 需要了解项目结构、判断新文件落位、找某个职�
 8. `sync-sources.mjs` — 经 `cli:sync` 把 registry 指向的仓库源文件镜像进 `packages/cli/sources`，CLI 离线安装兜底
 9. `check-lane-routes.mjs` — 车道页面族完整性门禁，挂 types:check（以 STYLE_TEMPLATES 为单一事实源比对 routes.ts、预渲染与链接白名单；页面族为首页 / docs / showcase / tools/color / tools/appearance）
 10. `preview-static.mjs` — `preview:static` 脚本：构建后本地静态预览，按产物 SPA 回退约定伺服 `build/client/`（路由路径回落 `__spa-fallback.html`、缺失资源 404），正本 `.agents/docs/blueprints/app/react-router.config.md`「本地静态预览」节
+11. `check-sidebar-labels.mjs` — 侧栏标题语言门禁，挂 prebuild 与 types:check（读 `build-page-trees.mjs` 生成物：zh 标题只许汉字，U+3400–U+4DBF / U+4E00–U+9FFF；en 标题不许含汉字；`displayName` 缺语言或 `_meta.ts` 条目缩进写坏导致回落正文标题即失败）
 
 # 落位与维护
 

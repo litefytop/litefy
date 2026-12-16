@@ -1,0 +1,20 @@
+---
+title: Icon Library
+description: Preview the three replaceable icon libraries and how to choose one.
+---
+
+Icons ship one file per glyph at `ui/icons/icon-<name>.tsx`, with no barrel; the icon library is picked once at `litefy init` from lucide / tabler / phosphor.
+
+## Preview
+
+Switch libraries to compare the same glyph set; click an icon to copy the export name used in components (identical across libraries, e.g. `ArrowDownIcon`).
+
+<IconAdapterPlayground />
+
+## Pick and switch
+
+- lucide is the default: inline SVG with zero npm dependencies; tabler / phosphor wrap their npm packages.
+- Components always import `import { ArrowDownIcon } from "../icons/icon-arrow-down"`; export names and file paths do not change with the icon library.
+- Pick: answer the `litefy init` prompt, or run `litefy init -i tabler`; stored as `iconLibrary` in `litefy.json`.
+- Switch: delete `litefy.json` and run `litefy init` again — the icon directory is overwritten as a whole.
+- Missing glyphs fall back to an inline definition; a same-named hand-written export can back any other icon library.

@@ -78,8 +78,9 @@ Field shell: controls that take `label` / `description` render their own field s
 - The trigger is a plain field-face button like MultiSelect's: `Selected (n)`, or `texts.triggerPlaceholder` when empty; the panel opens through Popover and drops focus into the search input.
 - The selected section is one horizontally scrolling chip row (44px chips, long values truncate at `max-w-40`); delete one at its row (or `Backspace` on an empty input), `Clear` empties all, and picking keeps the panel open.
 - `options` are static candidates matched by containment; a remote source passes `fetcher({ keyword, page, size })`, which debounces 300ms and pages on scroll.
+- The candidate viewport keeps a fixed height: short lists leave whitespace instead of shrinking, and the panel geometry stays put while picking or deleting, so chip-removal clicks never drift.
 - A typed value that matches no candidate becomes a free value on Enter.
-- Built from atomic parts (PickerRoot-style): trigger content `MultiComboboxSummary` / `MultiComboboxChevron`, panel parts `MultiComboboxRoot` / `MultiComboboxSearch` / `MultiComboboxList` / `MultiComboboxHints` / `MultiComboboxSelected` / `MultiComboboxChip`, state in the `useMultiCombobox` hook. Hosts owning their own trigger (like a filter panel) assemble the same parts + hook in their own `Popover` — there is no embeddable `MultiComboboxPanel` component.
+- Built from atomic parts (ComboboxRoot-style): trigger content `MultiComboboxSummary` / `MultiComboboxChevron`, panel parts `MultiComboboxRoot` / `MultiComboboxSearch` / `MultiComboboxList` / `MultiComboboxHints` / `MultiComboboxSelected` / `MultiComboboxChip`, with the state kernel `useMultiCombobox` shipped in the same module as the parts. Hosts owning their own trigger (like a filter panel) assemble the same parts + kernel in their own `Popover` — there is no embeddable `MultiComboboxPanel` component.
 
 ## FilterCombobox
 
@@ -110,7 +111,7 @@ Field shell: controls that take `label` / `description` render their own field s
 
 ## CheckListBox
 
-- Row-style checklist carrying multi-select semantics: `options` configure each row, `value` is the controlled set.
+- Row-style checklist of native checkboxes (one `CheckboxGroup` underneath): `options` configure each row, `value` is the controlled set.
 - `bare` drops the frame for embedding the value list inside a floating layer.
 
 ## Radio
@@ -138,7 +139,7 @@ Field shell: controls that take `label` / `description` render their own field s
 ## CardSelect
 
 - Selectable cards; `CardSelect` renders title and description and works controlled or uncontrolled.
-- `CardSelectGroup` is the radio group (native radio semantics, shared `name` for arrow navigation); `mode="multiple"` switches to checkbox semantics with a `string[]` value.
+- `CardSelectGroup` is the radio group (native radio semantics, shared `name` for arrow navigation); `mode="multiple"` switches to native checkboxes with a `string[]` value.
 - `indicator={false}` hides the indicator; selection then shows only through the card face.
 
 ## Upload

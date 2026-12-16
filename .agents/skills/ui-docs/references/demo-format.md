@@ -5,7 +5,7 @@
 
 ## 容器
 
-1. 内容居中；桌面档舞台比例定窗 `aspect-video`、窄档自然撑高并保留最小高度（机制见 `.agents/docs/blueprints/app/components/component-preview.md` 蓝图），demo 以普通组件直接渲染在文档流里，不做档位预览——响应式验证由开发者缩放浏览器窗口完成
+1. 内容居中；舞台全断点统一 `aspect-[4/3]` 定窗（与源码页 / 安装卡同尺寸，机制见 `.agents/docs/blueprints/app/components/component-preview.md` 蓝图），demo 以普通组件直接渲染在文档流里，不做档位预览——响应式验证由开发者缩放浏览器窗口完成
 2. `overflow: auto` + `min-width/min-height: 0`，避免布局抖动
 3. demo 内部无需 div 包裹，直接展示组件
 

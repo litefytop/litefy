@@ -31,20 +31,14 @@ description: 网格布局的按钮组件，icon 与 children 各占一格
 
 ### Button
 
-按钮把 `icon` 与 `children` 作为网格两格渲染；只传 `icon` 即纯图标形态，必须自带 `aria-label`。
+按钮把 `icon` 与 `children` 作为网格两格渲染；只传 `icon` 即纯图标形态，必须自带 `aria-label`。没有图标、也不在状态切换中的文字按钮会在左右各预留半个图标位（`calc(var(--padding-control-x) + 0.75rem)`），状态图标出现时收起预留、宽度不跳动。
 
 | 属性            | 类型                                          | 描述                                                                                                                            |
 | --------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | `className`     | `string`                                      | 自定义 CSS 类；按钮最大宽度默认 20rem（与字段控件同上限），需更宽时在此覆盖                                                              |
 | `icon`          | `React.ReactNode`                             | icon 格子，渲染在 children 前；图标尺寸由按钮统一强制（`size-4`，随 spacing 刻度逐案定值、全端不缩放）                                                                         |
-| `status`        | `{ icon: React.ReactNode; active: boolean }`  | 配置即转网格。已传 `icon`：两格恒在、原位换标；未传 `icon`：`active` 时在 children 前显示 `status.icon`。纯展示格——等待期请自行传 `disabled` / `aria-busy` |
+| `status`        | `{ icon: React.ReactNode; active: boolean }`  | 配置即转网格。已传 `icon`：两格恒在，`active` 时用 `status.icon` 原位替换 `icon`；未传 `icon`：`active` 时在 children 前显示 `status.icon`。纯展示格——等待期请自行传 `disabled` / `aria-busy` |
 | `...props`      | `React.ComponentProps<"button">`              | 支持全部 button 原生属性（除 `className`），如 `type`、`disabled`                                                                                    |
-
-### 原子组件
-
-#### ButtonRoot
-
-`<button>` 本体：children 为空时发射 `data-pure-icon`，方型由四案同构的 `pure-icon` utility 作答（`Button` 自动补挂，裸 `a` / `Link` / `ButtonRoot` 须自挂）。
 
 ## 键盘交互
 
@@ -61,3 +55,4 @@ description: 网格布局的按钮组件，icon 与 children 各占一格
 | `[data-destructive]` | 位于按钮上——危险动作用；块状变体换危险背景色，text 变体只换语义前景色（红字 + destructive 焦点环，仍无背景） |
 | `[data-pure-icon]` | 位于按钮上——不传 `children` 时存在；方盒（44×44、零内距）由 `pure-icon` utility 作答，`Button` 自动补挂该类，其余穿戴者直写该类 |
 | `[data-status]` | 位于按钮上——配置 `status` 时存在，布局切换为网格 |
+| `[data-icon-reserve]` | 位于按钮上——有 `children` 且当前没有图标时存在；带 `buttonVariants` 外观的按钮据此在左右补半个图标位（图标 16px + 间距 8px 的一半），状态图标出现后属性移除、宽度不变 |

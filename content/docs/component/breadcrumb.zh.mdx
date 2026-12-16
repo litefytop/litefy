@@ -1,6 +1,6 @@
 ---
 title: Breadcrumb 面包屑
-description: 由零件组合而成的导航路径——nav、list、item、link、page、separator，另有数据驱动的组合组件应对简单场景
+description: 由零件组合而成的导航路径——nav、list、item、link、page、separator，另有数据驱动的复合组件应对简单场景
 ---
 
 ## 安装
@@ -13,11 +13,26 @@ description: 由零件组合而成的导航路径——nav、list、item、link�
   name="breadcrumb-basic"
 />
 
+## 解剖
+
+```tsx
+<Breadcrumb>
+  <BreadcrumbRoot>
+    <BreadcrumbList>
+      <BreadcrumbItem>
+        <BreadcrumbLink />
+      </BreadcrumbItem>
+      <BreadcrumbSeparator />
+    </BreadcrumbList>
+  </BreadcrumbRoot>
+</Breadcrumb>
+```
+
 ## API 参考
 
-### 高阶组件
+### 复合组件
 
-开箱即用的成品组件。
+开箱即用的复合组件。
 
 #### Breadcrumb
 
@@ -39,7 +54,7 @@ description: 由零件组合而成的导航路径——nav、list、item、link�
 
 ---
 
-### 可组合组件
+### 部件
 
 零件继承原生 DOM 属性；每个插槽的 `classNames` 覆写会与你传入的 `className` 合并，因此传入 `className` 是扩展默认值而非替换。
 

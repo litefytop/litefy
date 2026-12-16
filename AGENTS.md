@@ -62,7 +62,7 @@ Litefy 是源码本地化的 React 组件库（shadcn 模型：组件按文件�
 1. 文档按读者三处，不互抄：开发者总览 `README.md`；外部使用说明 `content/docs/`（双语，中文正本）；设计语言各方案包内的 design.md（如 `app/ui/schemes/minimal/design.md`）。文档只写现状，不记历史；变更归 `changelog/`。
 2. UI 用法说明不写进 `content/docs`（用户定 2026-12-13）：组件与纯样式类的用法正文（选型、变体与状态、坑、场景组合）只住 `packages/cli/skill/`，随 CLI 装进工程分发；`content/docs` 只留安装、demo、API、键盘与数据属性，需要指向时给技能原文直链。
 3. 攒批原则：双语文档只改中文正本 `*.zh.mdx`，改完把 slug 移出 `content/docs/sync.json` 白名单，英文发版前一次性补齐再登记。
-4. mdx codeblock 分域：组件文档禁 codeblock、一律 demo 展示；utils 与安装、骨架、皮肤等非组件文档以代码块为主，文字只做辅助不解释；说明与理由走引用块，正文段落只写用法与 API。
+4. mdx codeblock 分域：组件文档仅在 `## 解剖` 节允许一个 tsx 结构块（规则见 docs-writing 的 `references/doc-format.md` 第 5、6 条），其余一律 demo 展示；utils 与安装、骨架、皮肤等非组件文档以代码块为主，文字只做辅助不解释；说明与理由走引用块，正文段落只写用法与 API。
 5. 禁止自创词汇：用直白的标准词（背景色、文字色、边框、阴影），不得用「面」「墨」这类生造简称；颜色一律按令牌名说明。
 6. 不回退：发现违规（含 AI 自己违规被叫停）时只停手报告，禁止回退或删除已写好的文档与代码——回退是二次浪费；欠账留到发布批一并修正。
 7. 五类产物只有一处落位，别处只引用不复制：全局规则 = 本文；技能 = `.agents/skills/`（怎么做 + 本域规则与下限，住 `<name>/references/`）；蓝图 = `.agents/docs/blueprints/`（施工前目标态，路径镜像源文件）；文档 = 根 `README.md`、`content/docs/`、`.agents/docs/` 与各方案包内 design.md（写现状，就地更新）；日志 = `changelog/`（写历史，按时间追加）。判类与新建骨架见 docs-writing 技能。

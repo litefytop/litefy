@@ -11,9 +11,22 @@ description: Auto-scrolling banner with seamless looping, hover pause, and direc
 
 <ComponentPreview name="banner-basic" />
 
+## Anatomy
+
+```tsx
+<Banner>
+  <BannerViewport>
+    <BannerTrack>
+      <BannerItem />
+    </BannerTrack>
+  </BannerViewport>
+  <BannerClose />
+</Banner>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 #### Banner
 
@@ -46,7 +59,7 @@ One scrolling item, consumed by `items`.
 
 ---
 
-### Composable Components
+### Parts
 
 #### BannerViewport
 

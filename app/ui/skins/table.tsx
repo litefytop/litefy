@@ -1,6 +1,7 @@
 import { Table as TableHeadless, type TableClassNames, type TableProps } from "../components/table";
 import { cn, mergeSlots } from "../utils/cn";
 import { checkboxPartClasses } from "./checkbox";
+import { ellipsisPartClasses } from "./ellipsis";
 
 const rootClasses = "w-full min-w-0";
 
@@ -38,14 +39,6 @@ const cellClasses =
   "h-control border-0 px-3 text-left align-middle break-words " +
   "data-[align=right]:text-right data-[align=center]:text-center";
 
-const cellCollapseBaseClasses =
-  "block w-full truncate cursor-pointer border-0 bg-transparent p-0 font-inherit leading-[inherit] text-inherit " +
-  "[text-align:inherit] focus-visible:focus-ring motion-frame";
-const cellCollapseClasses = /* @__PURE__ */ cn(
-  cellCollapseBaseClasses,
-  "data-[expanded]:cursor-default data-[expanded]:whitespace-normal data-[expanded]:break-words",
-);
-
 const emptyClasses = "border-0 px-3 py-6 text-center text-foreground";
 
 const captionClasses =
@@ -66,15 +59,17 @@ export const tableClasses: TableClassNames = {
   headLabel: headLabelClasses,
   row: rowClasses,
   cell: cellClasses,
-  cellCollapse: cellCollapseClasses,
+  ellipsis: ellipsisPartClasses,
   empty: emptyClasses,
 };
 
 function tableSkinClassNames(classNames?: TableClassNames): TableClassNames {
-  const { checkbox: _checkbox, ...slots } = mergeSlots(tableClasses, classNames);
+  const { checkbox: _checkbox, ellipsis: _ellipsis, ...rest } = classNames ?? {};
+  const slots = mergeSlots(tableClasses, rest);
   return {
     ...slots,
     checkbox: mergeSlots(checkboxPartClasses, classNames?.checkbox),
+    ellipsis: mergeSlots(ellipsisPartClasses, classNames?.ellipsis),
   } as TableClassNames;
 }
 

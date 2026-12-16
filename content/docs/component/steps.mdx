@@ -18,9 +18,19 @@ description: Controlled step indicator with completed, current and upcoming stat
 <ComponentPreview
   name="steps-vertical" />
 
+## Anatomy
+
+```tsx
+<Steps>
+  <StepsRoot>
+    <StepsItem />
+  </StepsRoot>
+</Steps>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 #### Steps
 
@@ -45,7 +55,7 @@ description: Controlled step indicator with completed, current and upcoming stat
 
 Steps beyond `maxIndex` are disabled: the marker is natively `disabled` and the title becomes plain text.
 
-### Composable Components
+### Parts
 
 Part classes merge with built-ins — a passed `className` extends the defaults rather than replacing them.
 

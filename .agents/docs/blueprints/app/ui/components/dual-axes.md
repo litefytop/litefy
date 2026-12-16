@@ -5,10 +5,9 @@
 ## 组合
 
 - [chart-scaffold](../utils/chart-scaffold.md) — 使用其 `useChartInteraction`、`chartDimmed`（交互状态机与压暗判定）
-- [chart-codes](../utils/chart-codes.md) — 使用其 `parseOklch`、`relativeLuminance`
 - [chart-kit](../utils/chart-kit.md) — 使用其 `areaPath`、`bandScale`、`estimateTextWidth`、`linePath` 等
 - [chart-legend](./chart-legend.md) — 使用其 `ChartLegend`、`ChartLegendClassNames`
-- [use-chart-palette](../utils/use-chart-palette.md) — 使用其 `useChartPalette`
+- [use-chart-palette](../utils/use-chart-palette.md) — 使用其 `parseOklch`、`relativeLuminance`、`useChartPalette`
 
 ## 步骤
 

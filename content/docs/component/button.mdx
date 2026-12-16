@@ -27,20 +27,14 @@ description: Grid-layout button where icon and children each take one cell
 
 ### Button
 
-The button renders `icon` and `children` as two grid cells; an icon alone is the pure-icon form and must carry `aria-label`.
+The button renders `icon` and `children` as two grid cells; an icon alone is the pure-icon form and must carry `aria-label`. A text button with no icon reserves half an icon slot on each side (`calc(var(--padding-control-x) + 0.75rem)`), so when a status icon appears the reserve collapses and the width stays put.
 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `className` | `string` | Custom class; max width defaults to 20rem (same cap as field controls), override here for wider |
 | `icon` | `React.ReactNode` | The icon cell, before children; icon size is forced by the button (`size-4`, fixed across breakpoints) |
-| `status` | `{ icon: React.ReactNode; active: boolean }` | Setting it switches to a grid. With `icon`: both cells stay, the icon swaps in place. Without: `active` shows `status.icon` before children. Presentation only — pass `disabled` / `aria-busy` yourself |
+| `status` | `{ icon: React.ReactNode; active: boolean }` | Setting it switches to a grid. With `icon`: both cells stay and `status.icon` swaps in place when `active`. Without: `active` shows `status.icon` before children. Presentation only — pass `disabled` / `aria-busy` yourself |
 | `...props` | `React.ComponentProps<"button">` | All native button props (except `className`), such as `type`, `disabled` |
-
-### Composable Components
-
-#### ButtonRoot
-
-The `<button>` itself: emits `data-pure-icon` when children are empty, and the square shape comes from the `pure-icon` utility shared by all four schemes (`Button` adds it; bare `a` / `Link` / `ButtonRoot` must add it).
 
 ## Keyboard Interactions
 
@@ -57,3 +51,4 @@ The `<button>` itself: emits `data-pure-icon` when children are empty, and the s
 | `[data-destructive]` | On the button — for dangerous actions; block variants swap to the danger background, the text variant only swaps the semantic foreground (red text + destructive focus ring, still no background) |
 | `[data-pure-icon]` | On the button — present without `children`; the 44×44 zero-padding square comes from the `pure-icon` utility, added automatically by `Button` |
 | `[data-status]` | On the button — present with `status`, switching the layout to a grid |
+| `[data-icon-reserve]` | On the button — present with `children` and no current icon; buttons carrying `buttonVariants` use it to reserve half an icon slot per side (half of the 16px icon plus 8px gap), and the attribute is removed once a status icon appears so the width stays the same |

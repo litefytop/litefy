@@ -11,9 +11,21 @@ description: Image component with load state, loading placeholder and error hand
 
 <ComponentPreview name="image-basic" />
 
+## Anatomy
+
+```tsx
+<Image>
+  <ImageRoot>
+    <ImagePreview />
+    <ImageView />
+    <ImageZoom />
+  </ImageRoot>
+</Image>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 #### Image
 
@@ -34,7 +46,7 @@ Preload-managed image; looks arrive through `classNames` and are filled by the l
 
 ---
 
-### Composable Components
+### Parts
 
 #### ImageRoot
 

@@ -1,7 +1,41 @@
 "use client";
 import * as React from "react";
-import { useImageStatus } from "../utils/use-image-status";
 import { XIcon } from "../icons/icon-x";
+import { Button } from "./button";
+type ImageStatus = "loading" | "success" | "failure";
+function useImageStatus(src?: string): ImageStatus {
+    const [status, setStatus] = React.useState<ImageStatus>(() => (src ? "loading" : "failure"));
+    const [prevSrc, setPrevSrc] = React.useState(src);
+    if (prevSrc !== src) {
+        setPrevSrc(src);
+        setStatus(src ? "loading" : "failure");
+    }
+    React.useEffect(() => {
+        if (!src)
+            return;
+        let isActive = true;
+        const img = new window.Image();
+        const handleLoad = () => {
+            if (isActive) {
+                React.startTransition(() => setStatus("success"));
+            }
+        };
+        const handleError = () => {
+            if (isActive) {
+                React.startTransition(() => setStatus("failure"));
+            }
+        };
+        img.addEventListener("load", handleLoad);
+        img.addEventListener("error", handleError);
+        img.src = src;
+        return () => {
+            isActive = false;
+            img.removeEventListener("load", handleLoad);
+            img.removeEventListener("error", handleError);
+        };
+    }, [src]);
+    return status;
+}
 export interface ImageRootProps extends Omit<React.ComponentProps<"div">, "className"> {
     className?: string;
 }
@@ -84,12 +118,12 @@ export function Image({ src, alt, className, style, fallback, loadingNode, previ
                 setZoomed(false);
         }} onKeyDown={(e) => e.stopPropagation()} className={classNames?.zoom} data-zoom-viewer="true">
         {zoomed && (<>
-          <button type="button" aria-label="Close" className={classNames?.close} onClick={(e) => {
+          <Button type="button" aria-label="Close" className={classNames?.close} onClick={(e) => {
                 e.stopPropagation();
                 setZoomed(false);
             }}>
             <XIcon/>
-          </button>
+          </Button>
           <Image className="grid" src={fullSrc} previewSrc={src} alt={alt} classNames={{ view: classNames?.full, preview: classNames?.full }}/>
         </>)}
       </ImageZoom>)}

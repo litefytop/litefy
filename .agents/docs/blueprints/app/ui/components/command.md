@@ -4,12 +4,12 @@
 
 ## 组合
 
-- [button](./button.md) — 使用其 `ButtonRoot`
+- [button](./button.md) — 使用其 `Button`
 - [cn](../utils/cn.md) — 使用其 `SlotClassName`
 - [dialog](./dialog.md) — 使用其 `Dialog`、`DialogProps`
 - [input](./input.md) — 使用其 `Input`
 - [listbox](./listbox.md) — 使用其 `ListBox`
-- [use-combobox](../utils/use-combobox.md) — 使用其 `useCombobox`
+- [combobox](./combobox.md) — 使用其状态内核 `useCombobox` 与输入法保护 `useCompositionGuard`
 
 ## 步骤
 
@@ -20,7 +20,8 @@
 - 配置 `CommandConfig`：单项 `{ label, value?, description?, meta?, icon?, shortcut?, keywords?, disabled? }` 或分组 `{ group, items }`；`flattenItems` 拍平为带 group 归属的行
 - 分组是条目级 opt-in（用户定 2026-12-16）：分组与平铺混排合法，不传 `group` 就是纯平铺列表，没有「加了 group 就得全量加」的义务——检索型宿主（docs-search）结果态平铺，初始态（页面树导航）才分组
 - 过滤：keyword trim + 小写；匹配文本由 `value + label（仅字符串） + keywords` 拼接，`defaultFilter` 为 `includes`，可传 `filter` 覆盖；过滤排除 `disabled` 项
-- 键盘与高亮复用 `useCombobox`（utils/use-combobox，open 恒 true）；rows 变化时高亮重置为首个非 disabled 项（无则 null）
+- 键盘与高亮复用 combobox 模块的状态内核 `useCombobox`（open 恒 true）；rows 变化时高亮重置为首个非 disabled 项（无则 null）
+- 输入法保护复用 combobox 模块的 `useCompositionGuard`（用户定 2026-12-16）：组合输入期间 keyword 状态照常更新（本地过滤不受影响），`onKeywordChange` 压制不发——消费方的远程搜索不会在组词中途触发；组合结束以最终文本补偿触发一次；`CommandInput` 给 `Input` 接 `onCompositionStart` / `onCompositionEnd`（经 Context 分发，非消费方 prop）
 - Root 在 `open` 为真时清空 keyword（渲染期 open 翻转样板）并聚焦输入框；重置只清骨架内部 state、**不回调 `onKeywordChange`**（用户定 2026-12-16：回调在渲染期发会读 ref 撞 react(refs) 门禁，放 effect 会撞 set-state-in-effect 门禁）——外部持有 keyword 的宿主自己跟着 `open` 翻转重置（同一渲染期样板，docs-search 即此写法）
 - `CommandInput`：`Input`，`role="combobox"` + `aria-autocomplete="list"` + `aria-expanded` + `aria-controls` 指向列表 viewport id + `aria-activedescendant` 指向高亮行 id，leading 缺省 `Search` 图标（`aria-hidden`）；`trailing` 透传（组合版经 prop 注入随状态附件，如搜索加载 spinner）
 - 导出 `CommandFooter`：`data-command-footer` 脚注行，三组 `data-command-hint`（键帽 `data-command-hint-key` + `aria-hidden`，配 `↑` `↓` / `↵` / `esc` 与说明文字；自有元素槽 `classNames.hint` / `classNames.hintKey`），`navigate` / `open` / `close` 文字缺省 Navigate / Open / Close

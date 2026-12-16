@@ -5,7 +5,6 @@
 ## 组合
 
 - [popover](./popover.md) — 使用其 `PopoverContent`、`usePopoverTrigger`
-- [use-scroll-spy](../utils/use-scroll-spy.md) — 使用其 `useScrollSpy`
 
 ## 步骤
 

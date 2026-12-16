@@ -26,7 +26,7 @@
 - 日期列值区 `conditionRow`：`border-b-hair pb-2`，内嵌 DatePicker 由 `datePickerSkinProps` + `w-full` 承外观；快捷项（今天 / 未来 7 天 / 本月）由骨架现算传入。
 - 文字列值区（用户定 2026-12-16：原子拼装）：骨架 `text` 槽 = `mergeSlots(multiComboboxClassNames, { list: "h-40", footer: "hidden" }, classNames?.text)`——面板里候选视口压到 `h-40`（外层 `max-h-96` 高度预算），提示行整条隐藏（`hidden` 经 `cn` 消解掉配方里的 `flex`），零件拼装见 components/data-table-filter.md 的 `TextValueEditor`。
 - 数字条件行：`numberList` + `numberRow`（非按钮子项均分宽度）+ `panelInput`；行尾移除钮走 `removeCondition`（`buttonVariants.text` + `pure-icon`，44px 方形纯图标钮）；「添加条件」用 `addCondition`——`h-control` 透明底文字钮、`typo-secondary`、`[&_svg]:size-4`。
-- 面板底部 `panelFooter`：`flex items-center justify-between border-t-hair pt-2`；Reset 走 `[data-variant=text]` 文字钮、Apply 走描边钮，两钮 `h-control` + `px-control-x` + `rounded-md`，样式由 footer 后代选择器统一给出，骨架只引 headless ButtonRoot。
+- 面板底部 `panelFooter`：`flex items-center justify-between border-t-hair pt-2`；Reset 走 `[data-variant=text]` 文字钮、Apply 走描边钮，两钮 `h-control` + `px-control-x` + `rounded-md`，样式由 footer 后代选择器统一给出，骨架只引 headless `Button`。
 - 专属令牌：无。
 
 ### 体积口径

@@ -4,6 +4,7 @@ import { computeYDomain, dataWindow, decimate, minPositiveDelta, nearestIndex, n
 import { computePlotRect, drawAxes, drawCrosshair, drawLineSeries, drawSelection, drawXAxisLabels, drawYAxisGrid, readFaceColor, readThemeColor, type PlotFrame, } from "../utils/chart-paint";
 import { useChartPalette } from "../utils/use-chart-palette";
 import { ChartLegend, type ChartLegendClassNames } from "./chart-legend";
+import { Button } from "./button";
 import { MinusIcon } from "../icons/icon-minus";
 import { MoveHorizontalIcon } from "../icons/icon-move-horizontal";
 import { PlusIcon } from "../icons/icon-plus";
@@ -688,18 +689,18 @@ export function LineChart({ data, series: configs, height = 240, time = true, di
         })}/>);
     const chartLabel = label ?? (configs.map((config) => config.label).filter(Boolean).join(", ") || "LineChart");
     const toolbar = disableToolbar ? null : (<div className={classNames?.toolbar}>
-      <button type="button" aria-label="Zoom in" className={classNames?.toolbarButton} onClick={() => zoomBy(0.5)}>
+      <Button type="button" aria-label="Zoom in" className={classNames?.toolbarButton} onClick={() => zoomBy(0.5)}>
         <PlusIcon/>
-      </button>
-      <button type="button" aria-label="Zoom out" className={classNames?.toolbarButton} onClick={() => zoomBy(2)}>
+      </Button>
+      <Button type="button" aria-label="Zoom out" className={classNames?.toolbarButton} onClick={() => zoomBy(2)}>
         <MinusIcon/>
-      </button>
-      <button type="button" aria-label="Pan" aria-pressed={mode === "pan"} className={classNames?.toolbarButton} onClick={togglePan}>
+      </Button>
+      <Button type="button" aria-label="Pan" aria-pressed={mode === "pan"} className={classNames?.toolbarButton} onClick={togglePan}>
         <MoveHorizontalIcon/>
-      </button>
-      <button type="button" aria-label="Reset zoom" className={classNames?.toolbarButton} onClick={resetView}>
+      </Button>
+      <Button type="button" aria-label="Reset zoom" className={classNames?.toolbarButton} onClick={resetView}>
         <RotateCcwIcon/>
-      </button>
+      </Button>
     </div>);
     return (<div className={className}>
       {toolbar}

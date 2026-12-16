@@ -1,0 +1,20 @@
+---
+title: Skeleton 骨架
+description: 加载占位的脉冲动画——纯样式类，配合 bg-muted 等底色类构成骨架屏，不接管任何交互
+---
+
+## 用法
+
+<ComponentPreview name="skeleton-basic" />
+
+## 类名参考
+
+| 类名 | 答什么 |
+| --- | --- |
+| `skeleton` | 脉冲呼吸动画：`motion-safe` 门控的 `animate-pulse`，时长与缓动随方案重答的 `--animate-pulse` 档走 |
+
+底色与形状由消费方类串组合——骨架块通常写 `bg-muted rounded-md`（ Avatar / Image 的默认加载层同源引用），宽度、高度与圆角随占位内容自答。
+
+## 键盘交互
+
+`skeleton` 不是控件、不接管任何按键——加载占位对键盘与读屏均不可达，进度播报由承载组件声明。

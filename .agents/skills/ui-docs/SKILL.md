@@ -16,9 +16,9 @@ description: 写或改组件 demo 与文档页。用户要加示例、改示例�
 
 改了上游就逐环检查下游，不许只改一环：
 
-源码（`ui-source` 技能）→ demo（行为变了改 `basic`，外观变体变了改 `variants`）→ 用法说明（只写进 `packages/cli/skill/references/`，随 CLI 分发；文档页不扩写用法）→ 文档正本（API / 行为 / 键盘 / 数据属性变了改中文，英文攒批同步）→ 格式门禁（`node scripts/check-doc-format.mjs`，用法节一行概括）→ 双语门禁（`node scripts/check-i18n-sync.mjs`，白名单外有 zh 或缺语言文件即不过；交付不跑 `pnpm build`）
+源码（`ui-source` 技能）→ demo（行为变了改 `basic`，外观变体变了改 `variants`）→ 用法说明（只写进 `packages/cli/skill/references/`，随 CLI 分发；文档页不扩写用法）→ 文档正本（API / 行为 / 键盘 / 数据属性变了改中文，英文攒批同步）→ 格式门禁（`node scripts/check-doc-format.mjs`，用法节一行概括）→ 侧栏门禁（`node scripts/check-sidebar-labels.mjs`，中文标题纯汉字）→ 双语门禁（`node scripts/check-i18n-sync.mjs`，白名单外有 zh 或缺语言文件即不过；交付不跑 `pnpm build`）
 
 # 门禁
 
-1. `node scripts/check-doc-format.mjs` 与 `node scripts/check-i18n-sync.mjs` 均须通过；两条都挂在 `types:check` 与 prebuild 上。
+1. `node scripts/check-doc-format.mjs`、`node scripts/check-sidebar-labels.mjs` 与 `node scripts/check-i18n-sync.mjs` 均须通过；三条都挂在 `types:check` 与 prebuild 上。
 2. 文档页只经 `<ComponentPreview>` / `<Installation>` 引用 demo，不复写代码。

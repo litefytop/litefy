@@ -23,12 +23,12 @@ const tasks: Task[] = [
   {
     title: "Write tests",
     summary:
-      "Cover the keyboard paths for column reordering and row selection, then add regression cases for the collapse column so expanding a row never desynchronizes the virtual window.",
+      "Cover the keyboard paths for column reordering and row selection, then add regression cases for the collapse column so opening the full-text popover never changes row height.",
     points: 5,
   },
   {
     title: "Release notes",
-    summary: "Summarize the new collapse column and the header behavior change.",
+    summary: "Summarize the new full-text popover and the header behavior change.",
     points: 1,
   },
 ];

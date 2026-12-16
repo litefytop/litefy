@@ -1,6 +1,6 @@
 ---
 title: CheckListBox
-description: A listbox-styled row check list for multi-select semantics, with arrow-key navigation and checks fully separate from the highlight
+description: A listbox-styled row multi-select list with one native checkbox per row; click the row or press Space to toggle.
 ---
 
 ## Installation
@@ -17,36 +17,47 @@ description: A listbox-styled row check list for multi-select semantics, with ar
 
 ## Implementation notes
 
-CheckListBox reuses the [ListBox](/en/docs/component/listbox) keyboard kernel and check mode (2026-12-16): the viewport owns the focus, `↑` / `↓` wrap the highlight and `Space` / `Enter` toggle the check — the keyboard story matches single-select ListBox. Rows are no longer focusable native checkboxes; the indicator reuses the checkbox indicator look (the row carries `group/check` and the checked answer is written through the `group-data-[selected]/check` lane). The viewport carries `aria-multiselectable` and rows read their checked state in `aria-selected`.
+The check list is built from native checkboxes: each row is a `<label>` wrapping a native `input[type=checkbox]`; click the row or press `Space` / `Enter` to toggle, disabled uses the native `disabled`, and with `name` the values submit with native forms and respond to reset. Checkboxes keep the browser's native appearance (`accent-color` takes the primary token), with the row text and checkbox at opposite ends; the frame and scrolling reuse the [ListBox](/en/docs/component/listbox) viewport look.
 
-The trade-off: no native form submission and no form `reset` listening — use MultiSelect where `FormData` submission is needed.
+## Anatomy
+
+```tsx
+<CheckListBox>
+  <CheckboxGroup>
+    <Checkbox />
+  </CheckboxGroup>
+</CheckListBox>
+```
 
 ## API Reference
 
 ### CheckListBox
 
 | Prop | Type | Description |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | `options` | `{ label: string; value: string; disabled?: boolean }[] \| { group: string; options: ... }[]` | Option data array, one check row per option; `{ group, options }` entries render as groups |
 | `value` | `string[]` | Controlled selected values |
 | `defaultValue` | `string[]` | Uncontrolled initial values, defaults to `[]` |
 | `onChange` | `(values: string[]) => void` | Fires when the selection changes |
+| `name` | `string` | Form field name, forwarded to each row's native checkbox |
 | `disabled` | `boolean` | Disables every option, defaults to `false` |
+| `label` | `React.ReactNode` | Group label rendered above the options and used as the group's accessible name |
+| `className` | `string` | Custom class on the viewport; max width 20rem, shrinks with narrower parents |
+| `classNames` | `{ root?; groupLabel?; section?; label? }` | Custom classes for the viewport, group label, group container and group heading |
+| `aria-label` | `string` | Accessible label for the group, used when `label` is omitted |
+| `common` | `{ lineThrough?; classNames?; styles?; indicator? }` | Options applied uniformly to every item |
 | `bare` | `boolean` | When true, drops the frame and shadow for embedding into Popover / Dialog hosts, defaults to `false` (the frame itself is square) |
-| `className` | `string` | Custom class for the viewport; max width 20rem, shrinks with narrower parents |
-| `classNames` | `{ viewport?: string }` | Custom class for the viewport slot |
-| `aria-label` | `string` | Accessible name for the viewport |
 
 ## Keyboard Interactions
 
 | Key | Description |
 | --- | --- |
-| `ArrowDown` / `ArrowUp` | Wraps the highlight, skipping disabled rows; the highlighted row scrolls into view |
-| `Space` / `Enter` | Toggles the highlighted row's check; the panel stays open |
-| `Tab` | Moves focus between controls, never row by row |
-
-When keyboard focus enters the viewport (e.g. via `Tab`) with no highlight yet, the first enabled item highlights automatically; pointer clicks do not trigger this.
+| `Tab` | Moves focus row by row (native) |
+| `Space` | Toggles the focused row (native) |
+| `Enter` | Toggles the focused row |
+| `ArrowDown` / `ArrowRight` | Moves focus to the next available option, wrapping from the end to the start |
+| `ArrowUp` / `ArrowLeft` | Moves focus to the previous available option, wrapping from the start to the end |
 
 ## Data Attributes
 
-The checked state lives on the row itself as `data-selected` (with `aria-selected="true"`); the skin marks the row `group/check` and the indicator answers it through `group-data-[selected]/check` on the checkbox lane; the keyboard highlight rides `data-highlighted` and never collides with the check; disabled rows carry `data-disabled` and `aria-disabled="true"` with no highlight or hover.
+The checked state is reflected by the native input's `checked`; a disabled option's native input carries `disabled`; checkboxes use the browser's native appearance, with the checked fill taking the primary token via `accent-color`.

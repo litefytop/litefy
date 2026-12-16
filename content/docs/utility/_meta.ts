@@ -34,6 +34,13 @@ export default {
       zh: "纸张",
     },
   },
+  skeleton: {
+    name: "Skeleton",
+    displayName: {
+      en: "Skeleton",
+      zh: "骨架",
+    },
+  },
   texture: {
     name: "Texture",
     displayName: {

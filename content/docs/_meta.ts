@@ -11,22 +11,16 @@ export default {
       zh: "安装",
     },
   },
-  headless: {
+  icons: {
     displayName: {
-      en: "Headless",
-      zh: "骨架",
-    },
-  },
-  styles: {
-    displayName: {
-      en: "Styles",
-      zh: "皮肤",
+      en: "Icon Library",
+      zh: "图标库",
     },
   },
   agents: {
     displayName: {
       en: "For Agents",
-      zh: "AI 接入",
+      zh: "智能体接入",
     },
   },
   motion: {

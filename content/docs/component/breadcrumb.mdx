@@ -13,9 +13,24 @@ description: A navigation trail of composable parts — nav, list, item, link, p
   name="breadcrumb-basic"
 />
 
+## Anatomy
+
+```tsx
+<Breadcrumb>
+  <BreadcrumbRoot>
+    <BreadcrumbList>
+      <BreadcrumbItem>
+        <BreadcrumbLink />
+      </BreadcrumbItem>
+      <BreadcrumbSeparator />
+    </BreadcrumbList>
+  </BreadcrumbRoot>
+</Breadcrumb>
+```
+
 ## API Reference
 
-### High-level Components
+### Compound Components
 
 Ready-to-use composite components.
 
@@ -39,7 +54,7 @@ Ready-to-use composite components.
 
 ---
 
-### Composable Components
+### Parts
 
 The parts extend native DOM props; each per-slot `classNames` override is merged with any `className` you pass, so passing `className` extends the defaults instead of replacing them.
 

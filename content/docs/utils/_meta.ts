@@ -6,13 +6,6 @@ export default {
       zh: "提取剪贴板图片",
     },
   },
-  "chart-codes": {
-    name: "Chart Codes",
-    displayName: {
-      en: "chart-codes",
-      zh: "图表色码池",
-    },
-  },
   "chart-kit": {
     name: "Chart Kit",
     displayName: {
@@ -27,25 +20,11 @@ export default {
       zh: "图表绘制层",
     },
   },
-  "tailwind-palette": {
-    name: "Tailwind Palette",
-    displayName: {
-      en: "tailwind-palette",
-      zh: "Tailwind 色板",
-    },
-  },
   "use-theme": {
     name: "Theme",
     displayName: {
       en: "use-theme",
       zh: "主题",
-    },
-  },
-  "use-reduced-motion": {
-    name: "Reduced Motion",
-    displayName: {
-      en: "use-reduced-motion",
-      zh: "减少动态效果",
     },
   },
   "use-motion-preference": {
@@ -62,25 +41,11 @@ export default {
       zh: "图表色板",
     },
   },
-  "use-combobox": {
-    name: "Combobox",
-    displayName: {
-      en: "use-combobox",
-      zh: "组合框键盘",
-    },
-  },
   "use-load-more": {
     name: "Load More",
     displayName: {
       en: "use-load-more",
       zh: "滚动加载",
-    },
-  },
-  "use-panel-focus": {
-    name: "Panel Focus",
-    displayName: {
-      en: "use-panel-focus",
-      zh: "面板焦点",
     },
   },
   "use-floating-panel": {
@@ -111,13 +76,6 @@ export default {
       zh: "远程分页",
     },
   },
-  "use-remote-sort": {
-    name: "Remote Sort",
-    displayName: {
-      en: "use-remote-sort",
-      zh: "远程排序",
-    },
-  },
   "use-virtual-scroll": {
     name: "Virtual Scroll",
     displayName: {
@@ -130,13 +88,6 @@ export default {
     displayName: {
       en: "use-upload-monitor",
       zh: "上传监控",
-    },
-  },
-  "use-image-status": {
-    name: "Image Status",
-    displayName: {
-      en: "use-image-status",
-      zh: "图片加载状态",
     },
   },
   "use-pagination": {

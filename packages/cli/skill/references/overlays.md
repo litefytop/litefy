@@ -34,4 +34,5 @@ Placement rule first: document flow is the default. A modal interrupts a task th
 ## Command
 
 - Dialog-style command palette: typing filters the list and `Enter` runs the hit command and closes the panel.
+- `onKeywordChange` is IME-safe: it stays quiet while composition is in progress and fires once with the final text when the composition ends — remote search hosts get no partial pinyin queries (Combobox shares the same guard).
 - `disabled` only blocks the button that opens the panel; entries inside keep their own behavior.
