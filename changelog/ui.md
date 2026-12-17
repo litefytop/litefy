@@ -2,6 +2,10 @@
 
 Components, skins and schemes — the source consumers pull through the registry (`npx litefy add` / `npx litefy update`). This version is the `version` field in `litefy.json` and what `litefy update` compares against; it is separate from the npm package version, which belongs to the CLI track (`changelog/cli.md`). Newest first: each release adds a `## x.y.z` section at the top, and `litefy update` reads the first heading as the latest version.
 
+## 0.17.3
+
+- Give field controls a `bg-background` surface (user decision 2026-12-17): the shared field frame and Combobox's field input now fill with the canvas background so fields stay distinct inside `muted` secondary containers; disabled field frames (Input / Textarea / Password / Select / NativeSelect / MultiSelect / Cascader / NumberField / NumberStepper / DatePicker) uniformly use `bg-disabled` instead of staying transparent.
+
 ## 0.17.2
 
 - flat-minimal day `muted` lightens further to Tailwind sky-50 `oklch(97.7% 0.013 236.62)` (user decision 2026-12-17): the secondary surface sits closer to white while keeping a faint blue tint; `accent` stays the calmer `oklch(89% 0.035 236)` hover step and keeps an 8.7-point lightness gap from `muted`.

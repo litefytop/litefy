@@ -46,7 +46,7 @@ const listBoxClassesInPanel = {
 export function Cascader({ className, classNames, disabled, label, fieldClassNames, ...props }: CascaderProps) {
   const { root: rootOverride, ...slots } = classNames ?? {};
   const root = disabled
-    ? cn(fieldClassesByState(true), "bg-disabled")
+    ? fieldClassesByState(true)
     : rootBaseClasses;
   return (
     <CascaderHeadless

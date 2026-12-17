@@ -48,7 +48,7 @@ const shellStepperClasses = /* @__PURE__ */ cn(
 );
 const shellStepperDisabledClasses = /* @__PURE__ */ cn(
   fieldClassesByState(true),
-  "bg-disabled text-disabled-fg shadow-frame select-none cursor-not-allowed",
+  "text-disabled-fg shadow-frame select-none cursor-not-allowed",
   "relative min-h-[calc(var(--height-field)+2px)] items-stretch motion-frame",
   shellStepperLayoutClasses,
 );

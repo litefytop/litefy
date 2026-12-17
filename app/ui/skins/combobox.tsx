@@ -72,7 +72,7 @@ export function Combobox({ className, classNames, disabled, ...props }: Combobox
 const comboboxFieldRootClasses = "group relative w-full min-w-0 max-w-[20rem] text-foreground";
 
 const comboboxFieldInputBaseClasses = "w-full min-h-field px-control-x py-2 leading-5 font-field outline-none";
-const comboboxFieldInputFaceClasses = "rounded-md border-frame border-border shadow-base";
+const comboboxFieldInputFaceClasses = "rounded-md border-frame border-border bg-background shadow-base";
 const comboboxFieldInputTrailingClasses = "data-[trailing=true]:pr-9";
 
 const comboboxFieldInputClasses = /* @__PURE__ */ cn(

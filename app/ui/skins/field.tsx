@@ -7,7 +7,7 @@ export const fieldBaseClasses =
 
 export const fieldFrameBaseClasses = /* @__PURE__ */ cn(
   fieldBaseClasses,
-  "rounded-md border-frame border-border borderless:border-0 text-foreground shadow-none",
+  "rounded-md border-frame border-border borderless:border-0 bg-background text-foreground shadow-none",
 );
 
 export const fieldClasses = /* @__PURE__ */ cn(
@@ -23,7 +23,7 @@ export const fieldKeyboardClasses = /* @__PURE__ */ cn(
 
 export const fieldDisabledClasses = /* @__PURE__ */ cn(
   fieldBaseClasses,
-  "rounded-md border-frame border-border borderless:border-0 shadow-none ",
+  "rounded-md border-frame border-border borderless:border-0 bg-disabled shadow-none ",
   "cursor-not-allowed select-none text-disabled-fg group",
 );
 
