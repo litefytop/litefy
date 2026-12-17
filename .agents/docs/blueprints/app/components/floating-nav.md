@@ -10,7 +10,7 @@
 
 ## 步骤
 
-- 桌面判定：`useSyncExternalStore` 订阅 `(pointer: fine) and (width >= 48rem)`——SSR 快照恒 false，不闪错位浮层。
+- 桌面判定：`useSyncExternalStore` 订阅 `(pointer: fine) and (width >= 48rem)`——SSR 快照恒 false。
 - 邻居计算：`stripSchemePrefix` 归一当前路径后 `findNeighbour(tree, url)` 取前后页，跳转前经 `toSchemeHref` 留在当前车道。
 - 滚动定位：回顶 / 到底在最近 `[data-scroll-root]`（缺省 `document.scrollingElement`）上 smooth 滚到 0 / scrollHeight。
 - 提示：钮的 `title`/`aria-label` 由动作名 + 目标页名 + 快捷键拼装，文案中英双语随 `/zh` 前缀切换。

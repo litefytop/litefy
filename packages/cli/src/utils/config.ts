@@ -5,6 +5,7 @@ import { getFileNameFromUrl } from "./registry";
 export interface LitefyConfig {
   version?: string;
   scheme?: string;
+  stylePreset?: string;
   iconLibrary?: string;
   skill?: {
     path: string;

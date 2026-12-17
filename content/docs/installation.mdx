@@ -21,8 +21,8 @@ Writes `litefy.json`, creates the `ui/litefy` directory with barrels, and instal
 Usage: litefy init [options]
 
 Options:
-  -y, --yes                 skip prompts and use defaults (lucide + ./src + pure headless); init triggered by add / install still asks for icon library and scheme
-  -s, --style <scheme>      pick the style scheme (minimal | neo-brutalist | neon-gradient | flat-minimal; none = pure headless)
+  -y, --yes                 skip prompts and use defaults (lucide + ./src + minimal); init triggered by add / install still asks for icon library and scheme
+  -s, --style <scheme>      pick the style scheme (minimal | neo-brutalist | neon-gradient | flat-minimal)
   -i, --icon-library <lib>  pick the icon library (lucide | tabler | phosphor)
 ```
 
@@ -31,6 +31,14 @@ Options:
 Switches the style scheme in place: overwrites `styles/index.css` and `styles/design.md` and updates `scheme` in `litefy.json`; components, skins and dependencies stay untouched.
 
 <PackageManagerCard command="litefy@latest style <scheme>" />
+
+Imports a custom style preset: tune colours, radius, shadows and fonts in the site's theme editor, then click "Copy preset code" to get the `litefy1.…` code or click "Export prompt" to hand an AI a ready-to-run prompt embedding `litefy style --preset "<code>"`. The CLI writes the `minimal` stylesheet plus the preset's derived override block into `styles/index.css` and generates a custom `styles/design.md` token reference; `litefy.json` stores `scheme: "custom"` and the preset code, and later `add` / `update` / `repair` regenerate both files from that code. Switching back to a built-in scheme clears the preset code.
+
+<PackageManagerCard command="litefy@latest style --preset <code>" />
+
+You can also skip the preset code and override with semantic options: `litefy style --primary slate-900 --radius 6px --shadow glow`. Colour options accept a Tailwind palette token (e.g. `slate-900` / `sky-600`), an `oklch(...)` literal or `#rrggbb`; light slots are `--primary` / `--muted` / `--accent` / `--background` / `--chart` / `--shadow-color`, dark slots add a `--dark-` prefix, plus `--radius <px|rem>` and `--shadow <soft|halo|glow|inner|layered|elevation>`. Overrides layer on top of `--preset` when both are given, otherwise on the current custom preset in `litefy.json` (or the `minimal` factory snapshot when no custom style exists yet); the result is encoded back into `stylePreset` and only rewrites `styles/index.css` and `styles/design.md`. A positional scheme name cannot be combined with custom options.
+
+<PackageManagerCard command="litefy@latest style --primary slate-900 --radius 6px --shadow glow" />
 
 Run `litefy style` without arguments to list the current scheme and the available ones.
 
@@ -98,9 +106,9 @@ Deletes all Litefy local files and `litefy.json`; clean up hand-written imports 
 
 ## Configuration
 
-Four sections — `components` / `skins` / `utils` / `styles` — each with `path` and `installed`, defaulting under `./src`.
+Five sections — `components` / `skins` / `utils` / `templates` / `styles` — each with `path` and `installed`, defaulting under `./src`.
 
-Wire the stylesheet into your Tailwind entry as `@/ui/litefy/styles/index.css`; import skins from `@/ui/litefy/skins`.
+Wire the stylesheet into your Tailwind entry as `@/ui/litefy/styles/index.css`; app code imports components from `@/ui/litefy/skins` only (skeletons exist to serve skins — never import from `@/ui/litefy/components` or the bare `@/ui/litefy` barrel), and hooks / utils from `@/ui/litefy/utils`.
 
 | Field | Meaning |
 | --- | --- |

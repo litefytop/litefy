@@ -74,7 +74,7 @@ async function init(options: InitOptions): Promise<void> {
   if (await fs.pathExists(configPath)) {
     logger.warn(`litefy.json already exists at ${configPath}`);
     logger.info('To upgrade an existing project in place, run "litefy update"; to restore missing files, run "litefy repair".');
-    logger.info('To switch the style scheme in place, run "litefy style <scheme>" — components, skins and dependencies stay untouched.');
+    logger.info('To switch the style scheme in place, run "litefy style <scheme>" (or "litefy style --preset <code>" for a theme-editor preset) — components, skins and dependencies stay untouched.');
     logger.info("Delete the existing file only if you want to re-initialize and repick the icon library.");
     return;
   }
@@ -98,10 +98,8 @@ async function init(options: InitOptions): Promise<void> {
 
   let flagScheme: string | undefined;
   if (options.style !== undefined) {
-    if (options.style === "none") {
-      flagScheme = "";
-    } else if (options.style === "") {
-      logger.error('Style scheme must be a scheme name, "none" for headless, or omitted to prompt.');
+    if (options.style === "") {
+      logger.error("Style scheme name cannot be empty — pass one of the available schemes.");
       return;
     } else if (!registry[`style/${options.style}/preset`] && !registry[`style/${options.style}/base`]) {
       logger.error(
@@ -110,12 +108,11 @@ async function init(options: InitOptions): Promise<void> {
             .filter((key) => key.startsWith("style/") && key.endsWith("/preset"))
             .map((key) => key.slice("style/".length, -"/preset".length))
             .join(", ") || "(none)"
-        } — or pass "none" for headless.`,
+        }.`,
       );
       return;
-    } else {
-      flagScheme = options.style;
     }
+    flagScheme = options.style;
   }
 
   let parentPath: string;
@@ -125,7 +122,7 @@ async function init(options: InitOptions): Promise<void> {
   if (options.yes) {
     parentPath = DEFAULT_PARENT;
     iconLibrary = flagIconLibrary ?? "lucide";
-    scheme = flagScheme || undefined;
+    scheme = flagScheme ?? "minimal";
   } else {
     const questions: Record<string, unknown>[] = [];
     if (flagIconLibrary === undefined) {
@@ -157,7 +154,6 @@ async function init(options: InitOptions): Promise<void> {
           { name: "neo-brutalist", value: "neo-brutalist" },
           { name: "neon-gradient", value: "neon-gradient" },
           { name: "flat-minimal", value: "flat-minimal" },
-          { name: "None (headless — skeletons only)", value: "" },
         ],
         default: "minimal",
       });
@@ -169,8 +165,7 @@ async function init(options: InitOptions): Promise<void> {
     }>(questions);
     iconLibrary = flagIconLibrary ?? answers.iconLibrary ?? "lucide";
     parentPath = answers.parentPath;
-    scheme = flagScheme ?? answers.scheme ?? undefined;
-    scheme = scheme || undefined;
+    scheme = flagScheme ?? answers.scheme ?? "minimal";
   }
 
   const uiRoot = path.join(parentPath, UI_FIXED_SUB);
@@ -292,19 +287,15 @@ async function init(options: InitOptions): Promise<void> {
   }
 
   if (scheme) {
+    const { styleInstall } = await import("./style");
     logger.step(`Installing the ${scheme} stylesheet...`);
     try {
-      const { styleInstall } = await import("./style");
       await styleInstall(scheme, options);
     } catch (error) {
       logger.warn(
         `Style install failed: ${error instanceof Error ? error.message : String(error)} — run "litefy style ${scheme}" after checking your network.`,
       );
     }
-  } else {
-    logger.info(
-      'Headless for now. Run "litefy style <scheme>" anytime to add a style scheme.',
-    );
   }
 
   await fs.ensureDir(stylesPath);

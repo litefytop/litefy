@@ -45,6 +45,11 @@ Pure class names — no install, no component, no interaction. They ride on the 
 - Ink reads `--texture-ink`, density `--texture-pitch`, both overridable inline.
 - Painted on a `::before` overlay, so it stacks on any background and clips to the border radius. Do not use it on a target that already owns a `::before`; move the textured container out when it must sit under a floating layer.
 
+## Skeleton — `skeleton`
+
+- Loading placeholder pulse: motion-safe `animate-pulse` timing answered by the scheme, no interaction of its own.
+- Always pair with the surface and shape classes the placeholder needs, usually `bg-muted rounded-md` (the default loading layer of `Avatar` / `Image`); width, height and radius follow the content being replaced.
+
 ## Capsules — `capsules`
 
 - Joins sibling elements into one compact bar: zero gap, whole-group shadow on the shell, middle children lose all corners, first and last keep their outer side, seams overlap one border.

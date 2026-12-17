@@ -2005,6 +2005,11 @@
     "url": "https://litefy.top/r/packages/cli/skill/scripts/check-color-pairing.mjs",
     "installAs": "scripts/check-color-pairing.mjs"
   },
+  "ai/skill/scripts/check-style-usage.mjs": {
+    "type": "asset",
+    "url": "https://litefy.top/r/packages/cli/skill/scripts/check-style-usage.mjs",
+    "installAs": "scripts/check-style-usage.mjs"
+  },
   "ai/skill/scripts/check-text-background.mjs": {
     "type": "asset",
     "url": "https://litefy.top/r/packages/cli/skill/scripts/check-text-background.mjs",

@@ -24,13 +24,13 @@
 
 | 位置 | 内容 |
 | --- | --- |
-| `.agents/skills/ui-rules/` | 组件优先复用律与 WCAG 2.2 A/AA 四车道下限，细则六份在 `references/` |
-| `.agents/skills/ui-source/references/icon-contract.md` | 骨架图标契约：适配器、契约面、覆盖通道与门禁 |
-| `.agents/skills/ui-docs/references/demo-conventions.md` | demo 口径：标准模板、变体与字段 demo 规则 |
-| `.agents/skills/ui-docs/references/demo-templates.md` | 场景模板 demo 的组合律与落位 |
-| `.agents/skills/site-shell/references/contrast.md` | 业务层文字色配对规则 |
-| `.agents/skills/site-shell/references/showcase-shared.md` | Showcase 三车道共享律 |
-| `.agents/skills/delivery/references/` | 全局外观律：skin-rules、typography、motion、decoration、blueprint |
+| `.agents/skills/check-ui-rules/` | 组件优先复用律与 WCAG 2.2 A/AA 四车道下限，细则六份在 `references/` |
+| `.agents/skills/write-ui/references/icon-contract.md` | 骨架图标契约：适配器、契约面、覆盖通道与门禁 |
+| `.agents/skills/write-ui-docs/references/demo-conventions.md` | demo 口径：标准模板、变体与字段 demo 规则 |
+| `.agents/skills/write-ui-docs/references/demo-templates.md` | 场景模板 demo 的组合律与落位 |
+| `.agents/skills/write-site-shell/references/contrast.md` | 业务层文字色配对规则 |
+| `.agents/skills/write-site-shell/references/showcase-shared.md` | Showcase 三车道共享律 |
+| `.agents/skills/deliver/references/` | 全局外观律：skin-rules、typography、motion、decoration、blueprint |
 
 ## 相关位置
 

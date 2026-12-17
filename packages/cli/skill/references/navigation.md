@@ -4,7 +4,7 @@
 
 - `options` drive the tabs (`value` / `label` / `content`); `variant` defaults to `line`.
 - `button` renders each tab as a block button; `card` renders a card whose active tab meets its panel with no seam.
-- `orientation="vertical"` stacks the trigger bar above the panel.
+- `orientation="vertical"` puts the trigger bar in a left column beside the panel (the section rail of `settings-dialog` / `settings-panels`), not above it.
 - Each tab's `disabled` natively disables its trigger and is skipped by arrow keys.
 
 ## Breadcrumb

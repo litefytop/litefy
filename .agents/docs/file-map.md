@@ -30,7 +30,7 @@ description: AI 需要了解项目结构、判断新文件落位、找某个职�
 2. `content/docs/` — 双语文档 mdx：根目录为指南页与总览，`component/` 与 `utils/` 为各自 API 文档，`utility/` 为纯样式类页（kbd / typography / card / capsules），`templates/` 为模板章节（常见场景的成品组合）；`_meta.ts` 管导航，`sync.json` 记录双语同步白名单
 3. `packages/cli/` — npm 包 `litefy` 分发正本；`skill/` 是对外发放的 AI 技能静态正本（`SKILL.md` 入口 + `usage.md` 跨组件默认用法 + `references/` 逐族用法与纯样式类、场景模板），与仓库 `.agents/skills/` 互不复制；用法见 `packages/cli/readme.md`
 4. `scripts/` — 仓库自有脚本，逐文件见下节
-5. `.agents/docs/blueprints/` — 蓝图正本，路径镜像源文件；落位与命名规则见 delivery 技能 blueprint 参考；文档页规范不在蓝图，归 `.agents/skills/docs-writing/references/pages/`
+5. `.agents/docs/blueprints/` — 蓝图正本，路径镜像源文件；落位与命名规则见 deliver 技能 blueprint 参考；文档页规范不在蓝图，归 `.agents/skills/write-docs/references/pages/`
 6. `.agents/skills/` — 技能正本（`.agents/skills/<name>/SKILL.md`），遵循 `.agents/skills` 开放标准目录约定
 7. `temp/` — 工作区，永不提交；AI 应开发者要求生成的讨论、交接等临时文档一律放这里
 8. `changelog/` — 日志正本，三条轨：`ui.md` 组件（英文，`ai/changelog` 同源）、`cli.md` CLI（英文，npm 版本）、`site.md` 站点（中文，内部回顾）；互不参杂

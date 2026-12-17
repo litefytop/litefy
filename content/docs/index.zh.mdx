@@ -29,7 +29,7 @@ Litefy 交给你的是组件的实际源码，而不是包里的黑盒，控制�
 - **皮肤**住 `skins/`，只组装类串，决定组件长什么样。
 - **方案**住 `schemes/`，只用 CSS 变量令牌回答颜色、圆角、阴影、间距与动效时长。
 
-风格与行为只在 `className` / `classNames` 相遇。`litefy add` 把骨架与对应皮肤一起装好；初始化时选「暂不」就是纯 headless 项目，只拿骨架，自己写样式。
+风格与行为只在 `className` / `classNames` 相遇。`litefy add` 把骨架与对应皮肤一起装好，业务代码只从 `@/ui/litefy/skins` 使用带皮肤的成品，骨架只服务于皮肤。
 
 ## 组合
 
@@ -45,7 +45,7 @@ Litefy 同时是一套代码分发系统，由注册表 schema 与命令行工�
 
 - `litefy init` 选定风格方案与图标库（lucide、tabler、phosphor 三选一，lucide 默认内联 SVG、零 npm 依赖），并生成 `litefy.json`。
 - `litefy add <组件>` 按依赖把骨架、皮肤、钩子与工具写入项目；`litefy style <scheme>` 原地切换风格方案（只替换 `styles/index.css` 与 `styles/design.md`，不动组件与依赖）；`update`、`repair`、`rm`、`clean`、`uninstall` 负责更新、修复与移除。注册表与文档站同域发布，组件源码与方案样式表走同一条分发通道。
-- 想要别的颜色：在站点主题编辑器里调好并导出 CSS，粘进自己的样式表即可。
+- 想要别的颜色：在站点主题编辑器里调好，点「复制预设码」拿到 `litefy1.…` 预设码，或点「导出 Prompt」把内置同一命令的提示词交给 AI 执行，再用 `litefy style --preset "<code>"` 导入。
 
 ## 漂亮的默认值
 
@@ -56,7 +56,7 @@ Litefy 提供四套完整的风格方案，每套都有一份 `design.md` 写清
 - **neo-brutalist**：硬偏移纯色阴影、2px 实线边框、零圆角。
 - **neon-gradient**：日浅紫、夜深蓝的画布与霓虹渐变。
 
-也可以不选方案，走纯 headless 模式。所有方案共享同一套无障碍下限：语义 DOM、完整键盘操作、可见焦点环、44px 命中区与符合 WCAG 2.2 A/AA 的对比度；每套方案都自带日 / 夜两档。
+所有方案共享同一套无障碍下限：语义 DOM、完整键盘操作、可见焦点环、44px 命中区与符合 WCAG 2.2 A/AA 的对比度；每套方案都自带日 / 夜两档。
 
 ## AI 就绪
 

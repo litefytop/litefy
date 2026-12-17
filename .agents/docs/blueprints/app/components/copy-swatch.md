@@ -10,6 +10,6 @@
 
 ## 步骤
 
-- 取值：`readTokenRaw` 在调用时 `getComputedStyle(document.documentElement).getPropertyValue(token)`，永不换算 HEX——复制结果与令牌定义逐字一致；SSR 下返回空串。
+- 取值：`readTokenRaw` 调用时 `getComputedStyle(document.documentElement).getPropertyValue(token)`，永不换算 HEX；SSR 返回空串。
 - 反馈：成功后 `copied` 置真盖成功色圆标（`aria-hidden` 纯视觉），语义由 `sr-only` 的 `role="status"` 承担；timer 挂 unmount 清理。
 - 按钮：text 变体 + 自定义 className 合并，`aria-label` 为「令牌名 — 已复制文案」。

@@ -2,6 +2,7 @@
 
 Shared behavior across the family:
 
+- Chart pages are not width-limited: charts fill their host (`w-full min-w-0`; Sparkline is the fixed-size exception) and the page grid adds columns by breakpoint — never wrap a chart page in the `max-w-[40em]` reading measure.
 - Zero-dependency SVG. The viewport width is fixed at 640 and scales with the container; `height` sets the viewport height (default 240).
 - Pass `ariaLabel` when the chart carries meaning; without it the svg is marked `role="presentation"`.
 - `valueFormatter` formats the readout and defaults to `toLocaleString`.

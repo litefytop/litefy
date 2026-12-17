@@ -52,7 +52,7 @@
 
 1. 浮层面板是小卡片档：圆角取 `rounded-md`，内边距自带圆角补偿 `p-[calc(var(--radius-md)/2)]`（补偿取圆角档一半，角弧整体收进内边距内；无圆角方案自然归零、行贴边）。补偿值不设跨文件共享变量，各组件面板串内联自带——每个组件的面板只并一个变量，禁两变量合并；Popover 容器本体维持零内边距契约（外壳不取），command 面板是对话框卡、保留 Dialog 原生 `rounded-lg` 与 `p-4`，日历 `p-3` 自有律不变。
 2. 浮层内嵌列表律：圆角只归浮层面板，内嵌列表视口不设自身圆角、不继承面板圆角、不带背景色（透明融进面板），行 hover 由面板内边距兜住不被角部裁剪。
-3. 浮层宽度车道（下拉两车道 / Dialog 28rem / Drawer 24rem / 上限 `min(20rem, calc(100vw_-_1rem))`）正本在 delivery `references/skin-rules.md` 第 16 条。
+3. 浮层宽度车道（下拉两车道 / Dialog 28rem / Drawer 24rem / 上限 `min(20rem, calc(100vw_-_1rem))`）正本在 deliver `references/skin-rules.md` 第 16 条。
 
 ## 内边距补偿
 
@@ -89,4 +89,4 @@
 2. `scripts/check-color-pairing.mjs`：核皮肤 class 串同状态无撞色、背景与文字成套（PARTNER 映射与本文件同源）、`@utility` 不藏配色。
 3. `scripts/check-muted-ink.mjs`：核 `app/` 内 `text-` / `fill-` / `stroke-muted-fg` 只出现在 `bg-muted` 面上（同串或近处表面容器），画布次级文字必须走 `typo-secondary`（`.agents/docs/blueprints/app/ui/schemes/elevation.md` 选色与配对律第 8 条、`.agents/docs/blueprints/app/ui/schemes/typography.md` 第 16 条）。
 4. 验收路径：`tsc --noEmit` + 门禁全绿；dev 冒烟四车道主题编辑器 200；外观面板四套风格切换后令牌保持、进出预设车道时覆盖层正确加减；自定义快照首屏不闪。
-5. 施工完成后按源码现状整文件重写本蓝图与 `.agents/docs/blueprints/app/ui/schemes/elevation.md`、`.agents/skills/site-shell/references/contrast.md`，只写当前态不写历史；删除机制时全局搜索旧名确认蓝图与文档无残留。
+5. 施工完成后按源码现状整文件重写本蓝图与 `.agents/docs/blueprints/app/ui/schemes/elevation.md`、`.agents/skills/write-site-shell/references/contrast.md`，只写当前态不写历史；删除机制时全局搜索旧名确认蓝图与文档无残留。

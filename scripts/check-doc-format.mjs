@@ -95,7 +95,7 @@ for (const dir of readdirSync(demosDir)) {
     if (/(items-center|justify-center|justify-items-center)/u.test(className)) continue;
     if ((!/w-full/u.test(className) || /max-w-/u.test(className)) && /mx-auto/u.test(className)) continue;
     failures.push(
-      `${file}：demo 根容器缺少居中令牌（items-center / justify-center；撑满舞台的 w-full 根 mx-auto 无效）——.agents/skills/ui-docs/references/demo-format.md 容器节`,
+      `${file}：demo 根容器缺少居中令牌（items-center / justify-center；撑满舞台的 w-full 根 mx-auto 无效）——.agents/skills/write-ui-docs/references/demo-format.md 容器节`,
     );
   }
 }

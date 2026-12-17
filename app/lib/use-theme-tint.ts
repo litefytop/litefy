@@ -5,7 +5,6 @@ import {
   CUSTOM_STYLE_KEY,
   clear,
   DARK_SHELF,
-  exportCss,
   FACTORY_SNAPSHOT,
   readSnapshot,
   writeSnapshot,
@@ -24,7 +23,6 @@ export interface ThemeTintApi {
   setChartColor: (mode: ThemeMode, value: string) => void;
   setFonts: (sans: string, mono: string) => void;
   reset: () => void;
-  exportCss: () => string;
 }
 
 export function useThemeTint(): ThemeTintApi {
@@ -115,6 +113,5 @@ export function useThemeTint(): ThemeTintApi {
       snapshotRef.current = null;
       setSnapshot(null);
     },
-    exportCss: () => exportCss(snapshotRef.current ?? FACTORY_SNAPSHOT),
   };
 }

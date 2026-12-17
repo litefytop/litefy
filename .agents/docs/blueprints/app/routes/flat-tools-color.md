@@ -10,4 +10,4 @@
 
 1. `links` 只挂 `routes/flat-site.css`——flat 车道唯一样式入口。
 2. `meta = toolsColorMeta("/flat")`——canonical 带车道前缀。
-3. 页面体挂 `SiteSkinProvider`（`siteSkin`）渲染 `ColorToolsView`，不写任何分支逻辑。
+3. 页面体挂 `SiteSkinProvider`（`siteSkin`）渲染 `ColorToolsView`，不写分支逻辑。

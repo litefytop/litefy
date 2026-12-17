@@ -22,12 +22,12 @@ program
 program
   .command("init")
   .description(
-    "Initialize Litefy configuration — pick an icon library, a parent directory, and a style scheme interactively (headless allowed)",
+    "Initialize Litefy configuration — pick an icon library, a parent directory, and a style scheme interactively",
   )
-  .option("-y, --yes", "Skip prompts, use default values")
+  .option("-y, --yes", "Skip prompts, use default values (lucide + ./src + minimal)")
   .option(
     "-s, --style <scheme>",
-    "Pick the style scheme non-interactively (minimal | neo-brutalist | neon-gradient | flat-minimal | none = headless)",
+    "Pick the style scheme non-interactively (minimal | neo-brutalist | neon-gradient | flat-minimal)",
   )
   .option("-i, --icon-library <lib>", "Pick the icon library non-interactively (lucide | tabler | phosphor)")
   .action(async (opts) => {
@@ -41,10 +41,25 @@ program
 program
   .command("style [scheme]")
   .description(
-    "Switch the style scheme in place (replaces styles/index.css + styles/design.md; keeps components, skins and dependencies); omit the scheme to list options",
+    'Switch the style scheme in place (replaces styles/index.css + styles/design.md; keeps components, skins and dependencies), or build a custom style with --preset / --primary / --radius / --shadow etc.; omit arguments to list options',
   )
-  .action(async (scheme?: string) => {
-    await styleCommand(scheme);
+  .option("--preset <code>", 'Import a custom style preset code from the theme editor ("Copy preset code", or the prompt copied by "Export prompt"; saved as scheme "custom")')
+  .option("--primary <color>", "Override the light primary colour (Tailwind token e.g. slate-900, oklch(...) or #rrggbb)")
+  .option("--muted <color>", "Override the light muted surface colour")
+  .option("--accent <color>", "Override the light accent colour")
+  .option("--background <color>", "Override the light background colour")
+  .option("--chart <color>", "Override the light chart colour")
+  .option("--shadow-color <color>", "Override the light shadow colour")
+  .option("--dark-primary <color>", "Override the dark primary colour")
+  .option("--dark-muted <color>", "Override the dark muted surface colour")
+  .option("--dark-accent <color>", "Override the dark accent colour")
+  .option("--dark-background <color>", "Override the dark background colour")
+  .option("--dark-chart <color>", "Override the dark chart colour")
+  .option("--dark-shadow-color <color>", "Override the dark shadow colour")
+  .option("--radius <value>", "Override the base corner radius (e.g. 6px, 0)")
+  .option("--shadow <series>", "Override the shadow series (soft | halo | glow | inner | layered | elevation)")
+  .action(async (scheme: string | undefined, opts) => {
+    await styleCommand(scheme, opts);
   });
 
 program

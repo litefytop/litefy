@@ -13,6 +13,6 @@
 ## 步骤
 
 1. `source`：`loader({ source: docs.toFumadocsSource(), baseUrl: docsRoute, i18n })`——页面树、i18n 前缀与 slug 解析全归 fumadocs。
-2. demo 源码表：eager glob 建 `demoCodes`（键同 demoKeyOf），供预览替换就地取文本，不另发请求。
+2. demo 源码表：eager glob 建 `demoCodes`（键同 demoKeyOf），供预览替换就地取文本。
 3. `getPageMarkdownUrl(page)`：页 slug + locale 折算 markdown 地址（转引 markdown-url）。
 4. 正文改写：`ComponentPreview name="…"` 自闭合标签替换为对应 demo 的源码块——匹配名经 `demoCodes` 取码，页面导出的 markdown 自带可跑代码。

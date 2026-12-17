@@ -22,6 +22,7 @@ const SERVER_SNAPSHOT: MotionSnapshot = { mode: DEFAULT_MODE, systemReduced: tru
 let mode: MotionMode = DEFAULT_MODE;
 let systemReduced = true;
 let snapshot: MotionSnapshot = SERVER_SNAPSHOT;
+let initialized = false;
 const listeners = /* @__PURE__ */ new Set<() => void>();
 
 function resolveReduced(nextMode: MotionMode, system: boolean) {
@@ -65,22 +66,22 @@ function saveToStorage() {
 }
 
 function initMotionPreference() {
-    if (typeof window === "undefined")
+    if (initialized || typeof window === "undefined")
         return;
+    initialized = true;
     loadFromStorage();
     systemReduced = window.matchMedia(QUERY).matches;
-    snapshot = { mode, systemReduced };
     applyMode();
     window.matchMedia(QUERY).addEventListener("change", (event) => {
         systemReduced = event.matches;
         commit();
     });
+    commit();
 }
-
-/* @__PURE__ */ initMotionPreference();
 
 function subscribe(onStoreChange: () => void) {
     listeners.add(onStoreChange);
+    initMotionPreference();
     return () => listeners.delete(onStoreChange);
 }
 

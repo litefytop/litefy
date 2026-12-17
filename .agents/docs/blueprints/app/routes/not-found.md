@@ -13,5 +13,5 @@
 ## 步骤
 
 1. `meta`：`Not Found - {appName}` 单条标题。
-2. 语言记忆：`useParams().lang` 存在且在浏览器端时写 `localStorage["preferred-language"]`——404 也不丢语言偏好；locale 缺省回站点默认语言。
-3. 视图：`SiteSkinProvider` 下经 `useSiteSkin` 取 `buttonVariants`，「返回文档」链接指向站点根，包在 HomeShell chrome 里呈现。
+2. 语言记忆：`useParams().lang` 存在且在浏览器端时写 `localStorage["preferred-language"]`；locale 缺省回站点默认语言。
+3. 视图：`SiteSkinProvider` 下经 `useSiteSkin` 取 `buttonVariants`，「返回文档」链接指向站点根，包在 HomeShell chrome 里。

@@ -8,4 +8,4 @@
 
 ## 步骤
 
-1. `source.getPages()` 全量扫页，逐页 `getLLMText` 并行，`\n\n` 连接成单一 Response——全文一条流，无分页无 meta。
+1. `source.getPages()` 全量扫页，逐页 `getLLMText` 并行，`\n\n` 连接成单一 Response——无分页无 meta。

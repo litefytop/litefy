@@ -35,7 +35,7 @@ Litefy 为 AI 编码助手提供机器可读文档：**结构文档**皮肤无�
    @import "@/ui/litefy/styles/index.css";
    ```
 
-4. **导入组件**：皮肤项目从 `@/ui/litefy/skins` 导入成品；纯 headless 项目从 `@/ui/litefy/components` 导入骨架并自写样式，纯样式组件没有 headless 版。
+4. **导入组件**：只从 `@/ui/litefy/skins` 导入成品；骨架只给皮肤使用，业务代码不要从 `@/ui/litefy/components` 或裸 barrel `@/ui/litefy` 导入无样式骨架；hooks 与 utils 从 `@/ui/litefy/utils` 导入。
 
    ```tsx
    import { Button, Input, Card } from "@/ui/litefy/skins";
@@ -47,11 +47,11 @@ Litefy 为 AI 编码助手提供机器可读文档：**结构文档**皮肤无�
 | --- | --- | --- | --- |
 | `llms.txt` | `/{lang}/llms.txt` | 文档导航索引 | 全部 |
 | `llms-full.txt` | `/{lang}/llms-full.txt` | 组件全文文档 | 全部 |
-| `design.md` | `ui/litefy/styles/design.md`（随方案装进工程；[原文直链](https://litefy.top/r/app/ui/schemes/<方案名>/design.md)） | 颜色、排版、间距与交互状态 | 皮肤项目 |
+| `design.md` | `ui/litefy/styles/design.md`（随方案装进工程；[原文直链](https://litefy.top/r/app/ui/schemes/<方案名>/design.md)） | 颜色、排版、间距与交互状态 | 全部 |
 | `SKILL.md` | [原文直链](https://litefy.top/r/packages/cli/skill/SKILL.md) | 消费规则、文档入口与更新指令 | 随 CLI 装进工程 |
 | `usage.md` | [原文直链](https://litefy.top/r/packages/cli/skill/usage.md) | 跨组件默认用法 | 随 CLI 装进工程 |
 | `references/*.md` | [原文直链](https://litefy.top/r/packages/cli/skill/references/forms.md) | 逐组件用法（按族分文件）、纯样式类与场景模板 | 随 CLI 装进工程 |
-| `scripts/*.mjs` | [原文直链](https://litefy.top/r/packages/cli/skill/scripts/check-color-pairing.mjs) | 配色自检脚本：同状态撞色、背景与文字色成套、utility 不藏配色、配对前景只落同角色背景 | 随 CLI 装进工程 |
+| `scripts/*.mjs` | [原文直链](https://litefy.top/r/packages/cli/skill/scripts/check-color-pairing.mjs) | 自检脚本：同状态撞色、背景与文字色成套、utility 不藏配色、配对前景只落同角色背景，以及只从皮肤层导入与样式表接线检查 | 随 CLI 装进工程 |
 
 `<方案名>` 取所用皮肤；技能文件不含版本号，版本读工程 `litefy.json` 的 `version`。
 
@@ -61,9 +61,8 @@ Litefy 为 AI 编码助手提供机器可读文档：**结构文档**皮肤无�
 
 ## 消费规则
 
-- **headless 项目**：只读结构文档，忽略 design.md。
-- **皮肤项目**：结构文档 + 所选皮肤的 design.md；视觉 token 以 design.md 为准。
-- **组件选择**：复合成品与低层零件二选一，只用语义 token，不写死颜色值。
+- **设计语言**：结构文档 + 所选方案的 design.md；视觉 token 以 design.md 为准。
+- **组件选择**：复合成品与导出零件二选一，只从 `@/ui/litefy/skins` 导入成品，只用语义 token，不写死颜色值。
 - **默认用法**：开发者未指定时按 `usage.md` 与对应族的 `references/` 生成；明确指定时以开发者为准。
 
 ## 更新感知

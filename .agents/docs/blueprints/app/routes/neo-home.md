@@ -10,4 +10,4 @@
 
 1. `links` 只挂 `routes/neo-site.css`——neo 车道唯一样式入口。
 2. `meta`：语言取 `params.lang || 站点默认语言`（本道不做 `LANGUAGES` 钳制）、无 canonical、socialMeta 带 `/neo` 前缀 URL。
-3. 默认导出直接 re-export `home-view` 的 `HomeRoute`，不写任何分支逻辑。
+3. 默认导出直接 re-export `home-view` 的 `HomeRoute`，不写分支逻辑。

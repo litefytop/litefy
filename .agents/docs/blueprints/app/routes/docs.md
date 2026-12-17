@@ -11,5 +11,5 @@
 ## 步骤
 
 1. `links` 只挂 `app/global.css`——minimal 车道唯一样式入口。
-2. `clientLoader`：按路径 `preloadDocsPage` 后 `hydrate = true`——首屏文档数据预载随水合完成。
+2. `clientLoader`：按路径 `preloadDocsPage` 后 `hydrate = true`。
 3. 默认导出：`SiteSkinProvider` 包 `DocsView`，不写任何页面分支。

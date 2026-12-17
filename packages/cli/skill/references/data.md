@@ -10,6 +10,7 @@
 
 ## Table
 
+- Fills the host width (`w-full min-w-0`) and should fit without horizontal scrolling at desktop widths — the same rules apply to DataTable: share width with column `span` weights, use fixed `width` sparingly and keep the column sum inside the container, send long free-text columns through `collapse` (single-line `Ellipsis` with the full-text popover) or cap them with `maxWidth`, and let secondary cells wrap or shorten. The frame's horizontal scroll is a narrow-viewport fallback, not the default table shape.
 - Presentation only: no sorting, no column filters, no toolbar, no selection column — those belong to DataTable.
 - `caption` is for a read-only table that stands alone; interactive data tables omit it.
 - `zebra` stays correct under virtual scrolling.

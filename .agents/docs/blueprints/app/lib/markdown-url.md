@@ -8,4 +8,4 @@
 
 ## 步骤
 
-1. 语言缺省：locale 空串回 `i18n.defaultLanguage`；`segments = [lang, ...slugs]`，`tail` 由 `slugs + "content.md"` 组成，最终 url 固定走 `llms.mdx/docs/` 管线——与 llms/mdx loader 的 slug 约定互为镜像。
+1. 语言缺省：locale 空串回 `i18n.defaultLanguage`；`segments = [lang, ...slugs]`，`tail` 由 `slugs + "content.md"` 组成，url 固定走 `llms.mdx/docs/` 管线——与 llms / mdx loader 的 slug 约定互为镜像。

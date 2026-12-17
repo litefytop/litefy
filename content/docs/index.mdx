@@ -29,7 +29,7 @@ Components ship as TSX source, and skeletons carry no styles. Three pieces each 
 - **Skins** live in `skins/` and only assemble class strings, deciding how a component looks.
 - **Schemes** live in `schemes/` and answer color, radius, shadow, spacing and motion duration using CSS variable tokens only.
 
-Style and behavior meet only at `className` / `classNames`. `litefy add` installs a skeleton together with its matching skin; choosing "none" at init gives a pure headless project with skeletons only and styles of your own.
+Style and behavior meet only at `className` / `classNames`. `litefy add` installs a skeleton together with its matching skin; app code consumes the skinned finished components from `@/ui/litefy/skins` only — skeletons exist to serve skins.
 
 ## Composition
 
@@ -45,7 +45,7 @@ Litefy is also a code distribution system made of a registry schema and the `lit
 
 - `litefy init` picks the style scheme and icon library (one of lucide, tabler, phosphor; lucide defaults to inline SVG with zero npm dependencies) and generates `litefy.json`.
 - `litefy add <component>` writes skeletons, skins, hooks and utils into the project along dependencies; `litefy style <scheme>` switches the style scheme in place (replacing only `styles/index.css` and `styles/design.md`, leaving components and dependencies untouched); `update`, `repair`, `rm`, `clean` and `uninstall` handle updating, repair and removal. The registry and docs site ship from the same domain — component source and scheme stylesheets travel the same distribution channel.
-- Want different colors: tune and export CSS from the site's theme editor and paste it into your own stylesheet.
+- Want different colors: tune them in the site's theme editor, click "Copy preset code" to get the `litefy1.…` code or "Export prompt" to hand an AI a ready-to-run prompt embedding the command, then import with `litefy style --preset "<code>"`.
 
 ## Beautiful defaults
 
@@ -56,7 +56,7 @@ Litefy provides four complete style schemes, each with a `design.md` spelling ou
 - **neo-brutalist**: hard-offset solid shadows, 2px solid borders, zero radius.
 - **neon-gradient**: light lavender by day, deep navy by night, with neon gradients.
 
-You can also skip schemes and go pure headless. All schemes share the same accessibility floor: semantic DOM, full keyboard operation, visible focus rings, 44px hit targets and WCAG 2.2 A/AA contrast; every scheme ships light / dark modes.
+All schemes share the same accessibility floor: semantic DOM, full keyboard operation, visible focus rings, 44px hit targets and WCAG 2.2 A/AA contrast; every scheme ships light / dark modes.
 
 ## AI-ready
 

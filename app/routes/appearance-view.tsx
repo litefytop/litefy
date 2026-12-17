@@ -20,6 +20,7 @@ import {
   type ThemeMode,
 } from "@/lib/style-derive";
 import { formatOklch, parseOklch } from "@/lib/style-color";
+import { encodeStylePreset } from "@/lib/style-preset";
 import { useThemeTint } from "@/lib/use-theme-tint";
 
 function resolveShelf(theme: "light" | "dark" | "system"): ThemeMode {
@@ -83,8 +84,10 @@ const LABELS = {
     fontSans: "Sans",
     fontMono: "Mono",
     reset: "Reset",
-    exportCss: "Export CSS",
-    copied: "Copied",
+    presetCode: "Copy preset code",
+    presetCopied: "Preset code copied",
+    exportPrompt: "Export prompt",
+    promptCopied: "Prompt copied",
     url: "litefy.top — every component, your theme",
     contrast: "Colour contrast",
     contrastNote:
@@ -145,8 +148,10 @@ const LABELS = {
     fontSans: "正文",
     fontMono: "等宽",
     reset: "重置",
-    exportCss: "导出 CSS",
-    copied: "已复制",
+    presetCode: "复制预设码",
+    presetCopied: "已复制预设码",
+    exportPrompt: "导出 Prompt",
+    promptCopied: "已复制 Prompt",
     url: "litefy.top — 每个组件，都用您的主题",
     contrast: "颜色对比",
     contrastNote: "所选配色各配对的 WCAG 对比值——AA ≥ 4.5，AAA ≥ 7，大字 ≥ 3。",
@@ -505,6 +510,13 @@ function ColorWall({
   );
 }
 
+function styleAiPrompt(code: string, lang: "zh" | "en"): string {
+  if (lang === "zh") {
+    return `请在我的 Litefy 项目根目录执行下面这条命令，把主题编辑器里的这套自定义风格应用进去：\n\nnpx litefy style --preset "${code}"\n\n它只会重写 styles/index.css 与 styles/design.md，并在 litefy.json 记下 scheme: "custom" 与 stylePreset，不要改动组件、皮肤或依赖；执行完请重新阅读 styles/design.md 再编写 UI。`;
+  }
+  return `Apply this custom style from the Litefy theme editor to my project by running this command in the project root:\n\nnpx litefy style --preset "${code}"\n\nIt only rewrites styles/index.css and styles/design.md and stores scheme: "custom" plus stylePreset in litefy.json — leave components, skins and dependencies untouched, then re-read styles/design.md before writing UI.`;
+}
+
 export function AppearanceView() {
   const params = useParams<{ lang: string }>();
   const { key } = useLocation();
@@ -542,7 +554,8 @@ export function AppearanceView() {
     { key: "shadowColor", label: t.shadowInk, value: shadowColor },
   ];
   const editingSlot = colorSlots.find((slot) => slot.key === editingColor) ?? null;
-  const [copied, setCopied] = useState(false);
+  const [presetCopied, setPresetCopied] = useState(false);
+  const [promptCopied, setPromptCopied] = useState(false);
   const durations = useSchemeDurations();
   const timingLine = t.motion.timing
     .replace("{sm}", durations.sm)
@@ -555,10 +568,17 @@ export function AppearanceView() {
     else navigate(docsHref);
   };
 
-  const exportCss = async () => {
-    if (await copyText(tint.exportCss())) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+  const copyPresetCode = async () => {
+    if (await copyText(encodeStylePreset(value))) {
+      setPresetCopied(true);
+      window.setTimeout(() => setPresetCopied(false), 2000);
+    }
+  };
+
+  const exportPrompt = async () => {
+    if (await copyText(styleAiPrompt(encodeStylePreset(value), lang))) {
+      setPromptCopied(true);
+      window.setTimeout(() => setPromptCopied(false), 2000);
     }
   };
 
@@ -718,12 +738,17 @@ export function AppearanceView() {
             </section>
 
             <div className="flex flex-col gap-2 border-t pt-4">
-              <Button data-variant="primary" onClick={() => void exportCss()}>
-                {copied ? t.copied : t.exportCss}
+              <Button data-variant="primary" onClick={() => void copyPresetCode()}>
+                {presetCopied ? t.presetCopied : t.presetCode}
               </Button>
-              <Button data-variant="outline" onClick={() => void tint.reset()}>
-                {t.reset}
-              </Button>
+              <div className="grid grid-cols-2 gap-2">
+                <Button data-variant="outline" onClick={() => void exportPrompt()}>
+                  {promptCopied ? t.promptCopied : t.exportPrompt}
+                </Button>
+                <Button data-variant="outline" onClick={() => void tint.reset()}>
+                  {t.reset}
+                </Button>
+              </div>
             </div>
           </div>
           </div>

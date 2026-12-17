@@ -35,7 +35,7 @@ For an existing React 19+, TypeScript, Tailwind CSS 4 project, follow these four
    @import "@/ui/litefy/styles/index.css";
    ```
 
-4. **Import components**: skin projects import finished components from `@/ui/litefy/skins`; pure headless projects import skeletons from `@/ui/litefy/components` and write styles themselves — style-only components have no headless build.
+4. **Import components**: import finished components from `@/ui/litefy/skins` only; skeletons exist to serve skins, so app code never imports from `@/ui/litefy/components` or the bare `@/ui/litefy` barrel. Import hooks and utils from `@/ui/litefy/utils`.
 
    ```tsx
    import { Button, Input, Card } from "@/ui/litefy/skins";
@@ -47,11 +47,11 @@ For an existing React 19+, TypeScript, Tailwind CSS 4 project, follow these four
 | --- | --- | --- | --- |
 | `llms.txt` | `/{lang}/llms.txt` | Doc navigation index | All |
 | `llms-full.txt` | `/{lang}/llms-full.txt` | Full component docs | All |
-| `design.md` | `ui/litefy/styles/design.md` (installed with the scheme; [source](https://litefy.top/r/app/ui/schemes/<scheme>/design.md)) | Color, typography, spacing and interaction states | Skin projects |
+| `design.md` | `ui/litefy/styles/design.md` (installed with the scheme; [source](https://litefy.top/r/app/ui/schemes/<scheme>/design.md)) | Color, typography, spacing and interaction states | All |
 | `SKILL.md` | [source](https://litefy.top/r/packages/cli/skill/SKILL.md) | Consumption rules, doc entry points, update commands | Installed by CLI |
 | `usage.md` | [source](https://litefy.top/r/packages/cli/skill/usage.md) | Cross-component default usage | Installed by CLI |
 | `references/*.md` | [source](https://litefy.top/r/packages/cli/skill/references/forms.md) | Per-component usage by family, utility classes and templates | Installed by CLI |
-| `scripts/*.mjs` | [source](https://litefy.top/r/packages/cli/skill/scripts/check-color-pairing.mjs) | Color-rule checks: same-state clash, background/text pairing, utilities hiding colors, paired foregrounds beside their background | Installed by CLI |
+| `scripts/*.mjs` | [source](https://litefy.top/r/packages/cli/skill/scripts/check-color-pairing.mjs) | Self-checks: same-state clash, background/text pairing, utilities hiding colors, paired foregrounds beside their background, skins-only imports and stylesheet wiring | Installed by CLI |
 
 `<scheme>` is the skin in use; skill files carry no version — read `version` from `litefy.json`.
 
@@ -61,9 +61,8 @@ For an existing React 19+, TypeScript, Tailwind CSS 4 project, follow these four
 
 ## Consumption rules
 
-- **Headless projects**: structure docs only, ignore design.md.
-- **Skin projects**: structure docs + the chosen scheme's design.md; design.md wins for visual tokens.
-- **Component choice**: composite components vs low-level parts, semantic tokens only, never hard-coded colors.
+- **Design language**: structure docs + the chosen scheme's design.md; design.md wins for visual tokens.
+- **Component choice**: composite components vs exported parts, import finished components only from `@/ui/litefy/skins`, semantic tokens only, never hard-coded colors.
 - **Default usage**: follow `usage.md` and the matching `references/` family file unless the developer says otherwise.
 
 ## Staying current

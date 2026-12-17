@@ -59,7 +59,7 @@ function renderFooter(row: (typeof EVENTS)[number]) {
 export default function Demo() {
   return (
     <div className="flex min-h-[36rem] w-full flex-col bg-background">
-      <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-6 py-8">
+      <div className="flex w-full flex-1 flex-col gap-6 px-6 py-8">
         <header className="flex items-baseline justify-between">
           <h2 className="m-0 text-h3 font-strong">Overview</h2>
           <p className="m-0 text-sm font-field">Last 7 days</p>

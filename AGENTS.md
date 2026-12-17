@@ -30,7 +30,7 @@ Litefy 是源码本地化的 React 组件库（shadcn 模型：组件按文件�
 3. 骨架与皮肤分界照旧：结构、状态、无障碍在 `components/`，外观全在 `skins/`；纯样式组件不设骨架。
 4. 代码、文档与技能均模块化：一个文件只负责一个功能，不同用途不混合；小改动在原模块上修补，功能重构则整模块删除重写，并同步重写该模块的文档和技能。
 5. 规则与技能言简意赅：已定义的规则只引用不重复；优先列表，按优先级从高到低；不用表格，避免复杂格式。
-6. UI 约束法则（间距层级、宽度车道、光学修正、排版、动效、装饰）的正本在 delivery 技能的 `references/`，改动对应领域前先读。
+6. UI 约束法则（间距层级、宽度车道、光学修正、排版、动效、装饰）的正本在 deliver 技能的 `references/`，改动对应领域前先读。
 7. 源码不写注释：TS / TSX / JS / MJS / CSS 一律不留注释（说明会随 CLI 分发到国际版工程，中文注释尤其不行）；说明与决策写进蓝图、文档或日志，只保留工具指令（`/* @__PURE__ */`、`@vitest-environment`、lint-disable 等）。
 
 # 目录结构
@@ -51,9 +51,10 @@ Litefy 是源码本地化的 React 组件库（shadcn 模型：组件按文件�
 
 适用：任何代码、文档、技能的改动。
 
-1. 动手前先有蓝图，不依赖技能触发：改动前按源文件路径查 `.agents/docs/blueprints/` 镜像蓝图——有则照蓝图施工、施工中只读；无则先补蓝图、经用户同意后才动源码。落位与写法见 delivery 技能的 `.agents/skills/delivery/references/blueprint.md`。
-2. 写法分工归技能：SKILL.md 只写规则与导航，示范（代码、结构、标记、格式样例）一律进同技能 `references/`，示范即正本；写技能前读 standardize-agents 的写作指南（`.agents/skills/standardize-agents/references/writing-guide.md`），写文档前读 docs-writing。
+1. 动手前先有蓝图，不依赖技能触发：改动前按源文件路径查 `.agents/docs/blueprints/` 镜像蓝图——有则照蓝图施工、施工中只读；无则先补蓝图、经用户同意后才动源码。落位与写法见 deliver 技能的 `.agents/skills/deliver/references/blueprint.md`。
+2. 写法分工归技能：SKILL.md 只写规则与导航，示范（代码、结构、标记、格式样例）一律进同技能 `references/`，示范即正本；写技能前读 standardize-agents 的写作指南（`.agents/skills/standardize-agents/references/writing-guide.md`），写文档前读 write-docs。
 3. 回复只给结果与结论；过程、计划、客套确认不输出，追问时才展开细节。
+4. 同一问题连续理解或操作错误 2 次后，必须停下向用户询问核对清楚，再继续操作；不得继续猜测或盲改。
 
 # 文档与日志
 
@@ -62,8 +63,8 @@ Litefy 是源码本地化的 React 组件库（shadcn 模型：组件按文件�
 1. 文档按读者三处，不互抄：开发者总览 `README.md`；外部使用说明 `content/docs/`（双语，中文正本）；设计语言各方案包内的 design.md（如 `app/ui/schemes/minimal/design.md`）。文档只写现状，不记历史；变更归 `changelog/`。
 2. UI 用法说明不写进 `content/docs`（用户定 2026-12-13）：组件与纯样式类的用法正文（选型、变体与状态、坑、场景组合）只住 `packages/cli/skill/`，随 CLI 装进工程分发；`content/docs` 只留安装、demo、API、键盘与数据属性，需要指向时给技能原文直链。
 3. 攒批原则：双语文档只改中文正本 `*.zh.mdx`，改完把 slug 移出 `content/docs/sync.json` 白名单，英文发版前一次性补齐再登记。
-4. mdx codeblock 分域：组件文档仅在 `## 解剖` 节允许一个 tsx 结构块（规则见 docs-writing 的 `references/doc-format.md` 第 5、6 条），其余一律 demo 展示；utils 与安装、骨架、皮肤等非组件文档以代码块为主，文字只做辅助不解释；说明与理由走引用块，正文段落只写用法与 API。
+4. mdx codeblock 分域：组件文档仅在 `## 解剖` 节允许一个 tsx 结构块（规则见 write-docs 的 `.agents/skills/write-docs/references/doc-format.md` 第 5、6 条），其余一律 demo 展示；utils 与安装、骨架、皮肤等非组件文档以代码块为主，文字只做辅助不解释；说明与理由走引用块，正文段落只写用法与 API。
 5. 禁止自创词汇：用直白的标准词（背景色、文字色、边框、阴影），不得用「面」「墨」这类生造简称；颜色一律按令牌名说明。
 6. 不回退：发现违规（含 AI 自己违规被叫停）时只停手报告，禁止回退或删除已写好的文档与代码——回退是二次浪费；欠账留到发布批一并修正。
-7. 五类产物只有一处落位，别处只引用不复制：全局规则 = 本文；技能 = `.agents/skills/`（怎么做 + 本域规则与下限，住 `<name>/references/`）；蓝图 = `.agents/docs/blueprints/`（施工前目标态，路径镜像源文件）；文档 = 根 `README.md`、`content/docs/`、`.agents/docs/` 与各方案包内 design.md（写现状，就地更新）；日志 = `changelog/`（写历史，按时间追加）。判类与新建骨架见 docs-writing 技能。
+7. 五类产物只有一处落位，别处只引用不复制：全局规则 = 本文；技能 = `.agents/skills/`（怎么做 + 本域规则与下限，住 `<name>/references/`）；蓝图 = `.agents/docs/blueprints/`（施工前目标态，路径镜像源文件）；文档 = 根 `README.md`、`content/docs/`、`.agents/docs/` 与各方案包内 design.md（写现状，就地更新）；日志 = `changelog/`（写历史，按时间追加）。判类与新建骨架见 write-docs 技能。
 8. 日志三条轨，同住 `changelog/`：组件 `changelog/ui.md`（英文，`ai/changelog` 同源，`litefy update` 的版本口径）；CLI `changelog/cli.md`（英文，npm 版本）；站点 `changelog/site.md`（中文，内部回顾）。三轨互不搬条目；站点日志按年归档到 `changelog/site/<year>.md`（只迁不删），前两轨永不截断。

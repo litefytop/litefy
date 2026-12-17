@@ -21,8 +21,8 @@ description: 将 Litefy 组件安装到你的 React 项目中。
 Usage: litefy init [options]
 
 Options:
-  -y, --yes                 跳过提问，用默认值（lucide + ./src + 纯 headless）；经 add / install 自动触发的初始化仍需现场选图标库与方案
-  -s, --style <scheme>      选定风格方案（minimal | neo-brutalist | neon-gradient | flat-minimal；none = 纯 headless）
+  -y, --yes                 跳过提问，用默认值（lucide + ./src + minimal）；经 add / install 自动触发的初始化仍需现场选图标库与方案
+  -s, --style <scheme>      选定风格方案（minimal | neo-brutalist | neon-gradient | flat-minimal）
   -i, --icon-library <lib>  选定图标库（lucide | tabler | phosphor）
 ```
 
@@ -31,6 +31,14 @@ Options:
 原地切换风格方案：覆写 `styles/index.css` 与 `styles/design.md`，更新 `litefy.json` 的 `scheme`；组件、皮肤与依赖不变。
 
 <PackageManagerCard command="litefy@latest style <scheme>" />
+
+导入自定义风格预设：在站点主题编辑器调好颜色、圆角、阴影与字体后点「复制预设码」拿到 `litefy1.…` 预设码，或点「导出 Prompt」把内置同一命令的提示词交给 AI 执行，再运行 `litefy style --preset "<code>"`。CLI 把 `minimal` 全量样式表与预设派生的覆盖块写入 `styles/index.css`，并生成自定义 `styles/design.md` 令牌参考；`litefy.json` 记录 `scheme: "custom"` 与预设码，之后 `add` / `update` / `repair` 按预设码重新生成这两个文件，切回内置方案会清除预设码。
+
+<PackageManagerCard command="litefy@latest style --preset <code>" />
+
+也可以不用预设码，直接用语义参数覆盖：`litefy style --primary slate-900 --radius 6px --shadow glow`。颜色参数接受 Tailwind 调色板名（如 `slate-900` / `sky-600`）、`oklch(...)` 或 `#rrggbb`；浅色槽为 `--primary` / `--muted` / `--accent` / `--background` / `--chart` / `--shadow-color`，深色槽加 `--dark-` 前缀，另有 `--radius <px|rem>` 与 `--shadow <soft|halo|glow|inner|layered|elevation>`。覆盖基准：与 `--preset` 同用时以预设码为底，只给语义参数时以 `litefy.json` 中当前自定义预设为底（尚未自定义则从 `minimal` 出厂快照起步），结果仍编码写回 `stylePreset`，只重写 `styles/index.css` 与 `styles/design.md`；位置参数方案名与自定义参数互斥。
+
+<PackageManagerCard command="litefy@latest style --primary slate-900 --radius 6px --shadow glow" />
 
 不带参数运行 `litefy style` 会列出当前方案与可选方案。
 
@@ -98,9 +106,9 @@ Options:
 
 ## 配置文件
 
-四层 `components` / `skins` / `utils` / `styles`，各记 `path` 与 `installed`，默认父目录 `./src`。
+五层 `components` / `skins` / `utils` / `templates` / `styles`，各记 `path` 与 `installed`，默认父目录 `./src`。
 
-样式表按 `@/ui/litefy/styles/index.css` 接入 Tailwind 入口，皮肤从 `@/ui/litefy/skins` 引用。
+样式表按 `@/ui/litefy/styles/index.css` 接入 Tailwind 入口；业务代码只从 `@/ui/litefy/skins` 引用成品组件（骨架只服务于皮肤，不直接从 `@/ui/litefy/components` 或裸 barrel `@/ui/litefy` 导入），hooks 与 utils 从 `@/ui/litefy/utils` 引用。
 
 | 字段 | 含义 |
 | --- | --- |

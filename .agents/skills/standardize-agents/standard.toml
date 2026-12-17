@@ -18,7 +18,7 @@ ignore_dirs = [
   ".mypy_cache", ".pytest_cache", ".ruff_cache", ".tox", ".cache", ".turbo",
   "dist", "build", "target", "out", ".next", ".nuxt", "coverage", "vendor",
   ".idea",
-  "blueprints",   # 蓝图库（docs/blueprints/）：由 blueprint-writing 技能的门禁审计，不进 DOCS/SEC 扫描
+  "blueprints",   # 蓝图库（docs/blueprints/）：由 write-blueprint 技能的门禁审计，不进 DOCS/SEC 扫描
 ]
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -108,12 +108,12 @@ recommended = [                   # 缺失 → DOCS-02 警告
 # 动手前先在 .agents/docs/blueprints/ 写蓝图：做什么、分几步、每步的完成标志，用来控制进程。
 # 蓝图是事前的计划，写完不随实现漂移；做完的现状与复盘写进 .agents/docs/ 的常规文档。
 # 位置在 [docs].dir 之下的 blueprints/ 子目录，从 .agents/docs/README.md 的索引可达。
-# 检查器不审计蓝图（由 [paths].ignore_dirs 里的 "blueprints" 挡住 DOCS 审计；存在性门禁归 blueprint-writing 技能）。
+# 检查器不审计蓝图（由 [paths].ignore_dirs 里的 "blueprints" 挡住 DOCS 审计；存在性门禁归 write-blueprint 技能）。
 # ─────────────────────────────────────────────────────────────────────────────
 [blueprints]
 dir = ".agents/docs/blueprints"   # 所有项目统一：.agents/docs/blueprints/<源文件相对目录>/<文件名>.md，蓝图路径镜像源文件，不因既有项目另设路径
 # 蓝图文件名与目标代码文件同名（只换根目录和后缀）；无单一源文件的包级蓝图放 .agents/docs/blueprints/ 根（登记豁免）。
-# 骨架生成、存在性门禁与书写方法见 blueprint-writing 技能（new-blueprint / check-blueprint）。
+# 骨架生成、存在性门禁与书写方法见 write-blueprint 技能（new-blueprint / check-blueprint）。
 # 存量项目迁移时同步改引用旧位置的脚本与链接。检查器不审计这条。
 
 # ─────────────────────────────────────────────────────────────────────────────

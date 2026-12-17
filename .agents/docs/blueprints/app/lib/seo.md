@@ -8,5 +8,5 @@
 
 ## 步骤
 
-1. `ogImage` 常量：`opengraph.githubassets.com/1/{user}/{repo}`，随 gitConfig 走。
-2. `socialMeta`：og 全套（type/site_name/title/description/url/image/alt/locale + alternate）+ twitter 三件（card=summary_large_image）；locale `zh` → `zh_CN` 且互备 `en_US`。
+1. `ogImage` 常量：`opengraph.githubassets.com/1/{user}/{repo}`，随 `gitConfig` 走。
+2. `socialMeta`：og 全套（type / site_name / title / description / url / image / alt / locale + alternate）+ twitter 三件（`card=summary_large_image`）；locale `zh` → `zh_CN` 且互备 `en_US`。

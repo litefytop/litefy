@@ -13,6 +13,6 @@
 
 ## 步骤
 
-- 按需加载：CSS 在 Dialog 首次打开才拉取（`open && css === null` 触发 `styleCssFor`，带 cancelled 守卫防竞态），未打开不产生请求。
+- 按需加载：CSS 在 Dialog 首次打开才拉取（`open && css === null` 触发 `styleCssFor`，带 cancelled 守卫），未打开不产生请求。
 - 动作对：复制走 `copyText`，成功态文案短暂切换（timer 清理挂 unmount）；导出用 Blob + ObjectURL 触发下载并即时 revoke。
 - 文案：中英双语 `LABELS`（查看 / 标题 / 关闭 / 载入中 / 复制 / 已复制 / 导出），按 `lang` 索引、英文缺省回退。

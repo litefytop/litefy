@@ -10,6 +10,6 @@
 
 ## 步骤
 
-1. `links` 挂车道专属站点样式 `./neo-site.css`——neo-brutalist 车道 chrome 的唯一样式入口（区别于 minimal 的 global.css）。
+1. `links` 挂车道专属站点样式 `./neo-site.css`。
 2. `clientLoader`：按路径 `preloadDocsPage` 后 `hydrate = true`。
 3. 默认导出：`SiteSkinProvider` 包 `DocsView`——与 minimal docs 同构，差异只有样式入口与车道前缀。

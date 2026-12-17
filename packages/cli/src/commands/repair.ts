@@ -23,6 +23,7 @@ import {
   type LitefyConfig,
 } from "../utils/config";
 import { ensureIconLane } from "../utils/icon-lane";
+import { CUSTOM_STYLE_SCHEME } from "../utils/style-preset";
 
 export async function repair() {
   const cwd = process.cwd();
@@ -128,7 +129,27 @@ export async function repair() {
   }
   await fs.writeJson(configPath, config, { spaces: 2 });
 
-  if (config.scheme) {
+  if (config.scheme === CUSTOM_STYLE_SCHEME) {
+    const stylesRoot = path.resolve(cwd, config.styles.path);
+    const customMissing =
+      !(await fs.pathExists(path.join(stylesRoot, "index.css"))) ||
+      !(await fs.pathExists(path.join(stylesRoot, "design.md")));
+    if (customMissing) {
+      if (!config.stylePreset) {
+        ok = false;
+        logger.warn(
+          '[repair] custom style scheme has no stylePreset in litefy.json — run "litefy style --preset <code>" to import it again.',
+        );
+      } else {
+        logger.info("[repair] missing custom style file, restoring the stored preset");
+        const styleOk = await styleInstall(config.scheme, { overwrite: true });
+        if (!styleOk) {
+          ok = false;
+          logger.warn("[repair] custom style preset failed to restore");
+        }
+      }
+    }
+  } else if (config.scheme) {
     const schemeKeys = [`style/${config.scheme}/preset`, `style/${config.scheme}/design`];
     let schemeMissing = false;
     for (const key of schemeKeys) {

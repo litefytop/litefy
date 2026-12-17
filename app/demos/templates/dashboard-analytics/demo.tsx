@@ -103,7 +103,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[36rem] w-full flex-col bg-background">
-      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-6 py-8">
+      <div className="flex w-full flex-1 flex-col gap-6 px-6 py-8">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
             <h2 className="m-0 text-h3 font-strong">Product analytics</h2>

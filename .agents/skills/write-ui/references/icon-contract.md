@@ -1,0 +1,14 @@
+# 骨架图标契约（app/ui/icons/ 独立目录）
+
+1. 骨架持有状态字形默认值：Eye / EyeOff、Loader2、Check、Chevron 系等**状态字形**由骨架渲染——字形切换是行为（骨架域），尺寸颜色是外观（皮肤经 classNames 槽）；皮肤层禁自绘 svg。语义变体字形同理：callout 的 circleInfo / circleCheck / triangleAlert / circleAlert 随 `data-variant` 由骨架给缺省，`iconNode` 整位覆盖。
+2. 位置与职责：图标独立成目录 `app/ui/icons/`，不进 `app/ui/components/`——`icon-base.tsx`（工厂与类型正本：`createIcon` / `createFilledIcon` / `IconProps` / `IconNode`）+ 35 个 `icon-<kebab>.tsx`（站点自用内联 lucide 字形，零 npm 依赖）。**没有 `index.tsx` 桶**：一个字形一个模块，任何聚合再导出都会把整套拖进闭包（实测桶 6.6KB vs 单字形 0.7KB）。骨架按需 `import { XIcon } from "../icons/icon-x"`，禁从聚合面取。
+3. 三库对等分发：lucide / tabler / phosphor 地位相同，各 35 个成品字形文件，位于 `packages/cli/adapters/glyphs/<lib>/`，由 `scripts/gen-icon-glyphs.mjs` 依 `scripts/icon-map.json`（`name` / `file` / `export` / 各库 `sources` / `fallback`）生成；`pnpm icons:gen` 重跑，`--check` 逐字节卡漂移（进 `types:check` 与 `prebuild`）。lucide 成品为内联 SVG；tabler / phosphor 为薄包装各自 npm 包（默认 16px、`size` 可覆盖、className / children / aria 透传）；缺字形（当前仅 phosphor `listFilter`）生成自包含 SVG 回退，`sourceNames` 保持契约名。registry 条目只有字形 `icons/<lib>/icon-<kebab>`（`installAs: ../icons/icon-<kebab>.tsx`、`barrel: false`），无桶条目；各库 `index.tsx`（`icons` 映射 + `sourceNames`）只服务站点适配器验证页，不分发。`litefy.json` 根 `iconLibrary`（init 交互选定，默认 lucide，add 不提供改库入口）；init 把所选库 35 个文件落到消费方 `ui/icons/`，add 的 `icon-*` 依赖经 `resolveIconDependency` 解析到同库条目。业务自定义图标不进契约面。新增字形：改 `icon-map.json` → 补 `app/ui/icons/icon-<kebab>.tsx` → `pnpm icons:gen`。
+4. 每个骨架图标位暴露一个覆盖通道，皮肤换字形经通道传入：prop 名与 classNames 槽同名 + `Node` 后缀（chevron 槽 ↔ `chevronNode`、check 槽 ↔ `checkNode`）；带状态标记的位用函数形态（collapse `icon`：`(open) => node` 持 `data-open`，旋转保留）。实现 `overlay ?? <Default/>`，缺省渲染默认字形。
+5. **适配器一致性门禁** `scripts/check-icon-adapters.mjs`（`types:check` 内）：逐文件核对站点面 `app/ui/icons/` 与三库目录的 35 个字形清单与导出名（`export (function|const) <Name>Icon`），并断言站点面**没有** `index.tsx`；再比对三库演示桶 `index.tsx` 的 `icons` / `sourceNames` 键集与 `icon-map.json` 一致，并 `gen-icon-glyphs.mjs --check` 逐字节核对 105 个成品与 3 个演示桶；静态禁止字形 / 桶文件顶层副作用（`X.displayName = "X"` 会让模块不可摇，实测 1.5KB → 16.7KB）。换适配器后跑全库 `types:check`；另人工目检代表性图标槽（select 箭头、password 眼睛、pagination、dialog 状态等，tabler 适配器以 `tabler-icon-*` 类名为活体标记）。尺寸由生成器统一（默认 16px），槽位可经 classNames 覆盖。
+6. 内容位通道沿用既有名不迁移：button `icon`（加载槽自定义图标）、breadcrumb / password `children`（整位内容语义），功能与 `*Node` 等价。
+7. dialog 命令式状态字形：`circleX`（error）——与 `circleCheck` / `circleHelp` 同属圆形家族，不与关闭钮的裸 `X` 撞脸。
+
+## 待定项
+
+- 其余骨架图标位补齐覆盖通道（banner X、chat 动作组、dialog / toast 状态字形映射、calendar 翻页、command 搜索、lattice-loader 标记、nav-bar、number-field、pagination、steps、table 排序、tabs 导航、thought-line、toc、transfer、tree）——照本契约命名，逐组件补齐时同步组件蓝图。
+- 第四官方库接入：`icon-map.json` 补 `sources` 列、生成器 `LIBS` 加一项并跑 `pnpm icons:gen` 即得 35 个成品与 35 条 registry；是否接入待业务需要。

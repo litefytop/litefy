@@ -12,6 +12,7 @@ import { writeBarrelIndex, writeSkinBarrelIndex } from "../utils/barrel";
 import { addSingle, styleInstall } from "./style";
 import { detectPackageManager, installDependencies } from "../utils/pm";
 import { fetchComponentVersion } from "../utils/changelog";
+import { CUSTOM_STYLE_SCHEME } from "../utils/style-preset";
 import init from "../commands/init";
 
 export interface AddOptions {
@@ -220,13 +221,17 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
     try {
       await styleInstall(config.scheme, options);
     } catch (error) {
+      const retry =
+        config.scheme === CUSTOM_STYLE_SCHEME
+          ? "litefy style --preset <code>"
+          : `litefy style ${config.scheme}`;
       logger.warn(
-        `Style sync failed: ${error instanceof Error ? error.message : String(error)} — run "litefy style ${config.scheme}" after checking your network.`,
+        `Style sync failed: ${error instanceof Error ? error.message : String(error)} — run "${retry}" after checking your network.`,
       );
     }
   } else {
-    logger.info(
-      'Skeletons are headless. Run "litefy style <scheme>" to add a style scheme later.',
+    logger.warn(
+      'No style scheme is recorded in litefy.json — run "litefy style <scheme>" so components import from the skinned lane.',
     );
   }
   logger.success("Process finished.");

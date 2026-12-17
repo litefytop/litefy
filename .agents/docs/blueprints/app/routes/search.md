@@ -10,4 +10,4 @@
 ## 步骤
 
 1. 分词：en 走 english，zh 走 `@orama/tokenizers/mandarin`（输入统一小写）；zh 搜索 `threshold: 0` + `tolerance: 0` 精确口径。
-2. 缓存律：`createFromSource` 要对全部文档跑分词（mandarin 最重），`cachedPayload ??= buildPayload()` 建 once 存 JSON 串——首搜建好后每请求直回；改文档 dev 需重启见新索引。
+2. 缓存律：`createFromSource` 对全部文档跑分词，`cachedPayload ??= buildPayload()` 建 once 存 JSON 串——首搜建好后每请求直回；改文档 dev 需重启见新索引。

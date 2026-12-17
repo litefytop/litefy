@@ -29,6 +29,7 @@ import {
   type LitefyConfig,
 } from "../utils/config";
 import { ensureIconLane } from "../utils/icon-lane";
+import { CUSTOM_STYLE_SCHEME } from "../utils/style-preset";
 
 function compareSemver(a: string, b: string): number {
   const pa = a.split(".");
@@ -330,7 +331,29 @@ export async function update() {
   await ensureBarrels(config, registry, cwd);
   await fs.writeJson(configPath, config, { spaces: 2 });
 
-  if (config.scheme) {
+  if (config.scheme === CUSTOM_STYLE_SCHEME) {
+    const stylesRoot = path.resolve(cwd, config.styles.path);
+    const customMissing =
+      !config.stylePreset ||
+      !(await fs.pathExists(path.join(stylesRoot, "index.css"))) ||
+      !(await fs.pathExists(path.join(stylesRoot, "design.md")));
+    if (outdated || customMissing) {
+      if (!config.stylePreset) {
+        ok = false;
+        logger.warn(
+          'Custom style scheme has no stylePreset in litefy.json — run "litefy style --preset <code>" to import it again.',
+        );
+      } else {
+        try {
+          const styleOk = await styleInstall(config.scheme, {});
+          ok &&= styleOk;
+        } catch (error) {
+          ok = false;
+          logger.warn(`Style sync failed: ${error instanceof Error ? error.message : String(error)}`);
+        }
+      }
+    }
+  } else if (config.scheme) {
     const missingScheme = await schemeFilesMissing(registry, config.scheme, config.styles.path, cwd);
     if (outdated || missingScheme) {
       try {

@@ -10,4 +10,4 @@
 
 1. `links` 只挂 `app/global.css`——minimal 车道唯一样式入口。
 2. `meta`：语言钳制（`LANGUAGES` 不含时回站点默认语言）、canonical `${siteUrl}/{lang}`、`robots: index, follow` 与 socialMeta；canonical 与 og:locale 使用钳制后的语言。
-3. 默认导出直接 re-export `home-view` 的 `HomeRoute`，不写任何分支逻辑。
+3. 默认导出直接 re-export `home-view` 的 `HomeRoute`，不写分支逻辑。

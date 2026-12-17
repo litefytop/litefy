@@ -10,4 +10,4 @@
 
 1. `links` 只挂 `app/global.css`——minimal 车道唯一样式入口。
 2. `meta = toolsColorMeta("")`——minimal 无车道前缀，canonical 即 `${siteUrl}/{lang}/tools/color`。
-3. 页面体挂 `SiteSkinProvider`（`siteSkin`）渲染 `ColorToolsView`，不写任何分支逻辑。
+3. 页面体挂 `SiteSkinProvider`（`siteSkin`）渲染 `ColorToolsView`，不写分支逻辑。

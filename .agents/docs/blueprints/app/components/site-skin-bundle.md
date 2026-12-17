@@ -10,6 +10,6 @@
 
 ## 步骤
 
-1. 皮肤成品：从 `@/ui/skins` 桶具名取 27 项（组件 + `buttonVariants` + `cn`）打包成 `siteSkin`——站点的皮肤只经这一份清单下发，不散装 import。
+1. 皮肤成品：从 `@/ui/skins` 桶具名取 27 项（组件 + `buttonVariants` + `cn`）打包成 `siteSkin`——站点皮肤只经这一份清单下发，不散装 import。
 2. demo 编目：组件模块与 `?raw` 源码两份 glob 同路径对齐，`buildDemoTable` 产出「组件 + 代码 + 元信息」的 demo 表，供组件页与展示页消费。
 3. 边界：本文件不做选择逻辑（选哪个方案归路由车道），只按当前构建装配。
