@@ -12,6 +12,7 @@ Field shell: controls that take `label` / `description` render their own field s
 ## Field
 
 - The shared field shell behind every field control: label and prefix/suffix slots hug the value zone, the error row and description sit under it.
+- Prefix/suffix slots (including `leading` / `trailing` and built-in affix actions such as the password toggle, date-picker clear and filter-combobox buttons) carry no hover feedback: nothing inside an affix slot uses `hover:` styling — only pointer cursor and focus.
 - With no prefix the label sits on the value line as the empty-state copy and floats up on focus or value; with a prefix it floats immediately.
 - Controls import only this layer; the field shell knows nothing about forms.
 

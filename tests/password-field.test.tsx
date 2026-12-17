@@ -6,11 +6,15 @@ import { createRoot } from "react-dom/client";
 import { Cascader } from "../app/ui/skins/cascader";
 import { Combobox, ComboboxField } from "../app/ui/skins/combobox";
 import { DatePicker } from "../app/ui/skins/date-picker";
+import { datePickerClasses } from "../app/ui/skins/date-picker";
+import { fieldAddonClasses, fieldPartClasses, fieldSuffixOverlayClasses, fieldTrailingClasses } from "../app/ui/skins/field";
+import { filterComboboxClasses } from "../app/ui/skins/filter-combobox";
 import { Input } from "../app/ui/skins/input";
 import { MultiSelect } from "../app/ui/skins/multi-select";
 import { NativeSelect } from "../app/ui/skins/native-select";
 import { NumberField } from "../app/ui/skins/number-field";
 import { Password } from "../app/ui/skins/password";
+import { passwordPartClasses } from "../app/ui/skins/password";
 import { Select } from "../app/ui/skins/select";
 import { Textarea } from "../app/ui/skins/textarea";
 
@@ -77,6 +81,31 @@ describe("字段控件浮动标签", () => {
             input.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
         });
         expect(getFloat(container)).toBe("up");
+    });
+
+    it("Password 显隐开关无 hover 外观反馈", () => {
+        const container = mount(<Password label="Password" name="password" />);
+        const toggle = container.querySelector("button")!;
+        expect(toggle.className).not.toMatch(/hover:/u);
+    });
+
+    it("字段前后缀控件全部无 hover 外观反馈", () => {
+        const classStrings = [
+            fieldPartClasses.prefix,
+            fieldPartClasses.suffix,
+            fieldAddonClasses,
+            fieldTrailingClasses,
+            fieldSuffixOverlayClasses,
+            passwordPartClasses.toggle,
+            datePickerClasses.trailingClose,
+            filterComboboxClasses.prefix,
+            filterComboboxClasses.submit,
+            filterComboboxClasses.cancel,
+            filterComboboxClasses.clear,
+        ];
+        for (const className of classStrings) {
+            expect(className).not.toMatch(/hover:/u);
+        }
     });
 
     it("Password 清空后失焦，标签落回值线", () => {

@@ -39,3 +39,4 @@
     3. 图标与文字同排按视觉重心对齐（`items-center` 是几何居中，字形基线与图标外框不等高时由皮肤给图标盒定档补差），不靠消费方塞 margin。
 18. 相连堆叠的条目不各自带阴影：整组投影归外根容器，条目间用分隔线；要每件独立投影就断开相连（留白或间距），别让阴影投进相邻件（手风琴先例）。
 19. 状态档成对书写：换背景档就在同串写配对前景——`hover:bg-accent` 必带 `hover:text-accent-fg`，`data-[active]:bg-primary` 必带 `data-[active]:text-primary-fg`，`data-[highlighted=true]:bg-accent` 同理。同一 `-foreground` 对静置背景与 `-hover` 档都过 AA，日 / 夜不必再切文字色。填充态留在同族 `-hover` 档；边界见 `elevation.md`「交互态」与「选色与配对律」，门禁 `scripts/check-color-pairs.mjs` 逐案核。
+20. 字段前后缀插槽（Field 的 `prefix` / `suffix`，字段控件的 `leading` / `trailing`、`suffix` 覆层与输入条后缀段）内的一切控件无 hover 外观反馈（用户定 2026-12-17）：不写任何 `hover:` 变体（背景、前景、下划线、阴影抬升、透明度都算），只保留 `cursor-pointer` 与字段根单源焦点环；禁用态不挂 hover。

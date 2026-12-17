@@ -2,6 +2,12 @@
 
 Components, skins and schemes — the source consumers pull through the registry (`npx litefy add` / `npx litefy update`). This version is the `version` field in `litefy.json` and what `litefy update` compares against; it is separate from the npm package version, which belongs to the CLI track (`changelog/cli.md`). Newest first: each release adds a `## x.y.z` section at the top, and `litefy update` reads the first heading as the latest version.
 
+## 0.17.1
+
+- Fix: form field error overlay covered the floating label in its border notch (user report 2026-12-17). The floated label now stacks above the error overlay (`z-20` over the overlay's `z-10`), while the resting label stays beneath it as empty-state copy; every control sharing `fieldFloatingLabelClasses` (Input / Textarea / Password / NumberField / Select / MultiSelect / Cascader) gets the fix.
+- `Password` toggle icon drops its hover feedback (user decision 2026-12-17): no `hover:bg-accent` / `hover:text-accent-fg`, keeping the `cursor-pointer` affordance only.
+- The same rule now covers every field prefix/suffix slot (Field `prefix` / `suffix`, `leading` / `trailing`, suffix overlay and filter-bar affix controls): nothing inside an affix slot carries `hover:` feedback — audited across Password, DatePicker clear, FilterCombobox submit/cancel/clear and the Select / NativeSelect / Combobox / NumberField affix slots; the rule is written into the skin rules, all four scheme `design.md` universal rules, the field blueprint and the AI skill.
+
 ## 0.17.0
 
 - Scheme `design.md` rewritten as a self-contained English design language: all four schemes share one section skeleton (`How to use this file`, `Overview`, `Colors`, `Typography`, `Layout`, `Elevation & Depth`, `Motion`, `Shapes`, `Decoration`, `Components`, `Do / Don't`) and each file now carries the "how to design" rules that used to be delegated to internal notes — width lanes, hit areas, optical corrections, universal skin rules, typography / motion / decoration laws, track lanes, surface-and-ink pairings and the accessibility floors are inlined, and no internal-only paths remain (the installed `styles/design.md` is readable on its own). Component sections point to the installed skin file (`skins/<name>.tsx`) for concrete class strings. The AI skill (`SKILL.md`, `usage.md`) and `litefy prompt` index the sections so an agent reads the section that owns a decision before styling; custom preset `styles/design.md` now carries the `minimal` design language grammar after the derived token table.

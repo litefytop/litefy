@@ -10,7 +10,7 @@ Cross-component defaults for generating UI with Litefy. Per-component usage live
 4. When a link looks like a button, reference `buttonVariants` and add the differing classes on top; never nest a Button inside a Link (nested interactions).
 5. Ordinary sections, forms, tables and helper text lay flat without card containers; hierarchy and grouping come from spacing and separators. Cards are for standalone content blocks that need separation from the background (dashboard stats, summary highlights), for cards that are themselves clickable targets, and for a catalog of objects the user browses one by one — an app store, a plugin directory, a download gallery — where each item carries an icon, a short label and its own action (install, download, open); those use a card grid.
 6. Cards come in static and clickable kinds: static cards get no hover, no pointer cursor and no hover motion; clickable cards put a native `button` / `a` on the `card` class and stack `card-button` — the motion belongs to the classes, pages do not paste hover classes on their own.
-7. Static content (non-interactive) never gets hover.
+7. Static content (non-interactive) never gets hover; field prefix/suffix slots (including `leading` / `trailing`) carry no hover feedback either — affix controls keep pointer cursor and focus only, never add `hover:` styling inside them.
 8. Icons come only from the project's chosen icon library components — no emoji as icons; no gradient buttons or decorative color blocks.
 
 ## Container selection

@@ -301,6 +301,7 @@ glow:
    - Defaults change only through explicit props or override channels; never mutate underlying global styles implicitly, and no wrapper remaps theme colours or fills.
    - Icons come only from the installed icon library; no emoji as icons. No gradient text.
    - Finished component or parts, pick one: never put a component's own parts inside it (Dialog already ships its close button); no Tabs inside Tabs; no Drawer / Popover posing as a sidebar. Static content never gets hover motion.
+   - Field affix slots (`prefix` / `suffix`, `leading` / `trailing`) never get hover feedback: nothing inside them uses `hover:` variants; affix controls keep pointer cursor and focus only.
    - Never use descendant selectors (`[&_svg]:size-*`) to size consumer-provided icons; a skin's own icon box uses `size-*` tiers. Skins carry no positioning classes unless the component renders an out-of-flow child.
    - Reuse before inventing: reference an existing variant string (`buttonVariants`) and layer only the differences.
    - Vertical rhythm by layout form: row lists use `not-last:border-b-hair` plus `py-snug` (never `gap-y`); card stacking uses line-height tiers and small block margins; grouping uses dividers and group eyebrows; containers ship a default `gap-4`.

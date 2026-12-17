@@ -68,7 +68,7 @@ export const fieldPartClasses = {
 export const fieldFloatingLabelClasses =
   "absolute start-3 top-0 z-10 origin-left text-sm leading-5 " +
   "translate-y-3 transition-[translate,scale,padding] duration-sm ease-frame " +
-  "group-data-[float=up]:-translate-y-2.5 group-data-[float=up]:scale-75 " +
+  "group-data-[float=up]:z-20 group-data-[float=up]:-translate-y-2.5 group-data-[float=up]:scale-75 " +
   "group-data-[float=up]:bg-background group-data-[float=up]:px-1.5";
 
 export const fieldLabelClasses = (disabled?: boolean) =>

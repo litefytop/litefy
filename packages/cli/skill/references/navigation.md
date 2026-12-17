@@ -14,7 +14,11 @@
 ## Pagination
 
 - A fully controlled view component; pair it with `usePagination` for the state.
+- Two rows, one alignment rule: the first row is the status bar (`statusBar`), reporting the selectable list's state — total rows, selected count, composed from plain `<span>`s — spanning the full width with its items aligned to the start (left). The second row is the pagination bar, aligned to the end (right): the page-size selector comes first, then the jump-to cluster (previous, page input + `of N`, next) in the same row. Do not hand-write a separate strip above `Pagination` — pass `statusBar` and the component keeps both rows in one bar.
+- The page-size selector (`pageSizeLabel` + `pageSizeOptions` select + `pageSize` / `onPageSizeChange`, label defaults to `"Page size"`; pass `pageSizeLabel={null}` to hide it) and the jump-to cluster are joined by a gap (`gap-x-2`), never pushed apart: no `justify-between`, no `ml-auto` or grow spacer between them — the whole second row sits at the end edge as one cluster. Inside the cluster the actions keep `gap-x-1.5`.
+- Without `statusBar` the bar is the pagination row alone, still aligned to the end. Pass `statusBar` only when the list has state worth reporting.
 - The bar runs on a 32px dense tier via local control-size token overrides; all controls in the bar are square-cornered (`rounded-none`); the action cluster keeps only previous / next ghost icon buttons, and the current page is a compact bordered square input followed by `of total` (`x of total`), so any page is reached by typing its number.
+- `summary` is an optional inline slot between the selector and the actions; normal usage leaves it empty (the range reads from `x of total`). `PaginationPages` is a standalone low-level part, not rendered by `Pagination`.
 
 ## Pager
 

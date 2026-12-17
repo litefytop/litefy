@@ -23,10 +23,7 @@ const inputDisabledClasses = fieldInputDisabledClasses + " appearance-none";
 const toggleLayoutClasses =
   "inline-flex min-h-[var(--height-field)] min-w-[var(--height-field)] -my-px shrink-0 items-center justify-center rounded-sm px-3";
 
-const toggleClasses = /* @__PURE__ */ cn(
-  toggleLayoutClasses,
-  "cursor-pointer hover:bg-accent hover:text-accent-fg",
-);
+const toggleClasses = /* @__PURE__ */ cn(toggleLayoutClasses, "cursor-pointer");
 const toggleDisabledClasses = /* @__PURE__ */ cn(toggleLayoutClasses, "pointer-events-none");
 
 const toggleIconClasses = "flex-none size-4";
