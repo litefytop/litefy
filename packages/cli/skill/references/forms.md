@@ -26,6 +26,7 @@ Field shell: controls that take `label` / `description` render their own field s
 ## Textarea
 
 - Multi-line text input; the label links through `htmlFor`.
+- Block-level control: it fills its container (`w-full min-w-0`) with no 20rem field cap; narrow it through `className` when the measure needs limiting.
 - The empty-state copy is the label resting on the value line — there is no separate placeholder. Combine with `description` and an error row for the full field.
 
 ## Password

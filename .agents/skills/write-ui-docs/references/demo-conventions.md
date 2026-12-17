@@ -97,6 +97,7 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - progress：basic 根带 `w-full` 通栏（示例墙缩放内层列向 `items-center` 只居中不撑宽，无定宽根缩成 fit-content）；按钮按阶段出：idle 只 `Start`；running 出 `Pause` / `Abort` / `Reset`；paused 首钮换 `Resume`、`Abort` / `Reset` 留守；complete / aborted 只余 `Reset`。
 - radar：`basic` 双系列（Litefy / Baseline）不传 `color`——首档吃 `anchored` 的 `--chart` 锚定色，次档吃首档邻域（40° 外最近分类色），与图例、悬停高亮同源。
 - radio：`basic` 用 `RadioGroup`、`disabled` 整组禁用、`compact` 组形态紧凑档（14px 圆环、28px 行、无外环光环）。
+- segment：场景为选常用字号（12 / 14 / 16 / 18），组上方带 `Font size` 标签（`text-sm control-label`）——`basic` 受控默认 14、`variants` 只演示 borderless 默认 16、`disabled` 整组禁用。
 - select / multi-select：`basic`（未选中态）、`field`（单实例带 label，已选值让标签上浮）、`disabled`；field 只演示标签与触发同体，不配回显段；按钮触发形态归 `dropdown-select/`，`select/` 不再配 `dropdown`。
 - slider：`variant.tsx` 单实例 cell、`orientation.tsx` 单实例纵向，以属性命名；文档 zh 变体节挂 `slider-variant`、垂直方向节挂 `slider-orientation`，只进文档页。
 - sparkline：`basic` 三张 stat 卡（area / line / bar）走默认 `tone="chart"`；`trend` 同结构、`tone="trend"` 演示涨跌语义色——折线用语义前景档、面积与柱用语义背景档、变动文字用语义前景档；`tone="current"` 归 API 表。

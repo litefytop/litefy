@@ -495,7 +495,7 @@ export function DataTable<T extends object>({
         return {
             content: (<>
               <span data-head-label="" className={classNames?.headLabel}>{header}</span>
-              {(sortable || filterable) && (<div data-head-action="" className={classNames?.headActions}>
+              {(sortable || filterable) && (<div data-head-action="" data-head-break={sortable && filterable ? "" : undefined} className={classNames?.headActions}>
                   {sortable && (enumerable ? (<SortMenu
                     field={field}
                     header={headerText}

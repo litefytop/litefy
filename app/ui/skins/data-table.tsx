@@ -25,9 +25,9 @@ const headCellClasses = /* @__PURE__ */ cn(
   "data-sortable:hover:bg-accent data-sortable:hover:text-accent-fg",
 );
 
-const headContentClasses = "flex min-w-0 flex-col items-start gap-y-0.5";
+const headContentClasses = "flex min-w-0 flex-wrap items-center gap-x-1 gap-y-0.5";
 
-const headActionsClasses = "flex items-center gap-x-0.5";
+const headActionsClasses = "flex shrink-0 items-center gap-x-0.5 data-[head-break]:basis-full";
 
 const sortGroupClasses = "flex items-center justify-end gap-x-1 border-b-hair border-border pb-2";
 

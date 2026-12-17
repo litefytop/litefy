@@ -40,7 +40,7 @@ description: A multiline text input with label, description and validation suppo
 | `invalid` | `boolean` | Whether the textarea is in an invalid state |
 | `error` | `React.ReactNode` | Error copy, injected by `FormField`'s `{ invalid, error }`; when set the control turns invalid and the row shows |
 | `fieldClassNames` | `FieldClassNames` | Custom class names for the label, description and error nodes |
-| `className` | `string` | Custom class for the textarea itself; defaults to `w-full min-w-0 max-w-[20rem]` (20rem maximum) |
+| `className` | `string` | Custom class; the textarea is a block-level control that fills its container (`w-full min-w-0`) with no width cap, narrow it here when needed |
 | `style` | `React.CSSProperties` | Inline style for the textarea |
 | `...props` | `React.ComponentProps<"textarea">` | Supports all native textarea props (except `className`) |
 

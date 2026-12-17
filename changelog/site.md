@@ -4,6 +4,14 @@
 
 ## 2026-12-17
 
+- Segment 示例补标签（用户定 2026-12-17）：`basic` / `variants` / `disabled` 三个 demo 在分段控件上方加 `Font size` 标签，维持 44px 命中区高度与窄条目宽度，`ui-docs` 的 segment 口径同步。
+- Segment 示例换场景（用户定 2026-12-17）：原先 List / Grid / Table 视图切换改为选择常用字号（12 / 14 / 16 / 18，`aria-label="Font size"`），`basic` / `variants` / `disabled` 三件同步换选项并补组级无障碍名；`ui-docs` 的 `demo-conventions.md` 补 segment 当前口径条目。
+- flat-minimal 次要背景再提亮到 sky-50 `oklch(97.7% 0.013 236.62)`（用户定 2026-12-17）：模板卡色卡 identity 与设计语言 YAML 同步，hover 档保持 `oklch(89% 0.035 236)` 不变。
+
+- flat-minimal 配色回归蓝色口径（用户定 2026-12-17）：展示页与模板卡文案恢复蓝白表面 / 深天蓝品牌表述，色卡 identity 同步为提亮后的次要背景 `oklch(96.8% 0.014 236)` 与收敛后的悬停档 `oklch(89% 0.035 236)`（配色改版详情归 `changelog/ui.md`）。
+
+- flat-minimal 展示页与模板卡文案改医疗青配色口径：白画布、浅青表面、深医疗青品牌，暗档亮青配深字；`style-templates.ts` 的方案说明与色卡 identity 同步新令牌（配色改版归 `changelog/ui.md`）。
+
 - 设计语言补全（用户定 2026-12-17）：四份方案 `app/ui/schemes/*/design.md` 改为英文自包含正文，统一骨架 `How to use this file` / `Overview` / `Colors` / `Typography` / `Layout` / `Elevation & Depth` / `Motion` / `Shapes` / `Decoration` / `Components` / `Do / Don't`；原转引内部蓝图的宽度六车道、命中区与无障碍下限、通用外观律、排版 / 动效 / 装饰律、轨道车道与三层色配对全部内联，删净 `.agents/` 等消费方不存在的路径，组件类串指向已装皮肤文件；`neon-gradient` 正文按同一骨架重排，其余三案正文由中文改英文。技能 `SKILL.md` / `usage.md` 与 `litefy prompt` 列出 `design.md` 节索引，自定义预设 `design.md` 附 minimal 语法正文；新增蓝图 `app/ui/schemes/design.md` 固定该契约，`new-scheme` 技能同步改写。同日将内部 `.agents/skills/` 与 `.agents/docs/blueprints/` 全部压缩一轮（示例与结论为主，删重复叙述与历史决策流水）。
 - 文档站消费口径收为「只从皮肤层用成品」（用户定 2026-12-17）：介绍、安装、智能体接入三页中英同步改写——业务代码只从 `@/ui/litefy/skins` 导入组件，骨架只服务于皮肤、不直接从 `components` 或裸 barrel 导入，hooks 与 utils 走 `@/ui/litefy/utils`；安装页配置文件改记五层（含 `templates`）；介绍页主题编辑器失效指引改为「复制预设码 / 导出 Prompt + `litefy style --preset`」；`form` 中英去掉「无头版本」旧句；`packages/cli/readme.md` 与 `.agents/docs/cli-distribution.md` 的 CLI 选项、方案默认值与技能脚本清单同步更新。
 - 用法说明补页面宽度口径（用户定 2026-12-17）：只有文档与文字阅读页限宽（正文走 `max-w-[40em]` 阅读列），看板 / 图表 / 表格页满宽且页面容器不挂 `max-w-*`，表格尽量免横向滚动（`span` 权重分宽、固定 `width` 有界、长文本走 `collapse` / `Ellipsis`）；`usage.md` 新增 `Page Width` 节，`SKILL.md` 核心默认与 `references/data.md` / `charts.md` / `templates.md` 同步；三个看板模板 demo 去掉内层 `max-w-5xl` / `max-w-6xl` 容器改满宽。

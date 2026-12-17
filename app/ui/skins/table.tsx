@@ -27,7 +27,7 @@ const headContentClasses =
   "flex min-w-0 items-center gap-x-1 " +
   "data-[align=right]:flex-row-reverse data-[align=right]:justify-start data-[align=center]:justify-center";
 
-const headLabelClasses = "min-w-0 truncate";
+const headLabelClasses = "whitespace-nowrap";
 
 const rowClasses =
   "group/table border-b-hair border-border last:border-b-0 text-foreground hover:bg-accent hover:text-accent-fg " +

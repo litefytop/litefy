@@ -86,9 +86,9 @@ export const STYLE_TEMPLATES: StyleTemplate[] = [
     editable: false,
     identity: {
       primary: "oklch(39.1% 0.09 240.876)",
-      accent: "oklch(90.1% 0.058 230.902)",
+      accent: "oklch(89% 0.035 236)",
       background: "oklch(99.4% 0.003 236)",
-      muted: "oklch(95.1% 0.026 236.824)",
+      muted: "oklch(97.7% 0.013 236.62)",
     },
   },
 ];

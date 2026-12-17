@@ -5,11 +5,11 @@ description: Design language of the Litefy UI flat-minimal style template — a 
 colors:
   background: 'oklch(99.4% 0.003 236)'
   foreground: 'oklch(17.5% 0.032 243)'
-  muted: 'oklch(95.1% 0.026 236.824)'
+  muted: 'oklch(97.7% 0.013 236.62)'
   muted-fg: 'oklch(29.4% 0.066 243.157)'
   disabled: 'oklch(92.2% 0 none)'
   disabled-fg: 'oklch(43.9% 0.066 243.157)'
-  accent: 'oklch(90.1% 0.058 230.902)'
+  accent: 'oklch(89% 0.035 236)'
   accent-fg: 'oklch(29.4% 0.066 243.157)'
   border: 'color-mix(in oklab, var(--foreground) 14%, transparent)'
   primary: 'oklch(39.1% 0.09 240.876)'
@@ -202,7 +202,7 @@ motion:
 5. Size and layout: prefer max-width fluidity; content columns centre with `margin-inline: auto` (reading measure `max-w-[40em]`, page frame 80rem). Width and height come from the `--spacing` scale and scale with the scheme; `--container-*` is for `@container` breakpoints only, never a width utility; no cross-scheme fixed boxes, no rem literals except the `em` reading measure; one width utility per element.
 6. Width lanes — pick the lane first, then the value; one lane and one `max-w-*` per element; multiple caps compose with `min()`; spaces inside arbitrary values are written `_`:
    - **Reading lane** — continuous prose: `max-w-[40em]`, scales with font size, not with the spacing grid.
-   - **Field lane** — Input / Password / Textarea / NumberField / Select / MultiSelect / Combobox / Cascader / ComboboxField / DatePicker / DateRangePicker / FilterCombobox / Upload: `w-full min-w-0 max-w-[20rem]` (fixed 320px, does not scale with `--spacing`, no fixed min-width). Field row chrome shares the cap so row, control and button align.
+   - **Field lane** — Input / Password / NumberField / Select / MultiSelect / Combobox / Cascader / ComboboxField / DatePicker / DateRangePicker / FilterCombobox / Upload: `w-full min-w-0 max-w-[20rem]` (fixed 320px, does not scale with `--spacing`, no fixed min-width). Field row chrome shares the cap so row, control and button align. Textarea is a block-level control outside this lane: `w-full min-w-0`, full container width with no cap (narrow it through `className` when needed).
    - **Content container lane** — standalone content blocks: `w-full min-w-0` plus fixed rem caps `sm` 20rem, `md` 24rem, `lg` 28rem, `xl` 32rem (Transfer adds `2xl` 40rem). Defaults: Card 24rem, ListBox 28rem, Chat 32rem, Transfer 40rem; overridable by size prop / `className` / `classNames.root` / `style`. Form is not in this lane: `<form>` is a structural `w-full` lane whose field grid tracks read 20rem with the column count set by `columns`, centred, buttons in the footer.
    - **Structure lane** — Banner / Callout / Accordion / Collapse / Details, plus charts, gauges, tables, trees, tabs, steps, timelines: `w-full min-w-0`; internal scroll or wrapping handles narrow containers, no fixed min-width on the root.
    - **Overlay lane** — popover-class panels size to content, `max-w-[min(20rem,calc(100vw_-_1rem))]`, no fixed min-width; a panel anchored to a field may match the field width exactly. Dialog defaults to `max-w-[28rem]` and yields to stage width; Drawer takes `w-full` / `h-full` on its main axis with 20 / 24 / 32rem caps and `min-w-0` / `min-h-0`.

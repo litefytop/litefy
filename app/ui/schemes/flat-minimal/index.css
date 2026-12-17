@@ -20,11 +20,11 @@
   --swipe-action-w: 4rem;
   --background: oklch(99.4% 0.003 236);
   --foreground: oklch(17.5% 0.032 243);
-  --muted: oklch(95.1% 0.026 236.824);
+  --muted: oklch(97.7% 0.013 236.62);
   --muted-fg: oklch(29.4% 0.066 243.157);
-  --disabled: oklch(92.2% 0 none); 
+  --disabled: oklch(92.2% 0 none);
   --disabled-fg: oklch(43.9% 0.066 243.157);
-  --accent: oklch(90.1% 0.058 230.902); 
+  --accent: oklch(89% 0.035 236);
   --accent-fg: oklch(29.4% 0.066 243.157);
   --typo-secondary-color: oklch(45% 0.045 243);
   --typo-secondary-color-dark: oklch(76% 0.035 236);
@@ -108,13 +108,13 @@
 
 .dark {
   color-scheme: dark;
-  --background: oklch(28% 0.04 243); 
+  --background: oklch(28% 0.04 243);
   --foreground: oklch(96% 0.012 236);
   --muted: oklch(16.5% 0.03 243);
   --muted-fg: oklch(90.1% 0.058 230.902);
-  --disabled: oklch(26.9% 0 none); 
+  --disabled: oklch(26.9% 0 none);
   --disabled-fg: oklch(70.8% 0.058 230.902);
-  --accent: oklch(37.9% 0.078 237.323); 
+  --accent: oklch(37.9% 0.078 237.323);
   --accent-fg: oklch(90.1% 0.058 230.902);
   --border: color-mix(in oklab, var(--foreground) 14%, transparent);
 

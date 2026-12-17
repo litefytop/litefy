@@ -29,7 +29,7 @@ export function Textarea({ className, disabled, label, fieldClassNames, ...props
       classNames={{
         field: /* @__PURE__ */ cn(
           fieldClassesByState(disabled),
-          "items-start min-h-20 resize-y",
+          "items-start min-h-20 resize-y max-w-none",
           className,
         ),
         root: valueClasses,
@@ -37,6 +37,7 @@ export function Textarea({ className, disabled, label, fieldClassNames, ...props
       fieldClassNames={mergeSlots(
         {
           ...fieldChromeClasses,
+          root: /* @__PURE__ */ cn(fieldChromeClasses.root, "max-w-none"),
           label: fieldLabelClasses(disabled),
         },
         fieldClassNames,

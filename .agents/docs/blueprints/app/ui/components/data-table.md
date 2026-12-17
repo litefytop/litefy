@@ -1,6 +1,6 @@
 # DataTable 骨架（app/ui/components/data-table.tsx）
 
-做什么：数据表格成品，复用 `table.tsx` 的引擎 `TableGrid` 与共享类型；本文件只叠加数据操作——两行表头（标题行 + 排序 / 筛选钮行）、排序（枚举列自定义顺序）、列顺序、列显隐工具栏与 `toolbarExtra` 槽。
+做什么：数据表格成品，复用 `table.tsx` 的引擎 `TableGrid` 与共享类型；本文件只叠加数据操作——表头（标题与操作钮同行，排序与筛选并存时操作钮落第二行）、排序（枚举列自定义顺序）、列顺序、列显隐工具栏与 `toolbarExtra` 槽。
 
 ## 组合
 
@@ -22,7 +22,7 @@
 - `filter` 缺省即无面板：`filterable: true` 只登记意图，不渲染漏斗、不发 `data-filterable`；`filters` / `onFiltersChange` 仍可用；传组件才出钮，组件收到 `{ column, data, header, rules, onChange, texts }`。
 - 三态双模：`sort` / `filters` / `visibleColumns` / `columnOrder` 为 `undefined` 走内部态（初值 `default*`），传值即受控；`on*Change` 两种模式都回调，内部态先回写再回调。
 - 列字段消费：`sortable` 出排序钮、`filterable` 出筛选钮（须配 `filter`）；`filterType` 缺省——`options` 非空为 `"enum"`，其余 `"text"`（`"date"` / `"number"` 必须显式声明）；`options` 是值清单字典（本地区间全集 / 远程枚举字典）；`filterFetcher` 是文字列远程候选（`{ keyword, page, size }` → `{ list, total }`）；`compare` 作自定义比较器。
-- 表头两行制：`head.content` = 标题 `<span data-head-label>`（单行截断）+ 操作行 `<div data-head-action>`（`classNames.headActions`）内「排序钮 + 筛选钮」；两钮都没有不出操作行。
+- 表头排布：`head.content` = 标题 `<span data-head-label>`（单行不折行、不截断）+ 操作组 `<div data-head-action>`（`classNames.headActions`）内「排序钮 + 筛选钮」；两钮都没有不出操作组。单钮时操作组与标题同行；排序与筛选同时存在时操作组带 `data-head-break`（另起一行），骨架只发标记，换行外观归皮肤。
 - 排序钮：非枚举列是循环钮——点标题或钮按 `升 → 降 → 无`；枚举列开排序面板——顶部正序 / 倒序两枚快捷钮（`sortButton` 槽，44px 命中区；重排拖拽序列为正 / 倒字典序，落自定义序列，方向固定 asc），下方枚举值逐行可拖（`sequenceList` / `sequenceRow` / `dragHandle`）。
 - 排序执行：有 `sequence` 按下标 rank（序列外值排尾、字典序）；否则取列 `compare`，缺省 `Intl.Collator(numeric)` 比较 `String(row[key])`；`desc` 反向；`remoteSort` 跳过本地排序，状态只经 `onSortChange` 交给宿主。
 - 筛选执行：`applyFilters(rows, filters)`（`utils/filter-query.ts`，规则间 AND）；`remoteFilters` 跳过。
@@ -33,7 +33,7 @@
 - 工具栏：`toolbar` 或 `toolbarExtra` 任一存在即渲染 `classNames.toolbar` 行——列显隐钮在左（`toolbar: false` 不渲染），`toolbarExtra` 在右；列显隐仍可受控使用；不内置自组装筛选条。
 - 表头 `th` 附加属性（`renderHeadCell` 发）：排序中出 `aria-sort` 与 `data-sorted`；可点击排序出 `data-sortable`；有面板且 `filterable` 出 `data-filterable`，有规则出 `data-filtered`。
 - 默认文案（`DEFAULT_TEXTS`）：`filterColumnLabel` "Filter"、`sortAscendingText` "Sort ascending"、`sortDescendingText` "Sort descending"、`searchValuesText` "Search values"、`selectAllValuesText` "(Select All)"、`selectedValuesText` "Selected"、`clearSelectedText` "Clear"、`removeValueText` "Remove"、`clearColumnText` "Clear filter"、`columnsLabel` "View"、`sequenceHandleText` "Drag to reorder"、`customOrderText` "Custom order"、`greaterThanText` ">"、`greaterThanOrEqualText` "≥"、`lessThanText` "<"、`lessThanOrEqualText` "≤"、`addConditionText` "Add condition"、`removeConditionText` "Remove condition"；`sortTabText` / `filterTabText` 保留键位；面板读同一份 `texts`。
-- 排序钮 / 拖柄 / 面板控件走原生可聚焦元素；表头点击排序只绑 `<th>` onClick，事件目标在操作行内不触发。
+- 排序钮 / 拖柄 / 面板控件走原生可聚焦元素；表头点击排序只绑 `<th>` onClick，事件目标在操作组内不触发。
 
 ### 导出
 

@@ -26,7 +26,7 @@
 15. 分组标签（菜单 / 列表组眉）统一：`font-mono font-strong`（比交互正文重）+ `tracking-label` + `case-label` + `text-muted-fg`，`py-snug`、`text-sm leading-5` 与行同高同节奏；靠字族与字重区分，不靠字号差。
 16. 宽度先选车道再取值，同一元素只写一条车道、一枚 `max-w-*`；多个上限合成 `min()`。任意值内禁空格，calc 空位写 `_`：
     1. 行宽车道——连续阅读正文：`max-w-[40em]`，随字号不随栅格。
-    2. 字段车道——Input / Password / Textarea / NumberField / Select / MultiSelect / Combobox / Cascader / ComboboxField / DatePicker / DateRangePicker / FilterCombobox / Upload：`w-full min-w-0 max-w-[20rem]`（320 设备常量，不随 `--spacing` 缩放，无固定最小宽，父容器更窄自动收缩）。字段行（Field chrome root）同上限，行、控件、按钮三者同宽对齐。
+    2. 字段车道——Input / Password / NumberField / Select / MultiSelect / Combobox / Cascader / ComboboxField / DatePicker / DateRangePicker / FilterCombobox / Upload：`w-full min-w-0 max-w-[20rem]`（320 设备常量，不随 `--spacing` 缩放，无固定最小宽，父容器更窄自动收缩）。字段行（Field chrome root）同上限，行、控件、按钮三者同宽对齐。Textarea 是块级控件，不在字段车道：`w-full min-w-0` 不限宽，字段根与 Field chrome root 都去 20rem 上限，需收窄由消费方覆盖。
     3. 内容容器车道——独立内容块用 `w-full min-w-0` + 固定 rem 上限：`sm` 20rem、`md` 24rem、`lg` 28rem、`xl` 32rem，Transfer 另加 `2xl` 40rem。默认 Card 24rem、ListBox 28rem、Chat 32rem、Transfer 40rem；可经尺寸 prop / `className` / `classNames.root` / `style` 覆盖。Form 不在此车道：`<form>` 为 `w-full` 结构车道，字段网格列轨读 20rem，列数由 `columns` 定、列组居中、按钮归 footer。
     4. 结构车道——Banner / Callout / Accordion / Collapse / Details，以及图表、量具、表格、树、页签、步骤、时间线：`w-full min-w-0`；内部滚动或换行负责窄容器，根不加固定最小宽。
     5. 浮层车道——popover 类按内容取宽，`max-w-[min(20rem,calc(100vw_-_1rem))]`，无固定最小宽；锚定字段的浮层可精确同宽。Dialog 默认 `max-w-[28rem]` 并受 stage 宽度让位；Drawer 主轴 `w-full` / `h-full` + 20 / 24 / 32rem 上限 + `min-w-0` / `min-h-0`。

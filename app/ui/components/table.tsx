@@ -236,13 +236,24 @@ export function TableGrid<T extends object>({ rows, columns, caption, empty, loa
                 const content = th.querySelector<HTMLElement>(":scope > [data-head-content]");
                 const label = content?.querySelector<HTMLElement>(":scope > [data-head-label]") ?? null;
                 const gap = content ? Number.parseFloat(getComputedStyle(content).columnGap) || 0 : 0;
-                const children = content ? Array.from(content.children) : [];
-                let inline = label ? label.scrollWidth : Math.max(0, th.clientWidth - padInline);
+                const children = content ? (Array.from(content.children) as HTMLElement[]) : [];
+                const lines: HTMLElement[][] = [];
+                let current: HTMLElement[] | undefined;
                 for (const child of children) {
-                    if (child !== label)
-                        inline += (child as HTMLElement).offsetWidth;
+                    if (!current || child.dataset.headBreak !== undefined) {
+                        current = [];
+                        lines.push(current);
+                    }
+                    current.push(child);
                 }
-                inline += gap * Math.max(0, children.length - 1);
+                let inline = label ? 0 : Math.max(0, th.clientWidth - padInline);
+                for (const line of lines) {
+                    let width = 0;
+                    for (const child of line)
+                        width += child.scrollWidth;
+                    width += gap * Math.max(0, line.length - 1);
+                    inline = label ? Math.max(inline, width) : inline + width;
+                }
                 next[key] = Math.ceil(inline + padInline);
             }
             setFloors((prev) => {
