@@ -15,14 +15,14 @@
 
 - `mode`：`"single"`（默认）/ `"range"`；值统一用 `Date` 对象——单日 `Date | null`，区间 `DateRange`（`{ start: Date | null; end: Date | null }`，本组件导出的接口，不依赖 filter-query 的 ISO 字符串 `DateRangeValue`，消费方自行 `toISODate` / `parseISODate` 转换）
 - `value` / `defaultValue` / `onValueChange`：受控非受控皆可；`onValueChange` 单日提交回调 `Date`、清空回调 `null`，区间完成回调 `DateRange`、清空回调 `{ start: null, end: null }`
-- 触发器：headless `Field` 内单个 `<button type="button">`（`aria-haspopup="dialog"` + `aria-expanded` + `aria-controls`），显示文本（`text` 槽 truncate，占满左侧）在前、日历图标（`icon` 槽）收在按钮右端——图标不占前缀位，浮动标签才能落值线（用户定 2026-12-12）；点击开合面板；`trailing` prop 与内置清除钮一起渲染进 Field `suffix`（`suffix` 槽包一层，含 `trailing` / `trailingClose`），默认不渲染
+- 触发器：headless `Field` 内单个 `<button type="button">`（`aria-haspopup="dialog"` + `aria-expanded` + `aria-controls`），显示文本（`text` 槽 truncate，占满左侧）在前、日历图标（`icon` 槽）收在按钮右端——图标不占前缀位，浮动标签才能落值线（用户定 2026-12-12）；点击开合面板；`trailing` prop 与内置清除钮一起渲染进 Field `suffix`（`suffix` 槽包一层，含 `trailing` / `trailingClose`），默认不渲染；区间有值（`clearable`）时清除钮替代日历图标位——`icon` 槽不渲染，`trailingClose` 在 `suffix` 槽占同一右端方盒，空值时恢复日历图标（用户定 2026-12-17）
 - 字段与空态：`label` 走 Field 浮动标签，`filled = Boolean(displayText)`、`focused = open`；**不提供 placeholder**（用户定 2026-12-12：field 与 placeholder 冲突），空值只有标签；无 `label` 时触发按钮以 `aria-label` 兜底（"Select a date" / "Select a date range"），可见文本为空
 - 显示文本：单日 `toISODate(value)`；区间两端齐备 `start separator end`、单端单侧；空值为空串（不是占位文案）；`separator` 缺省 `–`
 - 暂存态：`selected`（单日）/ `selectedRange`（区间）+ `hoveredDate`（区间悬停预览）+ `picking`（区间等待端）+ `view` / `visibleMonth`；受控值经 signature（ISO 串 / `start|end` 串）变化同步暂存态并回起点月
 - 单日提交 `commitSingle`：写 `selected` / `visibleMonth`、回 days 视图、关闭、`onValueChange(date)`
 - 区间状态机 `handleSelect`：`picking === "start"` 或已有终点 → 写起点、`picking = "end"`；日期早于起点 → 重置为新起点；否则 `commitRange`（起点 = 已选起点 ?? 本次）、回 `picking = "start"` 并关闭。已有起点无终点时再打开自动从终点续选（`openPicker`）
 - 区间悬停预览：`selectedRange` 无终点且有起点时以 `hoveredDate` 合成 `previewRange` 传 `Calendar.range`；移出网格清空
-- 区间内置清除钮：面板打开时渲染（`trailingClose` 槽，`clearText` 为 `aria-label`），点击 `clearValue` 清值且面板保持打开；起点晚于终点在面板底部 `invalid` 槽行内提示（`role="alert"`，`invalidText`）——只提示不阻断
+- 区间内置清除钮：区间模式有值（起点或终点任一存在）时渲染（`trailingClose` 槽，`clearText` 为 `aria-label`），替代右端日历图标而不是并排多一个按钮（用户定 2026-12-17）；点击 `clearValue` 清值，面板开合状态不变；起点晚于终点在面板底部 `invalid` 槽行内提示（`role="alert"`，`invalidText`）——只提示不阻断
 - 快捷区间（`presets`，用户定 2026-12-07；形态三次定稿——**日历旁挂 list + 紧凑档**，弃用菜单优先两段态）：
   - `DatePickerPreset = { label: string; value: Date | DateRange }`（本组件导出）；`mode` 与值形态不匹配的项点击时忽略（single 只认 `Date`，range 只认 `DateRange`）
   - 传入非空 `presets` 时面板渲染为**单层双列**：左 list 竖排快捷项行 + 右日历，同显一屏（AntD 式，用户定：菜单优先两段态选错要两跳，弃）；点快捷项提交：single 走 `commitSingle`，range 走 `commitRange` + `picking` 回 `"start"` + 关面板（`commitRange` 不关面板，快捷项自行关闭）；自定义选择就是直接点日历，无「自定义」行、无阶段状态机（用户定 2026-12-12：快捷项少时两级只多一次点击，还把点两下选区间的主路径藏进第二层）

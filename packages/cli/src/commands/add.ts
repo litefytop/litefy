@@ -71,7 +71,7 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
     return;
   }
   if (selectNames[0] === "style") {
-    logger.error('"style" is not a command. The style scheme is picked during "litefy init".');
+    logger.error('"style" is not an add target. Run "litefy style <scheme>" to switch the style scheme in place.');
     return;
   }
   if (selectNames.length) logger.step(`Preparing to add: ${selectNames.join(", ")}`);
@@ -221,12 +221,12 @@ async function add(selectNames: string[], options: AddOptions): Promise<void> {
       await styleInstall(config.scheme, options);
     } catch (error) {
       logger.warn(
-        `Style sync failed: ${error instanceof Error ? error.message : String(error)} — run "litefy init" again after removing litefy.json to repick.`,
+        `Style sync failed: ${error instanceof Error ? error.message : String(error)} — run "litefy style ${config.scheme}" after checking your network.`,
       );
     }
   } else {
     logger.info(
-      "Skeletons are headless. The style scheme is picked during litefy init only — remove litefy.json and re-run init to choose one.",
+      'Skeletons are headless. Run "litefy style <scheme>" to add a style scheme later.',
     );
   }
   logger.success("Process finished.");

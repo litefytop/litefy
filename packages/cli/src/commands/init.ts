@@ -73,7 +73,9 @@ async function init(options: InitOptions): Promise<void> {
 
   if (await fs.pathExists(configPath)) {
     logger.warn(`litefy.json already exists at ${configPath}`);
-    logger.info("Remove the existing file and try again.");
+    logger.info('To upgrade an existing project in place, run "litefy update"; to restore missing files, run "litefy repair".');
+    logger.info('To switch the style scheme in place, run "litefy style <scheme>" — components, skins and dependencies stay untouched.');
+    logger.info("Delete the existing file only if you want to re-initialize and repick the icon library.");
     return;
   }
 
@@ -149,7 +151,7 @@ async function init(options: InitOptions): Promise<void> {
       questions.push({
         type: "list",
         name: "scheme",
-        message: "Style scheme (project-wide, picked once here — add cannot change it):",
+        message: "Style scheme (project-wide; switch later with litefy style <scheme>):",
         choices: [
           { name: "minimal", value: "minimal" },
           { name: "neo-brutalist", value: "neo-brutalist" },
@@ -296,12 +298,12 @@ async function init(options: InitOptions): Promise<void> {
       await styleInstall(scheme, options);
     } catch (error) {
       logger.warn(
-        `Style install failed: ${error instanceof Error ? error.message : String(error)} — run "litefy init" again after removing litefy.json to repick.`,
+        `Style install failed: ${error instanceof Error ? error.message : String(error)} — run "litefy style ${scheme}" after checking your network.`,
       );
     }
   } else {
     logger.info(
-      "Headless for now. A scheme is picked during litefy init only — remove litefy.json and re-run init to choose one.",
+      'Headless for now. Run "litefy style <scheme>" anytime to add a style scheme.',
     );
   }
 

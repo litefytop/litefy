@@ -1,11 +1,11 @@
 ---
 version: alpha
 name: Litefy UI — Flat Minimal
-description: Design language of the Litefy UI flat-minimal style template — a calm, square-cornered system for enterprise consoles and information-dense applications. Cool white canvas, pale-sky surfaces, deep-sky brand, 1px hairline boundaries, zero radius, zero shadow. The YAML block is the sole numeric authority for tokens; the prose states rules and destinations.
+description: Design language of the Litefy UI flat-minimal style template — a calm, square-cornered system for enterprise consoles and information-dense applications. White canvas, blue-white surfaces, deep-sky brand, 1px hairline boundaries, zero radius, zero shadow. The YAML block is the sole numeric authority for tokens; the prose states rules and destinations.
 colors:
-  background: 'oklch(97.7% 0.009 236)'
+  background: 'oklch(99.4% 0.003 236)'
   foreground: 'oklch(17.5% 0.032 243)'
-  muted: 'oklch(95.1% 0.018 236)'
+  muted: 'oklch(95.1% 0.026 236.824)'
   muted-fg: 'oklch(29.4% 0.066 243.157)'
   disabled: 'oklch(92.2% 0 none)'
   disabled-fg: 'oklch(43.9% 0.066 243.157)'
@@ -146,7 +146,7 @@ motion:
 
 ## 总览
 
-1. 整体观感：冷白画布、浅天蓝表面、深天蓝品牌色、1px 发丝边界、全直角、零阴影、充裕留白。识别点七条：**冷调蓝系、发丝边界、全直角、零阴影、边界建层级、颜色带语义、克制**。
+1. 整体观感：白画布、蓝白表面、深天蓝品牌色、1px 发丝边界、全直角、零阴影、充裕留白。识别点七条：**冷调蓝系、发丝边界、全直角、零阴影、边界建层级、颜色带语义、克制**。
 2. 设计意图：为企业后台与信息密集应用设计——信息密度高、状态必须一眼分明、操作不容歧义。层级由边界线、两层底色与留白建立，禁止靠阴影、透明度或调淡文字表达；颜色永远携带含义，说不出某块颜色标的是哪种状态或动作，它就不该出现。
 3. 品牌档不设运行期梯：`data-brand` 已删除，`--primary` / `--primary-hover` 只由 `:root` / `.dark` 作答，`-foreground` 全局单源；悬停车道 `--accent` 保持方案身份、不随档派生。
 4. 权威分工：文件头 YAML 块是 token **数值的唯一权威**；本方案 `index.css` 的 `@theme` 是其实现，两边逐档对齐，不一致以 YAML 为准并报告冲突。组件槽位与角色档位归 `.agents/blueprints/ui/skins/<name>.md`；通用外观律归 delivery 技能；无障碍下限归 ui-rules 技能——本文件只答方案数值与方案语言边界。
@@ -157,7 +157,7 @@ motion:
 1. 常驻底色只有两枚：`muted` 是基底与局部容器，`background` 是阅读画布。页面根容器固定 `muted`；topbar / sidebar / footer 不设背景色、继承根层；main / hero 显式 `background`。dialog / popover 面板统一 `background`，靠遮罩或阴影分层。
 2. `accent` / `accent-fg` 只作 hover 交互态，不做静态区块背景；骨架屏、聊天气泡、代码片等静态块读 `muted`。`primary` / `primary-fg` / `primary-hover` 三件按用户定 2026-12-05 三令牌方案作答：`primary` 强色变体走 solid 方案（控件激活面 `bg-primary` + `text-primary-fg`：主按钮 / Segment / Toggle / Tabs primary 变体 / checked 态 / 日历选中日），并承担品牌文字（toc / tree / listbox 激活行、tabs line 变体、当前页 / 内链 / 勾选标）与行首 marker / 进度开关滑块填充 / 时间线圆点等图标级强指示——阅读面激活（toc / tree / listbox）是 marker + `text-primary-independent`、不铺包裹底（`primary-light` 浅色变体与 fill 方案包裹机制已删除，用户定 2026-12-05）；`primary-hover` 同源深化档；`primary-fg` 强色块配对前景。焦点描边、ring 与 shadow-checked 等笔画角色读 `primary` 强色档，亮暗档画布可读；`primary` 稀缺使用，不做大面积常驻区块背景。
 3. 轨道与进度槽镂空透出底层 `muted`，靠 `border` 对比线识别；不要求 `background` 与 `muted` 达 3:1。控件静置面与画布同色，靠 `border` 与 focus ring 分离。
-4. 运行期色梯已删除（2026-12-14，三组块不再存在于本方案 `index.css`）：`muted` / `background` / `primary` 全部只由 `:root` / `.dark` 基答作答（冷白画布 + 天蓝 muted）。本案悬停车道不随换色变；禁用档固定中性灰，不随身份色移动；状态四族与 `-fg` 配对不变。`destructive` 词形保留，不引入 `card` / `popover`；`secondary` 不设（用户定 2026-12-04：非主按钮走 outline 变体）。
+4. 运行期色梯已删除（2026-12-14，三组块不再存在于本方案 `index.css`）：`muted` / `background` / `primary` 全部只由 `:root` / `.dark` 基答作答（白画布 + 蓝白 muted）。本案悬停车道不随换色变；禁用档固定中性灰，不随身份色移动；状态四族与 `-fg` 配对不变。`destructive` 词形保留，不引入 `card` / `popover`；`secondary` 不设（用户定 2026-12-04：非主按钮走 outline 变体）。
 5. 色板数值的唯一权威是文件头 YAML；下表数值来自本方案 `index.css` 的 `:root` / `.dark`，两处已对齐。渐变只由 `--fill-*` 附加通道提供，基础令牌保持纯色。
 
 ## Typography

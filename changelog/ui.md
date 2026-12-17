@@ -4,6 +4,9 @@ Components, skins and schemes — the source consumers pull through the registry
 
 ## 0.17.0
 
+- flat-minimal day palette: the canvas turns white (`oklch(99.4% 0.003 236)`) and the secondary surface turns blue-white (sky-100 `oklch(95.1% 0.026 236.824)`); brand, hover and status tokens stay unchanged (user decision 2026-12-17).
+- `DatePicker` range mode: once a range has a value (start or end), the clear button replaces the calendar icon at the right end instead of appearing beside it as an extra button (user decision 2026-12-17); clearing leaves the panel state unchanged and an empty range restores the calendar icon.
+
 - The AI skill ships two color-rule checks under `.agents/skills/litefy/scripts/`: `check-color-pairing.mjs` (same-state role clash, background and text role pairing, state backgrounds requiring their paired foreground, `@utility` definitions hiding color values) and `check-text-background.mjs` (`text-<role>-fg` only beside its same-role `bg-<role>`, bare `text-<role>` rejected). Both resolve the project root and source root from `litefy.json`, accept `--root <dir>`, run on plain Node 18+ with no dependencies, and exit non-zero on findings; the shared helper lives in `scripts/lib/project.mjs` (`ai/skill/scripts/...` registry entries), and the repo gates import the same scripts.
 - `SKILL.md` gains a `Checks` section: after writing or editing TSX or CSS that uses Litefy tokens, run both checks from the project root and fix the findings; where a rule targets a non-text visual, mark that line with an inline `color-pairing-ignore` comment.
 - The skill and `usage.md` point the design language to the scheme's `design.md` installed in the project's styles lane (`litefy.json` `styles.path`, default `src/ui/litefy/styles/design.md`) instead of the site URL; headless projects have no design.md.

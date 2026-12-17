@@ -9,7 +9,7 @@ Litefy copies component skeletons, skins, hooks, utils, and a stylesheet into th
 
 ## Consume what is installed
 
-- `litefy.json` lanes are the inventory: `components.installed`, `utils.installed`, `skins.installed`, `styles.installed`, plus the project-wide `scheme` and `iconLibrary` picks.
+- `litefy.json` lanes are the inventory: `components.installed`, `utils.installed`, `skins.installed`, `styles.installed`, plus the project-wide `iconLibrary` pick (chosen at init) and `scheme` (the active style scheme; switch it in place with `npx litefy style <scheme>`).
 - Reuse installed parts before suggesting new code. Add missing parts with `npx litefy add <name>` — it installs the skeleton together with its skin and resolves dependencies. Never copy files manually from GitHub; installs must run through the CLI so barrels and records stay consistent.
 - "Missing" means missing from the installed inventory AND the registry: before hand-writing any interactive element, check the registry (https://litefy.top/r/registry.json) and run `npx litefy add <name>` when the shape exists. Common misread: Input's `type` whitelist (`text | email | url | tel | search`) is deliberate — password fields are their own component (`password`, with the visibility toggle) and one-time codes are `input-otp`. Never hand-write them.
 - Available entries: https://litefy.top/r/registry.json
@@ -59,11 +59,21 @@ Each accepts `--root <dir>` (default: cwd, walking up to `litefy.json`), scans t
 - Headless project (no `scheme` in litefy.json): there is no design.md; structure docs only — pure-style components (callout / card / badge) are unavailable.
 - Project with a scheme: structure docs plus that project's design.md.
 
+## Switching the style scheme
+
+When the user wants a different look ("switch the style", "换风格", "换个方案"), run `npx litefy style <scheme>` (omit the scheme to list the current and available schemes: minimal, neo-brutalist, neon-gradient, flat-minimal).
+
+- Switching is a one-shot whole-scheme replacement: the CLI force-overwrites the two fixed files `styles/index.css` and `styles/design.md` and updates `litefy.json` (`scheme` and `styles.installed`). All installed components change look together.
+- Components, skins, barrels and npm dependencies stay untouched, and the Tailwind entry import path stays `styles/index.css`.
+- There is no per-component or mixed-scheme selection: never hand-edit `scheme` or swap individual scheme files; re-run the command to switch again (the previous scheme files are replaced).
+- After switching, read the new `styles/design.md` before writing or editing UI.
+
 ## Updating
 
 When the user asks to update Litefy ("update litefy ui", "升级 litefy"):
 
-1. Run `npx litefy update`. It re-pulls every installed file at the latest version, rewrites this skill, and prints the changelog sections between the old and new versions.
-2. Check the printed migration notes against the project code — imports, usages, class names — apply what applies, and report what changed and what needs manual attention.
+1. Run `npx litefy update`. It upgrades an existing project in place — never delete `litefy.json` or re-run `init` to upgrade. Whether or not the installed version is behind, it reconciles the project with the registry: prunes entries removed from the registry and deletes their stale files, moves entries that changed lanes, installs missing icon glyphs and dependency closures, restores missing installed files plus `styles/index.css` / `styles/design.md` and this skill, and rewrites the barrels. When outdated it re-pulls every installed file at the latest version, prints the changelog sections between the old and new versions, and updates `version` in `litefy.json`; a failed download keeps the previous `version` so the command can be re-run. It is safe to re-run when already on the latest version.
+2. Check the printed migration notes against the project code — imports, usages, class names — apply what applies, re-read `styles/design.md` if the update touched it, and report what changed and what needs manual attention.
+3. Use `npx litefy repair` to restore missing files without upgrading, and `npx litefy style <scheme>` to switch the style scheme; neither requires deleting `litefy.json`.
 
-If `litefy.json` is missing, run `npx litefy init` first (interactive: icon library and style scheme are one-time project picks).
+If `litefy.json` is missing, run `npx litefy init` first (interactive: icon library and style scheme; the icon library is a fixed pick, while the style scheme can be switched later with `npx litefy style <scheme>`).

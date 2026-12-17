@@ -20,6 +20,7 @@ description: 按钮触发器 + 单日历面板——点一次选一天，`mode="
 | 等待起点 | 点第一次写入起点，切到等待终点 |
 | 等待终点 | 悬停可用日期即时预览「起点 → 悬停日」的区间带，移出网格即清空预览 |
 | 完成 | 点第二次若日期不早于起点则提交并关闭；更早则把它当作新起点。允许起点等于终点 |
+| 清空 | 区间已有值时右端日历图标位换成清除按钮，点击清空当前值；空值时恢复日历图标 |
 
 <ComponentPreview name="date-picker-range" />
 
@@ -58,7 +59,7 @@ description: 按钮触发器 + 单日历面板——点一次选一天，`mode="
 | `onValueChange`   | `(value: Date \| null \| DateRange) => void`         | 单日提交时回调 `Date`，区间完成时回调 `DateRange`；清空时单日回调 `null`、区间回调 `{ start: null, end: null }` |
 | `label`           | `React.ReactNode`                                    | 浮动标签，空值未聚焦时停在值线上承担空态文案；不提供 placeholder（无标签时触发器只留右端日历图标） |
 | `separator`       | `string`                                             | 区间模式两端齐备时插在显示文本中的分隔文字，默认 `–`                                             |
-| `clearText`       | `string`                                             | 区间模式内置关闭图标按钮的可访问名，默认 `Clear`                                                 |
+| `clearText`       | `string`                                             | 区间模式清除按钮（有值时替代右端日历图标）的可访问名，默认 `Clear`                            |
 | `invalidText`     | `string`                                             | 区间模式起点晚于终点的提示文案，默认 `Start must not exceed end`                                 |
 | `disabled`        | `boolean`                                            | 禁用触发按钮、关闭按钮与面板                                                                    |
 | `invalid`         | `boolean`                                            | 外部校验失败状态——发出 `data-invalid`                                                          |

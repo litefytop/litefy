@@ -1,35 +1,28 @@
 import path from "node:path";
 import fs from "fs-extra";
 import logger from "../utils/logger";
-import { getFileNameFromUrl, loadRegistry } from "../utils/registry";
-import { writeBarrelIndex } from "../utils/barrel";
-import { addSingle, entryFileUrls, styleInstall, type Registry, type RegistryEntry } from "./style";
+import { loadRegistry } from "../utils/registry";
+import {
+  UI_BARREL_INDEX_SOURCE,
+  writeBarrelIndex,
+  writeSkinBarrelIndex,
+} from "../utils/barrel";
+import {
+  addSingle,
+  entryFilesExist,
+  styleInstall,
+  type Registry,
+  type RegistryEntry,
+} from "./style";
 import { installSkill, skillFilePaths } from "../utils/skill";
 import { fetchComponentVersion } from "../utils/changelog";
-
-interface LitefyConfig {
-  version?: string;
-  scheme?: string;
-  skill?: {
-    path: string;
-  };
-  components: {
-    path: string;
-    installed: string[];
-  };
-  utils: {
-    path: string;
-    installed: string[];
-  };
-  styles: {
-    path: string;
-    installed: string[];
-  };
-  templates?: {
-    path: string;
-    installed: string[];
-  };
-}
+import {
+  laneForEntry,
+  normalizeConfig,
+  skinBaseFromUrl,
+  type LitefyConfig,
+} from "../utils/config";
+import { ensureIconLane } from "../utils/icon-lane";
 
 export async function repair() {
   const cwd = process.cwd();
@@ -42,59 +35,57 @@ export async function repair() {
   }
 
   const config = (await fs.readJson(configPath)) as LitefyConfig;
+  normalizeConfig(config);
   const registry: Registry = await loadRegistry();
 
-  const processList: Array<{
-    name: string;
-    entry: RegistryEntry;
-    targetDir: string;
-  }> = [];
-
-  for (const name of config.components.installed) {
-    const entry = registry[name];
-    if (!entry) {
-      logger.warn(`[repair] ${name} exists in config but missing from registry, skip`);
-      continue;
-    }
-    processList.push({ name, entry, targetDir: config.components.path });
-  }
-
-  for (const name of config.utils.installed) {
-    const entry = registry[name];
-    if (!entry) {
-      logger.warn(`[repair] ${name} exists in config but missing from registry, skip`);
-      continue;
-    }
-    processList.push({ name, entry, targetDir: config.utils.path });
-  }
-
-  if (config.templates) {
-    for (const name of config.templates.installed) {
-      const entry = registry[name];
-      if (!entry) {
-        logger.warn(`[repair] ${name} exists in config but missing from registry, skip`);
-        continue;
-      }
-      processList.push({ name, entry, targetDir: config.templates.path });
-    }
-  }
-
   let changed = false;
-  for (const item of processList) {
-    const { name, entry, targetDir } = item;
-    let missing = false;
-    for (const url of entryFileUrls(entry)) {
-      const fileName = entry.installAs ?? getFileNameFromUrl(url);
-      if (!(await fs.pathExists(path.resolve(cwd, targetDir, fileName)))) {
-        missing = true;
-        break;
+  let ok = true;
+  const allNames = new Set<string>([
+    ...config.components.installed,
+    ...config.utils.installed,
+    ...config.templates.installed,
+    ...config.skins.installed,
+  ]);
+
+  for (const name of allNames) {
+    const entry = registry[name];
+    if (!entry) {
+      logger.warn(`[repair] ${name} exists in config but missing from registry, skip`);
+      continue;
+    }
+    const lane = laneForEntry(entry);
+    if (!lane || lane === "styles") continue;
+    const targetDir = config[lane].path;
+    const targetList = config[lane].installed;
+    const exists = await entryFilesExist(entry, targetDir, cwd);
+    if (!exists) {
+      logger.info(`[repair] missing file, restoring ${name}`);
+      const result = await addSingle(name, entry, targetDir, cwd, { overwrite: true });
+      changed ||= result.changed;
+      ok &&= result.ok;
+      if (result.ok && !targetList.includes(name)) targetList.push(name);
+    } else if (!targetList.includes(name)) {
+      targetList.push(name);
+    }
+
+    if (entry.type === "component" && entry.skin) {
+      const skinEntry: RegistryEntry = { type: "skin", url: entry.skin };
+      const skinBase = skinBaseFromUrl(entry.skin);
+      if (!config.skins.installed.includes(skinBase)) config.skins.installed.push(skinBase);
+      if (!(await entryFilesExist(skinEntry, config.skins.path, cwd))) {
+        logger.info(`[repair] missing skin file, restoring ${name}`);
+        const skinResult = await addSingle(`${name} skin`, skinEntry, config.skins.path, cwd, {
+          overwrite: true,
+        });
+        changed ||= skinResult.changed;
+        ok &&= skinResult.ok;
       }
     }
-    if (!missing) continue;
-    logger.info(`[repair] missing file, restoring ${name}`);
-    const result = await addSingle(name, entry, targetDir, cwd, { overwrite: true });
-    changed ||= result.changed;
   }
+
+  const iconResult = await ensureIconLane(registry, config, cwd, false);
+  changed ||= iconResult.changed;
+  ok &&= iconResult.ok;
 
   if (config.skill) {
     const skillDir = path.dirname(path.resolve(cwd, config.skill.path));
@@ -109,11 +100,26 @@ export async function repair() {
     }
   }
 
-  const compIndex = path.resolve(cwd, config.components.path, "index.ts");
-  await writeBarrelIndex(compIndex, config.components.installed, registry);
-
-  const hookIndex = path.resolve(cwd, config.utils.path, "index.ts");
-  await writeBarrelIndex(hookIndex, config.utils.installed, registry);
+  await writeBarrelIndex(
+    path.resolve(cwd, config.components.path, "index.ts"),
+    config.components.installed,
+    registry,
+  );
+  await writeBarrelIndex(
+    path.resolve(cwd, config.utils.path, "index.ts"),
+    config.utils.installed,
+    registry,
+  );
+  await writeSkinBarrelIndex(
+    path.resolve(cwd, config.skins.path, "index.ts"),
+    config.skins.installed,
+  );
+  const rootIndex = path.join(path.dirname(path.resolve(cwd, config.components.path)), "index.ts");
+  if (!(await fs.pathExists(rootIndex))) {
+    await fs.ensureDir(path.dirname(rootIndex));
+    await fs.writeFile(rootIndex, UI_BARREL_INDEX_SOURCE, "utf-8");
+    logger.info(`[repair] created ${path.relative(cwd, rootIndex)}`);
+  }
 
   if (changed) {
     const componentVersion = await fetchComponentVersion(registry);
@@ -128,21 +134,22 @@ export async function repair() {
     for (const key of schemeKeys) {
       const entry = registry[key];
       if (!entry) continue;
-      for (const url of entryFileUrls(entry)) {
-        const fileName = entry.installAs ?? getFileNameFromUrl(url);
-        if (!(await fs.pathExists(path.resolve(cwd, config.styles.path, fileName)))) {
-          schemeMissing = true;
-          break;
-        }
+      if (!(await entryFilesExist(entry, config.styles.path, cwd))) {
+        schemeMissing = true;
+        break;
       }
-      if (schemeMissing) break;
     }
     if (schemeMissing) {
       logger.info(`[repair] missing scheme file, restoring ${config.scheme}`);
-      await styleInstall(config.scheme, { overwrite: true });
+      const styleOk = await styleInstall(config.scheme, { overwrite: true });
+      if (!styleOk) {
+        ok = false;
+        logger.warn(`[repair] scheme styles failed to restore for ${config.scheme}`);
+      }
     }
   }
 
+  if (!ok) logger.warn("[repair] some files failed to download — re-run \"litefy repair\" after checking your network.");
   logger.success("Repair finished");
 }
 

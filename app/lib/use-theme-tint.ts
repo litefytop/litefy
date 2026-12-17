@@ -1,5 +1,3 @@
-"use client";
-
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   apply,
@@ -13,7 +11,7 @@ import {
   writeSnapshot,
   type CustomStyleSnapshot,
   type ThemeMode,
-} from "./engine";
+} from "./style-derive";
 
 export type ThemeTintColor = keyof CustomStyleSnapshot["colors"]["light"];
 

@@ -15,13 +15,12 @@ import {
   DEFAULT_SHADOW_INK,
   FACTORY_SNAPSHOT,
   SHADOW_SERIES,
-  formatOklch,
-  parseOklch,
   shadowSeriesCss,
-  useThemeTint,
   type CustomStyleSnapshot,
   type ThemeMode,
 } from "@/lib/style-derive";
+import { formatOklch, parseOklch } from "@/lib/style-color";
+import { useThemeTint } from "@/lib/use-theme-tint";
 
 function resolveShelf(theme: "light" | "dark" | "system"): ThemeMode {
   if (theme !== "system") return theme;

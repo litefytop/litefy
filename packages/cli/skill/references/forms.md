@@ -96,7 +96,7 @@ Field shell: controls that take `label` / `description` render their own field s
 ## DatePicker
 
 - Button trigger plus a single calendar panel; values are native `Date`, no date library. No placeholder — `label` on the value line is the empty state.
-- `mode="range"` reuses one panel: first click sets the start, hover previews the band, second click commits (a date earlier than the start becomes the new start; start may equal end). Reopening with a start but no end continues from the end; `Esc` keeps the start.
+- `mode="range"` reuses one panel: first click sets the start, hover previews the band, second click commits (a date earlier than the start becomes the new start; start may equal end). Reopening with a start but no end continues from the end; `Esc` keeps the start. Once the range has a value, the clear button replaces the calendar icon at the right end instead of sitting beside it; clearing leaves the panel state unchanged.
 - `presets` adds a vertical shortcut column; the matching preset is bolded with a check, and the date math stays with the caller.
 
 ## Calendar

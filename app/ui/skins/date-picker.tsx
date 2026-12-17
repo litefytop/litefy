@@ -22,8 +22,7 @@ export const datePickerClasses = {
   trailing: "flex h-full items-center justify-center",
   trailingClose: /* @__PURE__ */ cn(
     buttonInlineClasses,
-    "mr-2 cursor-pointer text-foreground p-0 focus-visible:focus-ring",
-    "pointer-events-auto size-control min-h-0 min-w-0",
+    "pointer-events-auto inline-flex min-h-[var(--height-field)] min-w-[var(--height-field)] shrink-0 cursor-pointer items-center justify-center p-0 text-foreground outline-none",
   ),
   presets: /* @__PURE__ */ cn(
     "[--width-control:2.0625rem] max-sm:[--width-control:var(--height-control)]",
@@ -54,8 +53,7 @@ const triggerDisabledClasses =
 
 const trailingCloseDisabledClasses = /* @__PURE__ */ cn(
   buttonInlineClasses,
-  "mr-2 p-0 pointer-events-none",
-  "size-control min-h-0 min-w-0",
+  "inline-flex min-h-[var(--height-field)] min-w-[var(--height-field)] shrink-0 items-center justify-center p-0 pointer-events-none",
 );
 
 export function datePickerFieldSkin(disabled?: boolean): typeof datePickerClasses {

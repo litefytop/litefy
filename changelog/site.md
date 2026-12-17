@@ -4,6 +4,7 @@
 
 ## 2026-12-17
 
+- `litefy-theme-tint` 收为站点业务代码（用户定 2026-12-17）：换色引擎只服务 minimal 自定义车道、其余三套预设不可运行期改色，不再作 npm 包发布；`packages/theme-tint/` 并入 `app/lib/`（`style-derive.ts`、`style-color.ts`、`style-boot.ts`、`use-theme-tint.ts` 与生成物 `factory-snapshot.gen.ts`），未在站点使用的 `ThemeTintProvider` 删除；删掉换色包日志轨与 `.agents/docs/theme-tint.md` 契约文档（日志四轨改三轨），README、架构、目录表、CLI 分发口径与蓝图引用同步改齐；`content/docs/index.zh.mdx` 去掉安装 `litefy-theme-tint` 的指引，`index` 移出双语同步白名单待英文补齐。
 - Table 文档新增「工具栏筛选」demo（用户定 2026-12-16）：`app/demos/table/filter.tsx` 示范自行组装筛选表格——筛选条由消费方用 Input 搜索 + Select 分类 + Button 主操作拼装，筛好的行交给纯展示的 Table（无排序、无列头筛选），空态文案承接无结果，状态标签走 `chip` 类；中英 `component/table` 同步挂载在单元格折叠之后，`ui-docs` 的 demo 口径新增 `table/filter` 条目并清掉已删除的 `filter-bar` 旧描述，`table-demo-smoke` 增补搜索筛选断言。
 
 ## 2026-12-16

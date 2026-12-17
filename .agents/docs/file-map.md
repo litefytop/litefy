@@ -29,16 +29,15 @@ description: AI 需要了解项目结构、判断新文件落位、找某个职�
    12. `app/generated/` — 生成物，不手改
 2. `content/docs/` — 双语文档 mdx：根目录为指南页与总览，`component/` 与 `utils/` 为各自 API 文档，`utility/` 为纯样式类页（kbd / typography / card / capsules），`templates/` 为模板章节（常见场景的成品组合）；`_meta.ts` 管导航，`sync.json` 记录双语同步白名单
 3. `packages/cli/` — npm 包 `litefy` 分发正本；`skill/` 是对外发放的 AI 技能静态正本（`SKILL.md` 入口 + `usage.md` 跨组件默认用法 + `references/` 逐族用法与纯样式类、场景模板），与仓库 `.agents/skills/` 互不复制；用法见 `packages/cli/readme.md`
-4. `packages/theme-tint/` — npm 包 `litefy-theme-tint` 分发正本：自定义风格快照的运行时换色引擎与 hook（蓝图 `.agents/docs/theme-tint.md`）；站点经 workspace 依赖引用同一份源码
-5. `scripts/` — 仓库自有脚本，逐文件见下节
-6. `.agents/docs/blueprints/` — 蓝图正本，路径镜像源文件；落位与命名规则见 delivery 技能 blueprint 参考；文档页规范不在蓝图，归 `.agents/skills/docs-writing/references/pages/`
-7. `.agents/skills/` — 技能正本（`.agents/skills/<name>/SKILL.md`），遵循 `.agents/skills` 开放标准目录约定
-8. `temp/` — 工作区，永不提交；AI 应开发者要求生成的讨论、交接等临时文档一律放这里
-9. `changelog/` — 日志正本，四条轨：`ui.md` 组件（英文，`ai/changelog` 同源）、`cli.md` CLI（英文，npm 版本）、`theme-tint.md` 换色包（英文，npm 版本）、`site.md` 站点（中文，内部回顾）；互不参杂
-10. `tests/` — Vitest 单测与冒烟测试（`*.test.ts(x)`），`class-length.baseline.json` 是超长类串基线
-11. `public/` — 站点静态资源与构建期镜像 `public/r/`；整目录默认不入库（`.gitignore`），只有早期少数文件例外
-12. 生成物目录（不手改）：`build/`、`.source/`、`.react-router/`、`app/generated/`；`.screenshots/` 为本地截图产物，不入库
-13. `.github/` — CI 与安全扫描 workflow，不设蓝图
+4. `scripts/` — 仓库自有脚本，逐文件见下节
+5. `.agents/docs/blueprints/` — 蓝图正本，路径镜像源文件；落位与命名规则见 delivery 技能 blueprint 参考；文档页规范不在蓝图，归 `.agents/skills/docs-writing/references/pages/`
+6. `.agents/skills/` — 技能正本（`.agents/skills/<name>/SKILL.md`），遵循 `.agents/skills` 开放标准目录约定
+7. `temp/` — 工作区，永不提交；AI 应开发者要求生成的讨论、交接等临时文档一律放这里
+8. `changelog/` — 日志正本，三条轨：`ui.md` 组件（英文，`ai/changelog` 同源）、`cli.md` CLI（英文，npm 版本）、`site.md` 站点（中文，内部回顾）；互不参杂
+9. `tests/` — Vitest 单测与冒烟测试（`*.test.ts(x)`），`class-length.baseline.json` 是超长类串基线
+10. `public/` — 站点静态资源与构建期镜像 `public/r/`；整目录默认不入库（`.gitignore`），只有早期少数文件例外
+11. 生成物目录（不手改）：`build/`、`.source/`、`.react-router/`、`app/generated/`；`.screenshots/` 为本地截图产物，不入库
+12. `.github/` — CI 与安全扫描 workflow，不设蓝图
 
 # scripts/ 逐文件
 

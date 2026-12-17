@@ -11,7 +11,7 @@ An existing React project: React 19+, TypeScript, Tailwind CSS 4.
 
 ## init
 
-Writes `litefy.json`, creates the `ui/litefy` directory with barrels, and installs dependencies.
+Writes `litefy.json`, creates the `ui/litefy` directory with barrels, and installs dependencies. Upgrading an existing project needs no config deletion or re-init — run `litefy update` (or `litefy repair`) directly.
 
 <PackageManagerCard command="litefy@latest init" />
 
@@ -25,6 +25,14 @@ Options:
   -s, --style <scheme>      pick the style scheme (minimal | neo-brutalist | neon-gradient | flat-minimal; none = pure headless)
   -i, --icon-library <lib>  pick the icon library (lucide | tabler | phosphor)
 ```
+
+## style
+
+Switches the style scheme in place: overwrites `styles/index.css` and `styles/design.md` and updates `scheme` in `litefy.json`; components, skins and dependencies stay untouched.
+
+<PackageManagerCard command="litefy@latest style <scheme>" />
+
+Run `litefy style` without arguments to list the current scheme and the available ones.
 
 ## add
 
@@ -66,13 +74,13 @@ Removes installed components, updates the manifest and barrels.
 
 ## repair
 
-Validates local assets, fetches missing files online and regenerates barrels.
+Validates local assets (component skins, style-only files, icon glyphs, the scheme `index.css` and `design.md`, skill files), fetches missing files online and regenerates barrels and the root barrel.
 
 <PackageManagerCard command="litefy@latest repair" />
 
 ## update
 
-Re-pulls installed assets, rewrites the AI skill files and prints the changelog section.
+The upgrade path for existing projects: when the version is behind, it re-pulls all installed assets and prints the changelog section; whether or not the version is current, it fills in the 35 icon glyphs, dependencies and skins added in new versions, missing installed files and the scheme `design.md`, cleans up removed entries and their leftover files, and rewrites barrels and skills. It is safe to re-run when already up to date; if a download fails the old `version` is kept and the command can be re-run to finish. No need to delete `litefy.json` and re-run `init`.
 
 <PackageManagerCard command="litefy@latest update" />
 
@@ -96,7 +104,7 @@ Wire the stylesheet into your Tailwind entry as `@/ui/litefy/styles/index.css`; 
 
 | Field | Meaning |
 | --- | --- |
-| `scheme` | Style scheme, written by init only; switching means delete and re-init |
+| `scheme` | Style scheme, written by `init`; `litefy style <scheme>` switches it in place |
 | `iconLibrary` | Icon library, written by init only; switching means delete and re-init |
-| `version` | Component version, written by `init`, updated by `add` / `repair` |
+| `version` | Component version, written by `init`, updated by `add` / `repair` / `update` |
 | `skill` | AI skill path, written by `init` / `install`, refreshed by `update` / `repair` |

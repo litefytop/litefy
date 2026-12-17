@@ -66,4 +66,4 @@ Litefy 是源码本地化的 React 组件库（shadcn 模型：组件按文件�
 5. 禁止自创词汇：用直白的标准词（背景色、文字色、边框、阴影），不得用「面」「墨」这类生造简称；颜色一律按令牌名说明。
 6. 不回退：发现违规（含 AI 自己违规被叫停）时只停手报告，禁止回退或删除已写好的文档与代码——回退是二次浪费；欠账留到发布批一并修正。
 7. 五类产物只有一处落位，别处只引用不复制：全局规则 = 本文；技能 = `.agents/skills/`（怎么做 + 本域规则与下限，住 `<name>/references/`）；蓝图 = `.agents/docs/blueprints/`（施工前目标态，路径镜像源文件）；文档 = 根 `README.md`、`content/docs/`、`.agents/docs/` 与各方案包内 design.md（写现状，就地更新）；日志 = `changelog/`（写历史，按时间追加）。判类与新建骨架见 docs-writing 技能。
-8. 日志四条轨，同住 `changelog/`：组件 `changelog/ui.md`（英文，`ai/changelog` 同源，`litefy update` 的版本口径）；CLI `changelog/cli.md`（英文，npm 版本）；换色包 `changelog/theme tint.md`（英文，npm 版本）；站点 `changelog/site.md`（中文，内部回顾）。四轨互不搬条目；站点日志按年归档到 `changelog/site/<year>.md`（只迁不删），前三轨永不截断。
+8. 日志三条轨，同住 `changelog/`：组件 `changelog/ui.md`（英文，`ai/changelog` 同源，`litefy update` 的版本口径）；CLI `changelog/cli.md`（英文，npm 版本）；站点 `changelog/site.md`（中文，内部回顾）。三轨互不搬条目；站点日志按年归档到 `changelog/site/<year>.md`（只迁不删），前两轨永不截断。

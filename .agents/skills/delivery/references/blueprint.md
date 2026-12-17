@@ -3,7 +3,7 @@
 1. 蓝图路径镜像源文件路径：`.agents/docs/blueprints/<源文件相对路径>.md`，只换根目录与后缀（`app/ui/components/button.tsx` → `.agents/docs/blueprints/app/ui/components/button.md`）。机械规则，与 blueprint-writing 自带 `new-blueprint.mjs` / `check-blueprint.mjs` 同源，不另起域名。
 2. `app/ui/skins/` 与骨架同规则按组件镜像：`.agents/docs/blueprints/app/ui/skins/<name>.md` ↔ `app/ui/skins/<name>.tsx`，只写外观——角色名、槽位与条件态；不写方案取值，不写骨架的结构、状态与行为；各方案 `design.md` 的 Components 只保留该组件的专属令牌
 3. 界面域按门禁分三层，分层写在蓝图正文开头，不改镜像路径：`app/components/` 里跨页常驻的壳层件（改动影响所有路由）、嵌在正文里的交互件（随内容页一起双语验收）、`app/routes/` 独立路由功能页（不进 `_meta.ts`，不进 llms 集合）
-4. 无单一源文件的域级说明与包级分发口径不设镜像蓝图：域规则住对应技能的 `references/`（`icon-contract.md` 在 `ui-source`、`demo-conventions.md` 与 `demo-templates.md` 在 `ui-docs`、`contrast.md` 与 `showcase-shared.md` 在 `site-shell`）；契约与包级口径住 `.agents/docs/` 独立文件（`schemes.md`、`cli-distribution.md`、`theme-tint.md`、`file-map.md`），登记进 `.agents/docs/README.md` 索引
+4. 无单一源文件的域级说明与包级分发口径不设镜像蓝图：域规则住对应技能的 `references/`（`icon-contract.md` 在 `ui-source`、`demo-conventions.md` 与 `demo-templates.md` 在 `ui-docs`、`contrast.md` 与 `showcase-shared.md` 在 `site-shell`）；契约与包级口径住 `.agents/docs/` 独立文件（`schemes.md`、`cli-distribution.md`、`file-map.md`），登记进 `.agents/docs/README.md` 索引
 5. `.github/workflows/**` 等工程方案不设蓝图：CI/安全扫描属方案而非业务模块，说明写进 workflow 注释
 6. 文档页规范（指南、组件导航、模板、utility）不设蓝图，归 `.agents/skills/docs-writing/references/pages/`
 7. 延期与范围外项写在对应蓝图里，不另设待办台账；翻译欠账归 `content/docs/sync.json` 白名单

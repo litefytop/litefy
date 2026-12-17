@@ -159,7 +159,7 @@ const COPY: Record<
     palette: {
       eyebrow: "01 — 色盘",
       title: "颜色总览",
-      lead: "冷白画布、浅天蓝表面，品牌与悬停是整包固定实色。22 枚语义令牌：画布、表面、禁用档亮暗各一套，语义四族日夜同值——色块读取当前令牌值，切换外观即整页重绘。颜色永远携带含义，说不出它标的是哪种状态或动作，它就不该出现。",
+      lead: "白画布、蓝白表面，品牌与悬停是整包固定实色。22 枚语义令牌：画布、表面、禁用档亮暗各一套，语义四族日夜同值——色块读取当前令牌值，切换外观即整页重绘。颜色永远携带含义，说不出它标的是哪种状态或动作，它就不该出现。",
       pairs: "前景 / 背景对比对",
       pairLabels: [
         ["品牌文字 压 品牌色", "primary-fg / primary"],
@@ -229,7 +229,7 @@ const COPY: Record<
       title: "七条识别点",
       lead: "每条识别点都是方案强制执行的令牌或属性，而不是风格手册里的口头约定——换方案，规则就换。",
       principles: [
-        { n: "01", title: "冷调蓝系", body: "sky 家族承担画布与表面：冷白画布、浅天蓝表面；品牌是整包固定的深天蓝。底色冷静，不暖、不艳。" },
+        { n: "01", title: "冷调蓝系", body: "sky 家族承担画布与表面：白画布、蓝白表面；品牌是整包固定的深天蓝。底色冷静，不暖、不艳。" },
         { n: "02", title: "发丝边界", body: "1px 描边是唯一线宽：control / hair / frame 三档同值。边框色是前景色 14% 透明，随底色自适应亮暗。" },
         { n: "03", title: "全直角", body: "半径阶梯每一档答 0px，含 pill 与 disc。共享代码写来的 rounded-lg 在这里得到直角——切换方案改变的是观感，不是丢失。" },
         { n: "04", title: "零阴影", body: "所有阴影角色答 none，层级只靠边界线、表面阶梯与留白。唯一豁免是选中双环——它是环，不是阴影。" },
@@ -297,7 +297,7 @@ const COPY: Record<
     palette: {
       eyebrow: "01 — Palette",
       title: "Colour wall",
-      lead: "Cool-white canvas, pale-sky surfaces, with brand and hover shipped as fixed solids. Twenty-two semantic tokens: the canvas, surface and disabled steps are authored per tier, the four status families answer the same values in both modes — every swatch reads the live token value, so flipping the appearance repaints the whole page. Colour always carries meaning: if you cannot name the state or action it marks, it should not be there.",
+      lead: "White canvas, blue-white surfaces, with brand and hover shipped as fixed solids. Twenty-two semantic tokens: the canvas, surface and disabled steps are authored per tier, the four status families answer the same values in both modes — every swatch reads the live token value, so flipping the appearance repaints the whole page. Colour always carries meaning: if you cannot name the state or action it marks, it should not be there.",
       pairs: "Foreground / background pairs",
       pairLabels: [
         ["Brand text on brand", "primary-fg / primary"],
@@ -367,7 +367,7 @@ const COPY: Record<
       title: "Seven identity marks",
       lead: "Every mark is a token or attribute the scheme enforces — not a note in a style guide. Change the scheme, change the rule.",
       principles: [
-        { n: "01", title: "Cool sky family", body: "The sky family carries the canvas and surface: cool-white canvas, pale-sky surfaces, with the brand shipped as a fixed deep sky. Calm, never warm, never loud." },
+        { n: "01", title: "Cool sky family", body: "The sky family carries the canvas and surface: white canvas, blue-white surfaces, with the brand shipped as a fixed deep sky. Calm, never warm, never loud." },
         { n: "02", title: "Hairline boundaries", body: "1px is the only stroke: control / hair / frame answer the same value. Border colour is foreground at 14%, adapting to whatever sits beneath." },
         { n: "03", title: "Square everywhere", body: "Every radius step answers 0px, pills and discs included. A shared rounded-lg arrives here as a square corner — switching schemes changes looks, never availability." },
         { n: "04", title: "Zero shadow", body: "Every shadow role answers none; hierarchy rides boundaries, surface steps and whitespace alone. The only exemption is the flat selection ring — a ring, not a shadow." },

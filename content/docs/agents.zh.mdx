@@ -16,7 +16,7 @@ Litefy 为 AI 编码助手提供机器可读文档：**结构文档**皮肤无�
 
 已有 React 19+、TypeScript、Tailwind CSS 4 项目，按下面四步接入：
 
-1. **初始化**：运行 `init`，按提示选定图标库、父目录（默认 `./src`）与风格方案；CLI 写入 `litefy.json`、建好 `ui/litefy` 目录与聚合导出，并安装依赖和方案样式表。方案与图标库只在此步选定，`add` 不能改。
+1. **初始化**：运行 `init`，按提示选定图标库、父目录（默认 `./src`）与风格方案；CLI 写入 `litefy.json`、建好 `ui/litefy` 目录与聚合导出，并安装依赖和方案样式表。图标库只在此步选定，`add` 不能改；风格方案可用 `litefy style <scheme>` 原地切换（只替换 `styles/index.css` 与 `styles/design.md`）。
 
    ```bash
    npx litefy@latest init

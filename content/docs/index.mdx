@@ -43,9 +43,9 @@ Every component follows the same generic, composable interface — predictable f
 
 Litefy is also a code distribution system made of a registry schema and the `litefy` CLI:
 
-- `litefy init` chooses the style scheme and icon library once (one of lucide, tabler, phosphor; lucide defaults to inline SVG with zero npm dependencies) and generates `litefy.json`.
-- `litefy add <component>` writes skeletons, skins, hooks and utils into the project along dependencies; `update`, `repair`, `rm`, `clean` and `uninstall` handle updating, repair and removal. The registry and docs site ship from the same domain — component source and scheme stylesheets travel the same distribution channel.
-- Want different colors: tune and export CSS from the site's theme editor, or install `litefy-theme-tint` to derive them at runtime.
+- `litefy init` picks the style scheme and icon library (one of lucide, tabler, phosphor; lucide defaults to inline SVG with zero npm dependencies) and generates `litefy.json`.
+- `litefy add <component>` writes skeletons, skins, hooks and utils into the project along dependencies; `litefy style <scheme>` switches the style scheme in place (replacing only `styles/index.css` and `styles/design.md`, leaving components and dependencies untouched); `update`, `repair`, `rm`, `clean` and `uninstall` handle updating, repair and removal. The registry and docs site ship from the same domain — component source and scheme stylesheets travel the same distribution channel.
+- Want different colors: tune and export CSS from the site's theme editor and paste it into your own stylesheet.
 
 ## Beautiful defaults
 

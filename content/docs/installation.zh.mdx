@@ -11,7 +11,7 @@ description: 将 Litefy 组件安装到你的 React 项目中。
 
 ## init
 
-写 `litefy.json`，创建 `ui/litefy` 目录与聚合导出，安装依赖。
+写 `litefy.json`，创建 `ui/litefy` 目录与聚合导出，安装依赖。已有项目升级无需删配置重跑 init，直接运行 `litefy update`（或 `litefy repair`）。
 
 <PackageManagerCard command="litefy@latest init" />
 
@@ -25,6 +25,14 @@ Options:
   -s, --style <scheme>      选定风格方案（minimal | neo-brutalist | neon-gradient | flat-minimal；none = 纯 headless）
   -i, --icon-library <lib>  选定图标库（lucide | tabler | phosphor）
 ```
+
+## style
+
+原地切换风格方案：覆写 `styles/index.css` 与 `styles/design.md`，更新 `litefy.json` 的 `scheme`；组件、皮肤与依赖不变。
+
+<PackageManagerCard command="litefy@latest style <scheme>" />
+
+不带参数运行 `litefy style` 会列出当前方案与可选方案。
 
 ## add
 
@@ -66,13 +74,13 @@ Options:
 
 ## repair
 
-校验本地资源，在线补拉缺失文件并重新生成聚合导出。
+校验本地资源（含组件皮肤、纯样式件、图标库字形、方案 `index.css` 与 `design.md`、技能文件），在线补拉缺失文件并重新生成聚合导出与根 barrel。
 
 <PackageManagerCard command="litefy@latest repair" />
 
 ## update
 
-重拉已安装资源，重写 AI 技能文件，并打印变更小节。
+已有项目的升级通道：版本落后时整包重拉已装资源并打印变更小节；无论版本是否最新都补齐图标库 35 个字形、新版本新增的依赖与皮肤、缺失的已装文件与方案 `design.md`，清理已移除旧条目及其残留文件，重写聚合导出与技能。已是最新版本也可重复运行；下载失败时保留旧 `version`，可重跑续上。无需删除 `litefy.json` 重跑 `init`。
 
 <PackageManagerCard command="litefy@latest update" />
 
@@ -96,7 +104,7 @@ Options:
 
 | 字段 | 含义 |
 | --- | --- |
-| `scheme` | 风格方案，仅 init 写入；换方案须删配置重 init |
+| `scheme` | 风格方案，`init` 写入，`litefy style <scheme>` 原地切换 |
 | `iconLibrary` | 图标库，仅 init 写入；换库须删配置重 init |
-| `version` | 组件版本，`init` 写入，`add` / `repair` 更新 |
+| `version` | 组件版本，`init` 写入，`add` / `repair` / `update` 更新 |
 | `skill` | AI 技能路径，`init` / `install` 写入，`update` / `repair` 刷新 |

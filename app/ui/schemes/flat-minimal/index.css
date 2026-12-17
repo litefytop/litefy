@@ -18,9 +18,9 @@
   --fill-warning: none;
   --fill-warning-hover: none;
   --swipe-action-w: 4rem;
-  --background: oklch(97.7% 0.009 236);
+  --background: oklch(99.4% 0.003 236);
   --foreground: oklch(17.5% 0.032 243);
-  --muted: oklch(95.1% 0.018 236);
+  --muted: oklch(95.1% 0.026 236.824);
   --muted-fg: oklch(29.4% 0.066 243.157);
   --disabled: oklch(92.2% 0 none); 
   --disabled-fg: oklch(43.9% 0.066 243.157);

@@ -16,7 +16,7 @@ Hand the sentence below to your AI coding assistant: it runs a command to fetch 
 
 For an existing React 19+, TypeScript, Tailwind CSS 4 project, follow these four steps:
 
-1. **Initialize**: run `init` and pick the icon library, parent directory (default `./src`) and style scheme when prompted; the CLI writes `litefy.json`, creates the `ui/litefy` directory and barrel exports, and installs dependencies and the scheme stylesheet. Scheme and icon library are chosen only here — `add` cannot change them.
+1. **Initialize**: run `init` and pick the icon library, parent directory (default `./src`) and style scheme when prompted; the CLI writes `litefy.json`, creates the `ui/litefy` directory and barrel exports, and installs dependencies and the scheme stylesheet. Scheme and icon library are chosen only here — `add` cannot change them. The icon library is fixed at this step; the style scheme can be switched in place later with `litefy style <scheme>` (replacing only `styles/index.css` and `styles/design.md`).
 
    ```bash
    npx litefy@latest init

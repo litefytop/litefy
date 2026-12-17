@@ -312,6 +312,7 @@ export function DatePicker({
     }
 
     const emptyDescription = range ? "Select a date range" : "Select a date";
+    const clearable = range && Boolean(rangeValue.start || rangeValue.end);
 
     return (
         <>
@@ -331,14 +332,14 @@ export function DatePicker({
                 invalid={invalid}
                 classNames={{ label: classNames?.label }}
                 suffix={
-                    trailing || (range && open) ? (
+                    trailing || clearable ? (
                         <span className={classNames?.suffix}>
                             {trailing ? (
                                 <span className={classNames?.trailing} style={styles?.trailing}>
                                     {trailing}
                                 </span>
                             ) : null}
-                            {range && open ? (
+                            {clearable ? (
                                 <Button
                                     type="button"
                                     disabled={disabled}
@@ -368,9 +369,11 @@ export function DatePicker({
                     <span className={classNames?.text} style={styles?.text}>
                         {displayText ?? ""}
                     </span>
-                    <span className={classNames?.icon} style={styles?.icon} aria-hidden>
-                        <CalendarIcon />
-                    </span>
+                    {clearable ? null : (
+                        <span className={classNames?.icon} style={styles?.icon} aria-hidden>
+                            <CalendarIcon />
+                        </span>
+                    )}
                 </Button>
             </Field>
             <PopoverContent

@@ -16,7 +16,7 @@ const SCHEMES = [
   {
     name: "flat-minimal 日",
     anchor: parseOklch("oklch(39.1% 0.09 240.876)")!,
-    background: parseOklch("oklch(97.7% 0.009 236)")!,
+    background: parseOklch("oklch(99.4% 0.003 236)")!,
   },
   {
     name: "flat-minimal 夜",

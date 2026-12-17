@@ -6,6 +6,8 @@
 
 - [docs-shell](../components/docs-shell.md) — 使用其 `HomeShell`
 - [style-derive](../lib/style-derive.md) — 使用其 `CHART_ANCHOR`、`DARK_SHELF`、`DEFAULT_SHADOW_INK`、`FACTORY_SNAPSHOT` 等
+- [style-color](../lib/style-color.md) — 使用其 `parseOklch`、`formatOklch`
+- [use-theme-tint](../lib/use-theme-tint.md) — 使用其 `useThemeTint`
 - [tailwind-palette](../ui/utils/tailwind-palette.md) — 使用其 `TAILWIND_FAMILIES`、`TAILWIND_SHADES`
 - [use-theme](../ui/utils/use-theme.md) — 使用其 `useTheme`
 

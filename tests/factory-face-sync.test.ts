@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { derive, FACTORY_SNAPSHOT, parseOklch } from "litefy-theme-tint";
+import { derive, FACTORY_SNAPSHOT } from "../app/lib/style-derive";
+import { parseOklch } from "../app/lib/style-color";
 import { extractBlock, parseFactoryFace } from "../scripts/sync-factory-snapshot.mjs";
 
 

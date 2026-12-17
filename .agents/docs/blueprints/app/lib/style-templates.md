@@ -5,7 +5,7 @@
 ## 组合
 
 - [i18n](./i18n.md) — 使用其 `i18n`、`siteDefaultLanguage`
-- 主题包（`litefy-theme-tint`，npm 依赖）— 使用其 `FACTORY_SNAPSHOT`（自定义槽出厂身份，单一权威律，用户定 2026-12-11）
+- [style-derive](./style-derive.md) — 使用其 `FACTORY_SNAPSHOT`（自定义槽出厂身份，单一权威律，用户定 2026-12-11）
 
 ## 步骤
 

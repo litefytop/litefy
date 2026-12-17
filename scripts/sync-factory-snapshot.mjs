@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CSS_PATH = resolve(ROOT, "app/ui/schemes/minimal/index.css");
-const OUT_PATH = resolve(ROOT, "packages/theme-tint/src/factory-snapshot.gen.ts");
+const OUT_PATH = resolve(ROOT, "app/lib/factory-snapshot.gen.ts");
 
 export function extractBlock(css, selector) {
   const escaped = selector.replaceAll(/[.*+?^${}()|[\]\\]/gu, "\\$&");
@@ -121,7 +121,7 @@ function main() {
     return;
   }
   writeFileSync(OUT_PATH, next);
-  console.log("[factory-face-sync] wrote packages/theme-tint/src/factory-snapshot.gen.ts from minimal/index.css");
+  console.log("[factory-face-sync] wrote app/lib/factory-snapshot.gen.ts from minimal/index.css");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

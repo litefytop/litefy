@@ -94,12 +94,24 @@ export async function addSingle(
   return { ok, changed };
 }
 
-export async function styleInstall(scheme: string, options: AddOptions): Promise<void> {
+export async function entryFilesExist(
+  entry: RegistryEntry,
+  relTargetDir: string,
+  cwd: string,
+): Promise<boolean> {
+  for (const url of entryFileUrls(entry)) {
+    const fileName = entry.installAs ?? getFileNameFromUrl(url);
+    if (!(await fs.pathExists(path.resolve(cwd, relTargetDir, fileName)))) return false;
+  }
+  return true;
+}
+
+export async function styleInstall(scheme: string, options: AddOptions): Promise<boolean> {
   const cwd = process.cwd();
   const configPath = path.join(cwd, "litefy.json");
   if (!(await fs.pathExists(configPath))) {
     logger.error('litefy.json not found — run "litefy init" first.');
-    return;
+    return false;
   }
   const config = (await fs.readJson(configPath)) as LitefyConfig;
   config.scheme = scheme;
@@ -109,8 +121,9 @@ export async function styleInstall(scheme: string, options: AddOptions): Promise
   const baseKey = `${prefix}base`;
   const presetKey = `${prefix}preset`;
   if (!registry[baseKey]) {
-    logger.error(`Style scheme not found in registry: ${scheme}`);
-    return;
+    const available = registrySchemeNames(registry);
+    logger.error(`Style scheme not found in registry: ${scheme}. Available: ${available.join(", ")}`);
+    return false;
   }
 
   const entry = registry[presetKey] ?? registry[baseKey];
@@ -118,7 +131,7 @@ export async function styleInstall(scheme: string, options: AddOptions): Promise
   logger.step(`Installing scheme "${scheme}": complete stylesheet (${fileNames.length} file(s))`);
 
   const result = await addSingle(presetKey, entry, config.styles.path, cwd, { ...options, overwrite: true });
-  if (!result.ok) return;
+  if (!result.ok) return false;
 
   const designKey = `${prefix}design`;
   const designEntry = registry[designKey];
@@ -129,7 +142,7 @@ export async function styleInstall(scheme: string, options: AddOptions): Promise
       ...options,
       overwrite: true,
     });
-    if (!designResult.ok) return;
+    if (!designResult.ok) return false;
     changed ||= designResult.changed;
     installed.push(designKey);
   } else {
@@ -157,4 +170,35 @@ export async function styleInstall(scheme: string, options: AddOptions): Promise
   await fs.writeJson(configPath, config, { spaces: 2 });
   logger.success(`Scheme "${scheme}" styles installed into ${config.styles.path} (index.css + design.md).`);
   logger.info(`Import it into your Tailwind CSS entry after @import "tailwindcss" (Tailwind first).`);
+  return true;
+}
+
+export function registrySchemeNames(registry: Registry): string[] {
+  return Object.keys(registry)
+    .filter((key) => key.startsWith("style/") && key.endsWith("/base"))
+    .map((key) => key.slice("style/".length, -"/base".length));
+}
+
+export async function styleCommand(scheme?: string): Promise<void> {
+  const cwd = process.cwd();
+  const configPath = path.join(cwd, "litefy.json");
+  if (!(await fs.pathExists(configPath))) {
+    logger.error('litefy.json not found — run "litefy init" first.');
+    return;
+  }
+  if (scheme) {
+    const ok = await styleInstall(scheme, { overwrite: true });
+    if (ok) {
+      logger.info(
+        "Only styles/index.css and styles/design.md changed — components, skins, barrels and npm dependencies stay untouched; the Tailwind entry import path is unchanged.",
+      );
+    }
+    return;
+  }
+  const config = (await fs.readJson(configPath)) as LitefyConfig;
+  const registry: Registry = await loadRegistry();
+  const schemes = registrySchemeNames(registry);
+  logger.info(`Current style scheme: ${config.scheme || "(none — headless)"}`);
+  logger.info(`Available style schemes: ${schemes.join(", ")}`);
+  logger.info('Run "litefy style <scheme>" to switch in place.');
 }

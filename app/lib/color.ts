@@ -285,4 +285,4 @@ export function toRgbString(c: RGBA): string {
   return c.a < 1 ? `rgb(${n(c.r)} ${n(c.g)} ${n(c.b)} / ${Math.round(c.a * 100)}%)` : `rgb(${n(c.r)} ${n(c.g)} ${n(c.b)})`;
 }
 
-export { srgbToOklch } from "litefy-theme-tint";
+export { srgbToOklch } from "./style-color";

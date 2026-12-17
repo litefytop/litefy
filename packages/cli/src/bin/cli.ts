@@ -12,6 +12,7 @@ import { clean } from "../commands/clean";
 import { uninstall } from "../commands/uninstall";
 import updateCommand from "../commands/update";
 import prompt from "../commands/prompt";
+import { styleCommand } from "../commands/style";
 
 program
   .name("litefy")
@@ -35,6 +36,15 @@ program
       style: opts.style,
       iconLibrary: opts.iconLibrary,
     });
+  });
+
+program
+  .command("style [scheme]")
+  .description(
+    "Switch the style scheme in place (replaces styles/index.css + styles/design.md; keeps components, skins and dependencies); omit the scheme to list options",
+  )
+  .action(async (scheme?: string) => {
+    await styleCommand(scheme);
   });
 
 program

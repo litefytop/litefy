@@ -1,12 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  CUSTOM_STYLE_BOOT_SCRIPT,
-  CUSTOM_STYLE_LAYER_ID,
-  FACTORY_SNAPSHOT,
-  layerCss,
-  type CustomStyleSnapshot,
-} from "litefy-theme-tint";
+import { CUSTOM_STYLE_LAYER_ID, FACTORY_SNAPSHOT, layerCss, type CustomStyleSnapshot } from "../app/lib/style-derive";
+import { CUSTOM_STYLE_BOOT_SCRIPT } from "../app/lib/style-boot";
 
 
 const CUSTOMISED: CustomStyleSnapshot = {

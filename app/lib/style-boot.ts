@@ -1,4 +1,4 @@
-import { CHART_ANCHOR, DEFAULT_SHADOW_INK, DARK_SHELF } from "./engine";
+import { CHART_ANCHOR, DEFAULT_SHADOW_INK, DARK_SHELF } from "./style-derive";
 
 export const CUSTOM_STYLE_BOOT_SCRIPT = `(function(){try{
 var raw=localStorage.getItem("custom-style");if(!raw)return;

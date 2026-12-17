@@ -17,7 +17,6 @@
 | [file-map.md](file-map.md) | 目录职责表、scripts 逐文件清单、文件落位 |
 | [schemes.md](schemes.md) | 方案总纲：令牌词表、皮肤行为契约、四案形态与门禁 |
 | [cli-distribution.md](cli-distribution.md) | CLI 分发口径：registry、init/add/update 行为、版本双轨 |
-| [theme-tint.md](theme-tint.md) | 换色包引擎与站点快照派生口径 |
 | [inheritance.md](inheritance.md) | 覆盖式复用（继承而非组合）记录，交用户裁决 |
 | 蓝图特例：[chart-scaffold](blueprints/app/ui/utils/chart-scaffold.md) | 图表族共享交互状态机（悬停/图例/隐藏/压暗），八个图表骨架共用的 util |
 
@@ -38,5 +37,5 @@
 - 常驻纪律：根 `AGENTS.md`
 - 技能：`.agents/skills/`（正本，`.agents/skills/<name>/SKILL.md`；域规则住 `<name>/references/`）
 - 蓝图库：`.agents/docs/blueprints/`（路径镜像源文件；逐文件索引见各域蓝图，特例登记本表）
-- 日志：`changelog/`（四条轨，见 `AGENTS.md`「文档与日志」节）
+- 日志：`changelog/`（三条轨，见 `AGENTS.md`「文档与日志」节）
 - 对外文档：`content/docs/`（双语，中文正本）

@@ -1,4 +1,4 @@
-import { FACTORY_SNAPSHOT } from "litefy-theme-tint";
+import { FACTORY_SNAPSHOT } from "./style-derive";
 import { i18n, siteDefaultLanguage } from "./i18n";
 
 export const LANGUAGES: string[] = [...i18n.languages];
@@ -78,8 +78,8 @@ export const STYLE_TEMPLATES: StyleTemplate[] = [
     slug: "flat-minimal",
     name: { zh: "扁平极简", en: "Flat Minimal" },
     desc: {
-      zh: "冷白画布、浅天蓝表面、深天蓝品牌色：1px 发丝边界、全直角、零阴影，层级全靠边界与留白。为企业后台与信息密集应用设计——密度高、状态分明、动效克制。",
-      en: "Cool-white canvas, pale-sky surfaces, a deep-sky brand: 1px hairline borders, square corners, zero shadows — hierarchy comes from boundaries and whitespace alone. Built for enterprise consoles and information-dense apps: dense, unambiguous, restrained.",
+      zh: "白画布、蓝白表面、深天蓝品牌色：1px 发丝边界、全直角、零阴影，层级全靠边界与留白。为企业后台与信息密集应用设计——密度高、状态分明、动效克制。",
+      en: "White canvas, blue-white surfaces, a deep-sky brand: 1px hairline borders, square corners, zero shadows — hierarchy comes from boundaries and whitespace alone. Built for enterprise consoles and information-dense apps: dense, unambiguous, restrained.",
     },
     tags: { zh: ["整包风格", "企业后台"], en: ["Fixed face", "Enterprise"] },
     pathPrefix: "/flat",
@@ -87,8 +87,8 @@ export const STYLE_TEMPLATES: StyleTemplate[] = [
     identity: {
       primary: "oklch(39.1% 0.09 240.876)",
       accent: "oklch(90.1% 0.058 230.902)",
-      background: "oklch(97.7% 0.009 236)",
-      muted: "oklch(95.1% 0.018 236)",
+      background: "oklch(99.4% 0.003 236)",
+      muted: "oklch(95.1% 0.026 236.824)",
     },
   },
 ];

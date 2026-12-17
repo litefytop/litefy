@@ -11,8 +11,7 @@
     "rootDirs": [".", "./.react-router/types"],
     "paths": {
       "@/*": ["./app/*"],
-      "collections/*": ["./.source/*"],
-      "litefy-theme-tint": ["./packages/theme-tint/src/index.ts"]
+      "collections/*": ["./.source/*"]
     },
     "esModuleInterop": true,
     "verbatimModuleSyntax": true,

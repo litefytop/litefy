@@ -6,7 +6,7 @@
 
 1. **UI 库** `app/ui/`：源码分发正本。shadcn 模型——组件按文件复制进用户项目，不发 npm 运行时包，所以正本必须留在应用源码树里。
 2. **文档站** `app/` 其余目录 + `content/` + `public/`：路由、壳层、双语文档、llms 入口。
-3. **CLI** `packages/cli/`：npm 包 `litefy`，按注册表把选中组件源码写入用户项目；`packages/theme-tint/` 是自定义风格的运行时换色引擎。
+3. **CLI** `packages/cli/`：npm 包 `litefy`，按注册表把选中组件源码写入用户项目。
 
 UI 库不搬进 `packages/`：搬出 `app/` 会脱离 Vite/Tailwind 扫描根与 `@/*` 别名。项目边界靠规则声明，不靠目录搬家。
 

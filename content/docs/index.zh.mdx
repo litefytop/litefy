@@ -43,9 +43,9 @@ Litefy 交给你的是组件的实际源码，而不是包里的黑盒，控制�
 
 Litefy 同时是一套代码分发系统，由注册表 schema 与命令行工具 `litefy` 组成：
 
-- `litefy init` 一次性选定风格方案与图标库（lucide、tabler、phosphor 三选一，lucide 默认内联 SVG、零 npm 依赖），并生成 `litefy.json`。
-- `litefy add <组件>` 按依赖把骨架、皮肤、钩子与工具写入项目；`update`、`repair`、`rm`、`clean`、`uninstall` 负责更新、修复与移除。注册表与文档站同域发布，组件源码与方案样式表走同一条分发通道。
-- 想要别的颜色：在站点主题编辑器里调好导出 CSS，或安装 `litefy-theme-tint` 在运行时派生。
+- `litefy init` 选定风格方案与图标库（lucide、tabler、phosphor 三选一，lucide 默认内联 SVG、零 npm 依赖），并生成 `litefy.json`。
+- `litefy add <组件>` 按依赖把骨架、皮肤、钩子与工具写入项目；`litefy style <scheme>` 原地切换风格方案（只替换 `styles/index.css` 与 `styles/design.md`，不动组件与依赖）；`update`、`repair`、`rm`、`clean`、`uninstall` 负责更新、修复与移除。注册表与文档站同域发布，组件源码与方案样式表走同一条分发通道。
+- 想要别的颜色：在站点主题编辑器里调好并导出 CSS，粘进自己的样式表即可。
 
 ## 漂亮的默认值
 

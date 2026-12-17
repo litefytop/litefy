@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseOklch } from "litefy-theme-tint";
+import { parseOklch } from "../app/lib/style-color";
 import { TAILWIND_FAMILIES, TAILWIND_SHADES } from "@/ui/utils/tailwind-palette";
 
 

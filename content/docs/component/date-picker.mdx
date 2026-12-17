@@ -18,6 +18,7 @@ description: Button trigger plus a single calendar panel — one click picks a d
 | Awaiting start | The first click writes the start and moves to awaiting end |
 | Awaiting end | Hovering an available date previews the band from start to hover; leaving the grid clears it |
 | Done | A second click at or after the start commits and closes; an earlier date becomes the new start. Start may equal end |
+| Clear | With a range value present, the calendar icon at the right end becomes a clear button; clicking it clears the value, and an empty range restores the calendar icon |
 
 <ComponentPreview name="date-picker-range" />
 
@@ -56,7 +57,7 @@ Controlled or uncontrolled; the visible month and panel state are internal.
 | `onValueChange` | `(value: Date \| null \| DateRange) => void` | Single commits a `Date`, range commits a `DateRange`; clearing gives `null` or `{ start: null, end: null }` |
 | `label` | `React.ReactNode` | Floating label; with no value and no focus it sits on the value line as the empty-state copy — no placeholder (without a label the trigger shows only the calendar icon) |
 | `separator` | `string` | Text between the two ends in range display, defaults to `–` |
-| `clearText` | `string` | Accessible name of the built-in close icon in range mode, defaults to `Clear` |
+| `clearText` | `string` | Accessible name of the range clear button (which replaces the right-end calendar icon when a value exists), defaults to `Clear` |
 | `invalidText` | `string` | Warning when the start is after the end in range mode, defaults to `Start must not exceed end` |
 | `disabled` | `boolean` | Disables the trigger, clear button and panel |
 | `invalid` | `boolean` | External invalid state — emits `data-invalid` |
