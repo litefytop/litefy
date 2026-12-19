@@ -33,9 +33,6 @@ export interface MultiSelectProps extends Omit<React.ComponentProps<"button">, "
         check?: SlotClassName;
         triggerValue?: string;
         field?: string;
-        footer?: string;
-        hint?: string;
-        hintKey?: string;
     };
     checkNode?: React.ReactNode;
     styles?: {
@@ -130,21 +127,6 @@ export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange
               {selected && (checkNode ?? (<CheckIcon aria-hidden data-selected="true" className={resolveSlotClassName(classNames?.check, { disabled: itemDisabled })}/>))}
             </>);
         }} highlightIndex={highlight} onHighlightChange={setHighlight} isItemDisabled={(option) => disabled || Boolean(option.disabled)} isSelected={(option) => selectedSet.has(option.value)} onToggleCheck={(option) => toggle(option)} getGroup={hasGroups ? (option) => option.group ?? "" : undefined} renderGroupHeader={hasGroups ? (group) => group : undefined} aria-label={typeof label === "string" ? label : undefined} className={classNames?.list} style={styles?.list} classNames={{ item: classNames?.option, groupHeader: classNames?.group }} styles={{ item: styles?.option }}/>
-        <div data-hint-footer="" aria-hidden className={classNames?.footer}>
-        <span data-hint="" className={classNames?.hint}>
-          <kbd data-hint-key="" className={classNames?.hintKey}>↑</kbd>
-          <kbd data-hint-key="" className={classNames?.hintKey}>↓</kbd>
-          <span>Move</span>
-        </span>
-        <span data-hint="" className={classNames?.hint}>
-          <kbd data-hint-key="" className={classNames?.hintKey}>↵</kbd>
-          <span>Toggle</span>
-        </span>
-        <span data-hint="" className={classNames?.hint}>
-          <kbd data-hint-key="" className={classNames?.hintKey}>esc</kbd>
-          <span>Close</span>
-        </span>
-      </div>
       </PopoverContent>
     </>);
 }

@@ -24,6 +24,7 @@
     "gripVertical",
     "listFilter",
     "loader",
+    "mic",
     "minus",
     "moreHorizontal",
     "moveHorizontal",
@@ -290,6 +291,17 @@
         "lucide": "Loader2",
         "tabler": "Loader2",
         "phosphor": "CircleNotch"
+      },
+      "fallback": []
+    },
+    {
+      "name": "mic",
+      "file": "icon-mic",
+      "export": "MicIcon",
+      "sources": {
+        "lucide": "Mic",
+        "tabler": "Microphone",
+        "phosphor": "Microphone"
       },
       "fallback": []
     },

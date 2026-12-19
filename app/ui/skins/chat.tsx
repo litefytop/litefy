@@ -26,7 +26,11 @@ const avatarClasses =
   "mt-0.5 block size-8 shrink-0 overflow-hidden rounded-pill border-hair border-border bg-muted " +
   "object-cover text-center text-sm leading-8 text-muted-fg";
 
+const headerClasses = "flex items-baseline gap-x-2";
+
 const nameClasses = "text-xs leading-4 text-foreground";
+
+const timeClasses = "text-xs leading-4 text-muted-fg";
 
 const contentClasses =
   "flex max-w-full flex-col gap-y-2 text-left text-sm leading-5";
@@ -74,7 +78,9 @@ const skinClassNames = {
   message: messageClasses,
   main: mainClasses,
   avatar: avatarClasses,
+  header: headerClasses,
   name: nameClasses,
+  time: timeClasses,
   content: contentClasses,
   contentBubbleUser: contentBubbleUserClasses,
   contentBubbleAssistant: contentBubbleAssistantClasses,

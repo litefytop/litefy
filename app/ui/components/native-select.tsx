@@ -3,14 +3,11 @@ import * as React from "react";
 import { ChevronDownIcon } from "../icons/icon-chevron-down";
 import { Field } from "./field";
 import type { SelectOption, SelectOptionGroup } from "./select";
-import { TooltipContent, useTooltipWiring } from "./tooltip";
 export interface NativeSelectClassNames {
     field?: string;
     label?: string;
     suffix?: string;
     chevron?: string;
-    hint?: string;
-    hintKey?: string;
 }
 export interface NativeSelectProps extends Omit<React.ComponentProps<"select">, "onChange" | "value" | "defaultValue" | "children" | "className" | "style" | "size" | "multiple"> {
     options: (SelectOption | SelectOptionGroup)[];
@@ -28,11 +25,6 @@ export function NativeSelect({ options, value: controlledValue, defaultValue = "
     const value = isControlled ? controlledValue : uncontrolledValue;
     const flat = React.useMemo(() => options.flatMap((item) => ("options" in item ? item.options : [item])), [options]);
     const filled = flat.some((option) => option.value === value);
-    const uid = React.useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "");
-    const hintId = `hint-${uid}`;
-    const hintAnchor = `--hint-${uid}`;
-    const hintWiring = useTooltipWiring({ popoverId: hintId, anchorName: hintAnchor, delay: 0 });
-    const describedBy = [hintId, props["aria-describedby"]].filter(Boolean).join(" ") || undefined;
     const setSelectRef = (node: HTMLSelectElement | null) => {
         if (node && !filled && node.selectedIndex !== -1) {
             node.selectedIndex = -1;
@@ -51,17 +43,7 @@ export function NativeSelect({ options, value: controlledValue, defaultValue = "
         value={isControlled ? controlledValue : undefined}
         defaultValue={isControlled ? undefined : defaultValue}
         aria-label={typeof label === "string" ? label : ariaLabel}
-        aria-describedby={describedBy}
         onChange={handleChange}
-        onFocus={(event) => {
-          props.onFocus?.(event);
-          if (event.currentTarget.matches(":focus-visible"))
-            hintWiring.focus();
-        }}
-        onBlur={(event) => {
-          props.onBlur?.(event);
-          hintWiring.blur();
-        }}
         className={className}
         style={style}
       >
@@ -73,11 +55,5 @@ export function NativeSelect({ options, value: controlledValue, defaultValue = "
             {item.label}
           </option>))}
       </select>
-      <span aria-hidden data-anchor-name={hintAnchor} className="pointer-events-none absolute right-0 top-0 size-0"/>
-      <TooltipContent id={hintId} anchorName={hintAnchor} delay={0} aria-hidden data-float-side="top" data-float-align="end" data-float-gap={8} className={classNames?.hint}>
-        <kbd className={classNames?.hintKey}>↑</kbd>
-        <kbd className={classNames?.hintKey}>↓</kbd>
-        <span>Select</span>
-      </TooltipContent>
     </Field>);
 }

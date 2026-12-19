@@ -1,0 +1,75 @@
+---
+title: PromptBar 输入栏
+description: AI 对话输入栏——自增高文本域、附件与语音入口、发送与生成中停止
+---
+
+## 安装
+
+<Installation name="promptbar" />
+
+## 用法
+
+自增高对话输入栏，配附件、语音与模型选择。
+
+<ComponentPreview name="promptbar-basic" />
+
+## API 参考
+
+### PromptBar
+
+| 属性            | 类型                                                                           | 描述                                                                       |
+| :-------------- | :----------------------------------------------------------------------------- | :------------------------------------------------------------------------- |
+| `value`         | `string`                                                                       | 受控文本，配合 `onValueChange`                                                 |
+| `defaultValue`  | `string`                                                                       | 非受控初始值                                                                 |
+| `onValueChange` | `(value: string) => void`                                                      | 文本变化                                                                     |
+| `onSubmit`      | `(value: string) => void`                                                      | `Enter` 或点击发送；空文本不触发，非受控提交后清空                                      |
+| `attachItems`   | `MenuConfig[]`                                                                 | 加号按钮的菜单项；传入即把加号换成菜单触发器，优先于 `onAttach`                            |
+| `onAttachSelect`| `(item: MenuItemConfig) => void`                                               | 来源菜单选中回调                                                              |
+| `onAttach`      | `() => void`                                                                   | 传入即渲染附件按钮并回调（未传 `attachItems` 时生效）                                  |
+| `onVoice`       | `() => void`                                                                   | 传入即渲染语音按钮并回调；点击麦克风或文本域内按住 `Alt` 触发                             |
+| `onVoiceEnd`    | `() => void`                                                                   | 录音中再次点击麦克风或松开 `Alt` 时回调，录音态归业务控制                              |
+| `onStop`        | `() => void`                                                                   | `loading` 时停止按钮回调                                                      |
+| `modelLabel`    | `string`                                                                       | 当前模型名，传入即在左侧常驻显示模型触发器                                             |
+| `modelItems`    | `MenuConfig[]`                                                                 | 模型菜单项，项的 `children` 为思考强度二级菜单                                       |
+| `onModelSelect` | `(item: MenuItemConfig) => void`                                               | 模型 / 思考强度选中回调                                                         |
+| `modelLabelAria`| `string`                                                                       | 模型触发器可访问名，默认 `"Select model"`                                          |
+| `modelNode`     | `ReactNode`                                                                    | 模型触发器内容整位覆盖                                                           |
+| `menuClassNames`| `DropdownMenuProps["classNames"]`                                              | 模型菜单外观槽，由皮肤注入                                                         |
+| `recording`     | `boolean`                                                                      | 录音中，麦克风图标切换为波形，文本域保持可输入，根发 `data-recording`，默认 `false`                    |
+| `loading`       | `boolean`                                                                      | 生成中，发送按钮换成停止按钮，默认 `false`                                          |
+| `disabled`      | `boolean`                                                                      | 禁用文本域与全部按钮，默认 `false`                                                |
+| `rows`          | `number`                                                                       | 文本域最小行数，默认 `2`                                                         |
+| `placeholder`   | `string`                                                                       | 占位文字，同时作为文本域缺省可访问名                                                  |
+| `inputLabel`    | `string`                                                                       | 文本域可访问名，覆盖 `placeholder` 缺省，默认 `"Message"`                             |
+| `attachLabel`   | `string`                                                                       | 附件按钮可访问名，默认 `"Add attachment"`                                          |
+| `voiceLabel`    | `string`                                                                       | 语音按钮可访问名，默认 `"Voice input"`                                            |
+| `sendLabel`     | `string`                                                                       | 发送按钮可访问名，默认 `"Send message"`                                           |
+| `stopLabel`     | `string`                                                                       | 停止按钮可访问名，默认 `"Stop generating"`                                        |
+| `leading`       | `ReactNode`                                                                    | 工具行左侧自定义节点，直渲于模型触发器之后                                            |
+| `trailing`      | `ReactNode`                                                                    | 工具行右侧自定义节点，直渲于语音与发送 / 停止之前                                        |
+| `attachNode`    | `ReactNode`                                                                    | 附件图标整位覆盖                                                               |
+| `voiceNode`     | `ReactNode`                                                                    | 语音图标整位覆盖                                                               |
+| `sendNode`      | `ReactNode`                                                                    | 发送图标整位覆盖                                                               |
+| `stopNode`      | `ReactNode`                                                                    | 停止图标整位覆盖                                                               |
+| `className`     | `string`                                                                       | 根元素自定义类，与 `classNames.root` 合并                                          |
+| `classNames`    | `{ root?, input?, toolbar?, leading?, trailing?, model?, modelText?, recordingWave?, attach?, voice?, voiceHint?, voiceHintKey?, send?, stop?, icon? }` | 各槽位自定义类；`icon` 统一给默认图标着装；`voiceHint` / `voiceHintKey` 是麦克风上的 `Alt` 键帽提示；`recordingWave` 是录音态麦克风内的波形 |
+| `styles`        | `{ root?, input?, toolbar?, leading?, trailing? }`                             | 各槽位行内样式                                                                || `...props`      | `React.ComponentProps<"div">`                                                  | 透传到根 `div`；`onChange` / `onKeyDown` / 组合事件落到文本域                         |
+
+## 键盘交互
+
+| 按键        | 描述                                              |
+| :---------- | :------------------------------------------------ |
+| `Enter`     | 提交文本；中文等输入法组合期间不触发                          |
+| `Shift+Enter` | 文本域换行                                        |
+| `按住 Alt`    | 文本域内按住开始语音（触发 `onVoice`），松开触发 `onVoiceEnd`；提示键帽在键盘聚焦麦克风时显示 |
+| `Enter` / `Space` | 激活获得焦点的附件、语音、发送或停止按钮——均为原生 `button` |
+| `Enter` / `Space` | 展开模型菜单；`↑` `↓` 移动、`→` `←` 进出思考强度二级菜单、`Esc` 关闭——均为菜单标准键位 |
+
+## 数据属性
+
+| 属性            | 描述                                   |
+| :-------------- | :------------------------------------- |
+| `[data-loading]` | 位于根元素——生成中态                   |
+| `[data-disabled]` | 位于根元素——禁用态                     |
+| `[data-empty]`  | 位于根元素与文本域——文本为空（仅空白也算空） |
+| `[data-recording]` | 位于根元素——录音中态 |

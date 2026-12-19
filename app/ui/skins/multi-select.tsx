@@ -7,13 +7,6 @@ import {
 } from "./field";
 import { listBoxOptionActiveClasses } from "./listbox";
 
-const hintFooterClasses = /* @__PURE__ */ cn(
-  "flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-1",
-  "pointer-coarse:hidden max-sm:hidden",
-);
-const hintRowClasses = "flex items-center gap-x-2 text-xs text-foreground";
-const hintKeyClasses = "kbd bg-muted text-muted-fg";
-
 const triggerClasses =
   "flex min-h-field w-full min-w-0 flex-wrap items-center gap-1 border-0 bg-transparent px-2 text-left outline-none";
 const triggerDisabledClasses = /* @__PURE__ */ cn(triggerClasses, "cursor-not-allowed");
@@ -78,9 +71,6 @@ export function MultiSelect({
             fieldClassesByState(disabled),
             disabled ? undefined : "cursor-pointer",
           ),
-          footer: hintFooterClasses,
-          hint: hintRowClasses,
-          hintKey: hintKeyClasses,
         },
         classNames,
       )}

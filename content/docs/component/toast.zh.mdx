@@ -35,7 +35,7 @@ description: 基于 store 命令式 API 的全局轻提示组件
 
 | 属性              | 类型                                      | 描述                                                         |
 | --------------- | --------------------------------------- | ---------------------------------------------------------- |
-| `visibleToasts` | `number`                                | 同屏堆叠的最大轻提示数量，默认 `3`；多出的排队等待，不丢弃                            |
+| `visibleToasts` | `number`                                | 同屏堆叠的最大轻提示数量（被固定的不占名额），默认 `3`；多出的排队等待，不丢弃                           |
 | `className`     | `string`                                | 容器自定义类名；默认 `w-full max-w-112`（最大 28rem）                    |
 | `...props`      | `React.ComponentProps<"div">`           | 其余属性透传给容器的 `section` 元素                                    |
 
@@ -57,15 +57,15 @@ description: 基于 store 命令式 API 的全局轻提示组件
 | 属性            | 类型                                                         | 描述                                                                                       |
 | ------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | `id`          | `string \| number`                                         | 轻提示 id；创建时由 store 自动分配                                                                   |
-| `content`     | `React.ReactNode`                                          | 唯一的一句话消息，单行显示、超出省略                                                                    |
+| `content`     | `React.ReactNode`                                          | 唯一的一句话消息，静置单行显示、超出省略；视口展开或被固定时换行显示全文                                                  |
 | `type`        | `"success" \| "error" \| "warning" \| "info"`             | 图标类型；由语义化方法自动设置                                                                          |
 | `icon`        | `React.ReactNode`                                          | 自定义图标，覆盖内置的类型图标，默认 type icon                                                             |
 | `duration`    | `number`                                                   | 自动关闭延迟（毫秒）；`Infinity` 表示不自动关闭，默认 `3000`                                    |
 | `closable`    | `boolean`                                                  | 在轻提示右上角渲染关闭按钮，默认 `false`                                                                 |
 | `onClose`     | `(event: CloseEvent) => void`                              | 关闭开始时以 `type: "auto" \| "manual"` 触发，移除完成后以 `type: "complete"` 触发                        |
 | `isExpanded` | `boolean` | 展开态；视口悬停时由容器注入，展开期间暂停自动关闭计时，默认 `false` |
-| `classNames`  | `{ root?, surface?, icon?, content?, close? }` | `root` 控制单条轻提示卡片，默认 `w-fit min-w-0`，最大宽度为 22rem 与视口宽度减 2rem 的较小值；`surface` 是背景层 |
-| `styles`      | `{ surface?, icon?, content?, close? }` | 各部分内联样式；没有 `root` 槽位，卡片宽度请使用 `classNames.root`                                                                            |
+| `classNames`  | `{ root?, surface?, progress?, icon?, content?, close? }` | `root` 控制单条轻提示卡片，默认 `w-fit min-w-0`，最大宽度为 22rem 与视口宽度减 2rem 的较小值；`surface` 是背景层；`progress` 是底边倒计时进度条 |
+| `styles`      | `{ surface?, progress?, icon?, content?, close? }` | 各部分内联样式；没有 `root` 槽位，卡片宽度请使用 `classNames.root`                                                                            |
 
 #### CloseEvent
 
@@ -88,7 +88,7 @@ description: 基于 store 命令式 API 的全局轻提示组件
 
 #### ToastRoot
 
-轻提示卡片容器。`data-tapped` 为点击态（暂停倒计时）、`data-exiting` 为退场动画态。
+轻提示卡片容器。`data-tapped` 为固定态（暂停倒计时、锁定全文并不参与堆叠）、`data-exiting` 为退场动画态。
 
 | 属性          | 类型               | 描述            |
 | ----------- | ---------------- | ------------- |
@@ -108,7 +108,7 @@ description: 基于 store 命令式 API 的全局轻提示组件
 
 #### ToastContent
 
-单行消息的包装容器。
+消息的包装容器，静置单行截断，阅读态换行显示全文。
 
 | 属性          | 类型               | 描述            |
 | ----------- | ---------------- | ------------- |
@@ -130,17 +130,18 @@ description: 基于 store 命令式 API 的全局轻提示组件
 
 | 按键 | 描述 |
 | --- | --- |
-| `Tab` | 依次到达视口容器 `<section>`（`tabIndex={0}`）与每条设置了 `closable` 的轻提示上的关闭按钮 |
-| `Enter` / `Space` | 激活当前聚焦的关闭按钮——由浏览器自身的按钮点击触发关闭流程 |
+| `Tab` | 依次到达视口容器 `<section>`（`tabIndex={0}`）、每条轻提示卡片（`tabIndex={0}`）与每条设置了 `closable` 的轻提示上的关闭按钮 |
+| `Enter` / `Space` | 在轻提示卡片上切换固定（暂停 / 恢复倒计时）；在关闭按钮上触发关闭流程 |
 
-骨架自身不绑定任何按键，`Escape` 无任何作用。悬停视口或点击卡片暂停倒计时；消息单行，超出省略。
+悬停视口展开列表并暂停全部倒计时，移开即恢复；点击或按 `Enter` / `Space` 固定单条，再次触发按剩余时间续算。静置消息单行省略，视口展开或被固定时换行显示全文。`Escape` 无任何作用。
 
 ## 数据属性
 
 | 属性 | 描述 |
 | --- | --- |
 | `[data-expanded]` | 位于每条轻提示与视口容器——悬停视口暂停倒计时时为 `"true"` |
-| `[data-tapped]` | 位于每条轻提示——被点击（同时暂停倒计时）时存在 |
+| `[data-tapped]` | 位于每条轻提示——被固定（暂停倒计时、全文展开、不参与堆叠）时存在 |
+| `[data-progress]` | 位于每条轻提示——底边倒计时进度条节点，仅 `duration` 为有限值时渲染 |
 | `[data-exiting]` | 位于每条轻提示——正在播放退场动画时为 `"true"` |
 | `[data-stacked]` | 位于每条轻提示——折叠堆叠（悬停展开时消失）的旧卡为 `"true"` |
 | `[data-depth]` | 位于每条轻提示——折叠时的堆叠层级，最前面的卡不渲染该属性 |

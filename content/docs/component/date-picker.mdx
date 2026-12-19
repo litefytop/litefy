@@ -62,13 +62,13 @@ Controlled or uncontrolled; the visible month and panel state are internal.
 | `disabled` | `boolean` | Disables the trigger, clear button and panel |
 | `invalid` | `boolean` | External invalid state — emits `data-invalid` |
 | `firstDayOfWeek` | `0 \| 1` | First day of the week (`0` Sunday, `1` Monday), defaults to `0` |
-| `presets` | `{ label: string; value: Date \| DateRange }[]` | Presets listed beside the calendar; `value` must match `mode` (single takes `Date`, range takes `DateRange`), clicking commits and closes; enabling them drops desktop to the 33px two-column tier and narrow screens to one column at 44px |
+| `presets` | `{ label: string; value: Date \| DateRange }[]` | Presets listed beside the calendar; `value` must match `mode` (single takes `Date`, range takes `DateRange`), clicking commits and closes; enabling them puts the presets beside the calendar at the 33px compact tier at every viewport |
 | `isDateDisabled` | `(date: Date) => boolean` | Disables calendar dates |
 | `weekdayLabels` / `monthLabels` | `string[]` | Replace weekday and month names wholesale for i18n; default English abbreviations |
 | `trailing` | `React.ReactNode` | Extra node at the trigger's right (such as your own clear button), none by default |
 | `onKeyDown` | `React.KeyboardEventHandler<HTMLElement>` | Runs before the built-in key handling; `preventDefault()` cancels it |
 | `className` | `string` | Field root class merged with `classNames.root` |
-| `classNames` | `{ root?; trigger?; icon?; text?; label?; suffix?; trailing?; trailingClose?; presets?; presetList?; preset?; popover?; panel?; invalid?; calendar?: CalendarClassNames }` | `root` field root, `trigger` trigger, `text` display text, `icon` calendar icon box, `label` floating label, `suffix` / `trailing` / `trailingClose` the row end, extra node and built-in close, `presets` / `presetList` / `preset` the presets container, list and rows (vertical column on desktop, chip bar when narrow), `popover` the floating layer, `panel` the calendar panel, `invalid` the range warning; the layer takes the panel width, capped at viewport minus 1rem |
+| `classNames` | `{ root?; trigger?; icon?; text?; label?; suffix?; trailing?; trailingClose?; presets?; presetList?; preset?; popover?; panel?; invalid?; calendar?: CalendarClassNames }` | `root` field root, `trigger` trigger, `text` display text, `icon` calendar icon box, `label` floating label, `suffix` / `trailing` / `trailingClose` the row end, extra node and built-in close, `presets` / `presetList` / `preset` the presets container, list and rows (vertical column on the left), `popover` the floating layer, `panel` the calendar panel, `invalid` the range warning; the layer takes the panel width, capped at viewport minus 1rem |
 | `styles` | `{ root?; trigger?; icon?; text?; trailing?; presets?; presetList?; preset?; popover?; panel?; invalid? }` — all `React.CSSProperties` | Inline styles per slot; no `trailingClose` or `calendar` style slots |
 
 ## Keyboard Interactions

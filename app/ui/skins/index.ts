@@ -81,6 +81,14 @@ export { ContextMenu, ContextMenuHost, useContextMenuTrigger } from "./context-m
 export type { ContextMenuOpenOptions, ContextMenuTriggerOptions } from "@/ui";
 export { DatePicker, datePickerClasses, datePickerFieldSkin } from "./date-picker";
 export type { DatePickerProps } from "@/ui";
+export {
+  DateTimePicker,
+  dateTimePickerClasses,
+  dateTimePickerFieldSkin,
+  dateTimePickerSkinProps,
+} from "./date-time-picker";
+export { toDicomDateTime } from "../components/date-time-picker";
+export type { DateTimePickerProps } from "@/ui";
 export { Dialog, dialog } from "./dialog";
 export { Donut } from "./donut";
 export type { DonutProps } from "@/ui";
@@ -221,6 +229,8 @@ export { Pagination } from "./pagination";
 export type { PaginationProps } from "@/ui";
 export { Password } from "./password";
 export type { PasswordProps } from "@/ui";
+export { PromptBar } from "./promptbar";
+export type { PromptBarProps } from "@/ui";
 export { Popover } from "./popover";
 export type { PopoverProps } from "@/ui";
 export { PreviewCard } from "./preview-card";
@@ -299,6 +309,8 @@ export type {
   WaterfallClassNames,
   WaterfallStyles,
 } from "@/ui";
+export { Waveform } from "./waveform";
+export type { WaveformProps, WaveformClassNames, WaveformStyles } from "@/ui";
 export { Watermark } from "./watermark";
 export type { WatermarkProps } from "@/ui";
 export { useTheme } from "../utils/use-theme";

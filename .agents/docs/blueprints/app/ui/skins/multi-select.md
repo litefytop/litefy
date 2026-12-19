@@ -16,5 +16,4 @@
 3. 面板：`content` 自带完整浮层配方——`rounded-md` + `border-frame` + `accent` + `shadow-elevated` + 圆角补偿 `p-[calc(var(--radius-md)/2)]`（见 `schemes.md`「浮层与面板」第 1 条）；列表只留滚动界（`max-h-96 overflow-y-auto outline-none`）；宽度经 `matchWidth` 锁触发器，受 `max-w-[min(20rem,calc(100vw_-_1rem))]` 封顶。
 4. 分组头：`px-3 py-snug` + `text-sm leading-5` + `control-label` + `foreground`。
 5. 选项行：`flex` + `px-3 py-snug` + `font-field`，键盘高亮（`data-[highlighted=true]`）吃 `listBoxOptionActiveClasses`（`accent` 底 + `accent-fg`，不写 `hover:` 半边）；选中（`data-[selected=true]`）加重字重 + 尾部 Check 图标（`text-primary-independent`）；禁用按 `data-[disabled=true]` 选独立禁用类串，禁用色 + `cursor-not-allowed`，不挂 hover 类。
-6. 键盘提示车道：面板列表下方 footer 提示行——`footer` / `hint` / `hintKey` 三槽本文件内联自答（footer 顶部发丝分隔、面板展开期间常驻、触屏与窄屏整条隐藏；`hint` 行串 `items-center gap-x-2 text-xs text-foreground`；`hintKey` `kbd bg-muted text-muted-fg`）；内容为键帽 `↑` `↓` 配 "Move"、`↵` 配 "Toggle"、`esc` 配 "Close"（骨架渲染，aria-hidden 装饰行）。
 7. 专属令牌：无。

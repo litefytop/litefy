@@ -27,8 +27,8 @@
 - 组合 `ComboboxField` + `ListBox`：`ComboboxField` 管开关与输入框，容器即字段组；`label` 直通 `ComboboxField`，缺省无图标——聚焦即弹候选；`invalid` 映射 `aria-invalid`。
 - `empty` 缺省：fetcher 加载中 "Loading..."，否则 "No data"。
 - ListBox 的 `getKey` 为 `${item}-${index}`；`classNames.item` 优先于 `classNames.list.item`。
-- 面板 ListBox 下方固定键盘提示 footer（`aria-hidden`）：键帽 `↑` `↓` 配 "Move"、`↵` "Select"、`esc` "Close"，键帽节点发 `data-hint-key`；外观归皮肤 `footer` / `hint` / `hintKey` 槽。
-- 槽位：`classNames: panel / item / input / trailing / label / leading / list / footer / hint / hintKey`（panel 映射 `ComboboxField` 的 popover，label / leading / trailing 映射其标签与前后缀包装）、`styles: panel / item`；`leading` 为内容槽，缺省不渲染。
+- 面板无底部键盘提示 footer；方向键打开面板、上下选择、Enter 选中、Esc 关闭写进文档「键盘交互」表，不在浮层内渲染键帽提示。
+- 槽位：`classNames: panel / item / input / trailing / label / leading / list`（panel 映射 `ComboboxField` 的 popover，label / leading / trailing 映射其标签与前后缀包装）、`styles: panel / item`；`leading` 为内容槽，缺省不渲染。
 
 ### ComboboxField（同文件字段底座）
 

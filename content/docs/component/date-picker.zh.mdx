@@ -64,13 +64,13 @@ description: 按钮触发器 + 单日历面板——点一次选一天，`mode="
 | `disabled`        | `boolean`                                            | 禁用触发按钮、关闭按钮与面板                                                                    |
 | `invalid`         | `boolean`                                            | 外部校验失败状态——发出 `data-invalid`                                                          |
 | `firstDayOfWeek`  | `0 \| 1`                                             | 每周第一天（`0` = 周日，`1` = 周一），默认 `0`                                                               |
-| `presets`         | `{ label: string; value: Date \| DateRange }[]`       | 日历旁挂 list 的快捷项；`value` 形态须与 `mode` 匹配（single 认 `Date`，range 认 `DateRange`），点击提交并关面板；传入后桌面双列走 33px 紧凑档，窄屏单列回 44px 触控档 |
+| `presets`         | `{ label: string; value: Date \| DateRange }[]`       | 日历旁挂 list 的快捷项；`value` 形态须与 `mode` 匹配（single 认 `Date`，range 认 `DateRange`），点击提交并关面板；传入后日历旁挂左列快捷项（33px 紧凑档，不分断点） |
 | `isDateDisabled`  | `(date: Date) => boolean`                            | 禁用日历中日期的判断函数                                                                                  |
 | `weekdayLabels` / `monthLabels` | `string[]`                              | 国际化时整体替换星期与月份名，默认英文缩写 / 英文月份                                                           |
 | `trailing`        | `React.ReactNode`                                    | 触发按钮右侧的附加节点（如调用方自带的清除钮），默认不渲染                                            |
 | `onKeyDown`       | `React.KeyboardEventHandler<HTMLElement>`           | 在内置按键处理之前执行；`preventDefault()` 可取消内置行为                                              |
 | `className`       | `string`                                             | 字段根节点自定义类名，与 `classNames.root` 合并                                                              |
-| `classNames`      | `{ root?: string; trigger?: string; icon?: string; text?: string; label?: string; suffix?: string; trailing?: string; trailingClose?: string; presets?: string; presetList?: string; preset?: string; popover?: string; panel?: string; invalid?: string; calendar?: CalendarClassNames }` | `root` 控制字段根节点，`trigger` 控制触发按钮，`text` 控制显示文本，`icon` 控制右端日历图标盒，`label` 控制浮动标签，`suffix` / `trailing` / `trailingClose` 控制行尾容器、附加节点与内置关闭钮，`presets` / `presetList` / `preset` 控制快捷容器、快捷项列表与行（桌面左列竖排、窄屏横排 chip 条），`popover` 控制浮层，`panel` 控制日历面板，`invalid` 控制区间错误文案；浮层随面板自然宽，受视口宽度减 1rem 限制 |
+| `classNames`      | `{ root?: string; trigger?: string; icon?: string; text?: string; label?: string; suffix?: string; trailing?: string; trailingClose?: string; presets?: string; presetList?: string; preset?: string; popover?: string; panel?: string; invalid?: string; calendar?: CalendarClassNames }` | `root` 控制字段根节点，`trigger` 控制触发按钮，`text` 控制显示文本，`icon` 控制右端日历图标盒，`label` 控制浮动标签，`suffix` / `trailing` / `trailingClose` 控制行尾容器、附加节点与内置关闭钮，`presets` / `presetList` / `preset` 控制快捷容器、快捷项列表与行（左侧竖列），`popover` 控制浮层，`panel` 控制日历面板，`invalid` 控制区间错误文案；浮层随面板自然宽，受视口宽度减 1rem 限制 |
 | `styles`          | `{ root?; trigger?; icon?; text?; trailing?; presets?; presetList?; preset?; popover?; panel?; invalid? }` —— 值均为 `React.CSSProperties` | 各槽位内联样式；没有 `trailingClose` 或 `calendar` 样式槽位 |
 
 ## 键盘交互

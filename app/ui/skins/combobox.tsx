@@ -5,13 +5,6 @@ import { popoverPanelLayoutClasses } from "./popover";
 import { fieldClasses, fieldDisabledClasses, fieldLabelClasses } from "./field";
 import { listBoxClasses, listBoxPanelRowClasses, listBoxViewportClasses } from "./listbox";
 
-const hintFooterClasses = /* @__PURE__ */ cn(
-  "flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-1",
-  "pointer-coarse:hidden max-sm:hidden",
-);
-const hintRowClasses = "flex items-center gap-x-2 text-xs text-foreground";
-const hintKeyClasses = "kbd bg-muted text-muted-fg";
-
 const rootLayoutClasses = "relative";
 
 const inputLayoutClasses =
@@ -60,9 +53,6 @@ export function Combobox({ className, classNames, disabled, ...props }: Combobox
         panel: /* @__PURE__ */ cn(comboboxFieldClasses.content, classNames?.panel),
         item: /* @__PURE__ */ cn(panelRowClasses, classNames?.item ?? classNames?.list?.item),
         list: mergeSlots({ ...listBoxClasses, item: panelRowClasses, viewport: viewportInPanel }, classNames?.list),
-        footer: hintFooterClasses,
-        hint: hintRowClasses,
-        hintKey: hintKeyClasses,
       }}
     />
   );

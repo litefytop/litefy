@@ -19,17 +19,24 @@ const rootClasses = /* @__PURE__ */ cn(
   "group/toast pointer-events-auto relative isolate z-10 flex w-fit min-w-0 items-center gap-2 overflow-hidden",
   "max-w-[min(22rem,calc(100vw_-_2rem))]",
   "rounded-md border-frame border-border bg-background py-2 px-3 text-sm text-foreground shadow-hint",
+  "cursor-pointer focus-visible:focus-ring",
   stackClasses,
 );
 
 const surfaceClasses = "pointer-events-none absolute inset-0 -z-10 isolate bg-background";
+
+const progressClasses = "pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary";
 
 const iconClasses = /* @__PURE__ */ cn(
   "shrink-0 cursor-pointer text-info-independent",
   "data-[type=success]:text-success-independent data-[type=error]:text-destructive-independent data-[type=warning]:text-warning-independent",
 );
 
-const contentClasses = "min-w-0 cursor-pointer truncate group-has-[button]/toast:pr-5";
+const contentClasses = /* @__PURE__ */ cn(
+  "min-w-0 cursor-pointer truncate group-has-[button]/toast:pr-5",
+  "group-data-[tapped]/toast:whitespace-normal group-data-[expanded=true]/toast:whitespace-normal",
+  "group-data-[tapped]/toast:wrap-anywhere group-data-[expanded=true]/toast:wrap-anywhere",
+);
 
 const closeClasses = /* @__PURE__ */ cn(
   "absolute top-1.5 end-1.5 cursor-pointer rounded-sm p-1 text-foreground opacity-0",
@@ -40,6 +47,7 @@ const closeClasses = /* @__PURE__ */ cn(
 const skinClassNames = {
   root: rootClasses,
   surface: surfaceClasses,
+  progress: progressClasses,
   icon: iconClasses,
   content: contentClasses,
   close: closeClasses,

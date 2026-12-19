@@ -13,7 +13,7 @@ const listBoxSizeClasses = {
 export const listBoxWidthClasses = listBoxSizeClasses;
 
 export const listBoxViewportClasses =
-  "w-full min-w-0 overflow-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " +
+  "max-h-64 w-full min-w-0 overflow-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " +
   "[&_ol]:m-0 [&_ol]:list-none [&_ol]:p-0 [&_ul]:m-0 [&_ul]:list-none [&_ul]:p-0 [&>div]:block";
 
 export const listBoxFrameClasses = "border-frame border-border shadow-frame";

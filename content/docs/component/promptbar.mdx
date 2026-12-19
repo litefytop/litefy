@@ -1,0 +1,76 @@
+---
+title: PromptBar
+description: AI chat input — auto-growing textarea, attachment and voice entrances, send and stop while generating
+---
+
+## Installation
+
+<Installation name="promptbar" />
+
+## Usage
+
+Auto-growing chat input with attachment, voice and model menu.
+
+<ComponentPreview name="promptbar-basic" />
+
+## API Reference
+
+### PromptBar
+
+| Prop            | Type                                                                           | Description                                                                       |
+| :-------------- | :----------------------------------------------------------------------------- | :-------------------------------------------------------------------------------- |
+| `value`         | `string`                                                                       | Controlled text, pair with `onValueChange`                                          |
+| `defaultValue`  | `string`                                                                       | Uncontrolled initial text                                                          |
+| `onValueChange` | `(value: string) => void`                                                      | Text change                                                                        |
+| `onSubmit`      | `(value: string) => void`                                                      | `Enter` or send click; empty text does not fire, uncontrolled clears after submit     |
+| `attachItems`   | `MenuConfig[]`                                                                 | Menu rows for the plus button; turns the plus into a menu trigger, wins over `onAttach` |
+| `onAttachSelect`| `(item: MenuItemConfig) => void`                                               | Source menu selection callback                                                       |
+| `onAttach`      | `() => void`                                                                   | Render the attachment button and fire on click (when `attachItems` is unset)          |
+| `onVoice`       | `() => void`                                                                   | Render the voice button and fire on click or when holding `Alt` in the textarea      |
+| `onVoiceEnd`    | `() => void`                                                                   | Fires when the mic is clicked again while recording or `Alt` is released; the recording state stays with the consumer |
+| `onStop`        | `() => void`                                                                   | Stop button callback while `loading`                                               |
+| `modelLabel`    | `string`                                                                       | Current model name; renders the model trigger at the left when provided            |
+| `modelItems`    | `MenuConfig[]`                                                                 | Model menu items; an item's `children` are its thinking-strength submenu           |
+| `onModelSelect` | `(item: MenuItemConfig) => void`                                               | Model / thinking-strength selection callback                                       |
+| `modelLabelAria`| `string`                                                                       | Model trigger accessible name, defaults to `"Select model"`                        |
+| `modelNode`     | `ReactNode`                                                                    | Full override of the model trigger content                                         |
+| `menuClassNames`| `DropdownMenuProps["classNames"]`                                              | Model menu appearance slots, injected by the skin                                  |
+| `recording`     | `boolean`                                                                      | Recording; the mic icon swaps to a waveform while the textarea stays editable, root emits `data-recording` |
+| `loading`       | `boolean`                                                                      | Generating; swaps send for stop, defaults to `false`                               |
+| `disabled`      | `boolean`                                                                      | Disable textarea and all buttons, defaults to `false`                              |
+| `rows`          | `number`                                                                       | Minimum textarea rows, defaults to `2`                                             |
+| `placeholder`   | `string`                                                                       | Placeholder, also the textarea's default accessible name                           |
+| `inputLabel`    | `string`                                                                       | Textarea accessible name, overrides the `placeholder` default, defaults to `"Message"` |
+| `attachLabel`   | `string`                                                                       | Attachment button accessible name, defaults to `"Add attachment"`                  |
+| `voiceLabel`    | `string`                                                                       | Voice button accessible name, defaults to `"Voice input"`                          |
+| `sendLabel`     | `string`                                                                       | Send button accessible name, defaults to `"Send message"`                          |
+| `stopLabel`     | `string`                                                                       | Stop button accessible name, defaults to `"Stop generating"`                       |
+| `leading`       | `ReactNode`                                                                    | Custom node at the toolbar's left, rendered after the model trigger                  |
+| `trailing`      | `ReactNode`                                                                    | Custom node at the toolbar's right, rendered before voice and send / stop            |
+| `attachNode`    | `ReactNode`                                                                    | Full override of the attachment icon                                               |
+| `voiceNode`     | `ReactNode`                                                                    | Full override of the voice icon                                                    |
+| `sendNode`      | `ReactNode`                                                                    | Full override of the send icon                                                     |
+| `stopNode`      | `ReactNode`                                                                    | Full override of the stop icon                                                     |
+| `className`     | `string`                                                                       | Root class, merged with `classNames.root`                                          |
+| `classNames`    | `{ root?, input?, toolbar?, leading?, trailing?, model?, modelText?, recordingWave?, attach?, voice?, voiceHint?, voiceHintKey?, send?, stop?, icon? }` | Per-slot classes; `icon` styles default glyphs; `voiceHint` / `voiceHintKey` are the `Alt` keycap hint on the mic; `recordingWave` styles the waveform inside the mic while recording |
+| `styles`        | `{ root?, input?, toolbar?, leading?, trailing? }`                             | Per-slot inline styles                                                             |
+| `...props`      | `React.ComponentProps<"div">`                                                  | Spread to the root `div`; `onChange` / `onKeyDown` / composition events go to the textarea |
+
+## Keyboard interaction
+
+| Key               | Description                                                        |
+| :---------------- | :----------------------------------------------------------------- |
+| `Enter`           | Submit text; suppressed during IME composition                       |
+| `Shift+Enter`     | New line in the textarea                                            |
+| `Hold Alt`        | Hold in the textarea to start voice (fires `onVoice`), release fires `onVoiceEnd`; the keycap hint shows when the mic is keyboard-focused |
+| `Enter` / `Space` | Activate a focused attachment, voice, send or stop button — all native `button` |
+| `Enter` / `Space` | Open the model menu; `↑` `↓` move, `→` `←` enter / leave the thinking-strength submenu, `Esc` closes — standard menu keys |
+
+## Data attributes
+
+| Attribute         | Description                                             |
+| :---------------- | :------------------------------------------------------ |
+| `[data-loading]`  | On the root — generating state                          |
+| `[data-disabled]` | On the root — disabled state                            |
+| `[data-empty]`    | On the root and textarea — empty text (whitespace counts as empty) |
+| `[data-recording]`| On the root — recording state                                      |

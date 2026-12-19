@@ -1,6 +1,6 @@
 # Forms and fields
 
-Field shell: controls that take `label` / `description` render their own field shell (label floating into the upper border notch, description below, plus an error row) — never hand-write that shell. Validation is not a control prop: wrap the control in `FormField` and spread its two plain props, `{ invalid, error }`.
+Field shell: controls that take `label` / `description` / `error` render their own field shell (label floating into the upper border notch, description below, plus an error row; `invalid` marks the frame) — never hand-write that shell, and never pair an external label, helper text or error line beside the control unless the developer explicitly asks for a custom layout. Validation is not a control prop: wrap the control in `FormField` and spread its two plain props, `{ invalid, error }`; the two props can also be passed directly to show the built-in error state.
 
 ## Form
 
@@ -101,6 +101,15 @@ Field shell: controls that take `label` / `description` render their own field s
 - `mode="range"` reuses one panel: first click sets the start, hover previews the band, second click commits (a date earlier than the start becomes the new start; start may equal end). Reopening with a start but no end continues from the end; `Esc` keeps the start. Once the range has a value, the clear button replaces the calendar icon at the right end instead of sitting beside it; clearing leaves the panel state unchanged.
 - `presets` adds a vertical shortcut column; the matching preset is bolded with a check, and the date math stays with the caller.
 
+## DateTimePicker
+
+- Full date + time picker in one field (`value` is a native `Date`); the trigger shows 24-hour `YYYY-MM-DD HH:mm`. `label` carries the empty state — there is no placeholder.
+- Date and time are one flow: picking a date commits at the current time (defaults to 00:00) and keeps the panel open; picking an hour or minute commits immediately as well. Picking a time before any date uses today as the date.
+- `minuteStep` shrinks the minute column (default 1); `hourLabel` / `minuteLabel` rename and localize both the column headers and their accessible names; `isDateDisabled` restricts selectable dates. The hour and minute columns are narrow strips six option rows tall (matching the calendar weeks), with their headers aligned to the calendar weekday row and scrolling inside themselves.
+- Once a value exists, the clear button replaces the calendar icon at the right end; `Backspace` also clears, and clearing calls `onValueChange(null)`.
+- `toDicomDateTime(date)` returns the local wall time as the 14-digit DICOM DT string `YYYYMMDDHHMMSS` (no fraction or offset; values committed by the picker have `00` seconds). Use it when filling DICOM worklist fields; parse DICOM strings in the caller.
+- For date-only choices use DatePicker; the picker has no range mode — use two fields for a start / end pair.
+
 ## Calendar
 
 - `isDateDisabled` restricts selectable dates; restricted dates stay visible and disabled, with the same cell size.
@@ -165,3 +174,20 @@ Field shell: controls that take `label` / `description` render their own field s
 
 - The keyboard selection list used inside pickers (Select, Combobox, Command, Cascader); dense panels reuse its row classes instead of a size prop.
 - `items` + `renderItem`; never lay out static content with it, and never call a static list a ListBox.
+
+## PromptBar
+
+- AI chat input that pairs with `Chat` (message list); auto-growing textarea via CSS `field-sizing-content` — no JS height measurement. Single shape copied from the ReactBits prompt bar: the field is one theme-rounded card (`rounded-xl`, the scheme ladder answers the radius), textarea on top, toolbar row below with attachment then the model trigger at the left and the mic then the send tile at the right. Every toolbar button is the same `size-9` circle.
+- Controlled `value` / `onValueChange` or uncontrolled `defaultValue`. `Enter` submits (blank text, `disabled` and `loading` blocked), `Shift+Enter` inserts a newline, and IME composition never submits. Uncontrolled clears after submit; controlled leaves clearing to the caller.
+- `attachItems` (MenuConfig[]) turns the plus into a menu trigger (ReactBits-style source rows: name label + `shortcut` slot as the muted description) and wins over the plain `onAttach` button channel; `onAttachSelect` receives the picked row. Both the attach and model menus open upward above the input area (never drop below the bar) on a wide panel, so label + description never ellipsize.
+- Optional `onAttach` / `onVoice` / `onStop` render those buttons only when provided; `loading` swaps send for stop; `leading` / `trailing` are free toolbar slots; `attachNode` / `voiceNode` / `sendNode` / `stopNode` fully override each icon (`voiceNode` also overrides the recording waveform).
+- Voice keyboard twin: holding `Alt` in the textarea fires `onVoice` (once, repeat-guarded), releasing fires `onVoiceEnd` — the component owns the gesture and the callbacks; the recording boolean and real capture stay with the consumer. A `kbd Alt` tooltip hint pops when the mic is keyboard-focused (`voiceHint` / `voiceHintKey` slots, same recipe as the password hint).
+- `modelLabel` (required to show the model area) keeps the current model visible at the toolbar's left and opens a `DropdownMenu`; `modelItems` are `MenuConfig[]` where each model item's `children` are its thinking-strength submenu. `onModelSelect` receives the picked `MenuItemConfig`. Model names and thinking levels are consumer data — the component ships none. `modelNode` overrides the trigger content; `menuClassNames` carries menu appearance (the skin injects it).
+- `recording` swaps ONLY the mic icon for a decorative `Waveform` (5 bars) inside the same `size-9` button — ReactBits / Codex style; the textarea stays editable and nothing covers the bar. The mic click is a toggle: idle click fires `onVoice`, recording click fires `onVoiceEnd`. The transcript landing in the draft is the consumer's job (fill `value` yourself, like ReactBits' `onDictate` returning a transcript), as is real capture (permission, AudioContext, transcription).
+- Blueprints: `blueprints/app/ui/{components,skins}/promptbar.md`.
+
+## Waveform
+
+- Decorative recording bars: a row of equal-height bars whose `scaleY` rotates through preset height sequences. No microphone permission, no audio analysis — the animation is purely visual feedback for a recording state.
+- `active` gates playback (and is suppressed under reduced motion); `seed` deterministically picks one of the preset sequences so SSR and client agree, with per-instance variety; `bars` sets the count, `step` the frame interval; idle and reduced-motion show a static frame rather than hiding.
+- Only `transform` animates (tokenized `transition-transform`), so it respects the motion budget; roots carry `role="img"` + `label`, bars are `aria-hidden`.

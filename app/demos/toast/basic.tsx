@@ -13,7 +13,7 @@ export default function Demo() {
   return (
     <div className="flex flex-col gap-3 items-center">
       <Toaster />
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap justify-center gap-3">
         <Button
           data-variant="outline"
           onClick={() => Toaster.success({ content: "Changes saved" })}
@@ -38,11 +38,24 @@ export default function Demo() {
         >
           Info
         </Button>
+      </div>
+      <div className="flex flex-wrap justify-center gap-3">
         <Button
           data-variant="outline"
           onClick={() => Toaster.info({ content: "New version available", closable: true })}
         >
           Closable
+        </Button>
+        <Button
+          data-variant="outline"
+          onClick={() =>
+            Toaster.warning({
+              content:
+                "Webhook delivery failed: https://hooks.example.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX",
+            })
+          }
+        >
+          Long token
         </Button>
         <Button
           data-variant="outline"

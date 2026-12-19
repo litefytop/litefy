@@ -24,9 +24,6 @@ export interface SelectClassNames {
     empty?: string;
     field?: string;
     suffix?: string;
-    footer?: string;
-    hint?: string;
-    hintKey?: string;
 }export interface SelectProps extends Omit<React.ComponentProps<"button">, "onChange" | "value" | "defaultValue" | "children" | "type" | "className" | "style"> {
     options: (SelectOption | SelectOptionGroup)[];
     value?: string;
@@ -207,21 +204,6 @@ export function Select({ options, value: controlledValue, defaultValue = "", onV
                 setOpenState(false);
         }} anchorName={anchorName} placement={{ side: "bottom", align, gap: 4, matchWidth: matchTriggerWidth }} autofocus={false} className={classNames?.panel} style={styles?.panel}>
         <ListBox id={`${anchorName}-panel`} items={flat} getKey={(option) => option.value} renderItem={(option) => option.label} empty="No options available" highlightIndex={highlightIndex} onHighlightChange={setHighlightIndex} onSelect={(option) => selectOption(option)} isItemDisabled={(option) => Boolean(disabled || option.disabled)} isSelected={(option) => option.value === value} getGroup={optionGroup ? (option) => optionGroup.get(option) ?? "" : undefined} renderGroupHeader={optionGroup ? (group) => group : undefined} aria-label={typeof label === "string" ? label : undefined} className={classNames?.list} classNames={{ item: classNames?.option, empty: classNames?.empty, groupHeader: classNames?.label }}/>
-        <div data-hint-footer="" aria-hidden className={classNames?.footer}>
-          <span data-hint="" className={classNames?.hint}>
-            <kbd data-hint-key="" className={classNames?.hintKey}>↑</kbd>
-            <kbd data-hint-key="" className={classNames?.hintKey}>↓</kbd>
-            <span>Move</span>
-          </span>
-          <span data-hint="" className={classNames?.hint}>
-            <kbd data-hint-key="" className={classNames?.hintKey}>↵</kbd>
-            <span>Select</span>
-          </span>
-          <span data-hint="" className={classNames?.hint}>
-            <kbd data-hint-key="" className={classNames?.hintKey}>esc</kbd>
-            <span>Close</span>
-          </span>
-        </div>
       </PopoverContent>
     </>);
 }

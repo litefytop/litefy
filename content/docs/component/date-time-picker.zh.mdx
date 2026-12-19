@@ -1,0 +1,82 @@
+---
+title: Date Time Picker 日期时间选择器
+description: 按钮触发器 + 日历与时 / 分双列——选完整日期时间，值可直接转纯数字 DICOM 格式
+---
+
+## 安装
+
+<Installation name="date-time-picker" />
+
+## 用法
+
+<ComponentPreview name="date-time-picker-basic" />
+
+### 禁用
+
+<ComponentPreview name="date-time-picker-disabled" />
+
+## 解剖
+
+```tsx
+<DateTimePicker>
+  <Field>
+    <Button />
+  </Field>
+  <PopoverContent>
+    <Calendar />
+    <ListBox />
+  </PopoverContent>
+</DateTimePicker>
+```
+
+## API 参考
+
+### DateTimePicker
+
+受控/非受控皆可；值为单个完整日期时间（本地时区），提交时秒与毫秒归零。
+
+| 属性 | 类型 | 描述 |
+| :--- | :--- | :--- |
+| `value` | `Date \| null` | 受控值 |
+| `defaultValue` | `Date \| null` | 初始值（非受控） |
+| `onValueChange` | `(value: Date \| null) => void` | 选日期、选时或选分后立即回调新 `Date`；清空时回调 `null` |
+| `label` | `React.ReactNode` | 浮动标签，空值未聚焦时停在值线上承担空态文案；不提供 placeholder（无标签时触发器只留右端日历图标） |
+| `clearText` | `string` | 清除按钮（有值时替代右端日历图标）的可访问名，默认 `Clear` |
+| `hourLabel` | `string` | 小时列的可访问名与表头文案，默认 `Hour` |
+| `minuteLabel` | `string` | 分钟列的可访问名与表头文案，默认 `Minute` |
+| `minuteStep` | `number` | 分钟列步长（取整数钳到 1–60），默认 `1` |
+| `isDateDisabled` | `(date: Date) => boolean` | 禁用日历中日期的判断函数 |
+| `disabled` | `boolean` | 禁用触发按钮、清除按钮、日历与时分两列 |
+| `invalid` | `boolean` | 外部校验失败状态——发出 `data-invalid` |
+| `firstDayOfWeek` | `0 \| 1` | 每周第一天（`0` = 周日，`1` = 周一），默认 `0` |
+| `weekdayLabels` / `monthLabels` | `string[]` | 国际化时整体替换星期与月份名，默认英文缩写 / 英文月份 |
+| `trailing` | `React.ReactNode` | 触发按钮右侧的附加节点（如调用方自带的清除钮），默认不渲染 |
+| `onKeyDown` | `React.KeyboardEventHandler<HTMLElement>` | 在内置按键处理之前执行；`preventDefault()` 可取消内置行为 |
+| `className` | `string` | 字段根节点自定义类名，与 `classNames.root` 合并 |
+| `classNames` | `{ root?: string; trigger?: string; icon?: string; text?: string; label?: string; suffix?: string; trailing?: string; trailingClose?: string; popover?: string; body?: string; panel?: string; calendar?: CalendarClassNames; time?: string; timeColumn?: string; timeHeader?: string; timeList?: string; timeListRoot?: string; timeOption?: string }` | `root` 控制字段根节点，`trigger` 控制触发按钮，`text` 控制显示文本，`icon` 控制右端日历图标盒，`label` 控制浮动标签，`suffix` / `trailing` / `trailingClose` 控制行尾容器、附加节点与内置清除钮，`popover` 控制浮层，`body` 控制日历与时间双栏容器，`panel` 控制日历面板，`time` / `timeColumn` / `timeHeader` / `timeList` / `timeListRoot` / `timeOption` 控制时间区、列容器、列头、列表视口、列表根与选项行（窄条两列、列高 6 格、列头与日历星期行平齐、列内滚动）；显示文本为 24 小时制 `YYYY-MM-DD HH:mm` |
+| `styles` | `{ root?; trigger?; icon?; text?; trailing?; popover?; body?; panel?; time?; timeColumn?; timeHeader?; timeList?; timeListRoot?; timeOption? }` —— 值均为 `React.CSSProperties` | 各槽位内联样式；没有 `suffix`、`trailingClose` 或 `calendar` 样式槽位 |
+
+### toDicomDateTime
+
+`toDicomDateTime(date: Date): string`——返回本地时间的 14 位纯数字 `YYYYMMDDHHMMSS`（DICOM DT 去掉小数秒与时区段）；组件提交的值秒恒为 `00`。
+
+## 键盘交互
+
+| 按键 | 描述 |
+| --- | --- |
+| `Space` / `Enter` | 打开或关闭面板 |
+| `Escape` | 关闭面板 |
+| `ArrowDown` | 打开面板并将焦点移入面板 |
+| `Backspace` | 清除已选值并触发 `onValueChange(null)` |
+
+面板打开期间，`ArrowDown` / `ArrowUp` 将焦点移入面板的第一个 / 最后一个控件；时分列内 `ArrowUp` / `ArrowDown` 移动高亮、`Enter` / `Space` 选中；日历方向键归 `Calendar`。
+
+## 数据属性
+
+| 属性 | 描述 |
+| --- | --- |
+| `[data-open]` | 位于根元素上——面板打开期间存在 |
+| `[data-invalid]` | 位于根元素上——传入 `invalid` 时存在 |
+| `[data-disabled]` | 位于根元素上——整个日期时间选择器禁用时存在 |
+| `data-selected` | 时分选项行是当前已选时 / 分 |
+| `data-highlighted` | 时分选项行处于键盘或指针高亮 |

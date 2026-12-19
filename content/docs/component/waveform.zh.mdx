@@ -1,0 +1,41 @@
+---
+title: Waveform 装饰波形
+description: 录音态的装饰性声波条——预置高度序列轮转，只在录音时起伏，不采集真实音频
+---
+
+## 安装
+
+<Installation name="waveform" />
+
+## 用法
+
+纯装饰录音波形，不采集音频；`active` 时预置高度序列轮转起伏。
+
+<ComponentPreview name="waveform-basic" />
+
+## API 参考
+
+### Waveform
+
+| 属性         | 类型                              | 描述                                             |
+| :---------- | :-------------------------------- | :---------------------------------------------- |
+| `active`    | `boolean`                         | 播放开关，为真且未开启减动效时起伏，默认 `false`               |
+| `bars`      | `number`                          | 竖条数量，默认 `24`                                 |
+| `seed`      | `number`                          | 选择高度序列的确定性种子，默认 `0`                        |
+| `step`      | `number`                          | 换帧间隔毫秒，默认 `90`                               |
+| `label`     | `string`                          | 可访问名，默认 `"Recording"`                          |
+| `className` | `string`                          | 根元素自定义类                                        |
+| `classNames`| `{ root?, bar?: string }`         | 根与竖条槽位自定义类                                    |
+| `styles`    | `{ root?, bar?: CSSProperties }`  | 根与竖条槽位行内样式                                    |
+| `...props`  | `React.ComponentProps<"div">`     | 透传到根 `div`                                     |
+
+## 键盘交互
+
+本组件不接管任何按键——它是播报录音状态的区域，不是控件。
+
+## 数据属性
+
+| 属性 | 描述 |
+| :--- | :--- |
+| `[data-active]` | 位于根元素——录音开关态 |
+| `[data-playing]` | 位于根元素——实际播放态（录音中且未开启减动效） |

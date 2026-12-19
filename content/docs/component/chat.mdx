@@ -45,10 +45,10 @@ description: AI conversation stream — role avatars and names, status, message 
 | `renderMessageContent` | `(message) => ReactNode` | Full-content render override |
 | `size` | `"sm" \| "md" \| "lg" \| "xl"` | Maximum widths of 20, 24, 28, and 32rem respectively, defaults to `"xl"` |
 | `className` | `string` | Custom classes on the root element, merged with `classNames.root`; defaults to `w-full min-w-0` |
-| `classNames` | `{ root?, list?, message?, main?, avatar?, name?, content?, contentBubbleUser?, contentBubbleAssistant?, contentPlain?, contentError?, contentItem?, actions?, action?, hints?, hint?, typing?, typingDot?: string }` | Custom classes per slot; the skeleton mounts only the selected bubble variant on the content block based on (mode, user) (`contentBubbleUser` / `contentBubbleAssistant` / `contentPlain`), layers `contentError` onto failed rows, and uses `typing` for the typing-dot container and `typingDot` for the three dots |
+| `classNames` | `{ root?, list?, message?, main?, avatar?, header?, name?, time?, content?, contentBubbleUser?, contentBubbleAssistant?, contentPlain?, contentError?, contentItem?, actions?, action?, hints?, hint?, typing?, typingDot?: string }` | Custom classes per slot; `header` is the name row container (name and time) and `time` is the timestamp text, omitted when `message.time` is empty; the skeleton mounts only the selected bubble variant on the content block based on (mode, user) (`contentBubbleUser` / `contentBubbleAssistant` / `contentPlain`), layers `contentError` onto failed rows, and uses `typing` for the typing-dot container and `typingDot` for the three dots |
 | `...props` | `React.ComponentProps<"div">` | Spread onto the root `div` |
 
-`ChatMessage`: `{ id, role, content?: string \| ContentItem[], status? }`.
+`ChatMessage`: `{ id, role, content?: string \| ContentItem[], status?, time? }`; `time` is the timestamp text beside the name and stays hidden when unset.
 
 Six statuses: `queued` / `in_progress` / `incomplete` / `completed` / `failed` / `cancelled`.
 

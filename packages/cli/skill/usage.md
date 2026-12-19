@@ -32,7 +32,7 @@ Cross-component defaults for generating UI with Litefy. Per-component usage live
 ## Page Width
 
 - Width limits follow the page type: only document and text-reading pages — docs, guides, long-form articles, editorial pages — cap their content width, centering a reading column with running text on the `max-w-[40em]` measure.
-- Dashboard, chart and table pages are not width-limited: their page container runs the full width of its host (`w-full min-w-0`, no `max-w-*` cap), and grid columns are added by breakpoint as width grows. Never wrap a dashboard, a chart or a table in the reading measure.
+- A page that contains a table is exempt from the reading measure, even when the rest of the page is prose: its page container runs the full width of its host (`w-full min-w-0`, no `max-w-*` cap) — tables need every available pixel to avoid horizontal scrolling. Dashboard and chart pages are not width-limited either, and grid columns are added by breakpoint as width grows. Never wrap a page with a table, a dashboard or a chart in the reading measure.
 - Tables fill the available width and should not need horizontal scrolling at desktop widths: share width with column `span` weights, use fixed `width` sparingly and keep the column sum inside the container, send long free text through `collapse` (single-line Ellipsis + full-text popover) or `maxWidth`, and let secondary cells wrap or shorten. The table frame's horizontal scroll is a narrow-viewport fallback, not the default layout.
 
 ## Variants and States
@@ -62,6 +62,8 @@ Cross-component defaults for generating UI with Litefy. Per-component usage live
 25. NumberStepper is the inline stepper (no label slot) for compact quantity selection on cards and list rows; number inputs with a field shell use NumberField.
 
 The field shell and the mechanics of the three label layouts are documented in [Input](https://litefy.top/en/docs/component/input); validation is composed explicitly with `FormField` (see Forms).
+
+The control owns its label and error row: pass `label` / `description` / `error` (with `invalid` marking the frame) to the control itself, never pair an external label, helper text or error line beside it unless the developer explicitly asks for a custom layout.
 
 ## Tokens and Customization
 

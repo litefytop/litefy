@@ -89,9 +89,6 @@ export interface ComboboxProps extends Omit<React.ComponentProps<"input">, "valu
         trailing?: string;
         label?: string;
         list?: ListBoxClassNames;
-        footer?: string;
-        hint?: string;
-        hintKey?: string;
     };
     styles?: {
         panel?: React.CSSProperties;
@@ -190,21 +187,6 @@ export function Combobox({ options, fetcher, value: controlledValue, defaultValu
                     remote.loadMore();
             }
             : undefined} className={classNames?.list?.viewport} classNames={{ ...classNames?.list, item: classNames?.item ?? classNames?.list?.item }} styles={{ item: styles?.item }}/>
-      <div data-hint-footer="" aria-hidden className={classNames?.footer}>
-        <span data-hint="" className={classNames?.hint}>
-          <kbd data-hint-key="" className={classNames?.hintKey}>↑</kbd>
-          <kbd data-hint-key="" className={classNames?.hintKey}>↓</kbd>
-          <span>Move</span>
-        </span>
-        <span data-hint="" className={classNames?.hint}>
-          <kbd data-hint-key="" className={classNames?.hintKey}>↵</kbd>
-          <span>Select</span>
-        </span>
-        <span data-hint="" className={classNames?.hint}>
-          <kbd data-hint-key="" className={classNames?.hintKey}>esc</kbd>
-          <span>Close</span>
-        </span>
-      </div>
     </ComboboxField>);
 }
 

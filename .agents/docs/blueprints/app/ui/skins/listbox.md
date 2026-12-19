@@ -10,7 +10,7 @@
 ## 步骤
 
 - 导出 `ListBox`、`OrderedListBox` 及上述 `listBox*` 装配件；Cascader、Combobox、Command、Select、MultiSelect、FilterCombobox 一律引 `listBox*` 前缀。
-1. 视口：滚动半 + 框半——直角框（列表与表格类容器一律不带圆角）+ `border-frame` 描边；滚动隐藏滚动条，内嵌 ol / ul 重置列表标记。宿主已画框（Popover / Dialog / Cascader）只组合滚动半（`listBoxViewportClasses`）；`bare` 布尔（默认 false）为真时视口基串取 `listBoxViewportClasses` 而非 `listBoxClasses.viewport`，无框无阴影。独立 ListBox / OrderedListBox 默认 `lg` 28rem，`width` prop 可选 `sm` 20rem / `md` 24rem / `lg` 28rem / `xl` 32rem，根 `w-full min-w-0` 按档封顶；消费者 `className` 与 `classNames.viewport` 经 `cn` 合并交骨架。
+1. 视口：滚动半 + 框半——直角框（列表与表格类容器一律不带圆角）+ `border-frame` 描边；滚动隐藏滚动条，内嵌 ol / ul 重置列表标记；视口默认自带 `max-h-64`（16rem）封顶、超出在视口内滚动（用户定 2026-12-18，原在 Popover 侧），宿主需要他高时在自身视口串覆写（如 Cascader `max-h-56`、DateTimePicker 时间列 `max-h-none`）。宿主已画框（Popover / Dialog / Cascader）只组合滚动半（`listBoxViewportClasses`）；`bare` 布尔（默认 false）为真时视口基串取 `listBoxViewportClasses` 而非 `listBoxClasses.viewport`，无框无阴影。独立 ListBox / OrderedListBox 默认 `lg` 28rem，`width` prop 可选 `sm` 20rem / `md` 24rem / `lg` 28rem / `xl` 32rem，根 `w-full min-w-0` 按档封顶；消费者 `className` 与 `classNames.viewport` 经 `cn` 合并交骨架。
 2. 根：去列表标记；有序变体（`data-[ordered]`）换十进制标号 + `ps-6`；禁用行按 `data-disabled` 选独立禁用类串（禁用色 + `cursor-not-allowed`），点击与键盘激活由骨架 JS 守卫阻断，不用 inert 或 `pointer-events: none`。
 3. 高亮一条车道：
    - `listBoxOptionActiveClasses`：只写 `data-[highlighted=true]`（`accent` 背景 + `accent-fg`）——全库唯一高亮配方；指针接管由骨架内建，任何宿主都不写 `hover:` 半边。

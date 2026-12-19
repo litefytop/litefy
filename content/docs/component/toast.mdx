@@ -35,7 +35,7 @@ With several `<Toaster />` instances mounted, only the first renders toasts.
 
 | Prop | Type | Description |
 | --------------- | --------------------------------------- | ---------------------------------------------------------- |
-| `visibleToasts` | `number` | Maximum toasts stacked at once, defaults to `3`; extras queue instead of being dropped |
+| `visibleToasts` | `number` | Maximum toasts stacked at once (pinned ones do not take a slot), defaults to `3`; extras queue instead of being dropped |
 | `className` | `string` | Container class; defaults to `w-full max-w-112` (28rem) |
 | `...props` | `React.ComponentProps<"div">` | Other props pass to the container `section` element |
 
@@ -57,15 +57,15 @@ Options accepted by every imperative method.
 | Prop | Type | Description |
 | ------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | `id` | `string \| number` | Toast id; assigned by the store on create |
-| `content` | `React.ReactNode` | The single message, one line, truncated when long |
+| `content` | `React.ReactNode` | The single message, one line truncated at rest; wraps to the full text while the viewport is expanded or the toast is pinned |
 | `type` | `"success" \| "error" \| "warning" \| "info"` | Icon type; set by the semantic method |
 | `icon` | `React.ReactNode` | Custom icon replacing the built-in one, the type icon by default |
 | `duration` | `number` | Auto-close delay in ms; `Infinity` never auto-closes, defaults to `3000` |
 | `closable` | `boolean` | Renders a close button at the top-right, defaults to `false` |
 | `onClose` | `(event: CloseEvent) => void` | Fires when closing starts with `type: "auto" \| "manual"`, and again with `"complete"` once removed |
 | `isExpanded` | `boolean` | Expanded state, injected by the container on viewport hover, which pauses the auto-close timer, defaults to `false` |
-| `classNames` | `{ root?, surface?, icon?, content?, close? }` | `root` styles the toast card, defaulting to `w-fit min-w-0` capped at the smaller of 22rem and viewport width minus 2rem; `surface` is the background layer |
-| `styles` | `{ surface?, icon?, content?, close? }` | Inline styles per part; there is no `root` slot, so set card width through `classNames.root` |
+| `classNames` | `{ root?, surface?, progress?, icon?, content?, close? }` | `root` styles the toast card, defaulting to `w-fit min-w-0` capped at the smaller of 22rem and viewport width minus 2rem; `surface` is the background layer; `progress` is the bottom countdown bar |
+| `styles` | `{ surface?, progress?, icon?, content?, close? }` | Inline styles per part; there is no `root` slot, so set card width through `classNames.root` |
 
 #### CloseEvent
 
@@ -88,7 +88,7 @@ Assemble the exported parts below into a custom toast card.
 
 #### ToastRoot
 
-Toast card container. `data-tapped` marks the tapped state (countdown paused), `data-exiting` the exit animation.
+Toast card container. `data-tapped` marks the pinned state (countdown paused, full text and position locked), `data-exiting` the exit animation.
 
 | Prop | Type | Description |
 | ----------- | ---------------- | ------------- |
@@ -108,7 +108,7 @@ Takes all native `<div>` props.
 
 #### ToastContent
 
-Wrapper for the one-line message.
+Wrapper for the message — one line truncated at rest, wraps to the full text in the reading state.
 
 | Prop | Type | Description |
 | ----------- | ---------------- | ------------- |
@@ -130,17 +130,18 @@ Takes all native `<button>` props.
 
 | Key | Description |
 | --- | --- |
-| `Tab` | Reaches the viewport `<section>` (`tabIndex={0}`), then the close button of each `closable` toast |
-| `Enter` / `Space` | Activates the focused close button — the browser's own click starts the close flow |
+| `Tab` | Reaches the viewport `<section>` (`tabIndex={0}`), then each toast card (`tabIndex={0}`), then the close button of each `closable` toast |
+| `Enter` / `Space` | On a toast card, toggles pinning (pauses / resumes the countdown); on a close button, starts the close flow |
 
-The skeleton binds no keys itself and `Escape` does nothing. Hovering the viewport or clicking a card pauses the countdown; messages stay on one line, truncated when long.
+Hovering the viewport expands the stack and pauses every countdown; leaving resumes them. Clicking a toast or pressing `Enter` / `Space` on it pins it, and triggering again resumes the remaining time. At rest the message stays on one line truncated; while the viewport is expanded or the toast is pinned it wraps to the full text. `Escape` does nothing.
 
 ## Data Attributes
 
 | Attribute | Description |
 | --- | --- |
 | `[data-expanded]` | On each toast and the viewport — `"true"` while hovering the viewport pauses the countdown |
-| `[data-tapped]` | On each toast — present when tapped (which also pauses the countdown) |
+| `[data-tapped]` | On each toast — present when pinned (countdown paused, full text shown, excluded from stacking) |
+| `[data-progress]` | On each toast — the bottom countdown progress node, rendered only while `duration` is finite |
 | `[data-exiting]` | On each toast — `"true"` while the exit animation runs |
 | `[data-stacked]` | On each toast — `"true"` for older cards in the folded stack (gone while hovering expands) |
 | `[data-depth]` | On each toast — its stack depth while folded; the frontmost card omits it |

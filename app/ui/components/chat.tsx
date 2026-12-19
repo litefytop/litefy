@@ -28,6 +28,7 @@ export interface ChatMessage {
     role: string;
     content?: string | ChatContentItem[];
     status?: ChatMessageStatus;
+    time?: React.ReactNode;
 }
 
 export interface ChatRoleMeta {
@@ -43,7 +44,9 @@ export interface ChatClassNames {
     message?: string;
     main?: string;
     avatar?: string;
+    header?: string;
     name?: string;
+    time?: string;
     content?: string;
     contentBubbleUser?: string;
     contentBubbleAssistant?: string;
@@ -137,7 +140,7 @@ interface ChatRowProps {
 }
 
 const ROW_CLASS_KEYS: (keyof ChatClassNames)[] = [
-    "message", "avatar", "main", "name", "content", "contentBubbleUser", "contentBubbleAssistant",
+    "message", "avatar", "main", "header", "name", "time", "content", "contentBubbleUser", "contentBubbleAssistant",
     "contentPlain", "contentError", "contentItem", "actions", "action", "typing",
 ];
 
@@ -207,7 +210,12 @@ const ChatRow = /* @__PURE__ */ React.memo(function ChatRow({
                 <span aria-hidden="true" className={classNames?.avatar}>{initial}</span>
             )}
             <div className={classNames?.main}>
-                <span className={classNames?.name}>{meta.name ?? message.role}</span>
+                <div className={classNames?.header}>
+                    <span className={classNames?.name}>{meta.name ?? message.role}</span>
+                    {message.time !== undefined && message.time !== null && message.time !== "" && (
+                        <span className={classNames?.time}>{message.time}</span>
+                    )}
+                </div>
                 <div className={[classNames?.content, contentVariant, contentError].filter(Boolean).join(" ")}>
                     {waiting ? <Typing className={classNames?.typing} dotClassName={classNames?.typingDot} /> : renderContent()}
                 </div>

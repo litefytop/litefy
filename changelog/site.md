@@ -2,7 +2,17 @@
 
 只记文档站自身的变更：页面、路由、壳层、导航、站点样式与构建接线。组件与方案源码归组件日志 `changelog/ui.md`，CLI 归 `changelog/cli.md`，施工前的目标态归 `.agents/blueprints/`。最新在最上，按日期小节，只写已经做完的事，不写计划与待办。跨年后把旧年小节原样移入 `changelog/site/<year>.md`，只迁不删；不按文件个数轮替。
 
+## 2026-12-18
+
+- Chat 文档补时间戳槽（用户定 2026-12-18）：`ChatMessage.time` 在名字行次位渲染，`classNames` 新增 `header` / `time` 槽，`component/chat` 中英同步，用法说明 `references/data.md` 同步，`chat/basic` 示例补时间。
+- Toast 示例精简为七钮两行（用户定 2026-12-18）：删去 `Long message`（与长串观感差异小），保留 `Long token` 演示长内容；按钮排成上行成功 / 错误 / 警告 / 信息四枚、下行可关闭 / 长串 / promise 三枚，`ui-docs` 的 toast 口径同步。
+- Toast 示例补长内容（用户定 2026-12-18）：`toast/basic` 增加 `Long message` 与 `Long token` 两钮，分别演示长句静置单行省略 / 悬停展开或固定后换行全文，以及无空格长 URL 的断行；`ui-docs` 的 toast 口径同步为八钮。
+- Toast 文档同步固定态与倒计时条（用户定 2026-12-18）：`component/toast` 中英同步更新 `content`、`classNames` / `styles`（新增 `progress` 槽）、键盘交互（卡片可聚焦，Enter / Space 切换固定）与数据属性（`data-tapped` 改为固定语义、新增 `data-progress`），`visibleToasts` 注明固定的不占名额。
+- 用法说明补表格页宽度规则（用户定 2026-12-18）：含表格的页面均不限宽、不走 `max-w-[40em]` 阅读列（即使页面其余内容是正文），表格尽可能占满宽度避免滚动；`usage.md` `Page Width`、`SKILL.md`、`references/data.md` / `templates.md` 与 `references/feedback.md` 的 Toast 用法同步。
+
 ## 2026-12-17
+
+- 字段控件补错误态示例（用户定 2026-12-17）：input / textarea / password / select / multi-select / cascader 各加一个 `error.tsx`（单实例 `invalid` + `error`，直接展示控件自带的错误行与标红），中英文档在「校验 / Validation」小节挂载；`demo-conventions.md` 新增 error demo 规则与口径；随 CLI 分发的技能 `SKILL.md` / `usage.md` / `references/forms.md` 明确控件自带 label、description 与错误行，不得外部另配标签或错误文案，除非开发者明确要求自定义排版。
 
 - Segment 示例补标签（用户定 2026-12-17）：`basic` / `variants` / `disabled` 三个 demo 在分段控件上方加 `Font size` 标签，维持 44px 命中区高度与窄条目宽度，`ui-docs` 的 segment 口径同步。
 - Segment 示例换场景（用户定 2026-12-17）：原先 List / Grid / Table 视图切换改为选择常用字号（12 / 14 / 16 / 18，`aria-label="Font size"`），`basic` / `variants` / `disabled` 三件同步换选项并补组级无障碍名；`ui-docs` 的 `demo-conventions.md` 补 segment 当前口径条目。

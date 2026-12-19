@@ -27,7 +27,13 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - 接受 `label` 的表单控件各配一个 `field.tsx`：单实例、带 `label`，标签与控件同体；Input / Textarea / Password / NumberField 走 Field 组装，标签悬浮在控件内左上角；Select / MultiSelect 的标签沉在触发钮内当占位，展开或已有选中值上浮。
 - 只有 Select / MultiSelect 有 `label`；Combobox / Cascader / DatePicker 没有字段标签，不配 field demo。
 - 标签存在形态由控件自身呈现，不配「Selected: …」回显段落；已有选中值时标签上浮，未选中沉底，不另加两态对比。
-- `description` / `error` 归 API 表与「禁用」「校验」小节文字承载，只有需与标签同屏说明时才传，不另设第二个字段 demo。
+- `description` / `error` 归 API 表与「校验」小节：接受 `error` 的字段控件各配一个 `error.tsx`。
+
+### error — 错误态 demo（带 `error` / `invalid` 的字段控件必有）
+
+- 固定 `error.tsx`：单实例、带 `label`，传 `invalid` + `error` 直接展示控件自带的错误行与标红边框；不另包外部标签或错误文案，不通过 `FormField` 交互触发。
+- 文档在「校验」小节挂载——一行概括 + `<ComponentPreview name="<name>-error" />`。
+- 覆盖面（6）：input、textarea、password、select、multi-select、cascader；number-field 的 `field.tsx` 已含 `FormField` 校验演示，不另配。
 
 ### disabled — 禁用 demo（实现了禁用态的交互组件必有）
 
@@ -76,6 +82,7 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - chip：`basic` 单行枚举七档配色（surface / primary / outline / success / warning / destructive / info 各一枚，`chip` + 该档配对串，标签直书档名）；无注册表条目。
 - chip-group：basic 折叠触发钮（more 槽里的 Popover）用「text 按钮套 chip」——`data-variant="text"`，`trigger` 为 `<span className="chip bg-background text-foreground">+{hidden.length}</span>`，`mode="hover"`（悬停即开、移出延迟 200ms 关、聚焦可开、悬停面板期间不关）。
 - date-picker 四件：`basic` 单日、`range` 区间、`presets` 快捷区间（今天 / 昨天 / 最近 7 天 / 最近 30 天 / 本月 / 上月 / 今年七项，date-math 现算；快捷项多时桌面竖列变高不换行，窄屏单行横滚；日历旁挂 list 同显 + 紧凑档 33px）、`disabled`；均单实例直返组件（免居中容器豁免）。
+- date-time-picker 两件：`basic` 单实例带 label（`firstDayOfWeek={1}`）、`disabled`；均单实例直返组件。
 - dialog：`basic` 触发钮 + 正文段落 + Continue 确认钮（`mx-auto w-full` 居中，尺寸档不变，宽度上限皮肤 20rem 自答）、`command` 四类命令式枚举。
 - dropdown-select：`basic` 默认档（顶栏 / 侧栏语言切换，值常驻钮上，English / Chinese / Japanese）、`compact` 紧凑档、`narrow` 窄格（紧凑档 + 触发钮 `w-16`，值读全，选项 High / Mid / Low）；直接返回组件，只进文档页、不进示例墙；demo 归 `dropdown-select/`。
 - disclosure 六件：`basic`、`borderless` 单实例、`direction` 单实例 `direction="up"`、`disabled`、`group` 原生 `name` 同名互斥组、`group-accordion` accordion 模式。
@@ -83,8 +90,9 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - drawer：`basic` 默认形态（不传 `drag`）、`expandable` 内置拖拽档（`drag` 布尔，bottom placement，拖拽调高度，骨架自管尺寸）；定制拖拽用 `DrawerDrag` + `useDrag` 自组，不进 demo。
 - form 三件：`basic` 单 Form（浮动标签正本）、`fields` 多控件同挂（Input + Select + MultiSelect + FormSubmit，演示字段串联）、`columns={2}` 让 body 网格出两列 20rem 列轨，标题说明放 `header`、跨列全宽 FormSubmit 放 `footer`（按钮不进字段网格）。
 - group：`basic` 三枚 outline 按钮拼胶囊 chip——group 页只讲胶囊容器，字段机制归 Field。
+- cascader 三件：`basic` 带 label 单实例、`error` 单实例 `invalid` + `error`、`disabled`；直接返回组件。
 - field：`basic` 无前缀单实例 Input 带 label（label 沉值线当占位，聚焦或有值浮进上边线豁口）+ `prefix` 带 leading / trailing 各一页（前缀在场标签常浮嵌进豁口，插槽落值区文字带）；直接返回组件。
-- input 三件：`basic` 前后置插槽、`field` 单实例带 label、`disabled` 带种子值；直接返回组件。
+- input 四件：`basic` 前后置插槽、`field` 单实例带 label、`error` 单实例 `invalid` + `error`（带种子值）、`disabled` 带种子值；直接返回组件。
 - line-chart：`basic` 四系列时序线叠卡面（`card bg-card p-4 text-card-fg`）、`area` 双系列面积；取色由组件按系列数自答——≤5 系列走 `mono` 同族阶梯、≥6 走 `fixed` 分类色板；demo 不传 `stroke`、不设 `--chart-palette-mode`（判据见 `ui/components/line-chart.md`）。
 - list：`basic` + `vertical` 两个 demo；竖排只放 2 条短标题（媒体通栏 + 独立卡面，不带 description），避免 4:3 舞台装不下；真实用法以 `templates/article-list` 承载，模板不进示例墙。
 - listbox：`basic` 分组任务清单（`ListBox` + 组头）、`compact` 紧凑档（28px 行、去行分隔线、组头收紧）。
@@ -92,13 +100,13 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - number-field 三件：`basic` 前后置插槽裸用、`field` 双实例（Quantity 裸用带 description、Price 由 `FormField` 包住做 blur 校验且带 prefix）、`disabled` 带种子值；行内步进器归 `number-stepper/`。
 - number-stepper 两件：`basic` 行内步进器——Card 内购物清单多实例步进（qty 受控 Map + 小计汇总，不进示例墙）、`disabled` 带种子值。
 - number-range-input 两件：`basic` 受控区间（useState 正本、`startPlaceholder="Min"` / `endPlaceholder="Max"`、`maxLength={5}`）、`disabled` 带种子值；直接返回组件。
-- password 三件：`basic` 无标签密码框、`field` 单实例带 label（多行域标签正本）、`disabled` 原生禁用；直接返回组件。
+- password 四件：`basic` 无标签密码框、`field` 单实例带 label（多行域标签正本）、`error` 单实例 `invalid` + `error`、`disabled` 原生禁用；直接返回组件。
 - popover：basic 是自定义内容面板不是菜单——设置卡式面板（面板标题 + 分节分段控件与开关，形态呼应 `appearance-panel.md` 但不读写全局状态），只演示「内容完全自定义」；`alignX` start / center / end 三实例枚举保留，内容面板给固定宽度档。
 - progress：basic 根带 `w-full` 通栏（示例墙缩放内层列向 `items-center` 只居中不撑宽，无定宽根缩成 fit-content）；按钮按阶段出：idle 只 `Start`；running 出 `Pause` / `Abort` / `Reset`；paused 首钮换 `Resume`、`Abort` / `Reset` 留守；complete / aborted 只余 `Reset`。
 - radar：`basic` 双系列（Litefy / Baseline）不传 `color`——首档吃 `anchored` 的 `--chart` 锚定色，次档吃首档邻域（40° 外最近分类色），与图例、悬停高亮同源。
 - radio：`basic` 用 `RadioGroup`、`disabled` 整组禁用、`compact` 组形态紧凑档（14px 圆环、28px 行、无外环光环）。
 - segment：场景为选常用字号（12 / 14 / 16 / 18），组上方带 `Font size` 标签（`text-sm control-label`）——`basic` 受控默认 14、`variants` 只演示 borderless 默认 16、`disabled` 整组禁用。
-- select / multi-select：`basic`（未选中态）、`field`（单实例带 label，已选值让标签上浮）、`disabled`；field 只演示标签与触发同体，不配回显段；按钮触发形态归 `dropdown-select/`，`select/` 不再配 `dropdown`。
+- select / multi-select：`basic`（未选中态）、`field`（单实例带 label，已选值让标签上浮）、`error`（单实例 `invalid` + `error`）、`disabled`；field 只演示标签与触发同体，不配回显段；按钮触发形态归 `dropdown-select/`，`select/` 不再配 `dropdown`。
 - slider：`variant.tsx` 单实例 cell、`orientation.tsx` 单实例纵向，以属性命名；文档 zh 变体节挂 `slider-variant`、垂直方向节挂 `slider-orientation`，只进文档页。
 - sparkline：`basic` 三张 stat 卡（area / line / bar）走默认 `tone="chart"`；`trend` 同结构、`tone="trend"` 演示涨跌语义色——折线用语义前景档、面积与柱用语义背景档、变动文字用语义前景档；`tone="current"` 归 API 表。
 - steps：额外 `vertical.tsx`——纵向步骤内联每步 `content`，页脚导航按钮由使用方组合，终结态同 basic（走完 Next 隐去、Back 留守）；向导场景归 Steps，不设独立向导组件。
@@ -108,8 +116,8 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - data-table：`filter`（确认式列面板，挂 `DataTableFilter` 单一成品，四列型一次接齐）——列头漏斗开「搜索 + 值清单」，`ValueRow` 整行 checkbox、草稿态，底部 `Reset` 只清草稿 / `Apply` 才落规则；文字列（Task / Owner）值区换 `MultiCombobox`（Owner 演示 `filterFetcher` 服务端检索，Task 用数据去重值），枚举 / 数字列仍是搜索 + 勾选；日期列换 `DatePicker mode="range"` + 今天 / 未来 7 天 / 本月快捷项，两端落 `between`、单端落 `before` / `after`（`between` 必须两端齐备）；工具栏内置「View」列显隐钮，`toolbarExtra` 外挂 FilterCombobox 高级筛选（紧凑 trigger，与列显隐钮同高 h-7），高级筛选规则先在 demo 侧筛成数据再交给表格叠加列头筛选；数据（任务清单、列配置、`ADVANCED_FIELDS`）归 `data-table/data.ts`，`toQueryRules` 把 FilterCombobox 单值 is / isNot 对齐执行器字符串数组契约；文档页 `component/data-table` 挂载。
 - data-table-filter：文档页 `component/data-table-filter` 用法节直接挂 `data-table/filter`（无瘦身变体 demo）。
 - filter-combobox：`basic`（组合筛选器，标准 44px trigger，唯一档）、`i18n` 语言切换、`disabled`；无 `size` prop，不配 `compact`。
-- textarea 三件：`basic` 单实例带 label（多行域标签正本）、`field` 浮动标签字段形态、`disabled` 原生禁用；直接返回组件。
-- toast：`basic` 命令式六钮——成功 / 错误（唯一长句，演示单行省略）/ 警告 / 信息 / 可关闭 / promise，均只给 `content` 一句话；组件本身即堆叠形态，连点成摞，不设 stack 钮。
+- textarea 四件：`basic` 单实例带 label（多行域标签正本）、`field` 浮动标签字段形态、`error` 单实例 `invalid` + `error`、`disabled` 原生禁用；直接返回组件。
+- toast：`basic` 命令式七钮分两行（上 4：成功 / 错误 / 警告 / 信息；下 3：可关闭 / 长串 / promise）——长串为无空格长 URL，演示静置单行省略、悬停展开或固定后 `wrap-anywhere` 断行全文；均只给 `content` 一句话；组件本身即堆叠形态，连点成摞，不设 stack 钮。
 - toggle：条目一律图标钮（Bold / Italic / Underline，`attrs` 传 `aria-label`）。`basic` 用 `ToggleGroup`（受控三态）、`variants` 只演示 `borderless`、`disabled` 整组禁用并带种子值。
 - upload 两件：`basic` 默认单选——只传 `accept` / `maxSize`，一份文件、再传直接替换，列表逐条进度与移除；`multiple` 多选——`multiple` + `maxCount={5}`，一次多文件累积、超出才提示，文档「多选」小节挂 `upload-multiple`，不进示例墙；共用进度假体归 `app/demos/upload/mock-upload-xhr.ts`（非 demo 文件，统一实现 hook 所需 `addEventListener`）。
 

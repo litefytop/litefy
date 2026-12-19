@@ -48,11 +48,12 @@ Each accepts `--root <dir>` (default: cwd, walking up to `litefy.json`), scans t
 - Import components only from `@/ui/litefy/skins`; never import from `@/ui/litefy/components` or the bare `@/ui/litefy` barrel — those export the unstyled skeletons, which exist only for skins to compose. Hooks and utils come from `@/ui/litefy/utils`.
 - Button variants: primary carries priority, destructive marks high-risk actions only; outline is standalone (topbar, sidebar); text is used inline wherever the same row contains text (table row actions, pagination).
 - Field labels: vertical (default) for form-only pages; horizontal in height-constrained layouts (query form above a table); cell for single-line narrow list rows.
+- Field controls own their label, description and error row (`label` / `description` / `error`, with `invalid` marking the frame): pass them in instead of pairing an external label, helper text or error line, unless the developer explicitly asks for a custom layout.
 - Static content never gets hover, and field prefix/suffix slots (`prefix` / `suffix`, `leading` / `trailing`) never get hover either — affix controls keep pointer cursor and focus only; a clickable card is a native button or link on `card` + `card-button`.
 - Semantic tokens only (`bg-background`, `text-primary-independent`); never hard-code color values; visual values come from the scheme's design.md.
 - Keep the scheme focus ring (`focus-visible:focus-ring`) and the 44px hit area (`min-h-control`); give icon-only controls an `aria-label`.
 - Start from the template that matches the scenario (`references/templates.md`) instead of inventing a layout.
-- Page width follows the page type: only document and text-reading pages cap width (`max-w-[40em]` for running text); dashboards, charts and tables run full width, and tables should fit without horizontal scrolling.
+- Page width follows the page type: only document and text-reading pages cap width (`max-w-[40em]` for running text); any page that contains a table is exempt from that measure and runs full width (even when the rest of the page is prose), as do dashboards and charts, and tables should fit without horizontal scrolling.
 
 ## Documentation
 

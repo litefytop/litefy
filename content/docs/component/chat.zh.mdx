@@ -45,10 +45,10 @@ description: AI 会话消息流——角色头像与名字、状态、消息操�
 | `renderMessageContent`  | `(message) => ReactNode`                                                                                                       | 内容整体渲染覆盖                                              |
 | `size`                   | `"sm" \| "md" \| "lg" \| "xl"`                                                                                                                       | 最大宽度依次为 20、24、28、32rem，默认 `"xl"`                                                |
 | `className`             | `string`                                                                                                                       | 根元素自定义类；与 `classNames.root` 合并，默认 `w-full min-w-0`                                               |
-| `classNames`            | `{ root?, list?, message?, main?, avatar?, name?, content?, contentBubbleUser?, contentBubbleAssistant?, contentPlain?, contentError?, contentItem?, actions?, action?, hints?, hint?, typing?, typingDot?: string }` | 各槽位自定义类；内容块由骨架按 (mode, user) 只挂选中一枚气泡变体（`contentBubbleUser` / `contentBubbleAssistant` / `contentPlain`），失败行叠 `contentError`，`typing` 为打字点容器、`typingDot` 为三枚圆点 |
+| `classNames`            | `{ root?, list?, message?, main?, avatar?, header?, name?, time?, content?, contentBubbleUser?, contentBubbleAssistant?, contentPlain?, contentError?, contentItem?, actions?, action?, hints?, hint?, typing?, typingDot?: string }` | 各槽位自定义类；`header` 为名字行容器（名字与时间）、`time` 为时间文本，`message.time` 为空时不渲染；内容块由骨架按 (mode, user) 只挂选中一枚气泡变体（`contentBubbleUser` / `contentBubbleAssistant` / `contentPlain`），失败行叠 `contentError`，`typing` 为打字点容器、`typingDot` 为三枚圆点 |
 | `...props`              | `React.ComponentProps<"div">`                                                                                                  | 透传到根 `div`                                            |
 
-`ChatMessage`：`{ id, role, content?: string \| ContentItem[], status? }`。
+`ChatMessage`：`{ id, role, content?: string \| ContentItem[], status?, time? }`；`time` 为名字行次位的时间文本，缺省不显示。
 
 六态：`queued` / `in_progress` / `incomplete` / `completed` / `failed` / `cancelled`。
 

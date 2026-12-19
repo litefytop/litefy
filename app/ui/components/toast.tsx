@@ -6,6 +6,7 @@ import { TriangleAlertIcon } from "../icons/icon-triangle-alert";
 import { XIcon } from "../icons/icon-x";
 import React, { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { useSpin } from "../utils/use-spin";
+import { useMotionPreference } from "../utils/use-motion-preference";
 import { getSchemeDurationMs } from "../utils/scheme-duration";
 export type ToastType = "success" | "error" | "warning" | "info";
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
@@ -53,20 +54,25 @@ export type ToastItemProps = Omit<React.ComponentProps<"div">, "className" | "st
     classNames?: {
         root?: string;
         surface?: string;
+        progress?: string;
         icon?: string;
         content?: string;
         close?: string;
     };
     styles?: {
         surface?: React.CSSProperties;
+        progress?: React.CSSProperties;
         icon?: React.CSSProperties;
         content?: React.CSSProperties;
         close?: React.CSSProperties;
     };
 };
 let toastsCounter = 1;
+type StoredToast = ToastItemProps & {
+    pinned?: boolean;
+};
 class ToastObserver {
-    private toasts: ToastItemProps[] = [];
+    private toasts: StoredToast[] = [];
     private subscribers: Set<() => void> = new Set();
     subscribe = (subscriber: () => void) => {
         this.subscribers.add(subscriber);
@@ -94,6 +100,10 @@ class ToastObserver {
         this.toasts = this.toasts.map((t) => String(t.id) === String(id) ? { ...t, ...patch } : t);
         this.publish();
     };
+    togglePinned = (id: string | number) => {
+        this.toasts = this.toasts.map((t) => String(t.id) === String(id) ? { ...t, pinned: !t.pinned } : t);
+        this.publish();
+    };
     getToasts = () => this.toasts;
 }
 const toastObserver = /* @__PURE__ */ new ToastObserver();
@@ -109,7 +119,7 @@ const removeWithExit = (id: string | number) => {
     toast?.onClose?.({ type: "complete", id });
     toastObserver.removeToast(id);
 };
-const emptyToasts: ToastItemProps[] = [];
+const emptyToasts: StoredToast[] = [];
 const useToastStore = () => {
     return useSyncExternalStore(toastObserver.subscribe, () => toastObserver.getToasts(), () => emptyToasts);
 };
@@ -124,14 +134,18 @@ const toastIcons: Record<ToastType, React.ReactNode> = {
     info: <CircleHelpIcon/>,
 };
 const EXIT_DURATION_HOOK = "--duration-lg";
-function ToastItem({ isExpanded = false, id, type, duration, closable, onClose, icon: customIcon, content, classNames, styles, stacked = false, depth = 0, ...restProps }: ToastItemProps & {
+function ToastItem({ isExpanded = false, pinned = false, onTogglePin, id, type, duration, closable, onClose, icon: customIcon, content, classNames, styles, stacked = false, depth = 0, ...restProps }: ToastItemProps & {
+    pinned?: boolean;
+    onTogglePin?: () => void;
     stacked?: boolean;
     depth?: number;
 }) {
     const [isExiting, setIsExiting] = useState(false);
-    const [tapped, setTapped] = useState(false);
-    const paused = isExpanded || tapped;
+    const paused = isExpanded || pinned;
+    const reduceMotion = useMotionPreference().reduced;
     const rootRef = React.useRef<HTMLDivElement>(null);
+    const progressRef = React.useRef<HTMLSpanElement>(null);
+    const progressAnimationRef = React.useRef<Animation | null>(null);
     const exitingRef = React.useRef(false);
     const remainingRef = React.useRef<number | undefined>(undefined);
     const handleDismiss = useCallback((closeType: "auto" | "manual" = "manual") => {
@@ -161,15 +175,32 @@ function ToastItem({ isExpanded = false, id, type, duration, closable, onClose, 
         if (remainingRef.current === undefined) {
             remainingRef.current = d;
         }
+        const remaining = remainingRef.current;
         const startedAt = Date.now();
         const timer = setTimeout(() => {
             handleDismiss("auto");
-        }, remainingRef.current);
+        }, remaining);
+        const bar = progressRef.current;
+        progressAnimationRef.current?.cancel();
+        progressAnimationRef.current = null;
+        if (bar && !reduceMotion && remaining > 0 && typeof bar.animate === "function") {
+            progressAnimationRef.current = bar.animate([
+                { transform: `scaleX(${Math.min(1, remaining / d)})` },
+                { transform: "scaleX(0)" },
+            ], { duration: remaining, easing: "linear", fill: "forwards" });
+        }
         return () => {
-            remainingRef.current = Math.max(0, (remainingRef.current ?? d) - (Date.now() - startedAt));
+            remainingRef.current = Math.max(0, remaining - (Date.now() - startedAt));
             clearTimeout(timer);
+            progressAnimationRef.current?.pause();
         };
-    }, [handleDismiss, paused, duration]);
+    }, [handleDismiss, paused, duration, reduceMotion]);
+    useEffect(() => {
+        if (!reduceMotion)
+            return;
+        progressAnimationRef.current?.cancel();
+        progressAnimationRef.current = null;
+    }, [reduceMotion]);
     useEffect(() => {
         if (id === undefined)
             return;
@@ -179,8 +210,23 @@ function ToastItem({ isExpanded = false, id, type, duration, closable, onClose, 
         };
     }, [handleDismiss, id]);
     const icon = customIcon ?? toastIcons[type || "success"];
-    return (<ToastRoot {...restProps} ref={rootRef} role="status" data-toast-id={id} data-type={type} data-expanded={isExpanded} data-stacked={stacked || undefined} data-depth={depth || undefined} data-tapped={tapped || undefined} data-exiting={isExiting} onClick={() => setTapped((current) => !current)} className={classNames?.root}>
+    const hasTimer = duration !== Infinity;
+    return (<ToastRoot {...restProps} ref={rootRef} role="status" tabIndex={restProps.tabIndex ?? 0} data-toast-id={id} data-type={type} data-expanded={isExpanded} data-stacked={stacked || undefined} data-depth={depth || undefined} data-tapped={pinned || undefined} data-exiting={isExiting} onClick={(event) => {
+        restProps.onClick?.(event);
+        if (event.defaultPrevented)
+            return;
+        onTogglePin?.();
+    }} onKeyDown={(event) => {
+        restProps.onKeyDown?.(event);
+        if (event.defaultPrevented || event.target !== event.currentTarget)
+            return;
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            onTogglePin?.();
+        }
+    }} className={classNames?.root}>
       <span aria-hidden data-surface="" data-type={type} className={classNames?.surface} style={styles?.surface}/>
+      {hasTimer && (<span aria-hidden data-progress="" ref={progressRef} className={classNames?.progress} style={styles?.progress}/>)}
       {icon && (<ToastIcon data-type={type} className={classNames?.icon} style={styles?.icon}>
           {icon}
         </ToastIcon>)}
@@ -236,8 +282,9 @@ function ToastContainer({ visibleToasts = 3, className, ...props }: ToastContain
     const prevCount = React.useRef(0);
     const viewportRef = React.useRef<HTMLElement>(null);
     const prevRects = React.useRef(new Map<string, number>());
-    const filteredToasts = toasts.slice(-visibleToasts).toReversed();
-    const toastKey = filteredToasts.map((toast) => toast.id).join("|");
+    const visibleStart = Math.max(0, toasts.length - visibleToasts);
+    const filteredToasts = toasts.filter((toast, index) => index >= visibleStart || Boolean(toast.pinned)).toReversed();
+    const toastKey = filteredToasts.map((toast) => `${toast.id}${toast.pinned ? "*" : ""}`).join("|");
     useIsomorphicLayoutEffect(() => {
         const viewport = viewportRef.current;
         if (!viewport)
@@ -316,8 +363,14 @@ function ToastContainer({ visibleToasts = 3, className, ...props }: ToastContain
     if (!isHost || filteredToasts.length === 0) {
         return null;
     }
+    let stackDepth = 0;
     return (<section aria-label="Notifications" {...props} ref={viewportRef} popover="manual" tabIndex={0} data-expanded={isExpanded} className={className} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} onFocus={handleFocus} onBlur={handleBlur}>
-      {filteredToasts.map((toast, depth) => (<ToastItem key={toast.id} {...toast} isExpanded={isExpanded} stacked={!isExpanded && depth > 0} depth={depth}/>))}
+      {filteredToasts.map((toast) => {
+            const id = String(toast.id);
+            const pinned = Boolean(toast.pinned);
+            const depth = pinned ? 0 : stackDepth++;
+            return (<ToastItem key={toast.id} {...toast} isExpanded={isExpanded} pinned={pinned} onTogglePin={() => toastObserver.togglePinned(id)} stacked={!isExpanded && !pinned && depth > 0} depth={depth}/>);
+        })}
     </section>);
 }
 type ToastMethod = (options: ToastItemProps) => string | number;

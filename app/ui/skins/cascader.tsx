@@ -6,10 +6,10 @@ import { listBoxClasses, listBoxViewportClasses } from "./listbox";
 import { popoverClasses } from "./popover";
 
 const hintFooterClasses = /* @__PURE__ */ cn(
-  "flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-1",
-  "pointer-coarse:hidden max-sm:hidden",
+  "flex flex-nowrap items-center gap-x-3 border-t border-border pt-1",
+  "pointer-coarse:hidden max-sm:hidden @max-[18rem]:hidden",
 );
-const hintRowClasses = "flex items-center gap-x-2 text-xs text-foreground";
+const hintRowClasses = "flex items-center gap-x-2 whitespace-nowrap text-xs text-foreground";
 const hintKeyClasses = "kbd bg-muted text-muted-fg";
 
 const rootBaseClasses = /* @__PURE__ */ cn(
@@ -34,7 +34,7 @@ const triggerDisabledClasses = /* @__PURE__ */ cn(
 
 const chevronClasses = "size-3.5 shrink-0 text-foreground";
 
-const menuClasses = /* @__PURE__ */ cn(popoverClasses.content, "p-[calc(var(--radius-md)/2)]");
+const menuClasses = /* @__PURE__ */ cn(popoverClasses.content, "@container p-[calc(var(--radius-md)/2)]");
 
 const optionClasses = "flex items-center justify-between gap-x-2";
 

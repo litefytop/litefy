@@ -1,0 +1,41 @@
+---
+title: Waveform
+description: Decorative recording waveform — preset height sequences rotate while active, no real audio input
+---
+
+## Installation
+
+<Installation name="waveform" />
+
+## Usage
+
+Decorative recording bars — no microphone or audio analysis. Preset height sequences rotate while `active`.
+
+<ComponentPreview name="waveform-basic" />
+
+## API Reference
+
+### Waveform
+
+| Prop         | Type                              | Description                                                  |
+| :----------- | :-------------------------------- | :----------------------------------------------------------- |
+| `active`     | `boolean`                         | Play switch; animates when true and motion is not reduced, defaults to `false` |
+| `bars`       | `number`                          | Number of bars, defaults to `24`                              |
+| `seed`       | `number`                          | Deterministic seed selecting the height sequence, defaults to `0` |
+| `step`       | `number`                          | Frame interval in milliseconds, defaults to `90`              |
+| `label`      | `string`                          | Accessible name, defaults to `"Recording"`                    |
+| `className`  | `string`                          | Root class                                                   |
+| `classNames` | `{ root?, bar?: string }`         | Root and bar slot classes                                    |
+| `styles`     | `{ root?, bar?: CSSProperties }`  | Root and bar slot inline styles                              |
+| `...props`   | `React.ComponentProps<"div">`     | Spread to the root `div`                                     |
+
+## Keyboard interaction
+
+This component handles no keys — it is a region announcing recording state, not a control.
+
+## Data attributes
+
+| Attribute       | Description                                              |
+| :-------------- | :------------------------------------------------------- |
+| `[data-active]` | On the root — recording switch state                     |
+| `[data-playing]`| On the root — actual play state (recording and motion not reduced) |

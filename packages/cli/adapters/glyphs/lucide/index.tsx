@@ -81,6 +81,7 @@ import { EyeOffIcon } from "./icon-eye-off";
 import { GripVerticalIcon } from "./icon-grip-vertical";
 import { ListFilterIcon } from "./icon-list-filter";
 import { Loader2Icon } from "./icon-loader2";
+import { MicIcon } from "./icon-mic";
 import { MinusIcon } from "./icon-minus";
 import { MoreHorizontalIcon } from "./icon-more-horizontal";
 import { MoveHorizontalIcon } from "./icon-move-horizontal";
@@ -118,6 +119,7 @@ export {
   GripVerticalIcon,
   ListFilterIcon,
   Loader2Icon,
+  MicIcon,
   MinusIcon,
   MoreHorizontalIcon,
   MoveHorizontalIcon,
@@ -156,6 +158,7 @@ export type IconName =
   | "gripVertical"
   | "listFilter"
   | "loader"
+  | "mic"
   | "minus"
   | "moreHorizontal"
   | "moveHorizontal"
@@ -194,6 +197,7 @@ export const icons = {
   gripVertical: GripVerticalIcon,
   listFilter: ListFilterIcon,
   loader: Loader2Icon,
+  mic: MicIcon,
   minus: MinusIcon,
   moreHorizontal: MoreHorizontalIcon,
   moveHorizontal: MoveHorizontalIcon,
@@ -232,6 +236,7 @@ export const sourceNames: Record<IconName, string> = {
   gripVertical: "GripVertical",
   listFilter: "ListFilter",
   loader: "Loader2",
+  mic: "Mic",
   minus: "Minus",
   moreHorizontal: "MoreHorizontal",
   moveHorizontal: "MoveHorizontal",
@@ -270,6 +275,7 @@ export const exportNames: Record<IconName, string> = {
   gripVertical: "GripVerticalIcon",
   listFilter: "ListFilterIcon",
   loader: "Loader2Icon",
+  mic: "MicIcon",
   minus: "MinusIcon",
   moreHorizontal: "MoreHorizontalIcon",
   moveHorizontal: "MoveHorizontalIcon",

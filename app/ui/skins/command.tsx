@@ -6,10 +6,10 @@ import { dialogPartClasses } from "./dialog";
 import { listBoxClasses, listBoxOptionActiveClasses } from "./listbox";
 
 const hintFooterClasses = /* @__PURE__ */ cn(
-  "flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-1",
-  "pointer-coarse:hidden max-sm:hidden",
+  "flex flex-nowrap items-center gap-x-3 border-t border-border pt-1",
+  "pointer-coarse:hidden max-sm:hidden @max-[18rem]:hidden",
 );
-const hintRowClasses = "flex items-center gap-x-2 text-xs text-foreground";
+const hintRowClasses = "flex items-center gap-x-2 whitespace-nowrap text-xs text-foreground";
 const hintKeyClasses = "kbd bg-muted text-muted-fg";
 
 
@@ -29,7 +29,7 @@ const triggerClassesByState = (disabled: boolean) =>
 
 const panelClasses = /* @__PURE__ */ cn(
   dialogPartClasses.content,
-  "w-full min-w-0",
+  "@container w-full min-w-0",
 );
 
 const footerClasses = hintFooterClasses;

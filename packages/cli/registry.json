@@ -259,6 +259,22 @@
       "cn"
     ]
   },
+  "date-time-picker": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/date-time-picker.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/date-time-picker.tsx",
+    "dependence": [
+      "icon-calendar",
+      "icon-x",
+      "calendar",
+      "field",
+      "listbox",
+      "popover",
+      "button",
+      "date-math",
+      "cn"
+    ]
+  },
   "dialog": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/dialog.tsx",
@@ -562,7 +578,6 @@
     "dependence": [
       "icon-chevron-down",
       "field",
-      "tooltip",
       "cn"
     ]
   },
@@ -658,6 +673,25 @@
     "url": "https://litefy.top/r/app/ui/components/progress.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/progress.tsx",
     "dependence": [
+      "cn"
+    ]
+  },
+  "promptbar": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/promptbar.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/promptbar.tsx",
+    "dependence": [
+      "icon-plus",
+      "icon-mic",
+      "icon-arrow-up",
+      "icon-x",
+      "icon-chevron-down",
+      "button",
+      "dropdown-menu",
+      "tooltip",
+      "waveform",
+      "popover",
+      "menu",
       "cn"
     ]
   },
@@ -827,6 +861,7 @@
       "icon-triangle-alert",
       "icon-x",
       "use-spin",
+      "use-motion-preference",
       "scheme-duration",
       "cn"
     ]
@@ -913,6 +948,15 @@
     "url": "https://litefy.top/r/app/ui/components/watermark.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/watermark.tsx",
     "dependence": [
+      "cn"
+    ]
+  },
+  "waveform": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/waveform.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/waveform.tsx",
+    "dependence": [
+      "use-motion-preference",
       "cn"
     ]
   },
@@ -1214,6 +1258,12 @@
     "installAs": "../icons/icon-loader2.tsx",
     "barrel": false
   },
+  "icons/lucide/icon-mic": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-mic.tsx",
+    "installAs": "../icons/icon-mic.tsx",
+    "barrel": false
+  },
   "icons/lucide/icon-minus": {
     "type": "component",
     "url": "https://litefy.top/r/packages/cli/adapters/glyphs/lucide/icon-minus.tsx",
@@ -1488,6 +1538,15 @@
     "type": "component",
     "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-loader2.tsx",
     "installAs": "../icons/icon-loader2.tsx",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "barrel": false
+  },
+  "icons/phosphor/icon-mic": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/phosphor/icon-mic.tsx",
+    "installAs": "../icons/icon-mic.tsx",
     "dependencies": [
       "@phosphor-icons/react"
     ],
@@ -1803,6 +1862,15 @@
     "type": "component",
     "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-loader2.tsx",
     "installAs": "../icons/icon-loader2.tsx",
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "barrel": false
+  },
+  "icons/tabler/icon-mic": {
+    "type": "component",
+    "url": "https://litefy.top/r/packages/cli/adapters/glyphs/tabler/icon-mic.tsx",
+    "installAs": "../icons/icon-mic.tsx",
     "dependencies": [
       "@tabler/icons-react"
     ],

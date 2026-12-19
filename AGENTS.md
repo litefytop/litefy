@@ -51,10 +51,11 @@ Litefy 是源码本地化的 React 组件库（shadcn 模型：组件按文件�
 
 适用：任何代码、文档、技能的改动。
 
-1. 动手前先有蓝图，不依赖技能触发：改动前按源文件路径查 `.agents/docs/blueprints/` 镜像蓝图——有则照蓝图施工、施工中只读；无则先补蓝图、经用户同意后才动源码。落位与写法见 deliver 技能的 `.agents/skills/deliver/references/blueprint.md`。
-2. 写法分工归技能：SKILL.md 只写规则与导航，示范（代码、结构、标记、格式样例）一律进同技能 `references/`，示范即正本；写技能前读 standardize-agents 的写作指南（`.agents/skills/standardize-agents/references/writing-guide.md`），写文档前读 write-docs。
-3. 回复只给结果与结论；过程、计划、客套确认不输出，追问时才展开细节。
-4. 同一问题连续理解或操作错误 2 次后，必须停下向用户询问核对清楚，再继续操作；不得继续猜测或盲改。
+1. 大工程需求先走 normalize-prompt 技能：把需求映射成五维规范化 Prompt（Goal、Context、Output、Boundary、Qualify）；五维齐全直接执行，有缺失才补齐并等用户确认再执行。小改动、问答、追问与确认回复不走。这个确认环节是第 4 条「不输出客套确认」的唯一例外。
+2. 动手前先有蓝图，不依赖技能触发：改动前按源文件路径查 `.agents/docs/blueprints/` 镜像蓝图——有则照蓝图施工、施工中只读；无则先补蓝图再动源码。经 normalize-prompt 确认的大工程写完蓝图直接施工，不再单独送审；蓝图是以后排查与改动的依据。落位与写法见 deliver 技能的 `.agents/skills/deliver/references/blueprint.md`。
+3. 写法分工归技能：SKILL.md 只写规则与导航，示范（代码、结构、标记、格式样例）一律进同技能 `references/`，示范即正本；写技能前读 standardize-agents 的写作指南（`.agents/skills/standardize-agents/references/writing-guide.md`），写文档前读 write-docs。
+4. 回复只给结果与结论；过程、计划、客套确认不输出，追问时才展开细节。
+5. 同一问题连续理解或操作错误 2 次后，必须停下向用户询问核对清楚，再继续操作；不得继续猜测或盲改。
 
 # 文档与日志
 

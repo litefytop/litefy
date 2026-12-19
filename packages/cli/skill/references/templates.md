@@ -34,6 +34,6 @@ Each entry below states the reading task the template answers. Match the task, n
 ## Rules
 
 - Start from the template that matches the task, then check the result against the cross-component defaults in `usage.md`.
-- Page width follows the page type: text-led pages keep the reading measure (`editorial`), while dashboard, chart and table pages (`dashboard`, `dashboard-analytics`, `dashboard-finance`, `admin`) run full width; tables fit the host width without horizontal scrolling — never wrap a data page in the reading measure.
+- Page width follows the page type: text-led pages keep the reading measure (`editorial`), while dashboard, chart and table pages (`dashboard`, `dashboard-analytics`, `dashboard-finance`, `admin`) run full width; a page that contains a table is exempt from the reading measure even when the rest of the page is prose, and tables fit the host width without horizontal scrolling — never wrap a page with a table in the reading measure.
 - A template is a composition, not a component: copy its file and adapt data, do not import the template as a unit.
 - If the task is a different reading task from any template above, compose from the components — never reshape a template into something it is not.

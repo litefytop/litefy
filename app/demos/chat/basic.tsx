@@ -9,12 +9,13 @@ const roleConfig = {
 };
 
 const chats: ChatMessage[] = [
-  { id: "1", role: "assistant", content: "Hi! I am your assistant. Ask me anything about this library.", status: "completed" },
-  { id: "2", role: "user", content: "Compare the two schemes for me.", status: "completed" },
+  { id: "1", role: "assistant", content: "Hi! I am your assistant. Ask me anything about this library.", status: "completed", time: "10:24" },
+  { id: "2", role: "user", content: "Compare the two schemes for me.", status: "completed", time: "10:25" },
   {
     id: "3",
     role: "assistant",
     status: "completed",
+    time: "10:25",
     content: [
       {
         type: "reasoning",
@@ -27,7 +28,7 @@ const chats: ChatMessage[] = [
       { type: "function_call", name: "get_scheme", arguments: '{"name":"neo-brutalist"}' },
     ],
   },
-  { id: "4", role: "assistant", status: "in_progress" },
+  { id: "4", role: "assistant", status: "in_progress", time: "10:26" },
 ];
 
 export default function Demo() {

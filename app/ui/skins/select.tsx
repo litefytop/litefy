@@ -11,13 +11,6 @@ import { listBoxOptionActiveClasses } from "./listbox";
 
 export type { SelectProps } from "../components/select";
 
-const hintFooterClasses = /* @__PURE__ */ cn(
-  "flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-1",
-  "pointer-coarse:hidden max-sm:hidden",
-);
-const hintRowClasses = "flex items-center gap-x-2 text-xs text-foreground";
-const hintKeyClasses = "kbd bg-muted text-muted-fg";
-
 const chevronClasses =
   "size-4 shrink-0 transition-transform duration-sm data-[open=true]:rotate-180 data-[open=true]:text-primary-independent";
 const shellFieldClasses = (disabled: boolean | undefined) =>
@@ -59,9 +52,6 @@ const defaultSlots = {
   label: labelClasses,
   option: optionClasses,
   empty: emptyClasses,
-  footer: hintFooterClasses,
-  hint: hintRowClasses,
-  hintKey: hintKeyClasses,
 };
 
 export const selectClasses = defaultSlots;

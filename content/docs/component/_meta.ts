@@ -185,6 +185,13 @@ export default {
       zh: "日期选择器",
     },
   },
+  "date-time-picker": {
+    name: "Date Time Picker",
+    displayName: {
+      en: "Date Time Picker",
+      zh: "日期时间选择器",
+    },
+  },
   dialog: {
     name: "Dialog",
     displayName: {
@@ -454,6 +461,13 @@ export default {
       zh: "弹出面板",
     },
   },
+  promptbar: {
+    name: "PromptBar",
+    displayName: {
+      en: "PromptBar",
+      zh: "对话输入栏",
+    },
+  },
   "preview-card": {
     name: "Preview Card",
     displayName: {
@@ -644,6 +658,13 @@ export default {
       zh: "瀑布图",
     },
     addedAt: "2026-12-13",
+  },
+  waveform: {
+    name: "Waveform",
+    displayName: {
+      en: "Waveform",
+      zh: "装饰波形",
+    },
   },
   watermark: {
     name: "Watermark",

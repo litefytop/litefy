@@ -1,0 +1,82 @@
+---
+title: Date Time Picker
+description: Button trigger with a calendar beside hour and minute columns — pick a complete date and time whose value converts straight to a numeric DICOM string
+---
+
+## Installation
+
+<Installation name="date-time-picker" />
+
+## Usage
+
+<ComponentPreview name="date-time-picker-basic" />
+
+### Disabled
+
+<ComponentPreview name="date-time-picker-disabled" />
+
+## Anatomy
+
+```tsx
+<DateTimePicker>
+  <Field>
+    <Button />
+  </Field>
+  <PopoverContent>
+    <Calendar />
+    <ListBox />
+  </PopoverContent>
+</DateTimePicker>
+```
+
+## API Reference
+
+### DateTimePicker
+
+Controlled or uncontrolled; the value is one complete date-time in local time, and commits zero the seconds and milliseconds.
+
+| Property | Type | Description |
+| :--- | :--- | :--- |
+| `value` | `Date \| null` | Controlled value |
+| `defaultValue` | `Date \| null` | Initial value (uncontrolled) |
+| `onValueChange` | `(value: Date \| null) => void` | Fires right after a date, hour or minute pick with the new `Date`; clearing calls `null` |
+| `label` | `React.ReactNode` | Floating label; resting on the value line it carries the empty state. There is no placeholder (without a label the trigger keeps only the trailing calendar icon) |
+| `clearText` | `string` | Accessible name of the clear button that replaces the trailing calendar icon when a value exists, defaults to `Clear` |
+| `hourLabel` | `string` | Accessible name and column header for the hour column, defaults to `Hour` |
+| `minuteLabel` | `string` | Accessible name and column header for the minute column, defaults to `Minute` |
+| `minuteStep` | `number` | Minute column step (integer clamped to 1–60), defaults to `1` |
+| `isDateDisabled` | `(date: Date) => boolean` | Disables matching dates in the calendar |
+| `disabled` | `boolean` | Disables the trigger, the clear button, the calendar and both time columns |
+| `invalid` | `boolean` | External validation failure state — emits `data-invalid` |
+| `firstDayOfWeek` | `0 \| 1` | First day of the week (`0` = Sunday, `1` = Monday), defaults to `0` |
+| `weekdayLabels` / `monthLabels` | `string[]` | Replace all weekday / month names for localization; default to English abbreviations / month names |
+| `trailing` | `React.ReactNode` | Extra node at the right of the trigger (such as a caller-provided clear button), not rendered by default |
+| `onKeyDown` | `React.KeyboardEventHandler<HTMLElement>` | Runs before the built-in key handling; `preventDefault()` cancels the built-in behavior |
+| `className` | `string` | Custom class on the field root, merged with `classNames.root` |
+| `classNames` | `{ root?: string; trigger?: string; icon?: string; text?: string; label?: string; suffix?: string; trailing?: string; trailingClose?: string; popover?: string; body?: string; panel?: string; calendar?: CalendarClassNames; time?: string; timeColumn?: string; timeHeader?: string; timeList?: string; timeListRoot?: string; timeOption?: string }` | `root` styles the field root, `trigger` the trigger button, `text` the display text, `icon` the trailing calendar icon box, `label` the floating label, `suffix` / `trailing` / `trailingClose` the trailing container, extra node and built-in clear button, `popover` the floating panel, `body` the two-column calendar and time container, `panel` the calendar panel, and `time` / `timeColumn` / `timeHeader` / `timeList` / `timeListRoot` / `timeOption` the time area, column wrapper, column header, list viewport, list root and option row (two narrow columns, six option rows tall with the column headers aligned to the calendar weekday row, scrolling internally); the display text is 24-hour `YYYY-MM-DD HH:mm` |
+| `styles` | `{ root?; trigger?; icon?; text?; trailing?; popover?; body?; panel?; time?; timeColumn?; timeHeader?; timeList?; timeListRoot?; timeOption? }` — values are `React.CSSProperties` | Inline styles per slot; there are no `suffix`, `trailingClose` or `calendar` style slots |
+
+### toDicomDateTime
+
+`toDicomDateTime(date: Date): string` — returns the local time as the 14-digit numeric `YYYYMMDDHHMMSS` (DICOM DT without the fractional seconds or timezone offset); values committed by the picker always have `00` seconds.
+
+## Keyboard interactions
+
+| Key | Description |
+| --- | --- |
+| `Space` / `Enter` | Open or close the panel |
+| `Escape` | Close the panel |
+| `ArrowDown` | Open the panel and move focus into it |
+| `Backspace` | Clear the selected value and call `onValueChange(null)` |
+
+While the panel is open, `ArrowDown` / `ArrowUp` move focus to the first / last control in the panel; inside a time column `ArrowUp` / `ArrowDown` move the highlight and `Enter` / `Space` select; the calendar arrow keys belong to `Calendar`.
+
+## Data attributes
+
+| Attribute | Description |
+| --- | --- |
+| `[data-open]` | On the root element while the panel is open |
+| `[data-invalid]` | On the root element when `invalid` is passed |
+| `[data-disabled]` | On the root element while the whole date time picker is disabled |
+| `data-selected` | The time option row is the currently selected hour / minute |
+| `data-highlighted` | The time option row is highlighted by keyboard or pointer |

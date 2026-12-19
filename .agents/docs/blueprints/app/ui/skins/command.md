@@ -21,6 +21,6 @@
 7. 快捷键帽：`kbd` 工具类同源引用（`schemes/kbd.md` 正本）；移动端（粗指针或窄于 40rem）不显形。
 8. 空态：`empty` 槽在固定高度视口内居中——`flex flex-1 items-center justify-center` + `text-sm` + `text-foreground`；文案由消费方传，缺省 "No results"；传 `null` 只是无文案，视口与面板高度保持不变。
 9. 对话框根与舞台经 `dialogClassNames.root` / `.stage` 接 Dialog 皮肤。
-10. 键盘说明脚注：`classNames.footer` 行，本皮肤内联自答（`flex flex-wrap` + `gap-x-3` + 顶部发丝分隔线 `pt-1`，触屏与窄屏整条隐藏），只承载键帽提示；提示行 `hint` 取本皮肤内联 `items-center gap-x-2 text-xs text-foreground`、键帽 `hintKey` 取本皮肤内联 `kbd bg-muted text-muted-fg`，键帽（`↑` `↓` `↵` `esc`）走 `kbd` 工具类配方。
+10. 键盘说明脚注：Command 面板尺寸大、能容下提示行，保留。内容区（视口与脚注的共同祖先）加 `@container` 使其成为查询容器；`classNames.footer` 行本皮肤内联自答——`flex-nowrap`（不换行）+ `@max-[18rem]:hidden`（容器宽度不足一行自然宽度就整条隐藏），`gap-x-3` + 顶部发丝分隔线 `pt-1`，触屏与窄视口整条隐藏，只承载键帽提示；提示行 `hint` 取本皮肤内联 `items-center gap-x-2 whitespace-nowrap text-xs text-foreground`、键帽 `hintKey` 取本皮肤内联 `kbd bg-muted text-muted-fg`，键帽（`↑` `↓` `↵` `esc`）走 `kbd` 工具类配方。`@container` / `@max-[18rem]` 走 Tailwind 4 原生容器查询变体，不新增令牌。
 11. 面板与面板内默认组件一律 `background`：面板沿用 Dialog 的 background 底；输入行、列表视口与条目透明融进面板，读面板继承的前景色，不铺 `muted`；面板内自带面的件才挂 `bg-muted` 配 `muted-fg`。
 12. 专属令牌：无。

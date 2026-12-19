@@ -21,7 +21,7 @@
 - 触发钮缺省内容：`trigger` 自定义优先；缺省渲染 `triggerValue`——未选为空串（`data-empty`，空态由沉底标签承担），已选非零为 `${count} selected`；`label` 作为 `Field.label` 浮层（在触发 button 之前），悬浮由 Field `data-float` 判定；触发钮 `aria-controls` 指向面板，`aria-label` 取字符串 `label`，非字符串回退 `props["aria-label"]`。
 - 字段 props：`label` / `description` 归控件，`invalid` / `error` 由 `FormField` 经 `{...field}` 注入；`id` 由 `useFieldIds` 算——label `htmlFor`、控件 `id`、`aria-describedby`（error → alertId，description → hintId）同一根；`fieldClassNames` 覆盖壳槽位。
 - `classNames.triggerLabel` / `triggerValue` 为 string；`option` / `check` 为 `SlotClassName`，按 `itemDisabled = disabled || option.disabled` 用 `resolveSlotClassName` 解析；`mergeStateSlots` 规则同全库。
-- 面板列表下方固定键盘提示 footer（`aria-hidden`）：键帽 `↑` `↓` 配 "Move"、`↵` "Toggle"、`esc` "Close"，键帽节点发 `data-hint-key`；外观归皮肤 `footer` / `hint` / `hintKey` 槽（提示串由皮肤自答）。
-- 槽位：`classNames: content / list / group / option / check / triggerLabel / triggerValue / footer / hint / hintKey`；`styles: list / option`。
+- 面板无底部键盘提示 footer；方向键 / Enter 切换 / Esc 关闭写进文档「键盘交互」表，不在浮层内渲染键帽提示。
+- 槽位：`classNames: content / list / group / option / check / triggerLabel / triggerValue`；`styles: list / option`。
 - 禁用遵循 `schemes.md`「皮肤行为契约」第 1 条：整组 disabled 时 input / trigger 禁用，`setOpenState(true)` 被 JS 拒绝，toggle 检查组级与项级 disabled；皮肤完整替换 trigger 与 option 正常类串并移除 hover / active，check 改用禁用文字色，相关状态显式 `cursor-not-allowed`。
 - 图标通道：`checkNode` 覆盖选中项尾部 Check（缺省 `Check`，契约见 `ui/components.md`）。

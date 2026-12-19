@@ -6,7 +6,7 @@ description: 任何代码或文档改动的统一交付入口：判定落位并�
 
 # 链
 
-1. 蓝图先行：读 `references/blueprint.md`，按源文件路径找 `.agents/docs/blueprints/` 镜像蓝图；无则 `node .agents/skills/write-blueprint/scripts/new-blueprint.mjs <源文件>` 补骨架再填。先整文件重写目标蓝图（Write 覆盖）并经用户同意，再动源码；施工中蓝图只读。
+1. 蓝图先行：读 `references/blueprint.md`，按源文件路径找 `.agents/docs/blueprints/` 镜像蓝图；无则 `node .agents/skills/write-blueprint/scripts/new-blueprint.mjs <源文件>` 补骨架再填。先整文件重写目标蓝图（Write 覆盖）再动源码，不单独送审；施工中蓝图只读。
 2. 按目录转交单域技能，一域一技能，不跨域混改：
    - `app/ui/components` / `app/ui/skins` / `app/ui/utils` → `write-ui`
    - `app/demos`、文档页维护链 → `write-ui-docs`
