@@ -4,6 +4,10 @@ Components, skins and schemes — the source consumers pull through the registry
 
 ## 0.19.1
 
+- Toolbar filter controls may span multiple rows (user decision 2026-12-20): lift the single-row horizontal-scroll rule — the DataTable toolbar now wraps (`flex-wrap`) so filter controls drop onto a new row instead of squeezing into one scrolling line, and the `toolbarExtra` group stays right-aligned when wrapped while shrinking within the container (`min-w-0` + `max-w-full`); the AI skill's `references/data.md` now allows multi-row filter bars and points to a collapsible panel (`Collapse` above the table or a `Popover` from the toolbar) or a flat wrapping grid for many filters.
+
+## 0.19.6
+
 - `paper-mono` stops destroying live controls inside editable paper sheets (user report 2026-12-20): the blanket `& *, & ::before, & ::after` flatten used to `!important`-override every descendant, wiping form-control backgrounds, borders, shadows, focus rings, hover / disabled states and the dot / divider marks components paint with pseudo-elements — and in small-height cells under large-radius themes (`--radius-md: 18px`) the forced black border clipped to two straight segments plus two arcs. The utility now splits by media. On screen it is scoped (`@scope (&) to (:is(controls, :has(controls)))`) so only read-only sheet content flattens to paper white / paper ink, while control regions — controls, their descendants and any container holding a control (field frames, switch / slider tracks) — keep their live backgrounds, borders, shadows, focus rings and radii; `img` / `canvas` / `svg` grayscale only outside control regions. In print it still flattens the whole sheet including controls, and now squares control and field-frame (`[data-float]`) corners (`border-radius: 0`) so small-height controls no longer print as thin black capsules. Sheets that hold editable or interactive controls use `print:paper-mono` (live controls on screen, paper ink in print) instead of a permanent `paper-mono`; read-only finished sheets keep `paper-mono`. CLI skill `references/utilities.md`, the Paper docs and the paper blueprint follow.
 
 ## 0.19.0

@@ -2,6 +2,10 @@
 
 只记文档站自身的变更：页面、路由、壳层、导航、站点样式与构建接线。组件与方案源码归组件日志 `changelog/ui.md`，CLI 归 `changelog/cli.md`，施工前的目标态归 `.agents/blueprints/`。最新在最上，按日期小节，只写已经做完的事，不写计划与待办。跨年后把旧年小节原样移入 `changelog/site/<year>.md`，只迁不删；不按文件个数轮替。
 
+## 2026-12-20
+
+- 表格筛选取消单行横向滚动约定（用户定 2026-12-20）：DataTable 工具栏允许折成多行（`flex-wrap`），筛选控件放不下即落到下一行、不再挤压成单行横滚，`toolbarExtra` 折行后仍贴右缘并收进容器宽度；AI 技能 `references/data.md` 改为多行制——字段多时把不常用的折进折叠面板（表上方 `Collapse` 或工具栏 `Popover`）、常用条件平铺，或全部平铺在可换行网格里。
+
 ## 2026-12-19
 
 - Density 文档示例改名以进总览（用户定 2026-12-19）：`app/demos/density/compare.tsx` 更名为 `basic.tsx`，`utility/density` 中英预览名同步改 `density-basic`——总览墙只收各 demo 目录的 `basic.tsx`，此前密度页没有默认示例，总览里缺这张卡片。

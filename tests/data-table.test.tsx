@@ -161,6 +161,15 @@ describe("data-table", () => {
         expect(rowTexts(container)[0]).toContain("Design review");
     });
 
+    it("toolbar wraps its filter controls instead of forcing one row", () => {
+        const container = mount(<FilterDemo />);
+        const toolbar = container.querySelector("[aria-label='View']")!.parentElement!;
+        expect(toolbar.className).toContain("flex-wrap");
+        expect(toolbar.className).toContain("[&>[data-toolbar-extra]]:ms-auto");
+        expect(toolbar.className).toContain("[&>[data-toolbar-extra]]:min-w-0");
+        expect(toolbar.querySelector("[data-toolbar-extra]")).not.toBeNull();
+    });
+
     it("column picker toggles visible columns", () => {
         const container = mount(<FilterDemo />);
         click(container.querySelector("[aria-label='View']")!);

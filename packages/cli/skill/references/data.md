@@ -29,7 +29,7 @@
 
 - `data` + `columns`; `sortable` puts a sort button on the column and `filterable` exposes the funnel — mount `DataTableFilter` on the `filter` slot rather than hand-building filter rows.
 - There is one sort state machine, not a local/remote pair: `sort` + `onSortChange` drive both modes; `remoteSort: true` skips the built-in local sorting and hands the state to the host, whose fetched data arrives already sorted (same shape as `remoteFilters`). Debounce the refetch on your side if needed.
-- Toolbar filter controls stay on a single row: let overflow scroll horizontally instead of wrapping — stacked toolbar rows eat into the table's content height.
+- Toolbar filter controls wrap onto multiple rows when space runs out — never force them into a single horizontally scrolling row. With many filters, fold the less-used fields into a collapsible panel (a `Collapse` above the table, or a `Popover` triggered from the toolbar) beside the flat common fields, or tile every field flat in a wrapping grid.
 
 ## DataTableFilter
 

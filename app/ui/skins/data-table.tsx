@@ -53,7 +53,7 @@ const sequenceRowClasses = /* @__PURE__ */ cn(
 
 const valueRowClasses = dataTableValueRowClasses;
 
-const toolbarClasses = "density-compact flex items-center gap-2 pb-2 [&>[data-toolbar-extra]]:ms-auto";
+const toolbarClasses = "density-compact flex flex-wrap items-center gap-2 pb-2 [&>[data-toolbar-extra]]:ms-auto [&>[data-toolbar-extra]]:min-w-0 [&>[data-toolbar-extra]]:max-w-full";
 
 const columnsButtonClasses = buttonVariants.outline;
 
