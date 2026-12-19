@@ -22,7 +22,7 @@
 - 量程：所有段起止点与零同域，`niceTicks` 后向外扩到刻度端点——零轴必须落在绘图区内，负段向另一侧长。
 - 几何：`VIEW_WIDTH` 640、`height` 定高宽自适应、顶部留白 22；`bandScale`（`padding` 0.3）切类目，柱宽即带宽；相邻柱间在上一段落点水位画水平连线，只连到下一根柱边缘。
 - 数值标注：只标 `delta` 段，`total` 段不出（合计由悬停读数与刻度承担）；文本落柱上边缘上方 5px、水平居中——正增量补 `+`，负增量随 `format` 带负号；宽按 `estimateTextWidth`（12px）估算，超过 `band.step − 4` 的整条省略；标注随所属柱同收 `data-dimmed`。
-- 颜色：骨架不内联色值，柱发 `data-tone`（`up` / `down`）并以 `fill="currentColor"` 兜底；首段按变化 0 记 `up`，非首段合计柱与首段值比较（`to >= baseline` 记 `up`，否则 `down`），增量柱按 `value >= 0` 记 `up`；语义色由皮肤按 `data-tone` 作答（上行 `success`、下行 `destructive`，取语义背景色档）；`classNames.bar` 的 `fill-*` 可覆盖。
+- 颜色：骨架不内联色值，柱发 `data-tone`（`up` / `down`）并以 `fill="currentColor"` 兜底；首段按变化 0 记 `up`，非首段合计柱与首段值比较（`to >= baseline` 记 `up`，否则 `down`），增量柱按 `value >= 0` 记 `up`；语义色由皮肤按 `data-tone` 作答（上行 `success-fill`、下行 `destructive-fill`，取语义图形填充档，日 400 / 夜 500）；`classNames.bar` 的 `fill-*` 可覆盖。
 - 悬停：每类目一条透明命中带（铺满绘图区高），`mouseenter` / `mouseleave` 写 `hover`；`readout` 显示类目名与该段累计值 `to`（不带正号）；`data-hovered` / `data-dimmed` 落柱与数值标注。
 - 结构：root > readout（恒渲染占位）> svg；无图例。
 - 无障碍：svg 仅在传 `ariaLabel` 时 `role="img"` + `aria-label`，否则 `role="presentation"`。

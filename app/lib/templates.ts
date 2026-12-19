@@ -15,7 +15,9 @@ export interface TemplateCopy {
 export const TEMPLATE_CATEGORIES: { value: string; en: string; zh: string }[] = [
   { value: "all", en: "All", zh: "全部" },
   { value: "layout", en: "Layout", zh: "布局" },
+  { value: "sidebar", en: "Sidebar", zh: "侧栏" },
   { value: "dashboard", en: "Dashboard", zh: "看板" },
+  { value: "table", en: "Table", zh: "表格" },
   { value: "content", en: "Content", zh: "内容" },
   { value: "settings", en: "Settings", zh: "设置" },
   { value: "marketing", en: "Marketing", zh: "营销" },
@@ -84,16 +86,47 @@ export const TEMPLATE_COPY: Record<string, TemplateCopy> = {
     parts: [{ en: "Button", zh: "Button", href: "/docs/component/button" }],
   },
   "app-shell": {
-    title: { en: "App Shell", zh: "应用壳" },
+    title: { en: "Collapsible Sidebar", zh: "折叠侧栏" },
     desc: {
-      en: "A persistent workspace shell — brand block and tree navigation in a muted sidebar, a user account cell with a dropdown menu pinned to the sidebar footer, and a content pane beside it; the sidebar folds away on narrow screens and a compact top bar takes over the account menu.",
-      zh: "常驻应用壳——侧栏用次要底色承载品牌块与树形导航，尾部固定带下拉菜单的用户信息块，右侧为内容面板；窄屏侧栏整体收起，由顶栏的头像菜单接管。",
+      en: "A persistent workspace shell with a collapsible sidebar — brand block and tree navigation in a muted sidebar, a user account cell with a dropdown menu pinned to the sidebar footer, and a content pane beside it; the sidebar folds away on narrow screens and a compact top bar takes over the account menu.",
+      zh: "常驻应用壳的折叠侧栏——侧栏用次要底色承载品牌块与树形导航，尾部固定带下拉菜单的用户信息块，右侧为内容面板；窄屏侧栏整体收起，由顶栏的头像菜单接管。",
     },
-    category: "layout",
+    category: "sidebar",
     thumb: "page",
     parts: [
       { en: "Sidebar", zh: "Sidebar", href: "/docs/component/sidebar" },
       { en: "Tree", zh: "Tree", href: "/docs/component/tree" },
+      { en: "Avatar", zh: "Avatar", href: "/docs/component/avatar" },
+      { en: "DropdownMenu", zh: "DropdownMenu", href: "/docs/component/dropdown-menu" },
+      { en: "List", zh: "List", href: "/docs/component/list" },
+    ],
+  },
+  "conversation-sidebar": {
+    title: { en: "Conversation Sidebar", zh: "会话条目侧栏" },
+    desc: {
+      en: "A chat workspace with a conversation history sidebar — New chat and time-grouped ConversationItem rows with title, time, summary and row actions sit in a muted Sidebar; the sidebar toggles in flow so the message pane beside it expands or recedes, with the active thread shown as a Chat stream.",
+      zh: "以会话历史为侧栏的聊天工作台——次要底色的 Sidebar 承载 New chat 与按时间分组的 ConversationItem 行（标题、时间、摘要与行内操作）；侧栏在文档流内开合让右侧消息面板伸缩，当前会话以 Chat 消息流呈现。",
+    },
+    category: "sidebar",
+    thumb: "page",
+    parts: [
+      { en: "Sidebar", zh: "Sidebar", href: "/docs/component/sidebar" },
+      { en: "ConversationItem", zh: "ConversationItem", href: "/docs/component/conversation-item" },
+      { en: "Chat", zh: "Chat", href: "/docs/component/chat" },
+      { en: "Button", zh: "Button", href: "/docs/component/button" },
+    ],
+  },
+  "docked-sidebar": {
+    title: { en: "Non-collapsing Sidebar", zh: "不折叠侧栏" },
+    desc: {
+      en: "The collapsible shell's sidebar kept unfolded — brand block, tree-list navigation that never folds and a footer account cell stay visible beside the content pane at every width; on narrow screens the layout stacks instead of collapsing the sidebar or swapping in a top bar menu.",
+      zh: "折叠侧栏展开不收起的样子——品牌块、不带折叠的常显树列表导航与尾部用户信息块常驻内容面板旁，任何宽度都不收起，窄屏改为上下堆叠而不折叠侧栏或换顶栏菜单。",
+    },
+    category: "sidebar",
+    thumb: "page",
+    parts: [
+      { en: "Sidebar", zh: "Sidebar", href: "/docs/component/sidebar" },
+      { en: "TreeList", zh: "TreeList", href: "/docs/component/tree-list" },
       { en: "Avatar", zh: "Avatar", href: "/docs/component/avatar" },
       { en: "DropdownMenu", zh: "DropdownMenu", href: "/docs/component/dropdown-menu" },
       { en: "List", zh: "List", href: "/docs/component/list" },
@@ -138,19 +171,38 @@ export const TEMPLATE_COPY: Record<string, TemplateCopy> = {
       { en: "Bar", zh: "Bar", href: "/docs/component/bar" },
     ],
   },
-  admin: {
-    title: { en: "Admin Console", zh: "后台管理" },
+  "filter-table": {
+    title: { en: "Filter Table", zh: "筛选表格" },
     desc: {
-      en: "A workspace console — a top bar with search and avatar, a vertical section rail, and a members table with role filter, paging, a roles matrix and an audit log.",
-      zh: "工作区后台——顶栏品牌、搜索与头像，纵向分节栏切换成员表（角色筛选 + 分页）、角色矩阵与审计日志。",
+      en: "A clinical workbench in one framed container — a compact patient search and common-filter bar (Patient, Status, Department) with less-used fields folded under More filters, Reset and Search actions, and a multi-column lab request table with status tags, row actions and paging below.",
+      zh: "单容器一体的临床工作台式筛选表格——顶部患者搜索与常用筛选条（Patient、Status、Department），非常用字段折进 More filters 展开为顶标签表单，配重置与查询按钮，下方是多列检验申请表，带状态标签、行操作与分页。",
     },
-    category: "settings",
+    category: "table",
     thumb: "page",
     parts: [
-      { en: "Tabs", zh: "Tabs", href: "/docs/component/tabs" },
-      { en: "DataTable", zh: "DataTable", href: "/docs/component/data-table" },
+      { en: "Collapse", zh: "Collapse", href: "/docs/component/collapse" },
+      { en: "Input", zh: "Input", href: "/docs/component/input" },
+      { en: "Select", zh: "Select", href: "/docs/component/select" },
+      { en: "Table", zh: "Table", href: "/docs/component/table" },
       { en: "Pagination", zh: "Pagination", href: "/docs/component/pagination" },
-      { en: "List", zh: "List", href: "/docs/component/list" },
+      { en: "Button", zh: "Button", href: "/docs/component/button" },
+    ],
+  },
+  "filter-table-floating": {
+    title: { en: "Floating-Label Filter Table", zh: "浮动标签筛选表格" },
+    desc: {
+      en: "The same clinical workbench filter table with floating labels — compact fields keep their labels inside the controls, while the common filters, reverse More filters panel, Reset and Search actions, multi-column lab request table and paging stay unchanged.",
+      zh: "与筛选表格同构的临床工作台模板，表单改用浮动标签——标签收进控件内部，常用筛选条、反向 More filters 折叠面板、重置与查询按钮、多列检验申请表与分页保持一致。",
+    },
+    category: "table",
+    thumb: "page",
+    parts: [
+      { en: "Collapse", zh: "Collapse", href: "/docs/component/collapse" },
+      { en: "Input", zh: "Input", href: "/docs/component/input" },
+      { en: "Select", zh: "Select", href: "/docs/component/select" },
+      { en: "Table", zh: "Table", href: "/docs/component/table" },
+      { en: "Pagination", zh: "Pagination", href: "/docs/component/pagination" },
+      { en: "Button", zh: "Button", href: "/docs/component/button" },
     ],
   },
   "article-list": {
@@ -187,6 +239,21 @@ export const TEMPLATE_COPY: Record<string, TemplateCopy> = {
     parts: [
       { en: "Card", zh: "Card", href: "/docs/component/card" },
       { en: "ChipGroup", zh: "ChipGroup", href: "/docs/component/chip-group" },
+    ],
+  },
+  admin: {
+    title: { en: "Admin Console", zh: "后台管理" },
+    desc: {
+      en: "A workspace console — a top bar with search and avatar, a vertical section rail, and a members table with role filter, paging, a roles matrix and an audit log.",
+      zh: "工作区后台——顶栏品牌、搜索与头像，纵向分节栏切换成员表（角色筛选 + 分页）、角色矩阵与审计日志。",
+    },
+    category: "settings",
+    thumb: "page",
+    parts: [
+      { en: "Tabs", zh: "Tabs", href: "/docs/component/tabs" },
+      { en: "DataTable", zh: "DataTable", href: "/docs/component/data-table" },
+      { en: "Pagination", zh: "Pagination", href: "/docs/component/pagination" },
+      { en: "List", zh: "List", href: "/docs/component/list" },
     ],
   },
   "settings-dialog": {

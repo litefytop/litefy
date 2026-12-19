@@ -13,7 +13,7 @@ const axisClasses = "stroke-border";
 const labelClasses = "fill-foreground text-xs control-label";
 
 const barClasses =
-  "data-[tone=up]:fill-success data-[tone=down]:fill-destructive " +
+  "data-[tone=up]:fill-success-fill data-[tone=down]:fill-destructive-fill " +
   "transition-opacity duration-sm data-[dimmed=true]:opacity-35";
 
 const valueClasses =

@@ -14,7 +14,7 @@
 3. primary（默认）：`primary` 实底 + `primary-fg` 前景 + `shadow-frame`，hover `primary-hover`；块状变体的抬升、悬停阴影、压平与按压阴影统一挂四案同构 utility `press-frame`。
 4. destructive（`data-destructive`）：`destructive` 背景 + `destructive-fg` 前景 + 发丝描边 + `shadow-frame`，hover `destructive-hover`、文字色保持 `destructive-fg`，描边不随悬停换档，焦点环转 destructive。
 5. outline（`data-variant="outline"`）：`accent` 背景 + `accent-fg` 前景 + 发丝描边，hover 换 `accent`；`buttonSquareFieldClasses`——与 outline 同外观，圆角 `rounded-md` 且省 `px-pill-x`，供 command 触发件改挂 `px-control-x`。
-6. text（`data-variant="text"`）：无背景无框，有可见文字时文字色恒 `foreground`，hover 加下划线（`underline-offset-4`）；纯图标 text 钮复用 `buttonTextIconFaceClasses`，不挂下划线；不挂抬升 / 压平动效，不声明按压。只有两种合法形态：①纯 text 文本——`data-destructive` 与 text 组合经 `pickVariant` 选 `destructiveText` 帧（`text-destructive` 前景 + destructive 焦点环 + hover 下划线，无背景无阴影）；②text 按钮内套 chip 组成 chip 按钮（chip 正本见 `schemes/chip.md`）。禁给 text 按钮上背景色、阴影或边框。示范：
+6. text（`data-variant="text"`）：无背景无框，有可见文字时文字色恒 `foreground`，hover 加下划线（`underline-offset-4`）；纯图标 text 钮复用 `buttonTextIconFaceClasses`，不挂下划线；不挂抬升 / 压平动效，不声明按压。文本类型按钮一律不挂悬停背景色，悬停只允许改文字色或加下划线；只有带边框或自带背景的变体（primary / outline / destructive）才允许悬停背景色。只有两种合法形态：①纯 text 文本——`data-destructive` 与 text 组合经 `pickVariant` 选 `destructiveText` 帧（`text-destructive` 前景 + destructive 焦点环 + hover 下划线，无背景无阴影）；②text 按钮内套 chip 组成 chip 按钮（chip 正本见 `schemes/chip.md`）。禁给 text 按钮上背景色、阴影或边框。示范：
 
    ```tsx
    <Button data-variant="text" onClick={onEdit}>编辑</Button>

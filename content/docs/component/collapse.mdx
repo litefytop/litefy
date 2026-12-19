@@ -1,6 +1,6 @@
 ---
 title: Collapse
-description: Single collapse panel, one of two with Disclosure — controlled and uncontrolled expand, borderless variant, upward direction
+description: Single collapse panel, one of two with Disclosure — controlled and uncontrolled expand, borderless variant, upward direction and reverse folding
 ---
 
 ## Installation
@@ -22,6 +22,12 @@ description: Single collapse panel, one of two with Disclosure — controlled an
 ### Direction
 
 <ComponentPreview name="collapse-direction" />
+
+### Reverse
+
+<ComponentPreview
+  name="collapse-reverse"
+/>
 
 ## Anatomy
 
@@ -48,6 +54,7 @@ A single panel with a built-in trigger and animated panel.
 | `icon` | `React.ReactNode \| ((open: boolean) => React.ReactNode)` | Expand icon, may take the open state, defaults to `ChevronDown` |
 | `variant` | `"bordered" \| "borderless"` | Look: `bordered` frames the card; `borderless` drops the frame, defaults to `"bordered"` |
 | `direction` | `"down" \| "up"` | Expansion direction, defaults to `"down"` |
+| `reverse` | `boolean` | Reverse folding: when `true` the panel sits before the trigger, so after expanding the trigger lands at the panel's bottom edge; defaults to `false` |
 | `open` | `boolean` | Controlled open state |
 | `defaultOpen` | `boolean` | Initial open state (uncontrolled), defaults to `false` |
 | `onOpenChange` | `(open: boolean) => void` | Open state change callback |
@@ -108,4 +115,5 @@ The collapsing panel: the outer `<section>` is the clipping animation grid and t
 | --- | --- |
 | `[data-open]` | On the panel — `"true"` or `"false"`, drives the animation; also on the icon by default |
 | `[data-direction]` | On the root — `"down"` or `"up"` |
+| `[data-reverse]` | On the root — present when `reverse` is `true`, marking reverse folding |
 | `[data-disabled]` | On the root — present when `disabled` is `true` |

@@ -2,7 +2,7 @@
 import * as React from "react";
 import { CheckIcon } from "../icons/icon-check";
 import { PopoverContent, usePopoverTrigger } from "./popover";
-import { FieldShell, useFieldIds, type FieldClassNames } from "./field";
+import { FieldShell, useFieldIds, type FieldClassNames, type FieldLabelPlacement } from "./field";
 import { ListBox } from "./listbox";
 import { Button } from "./button";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
@@ -19,6 +19,7 @@ export interface MultiSelectProps extends Omit<React.ComponentProps<"button">, "
     onChange?: (values: string[]) => void;
     trigger?: React.ReactNode;
     label?: React.ReactNode;
+    labelPlacement?: FieldLabelPlacement;
     description?: React.ReactNode;
     invalid?: boolean;
     error?: React.ReactNode;
@@ -42,7 +43,7 @@ export interface MultiSelectProps extends Omit<React.ComponentProps<"button">, "
     disabled?: boolean;
 }
 const NO_VALUES: string[] = [];
-export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange, trigger, label, description, invalid, error, fieldClassNames, name, className, classNames, checkNode, styles, disabled, ...props }: MultiSelectProps) {
+export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange, trigger, label, labelPlacement, description, invalid, error, fieldClassNames, name, className, classNames, checkNode, styles, disabled, ...props }: MultiSelectProps) {
     const [uncontrolledValue, setValue] = React.useState<string[]>(defaultValue);
     const isControlled = value !== undefined;
     const innerValue = isControlled ? value : uncontrolledValue;
@@ -105,6 +106,7 @@ export function MultiSelect({ options, value, defaultValue = NO_VALUES, onChange
         hintId={ids.hintId}
         alertId={ids.alertId}
         label={label}
+        labelPlacement={labelPlacement}
         description={description}
         error={error}
         invalid={invalid}

@@ -13,10 +13,11 @@ const LABELS = {
 
 interface PackageManagerCardProps {
   command: string;
+  className?: string;
 }
 
-export function PackageManagerCard({ command }: PackageManagerCardProps) {
-  const { Tabs, Button } = useSiteSkin();
+export function PackageManagerCard({ command, className }: PackageManagerCardProps) {
+  const { Tabs, Button, cn } = useSiteSkin();
   const params = useParams<{ lang?: string }>();
   const locale = params.lang || siteDefaultLanguage;
   const [active, setActive] = useState("npm");
@@ -37,7 +38,7 @@ export function PackageManagerCard({ command }: PackageManagerCardProps) {
   };
 
   return (
-    <div className="relative my-4">
+    <div className={cn("relative my-4", className)}>
       <Tabs
         variant="line"
         value={active}

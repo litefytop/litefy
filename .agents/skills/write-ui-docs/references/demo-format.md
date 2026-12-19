@@ -5,9 +5,10 @@
 
 ## 容器
 
-1. 内容居中；舞台全断点统一 `aspect-[4/3]` 定窗（与源码页 / 安装卡同尺寸，见 `blueprints/app/components/component-preview.md`），demo 作为普通组件直接渲染在文档流里，不做档位预览——响应式验证由开发者缩放浏览器窗口完成。
-2. `overflow: auto` + `min-width/min-height: 0`，避免布局抖动。
-3. demo 内部无需 div 包裹，直接展示组件。
+1. 默认 `inline` 舞台：内容居中、全断点统一 `aspect-[4/3]` 定窗（与源码页 / 安装卡同尺寸，见 `blueprints/app/components/component-preview.md`），demo 作为普通组件直接渲染在文档流里，不做档位预览——响应式验证由开发者缩放浏览器窗口完成。
+2. 整页级组合（查询工具栏 + 表格 + 分页、设置页这类多分区成品）挂 `stage="page"`：舞台占满正文栏、高度随内容；demo 根 `mx-auto flex w-full max-w-4xl flex-col gap-4`，自带头行（标题 + 一行说明）与完整页内分区，不套卡片边框。单件与控件 demo 不选 page 档。
+3. `overflow: auto` + `min-width/min-height: 0`，避免布局抖动。
+4. demo 内部无需 div 包裹，直接展示组件。单件 demo 不为了凑密度加标题说明——页头只属于 page 档整页组合。
 
 ## 内容
 

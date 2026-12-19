@@ -19,6 +19,10 @@ description: Single-select segmented control with controlled, uncontrolled and o
   name="segment-variants"
 />
 
+### Text only
+
+<ComponentPreview name="segment-text-equal" />
+
 ### Disabled
 
 <ComponentPreview name="segment-disabled" />
@@ -52,7 +56,8 @@ description: Single-select segmented control with controlled, uncontrolled and o
 
 | Field | Type | Description |
 | ----------- | ----------------- | ------------------------------------------- |
-| `label` | `string` | Option text |
+| `label` | `string` | Option text; omit it for a pure-icon item (zero padding, square box) |
+| `icon` | `React.ReactNode` | Icon slot rendered before the text; pass it with `label` for an icon-plus-text item |
 | `value` | `string` | Unique value |
 | `disabled` | `boolean` | Disables the option, defaults to `false` |
 | `className` | `string` | Class taking precedence over `itemClassName` |
@@ -87,4 +92,8 @@ Roving tabindex: only the selected segment is reachable by Tab.
 
 ## Data Attributes
 
-The skeleton emits no `data-*` on this component. State is exposed through each button's `aria-checked` and `tabIndex`.
+| Attribute | Description |
+| --- | --- |
+| `[data-pure-icon]` | On the option button — present when the option has no `label` (value `true`); the square box (zero padding, `aspect-ratio: 1/1`) is answered by the `pure-icon` utility |
+
+The checked state and the focusable item are exposed through each button's `aria-checked` and `tabIndex`.

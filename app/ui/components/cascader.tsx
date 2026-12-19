@@ -3,7 +3,7 @@ import * as React from "react";
 import { ChevronRightIcon } from "../icons/icon-chevron-right";
 import { ListBox, stepListBoxIndex, type ListBoxClassNames } from "./listbox";
 import { PopoverContent } from "./popover";
-import { FieldShell, useFieldIds, type FieldClassNames } from "./field";
+import { FieldShell, useFieldIds, type FieldClassNames, type FieldLabelPlacement } from "./field";
 export interface CascaderClassNames {
     root?: string;
     breadcrumb?: string;
@@ -35,6 +35,7 @@ export interface CascaderProps extends Omit<React.ComponentProps<"div">, "childr
     classNames?: CascaderClassNames;
     chevronNode?: React.ReactNode;
     label?: React.ReactNode;
+    labelPlacement?: FieldLabelPlacement;
     description?: React.ReactNode;
     invalid?: boolean;
     error?: React.ReactNode;
@@ -46,7 +47,7 @@ export interface CascaderProps extends Omit<React.ComponentProps<"div">, "childr
         menu?: React.CSSProperties;
     };
 }
-export function Cascader({ tree, disabled, width, className, classNames, chevronNode, label, description, invalid, error, fieldClassNames, name, styles, style, ...props }: CascaderProps) {
+export function Cascader({ tree, disabled, width, className, classNames, chevronNode, label, labelPlacement, description, invalid, error, fieldClassNames, name, styles, style, ...props }: CascaderProps) {
     const uid = React.useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "");
     const hiddenRef = React.useRef<HTMLInputElement>(null);
     const mountedRef = React.useRef(false);
@@ -269,6 +270,7 @@ export function Cascader({ tree, disabled, width, className, classNames, chevron
         hintId={ids.hintId}
         alertId={ids.alertId}
         label={label}
+        labelPlacement={labelPlacement}
         description={description}
         error={error}
         invalid={invalid}

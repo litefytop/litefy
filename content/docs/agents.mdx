@@ -1,86 +1,78 @@
 ---
 title: AI Integration
-description: A bilingual doc set for AI coding assistants — file inventory, new-project flow and consumption rules.
+description: A bilingual doc set for AI coding assistants — file inventory, new-project flow and update awareness.
 ---
 
 import { AgentPrompt } from "@/components/agents-prompt";
 import { DesignDocs } from "@/components/design-docs";
 
-Litefy ships machine-readable docs for AI coding assistants: **structure docs** are scheme-agnostic, **design.md** is scheme-specific.
+<GuideHero
+  eyebrow="FOR AGENTS · machine-readable docs"
+  title="Hand integration to your AI assistant."
+  lede="Structure docs are scheme-agnostic and design.md is scheme-specific; the assistant runs one command to fetch the full integration instructions, or reads llms.txt directly."
+  stats={[
+    { value: "1", label: "command to fetch the full instructions" },
+    { value: "6", label: "kinds of machine-readable files" },
+    { value: "3", label: "steps to check a version update" },
+  ]}
+/>
+
+## Integrate with one instruction
 
 Hand the sentence below to your AI coding assistant: it runs a command to fetch the complete integration instructions, which ship with the CLI version; without a terminal, point it at `llms.txt` instead.
 
 <AgentPrompt />
 
+`--lang zh|en` picks the instruction language; you can also open the file URL directly or paste the full text to the assistant.
+
 ## Shortest new-project path
 
 For an existing React 19+, TypeScript, Tailwind CSS 4 project, follow these four steps:
 
-1. **Initialize**: run `init` and pick the icon library, parent directory (default `./src`) and style scheme when prompted; the CLI writes `litefy.json`, creates the `ui/litefy` directory and barrel exports, and installs dependencies and the scheme stylesheet. Scheme and icon library are chosen only here — `add` cannot change them. The icon library is fixed at this step; the style scheme can be switched in place later with `litefy style <scheme>` (replacing only `styles/index.css` and `styles/design.md`).
-
-   ```bash
-   npx litefy@latest init
-   ```
-
-2. **Add components**: list the components you need; the CLI downloads skeletons, skins, hooks and utils, fills in dependencies and refreshes the barrel exports.
-
-   ```bash
-   npx litefy@latest add button input card
-   ```
-
-3. **Wire up the stylesheet**: in your Tailwind entry stylesheet, import Tailwind first and then the scheme styles so component styles take effect.
-
-   ```css
-   @import "tailwindcss";
-   @import "@/ui/litefy/styles/index.css";
-   ```
-
-4. **Import components**: import finished components from `@/ui/litefy/skins` only; skeletons exist to serve skins, so app code never imports from `@/ui/litefy/components` or the bare `@/ui/litefy` barrel. Import hooks and utils from `@/ui/litefy/utils`.
-
-   ```tsx
-   import { Button, Input, Card } from "@/ui/litefy/skins";
-   ```
+<GuideSteps
+  items={[
+    { title: "Initialize", body: "Pick the icon library, parent directory (default ./src) and style scheme when prompted; the CLI writes litefy.json, creates the ui/litefy directory and barrel exports, and installs dependencies and the scheme stylesheet. The icon library is fixed at this step.", command: "npx litefy@latest init" },
+    { title: "Add components", body: "List the components you need; the CLI downloads skeletons, skins, hooks and utils, fills in dependencies and refreshes the barrel exports.", command: "npx litefy@latest add button input card" },
+    { title: "Wire up the stylesheet", body: "In your Tailwind entry stylesheet, import Tailwind first and then the scheme styles so component styles take effect.", command: '@import "@/ui/litefy/styles/index.css";' },
+    { title: "Import components", body: "Import finished components from @/ui/litefy/skins only; skeletons exist to serve skins. Import hooks and utils from @/ui/litefy/utils.", command: 'import { Button, Input, Card } from "@/ui/litefy/skins";' },
+  ]}
+/>
 
 ## File inventory
 
-| File | URL | Purpose | Applies to |
-| --- | --- | --- | --- |
-| `llms.txt` | `/{lang}/llms.txt` | Doc navigation index | All |
-| `llms-full.txt` | `/{lang}/llms-full.txt` | Full component docs | All |
-| `design.md` | `ui/litefy/styles/design.md` (installed with the scheme; [source](https://litefy.top/r/app/ui/schemes/<scheme>/design.md)) | Color, typography, spacing and interaction states | All |
-| `SKILL.md` | [source](https://litefy.top/r/packages/cli/skill/SKILL.md) | Consumption rules, doc entry points, update commands | Installed by CLI |
-| `usage.md` | [source](https://litefy.top/r/packages/cli/skill/usage.md) | Cross-component default usage | Installed by CLI |
-| `references/*.md` | [source](https://litefy.top/r/packages/cli/skill/references/forms.md) | Per-component usage by family, utility classes and templates | Installed by CLI |
-| `scripts/*.mjs` | [source](https://litefy.top/r/packages/cli/skill/scripts/check-color-pairing.mjs) | Self-checks: same-state clash, background/text pairing, utilities hiding colors, paired foregrounds beside their background, skins-only imports and stylesheet wiring | Installed by CLI |
-
-`<scheme>` is the skin in use; skill files carry no version — read `version` from `litefy.json`.
+- Doc navigation index: [https://litefy.top/en/llms.txt](https://litefy.top/en/llms.txt)
+- Full component docs: [https://litefy.top/en/llms-full.txt](https://litefy.top/en/llms-full.txt)
+- Consumption rules, doc entry points, update commands: [https://litefy.top/r/packages/cli/skill/SKILL.md](https://litefy.top/r/packages/cli/skill/SKILL.md)
+- Cross-component default usage: [https://litefy.top/r/packages/cli/skill/usage.md](https://litefy.top/r/packages/cli/skill/usage.md)
+- Per-component usage by family, e.g. `references/forms.md`: [https://litefy.top/r/packages/cli/skill/references/forms.md](https://litefy.top/r/packages/cli/skill/references/forms.md)
+- Self-check scripts, e.g. `scripts/check-color-pairing.mjs`: [https://litefy.top/r/packages/cli/skill/scripts/check-color-pairing.mjs](https://litefy.top/r/packages/cli/skill/scripts/check-color-pairing.mjs)
 
 ## Design language file
 
+`design.md` is scheme-specific: color, typography, spacing and interaction states ship with the scheme at `ui/litefy/styles/design.md`; source URLs:
+
 <DesignDocs />
 
-## Consumption rules
-
-- **Design language**: structure docs + the chosen scheme's design.md; design.md wins for visual tokens.
-- **Component choice**: composite components vs exported parts, import finished components only from `@/ui/litefy/skins`, semantic tokens only, never hard-coded colors.
-- **Default usage**: follow `usage.md` and the matching `references/` family file unless the developer says otherwise.
+`<scheme>` is the skin in use; skill files carry no version — read `version` from `litefy.json`.
 
 ## Staying current
 
-`init` / `install` drop the whole skill set into `.agents/skills/litefy/`, auto-discovered by Qoder, Cursor, Codex and Gemini; Claude Code needs a copy under `.claude/skills/`. With the npm CLI installed you can instead use the generic installer: `npx skills add https://github.com/litefytop/litefy/tree/main/packages/cli/skill` — pick one route.
+`init` / `install` drop the whole skill set into `.agents/skills/litefy/`, auto-discovered by Qoder, Cursor, Codex and Gemini; Claude Code needs a copy under `.claude/skills/`. With the npm CLI installed you can instead use the generic installer:
+
+```bash
+npx skills add https://github.com/litefytop/litefy/tree/main/packages/cli/skill
+```
 
 When the user says "update Litefy":
 
-1. The assistant runs `npx litefy update`.
-2. The CLI re-pulls installed files, rewrites the skills and prints the changelog section between the old and new versions.
-3. The assistant checks imports, usage and class names against the migration notes.
+<GuideSteps
+  items={[
+    { title: "Run the update", body: "The assistant runs npx litefy update.", command: "npx litefy update" },
+    { title: "Re-pull and print", body: "The CLI re-pulls installed files, rewrites the skills and prints the changelog section between the old and new versions." },
+    { title: "Check each item", body: "The assistant checks imports, usage and class names against the migration notes." },
+  ]}
+/>
 
 Changelog source of truth: [CHANGELOG](https://litefy.top/r/changelog/ui.md); without skill files, wire the update command into `AGENTS.md` or tell the assistant directly.
-
-## Consuming
-
-- **Run the command**: hand the lead sentence at the top of this page to the assistant; it runs `npx litefy@latest prompt` to fetch the complete integration instructions — `--lang zh` / `--lang en` picks the instruction language.
-- **Read online**: the URLs above serve raw content; assistants fetch them directly.
-- **Copy the full text**: open a URL and paste it into the assistant's context.
 
 Installing components: [Installation](/en/docs/installation).

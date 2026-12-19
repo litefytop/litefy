@@ -59,7 +59,7 @@ const barDisabledClasses = /* @__PURE__ */ cn(
 const chipRemoveClasses = filterIconButtonClasses;
 
 const draftLayoutClasses =
-  "inline-flex h-9 max-w-full min-w-0 shrink-0 truncate items-center gap-x-0.5 whitespace-nowrap rounded-md border-hair border-dashed px-2 text-sm";
+  "inline-flex h-[calc(var(--height-field)-0.5rem)] max-w-full min-w-0 shrink-0 truncate items-center gap-x-0.5 whitespace-nowrap rounded-md border-hair border-dashed px-2 text-sm";
 const draftClasses = /* @__PURE__ */ cn(
   draftLayoutClasses,
   "border-border bg-background text-foreground",

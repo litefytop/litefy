@@ -15,6 +15,10 @@ description: Popover + listbox 组成的多选控件——分组候选、勾选�
 
 <ComponentPreview name="multi-select-field" />
 
+### 顶部标签
+
+<ComponentPreview name="multi-select-label-top" />
+
 ### 校验
 
 <ComponentPreview name="multi-select-error" />
@@ -52,6 +56,7 @@ description: Popover + listbox 组成的多选控件——分组候选、勾选�
 | `onChange`     | `(values: string[]) => void`                   | 每次切换后的全量选中值                                  |
 | `trigger`      | `React.ReactNode`                              | 自定义触发内容，缺省为已选计数文案                        |
 | `label`        | `React.ReactNode`                              | 浮动标签，渲染在触发器左端，面板开合或已有选中值时上浮；字符串 `label` 兼作触发钮与候选面板的可访问名，自定义 `trigger` 时不进触发钮 |
+| `labelPlacement` | `'floating' \| 'top'` | 标签位置：默认 `floating` 浮进框内上边线；`top` 渲染在字段框上方 |
 | `description`  | `React.ReactNode`                              | 渲染于触发钮下方的辅助文字，校验失败时被错误信息替代 |
 | `error` | `React.ReactNode` | 错误行文案；由 `FormField` 的 `{ invalid, error }` 注入，有值即显示错误行并把控件标红 |
 | `fieldClassNames` | `FieldClassNames` | 字段机制各槽位（标签、描述、校验提示）的类名 |
@@ -68,6 +73,7 @@ description: Popover + listbox 组成的多选控件——分组候选、勾选�
 | 属性 | 类型 | 描述 |
 | ---- | ---- | ---- |
 | `label` | `string` | 选项标签 |
+| `labelPlacement` | `'floating' \| 'top'` | 标签位置：默认 `floating` 浮进框内上边线；`top` 渲染在字段框上方 |
 | `value` | `string` | 选项值 |
 | `group` | `string` | 分组名——提供后渲染分组头并缩进该组选项 |
 | `disabled` | `boolean` | 禁用该选项 |

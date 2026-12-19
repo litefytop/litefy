@@ -3,116 +3,129 @@ title: Installation
 description: Install Litefy components into your React project.
 ---
 
-Source-distributed, installed by CLI.
+<GuideHero
+  eyebrow="INSTALLATION · source distribution"
+  title="Three steps, source in your project."
+  lede="Already have a React 19+, TypeScript and Tailwind CSS 4 project? Three steps and you are done. Switching schemes or restoring files is covered in the command reference below."
+  stats={[
+    { value: "3", label: "steps to integrate" },
+    { value: "9", label: "CLI commands" },
+    { value: "4", label: "package managers to pick from" },
+  ]}
+/>
 
 ## Prerequisites
 
-An existing React project: React 19+, TypeScript, Tailwind CSS 4.
+React 19+, TypeScript, Tailwind CSS 4; targets modern browsers (Web baseline) and does not support legacy environments.
 
-## init
+## Quick start
 
-Writes `litefy.json`, creates the `ui/litefy` directory with barrels, and installs dependencies. Upgrading an existing project needs no config deletion or re-init — run `litefy update` (or `litefy repair`) directly.
+<GuideQuickStart
+  command="litefy@latest init"
+  snippet='import { Button, Input, Card } from "@/ui/litefy/skins";'
+  steps={[
+    { title: "Initialize", body: "Pick the icon library, parent directory (default ./src) and style scheme when prompted; the CLI writes litefy.json, creates the ui/litefy directory and barrel exports, and installs dependencies and the scheme stylesheet." },
+    { title: "Add components", body: "List the components you need; the CLI downloads skeletons, skins, hooks and utils, fills in dependencies and refreshes the barrel exports." },
+    { title: "Wire up the stylesheet and imports", body: "In your Tailwind entry stylesheet, import Tailwind first and then the scheme styles; import finished components only from @/ui/litefy/skins." },
+  ]}
+/>
 
-<PackageManagerCard command="litefy@latest init" />
-
-**Options**
-
-```text
-Usage: litefy init [options]
-
-Options:
-  -y, --yes                 skip prompts and use defaults (lucide + ./src + minimal); init triggered by add / install still asks for icon library and scheme
-  -s, --style <scheme>      pick the style scheme (minimal | neo-brutalist | neon-gradient | flat-minimal)
-  -i, --icon-library <lib>  pick the icon library (lucide | tabler | phosphor)
+```css
+@import "tailwindcss";
+@import "@/ui/litefy/styles/index.css";
 ```
 
-## style
+## Command reference
 
-Switches the style scheme in place: overwrites `styles/index.css` and `styles/design.md` and updates `scheme` in `litefy.json`; components, skins and dependencies stay untouched.
+<GuideCommands
+  items={[
+    {
+      name: "init",
+      body: "Writes litefy.json, creates the ui/litefy directory and barrel exports, and installs dependencies.",
+      command: "litefy@latest init",
+      options: [
+        { flag: "-y, --yes", label: "Skip prompts and use defaults (lucide + ./src + minimal)" },
+        { flag: "-s, --style", label: "Pick the style scheme: minimal | neo-brutalist | neon-gradient | flat-minimal" },
+        { flag: "-i, --icon-library", label: "Pick the icon library: lucide | tabler | phosphor" },
+      ],
+    },
+    {
+      name: "add [components...]",
+      body: "Downloads skeletons, skins, hooks and utils, resolves dependencies and updates the barrel exports.",
+      command: "litefy@latest add [components...]",
+      options: [
+        { flag: "-o, --overwrite", label: "Force overwrite existing files" },
+        { flag: "-y, --yes", label: "Skip interactive prompts (installs npm dependencies automatically)" },
+      ],
+    },
+    {
+      name: "install",
+      body: "Installs every registry entry.",
+      command: "litefy@latest install",
+      options: [
+        { flag: "-o, --overwrite", label: "Force overwrite existing files" },
+        { flag: "-y, --yes", label: "Skip interactive prompts" },
+      ],
+    },
+    {
+      name: "style <scheme>",
+      body: "Switches the style scheme in place: overwrites styles/index.css and design.md; components, skins and dependencies stay untouched.",
+      command: "litefy@latest style <scheme>",
+    },
+    {
+      name: "repair",
+      body: "Verifies local assets (component skins, pure style components, icon glyphs, scheme stylesheet and design.md, skill files), re-pulls missing files online and rebuilds the barrel exports and root barrel.",
+      command: "litefy@latest repair",
+    },
+    {
+      name: "update",
+      body: "The upgrade channel for existing projects: re-pulls all installed assets and prints the changelog section, fills in icon glyphs, dependencies and skills, and cleans removed entries; safe to re-run even when already current.",
+      command: "litefy@latest update",
+    },
+    {
+      name: "rm <names...>",
+      body: "Removes installed components and updates the manifest and barrel exports.",
+      command: "litefy@latest rm <names...>",
+    },
+    {
+      name: "clean",
+      body: "Removes entries that are no longer valid in the config and refreshes the barrel exports; requires network.",
+      command: "litefy@latest clean",
+    },
+    {
+      name: "uninstall",
+      body: "Deletes all Litefy local files and litefy.json; hand-written imports are left for you to clean up.",
+      command: "litefy@latest uninstall",
+    },
+  ]}
+/>
 
-<PackageManagerCard command="litefy@latest style <scheme>" />
+## Custom style
 
-Imports a custom style preset: tune colours, radius, shadows and fonts in the site's theme editor, then click "Copy preset code" to get the `litefy1.…` code or click "Export prompt" to hand an AI a ready-to-run prompt embedding `litefy style --preset "<code>"`. The CLI writes the `minimal` stylesheet plus the preset's derived override block into `styles/index.css` and generates a custom `styles/design.md` token reference; `litefy.json` stores `scheme: "custom"` and the preset code, and later `add` / `update` / `repair` regenerate both files from that code. Switching back to a built-in scheme clears the preset code.
+Preview and tune a style live in the [theme editor](/en/showcase/custom), then copy the preset code back to your project root and import it:
 
-<PackageManagerCard command="litefy@latest style --preset <code>" />
+<GuideSteps
+  items={[
+    { title: "Tune and preview", body: "Adjust colors, radius, shadows and fonts live in the theme editor — what you see is what you get." },
+    { title: "Copy the preset code", body: "Click Copy preset code to get the litefy1.… code, or click Export prompt to hand the next step to an AI." },
+    { title: "Import into the project", body: "Run the command in your project root; it overwrites only styles/index.css and styles/design.md, leaving components, skins and dependencies untouched.", command: 'npx litefy@latest style --preset "litefy1.…"' },
+  ]}
+/>
 
-You can also skip the preset code and override with semantic options: `litefy style --primary slate-900 --radius 6px --shadow glow`. Colour options accept a Tailwind palette token (e.g. `slate-900` / `sky-600`), an `oklch(...)` literal or `#rrggbb`; light slots are `--primary` / `--muted` / `--accent` / `--background` / `--chart` / `--shadow-color`, dark slots add a `--dark-` prefix, plus `--radius <px|rem>` and `--shadow <soft|halo|glow|inner|layered|elevation>`. Overrides layer on top of `--preset` when both are given, otherwise on the current custom preset in `litefy.json` (or the `minimal` factory snapshot when no custom style exists yet); the result is encoded back into `stylePreset` and only rewrites `styles/index.css` and `styles/design.md`. A positional scheme name cannot be combined with custom options.
+Switch back to a built-in scheme with `npx litefy@latest style <scheme>`; this clears the stored preset code.
 
-<PackageManagerCard command="litefy@latest style --primary slate-900 --radius 6px --shadow glow" />
+## Configuration file
 
-Run `litefy style` without arguments to list the current scheme and the available ones.
+Five sections — `components` / `skins` / `utils` / `templates` / `styles` — each records `path` and `installed`; the default parent directory is `./src`.
 
-## add
+<GuideCards
+  columns={2}
+  items={[
+    { tag: "scheme", title: "Style scheme", body: "Written at init; litefy style <scheme> switches it in place." },
+    { tag: "iconLibrary", title: "Icon library", body: "Written only at init; change libraries by deleting the config and re-running init." },
+    { tag: "version", title: "Component version", body: "Written at init; updated by add / repair / update." },
+    { tag: "skill", title: "AI skill path", body: "Written by init / install; refreshed by update / repair." },
+  ]}
+/>
 
-Downloads skeletons, skins, hooks and utils, resolves dependencies and updates barrels.
-
-<PackageManagerCard command="litefy@latest add [components...]" />
-
-**Options**
-
-```text
-Usage: litefy add [options] [components...]
-
-Options:
-  -o, --overwrite  overwrite existing files
-  -y, --yes        skip prompts (auto-install npm deps)
-```
-
-## install
-
-Installs every registry entry.
-
-<PackageManagerCard command="litefy@latest install" />
-
-**Options**
-
-```text
-Usage: litefy install [options]
-
-Options:
-  -o, --overwrite  overwrite existing files
-  -y, --yes        skip prompts
-```
-
-## rm
-
-Removes installed components, updates the manifest and barrels.
-
-<PackageManagerCard command="litefy@latest rm <names...>" />
-
-## repair
-
-Validates local assets (component skins, style-only files, icon glyphs, the scheme `index.css` and `design.md`, skill files), fetches missing files online and regenerates barrels and the root barrel.
-
-<PackageManagerCard command="litefy@latest repair" />
-
-## update
-
-The upgrade path for existing projects: when the version is behind, it re-pulls all installed assets and prints the changelog section; whether or not the version is current, it fills in the 35 icon glyphs, dependencies and skins added in new versions, missing installed files and the scheme `design.md`, cleans up removed entries and their leftover files, and rewrites barrels and skills. It is safe to re-run when already up to date; if a download fails the old `version` is kept and the command can be re-run to finish. No need to delete `litefy.json` and re-run `init`.
-
-<PackageManagerCard command="litefy@latest update" />
-
-## clean
-
-Drops stale manifest entries and refreshes barrels; needs network.
-
-<PackageManagerCard command="litefy@latest clean" />
-
-## uninstall
-
-Deletes all Litefy local files and `litefy.json`; clean up hand-written imports yourself.
-
-<PackageManagerCard command="litefy@latest uninstall" />
-
-## Configuration
-
-Five sections — `components` / `skins` / `utils` / `templates` / `styles` — each with `path` and `installed`, defaulting under `./src`.
-
-Wire the stylesheet into your Tailwind entry as `@/ui/litefy/styles/index.css`; app code imports components from `@/ui/litefy/skins` only (skeletons exist to serve skins — never import from `@/ui/litefy/components` or the bare `@/ui/litefy` barrel), and hooks / utils from `@/ui/litefy/utils`.
-
-| Field | Meaning |
-| --- | --- |
-| `scheme` | Style scheme, written by `init`; `litefy style <scheme>` switches it in place |
-| `iconLibrary` | Icon library, written by init only; switching means delete and re-init |
-| `version` | Component version, written by `init`, updated by `add` / `repair` / `update` |
-| `skill` | AI skill path, written by `init` / `install`, refreshed by `update` / `repair` |
+Wire the stylesheet into your Tailwind entry via `@/ui/litefy/styles/index.css`; app code references finished components only from `@/ui/litefy/skins`, and hooks and utils from `@/ui/litefy/utils`.

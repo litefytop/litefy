@@ -1,91 +1,185 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Button, Input, Select, Table } from "@/ui/skins";
-import type { TableColumn } from "@/ui";
+import { usePagination, type TableColumn } from "@/ui";
+import { Button, Input, Pagination, Popover, Select, Table } from "@/ui/skins";
+import { ListFilterIcon } from "@/ui/icons/icon-list-filter";
+import { PlusIcon } from "@/ui/icons/icon-plus";
+import { CATEGORY_OPTIONS, SPECIMEN_OPTIONS, TESTS, TYPE_OPTIONS, type LabTest } from "./data";
 
-interface CatalogApp {
-  name: string;
-  category: string;
-  version: string;
-  size: string;
-  published: boolean;
-  updated: string;
-}
+const PAGE_SIZES = [10, 20, 50];
 
-const APPS: CatalogApp[] = [
-  { name: "7-Zip", category: "Utilities", version: "24.09", size: "1.6 MB", published: true, updated: "12-10" },
-  { name: "Notepad++", category: "Utilities", version: "8.7.6", size: "3.4 MB", published: true, updated: "12-08" },
-  { name: "VLC media player", category: "Media", version: "3.0.21", size: "41 MB", published: true, updated: "12-02" },
-  { name: "Keil MDK", category: "Development", version: "5.39", size: "912 MB", published: false, updated: "11-26" },
-  { name: "PuTTY", category: "Utilities", version: "0.83", size: "3.2 MB", published: true, updated: "11-20" },
-];
+type TestRow = LabTest & { actions?: never };
 
-const CATEGORY_OPTIONS = [
-  { label: "All categories", value: "all" },
-  { label: "Utilities", value: "Utilities" },
-  { label: "Media", value: "Media" },
-  { label: "Development", value: "Development" },
-];
-
-const COLUMNS: TableColumn<CatalogApp>[] = [
-  { key: "name", header: "App", span: 3 },
-  { key: "category", header: "Category", span: 2 },
-  { key: "version", header: "Version" },
-  { key: "size", header: "Size" },
+const COLUMNS: TableColumn<TestRow>[] = [
+  { key: "code", header: "Code" },
+  { key: "name", header: "Test name", span: 2 },
+  { key: "abbreviation", header: "Abbreviation" },
+  { key: "category", header: "Category" },
+  { key: "type", header: "Type" },
+  { key: "unit", header: "Unit" },
+  { key: "range", header: "Range" },
   {
-    key: "published",
-    header: "Status",
-    render: (row) => (
-      <span className={row.published ? "chip bg-success text-success-fg" : "chip bg-muted text-muted-fg"}>
-        {row.published ? "Published" : "Draft"}
-      </span>
+    key: "actions",
+    header: "",
+    align: "right",
+    render: (row: LabTest) => (
+      <div className="flex items-center justify-end gap-1">
+        <Button data-variant="text" aria-label={`Edit ${row.name}`}>
+          Edit
+        </Button>
+        <Button data-variant="text" data-destructive aria-label={`Delete ${row.name}`}>
+          Delete
+        </Button>
+      </div>
     ),
   },
-  { key: "updated", header: "Updated" },
 ];
 
 export default function Demo() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
+  const [type, setType] = useState("all");
+  const [specimen, setSpecimen] = useState("all");
+  const [draft, setDraft] = useState({ type: "all", specimen: "all" });
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
+
   const rows = useMemo(() => {
     const keyword = query.trim().toLowerCase();
-    return APPS.filter(
-      (app) =>
-        (category === "all" || app.category === category) &&
-        (keyword === "" || app.name.toLowerCase().includes(keyword)),
+    return TESTS.filter(
+      (test) =>
+        (category === "all" || test.category === category) &&
+        (type === "all" || test.type === type) &&
+        (specimen === "all" || test.specimen === specimen) &&
+        (keyword === "" ||
+          [test.code, test.name, test.abbreviation].some((field) =>
+            field.toLowerCase().includes(keyword),
+          )),
     );
-  }, [category, query]);
+  }, [category, query, specimen, type]);
+
+  const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+  const pagination = usePagination({ base: 1, total: totalPages });
+  const page = Math.min(pagination.index, totalPages);
+  const visible: TestRow[] = rows.slice((page - 1) * pageSize, page * pageSize);
+  const activeMore = Number(type !== "all") + Number(specimen !== "all");
+  const resetPage = () => pagination.goTo(1);
+
+  const openMore = (open: boolean) => {
+    if (open) setDraft({ type, specimen });
+    setMoreOpen(open);
+  };
+
+  const applyMore = () => {
+    setType(draft.type);
+    setSpecimen(draft.specimen);
+    setMoreOpen(false);
+    resetPage();
+  };
+
+  const resetMore = () => {
+    setDraft({ type: "all", specimen: "all" });
+    setType("all");
+    setSpecimen("all");
+    setMoreOpen(false);
+    resetPage();
+  };
 
   return (
-    <div className="flex w-full flex-col items-center">
-      <div className="flex w-full max-w-3xl flex-col gap-4">
-        <header className="flex flex-col gap-1">
-          <h3 className="m-0 text-h3 font-strong">App store</h3>
-          <p className="m-0 text-sm font-field typo-secondary">
-            Third-party installers stored for the team — upload a package and publish it to the download page.
-          </p>
-        </header>
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="w-56">
-            <Input
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search apps…"
-              aria-label="Search apps"
-            />
-          </div>
-          <div className="w-44">
-            <Select aria-label="Category" value={category} onValueChange={setCategory} options={CATEGORY_OPTIONS} />
-          </div>
-          <Button>Upload package</Button>
+    <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
+      <header className="flex flex-col gap-1">
+        <h3 className="m-0 text-h3 font-strong">Test dictionary</h3>
+        <p className="m-0 text-sm font-field typo-secondary">
+          Shared lab tests mapped to LOINC codes — search, narrow the list, and keep the catalog current.
+        </p>
+      </header>
+
+      <div className="flex flex-wrap items-end gap-2">
+        <div className="w-72 min-w-0">
+          <Input
+            type="search"
+            label="Code, name or abbreviation"
+            labelPlacement="top"
+            placeholder="Search tests"
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              resetPage();
+            }}
+          />
         </div>
-        <Table
-          data={rows}
-          rowKey={(row) => row.name}
-          columns={COLUMNS}
-          empty="No apps match the current filters."
+        <div className="w-40">
+          <Select
+            label="Category"
+            labelPlacement="top"
+            value={category}
+            onValueChange={(value) => {
+              setCategory(value);
+              resetPage();
+            }}
+            options={CATEGORY_OPTIONS}
+          />
+        </div>
+        <Popover
+          alignX="start"
+          open={moreOpen}
+          onOpenChange={openMore}
+          trigger={
+            <>
+              <ListFilterIcon className="size-4" aria-hidden />
+              More filters{activeMore > 0 ? ` (${activeMore})` : ""}
+            </>
+          }
+          classNames={{ content: "w-80" }}
+        >
+          <div className="flex flex-col gap-3 p-3">
+            <div className="grid grid-cols-2 gap-2">
+              <Select
+                label="Type"
+                labelPlacement="top"
+                value={draft.type}
+                onValueChange={(value) => setDraft((current) => ({ ...current, type: value }))}
+                options={TYPE_OPTIONS}
+              />
+              <Select
+                label="Specimen"
+                labelPlacement="top"
+                value={draft.specimen}
+                onValueChange={(value) => setDraft((current) => ({ ...current, specimen: value }))}
+                options={SPECIMEN_OPTIONS}
+              />
+            </div>
+            <div className="flex items-center justify-end gap-2">
+              <Button data-variant="text" onClick={resetMore}>
+                Reset
+              </Button>
+              <Button onClick={applyMore}>Apply</Button>
+            </div>
+          </div>
+        </Popover>
+        <Button className="ms-auto" icon={<PlusIcon className="size-4" aria-hidden />}>
+          Add test
+        </Button>
+      </div>
+
+      <Table data={visible} rowKey={(row) => row.code} columns={COLUMNS} empty="No tests match the current filters." />
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="m-0 text-sm font-field typo-secondary">
+          {rows.length} of {TESTS.length} tests
+        </p>
+        <Pagination
+          className="w-auto"
+          page={page}
+          totalPages={totalPages}
+          onPageChange={pagination.goTo}
+          pageSize={pageSize}
+          pageSizeOptions={PAGE_SIZES}
+          onPageSizeChange={(size) => {
+            setPageSize(size);
+            resetPage();
+          }}
         />
       </div>
     </div>

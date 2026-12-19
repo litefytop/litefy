@@ -44,7 +44,7 @@ description: AI 需要了解项目结构、判断新文件落位、找某个职�
 1. `copy-registry.js` — 扫描 `app/ui` 生成 `packages/cli/registry.json`，prebuild 第一步
 2. `build-page-trees.mjs` — 扫描 `content/docs` 生成 `app/generated/page-trees.ts`，文档导航数据
 3. `check-i18n-sync.mjs` — 挂 prebuild，拦截未同步双语的文档
-4. `check-doc-format.mjs` — 用法节一行概括与 demo 根容器居中门禁，挂 prebuild 与 types:check
+4. `check-doc-format.mjs` — 用法节一行概括、demo 根容器居中与文档标题无括号门禁，挂 prebuild 与 types:check
 5. `check-blueprint-sync.mjs` — 蓝图与源码一一对应门禁，挂 types:check（源码导出未在蓝图点名即失败；反向也管：components / skins / utils / icons 四域里没有同名源文件的孤儿蓝图即失败，`index.md` 桶文档除外）
 6. `check-ui-css.mjs` — UI 库 class 冗余门禁，挂 types:check（重复 token、无效 relative、冗余 display、无意义 cn 拆分）
 7. `security-audit.mjs` — `cli:publish` 的前置安全检查
@@ -52,6 +52,7 @@ description: AI 需要了解项目结构、判断新文件落位、找某个职�
 9. `check-lane-routes.mjs` — 车道页面族完整性门禁，挂 types:check（以 STYLE_TEMPLATES 为单一事实源比对 routes.ts、预渲染与链接白名单；页面族为首页 / docs / showcase / tools/color / tools/appearance）
 10. `preview-static.mjs` — `preview:static` 脚本：构建后本地静态预览，按产物 SPA 回退约定伺服 `build/client/`（路由路径回落 `__spa-fallback.html`、缺失资源 404），正本 `.agents/docs/blueprints/app/react-router.config.md`「本地静态预览」节
 11. `check-sidebar-labels.mjs` — 侧栏标题语言门禁，挂 prebuild 与 types:check（读 `build-page-trees.mjs` 生成物：zh 标题只许汉字，U+3400–U+4DBF / U+4E00–U+9FFF；en 标题不许含汉字；`displayName` 缺语言或 `_meta.ts` 条目缩进写坏导致回落正文标题即失败）
+12. `highlight-plugin.ts` — Vite 预高亮插件（挂 `vite.config.ts`，enforce pre）：拦截 `?highlight` 查询，按扩展名选语言（tsx / ts / css / md，失败回落 text）在构建期与 dev 请求时用 shiki 产出 `{ code, html, lang }` 默认导出；dev 下随源文件变更失效重编译
 
 # 落位与维护
 

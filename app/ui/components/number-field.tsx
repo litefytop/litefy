@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { FieldShell, useFieldIds, type FieldClassNames } from "./field";
+import { FieldShell, useFieldIds, type FieldClassNames, type FieldLabelPlacement } from "./field";
 import { normalizeNumberValue } from "../utils/number-value";
 import { resolveSlotClassName, type SlotClassName } from "../utils/cn";
 import { TooltipContent, useTooltipWiring } from "./tooltip";
@@ -42,6 +42,7 @@ export type NumberFieldProps = Omit<
   };
   disabled?: boolean;
   label?: React.ReactNode;
+  labelPlacement?: FieldLabelPlacement;
   description?: React.ReactNode;
   error?: React.ReactNode;
   fieldClassNames?: FieldClassNames;
@@ -67,6 +68,7 @@ export function NumberField(props: NumberFieldProps) {
     value: controlledValue,
     "data-border": border,
     label,
+    labelPlacement,
     description,
     error,
     fieldClassNames,
@@ -140,6 +142,7 @@ export function NumberField(props: NumberFieldProps) {
       hintId={ids.hintId}
       alertId={ids.alertId}
       label={label}
+      labelPlacement={labelPlacement}
       description={description}
       error={error}
       invalid={invalid}
@@ -173,7 +176,7 @@ export function NumberField(props: NumberFieldProps) {
         }}
         onKeyDown={rest.onKeyDown}
         id={ids.id}
-        placeholder={label !== undefined ? undefined : rest.placeholder}
+        placeholder={label !== undefined && labelPlacement !== "top" ? undefined : rest.placeholder}
         aria-describedby={describedBy}
         aria-invalid={invalid || undefined}
         data-invalid={invalid || undefined}

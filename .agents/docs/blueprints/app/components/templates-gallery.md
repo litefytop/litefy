@@ -8,4 +8,4 @@
 
 ## 步骤
 
-（暂无）
+- 分类筛选：chips 读 `TEMPLATE_CATEGORIES`（全部 + 八类），点选把 `category` 写入查询参数；卡片是否显示由 `TEMPLATE_COPY[slug].category` 决定；进入详情的链接带上同一参数，详情页返回时恢复同一分类。

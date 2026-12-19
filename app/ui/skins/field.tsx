@@ -67,21 +67,26 @@ export const fieldPartClasses = {
 
 export const fieldFloatingLabelClasses =
   "absolute start-3 top-0 z-10 origin-left text-sm leading-5 " +
-  "translate-y-3 transition-[translate,scale,padding] duration-sm ease-frame " +
+  "translate-y-[var(--padding-snug)] transition-[translate,scale,padding] duration-sm ease-frame " +
   "group-data-[float=up]:z-20 group-data-[float=up]:-translate-y-2.5 group-data-[float=up]:scale-75 " +
   "group-data-[float=up]:bg-background group-data-[float=up]:px-1.5";
 
-export const fieldLabelClasses = (disabled?: boolean) =>
+export const fieldLabelClasses = (disabled?: boolean, multiline?: boolean) =>
   /* @__PURE__ */ cn(
     "block select-none text-sm control-label",
     fieldFloatingLabelClasses,
+    multiline && "translate-y-3",
     disabled && "text-disabled-fg",
   );
 
+export const fieldTopLabelClasses =
+  "block w-full ps-2 select-none text-sm control-label group-data-[disabled=true]:text-disabled-fg";
+
 export const fieldChromeClasses = {
-  root: "w-full min-w-0 max-w-[20rem] [&>*+*]:mt-1",
+  root: "group w-full min-w-0 max-w-[20rem] [&>*+*]:mt-1",
   control: "min-w-0 flex-1 [&>*+*]:mt-1",
   label: "block ps-2 select-none text-sm control-label",
+  labelTop: fieldTopLabelClasses,
   required: "text-destructive-independent",
   description: "block h-5 ps-2 text-sm leading-body font-field text-foreground",
   error:

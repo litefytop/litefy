@@ -28,11 +28,12 @@ import {
   buttonVariants,
   cn,
 } from "@/ui/skins";
+import type { HighlightedCode } from "@/lib/highlight-code";
 import { buildDemoTable } from "@/lib/demo-table";
 
 const demoModules = import.meta.glob<{ default: ComponentType }>("/app/demos/**/*.tsx");
-const demoCodes = import.meta.glob<string>("/app/demos/**/*.tsx", {
-  query: "?raw",
+const demoCodes = import.meta.glob<HighlightedCode>("/app/demos/**/*.tsx", {
+  query: "?highlight&import",
   import: "default",
 });
 

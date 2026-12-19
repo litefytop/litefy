@@ -11,6 +11,10 @@ description: Number input on native `type=number` (triggers, wheel and arrow key
 
 <ComponentPreview name="number-field-basic" />
 
+### Top label
+
+<ComponentPreview name="number-field-label-top" />
+
 ### Validation
 
 <ComponentPreview name="number-field-field" />
@@ -49,6 +53,7 @@ description: Number input on native `type=number` (triggers, wheel and arrow key
 | `prefix` | `React.ReactNode` | Left slot content (currency symbol) — content renders the slot, `null` / empty string renders nothing on that side |
 | `suffix` | `React.ReactNode` | Right slot content — same rule |
 | `label` | `React.ReactNode` | Floating label set into the notch when floated; with a `prefix` it never sinks (the prefix counts as active), floating on focus or content |
+| `labelPlacement` | `'floating' \| 'top'` | Label placement: `floating` (default) floats inside the field's top edge; `top` renders above the field |
 | `fieldClassNames` | `FieldClassNames` | Classes for field mechanism slots (label, description, validation message) |
 | `description` | `React.ReactNode` | Field description, wired to the input via `aria-describedby` |
 | `error` | `React.ReactNode` | Error copy, injected by `FormField`'s `{ invalid, error }`; when set the control turns invalid and the row shows |

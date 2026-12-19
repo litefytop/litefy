@@ -52,6 +52,7 @@ export interface CollapseProps extends Omit<CollapseRootProps, "className" | "st
     defaultOpen?: boolean;
     onOpenChange?: (open: boolean) => void;
     direction?: "up" | "down";
+    reverse?: boolean;
     itemKey?: string;
     classNames?: {
         trigger?: string;
@@ -66,7 +67,7 @@ export interface CollapseProps extends Omit<CollapseRootProps, "className" | "st
         body?: React.CSSProperties;
     };
 }
-export function Collapse({ label, icon, open, defaultOpen = false, children, itemKey, onOpenChange, direction = "down", className, style, styles, classNames, disabled, ...props }: CollapseProps) {
+export function Collapse({ label, icon, open, defaultOpen = false, children, itemKey, onOpenChange, direction = "down", reverse = false, className, style, styles, classNames, disabled, ...props }: CollapseProps) {
     const id = React.useId();
     const [_open, setOpen] = React.useState(defaultOpen);
     const isControlled = open !== undefined;
@@ -82,15 +83,17 @@ export function Collapse({ label, icon, open, defaultOpen = false, children, ite
     const triggerId = `collapse-trigger-${itemKey ?? id}`;
     const labelNode = typeof label === "function" ? label(open$) : label;
     const iconNode = typeof icon === "function" ? icon(open$) : icon;
+    const renderedIcon = iconNode ?? (<ChevronDownIcon data-open={open$} aria-hidden className={classNames?.icon} style={styles?.icon}/>);
     const panel = (<CollapsePanel open={open$} id={panelId} aria-labelledby={triggerId} classNames={{ panel: classNames?.panel, body: classNames?.body }} styles={{ panel: styles?.panel, body: styles?.body }}>
       {children}
     </CollapsePanel>);
-    return (<CollapseRoot {...props} data-direction={direction} className={className} style={style} aria-disabled={disabled || props["aria-disabled"]} data-disabled={disabled || undefined}>
-      {direction === "up" && panel}
+    const panelBeforeTrigger = direction === "up" || reverse;
+    return (<CollapseRoot {...props} data-direction={direction} data-reverse={reverse || undefined} className={className} style={style} aria-disabled={disabled || props["aria-disabled"]} data-disabled={disabled || undefined}>
+      {panelBeforeTrigger && panel}
       <CollapseTrigger open={open$} id={triggerId} aria-controls={panelId} onClick={handleToggle} disabled={disabled} className={classNames?.trigger} style={styles?.trigger}>
         {labelNode}
-        {iconNode ?? (<ChevronDownIcon data-open={open$} aria-hidden className={classNames?.icon} style={styles?.icon}/>)}
+        {renderedIcon}
       </CollapseTrigger>
-      {direction !== "up" && panel}
+      {!panelBeforeTrigger && panel}
     </CollapseRoot>);
 }

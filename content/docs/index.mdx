@@ -3,75 +3,73 @@ title: Introduction
 description: Litefy is a source-local React 19+ UI toolkit and code distribution platform.
 ---
 
-**Litefy** is a source-local React 19+ UI toolkit and code distribution platform for modern browsers. Open source. Open code.
+<GuideHero
+  eyebrow="React 19+ · source-local · MIT"
+  title={<>Build the component library,<br />right into your project.</>}
+  lede="Skeletons, skins, hooks and scheme stylesheets are copied into your project by the CLI — no third-party UI runtime package; every line is readable and editable."
+  actions={[
+    { label: "Install", href: "/en/docs/installation" },
+    { label: "AI integration", href: "/en/docs/agents", variant: "outline" },
+  ]}
+  stats={[
+    { value: "0", label: "third-party UI runtime dependencies" },
+    { value: "1", label: "command to initialize" },
+    { value: "100%", label: "source visible and editable" },
+  ]}
+>
+  <LayerDiagram />
+</GuideHero>
 
-Skeletons, skins, hooks, utils and scheme stylesheets are copied into your project by the CLI — no third-party UI runtime package, every line readable and editable.
+## Why source distribution
 
-**This is not a component library. It is how you build a component library into your project.**
+Litefy is a component library itself; what sets it apart is how it ships. Customizing a traditional npm component package for a design system usually means wrapping it again, overriding styles, or mixing several libraries with incompatible APIs.
 
-The traditional component-library approach is: install a package from npm, import components, use them in your app. All is well until you need to customize a component for your design system, or need a component the library doesn't have. Usually you can only wrap another layer, write override styles to work around it, or mix several libraries whose APIs don't fit together.
+Litefy copies the actual component source into your project. Style and behaviour meet only at `className` / `classNames`; app code uses finished components from `@/ui/litefy/skins` only, skeletons serve skins alone, and hooks and utils are imported from `@/ui/litefy/utils`.
 
-Litefy is built to solve this. It is built around the following principles.
+<GuideCards
+  columns={2}
+  items={[
+    { tag: "npm component package", title: "Install a package, can't change it", body: "Components are a black box; customization means wrapping and overriding styles, while incompatible APIs pile up." },
+    { tag: "Source distribution", title: "Copied into your project, change anything", body: "Skeletons, skins, hooks and scheme stylesheets live in your repo — changing behaviour is changing code, and AI assistants can read and edit them." },
+  ]}
+/>
 
-## Open code
+## Three core principles
 
-Litefy hands you the actual component source, not a black box inside a package — control is entirely yours:
+<GuideCards
+  columns={3}
+  items={[
+    { tag: "01", title: "Open code", body: "How a component is built, which states it has and how it handles the keyboard all sit in components/: fully transparent, freely customizable, AI-readable." },
+    { tag: "02", title: "Skeleton and skin separated", body: "Skeletons live in components/ and own semantic DOM, accessibility and pointer / keyboard interaction; skins live in skins/ and only assemble class strings; schemes live in schemes/ and answer color, radius, shadow, spacing and motion duration with CSS variable tokens alone." },
+    { tag: "03", title: "Composable interface", body: "Composites work out of the box (Dialog, Select, Toaster); parts assemble on demand (DialogRoot, ComboboxField, List); pure style components (Badge, Callout) have no skeleton and install the skin file itself." },
+  ]}
+/>
 
-- **Fully transparent**: how a component is built, which states it has, how it responds to the keyboard — all laid out in `components/`.
-- **Free to customize**: change behavior by editing the component code directly; no extra wrapper or style override needed.
-- **AI-readable**: with open source, AI assistants can read, explain and improve your components instead of guessing APIs.
-
-## Skeleton and skin separation
-
-Components ship as TSX source, and skeletons carry no styles. Three pieces each own one job:
-
-- **Skeletons** live in `components/` and own structure and behavior only: semantic DOM, accessibility, keyboard and pointer interaction, with state exposed through `data-*`.
-- **Skins** live in `skins/` and only assemble class strings, deciding how a component looks.
-- **Schemes** live in `schemes/` and answer color, radius, shadow, spacing and motion duration using CSS variable tokens only.
-
-Style and behavior meet only at `className` / `classNames`. `litefy add` installs a skeleton together with its matching skin; app code consumes the skinned finished components from `@/ui/litefy/skins` only — skeletons exist to serve skins.
-
-## Composition
-
-Every component follows the same generic, composable interface — predictable for teams and AI alike:
-
-- **Compound components** work out of the box, such as `Dialog`, `Select`, `Toaster`.
-- **Parts** are the smallest units that make up a compound component, such as `DialogRoot`, `ComboboxField`, `List`, used to build more complex interfaces.
-- Style-only components (such as `Badge`, `Callout`) have no skeleton; you install the skin file itself.
+Every component shares the same accessibility floor: semantic DOM, full keyboard operation, visible focus rings, 44px hit areas and contrast that meets WCAG 2.2 A/AA.
 
 ## Distribution
 
-Litefy is also a code distribution system made of a registry schema and the `litefy` CLI:
+Litefy is also a code distribution system: a registry schema plus the `litefy` command-line tool. The registry and the docs site ship from the same domain, so component source and scheme stylesheets share one distribution channel.
 
-- `litefy init` picks the style scheme and icon library (one of lucide, tabler, phosphor; lucide defaults to inline SVG with zero npm dependencies) and generates `litefy.json`.
-- `litefy add <component>` writes skeletons, skins, hooks and utils into the project along dependencies; `litefy style <scheme>` switches the style scheme in place (replacing only `styles/index.css` and `styles/design.md`, leaving components and dependencies untouched); `update`, `repair`, `rm`, `clean` and `uninstall` handle updating, repair and removal. The registry and docs site ship from the same domain — component source and scheme stylesheets travel the same distribution channel.
-- Want different colors: tune them in the site's theme editor, click "Copy preset code" to get the `litefy1.…` code or "Export prompt" to hand an AI a ready-to-run prompt embedding the command, then import with `litefy style --preset "<code>"`.
+<GuideSteps
+  items={[
+    { title: "Initialize", body: "Pick the style scheme and icon library; writes litefy.json.", command: "npx litefy@latest init" },
+    { title: "Add and switch", body: "add writes skeletons, skins, hooks and utils with their dependencies; style switches the scheme in place, replacing only the stylesheet and design.md.", command: "npx litefy@latest add <component>" },
+    { title: "Update and maintain", body: "update, repair, rm, clean and uninstall update, repair and remove.", command: "npx litefy@latest update" },
+  ]}
+/>
 
-## Beautiful defaults
+Want other colors: tune them in the site theme editor, click "Copy preset code" or "Export prompt", then import with `litefy style --preset`.
 
-Litefy provides four complete style schemes, each with a `design.md` spelling out its design language:
+## AI ready
 
-- **minimal**: the default scheme — neutral palette, stepped radii and soft shadows.
-- **flat-minimal**: hairline borders, zero shadows, square corners.
-- **neo-brutalist**: hard-offset solid shadows, 2px solid borders, zero radius.
-- **neon-gradient**: light lavender by day, deep navy by night, with neon gradients.
+<GuideCards
+  columns={3}
+  items={[
+    { tag: "llms.txt", title: "Machine-readable docs", body: "llms.txt is the navigation index, llms-full.txt the full text, and every docs page can be read raw as .md; each scheme also ships a design.md." },
+    { tag: ".agents/skills/litefy/", title: "Skills ship with the project", body: "init and install drop the skill into the project: SKILL.md holds the consumption rules, usage.md the cross-component defaults, references/ the per-component usage by family." },
+    { tag: "litefy update", title: "Migratable updates", body: "Re-pulls installed files, rewrites the skill and prints the changelog section between the old and new versions so the assistant can check imports, usage and class names." },
+  ]}
+/>
 
-All schemes share the same accessibility floor: semantic DOM, full keyboard operation, visible focus rings, 44px hit targets and WCAG 2.2 A/AA contrast; every scheme ships light / dark modes.
-
-## AI-ready
-
-Litefy is designed from the start for AI coding assistants:
-
-- **Machine-readable docs**: `llms.txt` is the navigation index, `llms-full.txt` the full text, and every doc page can be read verbatim as `.md`; each scheme also has a skin-specific `design.md`.
-- **Skills shipped with the project**: `init` and `install` put the skill into `.agents/skills/litefy/` — `SKILL.md` holds the consumption rules, `usage.md` collects cross-component default usage, and `references/` holds per-component usage by family.
-- **Migratable updates**: `litefy update` re-pulls installed files, rewrites the skills and prints the changelog section between versions so the assistant can check imports, usage and class names.
-
-## Requirements
-
-React 19+, TypeScript and Tailwind CSS 4; targets modern browsers (web baselines), no legacy support.
-
-## How do I get upstream updates?
-
-With open code, run `npx litefy update`. The CLI re-pulls files from the install list in `litefy.json` over local copies, rewrites the skills, then prints the changelog section between versions. Files copied into your project are yours; commit local changes before updating, then check each item in the changelog after updating.
-
-Start with [Installation](/en/docs/installation); to hand things to an AI assistant, see [AI Integration](/en/docs/agents).
+Start with [Installation](/en/docs/installation); to hand it to an AI assistant, see [AI Integration](/en/docs/agents).

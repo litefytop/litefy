@@ -10,7 +10,7 @@ const viewClasses = "absolute inset-0 h-full w-full object-cover";
 
 const previewClasses = "absolute inset-0 h-full w-full object-cover";
 
-const skeletonDefaultClasses = "absolute inset-0 bg-muted skeleton";
+const skeletonDefaultClasses = "absolute inset-0 bg-skeleton skeleton";
 
 const zoomClasses =
   "h-dvh w-full max-w-none max-h-none m-0 place-items-center open:grid border-0 bg-transparent p-0 backdrop:bg-[rgba(0,0,0,0.6)]";
@@ -19,7 +19,7 @@ const fullClasses =
   "[grid-area:1/1] block max-h-[90dvh] max-w-[90dvw] object-contain rounded-lg shadow-elevated";
 
 const closeClasses =
-  "fixed top-4 right-4 z-10 grid size-9 cursor-pointer place-items-center rounded-md border-hair border-border bg-muted text-muted-fg shadow-base hover:bg-accent hover:text-accent-fg focus-visible:focus-ring [&_svg]:size-4";
+  "fixed top-4 right-4 z-10 grid size-control cursor-pointer place-items-center rounded-md border-hair border-border bg-muted text-muted-fg shadow-base hover:bg-accent hover:text-accent-fg focus-visible:focus-ring [&_svg]:size-4";
 
 export const imagePartClasses = { root: rootClasses, view: viewClasses, preview: previewClasses };
 

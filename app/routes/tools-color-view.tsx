@@ -104,15 +104,23 @@ const TOKEN_NAMES = [
   "destructive",
   "destructive-fg",
   "destructive-hover",
+  "destructive-border",
+  "destructive-fill",
   "info",
   "info-fg",
   "info-hover",
+  "info-border",
+  "info-fill",
   "success",
   "success-fg",
   "success-hover",
+  "success-border",
+  "success-fill",
   "warning",
   "warning-fg",
   "warning-hover",
+  "warning-border",
+  "warning-fill",
 ] as const;
 
 const TOKEN_PAIRS = [

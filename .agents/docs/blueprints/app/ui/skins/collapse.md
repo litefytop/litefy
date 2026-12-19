@@ -1,6 +1,6 @@
 # Collapse 皮肤（app/ui/skins/collapse.tsx）
 
-做什么：Collapse 皮肤——变体 `variant: "bordered" | "borderless"`，默认 bordered：bordered 根框为纵向栈，`rounded-md` + `border-frame` + `bg-background` 配 `text-foreground`（见 `schemes/elevation.md`）+ `shadow-surface`；borderless 去除框体装饰，仅保留纵向栈与 `group` 标记（供 `group-open` / 悬停选择器）。
+做什么：Collapse 皮肤——变体 `variant: "bordered" | "borderless"`，默认 bordered：bordered 根框为纵向栈，`rounded-md` + `border-frame` + `bg-background` 配 `text-foreground`（见 `schemes/elevation.md`）+ `shadow-surface`；borderless 去除框体装饰，仅保留纵向栈与 `group` 标记（供 `group-open` 等状态选择器）。
 
 ## 组合
 
@@ -10,7 +10,7 @@
 ## 步骤
 
 1. 变体：同「做什么」；两种变体都带 `group` 标记，chevron 与面板经 `group-data-[duration=*]` 读业务时长档。
-2. 触发行：`min-h-control` 命中，两端对齐、文案左对齐（不做居中），`px-3 py-3`，`text-sm` + `control-label`；仅收起态接 hover（`aria-[expanded=false]:hover` 吃 `accent` 背景档并写 `accent-fg`）——展开的行头不吃悬停染色；`focus-visible:focus-ring`。
+2. 触发行：`min-h-control` 命中，左对齐、文案左对齐（不做居中），图标紧跟文案以 `gap-x-2` 相接（不两端分推），`px-3 py-3`，`text-sm` + `control-label`；不挂任何悬停染色（文本型触发行只保留 `cursor-pointer` 与 `focus-visible:focus-ring`）；`reverse` 的面板在上、触发器在下由骨架排 DOM，皮肤间距与图标顺序不变。
 3. chevron：`size-4`，随 `direction` 换语义——`down`（默认）展开转 -180°（`data-[open=true]`）；`up` 基础态 +180°、展开归零；时长随业务档（`duration-md` 兜底、`group-data-[duration=*]` 覆写）。
 4. 面板：`grid-template-rows` 过渡展开（`ease-frame`，时长随业务档）；边方向随 `direction` 切换。
 5. 内容体：`p-4` + 底色方案自答 + `text-sm` + `leading-body` + `font-medium`；bordered 下 `down` 用 `border-t-hair` 上分隔、`up` 用 `border-b-hair` 下分隔（`border-border`），borderless 不挂分隔边。

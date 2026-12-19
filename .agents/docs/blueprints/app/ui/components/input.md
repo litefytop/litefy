@@ -19,6 +19,7 @@
 - 空态文案只用 `label`：字段模式（`label` 有内容）渲染期不写 `placeholder`；裸用（无 label，如 Command 搜索框）原样透传原生 `placeholder`。
 - 浮动标签唯一形态：壳拼出的 `<label>` 作为 `Field.label` 浮层（在 input 之前的 DOM 位），`data-float` 由 Field 统一判定——有 `leading` 前缀 / 聚焦 / 有内容任一成立即 `up`；皮肤不用 `:placeholder-shown` / `:focus` 另算，也不用空格占位。
 - 无内部状态：其余 props（含 `data-*`）与 `ref` 透传 input。
+- 未上皮肤告警：渲染时调 `warnUnstyled("Input", 合并后的字段壳类串)`——开发期裸用骨架（`classNames.field` 与 `className` 均为空）按名去重 `console.warn` 一次；皮肤层恒传 `classNames.field`，静默。
 - 槽位：`classNames: field / leading / trailing / root`（`field` 是字段框外壳，`root` 是内部原生 input）；`styles: leading / trailing / root`；全为 string。
 - 禁用遵循 `schemes.md`「皮肤行为契约」第 1 条：disabled 透传原生 input；皮肤完整替换 field / fieldInput 正常类串后用 `mergeSlots` 合并覆盖，保留布局与边框并显式禁用色与 `cursor-not-allowed`。
 - 禁用不获得焦点：点击字段壳不转发焦点，原生 disabled 输入框不能通过点击、标签、键盘或程序调用获得焦点。

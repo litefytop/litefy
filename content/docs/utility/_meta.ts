@@ -20,6 +20,13 @@ export default {
       zh: "标签",
     },
   },
+  density: {
+    name: "Density",
+    displayName: {
+      en: "Density",
+      zh: "密度",
+    },
+  },
   kbd: {
     name: "Kbd",
     displayName: {

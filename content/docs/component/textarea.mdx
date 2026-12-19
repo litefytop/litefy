@@ -15,6 +15,10 @@ description: A multiline text input with label, description and validation suppo
 
 <ComponentPreview name="textarea-field" />
 
+### Top label
+
+<ComponentPreview name="textarea-label-top" />
+
 ### Validation
 
 <ComponentPreview name="textarea-error" />
@@ -40,6 +44,7 @@ description: A multiline text input with label, description and validation suppo
 | Prop | Type | Description |
 | --- | --- | --- |
 | `label` | `React.ReactNode` | Floating label rendered inside the textarea's top-left corner, shrinking upward on focus or when there is content |
+| `labelPlacement` | `'floating' \| 'top'` | Label placement: `floating` (default) floats inside the field's top edge; `top` renders above the field |
 | `description` | `React.ReactNode` | Helper text rendered below the textarea; replaced by the error message when validation fails |
 | `invalid` | `boolean` | Whether the textarea is in an invalid state |
 | `error` | `React.ReactNode` | Error copy, injected by `FormField`'s `{ invalid, error }`; when set the control turns invalid and the row shows |

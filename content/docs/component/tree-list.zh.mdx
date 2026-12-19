@@ -1,0 +1,66 @@
+---
+title: TreeList 常显树列表
+description: 分组与叶子全部常显的层级导航列表，没有折叠状态，适用于常驻侧栏与文档导航
+---
+
+## 安装
+
+<Installation name="tree-list" />
+
+## 用法
+
+分组与叶子全部常显、没有折叠状态的层级导航列表，适合常驻侧栏或文档导航。
+
+<ComponentPreview name="tree-list-basic" />
+
+### 禁用
+
+<ComponentPreview name="tree-list-disabled" />
+
+### 侧栏导航
+
+配套 `Sidebar` 使用时，分组与子项直接常驻次要底色面板。
+
+<ComponentPreview name="tree-list-panel" />
+
+## API 参考
+
+### TreeList
+
+| 属性 | 类型 | 描述 |
+| --- | --- | --- |
+| `items` | `TreeListConfig[]` | 节点数组（分组、叶子、分隔标签）。**必填** |
+| `value` | `string \| null` | 命中的叶子标记为当前项（`aria-current="page"` + 方案选中观感） |
+| `onValueChange` | `(value: string) => void` | 无 `href` 的叶子被选中时回调 |
+| `navigate` | `(href: string, event: React.MouseEvent) => void` | SPA 接入点：`href` 行的普通点击改为调用此回调 |
+| `className` | `string` | 自定义类名，作用于根列表 |
+| `classNames` | `{ heading?: SlotClassName; item?: SlotClassName; label?: string; group?: string; node?: string; labelText?: string; icon?: string }` | `heading` / `item` 接收 `({ disabled }) => string`；其余槽覆盖分组标题、嵌套组、分组 `<li>`、文字与图标 |
+| `styles` | `{ heading?: React.CSSProperties; item?: React.CSSProperties; label?: React.CSSProperties }` | 标题、叶子行与分隔标签的内联样式 |
+| `...props` | `React.ComponentProps<"ul">` | 支持全部 ul 原生属性 |
+
+### TreeListConfig
+
+| 字段 | 类型 | 描述 |
+| --- | --- | --- |
+| `label` | `React.ReactNode` | 行内容。**必填** |
+| `value` | `string` | 稳定标识，用于 `value` 匹配与选中，默认索引路径 |
+| `href` | `string` | 配置后叶子渲染为链接 |
+| `icon` | `React.ReactNode` | 行首图标 |
+| `badge` | `React.ReactNode` | 行尾徽标 |
+| `disabled` | `boolean` | 禁用该行或该分组标题，默认 `false` |
+| `children` | `TreeListItemConfig[]` | 配置后渲染为非交互分组标题，子项始终展开显示 |
+| `type` | `"separator"` | 分隔节点渲染为分组标签（只读取 `label`） |
+
+## 键盘交互
+
+| 按键 | 描述 |
+| --- | --- |
+| `Tab` | 在可聚焦的叶子行之间移动 |
+| `Enter` / `Space` | 按原生方式激活聚焦的叶子按钮或链接 |
+
+## 数据属性
+
+| 属性 | 描述 |
+| --- | --- |
+| `[data-active]` | 位于叶子行上——被选中的行取值 `"true"`，其余为 `"false"` |
+| `[data-value]` | 位于分组标题与叶子行上——节点的 `value`，缺省时生成 `${parent}#${index}` |

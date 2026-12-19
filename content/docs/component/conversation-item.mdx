@@ -1,0 +1,50 @@
+---
+title: ConversationItem
+description: A single row in a conversation history or selectable list — title, time, single-line excerpt and trailing action, with the current row marked by a start bar and brand ink
+---
+
+## Installation
+
+<Installation name="conversation-item" />
+
+## Usage
+
+One row of a conversation history or sidebar list, placed inside a `<ul>`; mark the current row with `current`.
+
+<ComponentPreview name="conversation-item-basic" />
+
+### Disabled
+
+<ComponentPreview name="conversation-item-disabled" />
+
+## API Reference
+
+### ConversationItem
+
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `title` | `React.ReactNode` | Row title |
+| `time` | `React.ReactNode` | Time shown at the end of the title row; omitted when unset |
+| `description` | `React.ReactNode` | Single-line truncated excerpt; omitted when unset |
+| `action` | `React.ReactNode` | Trailing action slot stacked at the end alongside the main button, e.g. a rename icon button |
+| `current` | `boolean` | Current row; the main button emits `aria-current="true"`, defaults to `false` |
+| `disabled` | `boolean` | Disables the main button and `onSelect`, defaults to `false`; disable controls inside `action` yourself |
+| `onSelect` | `() => void` | Fired when the main button is clicked |
+| `className` | `string` | Custom classes on the root `li`, merged with `classNames.root` |
+| `classNames` | `{ root?; trigger?; header?; title?; time?; description?; action? }` | Custom classes per slot |
+| `styles` | `{ root?; trigger?; header?; title?; time?; description?; action? }` | Inline styles per slot |
+| `...props` | `React.ComponentProps<"li">` | Spread onto the root `li`; `title` and `onSelect` excluded |
+
+## Keyboard Interaction
+
+| Key | Description |
+| :--- | :--- |
+| `Tab` | Moves focus from the main button to the button inside the trailing action slot |
+| `Enter` / `Space` | Fires the main button's `onSelect` — native `button` |
+
+## Data Attributes
+
+| Attribute | Description |
+| :--- | :--- |
+| `[data-current]` | On the root and the main button — current row, `"true"` / `"false"` |
+| `[data-disabled]` | On the root — disabled state |

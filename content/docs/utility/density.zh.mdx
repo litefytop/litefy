@@ -1,0 +1,23 @@
+---
+title: Density 密度
+description: 容器密度作用域——挂在容器上的纯样式类，容器内的控件、字段高度与派生内距随档位缩放；控件自身没有尺寸档位。
+---
+
+## 用法
+
+<ComponentPreview name="density-basic" />
+
+### 紧凑容器内复位
+
+<ComponentPreview name="density-restore" />
+
+## 类名参考
+
+| 类名 | 答什么 |
+| --- | --- |
+| `density-compact` | 容器作用域：指针精确设备下把容器内控件与字段压到 32px（`--height-control` / `--height-field` 2rem），派生内距同步收紧；触屏仍 44px。浮层面板、分页条、表格工具区已自带 |
+| `density-regular` | 容器作用域：在紧凑作用域里复位回标准档（桌面 36px）；用于紧凑容器内嵌一块标准控件 |
+
+`data-density="compact"` / `data-density="regular"` 与两个类等价，供容器组件以属性形式透传。
+
+> 密度靠 CSS 自定义属性沿 DOM 继承，最近声明了作用域的祖先生效；浮层经 portal 渲染在 body 下，不继承外层容器，按自身作用域作答。只在容器上声明档位，不给单个控件写高度或尺寸覆写。

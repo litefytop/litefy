@@ -3,18 +3,17 @@ title: 图标库
 description: 三套可替换图标库的预览与选用方式。
 ---
 
-图标逐个落在 `ui/icons/icon-<字形>.tsx`，无汇总文件；图标库在 `litefy init` 时从 lucide / tabler / phosphor 中三选一。
+<GuideHero
+  eyebrow="ICON LIBRARY · 三选一"
+  title="图标库，在 init 时一次选定。"
+  lede="图标逐个落在 ui/icons/icon-<字形>.tsx，没有汇总文件；三套图标库共用同一套导出名与文件路径。"
+  stats={[
+    { value: "3", label: "套可替换图标库" },
+    { value: "36", label: "个共享字形" },
+    { value: "0", label: "npm 依赖（lucide 默认内联 SVG）" },
+  ]}
+/>
 
 ## 预览
 
-切换图标库查看同一组字形，点图标复制组件里用的导出名（三库同名，如 `ArrowDownIcon`）。
-
 <IconAdapterPlayground />
-
-## 选用与替换
-
-- lucide 默认：内联 SVG，零 npm 依赖；tabler / phosphor 各自包装对应 npm 包。
-- 组件里一律 `import { ArrowDownIcon } from "../icons/icon-arrow-down"`，导出名与文件路径不随图标库改变。
-- 选定：`litefy init` 交互选择，或 `litefy init -i tabler`；写入 `litefy.json` 的 `iconLibrary`。
-- 替换：删除 `litefy.json` 后重跑 `litefy init`，图标目录整份覆盖。
-- 缺字形时文件自带内联回退；也可手写同名导出接入任意图标库。

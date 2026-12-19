@@ -1,15 +1,15 @@
 "use client";
 
-import { type ComponentType, Suspense, lazy, useEffect, useState } from "react";
+import { type ComponentType, Suspense, lazy, useState } from "react";
 import { useParams } from "react-router";
 import { siteDefaultLanguage } from "@/lib/i18n";
 import { labelsOf } from "@/lib/shared";
-import { CodeStage } from "./docs-codeblock";
+import { LazyCodeStage } from "./docs-codeblock";
 import { useSiteSkin } from "./site-skin";
 
 const LABELS = {
-  en: { viewCode: "View Code", preview: "Preview", loading: "Loading…" },
-  zh: { viewCode: "查看源码", preview: "展示", loading: "加载中…" },
+  en: { viewCode: "View Code", preview: "Preview" },
+  zh: { viewCode: "查看源码", preview: "展示" },
 } as const;
 
 export interface ComponentPreviewProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -18,13 +18,17 @@ export interface ComponentPreviewProps extends React.HTMLAttributes<HTMLDivEleme
   hideCode?: boolean;
   description?: string;
   codeLabel?: string;
+  stage?: "inline" | "page";
 }
 
+const STAGE_CLASSES = {
+  inline: "flex aspect-[4/3] w-full overflow-auto bg-background p-2 *:m-auto *:min-w-0",
+  page: "flex w-full overflow-auto bg-background p-4 *:min-w-0 sm:p-6",
+} as const;
+
 type DemoLoader = () => Promise<ComponentType>;
-type DemoSourceLoader = () => Promise<string>;
 
 const lazyDemos = new Map<DemoLoader, React.LazyExoticComponent<ComponentType>>();
-const demoSources = new Map<DemoSourceLoader, Promise<string>>();
 
 export function getLazyDemo(load: DemoLoader) {
   let component = lazyDemos.get(load);
@@ -35,42 +39,13 @@ export function getLazyDemo(load: DemoLoader) {
   return component;
 }
 
-function getDemoSource(load: DemoSourceLoader): Promise<string> {
-  let source = demoSources.get(load);
-  if (!source) {
-    source = load();
-    demoSources.set(load, source);
-  }
-  return source;
-}
-
-function DemoCode({ load, hint }: { load: DemoSourceLoader; hint: string }) {
-  const [code, setCode] = useState("");
-
-  useEffect(() => {
-    let alive = true;
-    getDemoSource(load).then((source) => {
-      if (alive) setCode(source);
-      return undefined;
-    });
-    return () => {
-      alive = false;
-    };
-  }, [load]);
-
-  if (!code) {
-    return <div className="p-4 text-sm text-foreground">{hint}</div>;
-  }
-  return <CodeStage code={code} lang="tsx" />;
-}
-
 export function PreviewSkeleton() {
   return (
     <div
       className="flex flex-col items-center gap-2 w-full max-w-64"
     >
-      <div className="block rounded-md bg-muted skeleton h-6 w-2/3" />
-      <div className="block rounded-md bg-muted skeleton h-2 w-full" />
+      <div className="block rounded-md bg-skeleton skeleton h-6 w-2/3" />
+      <div className="block rounded-md bg-skeleton skeleton h-2 w-full" />
     </div>
   );
 }
@@ -85,6 +60,7 @@ export function ComponentPreview({
   hideCode = false,
   description,
   codeLabel,
+  stage = "inline",
   ...props
 }: ComponentPreviewProps) {
   const { Callout, Tabs, demos } = useSiteSkin();
@@ -110,8 +86,8 @@ export function ComponentPreview({
     );
   }
 
-  const stage = (
-    <div className="flex aspect-[4/3] w-full overflow-auto bg-background p-2 *:m-auto *:min-w-0">
+  const stageNode = (
+    <div className={STAGE_CLASSES[stage]}>
       <Suspense fallback={<PreviewSkeleton />}>
         <LazyDemo Demo={getLazyDemo(demo.load)} />
       </Suspense>
@@ -128,7 +104,7 @@ export function ComponentPreview({
 
       <figure className="relative w-full overflow-hidden rounded-xl border">
         {hideCode ? (
-          stage
+          stageNode
         ) : (
           <Tabs
             {...labelsOf("tabsScroll", zh ? "zh" : "en")}
@@ -144,14 +120,12 @@ export function ComponentPreview({
               {
                 label: LABELS[zh ? "zh" : "en"].preview,
                 value: "preview",
-                content: stage,
+                content: stageNode,
               },
               {
                 label: displayLabel,
                 value: "code",
-                content: codePicked ? (
-                  <DemoCode load={demo.loadCode} hint={LABELS[zh ? "zh" : "en"].loading} />
-                ) : null,
+                content: codePicked ? <LazyCodeStage load={demo.loadCode} /> : null,
               },
             ]}
           />

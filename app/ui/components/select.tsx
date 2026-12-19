@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { ChevronDownIcon } from "../icons/icon-chevron-down";
-import { FieldShell, useFieldIds, type FieldClassNames } from "./field";
+import { FieldShell, useFieldIds, type FieldClassNames, type FieldLabelPlacement } from "./field";
 import { ListBox } from "./listbox";
 import { PopoverContent } from "./popover";
 import { Button } from "./button";
@@ -34,6 +34,7 @@ export interface SelectClassNames {
     align?: "start" | "center" | "end";
     matchTriggerWidth?: boolean;
     label?: React.ReactNode;
+    labelPlacement?: FieldLabelPlacement;
     description?: React.ReactNode;
     invalid?: boolean;
     error?: React.ReactNode;
@@ -47,7 +48,7 @@ export interface SelectClassNames {
         panel?: React.CSSProperties;
     };
 }
-export function Select({ options, value: controlledValue, defaultValue = "", onValueChange, label, description, invalid, error, fieldClassNames, disabled, name, className, style, "aria-haspopup": ariaHasPopup, classNames, chevronNode, styles, open: controlledOpen, onOpenChange, align = "center", matchTriggerWidth = true, ref, ...props }: SelectProps) {
+export function Select({ options, value: controlledValue, defaultValue = "", onValueChange, label, labelPlacement, description, invalid, error, fieldClassNames, disabled, name, className, style, "aria-haspopup": ariaHasPopup, classNames, chevronNode, styles, open: controlledOpen, onOpenChange, align = "center", matchTriggerWidth = true, ref, ...props }: SelectProps) {
     const isControlled = controlledValue !== undefined;
     const isOpenControlled = controlledOpen !== undefined;
     const uid = React.useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "");
@@ -184,6 +185,7 @@ export function Select({ options, value: controlledValue, defaultValue = "", onV
         hintId={ids.hintId}
         alertId={ids.alertId}
         label={label}
+        labelPlacement={labelPlacement}
         description={description}
         error={error}
         invalid={invalid}

@@ -7,8 +7,8 @@ const rootClasses = "group/meter flex w-full min-w-0 items-center gap-2";
 const trackClasses = "grow min-w-0 h-2 overflow-hidden rounded-pill bg-track shadow-track";
 
 const fillClasses =
-  "h-full rounded-pill bg-success " +
-  "group-data-[zone=warning]/meter:bg-warning group-data-[zone=destructive]/meter:bg-destructive " +
+  "h-full rounded-pill bg-success-fill " +
+  "group-data-[zone=warning]/meter:bg-warning-fill group-data-[zone=destructive]/meter:bg-destructive-fill " +
   "transition-[width] duration-md ease-out";
 
 const valueClasses = "shrink-0 whitespace-nowrap text-xs tabular-nums text-foreground";

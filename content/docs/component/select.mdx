@@ -19,6 +19,10 @@ description: Selector on the native popover and a listbox panel — groups, keyb
   name="select-field"
 />
 
+### Top label
+
+<ComponentPreview name="select-label-top" />
+
 ### Validation
 
 <ComponentPreview name="select-error" />
@@ -60,6 +64,7 @@ Writing `tabIndex={-1}` on the trigger takes it out of the tab order; once progr
 | `open` | `boolean` | Externally controlled panel state — for popups triggered elsewhere, such as `Ctrl` + `↓` in a joined field |
 | `onOpenChange` | `(open: boolean) => void` | Fires on every open and close, including after selecting, `Escape` and outside clicks |
 | `label` | `React.ReactNode` | Floating label at the trigger's leading end, floating into the notch while open or selected; a string `label` doubles as the accessible name of trigger and panel |
+| `labelPlacement` | `'floating' \| 'top'` | Label placement: `floating` (default) floats inside the field's top edge; `top` renders above the field |
 | `description` | `React.ReactNode` | Helper text below the trigger, replaced by the error message on failure |
 | `error` | `React.ReactNode` | Error copy, injected by `FormField`'s `{ invalid, error }`; when set the control turns invalid and the row shows |
 | `fieldClassNames` | `FieldClassNames` | Classes for field mechanism slots (label, description, validation message) |
@@ -78,6 +83,7 @@ Writing `tabIndex={-1}` on the trigger takes it out of the tab order; once progr
 | Prop | Type | Description |
 | ------- | -------- | ---------------------- |
 | `label` | `string` | Option text |
+| `labelPlacement` | `'floating' \| 'top'` | Label placement: `floating` (default) floats inside the field's top edge; `top` renders above the field |
 | `value` | `string` | Value tied to the option |
 | `disabled` | `boolean` | Disables the option — no click, keyboard commit blocked, defaults to `false` |
 

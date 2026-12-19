@@ -59,7 +59,7 @@ export function DocsArticle({
     }
   };
   return (
-    <article className="typography min-w-0 mx-auto w-full max-w-160 [&>*:first-child]:mt-0 [&>blockquote]:mt-5 [&>blockquote]:max-w-[40em] [&>div>table]:w-full [&>div>table]:border-collapse [&>div>table]:text-sm [&>div>table_td]:border [&>div>table_td]:p-2 [&>div>table_td]:wrap-anywhere [&>div>table_th]:border [&>div>table_th]:bg-muted [&>div>table_th]:text-muted-fg [&>div>table_th]:p-2 [&>div>table_th]:text-start [&>div>table_th]:wrap-anywhere [&>div:has(>table)]:mt-5 [&>h2]:mt-14 [&>h3]:mt-11 [&>h4]:mt-8 [&>h5]:mt-8 [&>h6]:mt-8 [&>h2]:mb-5 [&>h3]:mb-5 [&>h4]:mb-5 [&>h5]:mb-5 [&>h6]:mb-5 [&>hr]:mb-8 [&>hr]:mt-8 [&>ol]:mt-5 [&>ol]:max-w-[40em] [&>p]:mt-5 [&>p]:max-w-[40em] [&>ul]:mt-5 [&>ul]:max-w-[40em] [&>ol>li+li]:mt-1.5 [&>ul>li+li]:mt-1.5">
+    <article className="typography min-w-0 mx-auto w-full max-w-4xl [&>*:first-child]:mt-0 [&>blockquote]:mt-5 [&>blockquote]:max-w-[40em] [&>div>table]:w-full [&>div>table]:border-collapse [&>div>table]:text-sm [&>div>table_td]:border [&>div>table_td]:p-2 [&>div>table_td]:wrap-anywhere [&>div>table_th]:border [&>div>table_th]:bg-muted [&>div>table_th]:text-muted-fg [&>div>table_th]:p-2 [&>div>table_th]:text-start [&>div>table_th]:wrap-anywhere [&>div:has(>table)]:mt-5 [&>h2]:mt-14 [&>h3]:mt-11 [&>h4]:mt-8 [&>h5]:mt-8 [&>h6]:mt-8 [&>h2]:mb-5 [&>h3]:mb-5 [&>h4]:mb-5 [&>h5]:mb-5 [&>h6]:mb-5 [&>hr]:mb-8 [&>hr]:mt-8 [&>ol]:mt-5 [&>ol]:max-w-[40em] [&>p]:mt-5 [&>p]:max-w-[40em] [&>ul]:mt-5 [&>ul]:max-w-[40em] [&>ol>li+li]:mt-1.5 [&>ul>li+li]:mt-1.5">
       <h1
         style={{ marginBlockEnd: "calc(var(--spacing) * 2)" }}
       >

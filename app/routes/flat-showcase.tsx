@@ -60,15 +60,23 @@ const TOKENS: { token: string; zh: string; en: string }[] = [
   { token: "--destructive", zh: "危险静置", en: "Destructive rest" },
   { token: "--destructive-fg", zh: "危险文字", en: "Destructive text" },
   { token: "--destructive-hover", zh: "危险悬停", en: "Destructive hover" },
+  { token: "--destructive-border", zh: "危险边框", en: "Destructive border" },
+  { token: "--destructive-fill", zh: "危险填充", en: "Destructive fill" },
   { token: "--info", zh: "信息静置", en: "Info rest" },
   { token: "--info-fg", zh: "信息文字", en: "Info text" },
   { token: "--info-hover", zh: "信息悬停", en: "Info hover" },
+  { token: "--info-border", zh: "信息边框", en: "Info border" },
+  { token: "--info-fill", zh: "信息填充", en: "Info fill" },
   { token: "--success", zh: "成功静置", en: "Success rest" },
   { token: "--success-fg", zh: "成功文字", en: "Success text" },
   { token: "--success-hover", zh: "成功悬停", en: "Success hover" },
+  { token: "--success-border", zh: "成功边框", en: "Success border" },
+  { token: "--success-fill", zh: "成功填充", en: "Success fill" },
   { token: "--warning", zh: "警示静置", en: "Warning rest" },
   { token: "--warning-fg", zh: "警示文字", en: "Warning text" },
   { token: "--warning-hover", zh: "警示悬停", en: "Warning hover" },
+  { token: "--warning-border", zh: "警示边框", en: "Warning border" },
+  { token: "--warning-fill", zh: "警示填充", en: "Warning fill" },
 ];
 
 const COPY: Record<
@@ -153,13 +161,13 @@ const COPY: Record<
         ["0px", "圆角半径"],
         ["1px", "描边宽度"],
         ["0", "阴影层级"],
-        ["22", "语义令牌"],
+        ["26", "语义令牌"],
       ],
     },
     palette: {
       eyebrow: "01 — 色盘",
       title: "颜色总览",
-      lead: "白画布、蓝白表面，品牌与悬停是整包固定实色。22 枚语义令牌：画布、表面、禁用档亮暗各一套，语义四族日夜同值——色块读取当前令牌值，切换外观即整页重绘。颜色永远携带含义，说不出它标的是哪种状态或动作，它就不该出现。",
+      lead: "白画布、蓝白表面，品牌与悬停是整包固定实色。26 枚语义令牌：画布、表面、禁用档亮暗各一套，语义四族日夜分档（日 50/800/200、夜 600/20 · 300 · 900）——色块读取当前令牌值，切换外观即整页重绘。颜色永远携带含义，说不出它标的是哪种状态或动作，它就不该出现。",
       pairs: "前景 / 背景对比对",
       pairLabels: [
         ["品牌文字 压 品牌色", "primary-fg / primary"],
@@ -186,7 +194,7 @@ const COPY: Record<
         {
           tag: "法则 03 — 焦点环不消失",
           code: "focus-visible:focus-ring / focus-ring-destructive",
-          desc: "2px primary 实线 outline、offset 2px、无光晕；危险件转 destructive-fg 同形。焦点只换形态，从不移除。",
+          desc: "2px primary 实线 outline、offset 2px、无光晕；危险件转 destructive-independent 同形。焦点只换形态，从不移除。",
         },
         {
           tag: "法则 04 — 时长归令牌",
@@ -266,7 +274,7 @@ const COPY: Record<
       lead: "企业后台与信息密集应用不需要戏剧性——需要密度、分明与不容歧义。六个理由。",
       cards: [
         { title: "高密度信息", body: "44px 命中区与紧凑字阶并存，一屏放下更多行，每一行仍然点得准、读得清。" },
-        { title: "状态一眼分明", body: "语义四族日夜同值，静置、悬停、文字三档成套——错误与成功绝不含糊。" },
+        { title: "状态一眼分明", body: "语义四族日档 50 底 / 800 字 / 200 边、夜档 600/20 底 / 300 字 / 900 边，静置、悬停、文字、边框四件成套——错误与成功绝不含糊。" },
         { title: "键盘全通路", body: "焦点环从不消失，Tab 顺序即视觉顺序，指针能做的键盘都能做。" },
         { title: "日夜两档成立", body: "亮暗两套令牌各自手工调校，暗档品牌反转为亮天蓝配深字；两套配对各自成立，来回切换无破相。" },
         { title: "打印恒白底", body: "打印车道接管 color-scheme，纸面恒白底黑字——报表与单据不费碳粉。" },
@@ -291,13 +299,13 @@ const COPY: Record<
         ["0px", "Border radius"],
         ["1px", "Stroke width"],
         ["0", "Shadow levels"],
-        ["22", "Semantic tokens"],
+        ["26", "Semantic tokens"],
       ],
     },
     palette: {
       eyebrow: "01 — Palette",
       title: "Colour wall",
-      lead: "White canvas, blue-white surfaces, with brand and hover shipped as fixed solids. Twenty-two semantic tokens: the canvas, surface and disabled steps are authored per tier, the four status families answer the same values in both modes — every swatch reads the live token value, so flipping the appearance repaints the whole page. Colour always carries meaning: if you cannot name the state or action it marks, it should not be there.",
+      lead: "White canvas, blue-white surfaces, with brand and hover shipped as fixed solids. Twenty-six semantic tokens: the canvas, surface and disabled steps are authored per tier, the four status families step per mode (day 50 / 800 / 200, night 600/20 · 300 · 900) — every swatch reads the live token value, so flipping the appearance repaints the whole page. Colour always carries meaning: if you cannot name the state or action it marks, it should not be there.",
       pairs: "Foreground / background pairs",
       pairLabels: [
         ["Brand text on brand", "primary-fg / primary"],
@@ -324,7 +332,7 @@ const COPY: Record<
         {
           tag: "Law 03 — The ring never vanishes",
           code: "focus-visible:focus-ring / focus-ring-destructive",
-          desc: "A 2px solid primary outline, offset 2px, no glow; destructive controls switch to destructive-fg in the same shape. Focus is restyled, never removed.",
+          desc: "A 2px solid primary outline, offset 2px, no glow; destructive controls switch to destructive-independent in the same shape. Focus is restyled, never removed.",
         },
         {
           tag: "Law 04 — Durations ride tokens",
@@ -404,7 +412,7 @@ const COPY: Record<
       lead: "Enterprise consoles and information-dense apps do not need drama — they need density, clarity and zero ambiguity. Six reasons.",
       cards: [
         { title: "Dense by design", body: "44px hit targets coexist with a compact type ladder: more rows per screen, every row still precise to click and clear to read." },
-        { title: "Unambiguous states", body: "Four status families, one authored set for both modes — rest, hover and text in pairs. Error and success never blur together." },
+        { title: "Unambiguous states", body: "Four status families, day 50 / 800 / 200 and night 600/20 · 300 · 900 — rest, hover, text and border in sets. Error and success never blur together." },
         { title: "Keyboard complete", body: "The focus ring never vanishes, Tab order is visual order, and everything a pointer can do the keyboard can do." },
         { title: "Two authored tiers", body: "Light and dark are hand-tuned token sets; the dark brand inverts to bright sky with dark ink, and both pairings hold on their own. Toggle back and forth — nothing breaks." },
         { title: "Print stays white", body: "The print lane takes over color-scheme: paper output is always white with black ink — reports and forms save toner." },

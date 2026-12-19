@@ -1,6 +1,6 @@
 ---
 title: Collapse 折叠面板
-description: 单体折叠面板组件，与披露（Disclosure）二选一——支持受控与非受控的展开收起，含边框变体与向上展开方向
+description: 单体折叠面板组件，与披露（Disclosure）二选一——支持受控与非受控的展开收起，含边框变体、向上展开方向与反向折叠
 ---
 
 ## 安装
@@ -31,6 +31,12 @@ description: 单体折叠面板组件，与披露（Disclosure）二选一——
   name="collapse-direction"
 />
 
+### 反向折叠
+
+<ComponentPreview
+  name="collapse-reverse"
+/>
+
 ## 解剖
 
 ```tsx
@@ -58,6 +64,7 @@ description: 单体折叠面板组件，与披露（Disclosure）二选一——
 | `icon`         | `React.ReactNode \| ((open: boolean) => React.ReactNode)`                                                                | 展开收起图标，支持函数接收 open 状态，默认 `ChevronDown`     |
 | `variant`      | `"bordered" \| "borderless"`                                                                                              | 外观变体：`bordered` 带卡片框、背景与面层阴影；`borderless` 去除框体装饰，默认 `"bordered"` |
 | `direction`    | `"down" \| "up"`                                                                                                          | 内容展开方向：`down` 面板在触发器下方展开；`up` 面板在触发器上方展开，默认 `"down"` |
+| `reverse`      | `boolean`                                                                                                                 | 反向折叠：`true` 时面板位于触发器之前，展开后触发器落在面板底部，默认 `false` |
 | `open`         | `boolean`                                                                                                                | 受控展开状态                                     |
 | `defaultOpen`  | `boolean`                                                                                                                | 初始展开状态（非受控），默认 `false`                     |
 | `onOpenChange` | `(open: boolean) => void`                                                                                                | 展开状态变化回调                                   |
@@ -118,4 +125,5 @@ description: 单体折叠面板组件，与披露（Disclosure）二选一——
 | --- | --- |
 | `[data-open]` | 位于面板上——取值 `"true"` 或 `"false"`，驱动展开/收起动画；默认折叠图标上同样携带 |
 | `[data-direction]` | 位于根节点上——取值 `"down"` 或 `"up"`，标记内容展开方向 |
+| `[data-reverse]` | 位于根节点上——`reverse` 为 `true` 时携带，标记反向折叠 |
 | `[data-disabled]` | 位于根节点上——`disabled` 为 `true` 时携带 |

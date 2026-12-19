@@ -1,0 +1,66 @@
+---
+title: TreeList
+description: A hierarchical navigation list whose groups and leaves stay visible with no collapsed state, suited to persistent sidebars and docs navigation
+---
+
+## Installation
+
+<Installation name="tree-list" />
+
+## Usage
+
+An always-visible hierarchical navigation list with no collapsed state, for persistent sidebars or docs navigation.
+
+<ComponentPreview name="tree-list-basic" />
+
+### Disabled
+
+<ComponentPreview name="tree-list-disabled" />
+
+### Sidebar Navigation
+
+Pairs with `Sidebar` on the muted panel.
+
+<ComponentPreview name="tree-list-panel" />
+
+## API Reference
+
+### TreeList
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `items` | `TreeListConfig[]` | Node array (groups, leaves, separator labels) — **required** |
+| `value` | `string \| null` | The matching leaf is marked current (`aria-current="page"` plus the scheme's selected look) |
+| `onValueChange` | `(value: string) => void` | Fires when a leaf without `href` is selected |
+| `navigate` | `(href: string, event: React.MouseEvent) => void` | SPA hook: a plain click on an `href` row calls this instead of the browser jump |
+| `className` | `string` | Class on the root list |
+| `classNames` | `{ heading?: SlotClassName; item?: SlotClassName; label?: string; group?: string; node?: string; labelText?: string; icon?: string }` | `heading` / `item` receive `({ disabled }) => string`; the rest cover group headings, nested groups, group `<li>`, text and icons |
+| `styles` | `{ heading?: React.CSSProperties; item?: React.CSSProperties; label?: React.CSSProperties }` | Inline styles for headings, leaf rows and separator labels |
+| `...props` | `React.ComponentProps<"ul">` | All native ul props |
+
+### TreeListConfig
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `label` | `React.ReactNode` | Row content — **required** |
+| `value` | `string` | Stable id for `value` matching and selection, the index path by default |
+| `href` | `string` | When set, the leaf renders as a link |
+| `icon` | `React.ReactNode` | Leading icon |
+| `badge` | `React.ReactNode` | Trailing badge |
+| `disabled` | `boolean` | Disables the row or heading, defaults to `false` |
+| `children` | `TreeListItemConfig[]` | Renders the node as a non-interactive group heading whose children stay visible |
+| `type` | `"separator"` | Renders a separator label node (reads `label` only) |
+
+## Keyboard Interaction
+
+| Key | Description |
+| --- | --- |
+| `Tab` | Moves between focusable leaf rows |
+| `Enter` / `Space` | Activates the focused leaf button or link natively |
+
+## Data Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `[data-active]` | On leaf rows — `"true"` for the selected row, `"false"` otherwise |
+| `[data-value]` | On group headings and leaf rows — the node's `value`, defaulting to `${parent}#${index}` |

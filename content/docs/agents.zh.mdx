@@ -1,86 +1,78 @@
 ---
 title: 智能体接入
-description: 面向 AI 编码助手的双语文档集——文件清单、新项目流程与消费规则。
+description: 面向 AI 编码助手的双语文档集——文件清单、新项目流程与更新感知。
 ---
 
 import { AgentPrompt } from "@/components/agents-prompt";
 import { DesignDocs } from "@/components/design-docs";
 
-Litefy 为 AI 编码助手提供机器可读文档：**结构文档**皮肤无关，**design.md** 皮肤专属。
+<GuideHero
+  eyebrow="FOR AGENTS · 机器可读文档"
+  title="把接入交给 AI 助手。"
+  lede="结构文档皮肤无关，design.md 皮肤专属；助手跑一条命令取回完整接入指令，或直接读取 llms.txt。"
+  stats={[
+    { value: "1", label: "条命令取回完整接入指令" },
+    { value: "6", label: "类机器可读文件" },
+    { value: "3", label: "步完成版本更新检查" },
+  ]}
+/>
+
+## 一条指令接入
 
 把下面这句交给 AI 编码助手：它运行命令取回完整接入指令，指令随 CLI 版本发布；没有终端时改为直接读 `llms.txt`。
 
 <AgentPrompt />
 
+`--lang zh|en` 选指令语言；也可直接打开文件 URL 或复制全文给助手。
+
 ## 新项目最短流程
 
-已有 React 19+、TypeScript、Tailwind CSS 4 项目，按下面四步接入：
+已有 React 19+、TypeScript、Tailwind CSS 4 项目，按四步接入：
 
-1. **初始化**：运行 `init`，按提示选定图标库、父目录（默认 `./src`）与风格方案；CLI 写入 `litefy.json`、建好 `ui/litefy` 目录与聚合导出，并安装依赖和方案样式表。图标库只在此步选定，`add` 不能改；风格方案可用 `litefy style <scheme>` 原地切换（只替换 `styles/index.css` 与 `styles/design.md`）。
-
-   ```bash
-   npx litefy@latest init
-   ```
-
-2. **添加组件**：列出要用的组件名，CLI 下载骨架、皮肤、hooks 与 utils，自动补齐依赖并刷新聚合导出。
-
-   ```bash
-   npx litefy@latest add button input card
-   ```
-
-3. **接入样式表**：在 Tailwind 入口样式表里先导入 Tailwind，再导入方案样式，组件样式才会生效。
-
-   ```css
-   @import "tailwindcss";
-   @import "@/ui/litefy/styles/index.css";
-   ```
-
-4. **导入组件**：只从 `@/ui/litefy/skins` 导入成品；骨架只给皮肤使用，业务代码不要从 `@/ui/litefy/components` 或裸 barrel `@/ui/litefy` 导入无样式骨架；hooks 与 utils 从 `@/ui/litefy/utils` 导入。
-
-   ```tsx
-   import { Button, Input, Card } from "@/ui/litefy/skins";
-   ```
+<GuideSteps
+  items={[
+    { title: "初始化", body: "按提示选定图标库、父目录（默认 ./src）与风格方案；CLI 写入 litefy.json、建好 ui/litefy 目录与聚合导出，并安装依赖和方案样式表。图标库只在此步选定。", command: "npx litefy@latest init" },
+    { title: "添加组件", body: "列出要用的组件名，CLI 下载骨架、皮肤、hooks 与 utils，自动补齐依赖并刷新聚合导出。", command: "npx litefy@latest add button input card" },
+    { title: "接入样式表", body: "在 Tailwind 入口样式表里先导入 Tailwind，再导入方案样式，组件样式才会生效。", command: '@import "@/ui/litefy/styles/index.css";' },
+    { title: "导入组件", body: "只从 @/ui/litefy/skins 导入成品；骨架只给皮肤使用，hooks 与 utils 从 @/ui/litefy/utils 导入。", command: 'import { Button, Input, Card } from "@/ui/litefy/skins";' },
+  ]}
+/>
 
 ## 文件清单
 
-| 文件 | URL | 用途 | 适用 |
-| --- | --- | --- | --- |
-| `llms.txt` | `/{lang}/llms.txt` | 文档导航索引 | 全部 |
-| `llms-full.txt` | `/{lang}/llms-full.txt` | 组件全文文档 | 全部 |
-| `design.md` | `ui/litefy/styles/design.md`（随方案装进工程；[原文直链](https://litefy.top/r/app/ui/schemes/<方案名>/design.md)） | 颜色、排版、间距与交互状态 | 全部 |
-| `SKILL.md` | [原文直链](https://litefy.top/r/packages/cli/skill/SKILL.md) | 消费规则、文档入口与更新指令 | 随 CLI 装进工程 |
-| `usage.md` | [原文直链](https://litefy.top/r/packages/cli/skill/usage.md) | 跨组件默认用法 | 随 CLI 装进工程 |
-| `references/*.md` | [原文直链](https://litefy.top/r/packages/cli/skill/references/forms.md) | 逐组件用法（按族分文件）、纯样式类与场景模板 | 随 CLI 装进工程 |
-| `scripts/*.mjs` | [原文直链](https://litefy.top/r/packages/cli/skill/scripts/check-color-pairing.mjs) | 自检脚本：同状态撞色、背景与文字色成套、utility 不藏配色、配对前景只落同角色背景，以及只从皮肤层导入与样式表接线检查 | 随 CLI 装进工程 |
-
-`<方案名>` 取所用皮肤；技能文件不含版本号，版本读工程 `litefy.json` 的 `version`。
+- 文档导航索引：[https://litefy.top/zh/llms.txt](https://litefy.top/zh/llms.txt)
+- 组件全文文档：[https://litefy.top/zh/llms-full.txt](https://litefy.top/zh/llms-full.txt)
+- 消费规则、文档入口与更新指令：[https://litefy.top/r/packages/cli/skill/SKILL.md](https://litefy.top/r/packages/cli/skill/SKILL.md)
+- 跨组件默认用法：[https://litefy.top/r/packages/cli/skill/usage.md](https://litefy.top/r/packages/cli/skill/usage.md)
+- 逐组件用法（按族分文件，如 `references/forms.md`）：[https://litefy.top/r/packages/cli/skill/references/forms.md](https://litefy.top/r/packages/cli/skill/references/forms.md)
+- 自检脚本（如 `scripts/check-color-pairing.mjs`）：[https://litefy.top/r/packages/cli/skill/scripts/check-color-pairing.mjs](https://litefy.top/r/packages/cli/skill/scripts/check-color-pairing.mjs)
 
 ## 设计语言文件
 
+`design.md` 是皮肤专属文件，颜色、排版、间距与交互状态随方案装进 `ui/litefy/styles/design.md`，原文地址：
+
 <DesignDocs />
 
-## 消费规则
-
-- **设计语言**：结构文档 + 所选方案的 design.md；视觉 token 以 design.md 为准。
-- **组件选择**：复合成品与导出零件二选一，只从 `@/ui/litefy/skins` 导入成品，只用语义 token，不写死颜色值。
-- **默认用法**：开发者未指定时按 `usage.md` 与对应族的 `references/` 生成；明确指定时以开发者为准。
+`<方案名>` 取所用皮肤；技能文件不含版本号，版本读工程 `litefy.json` 的 `version`。
 
 ## 更新感知
 
-`init` / `install` 把整套技能文件装到 `.agents/skills/litefy/`，Qoder、Cursor、Codex、Gemini 等自动发现；Claude Code 需复制到 `.claude/skills/`。已装 npm CLI 也可用通用安装器：`npx skills add https://github.com/litefytop/litefy/tree/main/packages/cli/skill`，两种装法任选其一。
+`init` / `install` 把整套技能文件装到 `.agents/skills/litefy/`，Qoder、Cursor、Codex、Gemini 等自动发现；Claude Code 需复制到 `.claude/skills/`。已装 npm CLI 也可用通用安装器：
+
+```bash
+npx skills add https://github.com/litefytop/litefy/tree/main/packages/cli/skill
+```
 
 用户说「帮我更新 Litefy」时：
 
-1. 助手运行 `npx litefy update`。
-2. CLI 重拉已安装文件、重写技能，并把新旧版本的变更小节打印到输出。
-3. 助手按迁移清单检查导入、用法与类名。
+<GuideSteps
+  items={[
+    { title: "运行更新", body: "助手运行 npx litefy update。", command: "npx litefy update" },
+    { title: "重拉与打印", body: "CLI 重拉已安装文件、重写技能，并把新旧版本的变更小节打印到输出。" },
+    { title: "逐项检查", body: "助手按迁移清单检查导入、用法与类名。" },
+  ]}
+/>
 
 变更小节真相源：[CHANGELOG](https://litefy.top/r/changelog/ui.md)；没有技能文件的项目，把更新指令写进 `AGENTS.md` 或直接告诉助手。
-
-## 接入方式
-
-- **执行指令**：把页首引导句交给助手，由它运行 `npx litefy@latest prompt` 取回完整接入指令；`--lang zh` / `--lang en` 选指令语言。
-- **在线读取**：上述 URL 即原始内容，助手直接抓取。
-- **复制全文**：打开 URL 复制进助手上下文。
 
 组件接入见[安装](/zh/docs/installation)。

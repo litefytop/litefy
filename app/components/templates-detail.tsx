@@ -1,13 +1,13 @@
 "use client";
 
-import React, { Suspense, lazy, useEffect, useState } from "react";
+import React, { Suspense, lazy, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router";
 import { stripSchemePrefix, toSchemeHref } from "@/lib/style-templates";
 import { copyText } from "@/lib/clipboard";
 import { labelsOf } from "@/lib/shared";
 import { TEMPLATE_CATEGORIES, TEMPLATE_COPY } from "@/lib/templates";
 import { Check, Copy } from "@/components/icons";
-import { CodeStage } from "./docs-codeblock";
+import { LazyCodeStage } from "./docs-codeblock";
 import { DemoFitBox } from "./demo-fit-box";
 import { useSiteSkin } from "./site-skin";
 
@@ -33,31 +33,11 @@ function LazyDemo({
   return <Demo />;
 }
 
-function DemoCode({ load, hint }: { load: () => Promise<string>; hint: string }) {
-  const [code, setCode] = useState("");
-
-  useEffect(() => {
-    let alive = true;
-    load().then((source) => {
-      if (alive) setCode(source);
-      return undefined;
-    });
-    return () => {
-      alive = false;
-    };
-  }, [load]);
-
-  if (!code) {
-    return <div className="p-4 text-sm text-foreground">{hint}</div>;
-  }
-  return <CodeStage code={code} lang="tsx" />;
-}
-
 function GallerySkeleton() {
   return (
     <div className="flex flex-col items-center gap-2 w-full max-w-64">
-      <div className="block rounded-md bg-muted skeleton h-6 w-2/3" />
-      <div className="block rounded-md bg-muted skeleton h-2 w-full" />
+      <div className="block rounded-md bg-skeleton skeleton h-6 w-2/3" />
+      <div className="block rounded-md bg-skeleton skeleton h-2 w-full" />
     </div>
   );
 }
@@ -68,15 +48,13 @@ const LABELS = {
     copyCommand: "Copy command",
     preview: "Preview",
     viewCode: "View Code",
-    loading: "Loading…",
-  },
+ },
   zh: {
     back: "← 返回模板",
     copyCommand: "复制命令",
     preview: "预览",
     viewCode: "查看源码",
-    loading: "加载中…",
-  },
+ },
 } as const;
 
 export function TemplatesDetail({ slug }: { slug: string }) {
@@ -162,9 +140,7 @@ export function TemplatesDetail({ slug }: { slug: string }) {
           {
             label: LABELS[zh ? "zh" : "en"].viewCode,
             value: "code",
-            content: codePicked ? (
-              <DemoCode load={entry.loadCode} hint={LABELS[zh ? "zh" : "en"].loading} />
-            ) : null,
+            content: codePicked ? <LazyCodeStage load={entry.loadCode} /> : null,
           },
         ]}
       />

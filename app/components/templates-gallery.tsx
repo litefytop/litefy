@@ -36,8 +36,8 @@ function LazyDemo({
 function GallerySkeleton() {
   return (
     <div className="flex flex-col items-center gap-2 w-full max-w-64">
-      <div className="block rounded-md bg-muted skeleton h-6 w-2/3" />
-      <div className="block rounded-md bg-muted skeleton h-2 w-full" />
+      <div className="block rounded-md bg-skeleton skeleton h-6 w-2/3" />
+      <div className="block rounded-md bg-skeleton skeleton h-2 w-full" />
     </div>
   );
 }

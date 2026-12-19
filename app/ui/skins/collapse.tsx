@@ -26,7 +26,7 @@ export const collapseItemClasses =
 export const collapseDisabledItemClasses = "bg-disabled";
 
 const triggerBaseClasses =
-  "flex min-h-control items-center justify-between gap-x-2 px-3 py-3 text-left " +
+  "flex min-h-control items-center justify-start gap-x-2 px-3 py-3 text-left " +
   "text-sm font-label leading-label tracking-label case-label";
 
 const iconMotionClasses =
@@ -58,7 +58,7 @@ export function collapsePartClasses(
   return {
     trigger: /* @__PURE__ */ cn(
       triggerBaseClasses,
-      "cursor-pointer aria-[expanded=false]:hover:bg-accent aria-[expanded=false]:hover:text-accent-fg focus-visible:focus-ring",
+      "cursor-pointer focus-visible:focus-ring",
     ),
     icon: iconClasses(direction),
     panel: panelMotionClasses,

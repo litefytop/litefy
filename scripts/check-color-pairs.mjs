@@ -13,10 +13,10 @@ const PALETTE = [
   "primary", "primary-fg", "primary-hover",
   "muted", "muted-fg",
   "accent", "accent-fg",
-  "destructive", "destructive-fg", "destructive-hover",
-  "info", "info-fg", "info-hover",
-  "success", "success-fg", "success-hover",
-  "warning", "warning-fg", "warning-hover",
+  "destructive", "destructive-fg", "destructive-hover", "destructive-border", "destructive-fill",
+  "info", "info-fg", "info-hover", "info-border", "info-fill",
+  "success", "success-fg", "success-hover", "success-border", "success-fill",
+  "warning", "warning-fg", "warning-hover", "warning-border", "warning-fill",
   "disabled", "disabled-fg",
   "border",
 ];
@@ -55,15 +55,22 @@ const KIND = new Map([
   ["flat-minimal", "neutral"],
 ]);
 
+const SEMANTIC_ALPHA = new Set([
+  "destructive", "destructive-hover",
+  "info", "info-hover",
+  "success", "success-hover",
+  "warning", "warning-hover",
+]);
+const SEMANTIC_TINTS = ["destructive×destructive-hover", "info×info-hover", "success×success-hover", "warning×warning-hover"];
+
 const EXEMPT = new Map([
+  ["minimal", { literal: [], pair: [], lane: SEMANTIC_TINTS, reason: "语义四族为 50 浅底 + 100 悬停的软色块，浅阶 OKLab 步 0.038–0.051 为设计口径，登记豁免 0.06 同族深化阈值（按现值复核维持）" }],
   ["flat-minimal", {
-    literal: [], pair: [], lane: ["primary×primary-hover"],
-    reason: "品牌深化档 primary 39.1 → primary-hover 37.9 道距不足同族 0.06，深化只作边框级差异，登记豁免（按现值复核维持）",
+    literal: [], pair: [], lane: [...SEMANTIC_TINTS, "primary×primary-hover"],
+    reason: "品牌深化档 primary 39.1 → primary-hover 37.9 道距不足同族 0.06，深化只作边框级差异；语义四族为 50 浅底 + 100 悬停的软色块，浅阶 OKLab 步 0.038–0.051 为设计口径，一并登记豁免（按现值复核维持）",
   }],
-  ["neon-gradient", {
-    literal: [], pair: [], lane: ["destructive×destructive-hover"],
-    reason: "发布方案保留豁免：危险块静置 #f87171 → 悬停 #fb7185 的 OKLab 深化步仅 0.027（同为浅红，靠彩度而非明度区分），未达到同族 0.06 阈值",
-  }],
+  ["neo-brutalist", { literal: [], pair: [], lane: SEMANTIC_TINTS, reason: "语义四族为 50 浅底 + 100 悬停的软色块，浅阶 OKLab 步 0.038–0.051 为设计口径，登记豁免 0.06 同族深化阈值（按现值复核维持）" }],
+  ["neon-gradient", { literal: [], pair: [], lane: SEMANTIC_TINTS, reason: "语义四族为 50 浅底 + 100 悬停的软色块，浅阶 OKLab 步 0.038–0.051 为设计口径，登记豁免 0.06 同族深化阈值（按现值复核维持）" }],
 ]);
 
 const FLOOR = 4.5;
@@ -127,6 +134,16 @@ function classify(raw) {
     return { kind: "literal", rgb: hexToRgb(v) };
   }
   if (/^#[0-9a-f]{8}$/iu.test(v)) return { kind: "derived", why: "hex 带 alpha 通道" };
+  const oklchAlpha = /^oklch\(\s*([\d.]+)%?\s+([\d.-]+|none)\s+([\d.-]+|none)(?:deg)?\s*\/\s*([\d.]+)%\s*\)$/u.exec(v);
+  if (oklchAlpha) {
+    const c = oklchAlpha[2] === "none" ? 0 : Number.parseFloat(oklchAlpha[2]);
+    const h = oklchAlpha[3] === "none" ? 0 : Number.parseFloat(oklchAlpha[3]);
+    return {
+      kind: "literal",
+      rgb: oklchToRgb(Number.parseFloat(oklchAlpha[1]) / 100, c, h),
+      alpha: Number.parseFloat(oklchAlpha[4]) / 100,
+    };
+  }
   const oklch = /^oklch\(\s*([\d.]+)%?\s+([\d.-]+|none)\s+([\d.-]+|none)(?:deg)?\s*\)$/u.exec(v);
   if (oklch) {
     const c = oklch[2] === "none" ? 0 : Number.parseFloat(oklch[2]);
@@ -176,7 +193,12 @@ function rgbOf(vars, name, seen = new Set()) {
   if (!raw || seen.has(name)) return null;
   seen.add(name);
   const c = classify(raw);
-  if (c.kind === "literal") return c.rgb;
+  if (c.kind === "literal") {
+    if (c.alpha === undefined || c.alpha >= 1) return c.rgb;
+    const under = name === "background" ? null : rgbOf(vars, "background", new Set(seen));
+    if (!under) return c.rgb;
+    return c.rgb.map((channel, i) => channel * c.alpha + under[i] * (1 - c.alpha));
+  }
   if (c.kind === "ref") return rgbOf(vars, c.target, seen);
   return null;
 }
@@ -211,6 +233,12 @@ for (const scheme of schemes) {
     for (const token of PALETTE) {
       if (!vars.has(token) || token === "border" || ALIAS.has(token)) continue;
       const c = classify(vars.get(token));
+      if (c.kind === "literal" && c.alpha !== undefined && c.alpha < 1) {
+        if (!(tier[0] === "night" && SEMANTIC_ALPHA.has(token))) {
+          problems.push(`${scheme}/index.css [${tier[0]}] 规则1 色板令牌 --${token} 非字面值：oklch 带 alpha 斜杠（仅暗档语义族背景 / 悬停档允许）`);
+        }
+        continue;
+      }
       const derived = c.kind === "derived" || (c.kind === "ref" && PALETTE.includes(c.target));
       if (derived && !ALIAS.has(token) && !exempt.literal.includes(token)) {
         const why = c.kind === "ref" ? `指向色板令牌 --${c.target}` : c.why;

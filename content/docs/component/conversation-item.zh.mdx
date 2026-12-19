@@ -1,0 +1,50 @@
+---
+title: ConversationItem 会话条目
+description: 会话历史与可选中列表的单条目——标题、时间、单行摘要与尾部操作，当前项以左侧竖条与品牌文字标记
+---
+
+## 安装
+
+<Installation name="conversation-item" />
+
+## 用法
+
+会话历史或侧栏列表里的单条目，放进 `<ul>` 使用，`current` 标当前项。
+
+<ComponentPreview name="conversation-item-basic" />
+
+### 禁用
+
+<ComponentPreview name="conversation-item-disabled" />
+
+## API 参考
+
+### ConversationItem
+
+| 属性 | 类型 | 描述 |
+| :--- | :--- | :--- |
+| `title` | `React.ReactNode` | 标题 |
+| `time` | `React.ReactNode` | 时间，渲染在标题行右侧，缺省不渲染 |
+| `description` | `React.ReactNode` | 摘要，单行省略，缺省不渲染 |
+| `action` | `React.ReactNode` | 尾部操作槽，与主按钮并列叠放在右侧，如重命名图标按钮 |
+| `current` | `boolean` | 当前项，主按钮发 `aria-current="true"`，默认 `false` |
+| `disabled` | `boolean` | 禁用主按钮与 `onSelect`，默认 `false`；`action` 内的控件由消费方同步禁用 |
+| `onSelect` | `() => void` | 主按钮点击回调 |
+| `className` | `string` | 根 `li` 自定义类，与 `classNames.root` 合并 |
+| `classNames` | `{ root?; trigger?; header?; title?; time?; description?; action? }` | 各槽位自定义类 |
+| `styles` | `{ root?; trigger?; header?; title?; time?; description?; action? }` | 各槽位内联样式 |
+| `...props` | `React.ComponentProps<"li">` | 透传到根 `li`；`title`、`onSelect` 除外 |
+
+## 键盘交互
+
+| 按键 | 描述 |
+| :--- | :--- |
+| `Tab` | 依次聚焦主按钮与尾部操作槽内的按钮 |
+| `Enter` / `Space` | 触发主按钮的 `onSelect`——原生 `button` |
+
+## 数据属性
+
+| 属性 | 描述 |
+| :--- | :--- |
+| `[data-current]` | 位于根与主按钮——当前项，`"true"` / `"false"` |
+| `[data-disabled]` | 位于根——禁用态 |

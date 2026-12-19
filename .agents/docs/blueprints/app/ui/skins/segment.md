@@ -1,6 +1,6 @@
 # Segment 皮肤（app/ui/skins/segment.tsx）
 
-做什么：Segment 皮肤——原子件脸（Segment，类常量经 `segmentVariants` 导出供组合皮肤组装）：文字钮形态——`min-h-control min-w-0` + `px-control-x` + `gap-x-2` + `control-text` + `text-foreground` + `cursor-pointer select-none` + `rounded-sm`；选中（`aria-[checked=true]`）换 `primary` 实底 + `primary-fg` 前景（solid 方案）；无 hover；与 `buttonVariants.text` 同形但无 hover，故不引用 button 变体；禁用选独立禁用类串，禁用色 + `cursor-not-allowed`，不挂 hover / active。
+做什么：Segment 皮肤——原子件脸（Segment，类常量经 `segmentVariants` 导出供组合皮肤组装）：文字钮形态——`h-control min-w-0` + `px-control-x` + `gap-x-2` + `control-text` + `pure-icon`（纯图标项落 `data-pure-icon="true"` 时 `padding: 0`、`aspect-ratio: 1/1` 收成正方格） + `text-foreground` + `cursor-pointer select-none` + `rounded-sm`；选中（`aria-[checked=true]`）换 `primary` 实底 + `primary-fg` 前景（solid 方案）；无 hover；与 `buttonVariants.text` 同形但无 hover，故不引用 button 变体；禁用选独立禁用类串，禁用色 + `cursor-not-allowed`，不挂 hover / active。
 
 ## 组合
 

@@ -757,9 +757,9 @@ export function AppearanceView() {
           <div className={cn("card bg-card text-card-fg", "hidden lg:block")}>
             <div className="flex items-center gap-3 bg-muted px-4 py-2.5">
               <div className="flex gap-1.5" aria-hidden="true">
-                <span className="size-2.5 rounded-pill bg-destructive" />
-                <span className="size-2.5 rounded-pill bg-warning" />
-                <span className="size-2.5 rounded-pill bg-success" />
+                <span className="size-2.5 rounded-pill bg-destructive-fill" />
+                <span className="size-2.5 rounded-pill bg-warning-fill" />
+                <span className="size-2.5 rounded-pill bg-success-fill" />
               </div>
               <span className="truncate font-mono text-xs text-muted-fg">{t.url}</span>
             </div>

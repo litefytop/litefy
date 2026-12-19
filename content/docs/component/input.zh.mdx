@@ -17,6 +17,10 @@ description: 支持前后置插槽和验证状态的输入框组件
 
 <ComponentPreview name="input-field" />
 
+### 顶部标签
+
+<ComponentPreview name="input-label-top" />
+
 ### 校验
 
 <ComponentPreview name="input-error" />
@@ -55,7 +59,8 @@ description: 支持前后置插槽和验证状态的输入框组件
 | `leading`         | `ReactNode`                                                                                     | 前置插槽内容（如图标）                                            |
 | `trailing`        | `ReactNode`                                                                                     | 后置插槽内容（如按钮、图标）                                         |
 | `invalid`         | `boolean`                                                                                       | 输入框是否处于无效状态                                            |
-| `label`           | `React.ReactNode`                                                                               | 浮动标签，浮起时嵌进上边线豁口（聚焦、有值或带前置插槽）；同时作为输入框的可访问名称 |
+| `label`           | `React.ReactNode`                                                                               | 标签，同时作为输入框的可访问名称；默认浮动标签，聚焦、有值或带前置插槽时嵌进上边线豁口 |
+| `labelPlacement`  | `'floating' \| 'top'`                                                                           | 标签位置：默认 `floating` 浮进框内上边线；`top` 渲染在字段框上方，此时 `placeholder` 照常透传 |
 | `description`     | `React.ReactNode`                                                                               | 渲染于输入框下方的辅助文字，校验失败时被错误信息替代                             |
 | `error` | `React.ReactNode` | 错误行文案；由 `FormField` 的 `{ invalid, error }` 注入，有值即显示错误行并把控件标红 |
 | `fieldClassNames` | `FieldClassNames` | 字段机制各槽位（标签、描述、校验提示）的类名 |

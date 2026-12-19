@@ -1,5 +1,6 @@
 import * as React from "react";
-import { FieldShell, useFieldIds, type FieldClassNames } from "./field";
+import { FieldShell, useFieldIds, type FieldClassNames, type FieldLabelPlacement } from "./field";
+import { warnUnstyled } from "../utils/unstyled-warning";
 
 export type InputProps = Omit<React.ComponentProps<"input">, "type" | "className"> & {
   type?: "text" | "email" | "url" | "tel" | "search";
@@ -9,6 +10,7 @@ export type InputProps = Omit<React.ComponentProps<"input">, "type" | "className
   trailing?: React.ReactNode;
   invalid?: boolean;
   label?: React.ReactNode;
+  labelPlacement?: FieldLabelPlacement;
   description?: React.ReactNode;
   error?: React.ReactNode;
   fieldClassNames?: FieldClassNames;
@@ -61,6 +63,7 @@ export function Input({
   ref,
   "data-border": border,
   label,
+  labelPlacement,
   description,
   fieldClassNames,
   onInput,
@@ -75,6 +78,8 @@ export function Input({
     onInput?.(event);
   };
   const ids = useFieldIds(props.id);
+  const fieldClassName = [classNames?.field, className].filter(Boolean).join(" ") || undefined;
+  warnUnstyled("Input", fieldClassName);
   const describedBy = error
     ? ids.alertId
     : description !== undefined
@@ -87,6 +92,7 @@ export function Input({
       invalid={invalid}
       filled={filled}
       label={label}
+      labelPlacement={labelPlacement}
       description={description}
       error={error}
       required={props.required}
@@ -109,7 +115,7 @@ export function Input({
           </InputTrailing>
         ) : undefined
       }
-      className={[classNames?.field, className].filter(Boolean).join(" ") || undefined}
+      className={fieldClassName}
       style={style}
     >
       <InputRoot
@@ -117,7 +123,7 @@ export function Input({
         ref={ref}
         onInput={handleInput}
         id={ids.id}
-        placeholder={label !== undefined ? undefined : props.placeholder}
+        placeholder={label !== undefined && labelPlacement !== "top" ? undefined : props.placeholder}
         autoComplete={
           props.autoComplete ??
           (props.type === "email"

@@ -45,6 +45,7 @@
     "url": "https://litefy.top/r/app/ui/components/button.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/button.tsx",
     "dependence": [
+      "unstyled-warning",
       "cn"
     ]
   },
@@ -194,6 +195,14 @@
     "dependence": [
       "menu",
       "popover",
+      "cn"
+    ]
+  },
+  "conversation-item": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/conversation-item.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/conversation-item.tsx",
+    "dependence": [
       "cn"
     ]
   },
@@ -467,6 +476,7 @@
     "skin": "https://litefy.top/r/app/ui/skins/input.tsx",
     "dependence": [
       "field",
+      "unstyled-warning",
       "cn"
     ]
   },
@@ -905,6 +915,15 @@
       "cn"
     ]
   },
+  "tree-list": {
+    "type": "component",
+    "url": "https://litefy.top/r/app/ui/components/tree-list.tsx",
+    "skin": "https://litefy.top/r/app/ui/skins/tree-list.tsx",
+    "dependence": [
+      "cn",
+      "tree"
+    ]
+  },
   "tree": {
     "type": "component",
     "url": "https://litefy.top/r/app/ui/components/tree.tsx",
@@ -1024,6 +1043,10 @@
   "trap-tab-key": {
     "type": "util",
     "url": "https://litefy.top/r/app/ui/utils/trap-tab-key.ts"
+  },
+  "unstyled-warning": {
+    "type": "util",
+    "url": "https://litefy.top/r/app/ui/utils/unstyled-warning.ts"
   },
   "use-chart-palette": {
     "type": "hook",
@@ -2028,6 +2051,11 @@
     "url": "https://litefy.top/r/packages/cli/skill/references/actions.md",
     "installAs": "references/actions.md"
   },
+  "ai/skill/references/appearance.md": {
+    "type": "asset",
+    "url": "https://litefy.top/r/packages/cli/skill/references/appearance.md",
+    "installAs": "references/appearance.md"
+  },
   "ai/skill/references/charts.md": {
     "type": "asset",
     "url": "https://litefy.top/r/packages/cli/skill/references/charts.md",
@@ -2161,6 +2189,23 @@
       "button"
     ]
   },
+  "templates/conversation-sidebar": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/conversation-sidebar/demo.tsx",
+    "installAs": "conversation-sidebar.tsx",
+    "dependence": [
+      "button",
+      "chat",
+      "conversation-item",
+      "sidebar",
+      "cn",
+      "icon-chevrons-left",
+      "icon-chevrons-right",
+      "icon-more-horizontal",
+      "icon-plus",
+      "icon-sparkle"
+    ]
+  },
   "templates/dashboard": {
     "type": "template",
     "url": "https://litefy.top/r/app/demos/templates/dashboard/demo.tsx",
@@ -2191,6 +2236,20 @@
       "waterfall"
     ]
   },
+  "templates/docked-sidebar": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/docked-sidebar/demo.tsx",
+    "installAs": "docked-sidebar.tsx",
+    "dependence": [
+      "avatar",
+      "button",
+      "dropdown-menu",
+      "list",
+      "sidebar",
+      "tree-list",
+      "icon-more-horizontal"
+    ]
+  },
   "templates/download-list": {
     "type": "template",
     "url": "https://litefy.top/r/app/demos/templates/download-list/demo.tsx",
@@ -2212,6 +2271,40 @@
     "type": "template",
     "url": "https://litefy.top/r/app/demos/templates/f-pattern/demo.tsx",
     "installAs": "f-pattern.tsx"
+  },
+  "templates/filter-table": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/filter-table/demo.tsx",
+    "installAs": "filter-table.tsx",
+    "dependence": [
+      "use-pagination",
+      "icon-plus",
+      "icon-rotate-ccw",
+      "icon-search",
+      "button",
+      "collapse",
+      "input",
+      "pagination",
+      "select",
+      "table"
+    ]
+  },
+  "templates/filter-table-floating": {
+    "type": "template",
+    "url": "https://litefy.top/r/app/demos/templates/filter-table-floating/demo.tsx",
+    "installAs": "filter-table-floating.tsx",
+    "dependence": [
+      "use-pagination",
+      "icon-plus",
+      "icon-rotate-ccw",
+      "icon-search",
+      "button",
+      "collapse",
+      "input",
+      "pagination",
+      "select",
+      "table"
+    ]
   },
   "templates/hero-split": {
     "type": "template",

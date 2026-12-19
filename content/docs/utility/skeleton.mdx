@@ -1,6 +1,6 @@
 ---
 title: Skeleton
-description: Pulsing animation for loading placeholders — a pure style class combined with bg-muted and friends to form skeleton screens, takes no interaction
+description: Pulsing animation for loading placeholders — a pure style class combined with bg-skeleton and friends to form skeleton screens, takes no interaction
 ---
 
 ## Usage
@@ -13,7 +13,7 @@ description: Pulsing animation for loading placeholders — a pure style class c
 | --- | --- |
 | `skeleton` | Pulsing breath animation: `animate-pulse` gated by `motion-safe`, duration and easing follow each scheme's `--animate-pulse` override |
 
-Tint and shape are composed by the consumer — skeleton blocks usually read `bg-muted rounded-md` (the default loading layers of Avatar / Image reference the same class), while width, height and radius follow the content being previewed.
+Tint and shape are composed by the consumer — skeleton blocks usually read `bg-skeleton rounded-md` (the default loading layers of Avatar / Image reference the same class); `bg-skeleton` is answered by the shared derived token `--skeleton` and follows the scheme and day / night tier automatically, while width, height and radius follow the content being previewed.
 
 ## Keyboard Interactions
 

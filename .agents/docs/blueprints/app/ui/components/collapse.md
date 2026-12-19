@@ -11,6 +11,7 @@
 - `Collapse`：`open` 受控或 `defaultOpen`（默认 false）非受控，回调 `onOpenChange(next)`；`label` / `icon` 可传函数按 `open` 渲染；icon 缺省 `ChevronDown`（`data-open` + `aria-hidden`）。
 - 自动生成 `collapse-trigger-` / `collapse-panel-` 前缀 id（`itemKey` 可覆盖），trigger `aria-controls` 与 panel `aria-labelledby` 关联。
 - `direction`（默认 `"down"`）面板在触发器下方展开；`"up"` 时面板在 `<summary>` 之前渲染（向上展开），分隔边方向由皮肤随方向切换；根输出 `data-direction`。
+- `reverse`（默认 `false`）：为真时面板先于触发器渲染，收起时面板高度为零、触发器紧接前序内容，展开时面板在原位撑开并把触发器推到下方，保持表单 / 内容区连续；根输出 `data-reverse`。触发器内部始终按 label、icon 顺序渲染。
 - `disabled` 保持当前展开状态，原生禁用 trigger 并阻止切换与 `onOpenChange`；根输出 `aria-disabled="true"` 与 `data-disabled`，面板内容仍可交互。
 
 ### 关联

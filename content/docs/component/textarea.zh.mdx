@@ -15,6 +15,10 @@ description: 带标签、描述与校验支持的多行文本输入组件
 
 <ComponentPreview name="textarea-field" />
 
+### 顶部标签
+
+<ComponentPreview name="textarea-label-top" />
+
 ### 校验
 
 <ComponentPreview name="textarea-error" />
@@ -40,6 +44,7 @@ description: 带标签、描述与校验支持的多行文本输入组件
 | 属性 | 类型 | 描述 |
 | --- | --- | --- |
 | `label` | `React.ReactNode` | 浮动标签，聚焦或有值时浮进上边线豁口并缩小 |
+| `labelPlacement` | `'floating' \| 'top'` | 标签位置：默认 `floating` 浮进框内上边线；`top` 渲染在字段框上方 |
 | `description` | `React.ReactNode` | 渲染于文本域下方的辅助文字，校验失败时被错误信息替代 |
 | `invalid` | `boolean` | 文本域是否处于无效状态 |
 | `error` | `React.ReactNode` | 错误行文案；由 `FormField` 的 `{ invalid, error }` 注入，有值即显示错误行并把控件标红 |

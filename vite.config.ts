@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import mdx from "fumadocs-mdx/vite";
 import { defineConfig, type Plugin } from "vite";
 import path from "node:path";
+import { highlightPlugin } from "./scripts/highlight-plugin";
 
 const SCRIPT_PATH = fileURLToPath(new URL("./scripts/build-page-trees.mjs", import.meta.url));
 
@@ -28,7 +29,7 @@ function pageTreesPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [tailwindcss(), mdx(), reactRouter(), pageTreesPlugin()],
+  plugins: [tailwindcss(), mdx(), highlightPlugin(), reactRouter(), pageTreesPlugin()],
   server: {
     port: 5173,
     strictPort: true,

@@ -3,12 +3,18 @@ import * as React from "react";
 import type { MDXComponents } from "mdx/types";
 import { Link, useLocation, useParams } from "react-router";
 import { toSchemeHref } from "@/lib/style-templates";
-import { CodeSurface, DocsCodeBlock } from "./docs-codeblock";
+import { CodeSurface } from "./docs-codeblock";
 import { IconAdapterPlayground } from "./icon-adapter-playground";
 import { Installation } from "./installation";
 import { PackageManagerTabs } from "./package-manager-tabs";
 import { PackageManagerCard } from "./package-manager-card";
 import { ComponentPreview } from "./component-preview";
+import { GuideCards } from "./guide-cards";
+import { GuideCommands } from "./guide-commands";
+import { GuideHero } from "./guide-hero";
+import { GuideQuickStart } from "./guide-quick-start";
+import { GuideSteps } from "./guide-steps";
+import { LayerDiagram } from "./layer-diagram";
 import { MotionPreferenceStatus } from "./motion-preference-status";
 import { Source } from "./source";
 import { useSiteSkin } from "./site-skin";
@@ -173,6 +179,12 @@ export function useMDXComponents(components?: MDXComponents) {
     Source,
     Installation,
     IconAdapterPlayground,
+    GuideHero,
+    GuideCards,
+    GuideQuickStart,
+    GuideSteps,
+    GuideCommands,
+    LayerDiagram,
     Link,
     ...components,
   } satisfies MDXComponents;
@@ -180,19 +192,9 @@ export function useMDXComponents(components?: MDXComponents) {
 
 function DocsCodeBlockShaped(props: React.ComponentProps<"pre">) {
   const code = extractText(props.children);
-  const isCompiledShiki =
-    typeof props.className === "string" && props.className.includes("shiki");
-  if (isCompiledShiki) {
-    return (
-      <CodeSurface code={code}>
-        <pre {...props} />
-      </CodeSurface>
-    );
-  }
-  const lang = /language-(\w+)/u.exec(String(props.className ?? ""))?.[1] ?? "text";
   return (
     <CodeSurface code={code}>
-      <DocsCodeBlock code={code} lang={lang} />
+      <pre {...props} />
     </CodeSurface>
   );
 }

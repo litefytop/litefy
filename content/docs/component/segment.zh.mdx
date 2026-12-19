@@ -19,6 +19,10 @@ description: 支持受控、非受控和 options 驱动模式的单选分段控�
   name="segment-variants"
 />
 
+### 纯文字
+
+<ComponentPreview name="segment-text-equal" />
+
 ### 禁用
 
 <ComponentPreview name="segment-disabled" />
@@ -54,7 +58,8 @@ description: 支持受控、非受控和 options 驱动模式的单选分段控�
 
 | 字段          | 类型                | 描述                                          |
 | ----------- | ----------------- | ------------------------------------------- |
-| `label`     | `string`          | 选项显示文本                                      |
+| `label`     | `string`          | 选项显示文本；省略即纯图标项（零内距、正方盒）                      |
+| `icon`      | `React.ReactNode` | 图标槽，渲染在文字前；与 `label` 同传为图标加文字项                   |
 | `value`     | `string`          | 唯一标识值                                       |
 | `disabled`  | `boolean`         | 禁用该选项，默认 `false`                            |
 | `className` | `string`          | 自定义类名，优先级高于 `itemClassName`                 |
@@ -89,4 +94,8 @@ description: 支持受控、非受控和 options 驱动模式的单选分段控�
 
 ## 数据属性
 
-骨架不在本组件上发射任何 `data-*`。状态经每个按钮的 `aria-checked` 与 `tabIndex` 暴露。
+| 属性 | 描述 |
+| --- | --- |
+| `[data-pure-icon]` | 位于选项按钮上——选项未传 `label` 时存在（值 `true`）；方盒（零内距、`aspect-ratio: 1/1`）由 `pure-icon` utility 作答 |
+
+选中态与可聚焦项经每个按钮的 `aria-checked` 与 `tabIndex` 暴露。

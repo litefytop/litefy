@@ -1,11 +1,12 @@
 import * as React from "react";
-import { FieldShell, useFieldIds, type FieldClassNames } from "./field";
+import { FieldShell, useFieldIds, type FieldClassNames, type FieldLabelPlacement } from "./field";
 
 export type TextareaProps = Omit<React.ComponentProps<"textarea">, "className"> & {
   value?: string;
   className?: string;
   invalid?: boolean;
   label?: React.ReactNode;
+  labelPlacement?: FieldLabelPlacement;
   description?: React.ReactNode;
   error?: React.ReactNode;
   fieldClassNames?: FieldClassNames;
@@ -20,6 +21,7 @@ export function Textarea({
   error,
   ref,
   label,
+  labelPlacement,
   description,
   fieldClassNames,
   onInput,
@@ -46,6 +48,7 @@ export function Textarea({
       hintId={ids.hintId}
       alertId={ids.alertId}
       label={label}
+      labelPlacement={labelPlacement}
       description={description}
       error={error}
       invalid={invalid}
@@ -60,7 +63,7 @@ export function Textarea({
         ref={ref}
         id={ids.id}
         onInput={handleInput}
-        placeholder={label !== undefined ? undefined : props.placeholder}
+        placeholder={label !== undefined && labelPlacement !== "top" ? undefined : props.placeholder}
         aria-describedby={describedBy}
         aria-invalid={invalid || undefined}
         data-invalid={invalid || undefined}

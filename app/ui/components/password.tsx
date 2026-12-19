@@ -2,7 +2,7 @@
 import * as React from "react";
 import { EyeIcon } from "../icons/icon-eye";
 import { EyeOffIcon } from "../icons/icon-eye-off";
-import { FieldShell, useFieldIds, type FieldClassNames, type FieldShellProps } from "./field";
+import { FieldShell, useFieldIds, type FieldClassNames, type FieldLabelPlacement, type FieldShellProps } from "./field";
 import { TooltipContent, useTooltipWiring } from "./tooltip";
 export type PasswordFieldProps = FieldShellProps;
 export function PasswordField(props: PasswordFieldProps) {
@@ -35,6 +35,7 @@ export interface PasswordProps extends Omit<PasswordRootProps, "className" | "vi
     onVisibleChange?: (visible: boolean) => void;
     invalid?: boolean;
     label?: React.ReactNode;
+    labelPlacement?: FieldLabelPlacement;
     description?: React.ReactNode;
     error?: React.ReactNode;
     fieldClassNames?: FieldClassNames;
@@ -53,7 +54,7 @@ export interface PasswordProps extends Omit<PasswordRootProps, "className" | "vi
         hintKey?: React.CSSProperties;
     };
 }
-export const Password = ({ className, style, visible: controlledVisible, defaultVisible = false, onVisibleChange, invalid, error, disabled, label, description, fieldClassNames, classNames, styles, ...props }: PasswordProps) => {
+export const Password = ({ className, style, visible: controlledVisible, defaultVisible = false, onVisibleChange, invalid, error, disabled, label, labelPlacement, description, fieldClassNames, classNames, styles, ...props }: PasswordProps) => {
     const [uncontrolledVisible, setVisible] = React.useState(defaultVisible);
     const isControlled = controlledVisible !== undefined;
     const visible = isControlled ? controlledVisible : uncontrolledVisible;
@@ -106,6 +107,7 @@ export const Password = ({ className, style, visible: controlledVisible, default
       hintId={ids.hintId}
       alertId={ids.alertId}
       label={label}
+      labelPlacement={labelPlacement}
       description={description}
       error={error}
       invalid={invalid}
@@ -116,7 +118,7 @@ export const Password = ({ className, style, visible: controlledVisible, default
       suffix={<PasswordToggle visible={visible} disabled={disabled} onClick={handleToggle} className={classNames?.toggle} style={styles?.toggle} classNames={{ icon: classNames?.toggleIcon }}/>}
       className={className} style={style}
     >
-      <PasswordRoot {...props} onInput={handleInput} disabled={disabled} visible={visible} id={ids.id} placeholder={label !== undefined ? undefined : props.placeholder} autoComplete={props.autoComplete ?? "current-password"} aria-invalid={invalid || undefined} aria-describedby={describedBy} onKeyDown={handleKeyDown} onKeyUp={handleKeyUp} onFocus={(event) => {
+      <PasswordRoot {...props} onInput={handleInput} disabled={disabled} visible={visible} id={ids.id} placeholder={label !== undefined && labelPlacement !== "top" ? undefined : props.placeholder} autoComplete={props.autoComplete ?? "current-password"} aria-invalid={invalid || undefined} aria-describedby={describedBy} onKeyDown={handleKeyDown} onKeyUp={handleKeyUp} onFocus={(event) => {
         props.onFocus?.(event);
         if (event.currentTarget.matches(":focus-visible"))
             hintWiring.focus();

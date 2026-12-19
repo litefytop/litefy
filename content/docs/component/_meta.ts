@@ -155,6 +155,14 @@ export default {
       zh: "右键菜单",
     },
   },
+  "conversation-item": {
+    name: "ConversationItem",
+    displayName: {
+      en: "Conversation Item",
+      zh: "会话条目",
+    },
+    addedAt: "2026-12-19",
+  },
   "count-up": {
     name: "CountUp",
     displayName: {
@@ -635,6 +643,14 @@ export default {
       en: "Tree",
       zh: "树形列表",
     },
+  },
+  "tree-list": {
+    name: "TreeList",
+    displayName: {
+      en: "Tree List",
+      zh: "常显树列表",
+    },
+    addedAt: "2026-12-19",
   },
   treemap: {
     name: "Treemap",

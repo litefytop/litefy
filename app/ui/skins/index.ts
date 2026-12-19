@@ -23,6 +23,8 @@ export { Cascader } from "./cascader";
 export type { CascaderProps } from "@/ui";
 export { Chat } from "./chat";
 export type { ChatProps, ChatMessage, ChatRoleConfig, ChatRoleMeta, ChatContentItem } from "@/ui";
+export { ConversationItem } from "./conversation-item";
+export type { ConversationItemProps, ConversationItemClassNames, ConversationItemStyles } from "@/ui";
 export { LineChart } from "./line-chart";
 export type { LineChartProps } from "@/ui";
 export { ChartLegend } from "./chart-legend";
@@ -184,7 +186,7 @@ export {
   isValueOperator,
   isRangeOperator,
 } from "../utils/combobox-query";
-export { fieldChromeClasses, fieldFloatingLabelClasses, fieldLabelClasses } from "./field";
+export { fieldChromeClasses, fieldFloatingLabelClasses, fieldLabelClasses, fieldTopLabelClasses } from "./field";
 export { Image } from "./image";
 export type { ImageProps } from "@/ui";
 export { MultiCombobox, multiComboboxClassNames } from "./multi-combobox";
@@ -297,6 +299,8 @@ export { Transfer } from "./transfer";
 export type { TransferProps } from "@/ui";
 export { Tree } from "./tree";
 export type { TreeProps } from "@/ui";
+export { TreeList } from "./tree-list";
+export type { TreeListProps, TreeListConfig, TreeListItemConfig } from "@/ui";
 export { Treemap } from "./treemap";
 export type { TreemapProps, TreemapItem, TreemapClassNames, TreemapStyles } from "@/ui";
 export { Upload } from "./upload";

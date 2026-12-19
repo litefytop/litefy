@@ -174,9 +174,37 @@ for (const f of readdirSync(join(docsDir, "utils"))) {
   }
 }
 
+function walkDocs(dir) {
+  const out = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walkDocs(p));
+    else if (entry.name.endsWith(".mdx")) out.push(p);
+  }
+  return out;
+}
+
+for (const file of walkDocs(docsDir)) {
+  const lines = readFileSync(file, "utf8").split("\n");
+  let inFence = false;
+  for (const [i, raw] of lines.entries()) {
+    const line = raw.replace(/\r$/u, "");
+    if (/^\s*(```|~~~)/u.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+    if (/^#{1,6}\s/u.test(line) && /[（）()【】[\]]/u.test(line)) {
+      failures.push(
+        `${file}：第 ${i + 1} 行标题含括号（${line.trim()}）——标题只写名称，补充说明归正文或表格`,
+      );
+    }
+  }
+}
+
 if (failures.length) {
   console.error(failures.join("\n"));
   console.error(`\n✗ 文档格式门禁：${failures.length} 处违规`);
   process.exit(1);
 }
-console.log("✓ 文档格式门禁：用法节一行概括、demo 居中与 utils 统一模板全部合规");
+console.log("✓ 文档格式门禁：用法节一行概括、demo 居中、utils 统一模板与标题无括号全部合规");

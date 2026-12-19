@@ -1,6 +1,6 @@
 # Forms and fields
 
-Field shell: controls that take `label` / `description` / `error` render their own field shell (label floating into the upper border notch, description below, plus an error row; `invalid` marks the frame) — never hand-write that shell, and never pair an external label, helper text or error line beside the control unless the developer explicitly asks for a custom layout. Validation is not a control prop: wrap the control in `FormField` and spread its two plain props, `{ invalid, error }`; the two props can also be passed directly to show the built-in error state.
+Field shell: controls that take `label` / `description` / `error` render their own field shell (label floating into the upper border notch, description below, plus an error row; `invalid` marks the frame) — never hand-write that shell, and never pair an external label, helper text or error line beside the control unless the developer explicitly asks for a custom layout. `labelPlacement="top"` moves the same owned label above the frame (for filter bars and query rows; `placeholder` passes through then) while the error row stays inside the frame, so nothing below shifts. Validation is not a control prop: wrap the control in `FormField` and spread its two plain props, `{ invalid, error }`; the two props can also be passed directly to show the built-in error state.
 
 ## Form
 
@@ -13,14 +13,14 @@ Field shell: controls that take `label` / `description` / `error` render their o
 
 - The shared field shell behind every field control: label and prefix/suffix slots hug the value zone, the error row and description sit under it.
 - Prefix/suffix slots (including `leading` / `trailing` and built-in affix actions such as the password toggle, date-picker clear and filter-combobox buttons) carry no hover feedback: nothing inside an affix slot uses `hover:` styling — only pointer cursor and focus.
-- With no prefix the label sits on the value line as the empty-state copy and floats up on focus or value; with a prefix it floats immediately.
+- With no prefix the label sits on the value line as the empty-state copy and floats up on focus or value; with a prefix it floats immediately. Under `labelPlacement="top"` the label sits above the frame, never floats, and the control keeps its `placeholder`.
 - Controls import only this layer; the field shell knows nothing about forms.
 
 ## Input
 
 - Text input with before/after slots.
 - `type` whitelist is deliberate: `text | email | url | tel | search`. Password fields are `password`, one-time codes are `input-otp`, numeric input is `number-field` — never hand-write them.
-- There is no compact size tier: panels (toolbars, filter panels, popovers) do not shrink their children via token overrides — every component inside a panel keeps its own standard 44px sizing, and panel skins write those sizes explicitly per part.
+- There is no per-component size tier: controls read the shared control token (36px desktop, 44px coarse), and floating panels carry the shared `.density-compact` scope (32px desktop, 44px coarse) — panel skins never hard-code pixel heights per part. Put `density-compact` on a container when its contents should be denser, and `density-regular` on a wrapper inside a compact container when its contents should return to the standard tier; never override one control's height.
 - A prefix keeps the label permanently floated.
 
 ## Textarea
@@ -78,7 +78,7 @@ Field shell: controls that take `label` / `description` / `error` render their o
 ## MultiCombobox
 
 - The trigger is a plain field-face button like MultiSelect's: `Selected (n)`, or `texts.triggerPlaceholder` when empty; the panel opens through Popover and drops focus into the search input.
-- The selected section is one horizontally scrolling chip row (44px chips, long values truncate at `max-w-40`); delete one at its row (or `Backspace` on an empty input), `Clear` empties all, and picking keeps the panel open.
+- The selected section is one horizontally scrolling chip row (control-height chips, long values truncate at `max-w-40`); delete one at its row (or `Backspace` on an empty input), `Clear` empties all, and picking keeps the panel open.
 - `options` are static candidates matched by containment; a remote source passes `fetcher({ keyword, page, size })`, which debounces 300ms and pages on scroll.
 - The candidate viewport keeps a fixed height: short lists leave whitespace instead of shrinking, and the panel geometry stays put while picking or deleting, so chip-removal clicks never drift.
 - A typed value that matches no candidate becomes a free value on Enter.

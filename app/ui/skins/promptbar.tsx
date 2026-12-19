@@ -59,13 +59,13 @@ const menuClassNames = {
 
 const actionButtonClasses = /* @__PURE__ */ cn(
     buttonInlineClasses,
-    "size-9 shrink-0 cursor-pointer rounded-pill text-foreground pure-icon ",
+    "size-control shrink-0 cursor-pointer rounded-pill text-foreground pure-icon ",
     "enabled:hover:bg-accent enabled:hover:text-accent-fg focus-visible:focus-ring",
 );
 
 const submitButtonClasses = /* @__PURE__ */ cn(
     buttonLayoutClasses,
-    "size-9 shrink-0 cursor-pointer rounded-pill bg-primary text-primary-fg press-frame pure-icon ",
+    "size-control shrink-0 cursor-pointer rounded-pill bg-primary text-primary-fg press-frame pure-icon ",
     "enabled:hover:bg-primary-hover focus-visible:focus-ring",
     "disabled:bg-disabled disabled:text-disabled-fg disabled:cursor-not-allowed",
 );

@@ -152,7 +152,7 @@ describe("chart demos render", () => {
 
         const area = svgs[0]?.querySelector("path");
         expect(area?.dataset.tone).toBe("up");
-        expect(area?.getAttribute("class") ?? "").toContain("data-[tone=up]:fill-success");
+        expect(area?.getAttribute("class") ?? "").toContain("data-[tone=up]:fill-success-fill");
 
         const line = svgs[1]?.querySelector("path");
         expect(line?.dataset.tone).toBe("up");

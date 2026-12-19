@@ -1,14 +1,20 @@
 # MDX 渲染层（app/components/mdx.tsx）
 
-做什么：MDX 渲染层——映射文档正文 MDX 的通用组件：标题锚点、表格、代码块、预览件、链接本地化等；改动影响全部文档路由。
+做什么：MDX 渲染层——映射文档正文 MDX 的通用组件：标题锚点、表格、代码块、预览件、链接本地化、指南版式件等；改动影响全部文档路由。
 
 ## 组合
 
 - [component-preview](./component-preview.md) — 使用其 `ComponentPreview`
 - [docs-codeblock](./docs-codeblock.md) — 使用其 `CodeSurface`、`DocsCodeBlock`
+- [guide-cards](./guide-cards.md) — 使用其 `GuideCards`
+- [guide-commands](./guide-commands.md) — 使用其 `GuideCommands`
+- [guide-hero](./guide-hero.md) — 使用其 `GuideHero`
+- [guide-quick-start](./guide-quick-start.md) — 使用其 `GuideQuickStart`
+- [guide-steps](./guide-steps.md) — 使用其 `GuideSteps`
 - [i18n](../lib/i18n.md) — 使用其 `i18n`、`siteDefaultLanguage`
 - [icon-adapter-playground](./icon-adapter-playground.md) — 使用其 `IconAdapterPlayground`
 - [installation](./installation.md) — 使用其 `Installation`
+- [layer-diagram](./layer-diagram.md) — 使用其 `LayerDiagram`
 - [motion-preference-status](./motion-preference-status.md) — 使用其 `MotionPreferenceStatus`
 - [package-manager-card](./package-manager-card.md) — 使用其 `PackageManagerCard`
 - [package-manager-tabs](./package-manager-tabs.md) — 使用其 `PackageManagerTabs`
@@ -23,6 +29,7 @@
 - 子元素 key 归一：表格子树渲染前经 `React.Children.toArray` 逐层归一补 key，克隆节点时子级以展开参数下传（不成数组）。
 - 性能约束：mdx 代码块构建期高亮——fumadocs 预设 rehype-code 在编译期输出 shiki 双主题 HTML（github-light / dark、`defaultColor: false`），`pre` 组件识别 `shiki` 类直通渲染（`CodeSurface` 包壳）；无 `shiki` 类的 `pre` 才走运行时 `DocsCodeBlock` 兜底。
 - 包管理器命令卡：`PackageManagerCard` 注册进 MDX 组件表——CLI 安装文档以 `<PackageManagerCard command="litefy@latest …" />` 替换原 `<Tabs>` 四包管理器块；组件文档安装模块（Installation）不换。
+- 指南版式件注册：`GuideHero` / `GuideCards` / `GuideSteps` / `GuideQuickStart` / `GuideCommands` / `LayerDiagram` 进 MDX 组件表，供 `content/docs/` 根指南页直接书写，无需在 mdx 里 import；结构与外观见各自蓝图。
 
 ### DocsTabs（文档页签）
 

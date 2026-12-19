@@ -17,6 +17,10 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
 
 <ComponentPreview name="select-field" />
 
+### 顶部标签
+
+<ComponentPreview name="select-label-top" />
+
 ### 校验
 
 <ComponentPreview name="select-error" />
@@ -57,6 +61,7 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
 | `open`            | `boolean`                                                               | 从外部受控面板开关——用于在别处触发的弹层，例如连体字段里的 `Ctrl` + `↓`                                                                                                                                                              |
 | `onOpenChange`    | `(open: boolean) => void`                                               | 面板每次开合都会触发，含选中项、`Escape` 与点击外部关闭                                                                                                                                                                         |
 | `label`           | `React.ReactNode`                                                       | 浮动标签，渲染在触发器左端，面板开合或已有选中值时浮进上边线豁口；字符串 `label` 兼作触发钮与面板的可访问名                                                                                                                                                              |
+| `labelPlacement` | `'floating' \| 'top'` | 标签位置：默认 `floating` 浮进框内上边线；`top` 渲染在字段框上方 |
 | `description`     | `React.ReactNode`                                                       | 渲染于触发器下方的辅助文字，校验失败时被错误信息替代                                                                                                                                                                               |
 | `error` | `React.ReactNode` | 错误行文案；由 `FormField` 的 `{ invalid, error }` 注入，有值即显示错误行并把控件标红 |
 | `fieldClassNames` | `FieldClassNames` | 字段机制各槽位（标签、描述、校验提示）的类名 |
@@ -75,6 +80,7 @@ description: 基于原生 popover 与 listbox 面板的选择器 —— 支持�
 | 属性    | 类型     | 描述            |
 | ------- | -------- | ---------------------- |
 | `label` | `string` | 选项的显示文本                |
+| `labelPlacement` | `'floating' \| 'top'` | 标签位置：默认 `floating` 浮进框内上边线；`top` 渲染在字段框上方 |
 | `value` | `string` | 选项关联的值                 |
 | `disabled` | `boolean` | 禁用该选项——不可点选、键盘提交阻断，默认 `false` |
 

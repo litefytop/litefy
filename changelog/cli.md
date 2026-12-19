@@ -2,6 +2,14 @@
 
 The command-line tool itself. The version number matches `packages/cli/package.json` and the npm package; components, skins and schemes are a separate track (`changelog/ui.md`). Both tracks shared version numbers up to 0.2.1 and are independent since.
 
+## 0.3.2
+
+- Composition rule relaxed from a mandate to a preference (user decision 2026-12-19): the shipped skill (`usage.md` clause 1, `SKILL.md` core defaults, `references/appearance.md` Do) and `litefy prompt` (Chinese and English, rule 7) now say to check the installed inventory and the registry first and use a packaged component when it fits the shape and the container, while a local component is explicitly allowed — not a violation — when nothing fits or a local one is clearly better, as long as it still uses the scheme semantic tokens, keeps the accessibility floor, never hard-codes colors and never re-skins a library component with override classes.
+- The shipped AI skill's `references/actions.md` Segment section now describes the three item tiers (text-only, icon plus text, pure icon with `aria-label`), states pure-text options always share one equal column width and drops the `auto-cols-max` content-width advice entirely, and forbids faking a smaller tier with hand-shrunk padding.
+- The shipped AI skill names the `density-regular` container class (and `data-density="regular"`) as the way to restore the standard control tier inside a compact container: `usage.md`, `SKILL.md`, `references/appearance.md` (with a Do example) and `references/forms.md` state density is declared on containers only, nearest ancestor wins, and portals do not inherit it.
+- The shipped AI skill's `references/actions.md` now notes the semantic graphic-fill tier `--<status>-fill` (400 day / 500 night) for meter and progress bars beside `-border` (200 / 900).
+- `litefy prompt` instructions (Chinese and English) now point at the skill's `Design plan` pass in `usage.md` and the new `references/appearance.md` appearance contract; the registry gains `ai/skill/references/appearance.md` so `init` / `install` copy it with the rest of the skill.
+
 ## 0.3.1
 
 - Custom preset `styles/design.md` now carries the `minimal` design language grammar after the derived token table: `litefy style --preset <code>` (and semantic overrides) fetch `style/minimal/design` and append its prose body, with the generated token values taking precedence over prose values; if the minimal design entry is unreachable the file falls back to the token reference alone.

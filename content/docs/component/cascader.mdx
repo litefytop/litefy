@@ -11,6 +11,10 @@ description: Tree-driven multi-level cascader with a breadcrumb trigger and a pa
 
 <ComponentPreview name="cascader-basic" />
 
+### Top label
+
+<ComponentPreview name="cascader-label-top" />
+
 ### Validation
 
 <ComponentPreview name="cascader-error" />
@@ -45,6 +49,7 @@ Tree-driven multi-level cascader; panel width comes from the scheme and can be o
 | `tree` | `CascaderNode[]` | Tree data driving the cascade |
 | `disabled` | `boolean` | Group-level disable: triggers natively disabled, root marked `aria-disabled`, panels cannot open, defaults to `false` |
 | `label` | `React.ReactNode` | Floating label at the field's left edge, the only copy when empty; floats into the notch as small type once open or selected |
+| `labelPlacement` | `'floating' \| 'top'` | Label placement: `floating` (default) floats inside the field's top edge; `top` renders above the field |
 | `description` | `React.ReactNode` | Helper text below the field, replaced by the error message when validation fails |
 | `error` | `React.ReactNode` | Error copy, injected by `FormField`'s `{ invalid, error }`; when set the control turns invalid and the row shows |
 | `fieldClassNames` | `FieldClassNames` | Classes for the field mechanism slots (label, description, validation message) |
@@ -65,6 +70,7 @@ Tree node shape for the cascader.
 | :--- | :--- | :--- |
 | `value` | `string` | Unique node value |
 | `label` | `string` | Display text |
+| `labelPlacement` | `'floating' \| 'top'` | Label placement: `floating` (default) floats inside the field's top edge; `top` renders above the field |
 | `children` | `CascaderNode[]` | Child nodes for the next level |
 
 ---

@@ -69,7 +69,7 @@ node <技能目录>/scripts/agent_stds.mjs rules     [--format text|json|markdow
 
 `new-skill <名字>` 在 `.agents/skills/<名字>/SKILL.md` 放骨架（跨 agent 共享约定位置，通用协议 agent 直接加载）。
 
-- 名字小写字母、数字、连字符，**动词开头**（`write-*` / `check-*` / `optimize-*`），说明「做什么」；名词名不合规，新增禁止，存量随下次修改迁移。
+- 名字小写字母、数字、连字符，**动词开头**（`write-*` / `check-*` / `optimize-*`），说明「做什么」；名词名不合规，新增禁止，存量随下次修改迁移。技能内的 `references/` 文件反过来用名词命名（如 `operable.md`、`demo-conventions.md`），技能名与参考名不混用。
 - `--description` 必给：做什么 + 用户提到什么时该用，只写核心目标，不堆关键词（技能目录里只有 name 与 description）。
 - 正文祈使句按步骤写，遵守 `references/writing-guide.md`「技能正文的七条规矩」：DO 与 DO NOT 分开、红线前置、有副作用操作先确认、技能链短、单链执行不做选择题；确定性重复工作进 `scripts/`，细节进 `references/` 并在正文写明何时用；脚本临时文件写 `temp/<技能名>/`。
 - 写完跑 `check --select SKILL`。

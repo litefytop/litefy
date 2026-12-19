@@ -25,16 +25,26 @@ export function Installation({ name }: InstallationProps) {
 
   const addCommand = `litefy@latest add ${name}`;
 
+  const stageClass = "flex aspect-[4/3] w-full flex-col overflow-hidden";
+
   const items: TabsOptionConfig[] = [
     {
       value: "cli",
       label: "CLI",
-      content: <PackageManagerTabs command={addCommand} />,
+      content: (
+        <div className={stageClass}>
+          <PackageManagerTabs command={addCommand} />
+        </div>
+      ),
     },
     {
       value: "preview",
       label: LABELS[zh ? "zh" : "en"].preview,
-      content: <Source name={name} className="min-h-0 flex-1 h-auto max-h-none" />,
+      content: (
+        <div className={stageClass}>
+          <Source name={name} className="min-h-0 flex-1 h-auto max-h-none" />
+        </div>
+      ),
     },
   ];
 
@@ -42,9 +52,9 @@ export function Installation({ name }: InstallationProps) {
     <Tabs
       {...labelsOf("tabsScroll", zh ? "zh" : "en")}
       options={items}
-      className="flex flex-col aspect-[4/3] overflow-hidden rounded-xl border"
-      panelClassName="flex min-h-0 flex-1 flex-col overflow-hidden"
-      classNames={{ scroller: "justify-center", content: "p-0 rounded-none" }}
+      className="flex w-full flex-col-reverse overflow-hidden rounded-xl border"
+      panelClassName="min-h-0 overflow-hidden"
+      classNames={{ scroller: "justify-center" }}
     />
   );
 }

@@ -4,12 +4,14 @@ import * as React from "react";
 export interface SegmentProps extends Omit<React.ComponentProps<"button">, "type" | "className"> {
     className?: string;
     checked?: boolean;
+    "data-pure-icon"?: true;
 }
 export function Segment({ className, checked, ...props }: SegmentProps) {
     return (<button {...props} type="button" role="radio" aria-checked={checked} className={className}/>);
 }
 export interface SegmentOptionConfig {
-    label: string;
+    label?: string;
+    icon?: React.ReactNode;
     value: string;
     disabled?: boolean;
     className?: string;
@@ -74,10 +76,13 @@ export function SegmentGroup({ options, value: controlledValue, defaultValue, on
     return (<div {...props} role="radiogroup" onKeyDown={handleGroupKeyDown} className={className}>
       {options.map((option, index) => (<Segment key={option.value} ref={(el) => {
                 itemRefs.current[index] = el;
-            }} {...option.attrs} value={option.value} disabled={disabled || option.disabled} checked={selectedValue === option.value} tabIndex={index === selectedEnabledIndex ||
+            }} {...option.attrs} data-pure-icon={option.label === undefined
+                ? true
+                : undefined} value={option.value} disabled={disabled || option.disabled} checked={selectedValue === option.value} tabIndex={index === selectedEnabledIndex ||
                 (selectedEnabledIndex === -1 && index === enabledIndexes[0])
                 ? 0
                 : -1} onClick={() => handleSelect(option.value)} className={option.className ?? itemClassName} style={option.style}>
+          {option.icon}
           {option.label}
         </Segment>))}
     </div>);

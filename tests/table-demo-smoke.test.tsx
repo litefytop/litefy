@@ -63,18 +63,19 @@ describe("table demos render", () => {
 
     it("self-assembled filter table narrows rows through the toolbar search", () => {
         const container = mount(<TableFilterDemo />);
-        expect(container.querySelectorAll("tbody tr")).toHaveLength(5);
+        expect(container.querySelectorAll("tbody tr")).toHaveLength(10);
+        expect(container.textContent).toContain("16 of 16 tests");
         expect(container.querySelector("[data-sortable]")).toBeNull();
         expect(container.querySelector("[data-filterable]")).toBeNull();
         const search = container.querySelector<HTMLInputElement>('input[type="search"]');
         expect(search).not.toBeNull();
         const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
         act(() => {
-            setter?.call(search, "zip");
+            setter?.call(search, "glu");
             search?.dispatchEvent(new Event("input", { bubbles: true }));
         });
         expect(container.querySelectorAll("tbody tr")).toHaveLength(1);
-        expect(container.textContent).toContain("7-Zip");
+        expect(container.textContent).toContain("Glucose");
     });
 
     it("data-table demos mount with their own entry points", () => {

@@ -34,10 +34,13 @@ export interface FieldClassNames {
   root?: string;
   control?: string;
   label?: string;
+  labelTop?: string;
   required?: string;
   description?: string;
   error?: string;
 }
+
+export type FieldLabelPlacement = "floating" | "top";
 
 export interface FieldStyles {
   label?: React.CSSProperties;
@@ -117,6 +120,7 @@ export interface FieldShellProps extends FieldProps {
   required?: boolean;
   description?: React.ReactNode;
   error?: React.ReactNode;
+  labelPlacement?: FieldLabelPlacement;
   labelId?: string;
   hintId?: string;
   alertId?: string;
@@ -129,12 +133,14 @@ export function FieldShell({
   required,
   description,
   error,
+  labelPlacement = "floating",
   labelId,
   hintId,
   alertId,
   htmlFor,
   label,
   invalid,
+  disabled,
   fieldClassNames,
   fieldStyles,
   classNames,
@@ -144,11 +150,12 @@ export function FieldShell({
   ...props
 }: FieldShellProps) {
   const [focused, setFocused] = React.useState(false);
+  const topLabel = labelPlacement === "top";
   const labelNode = hasNode(label) ? (
     <label
       id={labelId}
       htmlFor={htmlFor}
-      className={fieldClassNames?.label}
+      className={topLabel ? fieldClassNames?.labelTop : fieldClassNames?.label}
       style={fieldStyles?.label}
     >
       {label}
@@ -164,6 +171,8 @@ export function FieldShell({
   return (
     <div
       data-invalid={invalid || undefined}
+      data-disabled={disabled || undefined}
+      data-label-placement={topLabel ? "top" : undefined}
       className={fieldClassNames?.root}
       onFocusCapture={(event) => {
         setFocused(true);
@@ -174,12 +183,14 @@ export function FieldShell({
         onBlurCapture?.(event);
       }}
     >
+      {topLabel ? labelNode : null}
       <div data-field-control className={fieldClassNames?.control}>
         <Field
           {...props}
           invalid={invalid}
-          label={labelNode}
-          classNames={{ ...classNames, label: labelNode ? undefined : classNames?.label }}
+          disabled={disabled}
+          label={topLabel ? undefined : labelNode}
+          classNames={{ ...classNames, label: labelNode && !topLabel ? undefined : classNames?.label }}
         >
           {children}
           {error ? (

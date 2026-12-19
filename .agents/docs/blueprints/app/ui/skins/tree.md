@@ -22,7 +22,8 @@
    - 状态切换走 `rowClassesByState` 与 `SlotState`：禁用 / 常规渲染期二选一（`resolveSlotClassName(…, { disabled })`）；激活 / 悬停 / 展开留属性选择器。
 4. 分枝：承担展开过渡（`grid-template-rows` 过渡，`duration-md`）、折叠态（`[data-open=false]` 祖先转 `invisible`）与子树轨道：容器挂 `relative`，`before:absolute before:inset-y-0 before:w-px before:rounded-sm before:bg-track`，位置 `before:left-[calc(var(--spacing)*2*(2_+_var(--litefy-depth,0))_+_1px)]`；轨道读线状车道 `--track-line`（见 `schemes/elevation.md` 轨道车道第 2 条）；轨道只画在分枝容器上，折叠时随高度过渡收没。
 5. 分组标签：`text-xs` + `control-label` + `foreground`，同款 `indentClasses` + `depthEval`。
-6. 图标：`size-4` 槽，`data-[open=true]:rotate-90`；过渡三件常驻不带 `data-[open]:` 前缀。
-7. 无变体通道（无 `data-variant` / `variant` prop）。
-8. 专属令牌：无（轨道色读共享 `--track`）。
-9. 键盘提示车道：无（树列表在文档流中不设提示，见 `schemes/kbd.md` 第 4 条）。
+6. 图标：底座常量 `treeIconBaseClasses`（`size-4` 槽 + `[&_svg]:size-full`），Tree 在其上叠 `data-[open=true]:rotate-90` 与过渡三件常驻不带 `data-[open]:` 前缀；`tree-list` 皮肤只复用底座不带旋转。
+7. 可复用导出：`treeListBaseClasses`、`treeRowBoxClasses`、`treeItemRowClasses`、`treeDisabledRowClasses`、`treeRowClassesByState`、`treeLabelRowClasses`、`treeIconBaseClasses`、`treeLabelTextClasses` 由本皮肤导出供 `tree-list` 皮肤复用；行与分组槽的类串都从这些常量拼出。
+8. 无变体通道（无 `data-variant` / `variant` prop）。
+9. 专属令牌：无（轨道色读共享 `--track`）。
+10. 键盘提示车道：无（树列表在文档流中不设提示，见 `schemes/kbd.md` 第 4 条）。

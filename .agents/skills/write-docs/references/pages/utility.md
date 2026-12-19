@@ -12,7 +12,7 @@
 3. chip（标签）：`chip` 单类名——单行标签壳：`min-h-5`、`rounded-sm`、`border-control`、`px-2`、`text-xs` / `leading-4`、不换行；表后附七档配色配方表（surface / primary / outline / success / warning / destructive / info），配色由消费方类串组合，可点标签走「text 按钮套 chip」。消费方：chip-group 的 chip 槽、展示卡标签、外观面板预览、flat / neon 示例页、app-gallery 与 download-list 模板。
 4. kbd（键盘按键）：`kbd` 单类名——键帽形体：行内贴排、`--spacing` 定档、border-frame 描边、固定小圆角、mono 小字、subtle 投影。配色由消费方给——静置一档 `bg-muted text-muted-fg`，禁用态按 `disabled` / `disabled-fg` 配对；静态件禁 hover。提示性键帽：粗指针或窄于 40rem 不显形，显隐由消费方壳控或键帽双隐藏（`pointer-coarse:hidden max-sm:hidden`）。消费方：Command `shortcut` 与 footer 键帽、Dialog 关闭键、FilterCombobox / Password `hintKey`、DocsSearchTrigger 的 Ctrl K 角标；键名语义随原生 `kbd`。
 5. paper（纸张）：`paper-*` 纸型全集（CSS 规范命名纸型 + 方向后缀）+ `paper` 自定盒；档位即命名纸型，正文写换纸就换类与打印注意事项；打印按钮只在细指针设备显形（`pointer-coarse:hidden`，移动端 iframe 打印落父页面）。
-6. skeleton（骨架）：`skeleton` 单类名——`motion-safe` 门控的脉冲动画，`--animate-pulse` 动效档随方案重答（minimal 柔和两极、neo 硬切两档）；底色与形状由消费方组合（惯例 `bg-muted rounded-md`）。消费方：Avatar / Image 默认加载层、站点水合骨架（hydrate-fallback / templates / example-wall / component-preview）。
+6. skeleton（骨架）：`skeleton` 单类名——`motion-safe` 门控的脉冲动画，`--animate-pulse` 动效档随方案重答（minimal 柔和两极、neo 硬切两档）；底色与形状由消费方组合（惯例 `bg-skeleton rounded-md`，`bg-skeleton` 来自共享派生令牌 `--skeleton`）。消费方：Avatar / Image 默认加载层、站点水合骨架（hydrate-fallback / templates / example-wall / component-preview）。
 7. texture（纹理）：`texture-dots` 点阵 + `texture-grid` 方格网格两行——`::before` 覆盖层铺图案，`--texture-ink` / `--texture-pitch` / `--texture-dot` / `--texture-line` 定色与密度；纹理只管面里花纹，异形与裁切归几何，`bg-*` 卡面照常叠加并随圆角裁切；demo 两个（`basic` 点阵、`grid` 方格网格）。
 8. typography（排版）：`typography` 作用域容器 + `typo-*` 各文字件类名清单；结构以页面正本为准。
 

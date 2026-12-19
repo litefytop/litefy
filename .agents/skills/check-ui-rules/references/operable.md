@@ -7,10 +7,10 @@
 5. 焦点可见：只在 `focus-visible` 出环；方案不设全局兜底，每个可聚焦件由皮肤显式挂 `focus-visible:focus-ring`（destructive 件挂 `focus-ring-destructive`，外壳 `focus-within` 自答亦可）；禁裸 `outline: none`。
 6. 危险件换危险环：用 `data-destructive` 这类语义属性捕捉，不在皮肤写死红环色。
 7. 焦点不被遮挡：sticky 头部与工具条不盖住焦点件（`docs-shell.tsx` 的 sticky 头部即遮挡源）；可聚焦容器配 `scroll-mt`，滚动后实测焦点件完整可见。
-8. 命中区下限：独立可点目标 44×44（`var(--height-control)`，2.5.5 AAA）；硬底线 24×24（2.5.8 AA），五类豁免中本库只认行内与等价两条（第 23、10–11 条），其余不作缩水理由。取值属尺寸法（`schemes.md`「风格包形态」第 6 条与 `skins/button.md`）。
-9. 行控件整行 ≥ 44：`padding-block: calc((var(--height-control) - 行高) / 2)` 反解，不写死 `height`。
-10. 画到 44 会毁密度的件（拇指、图标、角标）用伪元素外扩：`content: ""; position: absolute; inset: calc(50% - var(--height-control) / 2)`；相邻目标净间距 < 12px 时外扩互压，退回真实尺寸。
-11. Checkbox / Radio / Switch 热区由 label 行盒承担，禁把隐藏 input 放大到 44。
+8. 命中区下限：独立可点目标读 `var(--height-control)` —— 桌面 36×36（2.25rem），`@media (pointer: coarse)` 升 44×44（2.75rem，2.5.5 AAA 在触控成立）；硬底线 24×24（2.5.8 AA）全端成立，五类豁免中本库只认行内与等价两条（第 23、10–11 条），其余不作缩水理由。紧凑档只走 `.density-compact` / `[data-density="compact"]` 作用域（`pointer: fine` 下压到 2rem，触控下自动失效仍 44px），挂在容器上；紧凑容器内标准块用 `.density-regular` / `[data-density="regular"]` 复位回 2.25rem；禁逐控件覆写高度或尺寸令牌。取值属尺寸法（`schemes.md`「风格包形态」第 6 条与 `skins/button.md`）。
+9. 行控件整行 ≥ 控件高（桌面 36 / 触控 44）：`padding-block: calc((var(--height-control) - 行高) / 2)` 反解，不写死 `height`。
+10. 画到控件高会毁密度的件（拇指、图标、角标）用伪元素外扩：`content: ""; position: absolute; inset: calc(50% - var(--height-control) / 2)`；相邻目标净间距 < 12px 时外扩互压，退回真实尺寸。
+11. Checkbox / Radio / Switch 热区由 label 行盒承担，禁把隐藏 input 放大到控件高。
 12. 按钮命中即盒子（`min-h-control min-w-control`），无外边距；控件内图标随文字 `size-[1em]`，不撑大盒子。
 13. 指针手势要有单点替代：双指缩放、长按、描摹轨迹都要给键盘或按钮等价物；`use-drag` 拖拽必配方向键移动或上 / 下移按钮。
 14. 按下不触发：动作在 `pointerup` 完成；`onPointerDown` 只用于开始拖拽、滑块跟手这类连续件（`slider.tsx`、`drawer.tsx`）。

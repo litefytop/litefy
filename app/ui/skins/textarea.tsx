@@ -38,7 +38,7 @@ export function Textarea({ className, disabled, label, fieldClassNames, ...props
         {
           ...fieldChromeClasses,
           root: /* @__PURE__ */ cn(fieldChromeClasses.root, "max-w-none"),
-          label: fieldLabelClasses(disabled),
+          label: fieldLabelClasses(disabled, true),
         },
         fieldClassNames,
       )}

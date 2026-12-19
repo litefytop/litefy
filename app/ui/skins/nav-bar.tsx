@@ -6,12 +6,12 @@ import { buttonVariants } from "./button";
 
 
 const itemClasses =
-  "flex h-11 min-w-0 items-center whitespace-nowrap " +
+  "flex h-control min-w-0 items-center whitespace-nowrap " +
   "[&>*]:flex [&>*]:h-full [&>*]:min-w-0 [&>*]:items-center [&>*]:whitespace-nowrap";
 
 const moreClasses = /* @__PURE__ */ cn(
   buttonVariants.text,
-  "flex h-11 min-w-0 items-center px-3 text-inherit",
+  "flex h-control min-w-0 items-center px-3 text-inherit",
   "group/more",
 );
 const chevronClasses =

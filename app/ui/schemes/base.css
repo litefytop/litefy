@@ -24,6 +24,7 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-muted-fg: var(--muted-fg);
+  --color-skeleton: var(--skeleton);
   --color-disabled: var(--disabled);
   --color-disabled-fg: var(--disabled-fg);
   --color-accent: var(--accent);
@@ -42,15 +43,23 @@
   --color-destructive: var(--destructive);
   --color-destructive-fg: var(--destructive-fg);
   --color-destructive-hover: var(--destructive-hover);
+  --color-destructive-border: var(--destructive-border);
+  --color-destructive-fill: var(--destructive-fill);
   --color-info: var(--info);
   --color-info-fg: var(--info-fg);
   --color-info-hover: var(--info-hover);
+  --color-info-border: var(--info-border);
+  --color-info-fill: var(--info-fill);
   --color-success: var(--success);
   --color-success-fg: var(--success-fg);
   --color-success-hover: var(--success-hover);
+  --color-success-border: var(--success-border);
+  --color-success-fill: var(--success-fill);
   --color-warning: var(--warning);
   --color-warning-fg: var(--warning-fg);
   --color-warning-hover: var(--warning-hover);
+  --color-warning-border: var(--warning-border);
+  --color-warning-fill: var(--warning-fill);
   --color-primary-independent: var(--text-primary-independent);
   --color-destructive-independent: var(--text-destructive-independent);
   --color-info-independent: var(--text-info-independent);
@@ -735,6 +744,7 @@
 @layer base {
   :root {
     --track: color-mix(in oklab, var(--background) 88%, oklch(14.5% 0 none));
+    --skeleton: color-mix(in oklab, var(--muted-fg) 10%, var(--muted));
     --track-line: color-mix(in oklab, var(--background) 80%, oklch(14.5% 0 none));
     --track-inset: inset 0 1px 2px 0 color-mix(in oklab, var(--shadow-ink, oklch(14.5% 0 none)) 30%, transparent);
     --texture-ink: color-mix(in oklab, var(--foreground) 8%, transparent);

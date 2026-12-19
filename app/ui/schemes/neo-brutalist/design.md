@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Litefy UI — Neo-Brutalist
-description: Design language of the Litefy UI neo-brutalist style template — black and white carry the day structure; at night the canvas and ink reverse to a warm near-black stone-900 on white-outlined blocks and large surfaces stay dark (stone-800 muted with paper-white text, per the neobrutalism.com dark reference), while bright colour rides only the brand block (red-500 inked in black) and the hover lane (acid lime-400); by day the identity is lime-300 muted, rose-500 primary and bright-yellow hover, every strong block inked in black; every corner is square, and every shadow is a solid, unblurred offset; every palette token answers a literal colour and every background ships a paired foreground that clears WCAG AA on both the resting and the hover tier. The YAML block is the sole numeric authority for tokens; the prose states rules and destinations.
+description: Design language of the Litefy UI neo-brutalist style template — black and white carry the day structure; at night the canvas and ink reverse to a warm near-black stone-900 on white-outlined blocks and large surfaces stay dark (stone-800 muted with paper-white text, per the neobrutalism.com dark reference), while bright colour rides only the brand block (red-500 inked in black) and the hover lane (acid lime-400); by day the identity is lime-300 muted, rose-500 primary and bright-yellow hover, brand strong blocks inked in black; the semantic four sit apart as one shared soft set (day 50 / 800 / 200 with `-fill` 400, night 600/20 · 300 · 900 with `-fill` 500, identical in every scheme); every corner is square, and every shadow is a solid, unblurred offset; every palette token answers a literal colour and every background ships a paired foreground that clears WCAG AA on both the resting and the hover tier. The YAML block is the sole numeric authority for tokens; the prose states rules and destinations.
 colors:
   background: 'oklch(98.5% 0 none)'
   foreground: '#0a0a0a'
@@ -15,18 +15,30 @@ colors:
   primary: 'oklch(64.5% 0.246 16.439)'
   primary-fg: '#0a0a0a'
   primary-hover: 'oklch(71.2% 0.194 13.428)'
-  destructive-fg: 'oklch(39.6% 0.141 25.723)'
-  destructive: 'oklch(80.8% 0.114 19.571)'
-  destructive-hover: 'oklch(88.5% 0.062 18.334)'
-  info-fg: 'oklch(37.9% 0.146 265.522)'
-  info: 'oklch(80.9% 0.105 251.813)'
-  info-hover: 'oklch(88.2% 0.059 254.128)'
-  success-fg: 'oklch(39.3% 0.095 152.535)'
-  success: 'oklch(87.1% 0.15 154.449)'
-  success-hover: 'oklch(92.5% 0.084 155.995)'
-  warning-fg: 'oklch(42.1% 0.095 57.708)'
-  warning: 'oklch(90.5% 0.182 98.111)'
-  warning-hover: 'oklch(94.5% 0.129 101.54)'
+  destructive-fg: 'oklch(44.4% 0.177 26.899)'
+  destructive: 'oklch(97.1% 0.013 17.38)'
+  destructive-hover: 'oklch(93.6% 0.032 17.717)'
+  destructive-border: 'oklch(88.5% 0.062 18.334)'
+  destructive-fill: 'oklch(70.4% 0.191 22.216)'
+  info-fg: 'oklch(42.4% 0.199 265.638)'
+  info: 'oklch(97% 0.014 254.604)'
+  info-hover: 'oklch(93.2% 0.032 255.585)'
+  info-border: 'oklch(88.2% 0.059 254.128)'
+  info-fill: 'oklch(70.7% 0.165 254.624)'
+  success-fg: 'oklch(44.8% 0.119 151.328)'
+  success: 'oklch(98.2% 0.018 155.826)'
+  success-hover: 'oklch(96.2% 0.044 156.743)'
+  success-border: 'oklch(92.5% 0.084 155.995)'
+  success-fill: 'oklch(79.2% 0.209 151.711)'
+  warning-fg: 'oklch(47.3% 0.137 46.201)'
+  warning: 'oklch(98.7% 0.022 95.277)'
+  warning-hover: 'oklch(96.2% 0.059 95.617)'
+  warning-border: 'oklch(92.4% 0.12 95.746)'
+  warning-fill: 'oklch(82.8% 0.189 84.429)'
+  destructive-independent: 'oklch(44.4% 0.177 26.899)'
+  info-independent: 'oklch(42.4% 0.199 265.638)'
+  success-independent: 'oklch(44.8% 0.119 151.328)'
+  warning-independent: 'oklch(47.3% 0.137 46.201)'
   dark-background: 'oklch(28% 0.006 56.043)'
   dark-foreground: '#fafafa'
   dark-muted: 'oklch(26.8% 0.007 34.298)'
@@ -39,6 +51,30 @@ colors:
   dark-primary: 'oklch(63.7% 0.237 25.331)'
   dark-primary-fg: '#0a0a0a'
   dark-primary-hover: 'oklch(70.4% 0.191 22.216)'
+  dark-destructive: 'oklch(57.7% 0.245 27.325 / 20%)'
+  dark-destructive-fg: 'oklch(80.8% 0.114 19.571)'
+  dark-destructive-hover: 'oklch(57.7% 0.245 27.325 / 30%)'
+  dark-destructive-border: 'oklch(39.6% 0.141 25.723)'
+  dark-destructive-fill: 'oklch(63.7% 0.237 25.331)'
+  dark-info: 'oklch(54.6% 0.245 262.881 / 20%)'
+  dark-info-fg: 'oklch(80.9% 0.105 251.813)'
+  dark-info-hover: 'oklch(54.6% 0.245 262.881 / 30%)'
+  dark-info-border: 'oklch(37.9% 0.146 265.522)'
+  dark-info-fill: 'oklch(62.3% 0.214 259.815)'
+  dark-success: 'oklch(62.7% 0.194 149.214 / 20%)'
+  dark-success-fg: 'oklch(87.1% 0.15 154.449)'
+  dark-success-hover: 'oklch(62.7% 0.194 149.214 / 30%)'
+  dark-success-border: 'oklch(39.3% 0.095 152.535)'
+  dark-success-fill: 'oklch(72.3% 0.219 149.579)'
+  dark-warning: 'oklch(66.6% 0.179 58.318 / 20%)'
+  dark-warning-fg: 'oklch(87.9% 0.169 91.605)'
+  dark-warning-hover: 'oklch(66.6% 0.179 58.318 / 30%)'
+  dark-warning-border: 'oklch(41.4% 0.112 45.904)'
+  dark-warning-fill: 'oklch(76.9% 0.188 70.08)'
+  dark-destructive-independent: 'oklch(80.8% 0.114 19.571)'
+  dark-info-independent: 'oklch(80.9% 0.105 251.813)'
+  dark-success-independent: 'oklch(87.1% 0.15 154.449)'
+  dark-warning-independent: 'oklch(87.9% 0.169 91.605)'
 typography:
   sans:
     fontFamily: 'Inter, system-ui, sans-serif'
@@ -187,10 +223,10 @@ spacing:
 ## Colors
 
 1. Two resting surfaces: `muted` is the base and local container, `background` is the reading canvas. The page root is always `muted`; topbar / sidebar / footer declare no background and inherit the root; `main` / hero declare `background`. Dialog and popover panels use `background` (alias `popover`, same value here) and separate by border and shadow.
-2. `accent` / `accent-fg` are hover-only interaction colours (the scheme's hover lane: bright yellow `yellow-300` by day, acid lime `lime-400` by night), never a static block background; skeletons, chat bubbles and code chips read `muted`. `primary` / `primary-fg` / `primary-hover`: day `primary` is rose-500 ≈ `#ff006e`, night `primary` is red-500 ≈ `#ff4c34`; `primary-fg` is ink `#0a0a0a` on both tiers — the only ink that clears 4.5:1 on both the resting and the hover tier (day 5.39 / 7.36, night 5.26 / 7.16). `primary` is the strong solid (active surface `bg-primary` + `text-primary-fg` on primary buttons, Segment, Toggle, Tabs primary, checked states, selected calendar day), the brand text colour (toc / tree / listbox active rows, tabs line variant, current page, in-body links, check marks) and icon-grade indicators (row-leading markers, slider and switch fills, timeline dots). Reading-surface activation (toc / tree / listbox) is a marker plus `text-primary-independent`, never a full wrap background. `primary-hover` is the same family one step brighter. Focus outlines, rings and `shadow-checked` read `primary`. `primary` is scarce: never a large resting area.
-3. Day surfaces: `muted` is lime-300 ≈ `#ccff00`, `background` / `popover` neutral white; night surfaces: `muted` is stone-800 deep warm `oklch(26.8% 0.007 34.298)` with paper-white `muted-fg`, `background` warm near-black; identity colours stay literal per tier and are never swapped or pastel-shifted at night — large surfaces stay dark, bright colour rides only the brand block and the hover lane. Strong colour blocks always carry ink `#0a0a0a`.
+2. `accent` / `accent-fg` are hover-only interaction colours (the scheme's hover lane: bright yellow `yellow-300` by day, acid lime `lime-400` by night), never a static block background; chat bubbles and code chips read `muted`; skeleton blocks read the shared derived `skeleton` token (`bg-skeleton`). `primary` / `primary-fg` / `primary-hover`: day `primary` is rose-500 ≈ `#ff006e`, night `primary` is red-500 ≈ `#ff4c34`; `primary-fg` is ink `#0a0a0a` on both tiers — the only ink that clears 4.5:1 on both the resting and the hover tier (day 5.39 / 7.36, night 5.26 / 7.16). `primary` is the strong solid (active surface `bg-primary` + `text-primary-fg` on primary buttons, Segment, Toggle, Tabs primary, checked states, selected calendar day), the brand text colour (toc / tree / listbox active rows, tabs line variant, current page, in-body links, check marks) and icon-grade indicators (row-leading markers, slider and switch fills, timeline dots). Reading-surface activation (toc / tree / listbox) is a marker plus `text-primary-independent`, never a full wrap background. `primary-hover` is the same family one step brighter. Focus outlines, rings and `shadow-checked` read `primary`. `primary` is scarce: never a large resting area.
+3. Day surfaces: `muted` is lime-300 ≈ `#ccff00`, `background` / `popover` neutral white; night surfaces: `muted` is stone-800 deep warm `oklch(26.8% 0.007 34.298)` with paper-white `muted-fg`, `background` warm near-black; identity colours stay literal per tier and are never swapped or pastel-shifted at night — large surfaces stay dark, bright colour rides only the brand block and the hover lane. Strong colour blocks always carry ink `#0a0a0a` on the brand block; semantic blocks carry the shared soft pair (day 50 fill with 800 `-fg` and 200 `-border`, night 600 tint at 20% with 300 `-fg` and 900 `-border`); graphic fills — meter / progress fills, trend area / bars and status dots — read `<status>-fill` (400 day / 500 night).
 4. Tracks and progress grooves are cut-outs that reveal the `muted` beneath and are read by the `border` contrast line; `background` and `muted` need not reach 3:1. A control at rest shares the canvas colour and separates through `border` and the focus ring.
-5. No runtime colour ladder: `muted` / `background` / `primary` are answered only by `:root` / `.dark` base blocks, and the accent interaction lane is the identity's two-tier answer. `disabled` stays fixed neutral grey and never follows the brand hue; the semantic four keep their `-fg` pairs. `destructive` exists; `card` / `popover` are alias slots that follow `background`; `secondary` does not exist — non-primary buttons use the `outline` variant.
+5. No runtime colour ladder: `muted` / `background` / `primary` are answered only by `:root` / `.dark` base blocks, and the accent interaction lane is the identity's two-tier answer. `disabled` stays fixed neutral grey and never follows the brand hue; the semantic four answer one shared soft set (red / blue / green / amber, identical in every scheme): day background 50, `-fg` 800, `-border` 200 and `-fill` 400, night a 600 tint at 20% with `-fg` 300, `-border` 900 and `-fill` 500; `-hover` steps one shade deeper (100 day / 600 tint at 30% night), and `-independent` matches the tier `-fg` (800 day / 300 night) as literal AA text on the canvas; `-fill` is the opaque graphic-fill tier — meter / progress / trend fills and status dots read `bg-<status>-fill` / `fill-<status>-fill`. `destructive` exists; `card` / `popover` are alias slots that follow `background`; `secondary` does not exist — non-primary buttons use the `outline` variant.
 6. No background texture. Numeric values live only in the YAML above (and mechanism values in `index.css`). Large-area impact comes from colour blocks and hard shadows, not from patterns.
 
 ## Typography
@@ -218,7 +254,7 @@ spacing:
 
 ## Layout
 
-1. **One tier for dimensional tokens**: `--stroke` is constantly 2px, `--shadow-brutal-*` is constant (rest 4px / hover 6px), `--padding-control-x` 1.5rem constant, `--translate-crush` 0.25rem constant — no breakpoint doubling. Type sizes are px-locked and control height is a 2.75rem constant. Page whitespace (section rhythm, container gutters) may still use `md:` / `lg:` tiers — that is a layout choice, not a scheme mandate:
+1. **One tier for dimensional tokens**: `--stroke` is constantly 2px, `--shadow-brutal-*` is constant (rest 4px / hover 6px), `--padding-control-x` 1.5rem constant, `--translate-crush` 0.25rem constant — no breakpoint doubling. Type sizes are px-locked and control height is 2.25rem on desktop and steps to 2.75rem under `@media (pointer: coarse)`. Page whitespace (section rhythm, container gutters) may still use `md:` / `lg:` tiers — that is a layout choice, not a scheme mandate:
 
    | Role            | Base     | Desktop tier       |
    | --------------- | -------- | ------------------ |
@@ -230,7 +266,7 @@ spacing:
 
 2. Spacing has no named tiers standing in for numbers — write the numeric scale directly on one base value `--spacing` 0.25rem (4px grid); semantic names are documentation only (`xs`=1, `sm`=2, `md`=3, `lg`=4, `xl`=6, `2xl`=8); invented tiers and hand-written px are banned. Brutal mass is carried only by signature role tokens (`--stroke` 2px, `--shadow-brutal-*`, `--pad-block` 3 / 4 / 5rem), not by the base value. Inline styles reading `--pad-block` (3rem / 4rem / 5rem) must match the three section tiers. Nesting rule: inner gaps are smaller than outer gaps by at least one step (4 units).
 3. Breakpoints: two tiers — 48rem / 64rem (Tailwind `md:` / `lg:` written on utility strings, not tokens); the long-form column's own 80rem split does not consume these two.
-4. Hit areas: `--height-control` is 2.75rem constant on every viewport; there is no compact tier — panel components keep their own 44px standard. Three lanes: whole box `min-height` to 44px; pseudo-element extension for elements that would break density (slider thumbs, icon buttons, corner badges) with `content: ""; position: absolute; inset: calc(50% - var(--height-control) / 2)`; inline text exemption (prose links, tooltip trigger words, toc / breadcrumb links). Hard floor is 24×24 (only the inline and equivalent exemptions apply). When extended targets sit closer than 12px, fall back to the real size. Checkbox / Radio / Switch hit area is the label line box, never an enlarged hidden input. Buttons are hit-area-as-box (`min-h-control min-w-control`) with no outer margin. Inside a connected group or shell, inner parts yield (`min-height: 0` + `align-self: stretch`). Input hit area is the shell itself (`min-height: var(--height-field)`). Clickable rows keep block layout using the `py-tight|snug|loose` inverse solves (line box 1.2 / 1.25 / 1.625rem). No `data-size` ladder and no invented token namespace per component.
+4. Hit areas: `--height-control` is 2.25rem (36px) on fine pointers and 2.75rem (44px) under `@media (pointer: coarse)`; there is no per-component compact tier — panel components read the same token. Three lanes: whole box `min-height` to the control height (36px desktop / 44px coarse); pseudo-element extension for elements that would break density (slider thumbs, icon buttons, corner badges) with `content: ""; position: absolute; inset: calc(50% - var(--height-control) / 2)`; inline text exemption (prose links, tooltip trigger words, toc / breadcrumb links). Hard floor is 24×24 (only the inline and equivalent exemptions apply). When extended targets sit closer than 12px, fall back to the real size. Checkbox / Radio / Switch hit area is the label line box, never an enlarged hidden input. Buttons are hit-area-as-box (`min-h-control min-w-control`) with no outer margin. Inside a connected group or shell, inner parts yield (`min-height: 0` + `align-self: stretch`). Input hit area is the shell itself (`min-height: var(--height-field)`). Clickable rows keep block layout using the `py-tight|snug|loose` inverse solves (line box 1.2 / 1.25 / 1.625rem). No `data-size` ladder and no invented token namespace per component.
 5. Width lanes — pick the lane first, then the value; one lane and one `max-w-*` per element; multiple caps compose with `min()`; spaces inside arbitrary values are written `_`:
    - **Reading lane** — continuous prose: `max-w-[40em]`, scales with font size, not with the spacing grid.
    - **Field lane** — Input / Password / NumberField / Select / MultiSelect / Combobox / Cascader / ComboboxField / DatePicker / DateRangePicker / FilterCombobox / Upload: `w-full min-w-0 max-w-[20rem]` (fixed 320px, does not scale with `--spacing`, no fixed min-width). Field row chrome shares the cap so row, control and button align. Textarea is a block-level control outside this lane: `w-full min-w-0`, full container width with no cap (narrow it through `className` when needed).
@@ -257,7 +293,7 @@ spacing:
 3. **Border and shadow come as a set** (the opposite of minimal's exclusivity): every load-bearing surface wears `border-2 border-border` plus one hard shadow tier; half-tier surfaces (inline status tags) are stroke-only and carry no shadow. Containers own their boundary and hosts reset it; the business-side switch is `data-border="none | solid"`. Exemption: light hints (Tooltip / Toast) are non-load-bearing overlays — stroke only, no shadow (`shadow-hint` answers `none`). `shadow-checked` / `shadow-unchecked` are blur-0 double rings, not shadows; `--shadow-unchecked` references `var(--shadow-frame)` so the unchecked radio ring joins the load-bearing hard shadow.
 4. Focus: 2px hard outline (`--focus-outline: 2px solid var(--foreground)`, offset 2px) plus one raised shadow tier — **no glow, no soft shadow** (`--focus-glow: none`). There is no global `:focus-visible` fallback — every focusable element wears `focus-visible:focus-ring` explicitly or is answered by a shell sweep; an inner element without it has no ring. The ring may change form (background flood) but never disappear. Controls already wearing the double ring (Checkbox / Radio / ColorSwatch / CardSelect) take `focus-ring-halo`: 2px solid outline, offset `--focus-offset` + 4px, leaving the state ring intact with a 2px gap — these do not raise the hard shadow on focus; the outer ring plus the focus stroke is the evidence.
 5. Scrollbars: hard-edged squares — 12px wide, `foreground` thumb, 2px background-coloured stroke, no radius (`-webkit-` properties only: standard thin scrollbars render as rounded capsules); arrow buttons hidden, corner transparent; the Firefox lane (`@-moz-document`) answers `thin` + `var(--foreground)`. Standard properties must not appear in Chromium. Components never set scrollbar styles.
-6. Tracks: the track family reads shared derived tokens, not `muted`, in two forms — **surface tracks** are grooves (`--track`, derived `oklch(from var(--background) calc(l - 0.09) c h)`): Slider fine and thick cell tracks, Progress / Meter / MeterGroup unfilled bed, Switch track use `bg-track`, and area tracks stack `shadow-track` (`--track-inset`). **Line tracks** are step lines (`--track-line`, day `l - 0.16`, night `l + 0.18`): Toc rail edge, Toc progress ring, FloatingToc bar, Steps unfinished connector, Tree branch read `--track-line`. Filled parts, thumbs and markers answer `primary`; disabled tracks switch to `bg-disabled` + `text-disabled-fg`; LineChart track lines read the `border` wire; labels beside tracks read `typo-secondary`.
+6. Tracks: the track family reads shared derived tokens, not `muted`, in two forms — **surface tracks** are grooves (`--track`, derived `oklch(from var(--background) calc(l - 0.09) c h)`): Slider fine and thick cell tracks, Progress / Meter / MeterGroup unfilled bed, Switch track use `bg-track`, and area tracks stack `shadow-track` (`--track-inset`). **Line tracks** are step lines (`--track-line`, day `l - 0.16`, night `l + 0.18`): Toc rail edge, Toc progress ring, FloatingToc bar, Steps unfinished connector, Tree branch read `--track-line`. Filled parts, thumbs and markers answer `primary`; disabled tracks switch to `bg-disabled` + `text-disabled-fg`; LineChart track lines read the `border` wire; labels beside tracks read `typo-secondary`. Skeleton blocks read the shared derived `--skeleton` token (`bg-skeleton`, a fixed 10% mix from `muted` toward `muted-fg`), not `muted`.
 7. Surface and ink pairings: every background pairs with its own foreground — `background→foreground`, `card→card-fg`, `popover→popover-fg`, `muted→muted-fg`, `accent→accent-fg`, `primary→primary-fg`, `disabled→disabled-fg`, the semantic four → their `-fg`; `-hover` backgrounds reuse their family's `-fg`. Never use the same role for both — `bg-primary` never pairs with `text-primary-independent`; `bg-accent` on hover always carries `text-accent-fg` in the same string. Role tokens come in three layers: `<role>` background, `<role>-fg` ink only on that role's surface, `<role>-independent` text-only colour (re-picked by day / night, AA on the canvas). Never write bare `text-<role>` without `-fg` or `-independent`. On the canvas: body text `foreground`, secondary text `typo-secondary`, disabled ink `disabled-fg`; `muted-fg` is never a generic grey text colour; bare input placeholders read `placeholder:text-inherit`.
 8. Layering: two resting surfaces — `muted` (base and local containers) and `background` (reading canvas, aliased by `card` / `popover`); static blocks never take `accent`; tracks read `border` (day ink / night white) as their contrast line. Ownership: page-level bars and repeated row slots belong to the base `muted`; main content and clickable control containers belong to `background`; overlays and cards read `popover` / `card`. Text-type controls paint no surface of their own and follow the host.
 
@@ -284,7 +320,7 @@ spacing:
 
 ## Components
 
-1. Components own no colours and no sizes — they pick tiers: colours from the `colors` semantic names, spacing from the numeric scale, hit areas at 44px. Per-component props and variants are documented by the component docs and the installed skin source. The exact class string a component wears lives in the installed skin file — default `src/ui/litefy/skins/<name>.tsx`, path from `litefy.json` `skins.path`; read that file when you need the concrete classes; this section states the rules every component follows.
+1. Components own no colours and no sizes — they pick tiers: colours from the `colors` semantic names, spacing from the numeric scale, hit areas at the control tier (36px desktop, 44px coarse). Per-component props and variants are documented by the component docs and the installed skin source. The exact class string a component wears lives in the installed skin file — default `src/ui/litefy/skins/<name>.tsx`, path from `litefy.json` `skins.path`; read that file when you need the concrete classes; this section states the rules every component follows.
 2. All interactive components share five states, each answered by this scheme so the skin string stays unchanged across schemes:
 
    | State    | Role the skin writes                                                              | This scheme's answer                                   |
@@ -313,8 +349,8 @@ spacing:
    - Connected stacks do not each carry a shadow: one projection belongs to the group root and dividers separate items.
 7. Component short bars for this scheme:
    - **Card**: `rounded-lg` (0px here) + `border-frame` + `p-panel` + `background` / `foreground` + `shadow-block`; clickable cards add `hover:lift` / `active:crush` / `hover:shadow-block-hover`; static cards get no hover motion.
-   - **Input family**: the shell is load-bearing (border + hard shadow + `min-h-control`) and carries the whole face on `bg-background` with `text-foreground`; inner inputs are transparent inside it (`border-0 outline-none`), text and placeholder inherit the shell tier. Focus floods the shell background with `accent` + `accent-fg`; `invalid` switches to `destructive-fg` by day and `destructive` by night, never reusing the default focus.
-   - **Inline status tags**: half-tier fill, not load-bearing, no shadow; base fill `muted` with `muted-fg`, primary tier fill `--primary`, status variants fill the semantic background tier with ink `<status>-fg`; standalone status text, icons and borders read `text-<status>-independent` / `border-<status>-independent` (day `<status>-fg`, night `<status>-hover`).
+   - **Input family**: the shell is load-bearing (border + hard shadow + `min-h-control`) and carries the whole face on `bg-background` with `text-foreground`; inner inputs are transparent inside it (`border-0 outline-none`), text and placeholder inherit the shell tier. Focus floods the shell background with `accent` + `accent-fg`; `invalid` switches to `--focus-outline-destructive` (this scheme's ink stroke), never reusing the default focus.
+   - **Inline status tags**: half-tier fill, not load-bearing, no shadow; base fill `muted` with `muted-fg`, primary tier fill `--primary`, status variants fill the semantic background tier `<status>` with ink `<status>-fg` and stroke `<status>-border`; standalone status text, icons and borders on the canvas read `text-<status>-independent` / `border-<status>-independent`.
    - **Overlays** (popover / dialog / drawer / menu / select panel) read `shadow-elevated`; light hints read `shadow-hint` (`none`); overlays always wear the 2px stroke.
    - **Avatar**: radius follows the scheme ladder (`rounded-md`, 0px here). **SwipeActions**: row body is a square track surface (same as Banner), no radius.
    - **Segmented / Toggle / primary tabs**: active item `bg-primary text-primary-fg`; hover rows `hover:bg-accent hover:text-accent-fg`; reading-surface activation (toc / tree / listbox) uses the marker + `text-primary-independent` treatment.
@@ -334,5 +370,5 @@ spacing:
 9. **No `md:text-*` / `lg:text-*` in component strings**: type sizes are px-locked.
 10. **No one-sided heavy border decoration** (`border-l-*` / `border-r-*` accent bars), no card inside card, no grey text on coloured background; no tiny uppercase eyebrow above every section heading; Inter / Roboto / Geist are not body fonts here.
 11. **No literal colours, arbitrary shadows, invented tiers, emoji icons, gradient text or decorative colour blocks; no descendant sizing of consumer icons; no nested misuse of finished components** (Tabs in Tabs, Drawer / Popover as a sidebar).
-12. **Hit areas and keyboard**: never shrink below the 44px lane (24×24 hard floor); hover is never the only entry to an action; every focusable element keeps its focus ring; every text input is ≥ 16px on small screens.
+12. **Hit areas and keyboard**: never shrink below the control tier (36px desktop, 44px touch; 24×24 hard floor); hover is never the only entry to an action; every focusable element keeps its focus ring; every text input is ≥ 16px on small screens.
 13. Delivery self-check: no leftover non-zero corner (decorative circles aside); every shadow from the named ladder with blur 0; borders `border-2`; displacement and shadow run `duration-150 ease-out` with background colour outside the list; hover grows the shadow by one tier and only active clears it; active displacement equals the resting shadow offset; focus is a 2px hard outline plus one shadow tier; ink on fills reads the matching `-fg`; control height never doubles; day and night are distinguishable at a glance; swapping in example content still reads as neo-brutalist at a glance.

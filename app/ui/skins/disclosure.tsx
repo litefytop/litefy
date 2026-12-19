@@ -44,7 +44,7 @@ const bodyClasses = (direction: CollapseDirection, borderless: boolean) => {
 
 function disclosurePartClasses(direction: CollapseDirection, borderless: boolean, disabled?: boolean) {
   const borderlessLayout =
-    "flex min-h-control w-full list-none items-center justify-between gap-x-2 rounded-sm " +
+    "flex min-h-control w-full list-none items-center justify-start gap-x-2 rounded-sm " +
     "text-left text-sm [&::-webkit-details-marker]:hidden";
   const trigger = borderless
     ? /* @__PURE__ */ cn(disabled ? buttonDisabledTextFaceClasses : buttonTextFaceClasses, borderlessLayout)

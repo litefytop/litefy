@@ -13,6 +13,10 @@ description: 由树形数据驱动的多级级联选择器，由面包屑样式�
   name="cascader-basic"
 />
 
+### 顶部标签
+
+<ComponentPreview name="cascader-label-top" />
+
 ### 校验
 
 <ComponentPreview name="cascader-error" />
@@ -51,6 +55,7 @@ description: 由树形数据驱动的多级级联选择器，由面包屑样式�
 | `tree`        | `CascaderNode[]`                                                                            | 驱动级联选择的树形数据                                                                                    |
 | `disabled`    | `boolean`                                                                                   | 组级禁用：所有触发器原生禁用、根容器标记 `aria-disabled`，面板不可展开，默认 `false`                                        |
 | `label`       | `React.ReactNode`                                                                           | 浮动标签，渲染在字段框左端，空值时就是唯一文案；面板开合或已有选择时浮进上边线豁口为小字                                                              |
+| `labelPlacement` | `'floating' \| 'top'` | 标签位置：默认 `floating` 浮进框内上边线；`top` 渲染在字段框上方 |
 | `description` | `React.ReactNode`                                                                           | 渲染于字段框下方的辅助文字，校验失败时被错误信息替代                                                                  |
 | `error` | `React.ReactNode` | 错误行文案；由 `FormField` 的 `{ invalid, error }` 注入，有值即显示错误行并把控件标红 |
 | `fieldClassNames` | `FieldClassNames`                                                                       | 字段机制各槽位（标签、描述、校验提示）的类名                                                                        |
@@ -71,6 +76,7 @@ description: 由树形数据驱动的多级级联选择器，由面包屑样式�
 | :--------- | :---------------- | :----------------------- |
 | `value`    | `string`          | 节点的唯一值                   |
 | `label`    | `string`          | 节点的显示文本                  |
+| `labelPlacement` | `'floating' \| 'top'` | 标签位置：默认 `floating` 浮进框内上边线；`top` 渲染在字段框上方 |
 | `children` | `CascaderNode[]`  | 下一级的子节点数组                |
 
 ---

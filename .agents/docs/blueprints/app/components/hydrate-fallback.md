@@ -1,6 +1,6 @@
 # 水合占位屏（app/components/hydrate-fallback.tsx）
 
-做什么：SSR 水合前的文档页骨架屏——header、侧栏树、正文与卡片的纯静态占位（muted 圆角条块 + 共享 `skeleton` utility 脉冲），零状态零依赖的叶子件。
+做什么：SSR 水合前的文档页骨架屏——header、侧栏树、正文与卡片的纯静态占位（`bg-skeleton` 圆角条块 + 共享 `skeleton` utility 脉冲），零状态零依赖的叶子件。
 
 ## 步骤
 

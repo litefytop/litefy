@@ -11,6 +11,10 @@ description: 数值输入框——原生 `type=number`（触发器、滚轮与�
 
 <ComponentPreview name="number-field-basic" />
 
+### 顶部标签
+
+<ComponentPreview name="number-field-label-top" />
+
 ### 校验
 
 <ComponentPreview name="number-field-field" />
@@ -51,6 +55,7 @@ description: 数值输入框——原生 `type=number`（触发器、滚轮与�
 | `prefix`          | `React.ReactNode`                                      | 左侧插件槽内容（如货币符号）——传内容渲染插件槽，传 `null` / 空串该侧不渲染 |
 | `suffix`          | `React.ReactNode`                                      | 右侧插件槽内容——传内容渲染插件槽，传 `null` / 空串该侧不渲染 |
 | `label`           | `React.ReactNode`                                      | 浮动标签，浮起时嵌进上边线豁口；带 `prefix` 时恒浮不沉（前缀即激活态），聚焦或已有内容时浮起 |
+| `labelPlacement` | `'floating' \| 'top'` | 标签位置：默认 `floating` 浮进框内上边线；`top` 渲染在字段框上方 |
 | `fieldClassNames` | `FieldClassNames`                                      | 字段机制各槽位（标签、描述、校验提示）的类名 |
 | `description`     | `React.ReactNode`                                      | 字段描述文案，经 `aria-describedby` 挂到输入框                          |
 | `error` | `React.ReactNode` | 错误行文案；由 `FormField` 的 `{ invalid, error }` 注入，有值即显示错误行并把控件标红 |

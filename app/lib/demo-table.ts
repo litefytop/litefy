@@ -1,11 +1,12 @@
 import type { ComponentType } from "react";
+import type { HighlightedCode } from "./highlight-code";
 
 export type DemoLoaders = Record<string, () => Promise<{ default: ComponentType }>>;
-type CodeLoaders = Record<string, () => Promise<string>>;
+type CodeLoaders = Record<string, () => Promise<HighlightedCode>>;
 
 export interface DemoEntry {
   load: () => Promise<ComponentType>;
-  loadCode: () => Promise<string>;
+  loadCode: () => Promise<HighlightedCode>;
 }
 
 export function demoKeyOf(path: string): string {
