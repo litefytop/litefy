@@ -4,7 +4,6 @@ import { ArrowDownIcon } from "../icons/icon-arrow-down";
 import { ArrowUpIcon } from "../icons/icon-arrow-up";
 import { ArrowUpDownIcon } from "../icons/icon-arrow-up-down";
 import { GripVerticalIcon } from "../icons/icon-grip-vertical";
-import { ListFilterIcon } from "../icons/icon-list-filter";
 import { Button } from "./button";
 import { Popover } from "./popover";
 import { applyFilters, type FilterRule } from "../utils/filter-query";
@@ -12,7 +11,6 @@ import { useDrag } from "../utils/use-drag";
 import type { DataTableFilterProps } from "./data-table-filter";
 import {
     TableGrid,
-    ValueRow,
     type SortDirection,
     type SortState,
     type TableClassNames,
@@ -33,13 +31,7 @@ export interface DataTableProps<T> extends TableProps<T> {
     remoteSort?: boolean;
     filter?: React.ComponentType<DataTableFilterProps<T>>;
     columnOrder?: string[];
-    defaultColumnOrder?: string[];
-    onColumnOrderChange?: (keys: string[]) => void;
     visibleColumns?: string[];
-    defaultVisibleColumns?: string[];
-    onVisibleColumnsChange?: (keys: string[]) => void;
-    toolbar?: boolean;
-    toolbarExtra?: React.ReactNode;
     texts?: Partial<TableTexts>;
 }
 
@@ -51,7 +43,6 @@ const COLLATOR = /* @__PURE__ */ new Intl.Collator(undefined, { numeric: true })
 const DEFAULT_TEXTS: TableTexts = {
     filterColumnLabel: "Filter",
     clearColumnText: "Clear filter",
-    columnsLabel: "View",
     sortTabText: "Sort",
     filterTabText: "Filter",
     sortAscendingText: "Sort ascending",
@@ -293,68 +284,6 @@ function SortMenu({ field, header, options, sequence, onSort, texts, classNames 
     </Popover>);
 }
 
-function ColumnsMenu({ columns, visible, onChange, onOrderChange, texts, classNames }: {
-    columns: Array<{ key: string; header?: React.ReactNode }>;
-    visible: string[];
-    onChange: (next: string[]) => void;
-    onOrderChange: (next: string[]) => void;
-    texts: TableTexts;
-    classNames?: TableClassNames;
-}) {
-    const [open, setOpen] = React.useState(false);
-    const drag = useRowDrag(columns.length, (from, to) => onOrderChange(moveItem(columns.map((column) => column.key), from, to)));
-    const toggle = (key: string) => {
-        const next = visible.includes(key) ? visible.filter((item) => item !== key) : [...visible, key];
-        if (next.length > 0)
-            onChange(next);
-    };
-    return (<Popover
-      open={open}
-      onOpenChange={setOpen}
-      alignX="start"
-      data-variant="text"
-      aria-label={texts.columnsLabel}
-      trigger={<>
-        <ListFilterIcon aria-hidden />
-        {texts.columnsLabel}
-      </>}
-      classNames={{ trigger: classNames?.columnsButton, content: classNames?.columnsPanel }}
-    >
-      <div role="group" aria-label="Visible columns">
-        {columns.map((column, index) => {
-            const label = typeof column.header === "string" ? column.header : column.key;
-            return (<div
-              key={column.key}
-              data-sortable-row=""
-              data-index={index}
-              data-dragging={drag.draggingIndex === index || undefined}
-              data-drop={dropMark(drag.draggingIndex, drag.dropIndex, index)}
-              ref={drag.setRowRef(index)}
-              className={classNames?.columnsRow}
-            >
-              <Button
-                type="button"
-                data-drag-handle=""
-                aria-label={`${label}, ${texts.sequenceHandleText}`}
-                className={classNames?.dragHandle}
-                onPointerDown={drag.handlePointerDown}
-                onKeyDown={(event) => drag.handleKeyDown(event, index)}
-              >
-                <GripVerticalIcon aria-hidden />
-              </Button>
-              <ValueRow
-                text={label}
-                checked={visible.includes(column.key)}
-                onToggle={() => toggle(column.key)}
-                rowClass={classNames?.columnsRowLabel}
-                checkboxClassNames={classNames?.checkbox}
-              />
-            </div>);
-        })}
-      </div>
-    </Popover>);
-}
-
 export function DataTable<T extends object>({
     data,
     columns,
@@ -378,14 +307,8 @@ export function DataTable<T extends object>({
     remoteFilters = false,
     remoteSort = false,
     filter: FilterPanel,
-    columnOrder: orderProp,
-    defaultColumnOrder,
-    onColumnOrderChange,
+    columnOrder,
     visibleColumns: visibleProp,
-    defaultVisibleColumns,
-    onVisibleColumnsChange,
-    toolbar = true,
-    toolbarExtra,
     texts: textsProp,
     ...props
 }: DataTableProps<T>) {
@@ -408,21 +331,8 @@ export function DataTable<T extends object>({
         onFiltersChange?.(next);
     };
 
-    const [internalVisible, setInternalVisible] = React.useState<string[] | null>(defaultVisibleColumns ?? null);
-    const visible = visibleProp ?? internalVisible ?? allKeys;
-    const notifyVisible = (next: string[]) => {
-        if (visibleProp === undefined)
-            setInternalVisible(next);
-        onVisibleColumnsChange?.(next);
-    };
-
-    const [internalOrder, setInternalOrder] = React.useState<string[] | null>(defaultColumnOrder ?? null);
-    const order = orderProp ?? internalOrder ?? allKeys;
-    const notifyOrder = (next: string[]) => {
-        if (orderProp === undefined)
-            setInternalOrder(next);
-        onColumnOrderChange?.(next);
-    };
+    const visible = visibleProp ?? allKeys;
+    const order = columnOrder ?? allKeys;
     const orderedColumns = React.useMemo(() => {
         const byKey = new Map<string, TableColumn<T>>(columns.map((column) => [column.key, column]));
         const seen = new Set<string>();
@@ -545,20 +455,6 @@ export function DataTable<T extends object>({
         };
     };
 
-    const toolbarRow = toolbar || toolbarExtra !== undefined
-        ? (<div className={classNames?.toolbar}>
-            {toolbar && (<ColumnsMenu
-              columns={orderedColumns}
-              visible={visibleColumns$.map((column) => column.key)}
-              onChange={notifyVisible}
-              onOrderChange={notifyOrder}
-              texts={texts}
-              classNames={classNames}
-            />)}
-            {toolbarExtra !== undefined && <div data-toolbar-extra="">{toolbarExtra}</div>}
-          </div>)
-        : undefined;
-
     return (<TableGrid
       rootProps={props}
       className={className}
@@ -579,7 +475,6 @@ export function DataTable<T extends object>({
       keyOf={keyOf}
       rowLabel=""
       collapsed={false}
-      toolbar={toolbarRow}
       renderHeadCell={(column) => renderHeadCell(column)}
     />);
 }

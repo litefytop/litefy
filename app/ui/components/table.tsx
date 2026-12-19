@@ -43,7 +43,6 @@ export interface TableColumn<T> {
 export interface TableTexts {
     filterColumnLabel: string;
     clearColumnText: string;
-    columnsLabel: string;
     sortTabText: string;
     filterTabText: string;
     sortAscendingText: string;
@@ -98,11 +97,6 @@ export interface TableClassNames {
     sequenceList?: string;
     sequenceRow?: string;
     valueRow?: string;
-    toolbar?: string;
-    columnsButton?: string;
-    columnsPanel?: string;
-    columnsRow?: string;
-    columnsRowLabel?: string;
 }
 export interface TableProps<T> extends Omit<React.ComponentProps<"div">, "className" | "ref"> {
     data: T[];
@@ -191,7 +185,6 @@ interface TableGridProps<T> {
     rowLabel: string;
     onRowClick?: (event: React.MouseEvent<HTMLTableRowElement>, key: string) => void;
     onToggleRow?: (key: string) => void;
-    toolbar?: React.ReactNode;
     collapsed: boolean;
     frameRef?: React.Ref<HTMLDivElement>;
     classNames?: TableClassNames;
@@ -200,7 +193,7 @@ interface TableGridProps<T> {
     rootProps: Omit<React.ComponentProps<"div">, "className" | "ref">;
     renderHeadCell: (column: TableColumn<T>, index: number) => TableHeadCell;
 }
-export function TableGrid<T extends object>({ rows, columns, caption, empty, loading, zebra, virtual, rowHeight, bodyHeight, headExtra, selectable, selectedSet, keyOf, rowLabel, onRowClick, onToggleRow, toolbar, collapsed, frameRef, classNames, className, styles, rootProps, renderHeadCell }: TableGridProps<T>) {
+export function TableGrid<T extends object>({ rows, columns, caption, empty, loading, zebra, virtual, rowHeight, bodyHeight, headExtra, selectable, selectedSet, keyOf, rowLabel, onRowClick, onToggleRow, collapsed, frameRef, classNames, className, styles, rootProps, renderHeadCell }: TableGridProps<T>) {
     const visibleCount = bodyHeight !== undefined ? Math.max(1, Math.ceil(bodyHeight / rowHeight)) : 10;
     const virtualizer = useVirtualScroll({ itemCount: virtual ? rows.length : 0, itemHeight: rowHeight, visibleCount, overscan: 8 });
     const startIndex = virtual ? (virtualizer.visibleItems.at(0)?.index ?? 0) : 0;
@@ -337,7 +330,6 @@ export function TableGrid<T extends object>({ rows, columns, caption, empty, loa
     </colgroup>);
     return (<TableRoot {...rootProps} className={className} style={{ ...styles?.wrapper }}>
       {hasCaption && <div id={captionId} className={classNames?.caption}>{caption}</div>}
-      {toolbar}
       <div ref={frameRef} className={classNames?.frame} data-collapsed={collapsed || undefined}>
         <TableHead className={classNames?.head} style={{ minWidth: totalWidth }}>
           <TableBase className={classNames?.table} style={{ ...styles?.table, width: totalWidth }} aria-labelledby={hasCaption ? captionId : undefined}>

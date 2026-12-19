@@ -1,6 +1,6 @@
 ---
 title: DataTable
-description: Data table with sorting, column order and visibility — the header filter panel is a separate entry mounted at the filter slot
+description: Data table with sorting, column order and visible-column config — the header filter panel is a separate entry mounted at the filter slot
 ---
 
 ## Installation
@@ -17,15 +17,12 @@ description: Data table with sorting, column order and visibility — the header
 <DataTable>
   <TableGrid>
     <TableRoot>
-      <Popover>
-        <Button />
-        <PopoverContent>
-          <Button />
-          <ValueRow />
-        </PopoverContent>
-      </Popover>
-      <TableHead />
-      <TableBody />
+      <TableHead>
+        <TableBase />
+      </TableHead>
+      <TableBody>
+        <TableBase />
+      </TableBody>
     </TableRoot>
   </TableGrid>
 </DataTable>
@@ -49,14 +46,8 @@ A data table. Inherits every [Table](/en/docs/component/table) prop (`caption` /
 | `onFiltersChange` | `(rules: FilterRule[]) => void` | Fires on rule change, controlled or not |
 | `remoteFilters` | `boolean` | Turns off built-in filtering while rules still report; defaults to `false` |
 | `filter` | `ComponentType<DataTableFilterProps<T>>` | Header filter panel slot; without it no funnel appears (see [Filter panel](/en/docs/component/data-table-filter)) |
-| `columnOrder` | `string[]` | Order of all column keys, hidden ones included; omitted uses internal state |
-| `defaultColumnOrder` | `string[]` | Initial order when uncontrolled, defaults to `columns` order |
-| `onColumnOrderChange` | `(keys: string[]) => void` | Fires on column order change |
-| `visibleColumns` | `string[]` | Visible column keys; omitted uses internal state |
-| `defaultVisibleColumns` | `string[]` | Initial visible columns when uncontrolled, defaults to all |
-| `onVisibleColumnsChange` | `(keys: string[]) => void` | Fires on visible column change |
-| `toolbar` | `boolean` | Whether to render the column visibility button, defaults to `true` |
-| `toolbarExtra` | `React.ReactNode` | Extra content at the toolbar's right end (e.g. FilterCombobox) |
+| `columnOrder` | `string[]` | Order of all column keys, hidden ones included; omitted keeps the `columns` order |
+| `visibleColumns` | `string[]` | Visible column keys; omitted shows all columns |
 | `texts` | `Partial<TableTexts>` | Copy overrides |
 
 `FilterRule` and `FilterOperator` follow `utils/filter-query`: `{ id, field, operator, value }` with `field` taken from `column.key`; the panel writes `is` (value array), numeric `gt` / `lt` (single value, two rules per column allowed) or date `between` / `before` / `after`.
@@ -82,8 +73,7 @@ Column config whose display fields match [Table](/en/docs/component/table); data
 | `sortAscendingText` | `Sort ascending` | Ascending shortcut name |
 | `sortDescendingText` | `Sort descending` | Descending shortcut name |
 | `searchValuesText` | `Search values` | Value search placeholder and name |
-| `sequenceHandleText` | `Drag to reorder` | Drag hint, shared by custom-order and column-order rows |
-| `columnsLabel` | `View` | Column visibility button label |
+| `sequenceHandleText` | `Drag to reorder` | Drag hint for custom-order rows |
 | `sortTabText` / `filterTabText` | `Sort` / `Filter` | Reserved keys, no tab panel in this version |
 
 Panel-side copy (selected, clear, numeric conditions, date shortcuts) lives on the [Filter panel](/en/docs/component/data-table-filter) page.
@@ -97,7 +87,7 @@ Panel-side copy (selected, clear, numeric conditions, date shortcuts) lives on t
 | `[data-filterable]` | Header — the column has a filter entry (only when `filter` is passed) |
 | `[data-filtered]` | Header — the column has filter rules |
 | `aria-sort` | Header — `ascending` / `descending`, omitted for custom order |
-| `[data-drag-handle]` | Column-order / enum sequence row — the drag handle button |
-| `[data-dragging]` | Row — being dragged |
-| `[data-drop]` | Row — insertion side `before` / `after` |
+| `[data-drag-handle]` | Enum sequence row — the drag handle button |
+| `[data-dragging]` | Enum sequence row — being dragged |
+| `[data-drop]` | Enum sequence row — insertion side `before` / `after` |
 | `[data-label]` | Data cell — the column's string header, for narrow-screen self-built column labels |

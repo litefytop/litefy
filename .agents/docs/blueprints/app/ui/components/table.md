@@ -10,10 +10,10 @@
 
 ## 步骤
 
-- **引擎 `TableGrid`**：双层表格渲染（colgroup、头体两表、空态、斑马纹、虚拟切片、折叠列、caption），经 `renderHeadCell(column, index)` / `onRowClick(event, key)` / `onToggleRow(key)` / `toolbar` / `collapsed` / `frameRef` 等回调开放挂点；`renderHeadCell` / `toolbar` 现由 DataTable 消费；行点击 / 选择挂点待后续重建——Table-only 引入不携带数据操作代码，DatePicker / Popover / filter-query / Button 依赖不随 Table 引入。
+- **引擎 `TableGrid`**：双层表格渲染（colgroup、头体两表、空态、斑马纹、虚拟切片、折叠列、caption），经 `renderHeadCell(column, index)` / `onRowClick(event, key)` / `onToggleRow(key)` / `collapsed` / `frameRef` 等回调开放挂点；`renderHeadCell` 现由 DataTable 消费；行点击 / 选择挂点待后续重建——Table-only 引入不携带数据操作代码，DatePicker / Popover / filter-query / Button 依赖不随 Table 引入。
 - **`Table`**：按列配置渲染、caption 说明块、空态与加载、斑马纹、虚拟滚动、折叠列单元格、窄屏 `data-label` 数据发布、`headExtra` 附加行；不带任何数据操作——无排序 / 筛选 / 行选择 / 列显隐 / 拖动 / 工具栏；列配置 `sortable` / `compare` / `filterable` / `filterType` / `options` / `filterFetcher` 六项由 DataTable 消费、Table 忽略；`customSort` 暂无消费方。
-- 原语 `TableRoot`（根 div）/ `TableHead` / `TableBody` / `TableBase`（`tableLayout: fixed`）照旧导出；`ValueRow` 也在本文件导出——整行 Checkbox 的原生 label（值文案入 children，点文案即切换，选中态由复选框指示器承担，`checked` 支持 `indeterminate`），DataTable 的筛选值清单与列顺序行消费；类型 `TableColumn`、`SortState`（含 `sequence?: string[]`）、`SortDirection`、`TableFilterType`、`TableTexts`、`TableControlClassNames`、`TableClassNames`、`TableProps` 均在本文件。
-- 不设独立高级筛选组件；`toolbarExtra` 槽由 DataTable 转给消费方自组合（如 FilterCombobox 触发钮）；`FilterRule[]` / `FilterOperator` 契约正本在 `utils/filter-query.ts`；选中数回显与批量操作不归表格，消费方经 Pagination 的 `summary` 槽承载。
+- 原语 `TableRoot`（根 div）/ `TableHead` / `TableBody` / `TableBase`（`tableLayout: fixed`）照旧导出；`ValueRow` 也在本文件导出——整行 Checkbox 的原生 label（值文案入 children，点文案即切换，选中态由复选框指示器承担，`checked` 支持 `indeterminate`），供消费方自组筛选 / 列面板行；类型 `TableColumn`、`SortState`（含 `sequence?: string[]`）、`SortDirection`、`TableFilterType`、`TableTexts`、`TableControlClassNames`、`TableClassNames`、`TableProps` 均在本文件。
+- 表格不自带工具栏：DataTable 不渲染工具栏、不收外挂槽，筛选条与列选择器由消费方作为兄弟节点外置在表格上方（同表格页模板）；`FilterRule[]` / `FilterOperator` 契约正本在 `utils/filter-query.ts`；选中数回显与批量操作不归表格，消费方经 Pagination 的 `summary` 槽承载。
 - 引擎共享常量：`SELECTION_KEY`（`__selection`）、`SELECTION_COLUMN_WIDTH`（44）、`MIN_COLUMN_WIDTH`（64）、`INTERACTIVE_ROW_SELECTOR`（行点击选中排除表选择器）；`DEFAULT_ROW_HEIGHT = 45` 私有，Table 缺省 45。
 
 ### 列宽模型（AG Grid 式数字列宽）
@@ -37,8 +37,8 @@
 - 表头不折行律：表头文案不折行、不截断——不设 `text-ellipsis` / `overflow-hidden`，列宽下限抬到表头自然宽，放不下走卡片横向滚动；带 `data-head-break` 的兄弟落第二行时自然宽取各行最大值，不把两行宽度相加。
 - 表体单元格带 `data-label`（该列字符串 `header`；非字符串表头不发）。
 - 根 div 合并 `styles.wrapper`；`styles.table` 给两个 `table`；`headExtra` 为 thead 尾额外行（消费方自带 `<tr>`）；不出第二行。
-- 槽位：`table / col / caption / frame / head / headContent / headRow / headCell / headLabel / headActions / body / row / cell / empty` 通用（`headActions` 只由 DataTable 消费）；数据操作槽 `filterButton / filterPanel / sortGroup / sortButton / sequenceList / sequenceRow / panelInput / valueSearch / valueList / valueRow / numberList / numberRow / addCondition / conditionRow / panelFooter / toolbar / columnsButton / columnsPanel / columnsRow / columnsRowLabel / dragHandle / date / checkbox / multiCombobox / ellipsis` 由 DataTable 消费（`sortButton` 是枚举列排序面板快捷钮槽，44px 命中区）；`sortIcon / panelTabs / panelTab / panelBody` 暂留；`date` / `checkbox` / `multiCombobox` / `ellipsis` 是控制槽（对象），皮肤整包注入嵌套件皮肤；`styles: wrapper / table`；`caption` 作用于卡片上方说明块、`frame` 作用于卡片容器。
-- `dragHandle`：列顺序行与枚举序列行共用拖柄槽（`data-drag-handle` 原生 button），指针拖拽内核 `utils/use-drag`，触屏靠 `touch-action: none`，不用 HTML5 拖放。
+- 槽位：`table / col / caption / frame / head / headContent / headRow / headCell / headLabel / headActions / body / row / cell / empty` 通用（`headActions` 只由 DataTable 消费）；数据操作槽 `filterButton / filterPanel / sortGroup / sortButton / sequenceList / sequenceRow / panelInput / valueSearch / valueList / valueRow / numberList / numberRow / addCondition / conditionRow / panelFooter / dragHandle / date / checkbox / multiCombobox / ellipsis` 由 DataTable 消费（`sortButton` 是枚举列排序面板快捷钮槽，44px 命中区）；`sortIcon / panelTabs / panelTab / panelBody` 暂留；`date` / `checkbox` / `multiCombobox` / `ellipsis` 是控制槽（对象），皮肤整包注入嵌套件皮肤；`styles: wrapper / table`；`caption` 作用于卡片上方说明块、`frame` 作用于卡片容器。
+- `dragHandle`：枚举序列行拖柄槽（`data-drag-handle` 原生 button），指针拖拽内核 `utils/use-drag`，触屏靠 `touch-action: none`，不用 HTML5 拖放。
 - 键盘：Table 自身无可聚焦通路；`render` / `header` 中的可聚焦元素自然进 Tab 序。
 
 ### 行为 / 状态

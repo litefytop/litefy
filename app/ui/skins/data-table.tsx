@@ -5,7 +5,6 @@ import { cn, mergeSlots } from "../utils/cn";
 import { checkboxPartClasses } from "./checkbox";
 import { ellipsisPartClasses } from "./ellipsis";
 import { buttonVariants } from "./button";
-import { popoverClasses } from "./popover";
 import { tableClasses, tableRootClasses } from "./table";
 
 const dataTableHeadButtonClasses = /* @__PURE__ */ cn(
@@ -53,24 +52,6 @@ const sequenceRowClasses = /* @__PURE__ */ cn(
 
 const valueRowClasses = dataTableValueRowClasses;
 
-const toolbarClasses = "density-compact flex flex-wrap items-center gap-2 pb-2 [&>[data-toolbar-extra]]:ms-auto [&>[data-toolbar-extra]]:min-w-0 [&>[data-toolbar-extra]]:max-w-full";
-
-const columnsButtonClasses = buttonVariants.outline;
-
-const columnsPanelClasses = /* @__PURE__ */ cn(
-  popoverClasses.content,
-  "max-h-72 w-56 overflow-y-auto overscroll-contain p-1",
-);
-
-const columnsRowClasses = /* @__PURE__ */ cn(
-  "flex min-h-control items-center gap-x-1 rounded-md pe-1 hover:bg-accent",
-  dragRowStateClasses,
-);
-
-const columnsRowLabelClasses =
-  "flex min-h-control min-w-0 flex-1 cursor-pointer items-center gap-x-2 rounded-md px-2 py-1 text-sm text-foreground " +
-  "motion-frame has-[:checked]:font-strong";
-
 const dataTableClasses: TableClassNames = {
   ...tableClasses,
   headCell: headCellClasses,
@@ -83,11 +64,6 @@ const dataTableClasses: TableClassNames = {
   sequenceRow: sequenceRowClasses,
   dragHandle: dragHandleClasses,
   valueRow: valueRowClasses,
-  toolbar: toolbarClasses,
-  columnsButton: columnsButtonClasses,
-  columnsPanel: columnsPanelClasses,
-  columnsRow: columnsRowClasses,
-  columnsRowLabel: columnsRowLabelClasses,
 };
 
 function dataTableSkinClassNames(classNames?: TableClassNames): TableClassNames {

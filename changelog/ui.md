@@ -2,6 +2,10 @@
 
 Components, skins and schemes — the source consumers pull through the registry (`npx litefy add` / `npx litefy update`). This version is the `version` field in `litefy.json` and what `litefy update` compares against; it is separate from the npm package version, which belongs to the CLI track (`changelog/cli.md`). Newest first: each release adds a `## x.y.z` section at the top, and `litefy update` reads the first heading as the latest version.
 
+## 0.19.2
+
+- Breaking: remove the DataTable toolbar (user decision 2026-12-20) — `toolbar` / `toolbarExtra` and the built-in column menu are gone, so DataTable renders the table only and filter bars, action controls and column pickers live outside the table as siblings above it, as in the table page templates (the demos move FilterCombobox into an external wrapping filter bar above the table). `visibleColumns` / `columnOrder` stay as plain config props; `defaultVisibleColumns` / `onVisibleColumnsChange` / `defaultColumnOrder` / `onColumnOrderChange` are removed with the menu. The `toolbar` / `columnsButton` / `columnsPanel` / `columnsRow` / `columnsRowLabel` class slots and the `columnsLabel` copy go too, `TableGrid` drops its `toolbar` slot, and the AI skill's `references/data.md` now has consumers compose the filter bar above the table (wrapping rows, `Collapse` or `Popover` for extra fields).
+
 ## 0.19.1
 
 - Toolbar filter controls may span multiple rows (user decision 2026-12-20): lift the single-row horizontal-scroll rule — the DataTable toolbar now wraps (`flex-wrap`) so filter controls drop onto a new row instead of squeezing into one scrolling line, and the `toolbarExtra` group stays right-aligned when wrapped while shrinking within the container (`min-w-0` + `max-w-full`); the AI skill's `references/data.md` now allows multi-row filter bars and points to a collapsible panel (`Collapse` above the table or a `Popover` from the toolbar) or a flat wrapping grid for many filters.

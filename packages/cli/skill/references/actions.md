@@ -4,7 +4,7 @@
 
 - The single entry for triggered actions. `variant` defaults to `primary`.
 - `primary` carries priority (submit, confirm); `destructive` marks high-risk actions only; `outline` is for standalone spots (topbar, sidebar, toolbar); `text` sits inline with copy (table row actions, pagination).
-- Buttons are one height per density scope: the control token (36px desktop, 44px on coarse pointers), or 32px desktop inside a `density-compact` scope — floating panels, pagination bars and the data-table toolbar already carry that scope. There is no per-button compact or dense tier; put `density-compact` on the container instead. Do not shrink buttons with arbitrary heights.
+- Buttons are one height per density scope: the control token (36px desktop, 44px on coarse pointers), or 32px desktop inside a `density-compact` scope — floating panels and pagination bars already carry that scope. There is no per-button compact or dense tier; put `density-compact` on the container instead. Do not shrink buttons with arbitrary heights.
 - `icon` and `status` render a two-cell grid (icon slot + label). Icon-only means no `children` and requires `aria-label`.
 - Disabled uses native `disabled` or `aria-disabled`; the component swaps to its own disabled strings — never add `opacity-50` yourself.
 - A link that looks like a button uses `buttonVariants`; never nest `Button` inside `Link`.

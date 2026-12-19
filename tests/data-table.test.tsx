@@ -161,29 +161,6 @@ describe("data-table", () => {
         expect(rowTexts(container)[0]).toContain("Design review");
     });
 
-    it("toolbar wraps its filter controls instead of forcing one row", () => {
-        const container = mount(<FilterDemo />);
-        const toolbar = container.querySelector("[aria-label='View']")!.parentElement!;
-        expect(toolbar.className).toContain("flex-wrap");
-        expect(toolbar.className).toContain("[&>[data-toolbar-extra]]:ms-auto");
-        expect(toolbar.className).toContain("[&>[data-toolbar-extra]]:min-w-0");
-        expect(toolbar.querySelector("[data-toolbar-extra]")).not.toBeNull();
-    });
-
-    it("column picker toggles visible columns", () => {
-        const container = mount(<FilterDemo />);
-        click(container.querySelector("[aria-label='View']")!);
-        const ownerBox = checkboxByText(container, "Owner");
-        act(() => {
-            ownerBox.click();
-        });
-        expect(Array.from(container.querySelectorAll("th")).some((th) => th.textContent?.includes("Owner"))).toBe(false);
-        act(() => {
-            ownerBox.click();
-        });
-        expect(Array.from(container.querySelectorAll("th")).some((th) => th.textContent?.includes("Owner"))).toBe(true);
-    });
-
     it("enum sort panel reorders the sequence from the handle keyboard", () => {
         const container = mount(<FilterDemo />);
         const statusTh = thByText(container, "Status");
@@ -208,19 +185,6 @@ describe("data-table", () => {
         expect(statusTh.dataset.sorted).toBe("true");
         expect(rowTexts(container)[0]).toContain("Design review");
         expect(rowTexts(container)[9]).toContain("Audit tokens");
-    });
-
-    it("column picker reorders columns from the drag handle keyboard", () => {
-        const container = mount(<FilterDemo />);
-        click(container.querySelector("[aria-label='View']")!);
-        const ownerHandle = Array.from(container.querySelectorAll<HTMLElement>("[data-drag-handle]"))
-            .find((handle) => handle.getAttribute("aria-label")?.startsWith("Owner"));
-        expect(ownerHandle).toBeTruthy();
-        act(() => {
-            ownerHandle!.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true, cancelable: true }));
-        });
-        const keys = Array.from(container.querySelectorAll<HTMLElement>("th[data-col]")).map((th) => th.dataset.col);
-        expect(keys.slice(0, 2)).toEqual(["owner", "title"]);
     });
 
     it("number filter composes a between from greater-than and less-than condition rows", () => {

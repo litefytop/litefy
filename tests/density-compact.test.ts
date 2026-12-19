@@ -46,11 +46,10 @@ describe("density-compact scope", () => {
     });
   }
 
-  it("pagination, floating panels and the data-table toolbar carry the compact scope by default", () => {
+  it("pagination and floating panels carry the compact scope by default", () => {
     expect(read("app/ui/skins/pagination.tsx")).toContain('"density-compact flex w-full');
     expect(read("app/ui/skins/popover.tsx")).toContain('"density-compact rounded-md border-frame');
     expect(read("app/ui/skins/popover.tsx")).toContain('"density-compact max-h-96');
-    expect(read("app/ui/skins/data-table.tsx")).toContain('const toolbarClasses = "density-compact ');
   });
 });
 

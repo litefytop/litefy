@@ -61,7 +61,7 @@ describe("table demos render", () => {
         expect(container.querySelector("[data-sortable]")).toBeNull();
     });
 
-    it("self-assembled filter table narrows rows through the toolbar search", () => {
+    it("self-assembled filter table narrows rows through the external filter bar search", () => {
         const container = mount(<TableFilterDemo />);
         expect(container.querySelectorAll("tbody tr")).toHaveLength(10);
         expect(container.textContent).toContain("16 of 16 tests");
@@ -85,19 +85,15 @@ describe("table demos render", () => {
         expect(filter.querySelectorAll("th[data-sortable]").length).toBe(4);
     });
 
-    it("advanced filter uses a standard trigger aligned with the column picker", () => {
-        for (const Demo of [DataTableFilterDemo]) {
-            const container = mount(<Demo />);
-            const columns = container.querySelector("[aria-label='View']") as HTMLButtonElement;
-            const advanced = Array.from(container.querySelectorAll("button")).find(
-                (item) => item.dataset.slot === "trigger",
-            ) as HTMLButtonElement;
-            expect(columns).toBeTruthy();
-            expect(advanced).toBeTruthy();
-            expect(columns.className).toContain("h-control");
-            expect(advanced.className).toContain("h-control");
-            expect(columns.className).not.toContain("h-7");
-            expect(advanced.className).not.toContain("h-7");
-        }
+    it("advanced filter sits outside the table above it with a standard trigger", () => {
+        const container = mount(<DataTableFilterDemo />);
+        expect(container.querySelector("[aria-label='View']")).toBeNull();
+        const advanced = container.querySelector("[data-slot='filter-combobox'] [data-slot='trigger']") as HTMLButtonElement;
+        expect(advanced).toBeTruthy();
+        expect(advanced.className).toContain("h-control");
+        expect(advanced.className).not.toContain("h-7");
+        const table = container.querySelector("table")!;
+        expect(advanced.compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(advanced.closest("table")).toBeNull();
     });
 });

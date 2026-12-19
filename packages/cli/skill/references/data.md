@@ -12,7 +12,7 @@
 
 - A page that contains a table is not width-limited, even when the rest of the page is prose: the page container runs full width and never takes the `max-w-[40em]` reading measure (see `usage.md`, Page Width).
 - Fills the host width (`w-full min-w-0`) and should fit without horizontal scrolling at desktop widths — the same rules apply to DataTable: share width with column `span` weights, use fixed `width` sparingly and keep the column sum inside the container, send long free-text columns through `collapse` (single-line `Ellipsis` with the full-text popover) or cap them with `maxWidth`, and let secondary cells wrap or shorten. The frame's horizontal scroll is a narrow-viewport fallback, not the default table shape.
-- Presentation only: no sorting, no column filters, no toolbar, no selection column — those belong to DataTable.
+- Presentation only: no sorting, no column filters, no selection column — those belong to DataTable; filter bars and action buttons are composed outside the table, above it.
 - `caption` is for a read-only table that stands alone; interactive data tables omit it.
 - `zebra` stays correct under virtual scrolling.
 - `virtual` renders only the visible window and `rowHeight` must match the real row pitch (default 45 = 44px row + 1px divider); keep rows single-line. `collapse: true` columns ride `Ellipsis`: one-line truncation with a trailing "View full text" trigger that opens the full text in a popover — row height never changes, so it combines with `virtual`. `bodyHeight` caps the body scroll viewport in px and drives the virtual visible window; without it the skin's default cap applies.
@@ -29,7 +29,7 @@
 
 - `data` + `columns`; `sortable` puts a sort button on the column and `filterable` exposes the funnel — mount `DataTableFilter` on the `filter` slot rather than hand-building filter rows.
 - There is one sort state machine, not a local/remote pair: `sort` + `onSortChange` drive both modes; `remoteSort: true` skips the built-in local sorting and hands the state to the host, whose fetched data arrives already sorted (same shape as `remoteFilters`). Debounce the refetch on your side if needed.
-- Toolbar filter controls wrap onto multiple rows when space runs out — never force them into a single horizontally scrolling row. With many filters, fold the less-used fields into a collapsible panel (a `Collapse` above the table, or a `Popover` triggered from the toolbar) beside the flat common fields, or tile every field flat in a wrapping grid.
+- `DataTable` renders the table only — it has no toolbar. Put search and filter controls in a bar above the table as siblings, the same way the table page templates do: a wrapping flex row (`flex flex-wrap items-end gap-2`) of `Input` / `Select` / `FilterCombobox` / `Button`. Keep common filters flat and fold the extra fields into a `Collapse` or a `Popover` trigger; let the controls wrap onto several rows instead of forcing one horizontally scrolling row. Column order and visibility are data props (`columnOrder` / `visibleColumns`); build any column picker outside the table as well.
 
 ## DataTableFilter
 

@@ -15,7 +15,7 @@ description: Container density scope — pure style classes on a container; cont
 
 | Class | What it answers |
 | --- | --- |
-| `density-compact` | Container scope: on fine pointers it shrinks controls and fields inside to 32px (`--height-control` / `--height-field` 2rem) and tightens derived padding; coarse pointers stay at 44px. Floating panels, pagination bars and data-table toolbars carry it by default |
+| `density-compact` | Container scope: on fine pointers it shrinks controls and fields inside to 32px (`--height-control` / `--height-field` 2rem) and tightens derived padding; coarse pointers stay at 44px. Floating panels and pagination bars carry it by default |
 | `density-regular` | Container scope: resets back to the standard tier (36px desktop) inside a compact scope; for a standard block nested in a compact container |
 
 `data-density="compact"` / `data-density="regular"` behave the same as the two classes, for container components that forward the tier as an attribute.

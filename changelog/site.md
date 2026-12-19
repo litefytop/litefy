@@ -4,7 +4,7 @@
 
 ## 2026-12-20
 
-- 表格筛选取消单行横向滚动约定（用户定 2026-12-20）：DataTable 工具栏允许折成多行（`flex-wrap`），筛选控件放不下即落到下一行、不再挤压成单行横滚，`toolbarExtra` 折行后仍贴右缘并收进容器宽度；AI 技能 `references/data.md` 改为多行制——字段多时把不常用的折进折叠面板（表上方 `Collapse` 或工具栏 `Popover`）、常用条件平铺，或全部平铺在可换行网格里。
+- DataTable 去掉内置工具栏（用户定 2026-12-20）：删除 `toolbar` / `toolbarExtra` 与列显隐面板（含 `columnsButton` / `columnsPanel` / `columnsRow` / `columnsRowLabel` / `columnsLabel` 槽位与文案、`TableGrid` 的 `toolbar` 槽）——表格只出表格，筛选条、列选择器与动作钮作为兄弟节点外置在表格上方，同表格页模板；`visibleColumns` / `columnOrder` 保留为纯配置 props，受控的 `default*` / `on*Change` 随面板一并移除；`data-table/filter` demo 把 FilterCombobox 挪到表格上方的外置换行筛选条，AI 技能 `references/data.md` 改为会外置自组筛选条的口径，密度相关说明同步去掉表格工具栏。
 
 ## 2026-12-19
 
