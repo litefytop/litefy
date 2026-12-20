@@ -167,6 +167,8 @@ export function TableBase(props: TableBaseProps) {
     return <table {...props} style={{ tableLayout: "fixed", ...props.style }}/>;
 }
 export const SELECTION_KEY = "__selection";
+const EMPTY_SELECTION_SET: ReadonlySet<string> = /* @__PURE__ */ new Set();
+const EMPTY_KEYS: readonly string[] = [];
 const DEFAULT_ROW_HEIGHT = 45;
 export const MIN_COLUMN_WIDTH = 64;
 export const SELECTION_COLUMN_WIDTH = 44;
@@ -222,8 +224,8 @@ export function TableGrid<T extends object>({ rows, columns, caption, empty, loa
     const [internalSelected, setInternalSelected] = React.useState<string[]>(() => defaultSelectedKeys ?? []);
     const selectionControlled = selectedKeys !== undefined;
     const selectedList = selectionControlled ? selectedKeys : internalSelected;
-    const selectedSet = React.useMemo(() => new Set(selectedList), [selectedList]);
-    const rowKeys = rows.map((row, index) => keyOf(row, index));
+    const selectedSet = React.useMemo(() => (selectable ? new Set(selectedList) : EMPTY_SELECTION_SET), [selectable, selectedList]);
+    const rowKeys = selectable ? rows.map((row, index) => keyOf(row, index)) : EMPTY_KEYS;
     const allSelected = rowKeys.length > 0 && rowKeys.every((key) => selectedSet.has(key));
     const someSelected = rowKeys.some((key) => selectedSet.has(key));
     const notifySelection = (next: string[]) => {
