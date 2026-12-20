@@ -2,6 +2,10 @@
 
 Components, skins and schemes — the source consumers pull through the registry (`npx litefy add` / `npx litefy update`). This version is the `version` field in `litefy.json` and what `litefy update` compares against; it is separate from the npm package version, which belongs to the CLI track (`changelog/cli.md`). Newest first: each release adds a `## x.y.z` section at the top, and `litefy update` reads the first heading as the latest version.
 
+## 0.20.0
+
+- Table gains row selection with native checkboxes (user decision 2026-12-20): `selectable` prepends a fixed 44px selection column; the header checkbox toggles all current rows and shows the indeterminate state when only some are selected, each row cell is a native `input[type=checkbox]` tinted by `accent-primary` (the same look as CheckListBox, no custom Checkbox indicator), and clicking a row toggles it unless the click lands on an interactive element. Controlled / uncontrolled via `selectedKeys` / `defaultSelectedKeys` and reported through `onSelectionChange(keys)`; selected rows carry `data-selected`; the new `classNames.selection` slot dresses the checkboxes. `TableGrid` now owns the selection state and renders the selection header itself, `DataTable` passes the same selection props through to `TableGrid`, the exported `SelectionCheckbox` is the shared native checkbox (ref-synced `indeterminate`, `Enter` toggles), and the `table` docs, `table/selectable` demo and the AI skill's `references/data.md` follow.
+
 ## 0.19.7
 
 - Fix strict `noUnusedParameters` compile errors in the `calendar` skeleton and the chart kit (user report 2026-12-20): the placeholder parameters of the two `Array.from` callbacks — `(day, dayIndex)` in `components/calendar.tsx`'s week grid and `(value, i)` in `utils/chart-kit.ts`'s polar grid — are renamed to `_`, so projects with `"strict": true` plus `"noUnusedLocals"` / `"noUnusedParameters"` compile cleanly instead of failing with TS6133.

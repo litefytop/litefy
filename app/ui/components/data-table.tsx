@@ -294,6 +294,10 @@ export function DataTable<T extends object>({
     loading = false,
     zebra = false,
     virtual = false,
+    selectable = false,
+    selectedKeys,
+    defaultSelectedKeys,
+    onSelectionChange,
     rowHeight = DEFAULT_ROW_HEIGHT,
     bodyHeight,
     className,
@@ -470,13 +474,12 @@ export function DataTable<T extends object>({
       rowHeight={rowHeight}
       bodyHeight={bodyHeight}
       headExtra={headExtra}
-      selectable={false}
-      selectedSet={EMPTY_SELECTION_SET}
+      selectable={selectable}
+      selectedKeys={selectedKeys}
+      defaultSelectedKeys={defaultSelectedKeys}
+      onSelectionChange={onSelectionChange}
       keyOf={keyOf}
-      rowLabel=""
       collapsed={false}
       renderHeadCell={(column) => renderHeadCell(column)}
     />);
 }
-
-const EMPTY_SELECTION_SET: Set<string> = /* @__PURE__ */ new Set();

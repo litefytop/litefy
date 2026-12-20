@@ -4,6 +4,7 @@
 
 ## 2026-12-20
 
+- 表格补行选择示例与文档（用户定 2026-12-20）：新增 `app/demos/table/selectable.tsx`（`selectable` + 受控 `selectedKeys`，`rowKey` 取 title，表头全选与行原生复选框，表格下方回显已选数）；`component/table` 中文正本加「行选择」小节与 `selectable` / `selectedKeys` / `defaultSelectedKeys` / `onSelectionChange`、`classNames.selection`、`[data-selected]` 条目，`table` 移出 `sync.json` 待英文补齐；`demo-conventions.md` 与 CLI skill `references/data.md` 同步行选择口径。
 - 校验示例补非法值说明（用户定 2026-12-20）：`input` / `password` / `textarea` / `select` / `multi-select` / `cascader` 的 `error.tsx` 通过 `description` 写明各自非法条件（邮箱格式不合法 / 少于 8 位 / 少于 20 字 / 选 Svelte / 超过 2 项 / 选 San Francisco），`demo-conventions.md` 同步要求。
 - 字段校验示例改为交互式（用户定 2026-12-20）：`input` / `password` / `textarea` / `select` / `multi-select` / `cascader` 的 `error.tsx` 不再把 `invalid` 写死，初始给合法值显示正常态，输入不合法值（邮箱格式 / 少于 8 位 / 少于 20 字）或选择不可用项（Select 选 Svelte、MultiSelect 超过 2 项、Cascader 选 San Francisco）时才报错、改回合法值即清除；`demo-conventions.md` 的错误态口径同步改写。
 - 字段控件补全扁平变体示例（用户定 2026-12-20）：为输入框 / 密码框 / 文本域 / 数字域 / 选择器 / 原生选择器 / 多选 / 级联 / 日期 / 日期时间 / 组合框 / 字段外壳补 `flat.tsx` 单实例 `variant="flat"` 示例，中英文档页在 basic 后挂「扁平 / Flat」小节（`*-flat`），`demo-conventions.md` 增补扁平变体条目与各组件当前口径。

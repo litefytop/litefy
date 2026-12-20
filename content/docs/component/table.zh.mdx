@@ -1,6 +1,6 @@
 ---
 title: Table
-description: 共享同一渲染引擎的纯展示表格——列渲染、caption、空态与加载态、斑马纹、虚拟滚动与折叠列。
+description: 共享同一渲染引擎的表格——列渲染、caption、空态与加载态、行选择、斑马纹、虚拟滚动与折叠列。
 ---
 
 ## 安装
@@ -10,6 +10,12 @@ description: 共享同一渲染引擎的纯展示表格——列渲染、caption
 ## 用法
 
 <ComponentPreview name="table-basic" />
+
+### 行选择
+
+`selectable` 加一列原生复选框，表头全选带半选态，点击行或复选框切换。
+
+<ComponentPreview name="table-selectable" />
 
 ### 斑马纹
 
@@ -54,7 +60,7 @@ description: 共享同一渲染引擎的纯展示表格——列渲染、caption
 
 #### Table
 
-纯展示表格。
+共享渲染引擎的表格，支持行选择。
 
 | Prop | 类型 | 说明 |
 | --- | --- | --- |
@@ -67,10 +73,14 @@ description: 共享同一渲染引擎的纯展示表格——列渲染、caption
 | `rowKey` | `(row: T) => string` | 行身份键：供行 React key；默认取索引 |
 | `zebra` | `boolean` | 按数据顺序给奇数行着色，默认 `false` |
 | `virtual` | `boolean` | 只渲染行的可见窗口，默认 `false` |
+| `selectable` | `boolean` | 首列渲染固定 44px 选择列：表头全选原生复选框（部分选中为半选态），数据行为原生复选框，点击行或复选框切换选中，默认 `false` |
+| `selectedKeys` | `string[]` | 受控选中的行键（键取 `rowKey`，未传时取行索引） |
+| `defaultSelectedKeys` | `string[]` | 非受控时的初始选中行键 |
+| `onSelectionChange` | `(keys: string[]) => void` | 选中集合变化回调，传出完整行键数组 |
 | `rowHeight` | `number` | 虚拟滚动的行距；必须与实际行高一致，默认 `45`（44px 控件高行 + 1px 分隔线） |
 | `bodyHeight` | `number` | 表体滚动视口高度（px）：虚拟滚动的可见行数按它除以行高取，体容器同步限高；不传走皮肤缺省档 |
 | `className` | `string` | 自定义类名，加在外层包裹上；默认 `w-full min-w-0` |
-| `classNames` | `table` / `col` / `caption` / `frame` / `head` / `headContent` / `headRow` / `headCell` / `headLabel` / `body` / `row` / `cell` / `ellipsis` / `empty` | 各部件自定义类；`ellipsis` 为透传给 Ellipsis 的槽对象（`root` / `content` / `trigger` / `panel` / `body`） |
+| `classNames` | `table` / `col` / `caption` / `frame` / `head` / `headContent` / `headRow` / `headCell` / `headLabel` / `body` / `row` / `cell` / `selection` / `ellipsis` / `empty` | 各部件自定义类；`selection` 作用于选择列的原生复选框；`ellipsis` 为透传给 Ellipsis 的槽对象（`root` / `content` / `trigger` / `panel` / `body`） |
 | `styles` | `{ wrapper?, table? }` | 外层包裹与两张表的行内样式 |
 
 #### TableColumn&lt;T&gt;
@@ -113,4 +123,5 @@ description: 共享同一渲染引擎的纯展示表格——列渲染、caption
 | --- | --- |
 | `[data-align]` | 表头与数据格——`"left"`、`"center"` 或 `"right"`，随列的 `align` |
 | `[data-label]` | 数据格——列的字符串 `header`，作为单元格的标签 |
+| `[data-selected]` | 数据行——`selectable` 且该行被选中时带有 |
 | `[data-zebra="odd"]` | 数据行——`zebra` 时奇数数据行带有 |

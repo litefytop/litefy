@@ -44,6 +44,8 @@ const emptyClasses = "border-0 px-3 py-6 text-center text-foreground";
 const captionClasses =
   "py-2 text-center text-sm leading-5 control-label text-foreground";
 
+const selectionClasses = "size-4 shrink-0 cursor-pointer accent-primary";
+
 export const tableRootClasses = rootClasses;
 
 export const tableClasses: TableClassNames = {
@@ -59,6 +61,7 @@ export const tableClasses: TableClassNames = {
   headLabel: headLabelClasses,
   row: rowClasses,
   cell: cellClasses,
+  selection: selectionClasses,
   ellipsis: ellipsisPartClasses,
   empty: emptyClasses,
 };

@@ -14,7 +14,7 @@
 ## 步骤
 
 - 依赖边界：本文件不得引 DatePicker / MultiCombobox / date-math / 筛面板内部件；筛选面板是独立条目 `data-table-filter.tsx`，经 `filter` 组件位注入。
-- 范围：行选择、自动折叠不在本版（`table.md` 的 `SELECTION_KEY` / `INTERACTIVE_ROW_SELECTOR` 挂点保留）；枚举列自定义顺序的拖拽走 `utils/use-drag`（不用 HTML5 拖放）；`remoteFilters` / `remoteSort` 为真时关内置执行，过滤经 `onFiltersChange`、排序经 `onSortChange` + 自备 `data` 接管。
+- 范围：行选择经继承的 `TableProps`（`selectable` / `selectedKeys` / `defaultSelectedKeys` / `onSelectionChange`）透传 `TableGrid`，选择列由引擎自己补在可见列之前、不进 `visibleColumns` / `columnOrder`；枚举列自定义顺序的拖拽走 `utils/use-drag`（不用 HTML5 拖放）；`remoteFilters` / `remoteSort` 为真时关内置执行，过滤经 `onFiltersChange`、排序经 `onSortChange` + 自备 `data` 接管。
 
 ### 结构 / 槽位
 
