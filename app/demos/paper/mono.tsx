@@ -15,7 +15,8 @@ export default function Demo() {
           <p>
             A5 landscape with paper-mono stacked on top — the primary fill,
             chips and the chart palette all flatten to white paper with black
-            ink, never gray.
+            ink, never gray. Interactive controls keep their live look on
+            screen and flatten only in print.
           </p>
         </div>
         <div className="card mt-4 bg-primary p-4 text-primary-fg">

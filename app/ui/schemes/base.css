@@ -564,21 +564,75 @@
 }
 
 @utility paper-mono {
-  & *,
-  & ::before,
-  & ::after {
-    background-color: var(--paper-surface) !important;
-    background-image: none !important;
-    color: var(--paper-ink) !important;
-    border-color: var(--paper-ink) !important;
-    accent-color: var(--paper-ink) !important;
-    box-shadow: none !important;
-    text-shadow: none !important;
+  @media screen {
+    @scope (&) to (:is(
+      input:not([type="hidden"]), select, textarea, button, summary,
+      [contenteditable]:not([contenteditable="false"]), [data-button],
+      [role="button"], [role="combobox"], [role="listbox"], [role="option"],
+      [role="textbox"], [role="searchbox"], [role="spinbutton"], [role="slider"],
+      [role="switch"], [role="checkbox"], [role="radio"], [role="tab"],
+      [role="treeitem"], [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"],
+      :has(
+        input:not([type="hidden"]), select, textarea, button, summary,
+        [contenteditable]:not([contenteditable="false"]), [data-button],
+        [role="button"], [role="combobox"], [role="listbox"], [role="option"],
+        [role="textbox"], [role="searchbox"], [role="spinbutton"], [role="slider"],
+        [role="switch"], [role="checkbox"], [role="radio"], [role="tab"],
+        [role="treeitem"], [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]
+      )
+    )) {
+      & * {
+        background-color: var(--paper-surface) !important;
+        background-image: none !important;
+        color: var(--paper-ink) !important;
+        border-color: var(--paper-ink) !important;
+        accent-color: var(--paper-ink) !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+      }
+      & *::before,
+      & *::after {
+        background-color: var(--paper-surface) !important;
+        background-image: none !important;
+        color: var(--paper-ink) !important;
+        border-color: var(--paper-ink) !important;
+        accent-color: var(--paper-ink) !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+      }
+      & :where(img, canvas, svg) {
+        filter: grayscale(1);
+      }
+    }
   }
-  & img,
-  & canvas,
-  & svg {
-    filter: grayscale(1);
+  @media print {
+    & *,
+    & ::before,
+    & ::after {
+      background-color: var(--paper-surface) !important;
+      background-image: none !important;
+      color: var(--paper-ink) !important;
+      border-color: var(--paper-ink) !important;
+      accent-color: var(--paper-ink) !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
+    & img,
+    & canvas,
+    & svg {
+      filter: grayscale(1);
+    }
+    & :where(
+        input:not([type="hidden"]), select, textarea, button, summary,
+        [contenteditable]:not([contenteditable="false"]), [data-button],
+        [role="button"], [role="combobox"], [role="listbox"], [role="option"],
+        [role="textbox"], [role="searchbox"], [role="spinbutton"], [role="slider"],
+        [role="switch"], [role="checkbox"], [role="radio"], [role="tab"],
+        [role="treeitem"], [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]
+      ),
+    & [data-float] {
+      border-radius: 0 !important;
+    }
   }
 }
 

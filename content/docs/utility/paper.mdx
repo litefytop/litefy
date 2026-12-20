@@ -1,6 +1,6 @@
 ---
 title: Paper
-description: Print surfaces at real paper sizes — white on black on screen and in print; paper-a4 on a native element gives one A4 sheet.
+description: Print surfaces at real paper sizes — black on white on screen and in print; paper-a4 on a native element gives one A4 sheet.
 ---
 
 ## Usage
@@ -35,7 +35,7 @@ description: Print surfaces at real paper sizes — white on black on screen and
 | `paper-legal-landscape` | Legal landscape — 355.6mm × 215.9mm |
 | `paper-tabloid` | Tabloid portrait — 279.4mm × 431.8mm |
 | `paper-tabloid-landscape` | Tabloid landscape — 431.8mm × 279.4mm (the spec's ledger) |
-| `paper-mono` | B&W add-on — everything inside the sheet flattens to white paper with black ink (pure black and white, no gray); stackable with any paper class |
+| `paper-mono` | B&W add-on for read-only finished sheets (stackable with any paper class) — everything inside flattens to white paper with black ink (pure black and white, no gray) on screen and in print alike; on screen control regions stay live (backgrounds, borders, shadows, focus rings and radii of controls and their field frames are untouched), while print flattens controls too and squares control and field-frame corners; sheets with editable or interactive controls use `print:paper-mono` instead |
 | `paper` | Paper look and padding only, no size, for custom boxes |
 
 ## Keyboard Interactions
