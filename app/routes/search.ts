@@ -16,12 +16,19 @@ function buildPayload(): Promise<string> {
       buildIndex(page) {
         const data = page.data;
         const raw = data.structuredData;
+        const body = raw.contents
+          .map((item) => item.content)
+          .filter((content) => content.length > 0)
+          .join("\n");
         return Promise.resolve({
           title: data.title,
           description: data.description,
           url: page.url,
           id: page.url,
-          structuredData: { headings: raw.headings, contents: [] },
+          structuredData: {
+            headings: raw.headings,
+            contents: body ? [{ heading: undefined, content: body }] : [],
+          },
         });
       },
       localeMap: {

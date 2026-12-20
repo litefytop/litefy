@@ -4,6 +4,7 @@
 
 ## 2026-12-20
 
+- 搜索修正（用户反馈 2026-12-20）：`component/table` 的「行选择」小节更名为「可选表格」，搜索该词时首条结果即 Table 页与同名小节；索引路由把每页正文并成单条文本记录参与匹配（正文里的 `selectable` 等词也能命中，仍旧只展示 page / heading 结果不列碎片），`docs-search` 静态客户端补传查询口径（zh `threshold: 0` + `tolerance: 0`，en `threshold: 0`），不再出现查「可选表格」满屏「选项」heading、点进 use-chart-palette 的情况；两份搜索蓝图同步。
 - 表格补行选择示例与文档（用户定 2026-12-20）：新增 `app/demos/table/selectable.tsx`（`selectable` + 受控 `selectedKeys`，`rowKey` 取 title，表头全选与行原生复选框，表格下方回显已选数）；`component/table` 中文正本加「行选择」小节与 `selectable` / `selectedKeys` / `defaultSelectedKeys` / `onSelectionChange`、`classNames.selection`、`[data-selected]` 条目，`table` 移出 `sync.json` 待英文补齐；`demo-conventions.md` 与 CLI skill `references/data.md` 同步行选择口径。
 - 校验示例补非法值说明（用户定 2026-12-20）：`input` / `password` / `textarea` / `select` / `multi-select` / `cascader` 的 `error.tsx` 通过 `description` 写明各自非法条件（邮箱格式不合法 / 少于 8 位 / 少于 20 字 / 选 Svelte / 超过 2 项 / 选 San Francisco），`demo-conventions.md` 同步要求。
 - 字段校验示例改为交互式（用户定 2026-12-20）：`input` / `password` / `textarea` / `select` / `multi-select` / `cascader` 的 `error.tsx` 不再把 `invalid` 写死，初始给合法值显示正常态，输入不合法值（邮箱格式 / 少于 8 位 / 少于 20 字）或选择不可用项（Select 选 Svelte、MultiSelect 超过 2 项、Cascader 选 San Francisco）时才报错、改回合法值即清除；`demo-conventions.md` 的错误态口径同步改写。

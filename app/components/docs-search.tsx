@@ -59,6 +59,7 @@ function createSearchClient(locale: string) {
     initOrama,
     locale,
     from: `/${locale}/api/search`,
+    search: locale === "zh" ? { threshold: 0, tolerance: 0 } : { threshold: 0 },
   });
 }
 
