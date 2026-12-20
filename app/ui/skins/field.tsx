@@ -77,7 +77,7 @@ export const fieldPartClasses = {
 };
 
 const fieldFloatingLabelBaseClasses =
-  "absolute start-3 top-0 z-10 origin-left text-sm leading-5 " +
+  "pointer-events-none absolute start-3 top-0 z-10 origin-left text-sm leading-5 " +
   "translate-y-[var(--padding-snug)] transition-[translate,scale,padding] duration-sm ease-frame " +
   "group-data-[float=up]:z-20 group-data-[float=up]:-translate-y-2.5 group-data-[float=up]:scale-75";
 

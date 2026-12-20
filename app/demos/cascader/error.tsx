@@ -1,6 +1,8 @@
 "use client";
+
+import { useRef } from "react";
 import { type CascaderNode } from "@/ui";
-import { Cascader } from "@/ui/skins";
+import { Cascader, FormField } from "@/ui/skins";
 
 const tree: CascaderNode[] = [
   {
@@ -19,12 +21,21 @@ const tree: CascaderNode[] = [
 ];
 
 export default function CascaderErrorDemo() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
   return (
-    <Cascader
-      tree={tree}
-      label="Location"
-      invalid
-      error="Select a location"
-    />
+    <div ref={rootRef} className="mx-auto w-full max-w-[20rem]">
+      <FormField
+        name="location"
+        validate={(value) => {
+          if (value !== "san-francisco") return null;
+          setTimeout(() => rootRef.current?.querySelector<HTMLButtonElement>("button:focus")?.blur(), 0);
+          return "San Francisco isn't available";
+        }}
+        validateTrigger="change"
+      >
+        {(field) => <Cascader tree={tree} label="Location" name="location" {...field} />}
+      </FormField>
+    </div>
   );
 }

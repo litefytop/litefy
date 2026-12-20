@@ -1,3 +1,6 @@
+"use client";
+
+import { useRef, useState } from "react";
 import { Select } from "@/ui/skins";
 
 const options = [
@@ -7,12 +10,24 @@ const options = [
 ];
 
 export default function Demo() {
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const [value, setValue] = useState("react");
+  const invalid = value === "svelte";
+
   return (
     <Select
+      ref={triggerRef}
       label="Framework"
       options={options}
-      invalid
-      error="Choose a framework to continue"
+      value={value}
+      onValueChange={(next) => {
+        setValue(next);
+        if (next === "svelte") {
+          setTimeout(() => triggerRef.current?.blur(), 0);
+        }
+      }}
+      invalid={invalid}
+      error={invalid ? "Svelte isn't supported yet" : undefined}
     />
   );
 }

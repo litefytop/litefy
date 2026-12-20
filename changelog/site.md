@@ -4,6 +4,7 @@
 
 ## 2026-12-20
 
+- 字段校验示例改为交互式（用户定 2026-12-20）：`input` / `password` / `textarea` / `select` / `multi-select` / `cascader` 的 `error.tsx` 不再把 `invalid` 写死，初始给合法值显示正常态，输入不合法值（邮箱格式 / 少于 8 位 / 少于 20 字）或选择不可用项（Select 选 Svelte、MultiSelect 超过 2 项、Cascader 选 San Francisco）时才报错、改回合法值即清除；`demo-conventions.md` 的错误态口径同步改写。
 - 字段控件补全扁平变体示例（用户定 2026-12-20）：为输入框 / 密码框 / 文本域 / 数字域 / 选择器 / 原生选择器 / 多选 / 级联 / 日期 / 日期时间 / 组合框 / 字段外壳补 `flat.tsx` 单实例 `variant="flat"` 示例，中英文档页在 basic 后挂「扁平 / Flat」小节（`*-flat`），`demo-conventions.md` 增补扁平变体条目与各组件当前口径。
 - 文档与 AI 技能补扁平字段变体与触发钮类名口径（用户定 2026-12-20）：`component/field`、`component/select` 中英页新增 `variant` 行（`flat` 去圆角 / 描边 / 默认背景，其余字段控件同档），`component/select` 的 `className` 说明改为作用于触发钮、外壳宽度走 `classNames.field`；CLI skill `references/forms.md` 补所有字段控件的 `variant="flat"` 条目与 Select / DropdownSelect 的 `className` 落点说明，`appearance.md` 把 `variant` 列入允许的外观入口。
 - DataTable 去掉内置工具栏（用户定 2026-12-20）：删除 `toolbar` / `toolbarExtra` 与列显隐面板（含 `columnsButton` / `columnsPanel` / `columnsRow` / `columnsRowLabel` / `columnsLabel` 槽位与文案、`TableGrid` 的 `toolbar` 槽）——表格只出表格，筛选条、列选择器与动作钮作为兄弟节点外置在表格上方，同表格页模板；`visibleColumns` / `columnOrder` 保留为纯配置 props，受控的 `default*` / `on*Change` 随面板一并移除；`data-table/filter` demo 把 FilterCombobox 挪到表格上方的外置换行筛选条，AI 技能 `references/data.md` 改为会外置自组筛选条的口径，密度相关说明同步去掉表格工具栏。

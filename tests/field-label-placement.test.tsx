@@ -51,6 +51,7 @@ describe("字段标签位 labelPlacement", () => {
   it("floating：单行框落底档按 --padding-snug 居中，多行域保持 py-3 首行对齐", () => {
     const input = mount(<Input label="Email" />);
     expect(frame(input).querySelector("label")!.className).toContain("translate-y-[var(--padding-snug)]");
+    expect(frame(input).querySelector("label")!.className).toContain("pointer-events-none");
     const textarea = mount(<Textarea label="Message" />);
     const label = frame(textarea).querySelector("label")!;
     expect(label.className).toContain("translate-y-3");

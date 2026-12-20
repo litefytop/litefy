@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { MultiSelect, type MultiSelectOption } from "@/ui/skins";
 
 const options: MultiSelectOption[] = [
@@ -8,12 +11,17 @@ const options: MultiSelectOption[] = [
 ];
 
 export default function Demo() {
+  const [value, setValue] = useState(["apple", "banana"]);
+  const invalid = value.length > 2;
+
   return (
     <MultiSelect
       label="Categories"
       options={options}
-      invalid
-      error="Choose at least one category"
+      value={value}
+      onChange={setValue}
+      invalid={invalid}
+      error={invalid ? "Choose up to 2 categories" : undefined}
     />
   );
 }
