@@ -34,7 +34,15 @@ export default function CascaderErrorDemo() {
         }}
         validateTrigger="change"
       >
-        {(field) => <Cascader tree={tree} label="Location" name="location" {...field} />}
+        {(field) => (
+          <Cascader
+            tree={tree}
+            label="Location"
+            description="Invalid when San Francisco is selected"
+            name="location"
+            {...field}
+          />
+        )}
       </FormField>
     </div>
   );

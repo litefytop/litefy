@@ -17,6 +17,7 @@ export default function Demo() {
   return (
     <MultiSelect
       label="Categories"
+      description="Invalid when more than 2 categories are selected"
       options={options}
       value={value}
       onChange={setValue}

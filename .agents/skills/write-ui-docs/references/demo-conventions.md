@@ -32,7 +32,7 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 
 ### error — 错误态 demo（带 `error` / `invalid` 的字段控件必有）
 
-- 固定 `error.tsx`：单实例、带 `label`，初始为合法值（正常态），输入非法值或选择不可用项时才传 `invalid` + `error` 显示控件自带的错误行与标红边框，改回合法值即清除；不把 `invalid` 写死成持续错误态，不另包外部标签或错误文案，不通过 `Form` 提交触发。
+- 固定 `error.tsx`：单实例、带 `label`，初始为合法值（正常态），配 `description` 写明哪些值非法（如少于 8 位 / 选中不可用项），输入非法值或选择不可用项时才传 `invalid` + `error` 显示控件自带的错误行与标红边框，改回合法值即清除；不把 `invalid` 写死成持续错误态，不另包外部标签或错误文案，不通过 `Form` 提交触发。
 - 文档在「校验」小节挂载——`<ComponentPreview name="<name>-error" />`。
 - 覆盖面（6）：input、textarea、password、select、multi-select、cascader；number-field 的 `field.tsx` 已含 `FormField` 校验演示，不另配。
 

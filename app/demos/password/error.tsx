@@ -10,6 +10,7 @@ export default function Demo() {
   return (
     <Password
       label="Password"
+      description="Invalid when shorter than 8 characters"
       value={value}
       onChange={(event) => setValue(event.target.value)}
       invalid={invalid}

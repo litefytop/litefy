@@ -4,6 +4,7 @@
 
 ## 2026-12-20
 
+- 校验示例补非法值说明（用户定 2026-12-20）：`input` / `password` / `textarea` / `select` / `multi-select` / `cascader` 的 `error.tsx` 通过 `description` 写明各自非法条件（邮箱格式不合法 / 少于 8 位 / 少于 20 字 / 选 Svelte / 超过 2 项 / 选 San Francisco），`demo-conventions.md` 同步要求。
 - 字段校验示例改为交互式（用户定 2026-12-20）：`input` / `password` / `textarea` / `select` / `multi-select` / `cascader` 的 `error.tsx` 不再把 `invalid` 写死，初始给合法值显示正常态，输入不合法值（邮箱格式 / 少于 8 位 / 少于 20 字）或选择不可用项（Select 选 Svelte、MultiSelect 超过 2 项、Cascader 选 San Francisco）时才报错、改回合法值即清除；`demo-conventions.md` 的错误态口径同步改写。
 - 字段控件补全扁平变体示例（用户定 2026-12-20）：为输入框 / 密码框 / 文本域 / 数字域 / 选择器 / 原生选择器 / 多选 / 级联 / 日期 / 日期时间 / 组合框 / 字段外壳补 `flat.tsx` 单实例 `variant="flat"` 示例，中英文档页在 basic 后挂「扁平 / Flat」小节（`*-flat`），`demo-conventions.md` 增补扁平变体条目与各组件当前口径。
 - 文档与 AI 技能补扁平字段变体与触发钮类名口径（用户定 2026-12-20）：`component/field`、`component/select` 中英页新增 `variant` 行（`flat` 去圆角 / 描边 / 默认背景，其余字段控件同档），`component/select` 的 `className` 说明改为作用于触发钮、外壳宽度走 `classNames.field`；CLI skill `references/forms.md` 补所有字段控件的 `variant="flat"` 条目与 Select / DropdownSelect 的 `className` 落点说明，`appearance.md` 把 `variant` 列入允许的外观入口。

@@ -10,6 +10,7 @@ export default function Demo() {
   return (
     <Input
       label="Email"
+      description="Invalid when the value isn't a valid email address (try ada@)"
       value={value}
       onChange={(event) => setValue(event.target.value)}
       invalid={invalid}

@@ -10,6 +10,7 @@ export default function Demo() {
   return (
     <Textarea
       label="Message"
+      description="Invalid when shorter than 20 characters"
       value={value}
       onChange={(event) => setValue(event.target.value)}
       invalid={invalid}

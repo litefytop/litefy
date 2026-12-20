@@ -18,6 +18,7 @@ export default function Demo() {
     <Select
       ref={triggerRef}
       label="Framework"
+      description="Invalid when Svelte is selected"
       options={options}
       value={value}
       onValueChange={(next) => {
