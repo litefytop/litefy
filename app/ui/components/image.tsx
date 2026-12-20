@@ -107,16 +107,28 @@ export function Image({ src, alt, className, style, fallback, loadingNode, previ
             },
         }
         : undefined;
+    const zoomDownRef = React.useRef(false);
+    const zoomUpRef = React.useRef(false);
+    const handleZoomPointerDown = (e: React.PointerEvent<HTMLDialogElement>) => {
+        zoomDownRef.current = e.target === zoomRef.current;
+        zoomUpRef.current = false;
+    };
+    const handleZoomPointerUp = (e: React.PointerEvent<HTMLDialogElement>) => {
+        zoomUpRef.current = e.target === zoomRef.current;
+    };
+    const handleZoomClick = (e: React.MouseEvent<HTMLDialogElement>) => {
+        e.stopPropagation();
+        if (e.target === e.currentTarget && zoomDownRef.current && zoomUpRef.current)
+            setZoomed(false);
+        zoomDownRef.current = false;
+        zoomUpRef.current = false;
+    };
     const preview = previewSrc ? (<ImagePreview src={previewSrc} className={classNames?.preview}/>) : null;
     return (<ImageRoot {...zoomHandlers} data-zoom={zoomable ? "true" : undefined} className={[classNames?.root, className].filter(Boolean).join(" ") || undefined} style={style}>
       {status === "loading" && (preview ?? loadingNode)}
       {status === "failure" && fallback}
       {status === "success" && (<ImageView {...props} src={src} alt={alt} className={classNames?.view} style={styles?.view}/>)}
-      {fullSrc && (<ImageZoom ref={zoomRef} aria-label={typeof alt === "string" && alt ? alt : "Image viewer"} onClose={() => setZoomed(false)} onClick={(e) => {
-            e.stopPropagation();
-            if (e.target === e.currentTarget)
-                setZoomed(false);
-        }} onKeyDown={(e) => e.stopPropagation()} className={classNames?.zoom} data-zoom-viewer="true">
+      {fullSrc && (<ImageZoom ref={zoomRef} aria-label={typeof alt === "string" && alt ? alt : "Image viewer"} onClose={() => setZoomed(false)} onPointerDown={handleZoomPointerDown} onPointerUp={handleZoomPointerUp} onClick={handleZoomClick} onKeyDown={(e) => e.stopPropagation()} className={classNames?.zoom} data-zoom-viewer="true">
         {zoomed && (<>
           <Button type="button" aria-label="Close" className={classNames?.close} onClick={(e) => {
                 e.stopPropagation();

@@ -145,6 +145,24 @@ export function Drawer({ className, style, classNames, styles, size, placement =
     const handleKeyDown = (e: React.KeyboardEvent<HTMLDialogElement>) => {
         trapTabKey(e, dialogRef.current);
     };
+    const backdropDownRef = React.useRef(false);
+    const backdropUpRef = React.useRef(false);
+    const isBackdropTarget = (t: EventTarget | null) => t === dialogRef.current || t === stageRef.current;
+    const handleBackdropPointerDown = (e: React.PointerEvent<HTMLDialogElement>) => {
+        backdropDownRef.current = isBackdropTarget(e.target);
+        backdropUpRef.current = false;
+    };
+    const handleBackdropPointerUp = (e: React.PointerEvent<HTMLDialogElement>) => {
+        backdropUpRef.current = isBackdropTarget(e.target);
+    };
+    const handleBackdropClick = (e: React.MouseEvent<HTMLDialogElement>) => {
+        if ((e.target === e.currentTarget || e.target === stageRef.current) && backdropDownRef.current && backdropUpRef.current) {
+            onOpenChange(false);
+            onBackdropClick?.(e);
+        }
+        backdropDownRef.current = false;
+        backdropUpRef.current = false;
+    };
     const setRefs = (element: HTMLDivElement | null) => {
         wrapperRef.current = element;
         if (typeof ref === "function") {
@@ -154,12 +172,7 @@ export function Drawer({ className, style, classNames, styles, size, placement =
             ref.current = element;
         }
     };
-    return (<DrawerRoot ref={dialogRef} className={className} style={style} onKeyDown={handleKeyDown} onCancel={handleCancel} onClick={(e) => {
-            if (e.target === e.currentTarget || e.target === stageRef.current) {
-                onOpenChange(false);
-                onBackdropClick?.(e);
-            }
-        }}>
+    return (<DrawerRoot ref={dialogRef} className={className} style={style} onKeyDown={handleKeyDown} onCancel={handleCancel} onPointerDown={handleBackdropPointerDown} onPointerUp={handleBackdropPointerUp} onClick={handleBackdropClick}>
       <DrawerStage ref={stageRef} placement={placement} className={classNames?.stage} style={styles?.stage}>
         <DrawerWrapper {...props} ref={setRefs} size={size} placement={placement} data-static={!resize.isDragging || undefined} className={classNames?.wrapper} style={paneStyle}>
           {drag && <DrawerDrag className={classNames?.drag} style={styles?.drag} onPointerDown={resize.handlePointerDown}/>}

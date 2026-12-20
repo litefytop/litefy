@@ -85,6 +85,23 @@ export function Dialog({ className, style, classNames, styles, title, children, 
         e.preventDefault();
         onOpenChange?.(false);
     };
+    const backdropDownRef = React.useRef(false);
+    const backdropUpRef = React.useRef(false);
+    const handleBackdropPointerDown = (e: React.PointerEvent<HTMLDialogElement>) => {
+        backdropDownRef.current = e.target === ref.current;
+        backdropUpRef.current = false;
+    };
+    const handleBackdropPointerUp = (e: React.PointerEvent<HTMLDialogElement>) => {
+        backdropUpRef.current = e.target === ref.current;
+    };
+    const handleBackdropClick = (e: React.MouseEvent<HTMLDialogElement>) => {
+        if (e.target === e.currentTarget && backdropDownRef.current && backdropUpRef.current) {
+            onOpenChange?.(false);
+            onBackdropClick?.(e);
+        }
+        backdropDownRef.current = false;
+        backdropUpRef.current = false;
+    };
     const renderCloseButton = () => {
         if (!close)
             return null;
@@ -93,12 +110,7 @@ export function Dialog({ className, style, classNames, styles, title, children, 
       </DialogClose>);
     };
     const showHeader = (title !== undefined && title !== null) || (close !== undefined && close !== null);
-    return (<DialogRoot ref={ref} aria-label={ariaLabel} data-open={open || undefined} onKeyDown={handleKeyDown} onCancel={handleCancel} onClose={handleNativeClose} onClick={(e) => {
-            if (e.target === e.currentTarget) {
-                onOpenChange?.(false);
-                onBackdropClick?.(e);
-            }
-        }} className={className || classNames?.root} style={style}>
+    return (<DialogRoot ref={ref} aria-label={ariaLabel} data-open={open || undefined} onKeyDown={handleKeyDown} onCancel={handleCancel} onClose={handleNativeClose} onPointerDown={handleBackdropPointerDown} onPointerUp={handleBackdropPointerUp} onClick={handleBackdropClick} className={className || classNames?.root} style={style}>
       <DialogStage style={styles?.stage} className={classNames?.stage}>
         <DialogContent {...props} style={styles?.content} className={classNames?.content}>
           {showHeader && (<div className={classNames?.header} style={styles?.header}>
