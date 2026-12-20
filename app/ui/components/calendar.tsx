@@ -337,7 +337,7 @@ export function Calendar({ value: controlledValue, defaultValue, range, weekdayL
         const firstOfMonth = startOfMonth(visibleMonth);
         const offset = firstDayOfWeek === 1 ? (firstOfMonth.getDay() + 6) % 7 : firstOfMonth.getDay();
         const start = addDays(firstOfMonth, -offset);
-        return Array.from({ length: 6 }, (_, weekIndex) => Array.from({ length: 7 }, (day, dayIndex) => addDays(start, weekIndex * 7 + dayIndex)));
+        return Array.from({ length: 6 }, (_, weekIndex) => Array.from({ length: 7 }, (_day, dayIndex) => addDays(start, weekIndex * 7 + dayIndex)));
     }, [visibleMonth, firstDayOfWeek]);
     const handleViewChange = (next: CalendarView) => {
         if (!isViewControlled)

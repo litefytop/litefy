@@ -117,7 +117,7 @@ export function radarRings(count: number, radius: number, levels: number): Chart
     const step = 360 / count;
     return Array.from({ length: levels }, (_, level) => {
         const r = (radius * (level + 1)) / levels;
-        return Array.from({ length: count }, (value, i) => polar(0, 0, r, start + i * step));
+        return Array.from({ length: count }, (_value, i) => polar(0, 0, r, start + i * step));
     });
 }
 export function radarSpokes(count: number, radius: number): ChartPoint[] {
