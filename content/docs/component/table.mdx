@@ -1,6 +1,6 @@
 ---
 title: Table
-description: Display-only table on the shared render engine — column rendering, caption, empty and loading states, zebra, virtual scrolling and collapsing columns.
+description: Table sharing one render engine — column rendering, caption, empty and loading states, row selection, zebra, virtual scrolling and collapsing columns.
 ---
 
 ## Installation
@@ -10,6 +10,12 @@ description: Display-only table on the shared render engine — column rendering
 ## Usage
 
 <ComponentPreview name="table-basic" />
+
+### Selectable table
+
+`selectable` turns on row selection: a native checkbox column first, a select-all header checkbox with an indeterminate state, and toggling by row or checkbox click.
+
+<ComponentPreview name="table-selectable" />
 
 ### Zebra
 
@@ -52,7 +58,7 @@ Assemble the filter bar from Input, Select and Button: put common conditions inl
 
 #### Table
 
-A display-only table.
+A table sharing the render engine, with row selection.
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -65,10 +71,14 @@ A display-only table.
 | `rowKey` | `(row: T) => string` | Row identity for React keys; defaults to the index |
 | `zebra` | `boolean` | Tints odd rows in data order, defaults to `false` |
 | `virtual` | `boolean` | Renders only the visible row window, defaults to `false` |
+| `selectable` | `boolean` | Prepends a fixed 44px selection column: a native select-all checkbox in the header (indeterminate when only some rows are selected) and native checkboxes in data rows; clicking a row or checkbox toggles selection, defaults to `false` |
+| `selectedKeys` | `string[]` | Controlled selected row keys (key comes from `rowKey`, or the row index when omitted) |
+| `defaultSelectedKeys` | `string[]` | Initial selected row keys when uncontrolled |
+| `onSelectionChange` | `(keys: string[]) => void` | Called when the selection changes, with the full array of row keys |
 | `rowHeight` | `number` | Row pitch for virtual scrolling; must match the real row height, defaults to `45` (44px control row + 1px divider) |
 | `bodyHeight` | `number` | Body scroll viewport height in px: the virtual-scroll visible window is derived from it (divided by `rowHeight`), and the body container caps its height to match; omitted falls back to the skin default |
 | `className` | `string` | Class on the outer wrapper; defaults to `w-full min-w-0` |
-| `classNames` | `table` / `col` / `caption` / `frame` / `head` / `headContent` / `headRow` / `headCell` / `headLabel` / `body` / `row` / `cell` / `ellipsis` / `empty` | Per-part classes; `ellipsis` is the slot object forwarded to Ellipsis (`root` / `content` / `trigger` / `panel` / `body`) |
+| `classNames` | `table` / `col` / `caption` / `frame` / `head` / `headContent` / `headRow` / `headCell` / `headLabel` / `body` / `row` / `cell` / `selection` / `ellipsis` / `empty` | Per-part classes; `selection` dresses the native checkboxes of the selection column; `ellipsis` is the slot object forwarded to Ellipsis (`root` / `content` / `trigger` / `panel` / `body`) |
 | `styles` | `{ wrapper?, table? }` | Inline styles for the wrapper and both tables |
 
 #### TableColumn&lt;T&gt;
@@ -111,4 +121,5 @@ Header width is the column lower bound: the greatest of the natural header width
 | --- | --- |
 | `[data-align]` | Header and data cells — `"left"`, `"center"` or `"right"`, following the column `align` |
 | `[data-label]` | Data cells — the column's string `header`, as the cell label |
+| `[data-selected]` | Data rows — present when `selectable` is on and the row is selected |
 | `[data-zebra="odd"]` | Data rows — present on odd rows when `zebra` |
