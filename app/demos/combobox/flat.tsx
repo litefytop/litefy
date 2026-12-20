@@ -1,0 +1,20 @@
+"use client";
+
+import { Combobox } from "@/ui/skins";
+
+const countries = [
+  "China",
+  "United States",
+  "Japan",
+  "Germany",
+  "France",
+  "United Kingdom",
+  "Canada",
+  "Australia",
+  "Italy",
+  "Brazil",
+];
+
+export default function Demo() {
+  return <Combobox options={countries} label="Country" variant="flat" />;
+}
