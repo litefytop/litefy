@@ -1,8 +1,8 @@
 import { Textarea as TextareaHeadless } from "../components/textarea";
 import type { TextareaProps } from "../components/textarea";
 import { cn, mergeSlots } from "../utils/cn";
-import { fieldChromeClasses, fieldLabelClasses } from "./field";
-import { fieldClassesByState } from "./field";
+import { fieldChromeClassesFrom, fieldLabelClasses } from "./field";
+import { fieldClassesByState, type FieldVariant } from "./field";
 
 const fieldTextareaLayoutClasses =
   "min-w-0 grow basis-0 self-stretch resize-y border-0 px-3 py-3 font-field " +
@@ -18,7 +18,14 @@ export const fieldTextareaDisabledClasses = /* @__PURE__ */ cn(
   "pointer-events-none placeholder:text-inherit",
 );
 
-export function Textarea({ className, disabled, label, fieldClassNames, ...props }: TextareaProps) {
+export function Textarea({
+  className,
+  disabled,
+  label,
+  fieldClassNames,
+  variant = "default",
+  ...props
+}: TextareaProps & { variant?: FieldVariant }) {
   const valueClasses = disabled ? fieldTextareaDisabledClasses : fieldTextareaClasses;
   return (
     <TextareaHeadless
@@ -28,7 +35,7 @@ export function Textarea({ className, disabled, label, fieldClassNames, ...props
       className={className}
       classNames={{
         field: /* @__PURE__ */ cn(
-          fieldClassesByState(disabled),
+          fieldClassesByState(disabled, "focus-within", variant),
           "items-start min-h-20 resize-y max-w-none",
           className,
         ),
@@ -36,9 +43,9 @@ export function Textarea({ className, disabled, label, fieldClassNames, ...props
       }}
       fieldClassNames={mergeSlots(
         {
-          ...fieldChromeClasses,
-          root: /* @__PURE__ */ cn(fieldChromeClasses.root, "max-w-none"),
-          label: fieldLabelClasses(disabled, true),
+          ...fieldChromeClassesFrom(variant),
+          root: /* @__PURE__ */ cn(fieldChromeClassesFrom(variant).root, "max-w-none"),
+          label: fieldLabelClasses(disabled, true, variant),
         },
         fieldClassNames,
       )}

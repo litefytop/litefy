@@ -2,6 +2,10 @@
 
 Components, skins and schemes — the source consumers pull through the registry (`npx litefy add` / `npx litefy update`). This version is the `version` field in `litefy.json` and what `litefy update` compares against; it is separate from the npm package version, which belongs to the CLI track (`changelog/cli.md`). Newest first: each release adds a `## x.y.z` section at the top, and `litefy update` reads the first heading as the latest version.
 
+## 0.19.4
+
+- Add the flat field variant and route Select / DropdownSelect `className` to their trigger (user decision 2026-12-20): every field control (`Input`, `Password`, `Textarea`, `NumberField`, `Select`, `NativeSelect`, `MultiSelect`, `Cascader`, `DatePicker`, `DateTimePicker`, `Combobox`, `ComboboxField`, and `Field` itself) accepts `variant="flat"`, which drops the frame's radius, border and default background and skips the floating label's notch fill (the error overlay flattens too); the default remains `variant="default"`. `Select`'s `className` now merges into the trigger button instead of the field shell (field frame / width lane go through `classNames.field`), and `DropdownSelect`'s `className` merges into the bare trigger button instead of the `inline-flex` wrapper, so trigger height, padding and font size can be overridden without the wrapper clipping or overflowing; `Input` and `NumberField` also stop dropping a caller-supplied `fieldClassNames`.
+
 ## 0.19.3
 
 - Table body default height cap fits ten rows (user decision 2026-12-20): the skin's body `max-h` changes from a fixed 16rem (256px) to `calc(10 * (var(--height-control) + var(--border-width-hair)))`, so the scroll viewport holds ten rows plus their hairline dividers at every density tier (standard 370px, compact 330px, coarse 450px) and matches virtual scrolling's default ten-row window; an explicit `bodyHeight` still overrides the cap inline, and the skin blueprint drops the old aspect-video stage rationale.

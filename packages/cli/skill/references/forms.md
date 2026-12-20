@@ -15,6 +15,7 @@ Field shell: controls that take `label` / `description` / `error` render their o
 - Prefix/suffix slots (including `leading` / `trailing` and built-in affix actions such as the password toggle, date-picker clear and filter-combobox buttons) carry no hover feedback: nothing inside an affix slot uses `hover:` styling — only pointer cursor and focus.
 - With no prefix the label sits on the value line as the empty-state copy and floats up on focus or value; with a prefix it floats immediately. Under `labelPlacement="top"` the label sits above the frame, never floats, and the control keeps its `placeholder`.
 - Controls import only this layer; the field shell knows nothing about forms.
+- Every field control (`Input`, `Password`, `Textarea`, `NumberField`, `Select`, `NativeSelect`, `MultiSelect`, `Cascader`, `DatePicker`, `DateTimePicker`, `Combobox`, `ComboboxField`, plus `Field` itself) accepts `variant="flat"`: it drops the frame's radius, border and default background, and the floating label adds no notch fill — use it on paper sheets, printed forms and fields embedded in a bordered host surface. The default remains the framed `variant="default"`; never hand-strip the frame with `rounded-none border-0 bg-transparent`.
 
 ## Input
 
@@ -57,6 +58,7 @@ Field shell: controls that take `label` / `description` / `error` render their o
 - Use it for a long list of unrelated values in a form. Form choices among a few values are `radio` (or `switch` when the choice is a boolean preference); tab-like switching of views is `segment` / `toggle` at any count.
 - `DropdownSelect` swaps the trigger for a plain text button with no suffix chevron and no reserved room on its right (value always visible, panel widens with content) — the trigger for topbars and sidebars. For any narrow selector (a 4rem table column, a compact toolbar slot, a tight sidebar switcher) this is the picker to use, never a squeezed `Select`: the field form keeps its suffix reserve so a tight width cannot show the value in full, and its panel matches the trigger width, where the bottom keyboard-hint footer has to wrap line by line; the DropdownSelect panel keeps a `min-w-40` floor and widens with content.
 - Both forms pin the keyboard-hint footer at the panel bottom, outside the scrolling list: it never scrolls with the options and wraps when space runs out. Keep `Select` at widths where its field label, value and chevron fit; do not narrow it just to fit a cell.
+- `className` and `style` land on the trigger button (`height` / padding / font-size overridable); the field shell (frame, label, width lane) is `classNames.field` plus `fieldClassNames`. On `DropdownSelect`, `className` also targets the trigger, while the bare `inline-flex` wrapper is `classNames.field`.
 - `disabled` natively disables the trigger, force-closes the controlled panel, and blocks opening, selecting and keyboard handling.
 
 ## NativeSelect

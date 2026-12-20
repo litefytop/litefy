@@ -5,6 +5,7 @@ import {
   fieldClassesByState,
   fieldLabelClasses,
   fieldSuffixOverlayClasses,
+  type FieldVariant,
 } from "./field";
 
 export type { NativeSelectProps } from "../components/native-select";
@@ -15,13 +16,20 @@ const selectElementClasses =
 
 const chevronClasses =
   "size-4 shrink-0 transition-transform duration-sm data-[open=true]:rotate-180 data-[open=true]:text-primary-independent";
-const shellFieldClasses = (disabled: boolean | undefined) =>
+const shellFieldClasses = (disabled: boolean | undefined, variant: FieldVariant) =>
   /* @__PURE__ */ cn(
-    fieldClassesByState(disabled, "keyboard"),
+    fieldClassesByState(disabled, "keyboard", variant),
     disabled ? undefined : "cursor-pointer",
   );
 
-export function NativeSelect({ className, classNames, label, disabled, ...props }: NativeSelectProps) {
+export function NativeSelect({
+  className,
+  classNames,
+  label,
+  disabled,
+  variant = "default",
+  ...props
+}: NativeSelectProps & { variant?: FieldVariant }) {
   return (
     <NativeSelectHeadless
       {...props}
@@ -34,8 +42,8 @@ export function NativeSelect({ className, classNames, label, disabled, ...props 
       )}
       classNames={mergeSlots(
         {
-          field: shellFieldClasses(disabled),
-          label: fieldLabelClasses(disabled),
+          field: shellFieldClasses(disabled, variant),
+          label: fieldLabelClasses(disabled, undefined, variant),
           suffix: fieldSuffixOverlayClasses,
           chevron: chevronClasses,
         },

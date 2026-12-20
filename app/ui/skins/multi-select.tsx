@@ -1,10 +1,8 @@
 import { MultiSelect as MultiSelectHeadless } from "../components/multi-select";
 import type { MultiSelectProps } from "../components/multi-select";
 import { cn, mergeSlots, mergeStateSlots, type SlotState } from "../utils/cn";
-import { fieldChromeClasses, fieldLabelClasses } from "./field";
-import {
-  fieldClassesByState,
-} from "./field";
+import { fieldChromeClassesFrom, fieldLabelClasses, type FieldVariant } from "./field";
+import { fieldClassesByState } from "./field";
 import { listBoxOptionActiveClasses } from "./listbox";
 
 const triggerClasses =
@@ -42,8 +40,9 @@ export function MultiSelect({
   disabled,
   label,
   fieldClassNames,
+  variant = "default",
   ...props
-}: MultiSelectProps) {
+}: MultiSelectProps & { variant?: FieldVariant }) {
   const hasLabel = label !== undefined;
   return (
     <MultiSelectHeadless
@@ -52,8 +51,8 @@ export function MultiSelect({
       label={label}
       fieldClassNames={mergeSlots(
         {
-          ...fieldChromeClasses,
-          label: fieldLabelClasses(disabled),
+          ...fieldChromeClassesFrom(variant),
+          label: fieldLabelClasses(disabled, undefined, variant),
         },
         fieldClassNames,
       )}
@@ -68,7 +67,7 @@ export function MultiSelect({
           check: ({ disabled: isDisabled }) => isDisabled ? checkDisabledClasses : checkClasses,
           triggerValue: hasLabel ? floatValueClasses : undefined,
           field: /* @__PURE__ */ cn(
-            fieldClassesByState(disabled),
+            fieldClassesByState(disabled, "focus-within", variant),
             disabled ? undefined : "cursor-pointer",
           ),
         },

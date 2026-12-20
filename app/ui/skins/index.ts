@@ -187,6 +187,7 @@ export {
   isRangeOperator,
 } from "../utils/combobox-query";
 export { fieldChromeClasses, fieldFloatingLabelClasses, fieldLabelClasses, fieldTopLabelClasses } from "./field";
+export type { FieldVariant } from "./field";
 export { Image } from "./image";
 export type { ImageProps } from "@/ui";
 export { MultiCombobox, multiComboboxClassNames } from "./multi-combobox";

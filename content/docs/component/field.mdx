@@ -48,6 +48,7 @@ The fieldset-style frame. Floating is `Boolean(label) && (prefix || focused || f
 | `classNames` | `{ label?; prefix?; suffix? }` | Custom classes for the three slots |
 | `styles` | `{ label?; prefix?; suffix? }` | Inline styles for the three slots |
 | `className` | `string` | Frame custom class |
+| `variant` | `'default' \| 'flat'` | Frame variant: `default` keeps the border and background; `flat` drops radius, border and default background (the floating label adds no notch fill) for paper sheets and embedded surfaces; every other field control takes the same variant |
 | `role` | `string` | Container role, overridable, defaults to `group` |
 | `...props` | `React.ComponentProps<"div">` | All native div props |
 

@@ -29,7 +29,7 @@ export function SearchForm() {
 
 When no installed component fits the job — it does not fit the container, lacks the behavior, or a local component is clearly better — write a local component instead. That is allowed, not a violation; it still follows this contract (scheme semantic tokens only, accessibility floor, no hard-coded color values).
 
-Choose appearance through props and documented attributes (`data-variant`, `labelPlacement`), and density through the container (`density-compact`), never through one control's size:
+Choose appearance through props and documented attributes (`variant`, `data-variant`, `labelPlacement`), and density through the container (`density-compact`), never through one control's size:
 
 ```tsx
 <div className="density-compact flex flex-wrap items-end gap-2">

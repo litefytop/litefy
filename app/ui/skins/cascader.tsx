@@ -1,7 +1,12 @@
 import { Cascader as CascaderHeadless } from "../components/cascader";
 import type { CascaderProps } from "../components/cascader";
 import { cn, mergeSlots } from "../utils/cn";
-import { fieldChromeClasses, fieldClassesByState, fieldLabelClasses } from "./field";
+import {
+  fieldChromeClassesFrom,
+  fieldClassesByState,
+  fieldLabelClasses,
+  type FieldVariant,
+} from "./field";
 import { listBoxClasses, listBoxViewportClasses } from "./listbox";
 import { popoverClasses } from "./popover";
 
@@ -12,10 +17,11 @@ const hintFooterClasses = /* @__PURE__ */ cn(
 const hintRowClasses = "flex items-center gap-x-2 whitespace-nowrap text-xs text-foreground";
 const hintKeyClasses = "kbd bg-muted text-muted-fg";
 
-const rootBaseClasses = /* @__PURE__ */ cn(
-  fieldClassesByState(undefined, "keyboard"),
-  "cursor-pointer has-[[aria-expanded=true]]:border-primary",
-);
+const rootShellClasses = (disabled: boolean | undefined, variant: FieldVariant) =>
+  /* @__PURE__ */ cn(
+    fieldClassesByState(disabled, "keyboard", variant),
+    disabled ? undefined : "cursor-pointer has-[[aria-expanded=true]]:border-primary",
+  );
 
 const breadcrumbClasses = "w-full min-w-0 overflow-x-auto";
 
@@ -43,11 +49,17 @@ const listBoxClassesInPanel = {
   viewport: /* @__PURE__ */ cn(listBoxViewportClasses, "max-h-56"),
 };
 
-export function Cascader({ className, classNames, disabled, label, fieldClassNames, ...props }: CascaderProps) {
+export function Cascader({
+  className,
+  classNames,
+  disabled,
+  label,
+  fieldClassNames,
+  variant = "default",
+  ...props
+}: CascaderProps & { variant?: FieldVariant }) {
   const { root: rootOverride, ...slots } = classNames ?? {};
-  const root = disabled
-    ? fieldClassesByState(true)
-    : rootBaseClasses;
+  const root = rootShellClasses(disabled, variant);
   return (
     <CascaderHeadless
       {...props}
@@ -55,8 +67,8 @@ export function Cascader({ className, classNames, disabled, label, fieldClassNam
       label={label}
       fieldClassNames={mergeSlots(
         {
-          ...fieldChromeClasses,
-          label: fieldLabelClasses(disabled),
+          ...fieldChromeClassesFrom(variant),
+          label: fieldLabelClasses(disabled, undefined, variant),
         },
         fieldClassNames,
       )}

@@ -1,13 +1,14 @@
 import { Input as InputHeadless } from "../components/input";
 import type { InputProps } from "../components/input";
 import { cn, mergeSlots } from "../utils/cn";
-import { fieldChromeClasses, fieldLabelClasses } from "./field";
+import { fieldChromeClassesFrom, fieldLabelClasses } from "./field";
 import {
   fieldAddonClasses,
   fieldClassesByState,
   fieldInputClasses,
   fieldInputDisabledClasses,
   fieldTrailingClasses,
+  type FieldVariant,
 } from "./field";
 
 export type { InputProps } from "../components/input";
@@ -19,12 +20,18 @@ const inputPartClasses = {
   trailing: fieldTrailingClasses,
 };
 
-export function Input({ className, classNames, disabled, label, leading, trailing, ...props }: InputProps) {
+export function Input({
+  className,
+  classNames,
+  disabled,
+  label,
+  leading,
+  trailing,
+  fieldClassNames,
+  variant = "default",
+  ...props
+}: InputProps & { variant?: FieldVariant }) {
   const floating = Boolean(label);
-  const fieldClassNames = {
-    ...fieldChromeClasses,
-    label: fieldLabelClasses(disabled),
-  };
   return (
     <InputHeadless
       {...props}
@@ -32,11 +39,17 @@ export function Input({ className, classNames, disabled, label, leading, trailin
       disabled={disabled}
       leading={leading}
       trailing={trailing}
-      fieldClassNames={fieldClassNames}
+      fieldClassNames={mergeSlots(
+        {
+          ...fieldChromeClassesFrom(variant),
+          label: fieldLabelClasses(disabled, undefined, variant),
+        },
+        fieldClassNames,
+      )}
       classNames={mergeSlots(
         {
           ...inputPartClasses,
-          field: fieldClassesByState(disabled),
+          field: fieldClassesByState(disabled, "focus-within", variant),
           root: disabled ? fieldInputDisabledClasses : fieldInputClasses,
           leading: floating
             ? fieldAddonClasses
@@ -47,7 +60,11 @@ export function Input({ className, classNames, disabled, label, leading, trailin
         },
         {
           ...classNames,
-          field: /* @__PURE__ */ cn(fieldClassesByState(disabled), classNames?.field, className),
+          field: /* @__PURE__ */ cn(
+            fieldClassesByState(disabled, "focus-within", variant),
+            classNames?.field,
+            className,
+          ),
         },
       )}
     />

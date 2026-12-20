@@ -71,7 +71,8 @@ Writing `tabIndex={-1}` on the trigger takes it out of the tab order; once progr
 | `chevronNode` | `React.ReactNode` | Replaces the chevron at the trigger's trailing end |
 | `name` | `string` | Renders a hidden input with that name so the value joins native form submission; on change it dispatches `change` on the hidden field for re-validation |
 | `disabled` | `boolean` | Natively disables the trigger and forces the panel closed, defaults to `false` |
-| `className` | `string` | Trigger class; defaults to `w-full min-w-0 max-w-[20rem]` (max 20rem) |
+| `className` | `string` | Trigger class; can override trigger height / padding / font-size; defaults to `w-full min-w-0 max-w-[20rem]` (max 20rem). Use `classNames.field` for the field shell width |
+| `variant` | `'default' \| 'flat'` | Frame variant: `default` keeps the border and background; `flat` drops radius, border and default background (the floating label adds no notch fill) for paper sheets and embedded surfaces |
 | `style` | `React.CSSProperties` | Inline style on the trigger |
 | `classNames` | `{ panel?; list?; footer?; label?; option?; value?; chevron?; empty?; suffix?; hint?; hintKey? }` — all `string` | `panel` styles the outer panel; `list` the inner scroll list; `footer` the keyboard-hint row at the bottom, `hint` its hint group and `hintKey` the keycaps; the rest are group label, option, value, chevron, the suffix box around the chevron and the empty state |
 | `styles` | `{ panel? }` — all `React.CSSProperties` | Panel inline style; the panel caps at 20rem and at viewport width minus 1rem |

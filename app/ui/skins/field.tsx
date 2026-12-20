@@ -2,6 +2,10 @@ import { Field as FieldHeadless } from "../components/field";
 import type { FieldProps } from "../components/field";
 import { cn, mergeSlots } from "../utils/cn";
 
+export type FieldVariant = "default" | "flat";
+
+const flatFrameClasses = "rounded-none border-0 bg-transparent";
+
 export const fieldBaseClasses =
   "relative flex min-h-control w-full min-w-0 max-w-[20rem] items-center motion-frame";
 
@@ -29,8 +33,15 @@ export const fieldDisabledClasses = /* @__PURE__ */ cn(
 
 export type FieldRingLane = "focus-within" | "keyboard";
 
-export const fieldClassesByState = (disabled?: boolean, ring: FieldRingLane = "focus-within") =>
-  disabled ? fieldDisabledClasses : ring === "keyboard" ? fieldKeyboardClasses : fieldClasses;
+export const fieldClassesByState = (
+  disabled?: boolean,
+  ring: FieldRingLane = "focus-within",
+  variant: FieldVariant = "default",
+) =>
+  /* @__PURE__ */ cn(
+    disabled ? fieldDisabledClasses : ring === "keyboard" ? fieldKeyboardClasses : fieldClasses,
+    variant === "flat" && flatFrameClasses,
+  );
 
 export const fieldFrameClasses = "rounded-md border-frame border-border borderless:border-0";
 
@@ -65,16 +76,27 @@ export const fieldPartClasses = {
   suffix: fieldTrailingClasses,
 };
 
-export const fieldFloatingLabelClasses =
+const fieldFloatingLabelBaseClasses =
   "absolute start-3 top-0 z-10 origin-left text-sm leading-5 " +
   "translate-y-[var(--padding-snug)] transition-[translate,scale,padding] duration-sm ease-frame " +
-  "group-data-[float=up]:z-20 group-data-[float=up]:-translate-y-2.5 group-data-[float=up]:scale-75 " +
-  "group-data-[float=up]:bg-background group-data-[float=up]:px-1.5";
+  "group-data-[float=up]:z-20 group-data-[float=up]:-translate-y-2.5 group-data-[float=up]:scale-75";
 
-export const fieldLabelClasses = (disabled?: boolean, multiline?: boolean) =>
+const fieldFloatingLabelNotchClasses = "group-data-[float=up]:bg-background group-data-[float=up]:px-1.5";
+
+export const fieldFloatingLabelClasses = /* @__PURE__ */ cn(
+  fieldFloatingLabelBaseClasses,
+  fieldFloatingLabelNotchClasses,
+);
+
+export const fieldLabelClasses = (
+  disabled?: boolean,
+  multiline?: boolean,
+  variant: FieldVariant = "default",
+) =>
   /* @__PURE__ */ cn(
     "block select-none text-sm control-label",
-    fieldFloatingLabelClasses,
+    fieldFloatingLabelBaseClasses,
+    variant === "flat" ? undefined : fieldFloatingLabelNotchClasses,
     multiline && "translate-y-3",
     disabled && "text-disabled-fg",
   );
@@ -94,15 +116,30 @@ export const fieldChromeClasses = {
     "bg-background text-sm leading-5 font-field text-destructive-independent truncate transition-opacity duration-sm opacity-0 data-[error=true]:opacity-100",
 };
 
-export function Field({ className, classNames, disabled, label, ...props }: FieldProps) {
+export const fieldChromeClassesFrom = (variant: FieldVariant = "default") =>
+  variant === "flat"
+    ? {
+        ...fieldChromeClasses,
+        error: /* @__PURE__ */ cn(fieldChromeClasses.error, flatFrameClasses),
+      }
+    : fieldChromeClasses;
+
+export function Field({
+  className,
+  classNames,
+  disabled,
+  label,
+  variant = "default",
+  ...props
+}: FieldProps & { variant?: FieldVariant }) {
   return (
     <FieldHeadless
       {...props}
       label={label}
       disabled={disabled}
-      className={/* @__PURE__ */ cn(fieldClassesByState(disabled), className)}
+      className={/* @__PURE__ */ cn(fieldClassesByState(disabled, "focus-within", variant), className)}
       classNames={mergeSlots(
-        label !== null && label !== undefined ? { label: fieldLabelClasses(disabled) } : {},
+        label !== null && label !== undefined ? { label: fieldLabelClasses(disabled, undefined, variant) } : {},
         classNames,
       )}
     />

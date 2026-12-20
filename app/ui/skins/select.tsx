@@ -2,10 +2,11 @@ import { Select as SelectHeadless } from "../components/select";
 import type { SelectClassNames, SelectProps } from "../components/select";
 import { cn, mergeSlots } from "../utils/cn";
 import {
-  fieldChromeClasses,
+  fieldChromeClassesFrom,
   fieldClassesByState,
   fieldLabelClasses,
   fieldSuffixOverlayClasses,
+  type FieldVariant,
 } from "./field";
 import { listBoxOptionActiveClasses } from "./listbox";
 
@@ -13,9 +14,9 @@ export type { SelectProps } from "../components/select";
 
 const chevronClasses =
   "size-4 shrink-0 transition-transform duration-sm data-[open=true]:rotate-180 data-[open=true]:text-primary-independent";
-const shellFieldClasses = (disabled: boolean | undefined) =>
+const shellFieldClasses = (disabled: boolean | undefined, variant: FieldVariant) =>
   /* @__PURE__ */ cn(
-    fieldClassesByState(disabled, "keyboard"),
+    fieldClassesByState(disabled, "keyboard", variant),
     disabled ? undefined : "cursor-pointer has-[[data-open]]:border-primary",
   );
 
@@ -56,18 +57,18 @@ const defaultSlots = {
 
 export const selectClasses = defaultSlots;
 
-function selectSlots(disabled: boolean | undefined, classNames?: SelectClassNames, className?: string) {
+function selectSlots(disabled: boolean | undefined, variant: FieldVariant, classNames?: SelectClassNames) {
   return mergeSlots(
     {
       ...defaultSlots,
       value: valueClasses,
-      field: shellFieldClasses(disabled),
+      field: shellFieldClasses(disabled, variant),
       suffix: fieldSuffixOverlayClasses,
       panel: panelClasses,
       option: optionClasses,
       label: labelClasses,
     },
-    { ...classNames, field: /* @__PURE__ */ cn(classNames?.field, className) },
+    classNames,
   );
 }
 
@@ -75,10 +76,12 @@ export function selectSkinProps({
   disabled,
   className,
   classNames,
+  variant = "default",
 }: {
   disabled?: boolean;
   className?: string;
   classNames?: SelectClassNames;
+  variant?: FieldVariant;
 } = {}) {
   return {
     className: /* @__PURE__ */ cn(
@@ -86,34 +89,38 @@ export function selectSkinProps({
       disabled && "cursor-not-allowed",
       className,
     ),
-    classNames: selectSlots(disabled, classNames),
+    classNames: selectSlots(disabled, variant, classNames),
   };
 }
 
-export function Select({ className, classNames, label, disabled, fieldClassNames, ...props }: SelectProps) {
+export function Select({
+  className,
+  classNames,
+  label,
+  disabled,
+  fieldClassNames,
+  variant = "default",
+  ...props
+}: SelectProps & { variant?: FieldVariant }) {
   const hasLabel = label !== null && label !== undefined;
+  const skin = selectSkinProps({ disabled, className, classNames, variant });
   return (
     <SelectHeadless
       {...props}
       fieldClassNames={mergeSlots(
         {
-          ...fieldChromeClasses,
-          label: fieldLabelClasses(disabled),
+          ...fieldChromeClassesFrom(variant),
+          label: fieldLabelClasses(disabled, undefined, variant),
         },
         fieldClassNames,
       )}
       disabled={disabled}
       label={label ?? undefined}
-      className={/* @__PURE__ */ cn(
-        triggerClasses,
-        disabled && "cursor-not-allowed",
-      )}
-      classNames={mergeSlots(
-        {
-          ...selectSlots(disabled, classNames, className),
-          value: hasLabel ? floatValueClasses : valueClasses,
-        },
-      )}
+      className={skin.className}
+      classNames={mergeSlots({
+        ...skin.classNames,
+        value: hasLabel ? floatValueClasses : valueClasses,
+      })}
     />
   );
 }

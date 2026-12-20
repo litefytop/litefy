@@ -52,6 +52,7 @@ fieldset 式字段框。悬浮判定为 `Boolean(label) && (prefix || focused ||
 | `classNames` | `{ label?; prefix?; suffix? }`  | 三槽自定义类名                             |
 | `styles`    | `{ label?; prefix?; suffix? }`  | 三槽内联样式                               |
 | `className` | `string`                        | 字段框自定义类名                           |
+| `variant`   | `'default' \| 'flat'`           | 外壳外观变体：`default` 描边 + 背景；`flat` 去掉圆角、描边与默认背景（浮动标签不补底色），供纸面 / 嵌入宿主场景使用；其余字段控件同此档 |
 | `role`      | `string`                        | 容器角色，可覆盖，默认 `group`             |
 | `...props`  | `React.ComponentProps<"div">`   | 支持全部 div 原生属性                      |
 

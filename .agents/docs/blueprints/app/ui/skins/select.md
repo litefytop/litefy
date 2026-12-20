@@ -18,7 +18,7 @@
 5. 组标签：`h-control` 固定 44px + `control-text` + `foreground`，`px-3`。
 6. 选项行：`h-control` 固定 44px + `px-3` + `text-sm`；高亮只吃 `listBoxOptionActiveClasses`（`data-[highlighted=true]` 一条道，`accent` 背景 + `accent-fg`）——**不挂 `hover:` 半边**；选中（`data-[selected=true]`）只加最重字重不加色；禁用（`data-[disabled=true]`）选独立禁用类串，禁用色 + `cursor-not-allowed`，不挂高亮类、指针不接管。
 7. 空态：`foreground` 小字。
-8. 组合导出：`selectClasses`（全槽）；`selectSkinProps({ size, disabled, className, classNames })` 控制槽整注入（`className` = 壳体 field 串，`classNames` = 全槽）。壳体三槽归 field 皮肤；只缺外框 / 箭头的宿主用 field 的 `fieldClassesByState` / 覆层车道自行装配。
+8. 组合导出：`selectClasses`（全槽）；`selectSkinProps({ disabled, className, classNames, variant })` 控制槽整注入（`className` = 触发钮类串，叠在既有 `triggerClasses` 之后并交给 headless 的 `Button.className`，可覆盖高度 / 内距 / 字号；`classNames` = 全槽，其中 `classNames.field` 管字段壳；`variant` 缺省 `"default"`，`"flat"` 走 `fieldClassesByState(disabled, "keyboard", variant)`、`fieldLabelClasses(disabled, undefined, variant)` 与 `fieldChromeClassesFrom(variant)`）。壳体三槽归 field 皮肤；只缺外框 / 箭头的宿主用 field 的 `fieldClassesByState` / 覆层车道自行装配。
 9. 专属令牌：无。触发件不设 hover 描边（字段壳家族一律透明面无 hover）。
 10. 紧凑档位 `size`：`"regular"`（默认）与 `"compact"`。壳体组装处就地承担 compact：高度经 `compactHeightClasses` 重答 `[--height-control:var(--height-compact)] [--height-field:var(--height-compact)]` + `rounded-none border-hair bg-background shadow-frame`；触发钮左内距 `ps-2`、右内距 `pe-7`；面板 `w-auto min-w-40 rounded-none p-1`（去宽度锁，无圆角即免圆角补偿）；选项行与组标签 `h-7`；浮动标签补 `translate-y-1`；禁用走既有独立类串。
 12. 按钮触发形态不在本文件：`DropdownSelect` 独立成 `skins/dropdown-select.tsx`，单向从本文件取 `selectClasses` 浮层槽；本文件不得为它导入 `button`，按需闭包只留 `field` / `listbox` / `floating-position`。

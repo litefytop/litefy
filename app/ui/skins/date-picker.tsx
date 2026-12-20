@@ -1,7 +1,7 @@
 import { DatePicker as DatePickerHeadless } from "../components/date-picker";
 import type { DatePickerClassNames, DatePickerProps } from "../components/date-picker";
 import { buttonInlineClasses } from "./button";
-import { fieldClassesByState, fieldLabelClasses } from "./field";
+import { fieldClassesByState, fieldLabelClasses, type FieldVariant } from "./field";
 import {
   calendarClasses,
   calendarInPanelClasses,
@@ -40,7 +40,8 @@ export const datePickerClasses = {
   invalid: "text-xs text-destructive-independent",
 };
 
-const rootDisabledClasses = /* @__PURE__ */ cn(fieldClassesByState(true), "cursor-not-allowed");
+const rootDisabledClasses = (variant: FieldVariant) =>
+  /* @__PURE__ */ cn(fieldClassesByState(true, "focus-within", variant), "cursor-not-allowed");
 
 const triggerDisabledClasses =
   "min-h-field min-w-0 flex-1 flex cursor-not-allowed items-center border-0 bg-transparent ps-3 p-0 text-left font-field text-sm leading-5 text-disabled-fg outline-none";
@@ -50,42 +51,61 @@ const trailingCloseDisabledClasses = /* @__PURE__ */ cn(
   "inline-flex min-h-[var(--height-field)] min-w-[var(--height-field)] shrink-0 items-center justify-center p-0 pointer-events-none",
 );
 
-export function datePickerFieldSkin(disabled?: boolean): typeof datePickerClasses {
-  return disabled
-    ? {
+export function datePickerFieldSkin(disabled?: boolean, variant: FieldVariant = "default"): typeof datePickerClasses {
+  if (!disabled) {
+    return variant === "flat"
+      ? {
+          ...datePickerClasses,
+          root: /* @__PURE__ */ cn(
+            fieldClassesByState(false, "keyboard", variant),
+            "cursor-pointer",
+            "has-[[data-open]]:border-primary",
+          ),
+          label: /* @__PURE__ */ fieldLabelClasses(undefined, undefined, variant),
+        }
+      : datePickerClasses;
+  }
+  return {
         ...datePickerClasses,
-        label: /* @__PURE__ */ fieldLabelClasses(true),
-        root: rootDisabledClasses,
+        label: /* @__PURE__ */ fieldLabelClasses(true, undefined, variant),
+        root: rootDisabledClasses(variant),
         trigger: triggerDisabledClasses,
         icon: "inline-flex min-h-[var(--height-field)] min-w-[var(--height-field)] shrink-0 items-center justify-center text-disabled-fg",
         trailingClose: trailingCloseDisabledClasses,
-      }
-    : datePickerClasses;
+      };
 }
 
 export function datePickerSkinProps({
   disabled,
   className,
   classNames,
+  variant = "default",
 }: {
   disabled?: boolean;
   className?: string;
   classNames?: DatePickerClassNames;
+  variant?: FieldVariant;
 } = {}): DatePickerClassNames {
   const { calendar: calendarOverride, root: rootOverride, ...field } = classNames ?? {};
-  const fieldSkin = datePickerFieldSkin(disabled);
+  const fieldSkin = datePickerFieldSkin(disabled, variant);
   return {
     ...mergeSlots(fieldSkin, { ...field, root: /* @__PURE__ */ cn(fieldSkin.root, rootOverride, className) }),
     calendar: mergeStateSlots(calendarClasses, calendarOverride),
   };
 }
 
-export function DatePicker({ className, classNames, disabled, ...props }: DatePickerProps) {
+export function DatePicker({
+  className,
+  classNames,
+  disabled,
+  variant = "default",
+  ...props
+}: DatePickerProps & { variant?: FieldVariant }) {
   return (
     <DatePickerHeadless
       {...props}
       disabled={disabled}
-      classNames={datePickerSkinProps({ disabled, className, classNames })}
+      classNames={datePickerSkinProps({ disabled, className, classNames, variant })}
     />
   );
 }

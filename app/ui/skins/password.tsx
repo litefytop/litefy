@@ -1,11 +1,12 @@
 import { Password as PasswordHeadless } from "../components/password";
 import type { PasswordProps } from "../components/password";
 import { cn, mergeSlots } from "../utils/cn";
-import { fieldChromeClasses, fieldLabelClasses } from "./field";
+import { fieldChromeClassesFrom, fieldLabelClasses } from "./field";
 import {
   fieldClassesByState,
   fieldInputClasses,
   fieldInputDisabledClasses,
+  type FieldVariant,
 } from "./field";
 
 export type { PasswordProps } from "../components/password";
@@ -39,7 +40,14 @@ export const passwordPartClasses = {
   hintKey: hintKeyClasses,
 };
 
-export function Password({ className, classNames, disabled, label, ...props }: PasswordProps) {
+export function Password({
+  className,
+  classNames,
+  disabled,
+  label,
+  variant = "default",
+  ...props
+}: PasswordProps & { variant?: FieldVariant }) {
   return (
     <PasswordHeadless
       {...props}
@@ -47,12 +55,12 @@ export function Password({ className, classNames, disabled, label, ...props }: P
       label={label}
       fieldClassNames={mergeSlots(
         {
-          ...fieldChromeClasses,
-          label: fieldLabelClasses(disabled),
+          ...fieldChromeClassesFrom(variant),
+          label: fieldLabelClasses(disabled, undefined, variant),
         },
         props.fieldClassNames,
       )}
-      className={/* @__PURE__ */ cn(fieldClassesByState(disabled), className)}
+      className={/* @__PURE__ */ cn(fieldClassesByState(disabled, "focus-within", variant), className)}
       classNames={mergeSlots(
         {
           ...passwordPartClasses,

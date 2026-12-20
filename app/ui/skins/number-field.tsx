@@ -1,12 +1,13 @@
 import { NumberField as NumberFieldHeadless } from "../components/number-field";
 import type { NumberFieldProps } from "../components/number-field";
-import { cn, mergeStateSlots } from "../utils/cn";
+import { cn, mergeSlots, mergeStateSlots } from "../utils/cn";
 import {
   fieldAddonClasses,
-  fieldChromeClasses,
+  fieldChromeClassesFrom,
   fieldClassesByState,
   fieldLabelClasses,
   fieldTrailingClasses,
+  type FieldVariant,
 } from "./field";
 
 
@@ -37,32 +38,35 @@ const shellChromeClasses =
   "relative min-h-[calc(var(--height-field)+2px)] items-stretch motion-frame";
 const shellPlainLayoutClasses = "flex w-full min-w-0 max-w-[20rem] [&>*]:m-0";
 
-const shellPlainLayout = /* @__PURE__ */ cn(
-  fieldClassesByState(false),
-  shellChromeClasses,
-  shellPlainLayoutClasses,
-);
-const shellPlainDisabledLayout = /* @__PURE__ */ cn(
-  fieldClassesByState(true),
-  "text-disabled-fg shadow-frame select-none cursor-not-allowed",
-  shellChromeClasses,
-  shellPlainLayoutClasses,
-);
-
 export function numberFieldSkinProps({
   disabled,
   label,
+  variant = "default",
 }: {
   disabled?: boolean;
   label?: NumberFieldProps["label"];
+  variant?: FieldVariant;
 }): {
   className: string;
   classNames: NonNullable<NumberFieldProps["classNames"]>;
   fieldClassNames: NonNullable<NumberFieldProps["fieldClassNames"]>;
 } {
   const floating = Boolean(label);
+  const shell = disabled
+    ? /* @__PURE__ */ cn(
+        fieldClassesByState(true, "focus-within", variant),
+        "text-disabled-fg shadow-frame select-none cursor-not-allowed",
+        shellChromeClasses,
+        shellPlainLayoutClasses,
+      )
+    : /* @__PURE__ */ cn(
+        fieldClassesByState(false, "focus-within", variant),
+        shellChromeClasses,
+        shellPlainLayoutClasses,
+      );
+  const chrome = fieldChromeClassesFrom(variant);
   return {
-    className: disabled ? shellPlainDisabledLayout : shellPlainLayout,
+    className: shell,
     classNames: {
       root: ({ disabled: isDisabled }) =>
         isDisabled ? plainValueDisabledClasses : plainValueClasses,
@@ -73,10 +77,10 @@ export function numberFieldSkinProps({
     },
     fieldClassNames: floating
       ? {
-          ...fieldChromeClasses,
-          label: fieldLabelClasses(disabled),
+          ...chrome,
+          label: fieldLabelClasses(disabled, undefined, variant),
         }
-      : fieldChromeClasses,
+      : chrome,
   };
 }
 
@@ -85,15 +89,17 @@ export function NumberField({
   classNames,
   disabled,
   label,
+  fieldClassNames,
+  variant = "default",
   ...props
-}: NumberFieldProps) {
-  const skinProps = numberFieldSkinProps({ disabled, label });
+}: NumberFieldProps & { variant?: FieldVariant }) {
+  const skinProps = numberFieldSkinProps({ disabled, label, variant });
   return (
     <NumberFieldHeadless
       {...props}
       label={label}
       disabled={disabled}
-      fieldClassNames={skinProps.fieldClassNames}
+      fieldClassNames={mergeSlots(skinProps.fieldClassNames, fieldClassNames)}
       className={/* @__PURE__ */ cn(skinProps.className, className)}
       classNames={mergeStateSlots(skinProps.classNames, classNames)}
     />

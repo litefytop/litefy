@@ -25,10 +25,10 @@ export function DropdownSelect({ className, classNames, disabled, align = "end",
       align={align}
       matchTriggerWidth={false}
       chevronNode={false}
-      className={face}
+      className={/* @__PURE__ */ cn(face, className)}
       classNames={mergeSlots(
         {
-          field: /* @__PURE__ */ cn(fieldClasses, className),
+          field: fieldClasses,
           value: valueClasses,
           panel: panelClasses,
           list: selectClasses.list,
