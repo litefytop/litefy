@@ -12,7 +12,7 @@ const frameClasses =
 const headClasses = "overflow-hidden";
 
 const bodyClasses =
-  "min-h-50 max-h-64 overflow-y-auto overflow-x-clip";
+  "min-h-50 max-h-[calc(10*(var(--height-control)+var(--border-width-hair)))] overflow-y-auto overflow-x-clip";
 
 const baseClasses = "m-0 w-full border-collapse text-sm leading-5 tabular-nums";
 

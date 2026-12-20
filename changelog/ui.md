@@ -2,6 +2,10 @@
 
 Components, skins and schemes — the source consumers pull through the registry (`npx litefy add` / `npx litefy update`). This version is the `version` field in `litefy.json` and what `litefy update` compares against; it is separate from the npm package version, which belongs to the CLI track (`changelog/cli.md`). Newest first: each release adds a `## x.y.z` section at the top, and `litefy update` reads the first heading as the latest version.
 
+## 0.19.3
+
+- Table body default height cap fits ten rows (user decision 2026-12-20): the skin's body `max-h` changes from a fixed 16rem (256px) to `calc(10 * (var(--height-control) + var(--border-width-hair)))`, so the scroll viewport holds ten rows plus their hairline dividers at every density tier (standard 370px, compact 330px, coarse 450px) and matches virtual scrolling's default ten-row window; an explicit `bodyHeight` still overrides the cap inline, and the skin blueprint drops the old aspect-video stage rationale.
+
 ## 0.19.2
 
 - Breaking: remove the DataTable toolbar (user decision 2026-12-20) — `toolbar` / `toolbarExtra` and the built-in column menu are gone, so DataTable renders the table only and filter bars, action controls and column pickers live outside the table as siblings above it, as in the table page templates (the demos move FilterCombobox into an external wrapping filter bar above the table). `visibleColumns` / `columnOrder` stay as plain config props; `defaultVisibleColumns` / `onVisibleColumnsChange` / `defaultColumnOrder` / `onColumnOrderChange` are removed with the menu. The `toolbar` / `columnsButton` / `columnsPanel` / `columnsRow` / `columnsRowLabel` class slots and the `columnsLabel` copy go too, `TableGrid` drops its `toolbar` slot, and the AI skill's `references/data.md` now has consumers compose the filter bar above the table (wrapping rows, `Collapse` or `Popover` for extra fields).
