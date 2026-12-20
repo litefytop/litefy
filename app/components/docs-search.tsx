@@ -91,18 +91,21 @@ function navItemsFromTree(tree: Root, pagesLabel: string): CommandConfig[] {
   return out;
 }
 
+const MAX_RESULTS = 8;
+
 function buildItems(data: unknown): CommandItemConfig[] {
   if (!Array.isArray(data)) return [];
   const seen = new Set<string>();
   const rows: CommandItemConfig[] = [];
   for (const [i, item] of data.entries()) {
+    if (rows.length >= MAX_RESULTS) break;
     const rec = item as unknown as {
       content?: unknown;
       breadcrumbs?: unknown[];
       url?: unknown;
       type?: unknown;
     };
-    if (rec.type === "text") continue;
+    if (rec.type !== "page") continue;
     const title =
       typeof rec.content === "string" || typeof rec.content === "number"
         ? String(rec.content).replaceAll(/<\/?mark>/gu, "")
