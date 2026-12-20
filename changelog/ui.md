@@ -2,6 +2,12 @@
 
 Components, skins and schemes — the source consumers pull through the registry (`npx litefy add` / `npx litefy update`). This version is the `version` field in `litefy.json` and what `litefy update` compares against; it is separate from the npm package version, which belongs to the CLI track (`changelog/cli.md`). Newest first: each release adds a `## x.y.z` section at the top, and `litefy update` reads the first heading as the latest version.
 
+## 0.21.0
+
+- Breaking: the bundled label utilities `control-text` and `control-label` are removed and label typography returns to atomic classes (user decision 2026-12-20): replace `control-text` with `text-label leading-label font-label tracking-label case-label` and `control-label` with `font-label tracking-label case-label`; font size and line height are answered by the consumer again (`text-label` / `leading-label` or core size tiers). `cn` now registers `font-label` / `case-label` as bundled groups in both directions and folds `text-label` / `leading-label` / `tracking-label` into the core `font-size` / `leading` / `tracking` groups, so any typographic override swaps the classes cleanly instead of leaving dead bundle classes or needing `!important`.
+- `--font-mono` in all four schemes (minimal, flat-minimal, neo-brutalist, neon-gradient) and the factory snapshot gains CJK fallbacks (`"PingFang SC"`, `"Microsoft YaHei"`, `"Noto Sans SC"` before the `monospace` generic): controls that speak in mono (buttons, segments, labels) render CJK characters in proper Chinese UI faces instead of the browser's default fixed-width face; Latin mono rendering is unchanged.
+- Dialog, Drawer and the Image zoom viewer close on backdrop clicks only when the press and the release both land on the backdrop: a pointerdown inside the panel (for example selecting text) that releases on the backdrop no longer dismisses, and neither does a press on the backdrop that releases inside the panel; a plain click on the backdrop still closes.
+
 ## 0.20.1
 
 - `Table` skips selection bookkeeping when `selectable` is off: no `Set` rebuild over selected keys and no per-row key mapping on render; the selection branch shares constant empty values instead.

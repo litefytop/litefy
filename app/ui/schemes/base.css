@@ -83,22 +83,6 @@
   font-weight: var(--font-weight-strong);
 }
 
-@utility control-label {
-  font-family: var(--font-mono);
-  font-weight: var(--font-weight-strong);
-  letter-spacing: var(--tracking-label);
-  text-transform: var(--text-transform-label);
-}
-
-@utility control-text {
-  font-size: var(--text-label);
-  line-height: var(--leading-label);
-  font-family: var(--font-mono);
-  font-weight: var(--font-weight-strong);
-  letter-spacing: var(--tracking-label);
-  text-transform: var(--text-transform-label);
-}
-
 @utility field-invalid {
   &:is([data-invalid="true"], [aria-invalid="true"]) {
     border-color: var(--color-destructive-independent);

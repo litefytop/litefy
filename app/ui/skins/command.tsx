@@ -63,7 +63,7 @@ const searchIconClasses = "size-4";
 const itemLabelClasses = "min-w-0 truncate font-field";
 const itemDescriptionClasses = "min-w-0 truncate text-xs opacity-80";
 const itemMetaClasses = "shrink-0 text-xs opacity-80";
-const labelClasses = "px-2 py-1.5 text-xs control-label text-foreground";
+const labelClasses = "px-2 py-1.5 text-xs font-label tracking-label case-label text-foreground";
 
 const emptyClasses = "flex flex-1 items-center justify-center text-sm text-foreground";
 

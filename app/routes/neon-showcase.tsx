@@ -681,12 +681,12 @@ function PaletteBlock({ t, lang }: { t: T; lang: Lang }) {
 
 const DEMO_BRAND =
   "inline-flex h-11 cursor-pointer items-center justify-center rounded-pill border-control border-border bg-primary px-6 " +
-  "control-text text-primary-fg shadow-frame motion-frame " +
+  "text-label leading-label font-label tracking-label case-label text-primary-fg shadow-frame motion-frame " +
   "hover:bg-primary-hover hover:shadow-frame-hover focus-visible:focus-ring";
 
 const DEMO_PRESS =
   "inline-flex h-11 cursor-pointer items-center justify-center rounded-pill border-control border-border bg-primary px-6 " +
-  "control-text text-primary-fg shadow-frame " +
+  "text-label leading-label font-label tracking-label case-label text-primary-fg shadow-frame " +
   "[transition-property:color,background-color,border-color,background-position,box-shadow] " +
   "[transition-duration:300ms,300ms,300ms,500ms,0ms] ease-frame " +
   "hover:bg-primary-hover hover:shadow-frame-hover active:shadow-frame-active focus-visible:focus-ring";
@@ -792,7 +792,7 @@ function LawsBlock({ t }: { t: T }) {
 
 function TypeBlock({ t }: { t: T }) {
   const ty = t.type;
-  const labelCls = "control-text";
+  const labelCls = "text-label leading-label font-label tracking-label case-label";
   const groups: {
     caption: string;
     rows: { sample: string; spec: string; className: string; stack?: boolean }[];

@@ -5,7 +5,7 @@ import { cn } from "../utils/cn";
 
 export const buttonLayoutClasses = "inline-flex items-center justify-center";
 
-const buttonInlineFaceClasses = /* @__PURE__ */ cn("control-text motion-frame", "[&_svg]:size-4");
+const buttonInlineFaceClasses = /* @__PURE__ */ cn("text-label leading-label font-label tracking-label case-label motion-frame", "[&_svg]:size-4");
 const buttonTextLayoutClasses = "h-control gap-x-2 text-nowrap";
 
 export const buttonInlineClasses = /* @__PURE__ */ cn(

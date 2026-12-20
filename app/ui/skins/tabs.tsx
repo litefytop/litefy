@@ -63,14 +63,14 @@ const triggerLineLayoutVerticalClasses =
 const triggerLineHorizontalClasses = /* @__PURE__ */ cn(
   triggerLineLayoutHorizontalClasses,
   "cursor-pointer",
-  "text-sm control-label text-nowrap typo-secondary",
+  "text-sm font-label tracking-label case-label text-nowrap typo-secondary",
   "data-[state=inactive]:hover:border-border data-[state=inactive]:hover:text-foreground",
   "data-[state=active]:border-b-primary data-[state=active]:text-foreground data-[state=active]:font-strong",
 );
 const triggerLineVerticalClasses = /* @__PURE__ */ cn(
   triggerLineLayoutVerticalClasses,
   "cursor-pointer",
-  "text-sm control-label text-nowrap typo-secondary",
+  "text-sm font-label tracking-label case-label text-nowrap typo-secondary",
   "data-[state=inactive]:hover:border-border data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-fg",
   "data-[state=active]:border-s-primary data-[state=active]:bg-primary data-[state=active]:text-primary-fg data-[state=active]:font-strong",
 );
@@ -80,7 +80,7 @@ const triggerButtonLayoutClasses =
 const triggerButtonClasses = /* @__PURE__ */ cn(
   triggerButtonLayoutClasses,
   "cursor-pointer",
-  "text-sm control-label text-nowrap typo-secondary",
+  "text-sm font-label tracking-label case-label text-nowrap typo-secondary",
   "data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-fg",
   "data-[state=active]:bg-primary data-[state=active]:text-primary-fg data-[state=active]:font-strong",
 );
@@ -92,14 +92,14 @@ const triggerCardLayoutVerticalClasses =
 const triggerCardHorizontalClasses = /* @__PURE__ */ cn(
   triggerCardLayoutHorizontalClasses,
   "cursor-pointer",
-  "text-sm control-label text-nowrap typo-secondary",
+  "text-sm font-label tracking-label case-label text-nowrap typo-secondary",
   "data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-fg",
   "data-[state=active]:border-border data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:font-strong",
 );
 const triggerCardVerticalClasses = /* @__PURE__ */ cn(
   triggerCardLayoutVerticalClasses,
   "cursor-pointer",
-  "text-sm control-label text-nowrap typo-secondary",
+  "text-sm font-label tracking-label case-label text-nowrap typo-secondary",
   "data-[state=inactive]:hover:bg-accent data-[state=inactive]:hover:text-accent-fg",
   "data-[state=active]:border-border data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:font-strong",
 );

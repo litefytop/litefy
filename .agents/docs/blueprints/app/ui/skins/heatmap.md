@@ -11,6 +11,6 @@
 
 1. 组合（自上而下）：同「做什么」。
 2. 单元格：矩形默认无描边；`data-[hovered=true]` 补 `stroke-foreground` + `stroke-1` 描出当前格；格色由骨架按同族色阶内联（运行期数据色）。
-3. 标签：行 / 列标签 `fill-foreground` + `text-xs` + `control-label`。
-4. 读数行：`mt-2 h-5 truncate` + `text-xs` + `leading-body` + `control-label` + `typo-secondary` + `tabular-nums`；画布读数读 `typo-secondary`，不读 `muted-fg`。
+3. 标签：行 / 列标签 `fill-foreground` + `text-xs` + `font-label tracking-label case-label`。
+4. 读数行：`mt-2 h-5 truncate` + `text-xs` + `leading-body` + `font-label tracking-label case-label` + `typo-secondary` + `tabular-nums`；画布读数读 `typo-secondary`，不读 `muted-fg`。
 5. 专属令牌：无。

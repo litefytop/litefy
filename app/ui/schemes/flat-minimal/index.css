@@ -184,7 +184,7 @@
   --font-sans: Inter, system-ui, sans-serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
-    monospace;
+    "PingFang SC", "Microsoft YaHei", "Noto Sans SC", monospace;
   --text-h1: 1.75rem;
   --text-h2: 1.375rem;
   --text-h3: 1.25rem;

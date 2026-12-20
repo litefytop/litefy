@@ -26,7 +26,7 @@ const imageClasses: ImageClassNames = {
 
 const bodyClasses = "p-4";
 
-const titleClasses = "m-0 text-sm leading-5 control-label";
+const titleClasses = "m-0 text-sm leading-5 font-label tracking-label case-label";
 
 const descriptionClasses = "mt-1 text-xs leading-4 text-foreground";
 

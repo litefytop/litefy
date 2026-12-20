@@ -42,7 +42,7 @@ const contentClasses = /* @__PURE__ */ cn(
 
 const metaClasses = "text-xs leading-4";
 
-const headingClasses = "block min-w-0 text-sm leading-5 control-label";
+const headingClasses = "block min-w-0 text-sm leading-5 font-label tracking-label case-label";
 
 const descriptionClasses = "text-sm leading-5";
 

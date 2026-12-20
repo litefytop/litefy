@@ -8,7 +8,7 @@ const toggleLayoutClasses =
 const toggleClasses = /* @__PURE__ */ cn(
   toggleLayoutClasses,
   "cursor-pointer",
-  "text-sm control-label text-foreground motion-frame",
+  "text-sm font-label tracking-label case-label text-foreground motion-frame",
   "aria-pressed:bg-primary aria-pressed:text-primary-fg",
 );
 

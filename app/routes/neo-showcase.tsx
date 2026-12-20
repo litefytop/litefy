@@ -451,7 +451,7 @@ function SiteHeader({ t, lang }: { t: T; lang: Lang }) {
           className="neo-nav-fit border-2 border-border [&>*:not(:first-child)]:border-s-2 [&>*:not(:first-child)]:border-border"
           classNames={{
             more:
-              "gap-x-1 px-2 text-xs! font-sans! font-black! tracking-widest! " +
+              "gap-x-1 px-2 text-xs font-sans font-black tracking-widest " +
               "hover:no-underline hover:bg-foreground hover:text-background",
             chevron: "size-3.5",
           }}
@@ -676,7 +676,7 @@ function LawsSection({ t }: { t: T }) {
 }
 function TypeSection({ t }: { t: T }) {
   const ty = t.type;
-  const labelCls = "control-text";
+  const labelCls = "text-label leading-label font-label tracking-label case-label";
   const groups: {
     caption: string;
     rows: { sample: string; spec: string; className: string; stack?: boolean }[];

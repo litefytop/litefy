@@ -19,7 +19,7 @@ const centerClasses =
   "data-[variant=pie]:h-12";
 
 const centerLabelClasses =
-  "max-w-20 truncate text-xs leading-4 control-label text-foreground";
+  "max-w-20 truncate text-xs leading-4 font-label tracking-label case-label text-foreground";
 
 const centerValueClasses = "text-h3 leading-head font-strong text-foreground";
 

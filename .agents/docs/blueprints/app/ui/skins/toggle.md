@@ -1,6 +1,6 @@
 # Toggle 皮肤（app/ui/skins/toggle.tsx）
 
-做什么：Toggle 皮肤——`min-h-control min-w-0` + px 基础档 + `gap-x-2` + `text-sm` + `control-label` + `text-foreground` + `cursor-pointer select-none` + `rounded-sm`；按下（`aria-[pressed=true]`）换 `primary` 实底 + `primary-fg` 前景（solid 方案；无加粗、无下划线）；无 hover；选中态切换为颜色瞬时对调，过渡走 `motion-frame`；禁用选独立禁用类串，禁用色 + `cursor-not-allowed`，不挂 hover / active。
+做什么：Toggle 皮肤——`min-h-control min-w-0` + px 基础档 + `gap-x-2` + `text-sm` + `font-label tracking-label case-label` + `text-foreground` + `cursor-pointer select-none` + `rounded-sm`；按下（`aria-[pressed=true]`）换 `primary` 实底 + `primary-fg` 前景（solid 方案；无加粗、无下划线）；无 hover；选中态切换为颜色瞬时对调，过渡走 `motion-frame`；禁用选独立禁用类串，禁用色 + `cursor-not-allowed`，不挂 hover / active。
 
 ## 组合
 
@@ -9,7 +9,7 @@
 
 ## 步骤
 
-1. 按下按钮（Toggle）：文字钮形态——`min-h-control min-w-0` + px 基础档 + `gap-x-2` + `text-sm` + `control-label` + `text-foreground` + `cursor-pointer select-none` + `rounded-sm`；按下换 `primary` 实底 + `primary-fg`；无 hover；`motion-frame`；禁用独立类串。
+1. 按下按钮（Toggle）：文字钮形态——`min-h-control min-w-0` + px 基础档 + `gap-x-2` + `text-sm` + `font-label tracking-label case-label` + `text-foreground` + `cursor-pointer select-none` + `rounded-sm`；按下换 `primary` 实底 + `primary-fg`；无 hover；`motion-frame`；禁用独立类串。
 2. 用法分工：互不绑定的独立开关逐个使用 Toggle；一组相关选项用 ToggleGroup（同文件）。
 3. 专属令牌：无。
 

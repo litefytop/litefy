@@ -12,5 +12,5 @@
 
 1. 组合（自上而下）：同「做什么」。
 2. 梯形层：无描边；`transition-opacity duration-sm`，`data-[dimmed=true]` 折到 35% 显；层色由骨架内联（运行期色板）。
-3. 标签区：层名 `fill-foreground` + `text-xs` + `control-label`；阶段值 `typo-secondary fill-current` + `text-xs` + `tabular-nums`。
+3. 标签区：层名 `fill-foreground` + `text-xs` + `font-label tracking-label case-label`；阶段值 `typo-secondary fill-current` + `text-xs` + `tabular-nums`。
 4. 专属令牌：无。

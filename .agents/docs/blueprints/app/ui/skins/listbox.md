@@ -18,7 +18,7 @@
    - 独立列表行：键盘高亮与指针 hover 共吃共享 accent 车道；接管列表（默认）hover 由骨架写同一 `highlightIndex`，`pointerHighlight={false}` 的阅读型列表保留 `hover:` 半边。`listBoxItemDisabledClasses` 为禁用行车道。
 4. 行：regular 档 `px-3 py-snug`——行保持块布局，44 下限由 padding 反解而非 min-height；`text-sm` + `font-field`；行分隔 `border-b-hair`（末行无线）。
 5. 紧凑档位 `size`：`"regular"`（默认）与 `"compact"`。compact：行 `px-2 py-1`（28px）、去行分隔线、组头同紧凑 `px-2 py-1`；高亮车道、阅读档、禁用与宽度车道沿用 regular；宿主仍可用 `bare`。
-6. 组头：底色条 + `py-snug`（44 命中梯）+ `text-sm leading-5` + `control-label` + `foreground`，同款下分隔。
+6. 组头：底色条 + `py-snug`（44 命中梯）+ `text-sm leading-5` + `font-label tracking-label case-label` + `foreground`，同款下分隔。
 7. 空态：`foreground` 小字，`px-3 py-2`。
 8. 组合导出：`listBoxClasses` / `listBoxPartClasses` / `listBoxViewportClasses` / `listBoxFrameClasses` 供宿主装配；`listBoxPanelRowClasses` 供只改布局的宿主叠用；`listBoxOptionActiveClasses` 只给自绘列表行的宿主（Select、MultiSelect、FilterCombobox）取用。
 9. 专属令牌：无。

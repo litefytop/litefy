@@ -36,11 +36,11 @@ const connectorVerticalClasses =
   "w-px flex-1 bg-primary data-[state=upcoming]:bg-track-line";
 
 const titleBaseClasses =
-  "control-label data-[state=upcoming]:text-foreground data-[clickable=true]:cursor-pointer";
+  "font-label tracking-label case-label data-[state=upcoming]:text-foreground data-[clickable=true]:cursor-pointer";
 const titleHorizontalClasses = /* @__PURE__ */ cn(titleBaseClasses, "text-xs leading-none text-center");
 const titleVerticalClasses = /* @__PURE__ */ cn(titleBaseClasses, "text-start text-sm leading-none");
-const titleDisabledHorizontalClasses = "control-label cursor-not-allowed text-xs leading-none text-center text-disabled-fg";
-const titleDisabledVerticalClasses = "control-label cursor-not-allowed text-start text-sm leading-none text-disabled-fg";
+const titleDisabledHorizontalClasses = "font-label tracking-label case-label cursor-not-allowed text-xs leading-none text-center text-disabled-fg";
+const titleDisabledVerticalClasses = "font-label tracking-label case-label cursor-not-allowed text-start text-sm leading-none text-disabled-fg";
 
 const titleClassesByState = (
   vertical: boolean,

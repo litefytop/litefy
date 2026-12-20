@@ -15,7 +15,7 @@
 3. 媒体 `media`：`shrink-0 overflow-hidden`，横排定宽方形（示例值 `size-16` + `rounded-md`）；竖排条头短幅通栏（示例值 `w-full` + `h-24` + `rounded-sm`，固定高度而非宽高比）；图片由媒体盒吃满并 `object-cover`。媒体缺席时不留空盒。
 4. 文本块 `content`：`min-w-0 flex-1 flex flex-col`——条头、摘要、字段、脚注与时间依次成行。`data-[compact=true]` 时改 `flex-row flex-wrap items-baseline justify-between gap-x-3`（条头靠左、明细区靠右同一水平流）。条头值可为 `<a>`，下划线由消费方在 `primary.render` 里给出（`underline underline-offset-4`）；字段区自身再用 `flex-row flex-wrap` 承接紧凑字段。
 5. 元信息 `meta`：`text-xs leading-4`，与条头同处文本块、位于条头之前，只承载分类、日期一类短标注；不靠灰字弱化层级（禁透明度弱化）。
-6. 条头 `heading`：`block min-w-0 text-sm leading-5 control-label`——不截断不省略，长标题自然换行。
+6. 条头 `heading`：`block min-w-0 text-sm leading-5 font-label tracking-label case-label`——不截断不省略，长标题自然换行。
 7. 摘要 `description`：`text-sm leading-5`，位于条头之下、字段行之上，承载 2–3 行说明；自然换行不截断。
 8. 明细区 `body`：基础 `flex flex-col`；横排 `data-[layout=row]:flex-row flex-wrap items-baseline justify-end gap-x-3`；紧凑态由 `content` 的 `justify-between` 把明细区推到行末（`body` 自身不压 `justify`）；竖排维持行式节奏，不插 `gap-y`。
 9. 字段行 `field`：基础 `flex items-baseline gap-x-3 py-1`；竖排 `data-[layout=card]:justify-between` + `not-last:border-b-hair`，横排 `data-[layout=row]:gap-x-1` 且无分隔线；紧凑态 `data-[compact=true]:gap-x-3`；值自然换行不截断。

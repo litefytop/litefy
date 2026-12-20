@@ -14,7 +14,7 @@
 1. 视口：`className` 落在组根——默认独立形态 `listBoxClasses.viewport` + `listBoxWidthClasses.sm`（宽上限 20rem）；`bare`（默认 false）为真时换 `listBoxViewportClasses`，消费方 `className` 追加在最后。
 2. 行：每个选项传入完整槽位类串——常规行 `flex-row-reverse justify-between` + `flex min-h-control items-center gap-x-4 px-3 py-snug border-b-hair border-border text-sm leading-5 font-field select-none last:border-b-0 cursor-pointer text-foreground hover:bg-accent hover:text-accent-fg motion-frame`；禁用行同布局换 `cursor-not-allowed bg-disabled text-disabled-fg`。标签文字靠左、复选框靠右。
 3. 复选框：原生 `input[type=checkbox]` 可见——`size-4 shrink-0 accent-primary`（禁用 `cursor-not-allowed accent-primary`）；指示器包装 span 只做 `inline-flex shrink-0 items-center`，内置 Check 图标以 `hidden` 藏掉。选项自带的 `classNames` 经 `mergeSlots` 后缀覆盖。
-4. 分组条目：`classNames.label` `px-3 py-snug border-b-hair border-border text-sm leading-5 control-label`；`classNames.section` 取 `flex flex-col`；组标签 `block w-full ps-2 mb-1 select-none text-sm control-label`。
+4. 分组条目：`classNames.label` `px-3 py-snug border-b-hair border-border text-sm leading-5 font-label tracking-label case-label`；`classNames.section` 取 `flex flex-col`；组标签 `block w-full ps-2 mb-1 select-none text-sm font-label tracking-label case-label`。
 5. 专属令牌：无。
 
 ## 导出

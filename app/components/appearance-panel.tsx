@@ -210,7 +210,7 @@ export function AppearancePanel({
       >
         <div className="flex flex-col gap-4 p-3">
           <div className="flex items-center justify-between gap-1">
-            <span className="shrink-0 text-label control-label text-foreground">{t.theme}</span>
+            <span className="shrink-0 text-label font-label tracking-label case-label text-foreground">{t.theme}</span>
             <SegmentGroup
               aria-label={t.theme}
               className="min-w-0"
@@ -221,7 +221,7 @@ export function AppearancePanel({
           </div>
 
           <div className="flex items-center justify-between gap-1">
-            <span className="shrink-0 text-label control-label text-foreground">{t.motion}</span>
+            <span className="shrink-0 text-label font-label tracking-label case-label text-foreground">{t.motion}</span>
             <SegmentGroup
               aria-label={t.motion}
               className="min-w-0"
@@ -232,7 +232,7 @@ export function AppearancePanel({
           </div>
 
           <section className="flex flex-col gap-2">
-            <h2 className="m-0 text-label control-label text-foreground">{t.styles}</h2>
+            <h2 className="m-0 text-label font-label tracking-label case-label text-foreground">{t.styles}</h2>
             <ListBox
               bare
               width="xl"

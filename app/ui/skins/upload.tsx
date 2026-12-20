@@ -27,7 +27,7 @@ const hiddenInputClasses =
   "absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]";
 const hiddenInputDisabledClasses = /* @__PURE__ */ cn(hiddenInputClasses, "cursor-not-allowed");
 
-const labelClasses = "text-sm leading-5 control-label";
+const labelClasses = "text-sm leading-5 font-label tracking-label case-label";
 
 const hintClasses = "text-xs leading-body font-field text-foreground";
 const hintDisabledClasses = "text-xs leading-body font-field text-disabled-fg";

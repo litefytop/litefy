@@ -13,7 +13,7 @@ const headerClasses = "m-0 p-1";
 const separatorClasses = "m-0 border-t-hair border-border";
 
 const labelClasses =
-  "m-0 px-3 py-snug text-sm leading-5 control-label text-foreground";
+  "m-0 px-3 py-snug text-sm leading-5 font-label tracking-label case-label text-foreground";
 
 const itemButtonBaseClasses =
   "flex w-full items-center gap-2 px-3 py-snug text-sm/5 text-left";

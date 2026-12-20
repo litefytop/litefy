@@ -30,7 +30,7 @@ const gridClasses =
 const weekClasses = "grid grid-cols-7 data-[cols=3]:grid-cols-3";
 
 const weekdayClasses = ({ disabled }: SlotState) =>
-  "flex h-8 items-center justify-center text-xs control-label " +
+  "flex h-8 items-center justify-center text-xs font-label tracking-label case-label " +
   (disabled ? "text-disabled-fg" : "text-foreground");
 
 const dayBaseClasses =

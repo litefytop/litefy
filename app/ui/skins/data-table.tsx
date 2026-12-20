@@ -18,7 +18,7 @@ const dataTableValueRowClasses =
   "motion-frame hover:bg-accent hover:text-accent-fg has-[:checked]:font-strong";
 
 const headCellClasses = /* @__PURE__ */ cn(
-  "border-0 px-3 py-1 text-left text-sm/5 control-label",
+  "border-0 px-3 py-1 text-left text-sm/5 font-label tracking-label case-label",
   "data-[align=right]:text-right data-[align=center]:text-center",
   "data-sortable:cursor-pointer data-sortable:select-none",
   "data-sortable:hover:bg-accent data-sortable:hover:text-accent-fg",

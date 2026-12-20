@@ -50,7 +50,7 @@ export default function Demo() {
         <h2 className="m-0 text-h3 font-strong">Settings</h2>
 
         <section className="flex flex-col gap-1">
-          <h3 className="m-0 text-sm control-label">Appearance</h3>
+          <h3 className="m-0 text-sm font-label tracking-label case-label">Appearance</h3>
           <Row title="Theme" description="Light, dark, or follow the system.">
             <SegmentGroup
               aria-label="Theme"
@@ -74,7 +74,7 @@ export default function Demo() {
         </section>
 
         <section className="flex flex-col gap-1">
-          <h3 className="m-0 text-sm control-label">Notifications</h3>
+          <h3 className="m-0 text-sm font-label tracking-label case-label">Notifications</h3>
           <Row title="Digest frequency" description="How often to send the summary email.">
             <div className="w-36">
               <Select
@@ -94,7 +94,7 @@ export default function Demo() {
         </section>
 
         <section className="flex flex-col gap-1">
-          <h3 className="m-0 text-sm control-label">Privacy</h3>
+          <h3 className="m-0 text-sm font-label tracking-label case-label">Privacy</h3>
           <Row title="Public profile" description="Anyone with the link can view your profile.">
             <Switch aria-label="Public profile" checked={profileOn} onCheckedChange={setProfileOn} />
           </Row>

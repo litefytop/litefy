@@ -25,4 +25,4 @@ export const FACTORY_RADIUS_BASE = "12px";
 
 export const FACTORY_FONT_SANS = "\"Gill Sans\", \"Gill Sans MT\", Calibri, sans-serif";
 
-export const FACTORY_FONT_MONO = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace";
+export const FACTORY_FONT_MONO = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", monospace";

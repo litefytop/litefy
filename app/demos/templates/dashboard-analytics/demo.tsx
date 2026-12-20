@@ -90,7 +90,7 @@ function Panel({
   return (
     <section className="flex min-w-0 flex-col gap-3 rounded-lg border-frame border-border bg-background p-4 shadow-block">
       <div className="flex items-baseline justify-between gap-3">
-        <h3 className="m-0 text-sm control-label">{title}</h3>
+        <h3 className="m-0 text-sm font-label tracking-label case-label">{title}</h3>
         {meta ? <span className="text-xs font-field typo-secondary">{meta}</span> : null}
       </div>
       {children}

@@ -108,7 +108,7 @@ demo 只放规矩：本文是 demo 的标准模板与各组件的当前口径。
 - radar：`basic` 双系列（Litefy / Baseline）不传 `color`——首档吃 `anchored` 的 `--chart` 锚定色，次档吃首档邻域（40° 外最近分类色），与图例、悬停高亮同源。
 - radio：`basic` 用 `RadioGroup`、`disabled` 整组禁用、`compact` 组形态紧凑档（14px 圆环、28px 行、无外环光环）。
 - density：两张 `card` 并排对照（Standard / Compact，同套 `Input` + `SegmentGroup` + 按钮）——`compare` 仅右卡挂 `density-compact`；`restore` 是一张 `density-compact` 卡内嵌 `density-regular` 块（紧凑面板里的标准控件块）；文档页迁 `utility/density`。
-- segment：场景为选常用字号（12 / 14 / 16 / 18），组上方带 `Font size` 标签（`text-sm control-label`）——`basic` 受控默认 14、`variants` 只演示 borderless 默认 16、`disabled` 整组禁用；纯文字方案另设一例：`text-equal`（长短混合标签 `Status`：All / In progress / Completed，等宽分栏，无按内容宽档）。
+- segment：场景为选常用字号（12 / 14 / 16 / 18），组上方带 `Font size` 标签（`text-sm font-label tracking-label case-label`）——`basic` 受控默认 14、`variants` 只演示 borderless 默认 16、`disabled` 整组禁用；纯文字方案另设一例：`text-equal`（长短混合标签 `Status`：All / In progress / Completed，等宽分栏，无按内容宽档）。
 - select / multi-select：`basic`（未选中态）、`flat`（扁平外壳单实例带默认选中值）、`field`（单实例带 label，已选值让标签上浮）、`label-top`（顶部标签，带默认选中值）、`error`（select 选中不支持项 / multi-select 超过 2 项时 `invalid` + `error`，正常值不报错）、`disabled`；field 只演示标签与触发同体，不配回显段；按钮触发形态归 `dropdown-select/`，`select/` 不再配 `dropdown`。
 - native-select 两件：`basic` 分组选项受控单实例、`flat` 扁平外壳单实例带默认选中值；直接返回组件。
 - combobox 四件：`basic` 静态候选带 label 单实例、`flat` 扁平外壳单实例、`async` 异步分页检索、`disabled`；直接返回组件。

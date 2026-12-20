@@ -186,7 +186,7 @@ export default function Demo() {
           </header>
 
           <section className="flex flex-col gap-3">
-            <h3 className="m-0 text-sm control-label">Recent documents</h3>
+            <h3 className="m-0 text-sm font-label tracking-label case-label">Recent documents</h3>
             <List
               aria-label="Recent documents"
               data={DOCUMENTS}

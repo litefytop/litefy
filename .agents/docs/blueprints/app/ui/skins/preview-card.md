@@ -14,5 +14,5 @@
 1. 卡框：同「做什么」；消费者 `className` 与 `classNames.root` 经 `cn` 合并交骨架；浮动态默认上限先于消费者类串合并，消费者可用 `data-[floating=true]:max-w-*` 覆盖。
 2. 触发件：链接观感——链接文字色 + 无下划线，hover 补下划线并加深。
 3. 图片槽：Image 零件叠 `h-40` + `border-hair` + 底色方案自答 + `shadow-surface`，图片铺满裁切。
-4. 正文：`p-4`；标题 `text-sm leading-5 control-label`；描述 `mt-1` + `text-xs leading-4` + `foreground`。
+4. 正文：`p-4`；标题 `text-sm leading-5 font-label tracking-label case-label`；描述 `mt-1` + `text-xs leading-4` + `foreground`。
 5. 专属令牌：无。

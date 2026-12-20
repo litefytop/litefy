@@ -13,7 +13,7 @@
 2. 圆环：`size-4` + `rounded-pill` + `border-hair` 描边——未选中空心（`bg-background` 不透明衬底 + `shadow-unchecked` 外环：画布色间隙 2px + `muted-fg` 外环 2px，与 `shadow-checked` 足迹同 24px）；选中实心（`:has(:checked)`）免边框、`bg-primary` 填满 16px 全盘 + 共享 `shadow-checked` 双层光环，无圆点零件；`has-[:focus-visible]:focus-ring-halo` 焦点环（见 `schemes.md`「共享角色类」第 6 条）；`motion-frame`。
 3. label 行：字号行高方案自答 + `font-field` + `gap-x-4`；禁用（`:has(:disabled)`）选独立禁用类串，使用 `disabled` / `disabled-fg` 与 `cursor-not-allowed`。
 4. RadioGroup：方向为皮肤 wrapper 自有 `orientation` prop（骨架不收方向），解析两套类串——纵向默认紧贴栈（禁纵向间距）；横向换行铺开，允许 `gap-x-4`。
-5. 组标签：与 Field label 同档（`block ps-2 select-none text-sm control-label`），与选项间 4px（`mb-1`）；横向取向时 `w-full` 独占首行。
+5. 组标签：与 Field label 同档（`block ps-2 select-none text-sm font-label tracking-label case-label`），与选项间 4px（`mb-1`）；横向取向时 `w-full` 独占首行。
 6. 覆盖折入：Radio 的 `className` 折进 label 槽、Group 的外观合进每个 option——自装式选项仍保圆环。
 7. 紧凑档位 `size`：`"regular"`（默认）与 `"compact"`，`Radio` 与 `RadioGroup` 同收（Group 透传给每个 option）。compact 是原生档——input 不再隐藏、去掉绝对定位命中区，直接以浏览器原生 radio 呈现（`size-3.5` 定档 14px，选中色 `accent-primary`），indicator 不自绘（类串置空），label 行 `min-h-7` + `gap-x-2`；焦点环由浏览器原生绘制、皮肤零焦点类；禁用档独立组串：input `cursor-not-allowed`，label `text-disabled-fg` + `cursor-not-allowed`。
 8. 专属令牌：无。

@@ -1,6 +1,6 @@
 # Breadcrumb 皮肤（app/ui/skins/breadcrumb.tsx）
 
-做什么：Breadcrumb 皮肤——`text-sm` 字号加 label 声（`control-label`），行高 `leading-relaxed`；属行内文字豁免车道，链接不撑高行盒。
+做什么：Breadcrumb 皮肤——`text-sm` 字号加 label 声（`font-label tracking-label case-label`），行高 `leading-relaxed`；属行内文字豁免车道，链接不撑高行盒。
 
 ## 组合
 

@@ -81,7 +81,7 @@ export const FACTORY_PRESET_SNAPSHOT: StylePresetSnapshot = {
   },
   fonts: {
     sans: '"Gill Sans", "Gill Sans MT", Calibri, sans-serif',
-    mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+    mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", monospace',
   },
 };
 

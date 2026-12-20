@@ -36,7 +36,7 @@ const panelClasses =
   "flex-col [&:popover-open]:flex";
 const listClasses = "min-h-0 flex-1 overflow-y-auto outline-none";
 
-const labelClasses = "flex h-control items-center px-3 control-text text-foreground";
+const labelClasses = "flex h-control items-center px-3 text-label leading-label font-label tracking-label case-label text-foreground";
 const emptyClasses = "px-3 py-2 text-sm leading-5 text-foreground";
 const optionClasses = /* @__PURE__ */ cn(
   "flex h-control cursor-pointer select-none items-center px-3 text-sm leading-5",

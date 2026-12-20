@@ -20,7 +20,7 @@ const labelBaseClasses =
   "items-center justify-center rounded-md bg-primary";
 const labelClasses = /* @__PURE__ */ cn(
   labelBaseClasses,
-  "text-primary-fg text-sm/none tabular-nums control-label shadow-subtle truncate",
+  "text-primary-fg text-sm/none tabular-nums font-label tracking-label case-label shadow-subtle truncate",
   "not-empty:h-auto not-empty:w-auto not-empty:min-h-3.5 not-empty:min-w-3.5 not-empty:px-2",
 );
 

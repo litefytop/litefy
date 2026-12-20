@@ -32,7 +32,7 @@ export const dateTimePickerClasses = {
   panel: /* @__PURE__ */ cn(calendarInPanelClasses, calendarPanelWidthClasses, "gap-y-1"),
   time: "flex shrink-0 items-start gap-x-1.5 pt-[calc(var(--height-control)+var(--spacing))]",
   timeColumn: "flex min-w-0 flex-col gap-y-1",
-  timeHeader: "flex h-8 shrink-0 items-center justify-center text-xs control-label",
+  timeHeader: "flex h-8 shrink-0 items-center justify-center text-xs font-label tracking-label case-label",
   timeList:
     "h-[calc(6*var(--width-control))] max-h-none w-11 shrink-0 overflow-auto overscroll-contain rounded-sm border-hair border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden outline-none focus-visible:focus-ring",
   timeListRoot: "m-0 p-0 list-none",

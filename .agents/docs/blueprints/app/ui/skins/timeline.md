@@ -14,5 +14,5 @@
    - `horizontal`：`flex-row items-start`，条目转纵向列（脊柱在上、内容在下），条目间距 `pr-6`（末条 `pr-0`）。
 2. 脊柱：点与线的轴（`items-center`）；连接线以负缘延伸进条目间距空档、与下一项圆点相接（末条无连接线），圆点 `z-10` 盖住交接处——纵向 `w-px flex-1 -mb-6`，横向 `h-px flex-1 -mr-6`；`border` 描边色。
 3. 标记：默认 `size-3` 实心点——`rounded-pill` + 免边框 + `bg-primary` 实底配 `primary-fg`；条目自带图标（`:has(svg)`）换大号带环 treatment——`size-5` + `border-frame` + `border-border` + 底色方案自答。
-4. 内容列：`gap-0.5`；时间 `text-xs` + 等宽数字 + `control-label` + `foreground`；标题 `text-sm` + 最重字重 + `foreground`；描述 `text-sm` + `font-label` + `foreground`。
+4. 内容列：`gap-0.5`；时间 `text-xs` + 等宽数字 + `font-label tracking-label case-label` + `foreground`；标题 `text-sm` + 最重字重 + `foreground`；描述 `text-sm` + `font-label` + `foreground`。
 5. 专属令牌：无。

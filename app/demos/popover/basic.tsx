@@ -16,7 +16,7 @@ function Section({
 }) {
   return (
     <section className="flex flex-col gap-2">
-      <h3 className="m-0 text-sm control-label">{label}</h3>
+      <h3 className="m-0 text-sm font-label tracking-label case-label">{label}</h3>
       {children}
     </section>
   );

@@ -1,6 +1,6 @@
 # DatePicker 皮肤（app/ui/skins/date-picker.tsx）
 
-做什么：DatePicker 皮肤——字段根走 `fieldClassesByState(disabled, "keyboard")`（只认键盘 `:focus-visible` 出环，指针点开不出环，正本见 `skins/field.md` 第 2 条）+ `cursor-pointer` + `has-[[data-open]]:border-primary`——**焦点环只由字段框画一道**，内部触发按钮 `outline-none`；浮动标签 `label` 走 `"block select-none text-sm control-label"` + `fieldFloatingLabelClasses`。
+做什么：DatePicker 皮肤——字段根走 `fieldClassesByState(disabled, "keyboard")`（只认键盘 `:focus-visible` 出环，指针点开不出环，正本见 `skins/field.md` 第 2 条）+ `cursor-pointer` + `has-[[data-open]]:border-primary`——**焦点环只由字段框画一道**，内部触发按钮 `outline-none`；浮动标签 `label` 走 `"block select-none text-sm font-label tracking-label case-label"` + `fieldFloatingLabelClasses`。
 
 ## 组合
 

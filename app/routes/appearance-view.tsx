@@ -282,8 +282,8 @@ const SANS_OPTIONS = [
 
 const MONO_OPTIONS = [
   { value: FACTORY_SNAPSHOT.fonts.mono, label: "System mono" },
-  { value: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace', label: "JetBrains Mono" },
-  { value: 'ui-monospace, Consolas, "Courier New", monospace', label: "Consolas" },
+  { value: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", monospace', label: "JetBrains Mono" },
+  { value: 'ui-monospace, Consolas, "Courier New", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", monospace', label: "Consolas" },
 ];
 
 const MOTION_DEMOS = [

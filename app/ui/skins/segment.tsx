@@ -13,7 +13,7 @@ const segmentLayoutClasses =
 const segmentClasses = /* @__PURE__ */ cn(
   segmentLayoutClasses,
   "cursor-pointer",
-  "control-text text-foreground motion-frame",
+  "text-label leading-label font-label tracking-label case-label text-foreground motion-frame",
   "aria-checked:bg-primary aria-checked:text-primary-fg",
 );
 
@@ -26,7 +26,7 @@ export const segmentVariants = segmentClasses;
 
 const borderedShellClasses =
   "grid w-fit grid-flow-col auto-cols-fr *:min-w-0 gap-1 rounded-md border-hair border-border p-1 " +
-  "control-text text-nowrap text-foreground underline-offset-4";
+  "text-label leading-label font-label tracking-label case-label text-nowrap text-foreground underline-offset-4";
 
 const borderedCheckedBoxClasses =
   "aria-checked:border-control aria-checked:bg-primary aria-checked:text-primary-fg aria-checked:shadow-frame";

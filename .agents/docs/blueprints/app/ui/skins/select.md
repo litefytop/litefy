@@ -15,7 +15,7 @@
 2. 值与箭头：值截断（ellipsis + nowrap），值区 padding 恒定，空档 `data-empty:opacity-0` 让位；`suffix` 槽取 field 的覆层车道（`fieldSuffixOverlayClasses` / compact 档 `fieldSuffixOverlayCompactClasses`），`chevron`（`data-[open=true]:rotate-180` + 展开转 `primary`）本文件自答。
 3. 浮动标签（判据 `label` 非空）：`Field.label` 叠 `fieldFloatingLabelClasses`，禁用叠 `text-disabled-fg`；悬浮由 Field `data-float` 判定——有选中值 / 面板展开即悬挂，否则落回值线当空态文案。
 4. 面板：`max-h-64 overflow-hidden flex-col` + 展开态才挂 `[&:popover-open]:flex` 锁总高——`rounded-md` + `border-frame` + `accent` + `shadow-elevated`，内边距 `p-[calc(var(--radius-md)/2)]`；内层 `list` 槽 `min-h-0 flex-1 overflow-y-auto outline-none` 承担滚动、占满浮层，无底部提示行。宽度锁触发器（`data-float-match-width`）；非锚定面板下限走固定档：DropdownSelect 面板 `min-w-40`（`matchWidth` 精确同宽不受影响）；消费方经 `classNames.panel` 的 `min-w-*` 或 `styles.panel` 的 `minWidth` 接管。
-5. 组标签：`h-control` 固定 44px + `control-text` + `foreground`，`px-3`。
+5. 组标签：`h-control` 固定 44px + `text-label leading-label font-label tracking-label case-label` + `foreground`，`px-3`。
 6. 选项行：`h-control` 固定 44px + `px-3` + `text-sm`；高亮只吃 `listBoxOptionActiveClasses`（`data-[highlighted=true]` 一条道，`accent` 背景 + `accent-fg`）——**不挂 `hover:` 半边**；选中（`data-[selected=true]`）只加最重字重不加色；禁用（`data-[disabled=true]`）选独立禁用类串，禁用色 + `cursor-not-allowed`，不挂高亮类、指针不接管。
 7. 空态：`foreground` 小字。
 8. 组合导出：`selectClasses`（全槽）；`selectSkinProps({ disabled, className, classNames, variant })` 控制槽整注入（`className` = 触发钮类串，叠在既有 `triggerClasses` 之后并交给 headless 的 `Button.className`，可覆盖高度 / 内距 / 字号；`classNames` = 全槽，其中 `classNames.field` 管字段壳；`variant` 缺省 `"default"`，`"flat"` 走 `fieldClassesByState(disabled, "keyboard", variant)`、`fieldLabelClasses(disabled, undefined, variant)` 与 `fieldChromeClassesFrom(variant)`）。壳体三槽归 field 皮肤；只缺外框 / 箭头的宿主用 field 的 `fieldClassesByState` / 覆层车道自行装配。

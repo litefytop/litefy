@@ -94,7 +94,7 @@ export const fieldLabelClasses = (
   variant: FieldVariant = "default",
 ) =>
   /* @__PURE__ */ cn(
-    "block select-none text-sm control-label",
+    "block select-none text-sm font-label tracking-label case-label",
     fieldFloatingLabelBaseClasses,
     variant === "flat" ? undefined : fieldFloatingLabelNotchClasses,
     multiline && "translate-y-3",
@@ -102,12 +102,12 @@ export const fieldLabelClasses = (
   );
 
 export const fieldTopLabelClasses =
-  "block w-full ps-2 select-none text-sm control-label group-data-[disabled=true]:text-disabled-fg";
+  "block w-full ps-2 select-none text-sm font-label tracking-label case-label group-data-[disabled=true]:text-disabled-fg";
 
 export const fieldChromeClasses = {
   root: "group w-full min-w-0 max-w-[20rem] [&>*+*]:mt-1",
   control: "min-w-0 flex-1 [&>*+*]:mt-1",
-  label: "block ps-2 select-none text-sm control-label",
+  label: "block ps-2 select-none text-sm font-label tracking-label case-label",
   labelTop: fieldTopLabelClasses,
   required: "text-destructive-independent",
   description: "block h-5 ps-2 text-sm leading-body font-field text-foreground",

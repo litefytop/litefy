@@ -16,7 +16,7 @@ const ringClasses =
 const spokeClasses = "stroke-0.5";
 
 const labelClasses =
-  "fill-foreground text-xs control-label";
+  "fill-foreground text-xs font-label tracking-label case-label";
 
 const polygonClasses =
   "cursor-pointer [fill-opacity:0.14] stroke-1.5 [stroke-linejoin:round] " +

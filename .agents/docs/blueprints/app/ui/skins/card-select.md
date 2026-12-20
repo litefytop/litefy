@@ -14,5 +14,5 @@
 3. 指示器显隐（indicator prop，皮肤级，默认 true）：false 时包装换 `sr-only` 视觉隐藏（input 保持可达，标签点击、键盘焦点、`has-[:checked]` 取态不受影响），选中态只由卡面边框阴影表达。
 4. 内容列（content）：`flex min-w-0 flex-col gap-1`；title `text-sm leading-5 font-field`；description `text-xs leading-4`。
 5. 禁用：整卡切禁用串——根保留卡面结构换 `bg-disabled text-disabled-fg cursor-not-allowed`，不挂 hover / active / focus 变体；禁用不换阴影；input 换禁用类串。
-6. CardSelectGroup：根 `flex flex-col gap-y-5`；组标签 `block w-full ps-2 select-none text-sm control-label`，与首卡间距由根 gap 承担；消费方可经 className 换 grid 多列。
+6. CardSelectGroup：根 `flex flex-col gap-y-5`；组标签 `block w-full ps-2 select-none text-sm font-label tracking-label case-label`，与首卡间距由根 gap 承担；消费方可经 className 换 grid 多列。
 7. 覆盖折入：消费方 className 经骨架并入 label 槽（骨架把 className 追加到 `classNames.label`），皮肤不做 cn 折叠，禁用与显隐换串只在 `mergeSlots` 层完成。专属令牌：无。

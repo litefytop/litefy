@@ -108,6 +108,23 @@ const merge = /* @__PURE__ */ createCn({
         },
       ],
       duration: [{ duration: ["sm", "md", "lg", "frame"] }],
+      "font-size": ["text-label"],
+      leading: ["leading-label"],
+      tracking: ["tracking-label"],
+      "font-label": ["font-label"],
+      "case-label": ["case-label"],
+    },
+    // 标签声捆绑（font-label / case-label）是多轴捆绑类（字族/字重、大小写），
+    // 引擎默认不认识；双向登记后任何标签轴覆盖都会把整包类摘掉，不再残留多余
+    // class、也不再依赖 !important。tracking-label 与排版单轴 text-label /
+    // leading-label 一并并入核心同轴组，跨轴仍可自由组合。
+    conflictingClassGroups: {
+      "font-label": ["font-family", "font-weight"],
+      "case-label": ["text-transform"],
+      "font-family": ["font-label"],
+      "font-weight": ["font-label"],
+      tracking: ["tracking-label"],
+      "text-transform": ["case-label"],
     },
   },
 });

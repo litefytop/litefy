@@ -11,12 +11,12 @@ const gridClasses = "stroke-border";
 
 const axisClasses = "stroke-border";
 
-const labelClasses = "fill-foreground text-xs control-label";
+const labelClasses = "fill-foreground text-xs font-label tracking-label case-label";
 
 const barClasses = "transition-opacity duration-sm data-[dimmed=true]:opacity-35";
 
 const readoutClasses =
-  "mt-2 flex h-5 items-center gap-x-3 overflow-hidden text-xs leading-body control-label typo-secondary tabular-nums";
+  "mt-2 flex h-5 items-center gap-x-3 overflow-hidden text-xs leading-body font-label tracking-label case-label typo-secondary tabular-nums";
 
 const readoutCategoryClasses = "shrink-0 typo-secondary";
 

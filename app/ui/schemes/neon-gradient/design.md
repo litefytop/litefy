@@ -71,7 +71,7 @@ typography:
   sans:
     fontFamily: '"Segoe UI", "Helvetica Neue", system-ui, sans-serif'
   mono:
-    fontFamily: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace'
+    fontFamily: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", monospace'
   headline:
     fontFamily: '{typography.sans.fontFamily}'
     fontSize: 'clamp(2.25rem, 1.5rem + 3vw, 3.75rem)'

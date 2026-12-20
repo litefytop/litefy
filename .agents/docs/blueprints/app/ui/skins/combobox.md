@@ -14,7 +14,7 @@
 
 1. 组合：容器吃 `fieldClasses`（见 `skins/field.md`）+ `relative`——根不再用 `ComboboxField` 的根串；前后缀槽自带间距，容器不加 `gap-x-2`。
 2. 裸输入框（`input`）：`min-w-0 grow basis-0 self-stretch border-0 bg-transparent px-3 py-0 outline-none font-field text-sm`——透明融入壳面；有 trailing 时 `data-[trailing=true]:pr-9`；禁用由壳级 `disabled` 承担，内层输入挂 `pointer-events-none`（原生 `disabled` 保留）。
-3. 标签（`label`）：`"block select-none text-sm control-label"` + `fieldFloatingLabelClasses`（禁用叠 `text-disabled-fg`）——空值未聚焦时停在值线上即唯一空态文案（**不提供 placeholder**）；`start-3` 与输入框 `px-3` 对齐。
+3. 标签（`label`）：`"block select-none text-sm font-label tracking-label case-label"` + `fieldFloatingLabelClasses`（禁用叠 `text-disabled-fg`）——空值未聚焦时停在值线上即唯一空态文案（**不提供 placeholder**）；`start-3` 与输入框 `px-3` 对齐。
 4. 前缀（`leading`）：`inline-flex w-control shrink-0 self-stretch items-center justify-center`——44×44 整槽；**骨架不缺省渲染 `Search` 图标**（前缀存在时浮动标签恒浮起），装饰由消费方传。
 5. 后缀（`trailing`）：`pointer-events-none absolute inset-y-0 right-0 inline-flex w-control items-center justify-center`——44×44 整槽。
 6. 面板：`comboboxFieldClasses.content`（圆角补偿 `p-[calc(var(--radius-md)/2)]` 随配方自带），锚定字段组容器、宽度锁容器。

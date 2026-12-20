@@ -66,7 +66,7 @@ describe("字段标签位 labelPlacement", () => {
     expect(label.parentElement).toBe(root);
     expect(root.querySelector("[data-field-control]")?.previousElementSibling).toBe(label);
     expect(root.dataset.labelPlacement).toBe("top");
-    expect(label.className).toContain("control-label");
+    expect(label.className).toContain("font-label");
     expect(frame(container).querySelector("label")).toBeNull();
     expect(label.getAttribute("for")).toBe(input.id);
     expect(input.getAttribute("placeholder")).toBe("you@example.com");

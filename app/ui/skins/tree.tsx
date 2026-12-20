@@ -56,7 +56,7 @@ export const treeDisabledRowClasses = disabledClasses;
 export const treeRowClassesByState = rowClassesByState;
 
 export const treeLabelRowClasses =
-  "pt-4 pb-1 pe-3 text-xs leading-body control-label text-foreground " +
+  "pt-4 pb-1 pe-3 text-xs leading-body font-label tracking-label case-label text-foreground " +
   `${indentClasses} ${depthEval}`;
 export const treeIconBaseClasses =
   "inline-flex size-4 shrink-0 items-center justify-center [&_svg]:size-full";

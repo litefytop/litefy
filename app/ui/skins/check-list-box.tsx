@@ -20,8 +20,8 @@ const inputClasses = "size-4 shrink-0 cursor-pointer accent-primary";
 const inputDisabledClasses = "size-4 shrink-0 cursor-not-allowed accent-primary";
 const indicatorClasses = "inline-flex shrink-0 items-center";
 const iconClasses = "hidden";
-const groupHeadingClasses = "px-3 py-snug border-b-hair border-border text-sm leading-5 control-label";
-const groupLabelClasses = "block w-full ps-2 mb-1 select-none text-sm control-label";
+const groupHeadingClasses = "px-3 py-snug border-b-hair border-border text-sm leading-5 font-label tracking-label case-label";
+const groupLabelClasses = "block w-full ps-2 mb-1 select-none text-sm font-label tracking-label case-label";
 const sectionClasses = "flex flex-col";
 
 export function CheckListBox({

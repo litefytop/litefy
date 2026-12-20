@@ -10,7 +10,7 @@ const trackClasses = "stroke-border";
 
 const readoutClasses = "fill-foreground text-h3 leading-head font-strong tabular-nums";
 
-const labelClasses = "typo-secondary fill-current text-xs control-label";
+const labelClasses = "typo-secondary fill-current text-xs font-label tracking-label case-label";
 
 export function Gauge({ className, classNames, ...props }: GaugeProps) {
   const { root: rootOverride, ...slots } = classNames ?? {};

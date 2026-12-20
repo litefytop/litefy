@@ -4,7 +4,7 @@ import { cn, mergeSlots } from "../utils/cn";
 
 
 const rootClasses =
-  "text-sm leading-relaxed control-label";
+  "text-sm leading-relaxed font-label tracking-label case-label";
 
 const listClasses = "m-0 flex list-none flex-wrap items-center gap-x-4 p-0";
 

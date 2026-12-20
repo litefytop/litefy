@@ -11,5 +11,5 @@
 
 1. 组合：同「做什么」。
 2. 轨道：`stroke-border` 弱化底弧；数值弧色由骨架内联（运行期色板首色或 `color`）；端点圆头由骨架的描边属性承担。
-3. 读数：中心数值 `fill-foreground` + `text-h3` + `leading-head` + 最重字重 + `tabular-nums`；说明文字 `typo-secondary fill-current` + `text-xs` + `control-label`。
+3. 读数：中心数值 `fill-foreground` + `text-h3` + `leading-head` + 最重字重 + `tabular-nums`；说明文字 `typo-secondary fill-current` + `text-xs` + `font-label tracking-label case-label`。
 4. 专属令牌：无。

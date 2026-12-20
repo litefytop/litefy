@@ -20,7 +20,7 @@ const headRowClasses =
   "border-b-hair border-border bg-muted text-muted-fg";
 
 const headCellClasses =
-  "h-control border-0 px-3 text-left text-sm/5 control-label " +
+  "h-control border-0 px-3 text-left text-sm/5 font-label tracking-label case-label " +
   "data-[align=right]:text-right data-[align=center]:text-center";
 
 const headContentClasses =
@@ -42,7 +42,7 @@ const cellClasses =
 const emptyClasses = "border-0 px-3 py-6 text-center text-foreground";
 
 const captionClasses =
-  "py-2 text-center text-sm leading-5 control-label text-foreground";
+  "py-2 text-center text-sm leading-5 font-label tracking-label case-label text-foreground";
 
 const selectionClasses = "size-4 shrink-0 cursor-pointer accent-primary";
 

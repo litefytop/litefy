@@ -30,7 +30,7 @@ const selectAllClasses = ({ disabled }: SlotState) =>
 const partClasses = {
   panel: "flex min-w-0 flex-1 flex-col rounded-lg border-frame border-border shadow-surface",
   header:
-    "flex items-center justify-between gap-x-3 border-b-frame border-border px-4 py-2 text-sm control-label leading-body text-foreground",
+    "flex items-center justify-between gap-x-3 border-b-frame border-border px-4 py-2 text-sm font-label tracking-label case-label leading-body text-foreground",
   head: headClasses,
   count: "shrink-0 text-xs leading-none font-field text-foreground",
   body: "flex h-64 flex-col overflow-auto p-1",

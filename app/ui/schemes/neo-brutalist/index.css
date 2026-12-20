@@ -172,7 +172,7 @@
   --font-sans: Inter, system-ui, sans-serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
-    monospace;
+    "PingFang SC", "Microsoft YaHei", "Noto Sans SC", monospace;
   --text-base: 16px;
   --text-5xl: 48px;
   --text-6xl: 60px;

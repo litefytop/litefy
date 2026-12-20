@@ -63,11 +63,11 @@ export function checkboxClasses(disabled: boolean | undefined, overrides?: Check
 const groupClasses = {
   root: "flex flex-col",
   groupLabel:
-    "block w-full ps-2 mb-1 select-none text-sm control-label",
+    "block w-full ps-2 mb-1 select-none text-sm font-label tracking-label case-label",
   section:
-    "flex flex-col text-sm control-label text-foreground",
+    "flex flex-col text-sm font-label tracking-label case-label text-foreground",
   label:
-    "px-2 text-sm leading-5 control-label text-foreground",
+    "px-2 text-sm leading-5 font-label tracking-label case-label text-foreground",
 };
 
 export const checkboxGroupClasses = groupClasses;

@@ -128,7 +128,7 @@ export default function Demo() {
           <div className="flex-1 overflow-y-auto px-2 pb-3">
             {GROUPS.map((group) => (
               <section key={group.label} className="flex flex-col gap-1 py-2">
-                <h3 className="m-0 px-2 text-xs control-label typo-secondary">{group.label}</h3>
+                <h3 className="m-0 px-2 text-xs font-label tracking-label case-label typo-secondary">{group.label}</h3>
                 <ul className="flex flex-col gap-0.5">
                   {group.items.map((item) => (
                     <ConversationItem

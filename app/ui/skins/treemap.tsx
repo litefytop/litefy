@@ -8,10 +8,10 @@ const svgClasses = "mt-2 w-full";
 
 const tileClasses = "transition-opacity duration-sm data-[dimmed=true]:opacity-35";
 
-const labelClasses = "fill-primary-fg text-xs control-label tabular-nums";
+const labelClasses = "fill-primary-fg text-xs font-label tracking-label case-label tabular-nums";
 
 const readoutClasses =
-  "mt-2 h-5 truncate text-xs leading-body control-label typo-secondary tabular-nums";
+  "mt-2 h-5 truncate text-xs leading-body font-label tracking-label case-label typo-secondary tabular-nums";
 
 export function Treemap({ className, classNames, ...props }: TreemapProps) {
   const { root: rootOverride, ...slots } = classNames ?? {};

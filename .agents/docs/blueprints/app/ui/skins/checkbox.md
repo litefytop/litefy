@@ -16,7 +16,7 @@
 5. 文本层（`lineThrough` 开启才在 DOM）：label 行挂 `group/label`，`checkboxPartClasses.text` 以 `group-has-[:checked]/label:not-group-has-[:indeterminate]/label:line-through` 从 label 取态（decoration 色随文字色，不设过渡）。
 6. 覆盖折入：headless 把 `classNames.label` 与 `className` 挂同一元素，皮肤把消费方 `className` 折进 label 槽。
 7. 组合导出：`checkboxPartClasses`（input / indicator / label）供 Transfer 行、Table 批量行等复用。
-8. CheckboxGroup：纵向紧贴栈（禁纵向间距）；组标签与 Field label 同档（`block w-full ps-2 mb-1 select-none text-sm control-label`），与选项间 4px；分节标题 `text-sm` + `control-label` + `foreground`，小节标题同款。
+8. CheckboxGroup：纵向紧贴栈（禁纵向间距）；组标签与 Field label 同档（`block w-full ps-2 mb-1 select-none text-sm font-label tracking-label case-label`），与选项间 4px；分节标题 `text-sm` + `font-label tracking-label case-label` + `foreground`，小节标题同款。
 9. 尺寸档位：单一 44px 档，无 `size` prop、无 compact / dense 档。
 10. 专属令牌：无。
 （frame 阴影）承载面阴影并入 `--shadow-unchecked`，不再单独挂 `shadow-frame` 类。

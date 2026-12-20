@@ -12,5 +12,5 @@
 
 1. 组合（自上而下）：同「做什么」。
 2. 扇区：`cursor-pointer`、无边（`stroke-0`），透明度过渡 `duration-sm`；`data-[dimmed=true]` 折到 35% 显；SVG 呈现属性以任意属性挂载。
-3. 中心读数：donut 变体盖住圆心（`absolute inset-0`）、pie 变体落在盘下（`h-12`）；label `text-xs` + `control-label` + `foreground` + 截断，value `text-h3` + `leading-head` + 最重字重 + `foreground`；整块 `pointer-events-none`。
+3. 中心读数：donut 变体盖住圆心（`absolute inset-0`）、pie 变体落在盘下（`h-12`）；label `text-xs` + `font-label tracking-label case-label` + `foreground` + 截断，value `text-h3` + `leading-head` + 最重字重 + `foreground`；整块 `pointer-events-none`。
 4. 专属令牌：无（序列填色为运行期数据色）。

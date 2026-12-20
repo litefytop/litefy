@@ -79,7 +79,7 @@ export default function Demo() {
         </section>
 
         <section className="flex flex-col gap-3">
-          <h3 className="m-0 text-sm control-label">Recent activity</h3>
+          <h3 className="m-0 text-sm font-label tracking-label case-label">Recent activity</h3>
           <List
             aria-label="Recent activity"
             data={EVENTS}

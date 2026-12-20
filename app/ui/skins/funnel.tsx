@@ -9,7 +9,7 @@ const svgClasses = "mt-2 w-full";
 
 const bandClasses = "transition-opacity duration-sm data-[dimmed=true]:opacity-35";
 
-const labelClasses = "fill-foreground text-xs control-label";
+const labelClasses = "fill-foreground text-xs font-label tracking-label case-label";
 
 const valueClasses = "typo-secondary fill-current text-xs tabular-nums";
 

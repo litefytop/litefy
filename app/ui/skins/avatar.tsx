@@ -8,7 +8,7 @@ const rootClasses =
 const imageClasses = "size-full object-cover";
 
 const fallbackClasses =
-  "flex size-full items-center justify-center bg-muted p-3 text-base control-label text-muted-fg";
+  "flex size-full items-center justify-center bg-muted p-3 text-base font-label tracking-label case-label text-muted-fg";
 
 const skeletonDefaultClasses = "block size-full bg-skeleton skeleton";
 

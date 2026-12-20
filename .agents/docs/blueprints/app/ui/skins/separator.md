@@ -10,5 +10,5 @@
 ## 步骤
 
 1. 裸线形态（无 children）：发丝线——同「做什么」所列。
-2. 带标签形态：flex 居中行（display 由骨架内联），`gap-2` 节奏；横向 `w-full` + `my-4` 纵向外距，纵向只留 `min-h-6`；标签走 `control-text` + `foreground`；线仍是 `bg-border`（`classNames.line`）。
+2. 带标签形态：flex 居中行（display 由骨架内联），`gap-2` 节奏；横向 `w-full` + `my-4` 纵向外距，纵向只留 `min-h-6`；标签走 `text-label leading-label font-label tracking-label case-label` + `foreground`；线仍是 `bg-border`（`classNames.line`）。
 3. 专属令牌：无。

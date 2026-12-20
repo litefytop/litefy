@@ -79,7 +79,7 @@ typography:
   sans:
     fontFamily: 'Inter, system-ui, sans-serif'
   mono:
-    fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace'
+    fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", monospace'
   xs:
     fontSize: 12px
     lineHeight: 1.1

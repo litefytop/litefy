@@ -49,7 +49,7 @@ function cardPartClasses(
 
 const groupClasses = {
   root: "flex flex-col gap-y-5",
-  groupLabel: "block w-full ps-2 select-none text-sm control-label",
+  groupLabel: "block w-full ps-2 select-none text-sm font-label tracking-label case-label",
 };
 
 export interface CardSelectSkinProps extends CardSelectProps {

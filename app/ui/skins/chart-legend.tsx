@@ -4,7 +4,7 @@ import { cn, mergeSlots } from "../utils/cn";
 
 
 export const chartLegendClasses =
-  "flex flex-wrap items-center justify-center gap-x-4 text-xs leading-body control-label";
+  "flex flex-wrap items-center justify-center gap-x-4 text-xs leading-body font-label tracking-label case-label";
 
 const itemClasses =
   "flex min-h-control cursor-pointer items-center gap-x-1.5 p-0 text-foreground " +

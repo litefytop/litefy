@@ -10,7 +10,7 @@ const options = [
 export default function Demo() {
   return (
     <div className="flex flex-col items-center gap-2">
-      <span className="self-start text-sm control-label">Font size</span>
+      <span className="self-start text-sm font-label tracking-label case-label">Font size</span>
       <SegmentGroup
         aria-label="Font size"
         variant="borderless"

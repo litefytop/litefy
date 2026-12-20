@@ -2,8 +2,8 @@
 import type { SeparatorProps } from "../components/separator";
 import { cn, mergeSlots } from "../utils/cn";
 
-const rootHorizontalClasses = "gap-x-2 text-foreground control-text w-full my-4";
-const rootVerticalClasses = "gap-x-2 text-foreground control-text min-h-6";
+const rootHorizontalClasses = "gap-x-2 text-foreground text-label leading-label font-label tracking-label case-label w-full my-4";
+const rootVerticalClasses = "gap-x-2 text-foreground text-label leading-label font-label tracking-label case-label min-h-6";
 const lineHorizontalClasses = "bg-border h-px";
 const lineVerticalClasses = "bg-border min-h-6 w-px";
 

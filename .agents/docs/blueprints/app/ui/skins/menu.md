@@ -11,7 +11,7 @@
 ## 步骤
 
 1. 根与条目：裸列表；组间分隔线由骨架渲染的 separator 承担（皮肤只给 `border-t-hair` + `border-border`），组内条目之间不画线；组眉不再自挂边框（分隔线归 separator）。
-2. 组标签：底色条——`px-3 py-snug` + `text-sm leading-5` + `control-label` + `foreground`；首组无线、末组不拖尾线（条底色方案自答）。
+2. 组标签：底色条——`px-3 py-snug` + `text-sm leading-5` + `font-label tracking-label case-label` + `foreground`；首组无线、末组不拖尾线（条底色方案自答）。
 3. 行（`itemButton`，经公开 `itemClassName` 挂载）：整宽左对齐，`flex items-center gap-2` + `px-3 py-snug` + `text-sm` + 常规字重；hover 吃 `accent` 背景档并写 `accent-fg`；按下沿共享 `--translate-crush` 压平；激活（`data-active`）换 `active` 对；`data-has-sub` 点击展开子菜单，箭头光标态 `data-has-sub:cursor-default`；禁用行按 `disabled` 选独立禁用类串，禁用色 + `cursor-not-allowed`，不挂 hover / active；destructive 行（`data-destructive`）文字用 `text-destructive-independent`（无配对背景时的文字色走 `-independent` 档，门禁 `scripts/check-text-background` 同律），悬停 / 激活背景仍走 `accent` 对、只覆盖前景色。
 4. 行内三件套槽位：图标盒 `icon`——`inline-flex size-4 shrink-0 items-center justify-center` + `[&_svg]:size-full`；文字 `itemText`——`flex-1 min-w-0 truncate`；快捷键 `shortcut`——`shrink-0 text-xs leading-5 text-muted-fg`。
 5. header 区：皮肤只给 `p-1`，内容视觉由消费方自带；分界由骨架 separator 承担。

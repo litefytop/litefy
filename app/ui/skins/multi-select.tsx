@@ -10,7 +10,7 @@ const triggerClasses =
 const triggerDisabledClasses = /* @__PURE__ */ cn(triggerClasses, "cursor-not-allowed");
 
 const listClasses = "max-h-96 overflow-y-auto outline-none";
-const groupClasses = "px-3 py-snug text-sm leading-5 control-label text-foreground";
+const groupClasses = "px-3 py-snug text-sm leading-5 font-label tracking-label case-label text-foreground";
 
 const optionLayoutClasses =
   "flex select-none items-center gap-x-2 px-3 py-snug text-sm leading-5 font-field data-[grouped]:ps-4";

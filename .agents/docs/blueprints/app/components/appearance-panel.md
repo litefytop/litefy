@@ -16,7 +16,7 @@
 - 节顺序固定四节：主题 → 动效 → 风格 → 编辑自定义风格。节与节之间只用 `gap-4` 分隔，不画分隔线。无纹理行。
 - 主题行：单行两端对齐——label「主题」/ `Theme`（纯文字，无图标）贴行首，`SegmentGroup`（自动 / 浅色 / 深色，en `Auto` / `Light` / `Dark`）贴行末（行 `justify-between gap-1`）；段组保持皮肤默认等分列；读写 `useTheme()`。
 - 动效行：同上——label「动效」/ `Motion`，`SegmentGroup`（自动 / 开启 / 关闭，en `Auto` / `On` / `Off`；开启 = `full`、关闭 = `reduce`）；读写 `useMotionPreference()`。
-- 风格节（节标题「风格」/ `Styles`，`text-label control-label`）用皮肤 `ListBox`：`bare`、`size="xl"`（视口 `w-full`）、`items` = `STYLE_TEMPLATES` 顺序、自定义第一行。行是无圆角的整条，靠皮肤发丝 `border-b-hair` 分隔（禁自拼圆角按钮行）。`className="max-h-56"` 让风格列表内部滚动。
+- 风格节（节标题「风格」/ `Styles`，`text-label font-label tracking-label case-label`）用皮肤 `ListBox`：`bare`、`size="xl"`（视口 `w-full`）、`items` = `STYLE_TEMPLATES` 顺序、自定义第一行。行是无圆角的整条，靠皮肤发丝 `border-b-hair` 分隔（禁自拼圆角按钮行）。`className="max-h-56"` 让风格列表内部滚动。
 - 行内容：名称 `flex-1` 截断在前，四格身份色板 `StyleSwatch` 贴行末依次展开；当前风格名 `font-strong`；无「默认」角标。高亮由 `ListBox` 的 `data-highlighted` 表达（文字 `primary`、不铺底），打开面板时高亮落在当前风格（`highlight` 本地状态，`onOpenChange` 重置为当前索引）。
 - 点击行为：`onSelect` = 预设行关面板 → `toStylePath` 路由导航（`StyleSwitchOverlay` 照播）；自定义行关面板 → `toStylePath` 切到自定义槽页（showcase 页上即 `/{lang}/showcase/custom`）；点击当前行只关面板。自定义行全站可点，无禁用分支。
 - 编辑行：整宽 outline `Link`「编辑自定义风格」/ `Edit custom style` + `Palette` 图标（`size-4`），href 由 `editorHref(lang)` 给出 = `/{lang}/showcase/custom`。

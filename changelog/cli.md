@@ -2,6 +2,12 @@
 
 The command-line tool itself. The version number matches `packages/cli/package.json` and the npm package; components, skins and schemes are a separate track (`changelog/ui.md`). Both tracks shared version numbers up to 0.2.1 and are independent since.
 
+## 0.3.3
+
+## 0.3.3
+
+- The default style preset's mono font stack now carries CJK fallbacks (`"PingFang SC"`, `"Microsoft YaHei"`, `"Noto Sans SC"` before the `monospace` generic), matching the schemes' updated `--font-mono`: custom styles emitted for projects keep proper Chinese UI faces in mono-spoken controls instead of the browser's default fixed-width face; Latin mono rendering is unchanged.
+
 ## 0.3.2
 
 - Composition rule relaxed from a mandate to a preference (user decision 2026-12-19): the shipped skill (`usage.md` clause 1, `SKILL.md` core defaults, `references/appearance.md` Do) and `litefy prompt` (Chinese and English, rule 7) now say to check the installed inventory and the registry first and use a packaged component when it fits the shape and the container, while a local component is explicitly allowed — not a violation — when nothing fits or a local one is clearly better, as long as it still uses the scheme semantic tokens, keeps the accessibility floor, never hard-codes colors and never re-skins a library component with override classes.

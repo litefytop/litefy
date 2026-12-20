@@ -32,7 +32,7 @@ const groupVerticalClasses = "flex flex-col";
 const groupHorizontalClasses = "flex flex-row flex-wrap gap-x-4";
 
 const groupLabelClasses =
-  "block w-full ps-2 mb-1 select-none text-sm control-label";
+  "block w-full ps-2 mb-1 select-none text-sm font-label tracking-label case-label";
 
 export const radioPartClasses = {
   input: inputClasses,
