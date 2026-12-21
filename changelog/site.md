@@ -37,6 +37,7 @@
 - Density 文档页与示例（用户定 2026-12-19）：新增 `utility/density`（中英同步、登记 `sync.json`，`_meta.ts` 条目 Density 密度）挂 `density/density-compare`（两张 `card` 并排 Standard / Compact）与 `density/density-restore`（紧凑卡内嵌 `density-regular` 标准块）；`segment/text-compact` 迁出 segment（密度归容器不归 Segment），`component/segment` 中文页删去紧凑容器节、`demo-conventions.md` 改记 density 与 segment 两条。
 - Segment 纯文字方案示例（用户定 2026-12-19）：`app/demos/segment/` 新增 `text-equal.tsx`（All / In progress / Completed 等宽）、`text-fit.tsx`（同组 `auto-cols-max` 按内容宽）、`text-compact.tsx`（Day / Week / Month 外套 `density-compact`）；`component/segment` 中文正本补三节预览与 API 表（`label` 可选、新增 `icon`、`data-pure-icon` 数据属性），并移出 `content/docs/sync.json` 待英文补齐；`write-ui-docs` 的 `demo-conventions.md` segment 条目与 CLI skill `references/actions.md` 的 Segment 用法同步三档与宽度口径。
 - 文档标题去括号（用户定 2026-12-19）：`component/data-table-filter` 的 `### TableTexts（面板消费的键）` 与 `utils/use-floating-panel` 的「浮动定位（data-float-*）」中英标题改为纯名称，TOC 不再出现括号注释；`write-docs` 的 `doc-format.md` 补「标题不带括号」规则，`scripts/check-doc-format.mjs` 增加全量 mdx 标题括号门禁。
+- 首页与文档页搜索首屏后后台预热（用户定 2026-12-19）：搜索对话框重件（Orama、中文分词器、fumadocs 客户端）从 `docs-search.tsx` 拆到 `docs-search-dialog.tsx` 并按动态分块加载，首屏包不再携带搜索运行时（`shell-header` 分块约 164 KB → 6 KB）；挂载后在首屏结束（`load` 后双 rAF + `requestIdleCallback`，2.5s / 1.5s 双重超时兜底）静默预载对话框块并预热搜索索引，打开对话框零加载、输入即出结果；预热前悬浮 / 聚焦入口或直接打开（含 Ctrl K）立即触发同一预热 Promise，失败清缓存可重试；蓝图补 `docs-search-dialog.md` 并更新 `docs-search.md`。
 
 ## 2026-12-18
 

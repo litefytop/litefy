@@ -1,22 +1,19 @@
-# 文档搜索（app/components/docs-search.tsx）
+# 文档搜索入口（app/components/docs-search.tsx）
 
-做什么：文档搜索——侧栏搜索入口、顶栏搜索入口、搜索对话框与 Ctrl K 快捷键；搜索索引路由归 `app/routes/`，对话框外观由皮肤 Command 承担。
+做什么：文档搜索的轻量层——侧栏搜索入口、顶栏搜索入口、Ctrl K 快捷键、对话框懒包装与首屏后后台预热调度；搜索对话框重件归 `docs-search-dialog.md`，搜索索引路由归 `app/routes/`。
 
 ## 组合
 
 - [cn](../ui/utils/cn.md) — 使用其 `cn`
-- [command](../ui/components/command.md) — 使用其 `CommandItemConfig`
-- [use-spin](../ui/utils/use-spin.md) — 使用其 `useSpin`
+- [site-skin](./site-skin.md) — 使用其 `useSiteSkin`
 
 ## 步骤
 
 - 层：界面域·壳层。
-- `DocsSearchTrigger` 三槽恒排：搜索图标、文字标签、键帽（`kbd` 工具类）。键帽挂 `pointer-coarse:hidden`；文字标签默认任何断点显示。
+- `DocsSearchTrigger` 三槽恒排：搜索图标、文字标签、键帽（`kbd` 工具类）。键帽挂 `pointer-coarse:hidden`；文字标签默认任何断点显示。指针移入与聚焦即调 `preloadDocsSearch(locale)` 提前起加载。
 - `compactOnMobile`：仅顶栏调用传入——文字标签与键帽 <sm 隐藏，按钮由调用方类收成 44×44 图标态（`max-sm:aspect-square max-sm:justify-center max-sm:px-0 sm:w-64`）；侧栏与抽屉不传。
-- 文案随 `locale` 双语（aria-label 与 title 同步）；`useSearchHotkey` 全局监听 Ctrl/Cmd+K，输入件聚焦时不拦截。
-- 结果行文案：标题与面包屑只按字号分主次（`text-sm` / `text-xs`），不写文字色——继承行色。行在 hover / 键盘高亮时整行转 `accent` 对（`bg-accent` + `text-accent-fg`），行内不写死 `text-foreground`。
-- 性能约束：搜索索引进程内缓存——索引路由 `app/routes/search.ts`（`/:lang/api/search`），fumadocs `createFromSource` 禁止每请求现建，模块级缓存一次 JSON 串；改文档后 dev 需重启。生产 `ssr: false` 且 `/:lang/api/search` 进 prerender，线上为构建期静态 JSON 走 CDN。
-- 查询口径：`createSearchClient` 给 `oramaStaticClient` 传 `search`——zh 用 `threshold: 0` + `tolerance: 0`，en 用 `threshold: 0`（按全词匹配，避免 OR 松散匹配把「选项」之类的短 heading 顶到「可选表格」前面）；`buildItems` 只保留 `page` 类型结果（每页一条页面级入口，heading / text 记录只参与匹配与分组、不进结果列表），按页面 url 去重并截到前 8 条。zh 索引的路由侧 `localeMap` search 口径只在服务端查询生效，静态客户端须自带同一口径。
-- 性能约束：客户端首搜预热——`DocsSearchDialog` 恒挂载于两个壳层，挂载即后台用同 `from` / `initOrama` / `locale` 的 client 调一次空查询 `search("")`，命中 fumadocs 模块级缓存；结果丢弃、失败静默（`.catch` 吞掉）；`requestIdleCallback` 兜底 setTimeout 触发。
-- 初始内容 = 页面树导航：`DocsSearchDialog` 收可选 `tree?: Root`，`navItemsFromTree` 把树转分组配置——树顶散页归「页面 / Pages」组，顶层文件夹各自成组收直属页面（嵌套文件夹降一级展开，index 页挂组首），行 `value` 即页面 url。docs-shell 传 `navTree`；home-shell 不传，初始态是空的固定高度视口。
-- 初始态与空态：无关键词展示页面树导航；有关键词无结果给「没有匹配的结果 / No results found」；加载中或索引未就绪不给空态文案——视口恒渲染，面板高度由皮肤固定。
+- 文案随 `locale` 双语（aria-label 与 title 同步），常量 `LABELS` 导出给对话框重件共用；`useSearchHotkey` 全局监听 Ctrl/Cmd+K，输入件聚焦时不拦截。
+- 首屏零负担：`docs-search.tsx` 不静态引入 Orama / mandarin 分词器 / fumadocs 搜索客户端，壳层拿到的 `DocsSearchDialog` 是懒包装——未加载时返回 `null`，核心组件经动态 `import("./docs-search-dialog")` 分成独立代码块。
+- 首屏后后台预热：壳层挂载 `DocsSearchDialog` 后在首屏结束触发一次——`document.readyState === "complete"`（否则等 `load` 事件，2.5s 未触发则兜底开始）→ 双 `requestAnimationFrame` → `requestIdleCallback({ timeout: 1500 })`（无 rIC 环境回退 200ms `setTimeout`）；回调先 `preloadDocsSearch(locale)`（动态导入核心块并调 `warmDocsSearch(locale)` 拉索引建内存库），完成后把核心组件挂载待命（closed），同一 locale 的预热 Promise 模块级复用，失败清缓存可重试。
+- 打开即现：预热完成后打开对话框只切 `open`，零加载零等待；用户在预热完成前打开（含快捷键）时立即触发同一预热 Promise 并挂载核心，索引请求与预热共用 fumadocs 模块级缓存；动态块加载失败时重置缓存以便下次重试。
+- 对话框核心的 props 约定：`open` / `onOpenChange` / `locale` / 可选 `tree`（类型 `DocsSearchDialogProps` 由本文件导出）。
