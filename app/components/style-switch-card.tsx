@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Palette } from "@/components/icons";
+import { ArrowUpRight, Palette } from "@/components/icons";
 import { Pager } from "@/ui/components";
 import { useMotionPreference } from "../ui/utils/use-motion-preference";
 import { STYLE_THUMBS } from "../lib/style-thumbs";
@@ -14,15 +14,13 @@ const LABELS = {
     title: "Preset styles",
     open: "Open this style's home",
     customize: "Customize the default style",
-    prev: "Previous style",
-    next: "Next style",
+    indicator: "Choose a preset style",
   },
   zh: {
     title: "预设风格",
     open: "打开该风格首页",
     customize: "定制默认风格",
-    prev: "上一套风格",
-    next: "下一套风格",
+    indicator: "选择预设风格",
   },
 } as const;
 
@@ -35,7 +33,6 @@ export function StyleSwitchCard({ lang = "en" }: { lang?: "zh" | "en" }) {
   const presets = STYLE_TEMPLATES.filter((template) => !template.editable);
   const [index, setIndex] = useState(0);
   const [held, setHeld] = useState(false);
-  const step = (delta: number) => setIndex((prev) => (prev + delta + presets.length) % presets.length);
 
   useEffect(() => {
     if (held || motion.reduced || presets.length < 2) return;
@@ -86,28 +83,29 @@ export function StyleSwitchCard({ lang = "en" }: { lang?: "zh" | "en" }) {
         </Pager>
       </div>
 
-      <div className="flex items-center justify-between gap-2">
-        <Button
-          type="button"
-          data-variant="text"
-          aria-label={t.prev}
-          onClick={() => step(-1)}
-          className={cn(buttonVariants.text, "pure-icon", "size-control")}
-        >
-          <ArrowLeft aria-hidden />
-        </Button>
-        <span className="text-xs tabular-nums typo-secondary" aria-live="polite">
-          {index + 1} / {presets.length}
-        </span>
-        <Button
-          type="button"
-          data-variant="text"
-          aria-label={t.next}
-          onClick={() => step(1)}
-          className={cn(buttonVariants.text, "pure-icon", "size-control")}
-        >
-          <ArrowRight aria-hidden />
-        </Button>
+      <div className="flex items-center justify-center">
+        <div role="group" aria-label={t.indicator} className="flex items-center">
+          {presets.map((template, presetIndex) => (
+            <Button
+              key={template.slug}
+              type="button"
+              data-variant="text"
+              aria-label={template.name[lang]}
+              aria-current={presetIndex === index ? "true" : undefined}
+              onClick={() => setIndex(presetIndex)}
+              className={cn(buttonVariants.text, "size-control")}
+              icon={
+                <span
+                  aria-hidden
+                  className={cn(
+                    "block h-1.5 rounded-pill",
+                    presetIndex === index ? "w-6 bg-primary" : "w-1.5 bg-track-line",
+                  )}
+                />
+              }
+            />
+          ))}
+        </div>
       </div>
 
       <Link

@@ -79,8 +79,8 @@
 }
 
 @utility font-label {
-  font-family: var(--font-mono);
-  font-weight: var(--font-weight-strong);
+  font-family: var(--label-font-family, var(--font-mono));
+  font-weight: var(--label-font-weight, var(--font-weight-strong));
 }
 
 @utility field-invalid {
@@ -287,21 +287,16 @@
 @utility typo-body {
   font-size: var(--text-base);
   line-height: var(--leading-body);
-  color: var(--foreground);
 }
 
 @utility typo-quote {
   line-height: var(--leading-body);
-  color: var(--foreground);
   border-inline-start: var(--typo-quote-border, 2px solid var(--border));
   padding-inline: var(--typo-quote-padding, 0 1rem);
 }
 
 @utility typo-secondary {
-  color: var(--typo-secondary-color, var(--foreground));
-  &:where(.dark, .dark *) {
-    color: var(--typo-secondary-color-dark, var(--typo-secondary-color, var(--foreground)));
-  }
+  color: inherit;
 }
 
 @utility typo-list {

@@ -1,6 +1,8 @@
 :root {
   color-scheme: light;
   --litefy-scheme: "neon-gradient";
+  --label-font-family: var(--font-sans);
+  --label-font-weight: 700;
 
   --paper-surface: oklch(98.5% 0 0);
   --paper-ink: oklch(14.5% 0 0);
@@ -11,9 +13,7 @@
   --muted-fg: oklch(38% 0.1 325);
   --disabled: oklch(92.2% 0 none); 
   --disabled-fg: oklch(43.9% 0 none);
-  --typo-secondary-color: oklch(46% 0.07 325);
-  --typo-secondary-color-dark: #c4b5fd;
-  --border: #b45309; 
+    --border: #b45309; 
 
   --card: var(--background);
   --card-fg: var(--foreground);
@@ -61,6 +61,9 @@
   --focus-outline-destructive: 2px solid var(--text-destructive-independent);
   --focus-glow: 0 1px 6px rgba(14, 116, 144, 0.35);
   --focus-glow-inset: inset 0 1px 6px rgba(14, 116, 144, 0.35);
+  --glow-color: rgba(34, 211, 238, 0.7);
+  --glow-size: 12rem;
+  --glow-width: 2px;
 
   --link: #0e7490;
   --fill-column: linear-gradient(180deg, #be185d, #0e7490, #be185d);
@@ -107,6 +110,7 @@
   --duration-sm: 150ms;
   --duration-md: 300ms;
   --duration-lg: 300ms;
+  --duration-flow: 500ms;
 
 
   --typo-title-weight: var(--font-weight-black);
@@ -127,7 +131,7 @@
   --bg-primary-hover-position: right center;
   --motion-frame-duration:
     var(--transition-duration-frame), var(--transition-duration-frame),
-    var(--transition-duration-frame), 500ms, var(--transition-duration-frame);
+    var(--transition-duration-frame), var(--duration-flow), var(--transition-duration-frame);
   --scrollbar-size: 10px;
   --scrollbar-thumb-border: 1px solid var(--border);
   --scrollbar-color: var(--primary);
@@ -346,6 +350,7 @@
     --duration-sm: 0ms;
     --duration-md: 0ms;
     --duration-lg: 0ms;
+    --duration-flow: 0ms;
     --transition-duration-frame: 0ms;
   }
 
@@ -362,6 +367,7 @@
   --duration-sm: 0ms;
   --duration-md: 0ms;
   --duration-lg: 0ms;
+  --duration-flow: 0ms;
   --transition-duration-frame: 0ms;
 }
 

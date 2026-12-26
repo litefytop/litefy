@@ -7,7 +7,7 @@ import { STYLE_TEMPLATES } from "@/lib/style-templates";
 const OPTIONS = STYLE_TEMPLATES.map((template) => ({
   value: template.slug,
   label: template.name.zh,
-  color: template.identity.primary,
+  color: template.identity.light.primary,
 }));
 
 export default function Demo() {

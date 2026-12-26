@@ -53,6 +53,8 @@ description: AI 需要了解项目结构、判断新文件落位、找某个职�
 10. `preview-static.mjs` — `preview:static` 脚本：构建后本地静态预览，按产物 SPA 回退约定伺服 `build/client/`（路由路径回落 `__spa-fallback.html`、缺失资源 404），正本 `.agents/docs/blueprints/app/react-router.config.md`「本地静态预览」节
 11. `check-sidebar-labels.mjs` — 侧栏标题语言门禁，挂 prebuild 与 types:check（读 `build-page-trees.mjs` 生成物：zh 标题只许汉字，U+3400–U+4DBF / U+4E00–U+9FFF；en 标题不许含汉字；`displayName` 缺语言或 `_meta.ts` 条目缩进写坏导致回落正文标题即失败）
 12. `highlight-plugin.ts` — Vite 预高亮插件（挂 `vite.config.ts`，enforce pre）：拦截 `?highlight` 查询，按扩展名选语言（tsx / ts / css / md，失败回落 text）在构建期与 dev 请求时用 shiki 产出 `{ code, html, lang }` 默认导出；dev 下随源文件变更失效重编译
+13. `check-design-sync.mjs` — 方案设计规范同步门禁，挂 types:check：解析四案 `design.md` YAML（数值唯一权威）比对 `index.css` 的 `:root` / `.dark` / `@theme` 令牌（颜色、label 排版、圆角、间距、高度、边框、动效、阴影、渐变、glow）
+14. `sync-scheme-identities.mjs` — 从四案 `design.md` YAML 生成 `app/lib/scheme-identities.gen.ts`（日 / 夜四槽身份色卡）；predev / prebuild 自动重跑，`--check` 挂 types:check 拦截手改或过期生成物
 
 # 落位与维护
 

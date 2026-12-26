@@ -1,4 +1,5 @@
 import { FACTORY_SNAPSHOT } from "./style-derive";
+import { SCHEME_IDENTITIES } from "./scheme-identities.gen";
 import { i18n, siteDefaultLanguage } from "./i18n";
 
 export const LANGUAGES: string[] = [...i18n.languages];
@@ -17,8 +18,13 @@ export interface StyleTemplate {
   tags: { zh: [string, string]; en: [string, string] };
   pathPrefix: string;
   editable: boolean;
-  identity: StyleIdentity;
+  identity: { light: StyleIdentity; dark: StyleIdentity };
 }
+
+const FACTORY_IDENTITY = {
+  light: FACTORY_SNAPSHOT.colors.light,
+  dark: FACTORY_SNAPSHOT.colors.dark ?? FACTORY_SNAPSHOT.colors.light,
+};
 
 export const CUSTOM_STYLE_SLUG = "custom";
 
@@ -33,29 +39,19 @@ export const STYLE_TEMPLATES: StyleTemplate[] = [
     tags: { zh: ["默认风格", "可定制"], en: ["Default", "Customizable"] },
     pathPrefix: "",
     editable: true,
-    identity: {
-      primary: FACTORY_SNAPSHOT.colors.light.primary,
-      accent: FACTORY_SNAPSHOT.colors.light.accent,
-      background: FACTORY_SNAPSHOT.colors.light.background,
-      muted: FACTORY_SNAPSHOT.colors.light.muted,
-    },
+    identity: FACTORY_IDENTITY,
   },
   {
     slug: "neo-brutalist",
     name: { zh: "新野兽派", en: "Neo-brutalist" },
     desc: {
-      zh: "纯白画布、纯黑 2px 粗描边、硬边位移阴影、零圆角：玫红作 CTA，青柠扛 Hero，亮黄作悬停洪泛；夜档大面积面反转成深色，亮色只留红 CTA 与酸绿悬停。悬停硬切、按下压平。",
-      en: "White canvas, 2px black strokes, hard offset shadows, zero radius: rose drives the CTA, lime carries the hero, bright yellow floods on hover; at night large surfaces go dark and the bright colour rides only the red CTA and the acid-lime hover lane. Hover snaps, press crushes.",
+      zh: "纯白画布、纯黑 2px 粗描边、硬边位移阴影、零圆角：玫红作 CTA，青柠扛 Hero，亮黄作悬停洪泛；夜档画布反转深色、次级面换翡翠绿，亮色只留玫红 CTA 与亮黄悬停。悬停硬切、按下压平。",
+      en: "White canvas, 2px black strokes, hard offset shadows, zero radius: rose drives the CTA, lime carries the hero, bright yellow floods on hover; at night the canvas goes dark and the secondary surface shifts to emerald, with the bright colour riding only the rose CTA and bright-yellow hover lane. Hover snaps, press crushes.",
     },
     tags: { zh: ["整包风格", "创意站点"], en: ["Fixed face", "Creative"] },
     pathPrefix: "/neo",
     editable: false,
-    identity: {
-      primary: "oklch(64.5% 0.246 16.439)",
-      accent: "oklch(90.5% 0.182 98.111)",
-      background: "oklch(96% 0.014 85)",
-      muted: "oklch(89.7% 0.196 126.665)",
-    },
+    identity: SCHEME_IDENTITIES["neo-brutalist"],
   },
   {
     slug: "neon-gradient",
@@ -67,12 +63,7 @@ export const STYLE_TEMPLATES: StyleTemplate[] = [
     tags: { zh: ["背景分档", "霓虹渐变"], en: ["Tiered canvas", "Neon gradient"] },
     pathPrefix: "/neon",
     editable: false,
-    identity: {
-      primary: "#22d3ee",
-      accent: "#f472b6",
-      background: "oklch(97.5% 0.015 325)",
-      muted: "#e9d5ff",
-    },
+    identity: SCHEME_IDENTITIES["neon-gradient"],
   },
   {
     slug: "flat-minimal",
@@ -84,12 +75,7 @@ export const STYLE_TEMPLATES: StyleTemplate[] = [
     tags: { zh: ["整包风格", "企业后台"], en: ["Fixed face", "Enterprise"] },
     pathPrefix: "/flat",
     editable: false,
-    identity: {
-      primary: "oklch(39.1% 0.09 240.876)",
-      accent: "oklch(89% 0.035 236)",
-      background: "oklch(99.4% 0.003 236)",
-      muted: "oklch(97.7% 0.013 236.62)",
-    },
+    identity: SCHEME_IDENTITIES["flat-minimal"],
   },
 ];
 

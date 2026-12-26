@@ -1,6 +1,8 @@
 :root {
   color-scheme: light;
   --litefy-scheme: "minimal";
+  --label-font-family: var(--font-sans);
+  --label-font-weight: 600;
   --paper-surface: oklch(98.5% 0 none);
   --paper-ink: oklch(14.5% 0 none);
 
@@ -26,9 +28,7 @@
   --disabled-fg: oklch(43.9% 0 none);
   --accent: oklch(86.9% 0.022 252.894);
   --accent-fg: oklch(14.5% 0 none);
-  --typo-secondary-color: oklch(45% 0 none);
-  --typo-secondary-color-dark: oklch(78% 0 none);
-  --border: color-mix(in oklab, var(--accent) 50%, transparent);
+    --border: color-mix(in oklab, var(--accent) 50%, transparent);
 
   --card: var(--background);
   --card-fg: var(--foreground);
@@ -245,9 +245,9 @@
   --border-width-hair: 1px;
   --border-width-frame: 1px;
   --padding-control-x: max(var(--spacing)*3, min(var(--radius-md), var(--height-control)/2));
-  --text-label: 0.875rem;
+  --text-label: 0.75rem;
   --leading-label: 1.25rem;
-  --tracking-label: 0em;
+  --tracking-label: 0.025em;
   --font-weight-field: var(--font-weight-normal);
   --font-weight-emphasis: var(--font-weight-medium);
   --font-weight-strong: var(--font-weight-semibold);

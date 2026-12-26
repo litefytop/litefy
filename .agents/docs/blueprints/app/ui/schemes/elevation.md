@@ -37,13 +37,13 @@
 5. `primary-hover` 是 `primary` 同源深化档配 `primary-fg`；语义 `-hover` 同理。
 6. 状态语义：悬浮 `accent`，激活 / 选中 `primary`，禁用 `disabled`，状态提示语义四族。底层画布 `muted`，承载阅读的容器 `background`，轨道读 `--track`，骨架屏读 `--skeleton`。Tree / TOC / ListBox 激活行用 `text-primary-independent`、不铺包裹底，指示交给 marker（Tree `::before` 竖条、TOC 左缘滑标骑轨）；Tree 激活行 marker 点亮品牌竖条并骑在分枝容器的子树轨道线上——轨道只画在分枝容器、顶层无枝线，色读 `--track-line`。
 7. 配色写在组件皮肤与业务层 class 串，不藏进 `@utility`；utility 只负责结构、几何、动效与机制值。
-8. **配对前景跟随配对背景，role 色不裸当文字**：每个 role 分三档——`<角色>` 背景档（语义四族为 50 日底 / 600/20 夜底，只作状态块 / 标签面）、`<角色>-fg` 配对前景（只准压在实际铺 `bg-<角色>` 的面上，`-hover` 共用本族 `-fg`）、`<角色>-independent` 独立前景（只有前景用法，无「独立背景」；语义四族的日 / 夜两套字面值与同档 `-fg` 同值，均在 `:root` / `.dark` 直接作答，对画布 AA；危险焦点环同读它）；语义四族另有 `<角色>-border` 边框档（日 200 / 夜 900）专供状态块描边与立条，`<角色>-fill` 图形填充档（日 400 / 夜 500）专供计量条 / 进度条填充、涨跌面积与柱、状态圆点等数据图形（`bg-<角色>-fill` / `fill-<角色>-fill`，实色不走 `--fill-*` 渐变），不得用 `<角色>` 软背景档充当图形填充。无背景处：画布文字 `foreground`；画布次要文字 `typo-secondary`（`typography.md` 第 16 条）；独立文字色 `<role>-independent`（语义四族与 `primary`）；弱化文字 `disabled-fg` 可单独压任何面；裸输入占位符 `placeholder:text-inherit`。`muted-fg` 不是通用次级灰字。门禁 `scripts/check-text-background.mjs`：`app/` 内 `text-<角色>-fg` 同串与近处表面容器无 `bg-<角色>` 即报错；裸 `text-<role>`（不带 `-fg` / `-independent`）同样报错；`fill-` / `stroke-` 属图形填充，不在门禁范围。
+8. **配对前景跟随配对背景，role 色不裸当文字**：每个 role 分三档——`<角色>` 背景档（语义四族为 50 日底 / 600/20 夜底，只作状态块 / 标签面）、`<角色>-fg` 配对前景（只准压在实际铺 `bg-<角色>` 的面上，`-hover` 共用本族 `-fg`）、`<角色>-independent` 独立前景（只有前景用法，无「独立背景」；语义四族的日 / 夜两套字面值与同档 `-fg` 同值，均在 `:root` / `.dark` 直接作答，对画布 AA；危险焦点环同读它）；语义四族另有 `<角色>-border` 边框档（日 200 / 夜 900）专供状态块描边与立条，`<角色>-fill` 图形填充档（日 400 / 夜 500）专供计量条 / 进度条填充、涨跌面积与柱、状态圆点等数据图形（`bg-<角色>-fill` / `fill-<角色>-fill`，实色不走 `--fill-*` 渐变），不得用 `<角色>` 软背景档充当图形填充。无背景处：画布文字 `foreground`；画布次级文字跟随父容器（`typography.md` 第 16 条，容器答 `text-foreground`）；独立文字色 `<role>-independent`（语义四族与 `primary`）；弱化文字 `disabled-fg` 可单独压任何面；裸输入占位符 `placeholder:text-inherit`。`muted-fg` 不是通用次级灰字。门禁 `scripts/check-text-background.mjs`：`app/` 内 `text-<角色>-fg` 同串与近处表面容器无 `bg-<角色>` 即报错；裸 `text-<role>`（不带 `-fg` / `-independent`）同样报错；`fill-` / `stroke-` 属图形填充，不在门禁范围。
 
 ## 轨道车道
 
 轨道族不跟随 `muted`，读共享派生令牌，按形态分两路：**面状轨道是凹槽（`--track`，比画布暗 + inset），线状轨道是台阶线（`--track-line`，日档暗线、夜档亮线）**。
 
-1. 色源两枚，定义在 `app/ui/schemes/base.css`：`--track` 日 / 夜同答 `oklch(from var(--background) calc(l - 0.09) c h)`，兜底 `color-mix(in oklab, var(--background) 88%, oklch(14.5% 0 none))`；`--track-line` 日 `calc(l - 0.16)`、夜 `calc(l + 0.18)`，兜底日 `80% + 深墨` / 夜 `76% + 纸白`。两枚从画布派生、与 `muted` 解耦，四案 + 自定义槽共用，随 `--background` / `.dark` 自动跟随；不进快照 / 引擎 / boot / 编辑器，四案 `index.css` 不单独答值。固定台阶保证凹槽恒差 0.09、台阶线日 0.16 夜 0.18（实测对比：夜 2.02–2.10、日 1.65），夜间画布不低于 L28%。
+1. 色源两枚，定义在 `app/ui/schemes/base.css`：`--track` 日 / 夜同答 `oklch(from var(--background) calc(l - 0.09) c h)`，兜底 `color-mix(in oklab, var(--background) 88%, oklch(14.5% 0 none))`；`--track-line` 日 `calc(l - 0.16)`、夜 `calc(l + 0.18)`，兜底日 `80% + 深墨` / 夜 `76% + 纸白`。两枚从画布派生、与 `muted` 解耦，四案 + 自定义槽共用，随 `--background` / `.dark` 自动跟随；不进快照 / 引擎 / boot / 编辑器，四案 `index.css` 不单独答值。固定台阶保证凹槽恒差 0.09、台阶线日 0.16 夜 0.18（实测对比：夜 2.02–2.10、日 1.65），夜间画布按各案身份定档（见验收第 4 条）。
 2. **线状轨道（无面、不叠阴影）** 读 `--track-line`：Toc rail 左缘线 `border-l-track-line`、Toc 进度环轨 `stroke-track-line`、FloatingToc 横条 `bg-track-line`、Steps 未走完连线 `bg-track-line`、Tree 枝线 `before:bg-track-line`。只靠明度差显影，不加 border / inset；日档暗线（凹痕），夜档亮线（发丝光带）；进度环弧与已走连线读 `primary`。
 3. **面状轨道（有面积、叠 inset）**：Slider default 细轨与 cell 厚轨、Progress / Meter / MeterGroup 未填充底、Switch 轨——底 `bg-track`；有面积的 Progress / Meter / MeterGroup / Slider 另叠 `shadow-track`（`box-shadow: var(--track-inset)`，色源 `var(--shadow-ink, oklch(14.5% 0 none))` 30% 透明混合）做双层凹陷。Switch 轨与 Slider cell 轨已有 `shadow-frame`，不叠 `shadow-track`。填充 / 拇指 / 滑标一律 `primary`。
 4. **禁用态**：整条换 `bg-disabled` + `text-disabled-fg`（若有文字），不叠 `shadow-track`。
@@ -76,7 +76,7 @@
 
 1. 四案令牌数值以各案 design.md YAML 为唯一权威；`card` / `popover` / `input` / `ring` 是方案 `:root` 别名槽，引用宿主令牌。
 2. minimal 亮档 `muted` 92.2 / `background` 97.0 / `accent` 87；暗档 `muted` 20.5 / `background` 26.9 / `accent` 37.1。
-3. flat-minimal / neo-brutalist / neon-gradient 的 `accent` / `accent-fg` 取各自交互值；neo-brutalist `primary` 为玫红 / 红强色块（日 rose-500 / 夜 red-500，墨字前景），flat 品牌块另答 `--accent` 随色相派生。
+3. flat-minimal / neo-brutalist / neon-gradient 的 `accent` / `accent-fg` 取各自交互值；neo-brutalist `primary` 为玫红强色块（日 / 夜 rose-500，hover rose-400，墨字前景），flat 品牌块另答 `--accent` 随色相派生。
 4. 色梯块已删；`card` / `popover` 与 `background` 的跟随关系固定在 `:root` / `.dark` 基答；圆角是方案签名，不设运行期梯。
 5. 文字色与描边禁纯黑纯白：neo 日夜的 `foreground` / `border` / `muted-fg` 与配对前景答 `#0a0a0a` / `#fafafa` 近档，夜画布同答 neutral-950；`--paper-*` 同答近档。
 6. 轨道色 `--track` 与骨架色 `--skeleton` 四案统一由 base.css 派生，公式是跨案机制值，不进 design.md YAML。
@@ -86,4 +86,4 @@
 1. 令牌层：shadcn v4 词表 + 扩展族落位，旧 `hover` / `hover-fg` / `danger` / `primary-light` 零残留；`-foreground` 后缀全库为 `-fg`，裸 `text-<role>` 零残留。
 2. 对比：四案 × 亮暗的 `muted` 对 `background` 可辨；`accent` 交互车道可辨；正文 4.5:1；门禁零警告。轨道可辨：面状轨道与画布恒差 0.09；线状轨道日低 0.16、夜高 0.18（夜 2.02–2.10:1、日 1.65:1）；自定义槽把 `muted` 选成 ≈ `background` 时轨道仍可见；面状轨道 inset 可见。骨架可辨：四案 × 亮暗的 `--skeleton` 对 `background` 与 `muted` 均可辨（固定 10% 向 `muted-fg` 混合，与 `muted` / `background` 道距无关）。
 3. 观感：四案 × 亮暗 × 首页 / 文档页 / 示例墙逐页核对——两层底色一眼可分、控件靠描边分离、轨道凹槽可辨、浮层能读浮起。
-4. 配对前景：画布级次级文字四案 × 亮暗 ≥ 4.5:1 且弱于 `foreground`（`typo-secondary` 实测 5.17–9.86:1）；`*-fg` 都落在同角色背景上、独立文字色走 `*-independent`（`check-text-background.mjs` 零违规）；夜间画布 ≥ L28%。
+4. 配对前景：画布级次级文字跟随父容器且弱于 `foreground` 的密度改由字号 / 字重 / 字族承担，颜色不另设（`typo-secondary` 无独立色值）；`*-fg` 都落在同角色背景上、独立文字色走 `*-independent`（`check-text-background.mjs` 零违规）；夜间画布按各案身份定档（minimal L37.2% / flat-minimal L28% / neon-gradient L32% / neo-brutalist stone-900 L21.6%，夜间 `muted` 取 emerald-500 配墨字 `#0a0a0a`，用户定 2026-12-26）。

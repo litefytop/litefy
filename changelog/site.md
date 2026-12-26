@@ -2,6 +2,14 @@
 
 只记文档站自身的变更：页面、路由、壳层、导航、站点样式与构建接线。组件与方案源码归组件日志 `changelog/ui.md`，CLI 归 `changelog/cli.md`，施工前的目标态归 `.agents/blueprints/`。最新在最上，按日期小节，只写已经做完的事，不写计划与待办。跨年后把旧年小节原样移入 `changelog/site/<year>.md`，只迁不删；不按文件个数轮替。
 
+## 2026-12-26
+
+- 首页预设风格卡翻页控件换形（用户定 2026-12-26）：中间 `1 / 3` 页码计数改为居中一组指示点（当前页胶囊条 `bg-primary`、其余圆点 `bg-track-line`，点击直达、`aria-current` 标记当前，组带无障碍标签）；左右箭头按钮一并撤掉（原先把图标放在 children 里，骨架按「有文字、无图标」发射 `data-icon-reserve`，`pure-icon` 未命中导致 SVG 被压成 0 宽而不可见；指示点已覆盖翻页，不再保留）。翻页由指示点点击、触摸手势与 6s 自动播放承担。蓝图 `style-switch-card` 同步。
+- neo-brutalist 展示页 hero / 页脚的次级文字改回继承 `muted-fg`（黑色），撤掉 `typo-secondary`：`typo-secondary` 是 `bg-background` 深色画布上的浅灰次级墨，而 hero 与页脚落在保持 lime-300 的 `bg-muted` 面上，夜间会被 `--typo-secondary-color-dark` 染成浅灰而看不清；仅改 neo 车道本页，不影响其他风格 hero。蓝图 `neo-showcase` 同步。
+- 排版颜色统一跟随父容器（用户定 2026-12-26）：`typo-secondary` 改为 `color: inherit`，`typo-body` / `typo-quote` 不再强制前景色，四案 CSS 删除 `--typo-secondary-color*` 令牌；容器自己用 `text-foreground`（画布）或 `text-muted-fg`（实际 `muted` 面）定墨，不再为次级文字另设颜色。蓝图 `typography` / `elevation` / 四案 `design.md` 同步。
+- 首页预设风格卡新野兽派描述同步夜间翡翠绿：文案改为「夜档画布反转深色、次级面换翡翠绿，亮色只留玫红 CTA 与亮黄悬停」。`style-templates.ts` 同步。
+- 外观面板风格列表四格色卡改随当前主题显示日 / 夜档（`system` 跟系统），夜间不再误显白底青柠；预设车道的色卡值改由 `scripts/sync-scheme-identities.mjs` 从四案 `design.md` YAML 生成 `app/lib/scheme-identities.gen.ts`，`style-templates.ts` 不再手抄第二份色值（原先 neo 的日档 background 也与 `design.md` 漂移），`--check` 并入 `types:check`。
+
 ## 2026-12-20
 
 - 外观面板 mono 字体选项补汉字回退（用户定 2026-12-20）：JetBrains Mono / Consolas 两档选项在 `monospace` 泛型前插入 `PingFang SC` / `Microsoft YaHei` / `Noto Sans SC`，自定义样式下 mono 声音控件里的中文不再落到宋体类默认等宽字体；neo / neon 展示页头部 More 触发钮的 `classNames.more` 去掉四个 `!`（`cn` 冲突登记后普通覆盖即生效），展示页标签文案回归原子组合。

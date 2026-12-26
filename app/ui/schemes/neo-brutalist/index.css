@@ -1,6 +1,8 @@
 :root {
   color-scheme: light;
   --litefy-scheme: "neo-brutalist";
+  --label-font-family: var(--font-mono);
+  --label-font-weight: 900;
   --paper-surface: #fafafa;
   --paper-ink: #0a0a0a;
 
@@ -25,9 +27,7 @@
   --disabled: oklch(92.2% 0 none); 
   --disabled-fg: oklch(43.9% 0 none);
   --accent: oklch(90.5% 0.182 98.111);
-  --typo-secondary-color: #525252;
-  --typo-secondary-color-dark: #d4d4d4;
-  --border: #0a0a0a;
+    --border: #0a0a0a;
 
   --card: var(--background);
   --card-fg: var(--foreground);
@@ -126,11 +126,11 @@
 .dark {
   color-scheme: dark;
 
-  --background: oklch(28% 0.006 56.043); 
+  --background: oklch(21.6% 0.006 56.043);
   --foreground: #fafafa;
-  --muted: oklch(89.7% 0.196 126.665);
+  --muted: oklch(69.6% 0.17 162.48);
   --muted-fg: #0a0a0a;
-  --disabled: oklch(26.9% 0 none); 
+  --disabled: oklch(26.9% 0 none);
   --disabled-fg: oklch(70.8% 0 none);
   --accent: oklch(90.5% 0.182 98.111);
   --border: #fafafa;

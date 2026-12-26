@@ -12,6 +12,6 @@
    - 动效律（三档按量级、缓动走令牌、可打断、编排延迟 ≤ 一档、只动 transform / opacity / 颜色、减动效）→ `Motion`。
    - 装饰六边界（位置 / 参数令牌化 / 可读性 / 渐变质量 / 预算 / 减动效）与"装饰不承担语义" → `Decoration`。
    - 命中区（三车道、24 地板、12px 互压、label 行盒、连体组让位、输入壳热区即自身）→ `Layout`；宽度六车道与光学修正 → `Layout`。
-   - 轨道车道、两层底色、选色与配对律（`<role>` / `-fg` / `-independent` 三层、裸 `text-<role>` 禁止、`muted-fg` 只压实际 `muted` 面、画布次级文字 `typo-secondary`）→ `Elevation & Depth`。
+   - 轨道车道、两层底色、选色与配对律（`<role>` / `-fg` / `-independent` 三层、裸 `text-<role>` 禁止、`muted-fg` 只压实际 `muted` 面、排版颜色跟随父容器（`typo-body` / `typo-quote` / `typo-secondary` 不另设色））→ `Elevation & Depth`。
 4. 组件去向：`Components` 写五态 / 按钮档位 / 字段 / 卡片 / 浮层 / 状态 / bar 容器 / Avatar / SwipeActions 等方案规则与短条；具体类串指向已装皮肤 `<skins.path>/<name>.tsx`（`litefy.json`），不引用内部皮肤蓝图。
 5. 三处同步：`packages/cli/skill/SKILL.md` Documentation 节列出章节索引；`packages/cli/skill/usage.md` 第 26 条同点名；`packages/cli/src/prompt/text.ts` 第 5 条（中英）同列。`presetDesign(snapshot, baseDesign)` 取 minimal `design.md` 去掉 YAML 后的正文附在派生令牌表之后；`style.ts` 的 `installCustomPreset` 从 registry `style/minimal/design` 拉取正文，拉取失败退化为只出令牌表。

@@ -23,4 +23,4 @@
 - 切换反馈：`StyleSwitchOverlay` 与等样式表加载的反馈逻辑内联（`useStyleSwitchFeedback`：`--duration-md` 为最短展示时长，stylesheet 等待上限 2s、硬超时 5s）。点击后组件随路由卸载，面板自然收起。
 - 图标契约：`SwatchBook` 只属触发钮，`Palette` 只属编辑行；两条偏好行不带图标。
 - 文案随 `lang`（`zh` / `en`），`LABELS` 内置组件文件；不持久化自身状态，全部落 `useTheme`、`useMotionPreference`、路由与 `custom-style` 快照。
-- 四格色板 `components/style-swatch.tsx`：横排四枚 `size-4` 方格（品牌 → 强调 → 画布 → 次要背景，顺序同 `identity`），每枚 `border-hair border-border`、直角，整体 `gap-1`。预设取 `StyleTemplate.identity` 字面量；自定义槽读引擎出厂快照（源头 `app/ui/schemes/minimal/index.css`，经 sync 脚本生成），运行期经 `useSyncExternalStore`（`getSnapshotCached` / `subscribeSnapshot`）取当前快照——SSR 出厂字面量、水合后换快照色。
+- 四格色板 `components/style-swatch.tsx`：横排四枚 `size-4` 方格（品牌 → 强调 → 画布 → 次要背景，顺序同 `identity`），每枚 `border-hair border-border`、直角，整体 `gap-1`。预设取生成的 `StyleTemplate.identity` 日 / 夜两档（源头四案 `design.md` YAML，经 `scheme-identities.gen.ts` 生成），随主题切档；自定义槽读引擎快照对应档（源头 `app/ui/schemes/minimal/index.css`，经 sync 脚本生成），运行期经 `useSyncExternalStore`（`getSnapshotCached` / `subscribeSnapshot`）取当前快照——SSR 出厂字面量、水合后换快照色。

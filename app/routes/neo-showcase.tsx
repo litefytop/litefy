@@ -109,10 +109,10 @@ const COPY: Record<
         { token: "--primary-hover", role: "CTA pressed" },
         { token: "--muted", role: "Hero / Headers" },
         { token: "--accent", role: "Hover / Focus" },
-        { token: "--destructive", role: "Destructive fill" },
-        { token: "--info", role: "Info fill" },
-        { token: "--success", role: "Success fill" },
-        { token: "--warning", role: "Warning fill" },
+        { token: "--destructive-fill", role: "Destructive fill" },
+        { token: "--info-fill", role: "Info fill" },
+        { token: "--success-fill", role: "Success fill" },
+        { token: "--warning-fill", role: "Warning fill" },
       ],
       pairs: [
         { label: "BRAND TEXT ON BRAND", fg: "--primary-fg", bg: "--primary" },
@@ -268,10 +268,10 @@ const COPY: Record<
         { token: "--primary-hover", role: "品牌按压" },
         { token: "--muted", role: "Hero / 表头" },
         { token: "--accent", role: "悬停 / 聚焦" },
-        { token: "--destructive", role: "危险填充" },
-        { token: "--info", role: "信息填充" },
-        { token: "--success", role: "成功填充" },
-        { token: "--warning", role: "警示填充" },
+        { token: "--destructive-fill", role: "危险填充" },
+        { token: "--info-fill", role: "信息填充" },
+        { token: "--success-fill", role: "成功填充" },
+        { token: "--warning-fill", role: "警示填充" },
       ],
       pairs: [
         { label: "品牌文字 压 品牌色", fg: "--primary-fg", bg: "--primary" },
@@ -500,7 +500,7 @@ function Hero({ t, lang }: { t: T; lang: Lang }) {
           <SwatchBook className="size-4" />
           {t.hero.badge}
         </span>
-        <h1 className="mb-3 typo-headline uppercase typo-secondary">
+        <h1 className="mb-3 typo-headline uppercase">
           {t.hero.title[0]}
           <br />
           {t.hero.title[1]}
@@ -509,7 +509,7 @@ function Hero({ t, lang }: { t: T; lang: Lang }) {
             {t.hero.title[2]}
           </span>
         </h1>
-        <p className={`mb-4 max-w-168 ${LEAD} typo-secondary`}>{t.hero.lead}</p>
+        <p className={`mb-4 max-w-168 ${LEAD}`}>{t.hero.lead}</p>
         <div className="mb-6 flex flex-col gap-2 sm:flex-row">
           <Link to={`/neo/${lang}/docs/overview`} className={buttonVariants.primary}>
             {t.hero.cta1}
@@ -525,10 +525,10 @@ function Hero({ t, lang }: { t: T; lang: Lang }) {
               key={label}
               className={`border-foreground p-2.5 md:p-4 ${i < 2 ? "border-r-4 max-md:border-b-4" : ""} ${i === 2 ? "max-md:col-span-2" : ""}`}
             >
-              <div className="mb-0.5 text-3xl font-black typo-secondary md:text-4xl">
+              <div className="mb-0.5 text-3xl font-black md:text-4xl">
                 {value}
               </div>
-              <div className="text-xs font-black tracking-widest typo-secondary uppercase">
+              <div className="text-xs font-black tracking-widest uppercase">
                 {label}
               </div>
             </div>
@@ -885,7 +885,7 @@ function SiteFooter({ t }: { t: T }) {
               {t.brand[1]}
             </div>
           </div>
-          <p className="font-mono text-sm leading-relaxed typo-secondary">{t.footer.desc}</p>
+          <p className="font-mono text-sm leading-relaxed">{t.footer.desc}</p>
           <div className="flex justify-center gap-1">
             {["--primary", "--muted", "--accent"].map((token) => (
               <div
@@ -896,7 +896,7 @@ function SiteFooter({ t }: { t: T }) {
             ))}
           </div>
         </div>
-        <p className="mt-8 border-t-4 border-border pt-8 text-center font-mono text-xs typo-secondary md:mt-10 md:pt-10">
+        <p className="mt-8 border-t-4 border-border pt-8 text-center font-mono text-xs md:mt-10 md:pt-10">
           {t.footer.rights}
         </p>
       </div>

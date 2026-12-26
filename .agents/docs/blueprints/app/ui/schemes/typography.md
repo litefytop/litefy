@@ -21,9 +21,10 @@
 11. 块间距与行宽由使用方答：docs-shell article 用子代工具类（`[&_p]:mt-5` 一类），demo 用 `gap-*`；行宽挂 `max-w-[40em]`（`skin-rules.md` 16.1），排版域自身不带宽度。
 12. 专属令牌：无——全部引用各方案 typography 令牌。
 13. 无组件、无导出、无安装：类名即约定，直接写在标记上；文档只说明用法，不放安装模块。
-14. 正文字色：`typo-body` / `typo-quote` 落在文档画布，文字色读 `foreground`；`muted-fg` 只配实际表面背景。
+14. 正文字色：`typo-body` / `typo-quote` 不设文字色，跟随父容器；画布容器 `text-foreground`，`muted` 表面容器 `text-muted-fg`。
 15. `typo-code` 专属答值槽：`--typo-code-border / -radius / -bg / -foreground` 四槽是机制值通道（不是色板槽位），兜底 `1px solid var(--border)` / 各案 `@theme` 的 `--radius-xs`（minimal 0.25rem、flat-minimal / neo-brutalist 0、neon-gradient 0.375rem）/ `muted` / `muted-fg`；code 芯片按表面配对律是 muted 小面。radius 走令牌不写字面量（方案圆角是 0 就处处 0）；各案可整族答值覆盖，neon-gradient 四槽全答。
-16. 次要文字档 `typo-secondary`：只答文字色，不答字号 / 行高 / 字重（几何随所挂角色类）。值走 `--typo-secondary-color` / `--typo-secondary-color-dark` 两槽（机制值通道，不进 `check-color-pairs` 字面色板门禁），四案 `:root` 必答并对画布实测：minimal 日 `oklch(45% 0 none)` 7.13:1 / 夜 `oklch(78% 0 none)` 5.17:1；flat-minimal 日 `oklch(45% 0.045 243)` 6.92:1 / 夜 `oklch(76% 0.035 236)` 6.82:1；neo-brutalist 日 `#525252` 7.48:1 / 夜 `#d4d4d4` 9.86:1；neon-gradient 日 `oklch(46% 0.07 325)` 6.84:1 / 夜 `#c4b5fd` 6.90:1。用途是画布上的次级墨：图表读数、页签未选中、面板 / 卡片说明与文字钮、空态、注记、页脚。与 `muted-fg` 的硬边界：后者是「次要背景上的墨」，只在铺了 `bg-muted` 系面（斑马行、表头、键帽、气泡、轨道格、muted 横幅）时用；画布无次要面却读 `muted-fg` 即违规。SVG `<text>` 同挂 `fill-current` 才取色。门禁 `scripts/check-muted-ink.mjs`。
+16. 次要文字档 `typo-secondary`：不设颜色 / 字号 / 行高 / 字重（几何随所挂角色类），`color: inherit` 跟随父容器，不再设 `--typo-secondary-color*` 槽位。用途是语义标记（图表读数、页签未选中、面板 / 卡片说明与文字钮、空态、注记、页脚），颜色由所在容器决定：画布容器 `text-foreground`，实际 `muted` 面 `text-muted-fg`。与 `muted-fg` 的硬边界：后者是「次要背景上的墨」，只在铺了 `bg-muted` 系面（斑马行、表头、键帽、气泡、轨道格、muted 横幅）时用；画布无次要面却读 `muted-fg` 即违规。SVG `<text>` 同挂 `fill-current` 才取色。`check-text-background.mjs` 覆盖文字底色配对，`muted-fg` 边界靠评审。
+17. 标签档 `font-label`：字族 / 字重读各案 `--label-font-family` / `--label-font-weight`，字号 / 行高 / 字距 / 大小写读 `--text-label` / `--leading-label` / `--tracking-label` / `--text-transform-label`；六槽与各案 `design.md` 的 `typography.label` 一致，由 `scripts/check-design-sync.mjs` 核验。minimal / flat-minimal / neon-gradient 为 sans 字族，neo-brutalist 为 mono 字族。
 
 ## 待定项
 
