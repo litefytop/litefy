@@ -12,7 +12,13 @@ const MODEL_ITEMS = [
             { label: "Deep thinking" },
         ],
     },
-    { label: "Claude Opus 4" },
+    {
+        label: "Claude Opus 4",
+        children: [
+            { label: "Thinking off" },
+            { label: "Extended thinking" },
+        ],
+    },
     { label: "GPT-4o" },
 ];
 

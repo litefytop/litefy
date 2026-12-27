@@ -2,6 +2,10 @@
 
 只记文档站自身的变更：页面、路由、壳层、导航、站点样式与构建接线。组件与方案源码归组件日志 `changelog/ui.md`，CLI 归 `changelog/cli.md`，施工前的目标态归 `.agents/blueprints/`。最新在最上，按日期小节，只写已经做完的事，不写计划与待办。跨年后把旧年小节原样移入 `changelog/site/<year>.md`，只迁不删；不按文件个数轮替。
 
+## 2026-12-27
+
+- 菜单示例补第二个二级菜单入口（用户定 2026-12-27）：`menu/basic` 的 Account 分组在 `Preferences` 后加 `Privacy` 子菜单（Blocked / Visibility），`promptbar/basic` 的模型菜单给 `Claude Opus 4` 也挂思考强度子菜单（Thinking off / Extended thinking），两处示例各有 2 个带子菜单的项，便于对照验证多子菜单悬停切换；新增 `tests/menu-submenu-switch.test.tsx` 回归测试，断言悬停另一个带子菜单的项时子面板内容随之切换。
+
 ## 2026-12-26
 
 - 首页预设风格卡翻页控件换形（用户定 2026-12-26）：中间 `1 / 3` 页码计数改为居中一组指示点（当前页胶囊条 `bg-primary`、其余圆点 `bg-track-line`，点击直达、`aria-current` 标记当前，组带无障碍标签）；左右箭头按钮一并撤掉（原先把图标放在 children 里，骨架按「有文字、无图标」发射 `data-icon-reserve`，`pure-icon` 未命中导致 SVG 被压成 0 宽而不可见；指示点已覆盖翻页，不再保留）。翻页由指示点点击、触摸手势与 6s 自动播放承担。蓝图 `style-switch-card` 同步。

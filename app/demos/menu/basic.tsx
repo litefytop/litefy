@@ -9,6 +9,7 @@ const items: MenuConfig[] = [
     items: [
       { label: "Profile" },
       { label: "Preferences", children: [{ label: "Theme" }, { label: "Language" }] },
+      { label: "Privacy", children: [{ label: "Blocked" }, { label: "Visibility" }] },
     ],
   },
   {
