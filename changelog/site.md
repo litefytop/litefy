@@ -2,6 +2,10 @@
 
 只记文档站自身的变更：页面、路由、壳层、导航、站点样式与构建接线。组件与方案源码归组件日志 `changelog/ui.md`，CLI 归 `changelog/cli.md`，施工前的目标态归 `.agents/blueprints/`。最新在最上，按日期小节，只写已经做完的事，不写计划与待办。跨年后把旧年小节原样移入 `changelog/site/<year>.md`，只迁不删；不按文件个数轮替。
 
+## 2026-12-30
+
+- 四套方案标题阶梯收编 `:root`、原子 `text-h*` 工具类退役（组件轨 0.22.0）后，站点消费同步切组合角色类：flat / neon showcase 页 HEADLINE 改 `typo-h2`，模板 demo 约定参考稿同步；新增 `combobox-virtual` demo（500 选项面板虚拟滚动）；table / listbox / combobox / conversation-item 文档页随组件能力更新（虚拟滚动、键入唤起面板、当前项竖条内收防贴边）。
+
 ## 2026-12-27
 
 - 菜单示例补第二个二级菜单入口（用户定 2026-12-27）：`menu/basic` 的 Account 分组在 `Preferences` 后加 `Privacy` 子菜单（Blocked / Visibility），`promptbar/basic` 的模型菜单给 `Claude Opus 4` 也挂思考强度子菜单（Thinking off / Extended thinking），两处示例各有 2 个带子菜单的项，便于对照验证多子菜单悬停切换；新增 `tests/menu-submenu-switch.test.tsx` 回归测试，断言悬停另一个带子菜单的项时子面板内容随之切换。

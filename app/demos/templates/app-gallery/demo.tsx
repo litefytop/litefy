@@ -68,7 +68,7 @@ export default function Demo() {
     <div className="flex min-h-[36rem] w-full flex-col bg-background">
       <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-6 py-8">
         <div className="flex flex-col gap-1">
-          <h2 className="m-0 text-h3 font-strong">App Gallery</h2>
+          <h2 className="m-0 typo-h3">App Gallery</h2>
           <p className="m-0 text-sm font-field">
             Essential software, ready to install.
           </p>

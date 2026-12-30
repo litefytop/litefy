@@ -169,6 +169,8 @@ export function TableBase(props: TableBaseProps) {
 export const SELECTION_KEY = "__selection";
 const EMPTY_SELECTION_SET: ReadonlySet<string> = /* @__PURE__ */ new Set();
 const EMPTY_KEYS: readonly string[] = [];
+// 虚拟滚动行距（px）：占位行与可视行数都按它计算，皮肤单元格高度必须与它保持一致（skins/table.tsx 的 h-[45px]），
+// 改行高两处同步；表格行高一律用固定值，不准用令牌高度，否则跨方案/密度漂移会让滚动错位。
 const DEFAULT_ROW_HEIGHT = 45;
 export const MIN_COLUMN_WIDTH = 64;
 export const SELECTION_COLUMN_WIDTH = 44;

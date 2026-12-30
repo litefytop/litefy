@@ -508,7 +508,7 @@ export default function Demo() {
         <header className="flex flex-wrap items-start justify-between gap-3 px-4 pb-4 pt-4">
           <div className="flex min-w-0 flex-col gap-1">
             <span className="text-xs font-field typo-secondary">Clinical · LIS workspace</span>
-            <h2 className="m-0 text-h3 font-strong">Lab requests</h2>
+            <h2 className="m-0 typo-h3">Lab requests</h2>
             <p className="m-0 text-sm font-field typo-secondary">
               Search, filter and review incoming test requests.
             </p>

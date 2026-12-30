@@ -38,6 +38,6 @@
 - `label` 为字符串时同步写输入框 `aria-label`；不透传 placeholder 作空态。
 - 浮层宽度：`ComboboxContent.matchWidth` / `ComboboxField.matchPanelWidth` 默认 `true`，仅此时写 `data-float-match-width="true"`，由 `useFloatingPosition` 锁成锚点宽；传 `false` 时面板由 `classNames.popover` 定宽（自有尺寸面板必须传 `false`）。
 - 组合：`anchorName` 由 `useId` 清洗为 `--combobox-{uid}`；根带 `data-open`；`value` / `open` 双模；`disabled` 组级禁用（输入框原生禁用、根 `data-disabled` / `aria-disabled`、open 强制 `false` 且 `handleOpenChange` 拒绝置真），不挂 inert。
-- 输入框：`aria-expanded={open}` 恒为布尔、`aria-controls` 指向面板 id、有 trailing 带 `data-trailing`；点击先走外部 `onClick`，未被 `preventDefault` 才切开关；键盘先走外部 `onKeyDown`，Escape 关闭、关闭态 ArrowDown 打开；非受控写内部值，始终 `onValueChange`。
+- 输入框：`aria-expanded={open}` 恒为布尔、`aria-controls` 指向面板 id、有 trailing 带 `data-trailing`；点击先走外部 `onClick`，未被 `preventDefault` 才切开关；键盘先走外部 `onKeyDown`，Escape 关闭、关闭态 ArrowDown 打开；输入（onChange）在关闭态唤起面板——标准 combobox 键入即开（含 IME 合成中），已开不重复回调 `onOpenChange`，禁用由 `handleOpenChange` 拒绝；非受控写内部值，始终 `onValueChange`。
 - 面板：Escape 拦截默认并关闭；`useFloatingPanel` 以 `restoreFocus` 恢复焦点并处理外部点击，`useFloatingPosition` 随滚动 / 尺寸重定位；`panelRef` 可外传。
 - 槽位：`classNames.label/input/leading/trailing/popover`；`styles.input/leading/trailing/popover`（根 `className` / `style` 直通）。

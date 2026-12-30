@@ -15,7 +15,7 @@ export default function Demo() {
       <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-6 py-8">
         <header className="flex flex-col gap-2">
           <p className="m-0 text-sm font-strong tracking-label case-label">Field notes</p>
-          <h2 className="m-0 text-h3 font-strong">Reading patterns shape page structure</h2>
+          <h2 className="m-0 typo-h3">Reading patterns shape page structure</h2>
           <p className="m-0 max-w-[40em] leading-body">
             A page built along the F-shaped scan — a full-width masthead, one long main
             column flowing down the left, and a quiet rail that walks beside it.

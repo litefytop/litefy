@@ -77,7 +77,7 @@ description: 共享同一渲染引擎的表格——列渲染、caption、空态
 | `selectedKeys` | `string[]` | 受控选中的行键（键取 `rowKey`，未传时取行索引） |
 | `defaultSelectedKeys` | `string[]` | 非受控时的初始选中行键 |
 | `onSelectionChange` | `(keys: string[]) => void` | 选中集合变化回调，传出完整行键数组 |
-| `rowHeight` | `number` | 虚拟滚动的行距；必须与实际行高一致，默认 `45`（44px 控件高行 + 1px 分隔线） |
+| `rowHeight` | `number` | 虚拟滚动的行距（px）；必须与实际行高一致，默认 `45`——皮肤行高为固定 45px（不走令牌，不随密度/方案漂移，avatar 与双行文字都放得下），改行高需与皮肤同步 |
 | `bodyHeight` | `number` | 表体滚动视口高度（px）：虚拟滚动的可见行数按它除以行高取，体容器同步限高；不传走皮肤缺省档 |
 | `className` | `string` | 自定义类名，加在外层包裹上；默认 `w-full min-w-0` |
 | `classNames` | `table` / `col` / `caption` / `frame` / `head` / `headContent` / `headRow` / `headCell` / `headLabel` / `body` / `row` / `cell` / `selection` / `ellipsis` / `empty` | 各部件自定义类；`selection` 作用于选择列的原生复选框；`ellipsis` 为透传给 Ellipsis 的槽对象（`root` / `content` / `trigger` / `panel` / `body`） |

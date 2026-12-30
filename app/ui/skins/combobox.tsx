@@ -3,7 +3,7 @@ import type { ComboboxProps, ComboboxFieldProps } from "../components/combobox";
 import { cn, mergeSlots } from "../utils/cn";
 import { popoverPanelLayoutClasses } from "./popover";
 import { fieldClassesByState, fieldLabelClasses, type FieldVariant } from "./field";
-import { listBoxClasses, listBoxPanelRowClasses, listBoxViewportClasses } from "./listbox";
+import { listBoxClasses, listBoxOptionActiveClasses, listBoxPanelRowClasses, listBoxViewportClasses, listBoxVirtualRowClasses } from "./listbox";
 
 const inputLayoutClasses =
   "min-w-0 grow basis-0 self-stretch border-0 bg-transparent px-3 py-0 outline-none " +
@@ -38,11 +38,19 @@ export function Combobox({
   classNames,
   disabled,
   variant = "default",
+  virtual,
+  rowHeight,
   ...props
 }: ComboboxProps & { variant?: FieldVariant }) {
+  // 虚拟模式行高用固定值类（豁免密度），非虚拟走 py-snug 内容驱动
+  const itemClasses = virtual
+    ? /* @__PURE__ */ cn(listBoxVirtualRowClasses, listBoxOptionActiveClasses)
+    : panelRowClasses;
   return (
     <ComboboxHeadless
       {...props}
+      virtual={virtual}
+      rowHeight={rowHeight}
       disabled={disabled}
       className={/* @__PURE__ */ cn(rootClassesByState(disabled, variant), className)}
       classNames={{
@@ -51,7 +59,7 @@ export function Combobox({
         trailing: /* @__PURE__ */ cn(trailingClasses, classNames?.trailing),
         label: /* @__PURE__ */ cn(fieldLabelClasses(disabled, undefined, variant), disabled && "text-disabled-fg", classNames?.label),
         panel: /* @__PURE__ */ cn(comboboxFieldClasses.content, classNames?.panel),
-        item: /* @__PURE__ */ cn(panelRowClasses, classNames?.item ?? classNames?.list?.item),
+        item: /* @__PURE__ */ cn(itemClasses, classNames?.item ?? classNames?.list?.item),
         list: mergeSlots({ ...listBoxClasses, item: panelRowClasses, viewport: viewportInPanel }, classNames?.list),
       }}
     />

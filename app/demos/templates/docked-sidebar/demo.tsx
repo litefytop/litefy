@@ -177,7 +177,7 @@ export default function Demo() {
         <div className="flex min-w-0 flex-1 flex-col gap-6 px-6 py-6">
           <header className="flex flex-wrap items-end justify-between gap-3">
             <div className="flex flex-col gap-1">
-              <h2 className="m-0 text-h3 font-strong">{findNavLabel(section)}</h2>
+              <h2 className="m-0 typo-h3">{findNavLabel(section)}</h2>
               <p className="m-0 text-sm font-field typo-secondary">
                 Everything the workspace touched this week.
               </p>

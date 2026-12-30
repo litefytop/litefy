@@ -1,5 +1,5 @@
-import { ListBox as ListBoxHeadless, OrderedListBox as OrderedListBoxHeadless } from "../components/listbox";
-import type { ListBoxProps, OrderedListBoxProps } from "../components/listbox";
+import { ListBox as ListBoxHeadless } from "../components/listbox";
+import type { ListBoxProps } from "../components/listbox";
 import { cn, mergeStateSlots, type SlotState } from "../utils/cn";
 
 
@@ -19,11 +19,16 @@ export const listBoxViewportClasses =
 export const listBoxFrameClasses = "border-frame border-border shadow-frame";
 
 const rootClasses =
-  "m-0 p-0 list-none data-[ordered]:list-decimal data-[ordered]:ps-6";
+  "m-0 p-0 list-none";
 
 export const listBoxRowClasses =
   "px-3 py-snug border-b-hair border-border text-sm leading-5 font-field text-foreground " +
   "cursor-pointer last:border-b-0";
+
+// 虚拟滚动行高固定值，豁免密度令牌：凡虚拟滚动，行高一律固定 45px（与 listbox 骨架 rowHeight 默认值同步），
+// avatar 与双行文字都放得下；非虚拟列表仍走 py-snug 内容驱动高度，不在此口径内。
+export const listBoxVirtualRowClasses =
+  "flex h-[45px] items-center border-b-hair border-border px-3 text-sm leading-5 font-field text-foreground cursor-pointer";
 
 export const listBoxOptionActiveClasses =
   "data-[highlighted=true]:bg-accent data-[highlighted=true]:text-accent-fg";
@@ -97,28 +102,6 @@ export function ListBox<T>({
       pointerHighlight={pointerHighlight}
       className={/* @__PURE__ */ cn(viewportBase, listBoxSizeClasses[width], viewportOverride, className)}
       classNames={mergeStateSlots(listSlots(pointerHighlight === false), slots)}
-    />
-  );
-}
-
-export function OrderedListBox<T>({
-  width = "lg",
-  className,
-  classNames,
-  bare = false,
-  pointerHighlight,
-  ...props
-}: Omit<OrderedListBoxProps<T>, "size"> & { bare?: boolean; width?: ListBoxWidth }) {
-  const { viewport: viewportOverride, ...slots } = classNames ?? {};
-  const viewportBase = bare ? listBoxViewportClasses : listBoxClasses.viewport;
-  const { groups: _groups, ...slotsWithoutGroups } = listSlots(pointerHighlight === false);
-  return (
-    <OrderedListBoxHeadless
-      {...props}
-      size={width}
-      pointerHighlight={pointerHighlight}
-      className={/* @__PURE__ */ cn(viewportBase, listBoxSizeClasses[width], viewportOverride, className)}
-      classNames={mergeStateSlots(slotsWithoutGroups, slots)}
     />
   );
 }

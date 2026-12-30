@@ -59,7 +59,7 @@ export default function Demo() {
           label: "Preferences",
           content: (
             <>
-              <h3 className="m-0 text-h3 font-strong">Preferences</h3>
+              <h3 className="m-0 typo-h3">Preferences</h3>
               <div className="mt-2 flex flex-col">
                 <Row title="Language" description="Interface language for your account.">
                   <div className="w-40">
@@ -90,7 +90,7 @@ export default function Demo() {
           label: "Notifications",
           content: (
             <>
-              <h3 className="m-0 text-h3 font-strong">Notifications</h3>
+              <h3 className="m-0 typo-h3">Notifications</h3>
               <div className="mt-2 flex flex-col">
                 <Row title="Email notifications" description="Product updates and announcements.">
                   <Switch aria-label="Email notifications" checked={emailOn} onCheckedChange={setEmailOn} />

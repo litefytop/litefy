@@ -27,7 +27,7 @@ description: 会话历史与可选中列表的单条目——标题、时间、�
 | `time` | `React.ReactNode` | 时间，渲染在标题行右侧，缺省不渲染 |
 | `description` | `React.ReactNode` | 摘要，单行省略，缺省不渲染 |
 | `action` | `React.ReactNode` | 尾部操作槽，与主按钮并列叠放在右侧，如重命名图标按钮 |
-| `current` | `boolean` | 当前项，主按钮发 `aria-current="true"`，默认 `false` |
+| `current` | `boolean` | 当前项，主按钮发 `aria-current="true"`；竖条内收在条目起始内距道（不贴容器边），列表贴边进侧栏也可见，默认 `false` |
 | `disabled` | `boolean` | 禁用主按钮与 `onSelect`，默认 `false`；`action` 内的控件由消费方同步禁用 |
 | `onSelect` | `() => void` | 主按钮点击回调 |
 | `className` | `string` | 根 `li` 自定义类，与 `classNames.root` 合并 |

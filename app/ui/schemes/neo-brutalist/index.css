@@ -99,6 +99,15 @@
   --duration-lg: 200ms;
 
 
+  --text-h1: 30px;
+  --text-h2: 24px;
+  --text-h3: 22px;
+  --text-h4: 20px;
+  --text-h5: 18px;
+  --text-h6: 16px;
+  --text-headline: clamp(36px, 24px + 3vw, 60px);
+  --text-kicker: 26px;
+  --text-overline: 12px;
   --typo-title-weight: var(--font-weight-black);
   --typo-display-weight: var(--font-weight-black);
   --typo-section-weight: var(--font-weight-bold);
@@ -190,16 +199,6 @@
   --tracking-wide: 0.05em;
   --tracking-headline: -0.01em;
   --tracking-overline: 0.1em;
-  --text-h1: 30px;
-  --text-h2: 24px;
-  --text-h3: 22px;
-  --text-h4: 20px;
-  --text-h5: 18px;
-  --text-h6: 16px;
-  --text-table-code: 14px;
-  --text-headline: clamp(36px, 24px + 3vw, 60px);
-  --text-kicker: 26px;
-  --text-overline: 12px;
   --font-weight-black: 900;
   --spacing: 0.25rem;
   --leading-head: 1.1;

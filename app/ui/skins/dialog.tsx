@@ -18,7 +18,7 @@ const contentClasses = /* @__PURE__ */ cn(
 const headerClasses = "mb-3 flex items-center justify-between gap-x-3";
 
 const titleClasses =
-  "m-0 mr-auto min-w-0 truncate text-h3 leading-head font-strong tracking-normal case-label";
+  "m-0 mr-auto min-w-0 truncate typo-h3 tracking-normal case-label";
 
 const closeClasses = /* @__PURE__ */ cn(
   buttonInlineClasses,

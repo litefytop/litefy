@@ -519,7 +519,8 @@
     "url": "https://litefy.top/r/app/ui/components/listbox.tsx",
     "skin": "https://litefy.top/r/app/ui/skins/listbox.tsx",
     "dependence": [
-      "cn"
+      "cn",
+      "use-virtual-scroll"
     ]
   },
   "masonry": {

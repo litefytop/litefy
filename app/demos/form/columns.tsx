@@ -12,7 +12,7 @@ export default function Demo() {
       columns={2}
       header={
         <div className="flex flex-col gap-1">
-          <h3 className="m-0 text-h4 font-strong">Create account</h3>
+          <h3 className="m-0 typo-h4">Create account</h3>
           <p className="m-0 text-sm font-field">Fields flow into two 20rem columns.</p>
         </div>
       }

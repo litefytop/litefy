@@ -27,7 +27,7 @@ One row of a conversation history or sidebar list, placed inside a `<ul>`; mark 
 | `time` | `React.ReactNode` | Time shown at the end of the title row; omitted when unset |
 | `description` | `React.ReactNode` | Single-line truncated excerpt; omitted when unset |
 | `action` | `React.ReactNode` | Trailing action slot stacked at the end alongside the main button, e.g. a rename icon button |
-| `current` | `boolean` | Current row; the main button emits `aria-current="true"`, defaults to `false` |
+| `current` | `boolean` | Current row; the main button emits `aria-current="true"`; the bar is inset inside the row's start padding lane (never flush with the container edge), so it stays visible when the list sits edge-flush in a sidebar; defaults to `false` |
 | `disabled` | `boolean` | Disables the main button and `onSelect`, defaults to `false`; disable controls inside `action` yourself |
 | `onSelect` | `() => void` | Fired when the main button is clicked |
 | `className` | `string` | Custom classes on the root `li`, merged with `classNames.root` |

@@ -141,7 +141,7 @@ demo（disclosure native 组、collapse 组等消费端成组的形态）条目�
 ## 模板 demo（templates/）
 
 - 页面壳统一用 div，禁用 `<main>`——站点详情页已有 main landmark，demo 内不得再包一层 main。
-- demo 内边距逐层对齐参考稿。`templates/download-list` 按 GitHub Releases：页面壳 `px-4 py-4 md:px-6 md:py-8`（GitHub container px-4）；release 区不包框（section 去 bg-background / border / 边框分隔线）；header 行 py-1、描述 mt-2、Disclosure mt-3、List mt-3、reactions mt-3；Assets 标题 `text-h3 font-strong` + Counter 徽标；List 的 content / body / field 槽位骨架零内边距。
+- demo 内边距逐层对齐参考稿。`templates/download-list` 按 GitHub Releases：页面壳 `px-4 py-4 md:px-6 md:py-8`（GitHub container px-4）；release 区不包框（section 去 bg-background / border / 边框分隔线）；header 行 py-1、描述 mt-2、Disclosure mt-3、List mt-3、reactions mt-3；Assets 标题 `typo-h3` + Counter 徽标；List 的 content / body / field 槽位骨架零内边距。
 - `templates/download-list`：`Disclosure variant="native"`（原生 details + summary）折叠 Assets + `List` 紧凑字段行（Package 图标 + 加粗无下划线文件名链接 + sha256 / 复制 + 大小 / 时间，底部表情反应行）；List 传 `orientation="auto"` 按容器实测宽（640px 断点）在 row / card 间切换——row（桌面）：name 靠左，body（sha256 + 复制 + 大小 + 时间）`data-[layout=row]:ml-auto data-[layout=row]:justify-end` 右贴行尾，间隔走皮肤 gap-x-3，超宽省略（文件名链接 truncate、sha256 连写 `sha256:<hash>` 整串 `max-w-[250px]` 可收缩（复制值同含前缀）、大小 / 时间 shrink-0 且 muted），放不下自动折行且折行后整行 start 对齐（flex-wrap，不引入 grid）；card（窄容器）：item 行内距 `p-2 px-4`、卡间 gap-2，body 转 `flex-row flex-wrap items-center justify-end gap-x-2.5 gap-y-1`——name 与 sha256 字段 `min-w-full` 各占一行，sha256 整串 `max-w-[250px]` 截断 + 复制钮（size-4 图标）紧跟文本，大小 / 时间同行右对齐紧挨；field 空 label 与值间 gap 归零、去字段间发丝线、fieldValue 左对齐；文件名行单行省略（加粗无下划线，图标 muted）。
 - `templates/app-gallery`：card 卡面 + 主色背景色块居中放图（共享 hook `useDominantColor`，`@/ui/utils`）+ 应用名 + 末行末尾 outline chip 包 text 下载按钮 / 价格，不用 Avatar 不用 Button，不新增 Grid 组件。
 - 列表富槽位场景归 `templates/article-list`；发布资产与应用商店两类场景并存。

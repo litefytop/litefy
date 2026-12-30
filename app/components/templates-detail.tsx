@@ -93,7 +93,7 @@ export function TemplatesDetail({ slug }: { slug: string }) {
       </Link>
 
       <div className="flex flex-col gap-1">
-        <h1 className="m-0 text-h2 font-strong">{copy.title[lang]}</h1>
+        <h1 className="m-0 typo-h2">{copy.title[lang]}</h1>
         <p className="m-0 text-sm font-field">{copy.desc[lang]}</p>
         <div className="flex items-center gap-2">
           <code className="min-w-0 truncate whitespace-nowrap rounded-md border border-border bg-muted px-3 py-1.5 font-mono text-sm text-muted-fg">

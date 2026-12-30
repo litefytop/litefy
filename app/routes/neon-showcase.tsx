@@ -42,7 +42,7 @@ export const meta: MetaFunction = ({ params }) => {
 const SECTION = "scroll-mt-16 border-b-control border-border px-4 py-12 md:px-6 md:py-16 lg:px-8 lg:py-20";
 const CONTAINER = "mx-auto w-full max-w-320";
 const EYEBROW = "typo-overline";
-const HEADLINE = "text-h2 leading-head tracking-tight font-black";
+const HEADLINE = "typo-h2";
 const LEAD = "max-w-[40em] text-base leading-body";
 const textLinkClass = cn(buttonVariants.text, "px-3", "text-inherit");
 

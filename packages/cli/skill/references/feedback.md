@@ -14,6 +14,10 @@
 - Global light notice: mount `<Toaster />` once, then call imperatively. Several toasts stack top-center and expand on hover; hovering the viewport pauses every countdown.
 - Long messages stay single-line truncated at rest and wrap to the full text while the stack is expanded or the toast is pinned; keep `content` to one short sentence anyway.
 - Click a toast (or press Enter / Space on it) to pin it: the countdown bar freezes, the full text stays and the toast is never pushed under newer ones; click again to resume the remaining time. Pinned toasts are not subject to `visibleToasts`.
+- A form or single action shows at most one toast for its outcome; never call `Toaster.*` inside a loop or per row of a table selection. A batch operation reports one aggregated result (for example "7 updated, 3 failed") and lists failure details inline or in a panel.
+- Use `Toaster.promise` or the control's own loading state for an async flow; it already settles into one card, so do not stack a separate success or error toast on top.
+- Background work — polling, prefetching, auto-refresh — raises no toast on success; surface failures in place or stay silent. Silences or dedupes repeated identical errors belong to the request layer, not to repeated toast calls.
+- `id` is assigned by the store; repeated calls always add another card, so do not use calls as a counting or deduplication mechanism.
 
 ## Progress
 

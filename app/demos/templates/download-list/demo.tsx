@@ -125,7 +125,7 @@ export default function Demo() {
         <section className="flex flex-col">
           <div className="flex items-center justify-between gap-3 py-1">
             <div className="flex min-w-0 items-center gap-2">
-              <h2 className="m-0 text-h3 font-strong">v4.3.5</h2>
+              <h2 className="m-0 typo-h3">v4.3.5</h2>
               <span className="rounded-pill bg-primary px-2 py-0.5 text-xs text-primary-fg">
                 Latest
               </span>
@@ -148,7 +148,7 @@ export default function Demo() {
               }}
               label={
                 <span className="flex items-center gap-2">
-                  <span className="text-h3 font-strong">Assets</span>
+                  <span className="typo-h3">Assets</span>
                   <span className="rounded-pill bg-muted px-2 py-0.5 text-xs font-field text-muted-fg">
                     {DOWNLOADS.length}
                   </span>

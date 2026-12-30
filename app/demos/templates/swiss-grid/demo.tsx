@@ -14,7 +14,7 @@ export default function Demo() {
     <div className="flex min-h-[36rem] w-full flex-col bg-background">
       <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-6 py-8">
         <header className="flex items-baseline justify-between">
-          <h2 className="m-0 text-h3 font-strong">Measurement sheet</h2>
+          <h2 className="m-0 typo-h3">Measurement sheet</h2>
           <p className="m-0 font-mono text-sm">SPEC-2026-04</p>
         </header>
 

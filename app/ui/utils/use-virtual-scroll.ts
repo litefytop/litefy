@@ -28,17 +28,20 @@ export function useVirtualScroll({ itemCount, itemHeight, visibleCount = 5, over
     const containerRef = React.useRef<HTMLDivElement>(null);
     const containerHeight = visibleCount * itemHeight;
     const totalHeight = itemCount * itemHeight;
+    const maxScroll = Math.max(0, totalHeight - containerHeight);
+    // 渲染期同步 clamp：items 收缩（过滤/删除行）时窗口立即回到合法范围，不等异步滚动事件，避免空白帧
+    const viewTop = Math.min(scrollTop, maxScroll);
     const startIndex = React.useMemo(() => {
         if (containerHeight <= 0)
             return 0;
-        return Math.max(0, Math.floor(scrollTop / itemHeight) - overscan);
-    }, [scrollTop, itemHeight, containerHeight, overscan]);
+        return Math.max(0, Math.floor(viewTop / itemHeight) - overscan);
+    }, [viewTop, itemHeight, containerHeight, overscan]);
     const endIndex = React.useMemo(() => {
         if (containerHeight <= 0)
             return 0;
-        const rawEnd = Math.ceil((scrollTop + containerHeight) / itemHeight) + overscan;
+        const rawEnd = Math.ceil((viewTop + containerHeight) / itemHeight) + overscan;
         return Math.min(itemCount, rawEnd);
-    }, [scrollTop, itemHeight, containerHeight, itemCount, overscan]);
+    }, [viewTop, itemHeight, containerHeight, itemCount, overscan]);
     const visibleItems = React.useMemo(() => {
         const itemsToRender = [];
         for (let i = startIndex; i < endIndex; i++) {
@@ -74,11 +77,19 @@ export function useVirtualScroll({ itemCount, itemHeight, visibleCount = 5, over
     }, []);
     const scrollToBottom = React.useCallback(() => {
         if (containerRef.current) {
-            const maxScroll = Math.max(0, totalHeight - containerHeight);
-            containerRef.current.scrollTop = maxScroll;
-            setScrollTop(maxScroll);
+            const max = Math.max(0, totalHeight - containerHeight);
+            containerRef.current.scrollTop = max;
+            setScrollTop(max);
         }
     }, [totalHeight, containerHeight]);
+    // DOM 同步：状态已 clamp 而 DOM 还停在旧位置时，把 DOM 拉回合法范围（滚动事件随后归一状态，同值不重渲染）
+    React.useEffect(() => {
+        const el = containerRef.current;
+        if (!el)
+            return;
+        if (el.scrollTop > maxScroll)
+            el.scrollTop = maxScroll;
+    }, [maxScroll]);
     return {
         containerProps: {
             ref: containerRef,

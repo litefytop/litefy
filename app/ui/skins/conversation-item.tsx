@@ -7,7 +7,7 @@ const rootClasses = "grid min-w-0";
 const triggerBaseClasses =
   "col-start-1 row-start-1 relative flex min-w-0 flex-col gap-y-0.5 rounded-md " +
   "py-snug ps-3 pe-10 text-left text-foreground " +
-  "before:absolute before:inset-y-1 before:left-0 before:w-0.5 before:rounded-sm";
+  "before:absolute before:inset-y-1 before:start-1 before:w-0.5 before:rounded-sm";
 
 const triggerInteractionClasses = "cursor-pointer motion-frame focus-visible:focus-ring";
 

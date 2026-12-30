@@ -47,7 +47,7 @@ export default function Demo() {
   return (
     <div className="flex min-h-[36rem] w-full flex-col bg-background">
       <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-6 py-8">
-        <h2 className="m-0 text-h3 font-strong">Settings</h2>
+        <h2 className="m-0 typo-h3">Settings</h2>
 
         <section className="flex flex-col gap-1">
           <h3 className="m-0 text-sm font-label tracking-label case-label">Appearance</h3>

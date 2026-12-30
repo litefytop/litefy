@@ -75,6 +75,8 @@ export interface ComboboxProps extends Omit<React.ComponentProps<"input">, "valu
     onCommit?: (value: string) => void;
     invalid?: boolean;
     empty?: React.ReactNode;
+    virtual?: boolean;
+    rowHeight?: number;
     pageSize?: number;
     debounceMs?: number;
     leading?: React.ReactNode;
@@ -96,7 +98,7 @@ export interface ComboboxProps extends Omit<React.ComponentProps<"input">, "valu
         leading?: React.CSSProperties;
     };
 }
-export function Combobox({ options, fetcher, value: controlledValue, defaultValue = "", onValueChange, onCommit, invalid, empty, pageSize = 20, debounceMs = 300, leading, trailing, label, onCompositionStart: onCompositionStartProp, onCompositionEnd: onCompositionEndProp, onKeyDown: onKeyDownProp, className, classNames, styles, ...props }: ComboboxProps) {
+export function Combobox({ options, fetcher, value: controlledValue, defaultValue = "", onValueChange, onCommit, invalid, empty, pageSize = 20, debounceMs = 300, leading, trailing, label, virtual, rowHeight, onCompositionStart: onCompositionStartProp, onCompositionEnd: onCompositionEndProp, onKeyDown: onKeyDownProp, className, classNames, styles, ...props }: ComboboxProps) {
     const isControlled = controlledValue !== undefined;
     const [uncontrolledValue, setValue] = React.useState(defaultValue);
     const [open, setOpen] = React.useState(false);
@@ -181,7 +183,7 @@ export function Combobox({ options, fetcher, value: controlledValue, defaultValu
             if (!e.defaultPrevented)
                 handleKeyDown(e);
         }} className={className} classNames={{ leading: classNames?.leading, input: classNames?.input, trailing: classNames?.trailing, label: classNames?.label, popover: classNames?.panel }} styles={{ leading: styles?.leading, popover: styles?.panel }}>
-      <ListBox highlightIndex={highlightIndex} onHighlightChange={setHighlightIndex} items={items} renderItem={(item) => item} getKey={(item, index) => `${item}-${index}`} empty={emptyNode} onSelect={commit} onScrollBottom={fetcher
+      <ListBox highlightIndex={highlightIndex} onHighlightChange={setHighlightIndex} items={items} renderItem={(item) => item} getKey={(item, index) => `${item}-${index}`} empty={emptyNode} onSelect={commit} virtual={virtual} rowHeight={rowHeight} onScrollBottom={fetcher
             ? () => {
                 if (remote.hasMore && !remote.loading)
                     remote.loadMore();
@@ -267,6 +269,9 @@ export function ComboboxField({ className, value: controlledValue, defaultValue 
         if (!isValueControlled)
             setValue(e.target.value);
         onValueChange?.(e.target.value);
+        // 键入唤起：关闭态输入任意字符（含 IME 合成中）即开面板显示过滤结果；已开不重复回调 onOpenChange
+        if (!open)
+            handleOpenChange(true);
     };
     return (<>
       <Field data-anchor-name={anchorName} style={style} className={className} data-open={open || undefined} data-invalid={ariaInvalid || undefined} data-disabled={disabled || undefined} aria-disabled={disabled || undefined} label={label} filled={value.length > 0} disabled={disabled} invalid={ariaInvalid === true || ariaInvalid === "true"} classNames={{ label: classNames?.label }} prefix={leading ? (<span className={classNames?.leading} style={styles?.leading}>{leading}</span>) : undefined} suffix={trailing ? (<span className={classNames?.trailing} style={styles?.trailing}>{trailing}</span>) : undefined}>

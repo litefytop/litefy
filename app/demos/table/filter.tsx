@@ -89,7 +89,7 @@ export default function Demo() {
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
       <header className="flex flex-col gap-1">
-        <h3 className="m-0 text-h3 font-strong">Test dictionary</h3>
+        <h3 className="m-0 typo-h3">Test dictionary</h3>
         <p className="m-0 text-sm font-field typo-secondary">
           Shared lab tests mapped to LOINC codes — search, narrow the list, and keep the catalog current.
         </p>

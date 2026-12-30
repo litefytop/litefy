@@ -249,19 +249,19 @@ glow:
 
 ## Typography
 
-1. Headings ride `--text-h1…h6` at weights 700 / 900; body is sans (`typography.sans`). Labels are uppercase with 0.08em tracking; mono is `typography.mono` (JetBrains Mono is the mono face) and carries overline and kicker. Tier names live in `@theme` (`--text-h1…h6`, `--text-headline`, `--text-kicker`, `--text-overline`, `--leading-head`, `--leading-body`, `--tracking-label`); write tier names, never invented sizes.
+1. Headings ride `typo-h1…h6` at weights 900 / 700 (`--typo-title-weight` black, `--typo-section-weight` bold); body is sans (`typography.sans`). Labels are uppercase with 0.08em tracking; mono is `typography.mono` (JetBrains Mono is the mono face) and carries overline and kicker. Heading sizes answer `:root` (`--text-h1…h6`, `--text-headline`, `--text-kicker`, `--text-overline`) and expose no atomic size utilities; rhythm lives in `@theme` (`--leading-head`, `--leading-body`, `--tracking-label`). Compose the full roles, never invented sizes.
 2. Tiers:
 
    | Tier          | Token / utility    | Size / weight / tracking                  | Use                                        |
    | ------------- | ------------------ | ----------------------------------------- | ------------------------------------------ |
    | `headline`    | `typo-headline`    | clamp 2.25rem → 3.75rem / 900 / −0.01em   | First-screen display, one per screen, never in long-form scope |
    | `kicker`      | `typo-kicker`      | 1.625rem / 500 / 0.1em uppercase mono     | Golden lead-in above the headline           |
-   | `h1`          | `text-h1`          | 2.25rem / 900 / 1.15                      | Page title                                  |
-   | `h2`          | `text-h2`          | 1.75rem / 900 / 1.15                      | Section title                               |
-   | `h3`          | `text-h3`          | 1.5rem / 700 / 1.2                        | Subsection; **never skip a level**          |
-   | `h4`          | `text-h4`          | 1.25rem / 700 / 1.3                       | Sub-subsection                              |
-   | `h5`          | `text-h5`          | 1.125rem / 700 / 1.35                     | Sub-subsection                              |
-   | `h6`          | `text-h6`          | 1rem / 700 / 1.35                         | Smallest heading, ≥ body size               |
+   | `h1`          | `typo-h1`          | 2.25rem / 900 / 1.15                      | Page title                                  |
+   | `h2`          | `typo-h2`          | 1.75rem / 900 / 1.15                      | Section title                               |
+   | `h3`          | `typo-h3`          | 1.5rem / 700 / 1.15                       | Subsection; **never skip a level**          |
+   | `h4`          | `typo-h4`          | 1.25rem / 700 / 1.15                      | Sub-subsection                              |
+   | `h5`          | `typo-h5`          | 1.125rem / 700 / 1.15                     | Sub-subsection                              |
+   | `h6`          | `typo-h6`          | 1rem / 700 / 1.15                         | Smallest heading, ≥ body size               |
    | `body`        | `text-base leading-body` | 1rem / 1.7                          | Paragraphs                                  |
    | `label`       | `text-label tracking-label case-label` | 0.875rem / 700 / 0.08em uppercase | Field and control labels          |
    | `overline`    | `typo-overline`    | 0.75rem / 500 / 0.1em uppercase mono      | Section eyebrow, always smaller than its heading |

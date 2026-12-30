@@ -206,10 +206,9 @@ export { InputOtp } from "./input-otp";
 export type { InputOtpProps } from "@/ui";
 export { List } from "./list";
 export type { ListProps, ListField, ListClassNames } from "@/ui";
-export { ListBox, OrderedListBox } from "./listbox";
+export { ListBox } from "./listbox";
 export type {
   ListBoxProps,
-  OrderedListBoxProps,
   ListBoxClassNames,
   ListBoxStyles,
   ListBoxNavigationProps,

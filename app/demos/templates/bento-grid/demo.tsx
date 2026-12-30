@@ -38,7 +38,7 @@ export default function Demo() {
       <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-6 py-8">
         <header className="flex flex-col gap-2">
           <p className="m-0 text-sm font-strong tracking-label case-label">Changelog</p>
-          <h2 className="m-0 text-h3 font-strong">Everything we shipped this quarter</h2>
+          <h2 className="m-0 typo-h3">Everything we shipped this quarter</h2>
         </header>
 
         <div className="grid w-full min-w-0 grid-cols-12 gap-4">

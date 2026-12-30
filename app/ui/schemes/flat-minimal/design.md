@@ -206,16 +206,16 @@ motion:
 
 ## Typography
 
-1. One sans family (`typography.sans`), code in `typography.mono`. Nine reading roles plus two display roles (`headline` / `kicker` — single-hang only, never inside the long-form scope), not a size scale. The ladder is named in `@theme`: `--text-h1…h6`, `--text-headline`, `--text-kicker`, `--text-overline`, `--leading-head`, `--leading-headline`, `--leading-body`, `--tracking-headline`, `--tracking-overline`, `--text-table-code`. Write tier names (`text-h1 leading-head`), never invented values (`text-[15px]`).
+1. One sans family (`typography.sans`), code in `typography.mono`. Nine reading roles plus two display roles (`headline` / `kicker` — single-hang only, never inside the long-form scope), not a size scale. Heading sizes answer `:root` (`--text-h1…h6`, `--text-headline`, `--text-kicker`, `--text-overline`) and expose no atomic size utilities; rhythm lives in `@theme` (`--leading-head`, `--leading-headline`, `--leading-body`, `--tracking-headline`, `--tracking-overline`). Compose the full roles (`typo-h1`) or hand-write atoms — never invented values (`text-[15px]`).
 2. Tiers:
 
    | Tier          | Token / utility                         | Size                              | Weight | Use                                        |
    | ------------- | --------------------------------------- | --------------------------------- | ------ | ------------------------------------------ |
    | `headline`    | `typo-headline`                         | clamp 2.25rem → 3.75rem           | 700    | First-screen / display only, one per screen |
    | `kicker`      | `typo-kicker`                           | 1.625rem, uppercase, widest track | 500    | Lead-in line above the headline             |
-   | `h1`          | `text-h1 leading-head tracking-tight`   | 1.75rem                           | 700    | Page title                                  |
-   | `h2`          | `text-h2 leading-head tracking-tight`   | 1.375rem                          | 700    | Section title (ships a bottom divider)      |
-   | `h3`–`h6`     | `text-h3`…`text-h6`                     | 1.25 → 1rem                       | 600    | Subsections; **never skip a level**         |
+   | `h1`          | `typo-h1`                               | 1.75rem                           | 700    | Page title                                  |
+   | `h2`          | `typo-h2`                               | 1.375rem                          | 700    | Section title (ships a bottom divider)      |
+   | `h3`–`h6`     | `typo-h3`…`typo-h6`                     | 1.25 → 1rem                       | 600    | Subsections; **never skip a level**         |
    | `body`        | `text-base leading-body`                | 1rem / 1.7                        | 400    | Paragraphs                                  |
    | `description` | `text-base` → `sm:text-lg`              | 1rem → 1.125rem                   | 400    | `foreground` explanatory text               |
    | `label`       | `text-xs font-semibold tracking-*`      | 0.75rem, +0.02em                  | 600    | Field labels, group headings                |

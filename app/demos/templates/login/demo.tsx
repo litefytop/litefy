@@ -8,7 +8,7 @@ export default function Demo() {
       <div className="card bg-card text-card-fg max-w-96 flex flex-col gap-4 p-6">
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
-            <h2 className="m-0 text-h3 font-strong">Welcome back</h2>
+            <h2 className="m-0 typo-h3">Welcome back</h2>
             <p className="m-0 text-sm font-field">
               Sign in to your workspace to continue.
             </p>

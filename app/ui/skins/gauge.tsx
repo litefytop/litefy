@@ -8,7 +8,7 @@ const svgClasses = "mt-2 w-full max-w-64 mx-auto";
 
 const trackClasses = "stroke-border";
 
-const readoutClasses = "fill-foreground text-h3 leading-head font-strong tabular-nums";
+const readoutClasses = "fill-foreground typo-h3 tabular-nums";
 
 const labelClasses = "typo-secondary fill-current text-xs font-label tracking-label case-label";
 

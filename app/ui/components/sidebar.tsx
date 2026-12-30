@@ -11,7 +11,7 @@ export type SidebarProps = Omit<React.ComponentProps<"aside">, "className" | "re
     open?: boolean;
     defaultOpen?: boolean;
     onOpenChange?: (open: boolean) => void;
-    ref?: React.Ref<SidebarHandle>;
+    ref?: React.Ref<SidebarHandle>;
 };
 function Sidebar({ ref, children, className, open: openProp, defaultOpen = true, onOpenChange, ...props }: SidebarProps) {
     const [internal, setInternal] = useState(defaultOpen);

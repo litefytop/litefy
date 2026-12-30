@@ -49,31 +49,6 @@ Disabled rows use `bg-disabled`, `text-disabled-fg` and `cursor-not-allowed`, wi
 
 Row dividers are the scheme's call (never forced); handle scroll-edge shadows yourself when needed.
 
-#### OrderedListBox
-
-- Ordered variant: the list renders as `<ol>` and emits `data-ordered`, with decimal numbering provided by the loaded scheme
-- Accepts every `ListBox` prop except the grouping API (`getGroup` / `renderGroupHeader`)
-- Numbers render via `::marker`, so rows must stay `display: list-item`; changing the row's display (to flex, say) hides the numbers — lay out row content inside `renderItem`
-
-| Prop | Type | Description |
-| :--- | :--- | :--- |
-| `items` | `T[]` | Data to render |
-| `renderItem` | `(item: T, index: number) => ReactNode` | Row renderer |
-| `getKey` | `(item: T, index: number) => Key` | Row key extractor, defaults to the index |
-| `empty` | `React.ReactNode` | Rendered when `items` is empty |
-| `highlightIndex` | `number \| null` | Controlled highlight index; omitted uses internal keyboard navigation |
-| `onHighlightChange` | `(index: number \| null) => void` | Fires on highlight change |
-| `onSelect` | `(item: T, index: number) => void` | Fires on row click or `Enter` over the keyboard highlight |
-| `onScrollBottom` | `() => void` | Fires when scrolling within 16px of the bottom |
-| `onItemMouseMove` | `(item: T, index: number) => void` | Fires as the pointer moves over a row |
-| `isItemDisabled` | `(item: T, index: number) => boolean` | Per-item disable, same as `ListBox` |
-| `width` | `"sm" \| "md" \| "lg" \| "xl"` | Max width of the outer scroll viewport: 20, 24, 28, 32rem, defaults to `"lg"` |
-| `className` | `string` | Custom class on the outer scroll viewport; defaults to `w-full min-w-0` |
-| `style` | `React.CSSProperties` | Inline style on the outer scroll viewport |
-| `classNames` | `{ root?: string; viewport?: string; empty?: string; item?: SlotClassName; groupHeader?: string }` | `root` the inner `ol`, `viewport` the outer scroll viewport, `item` takes `({ disabled }) => string`; `OrderedListBox` ignores `groupHeader` |
-| `styles` | `{ root?: React.CSSProperties; empty?: React.CSSProperties; item?: React.CSSProperties; groupHeader?: React.CSSProperties }` | `root` the inner `ol`, `empty` the empty state; `OrderedListBox` ignores `groups` and `groupHeader` |
-| `bare` | `boolean` | Same as `ListBox`'s `bare`: shell off, scroll area only, defaults to `false` |
-
 ## Keyboard Interactions
 
 | Key | Description |
@@ -91,4 +66,3 @@ When keyboard focus enters the viewport (e.g. via `Tab`) with no highlight yet, 
 | `[data-highlighted]` | On each item — present when the keyboard highlight lands on it |
 | `[data-selected]` | On checked items in check mode (`isSelected` provided) — the row also carries `aria-selected="true"` |
 | `[data-disabled]` | On disabled items — the row also carries `aria-disabled="true"` |
-| `[data-ordered]` | On the root — present when the list is ordered |

@@ -142,7 +142,7 @@ export default function Demo() {
           className="w-[50rem] max-w-full overflow-hidden rounded-xl border-frame border-border bg-popover text-popover-fg shadow-elevated"
         >
           <div className="relative flex items-center justify-center border-b-hair border-border px-4 py-3">
-            <span className="text-h3 font-strong">{SECTION_TITLES[section]}</span>
+            <span className="typo-h3">{SECTION_TITLES[section]}</span>
             <span aria-hidden="true" className="absolute end-4 typo-secondary">
               <XIcon className="size-4" />
             </span>

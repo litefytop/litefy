@@ -231,15 +231,15 @@ spacing:
 
 ## Typography
 
-1. Two answers: **headings in sans (Inter, weight 900)**, **body and default text back to sans**; control labels and field text keep the mono voice (`font-label` is scheme-wide). The type scale is **px-locked and does not change across breakpoints** — component strings never write `md:text-*` / `lg:text-*`; the only exception is the `headline` display tier, which clamps with the viewport. Line boxes lock at 1.1 for headings (display tiers 1). Tier names live in `@theme`: `--text-h1…h6`, `--text-headline`, `--text-kicker`, `--text-overline`, `--text-label`, `--text-field`, `--text-table-code`, plus `--leading-head`, `--leading-body`, `--leading-field`, `--tracking-label`.
+1. Two answers: **headings in sans (Inter, weight 900)**, **body and default text back to sans**; control labels and field text keep the mono voice (`font-label` is scheme-wide). The type scale is **px-locked and does not change across breakpoints** — component strings never write `md:text-*` / `lg:text-*`; the only exception is the `headline` display tier, which clamps with the viewport. Line boxes lock at 1.1 for headings (display tiers 1). Heading sizes answer `:root` (`--text-h1…h6`, `--text-headline`, `--text-kicker`, `--text-overline`) and expose no atomic size utilities; labels and fields keep named sizes in `@theme` (`--text-label`, `--text-field`), with rhythm in `--leading-head`, `--leading-body`, `--leading-field`, `--tracking-label`.
 2. Tiers:
 
    | Tier          | Token / utility                              | Size                              | Weight | Use                                       |
    | ------------- | -------------------------------------------- | --------------------------------- | ------ | ----------------------------------------- |
    | `headline`    | `typo-headline`                              | clamp 36px → 60px                 | 900    | First-screen / display only, one per screen |
    | `kicker`      | `typo-kicker`                                | 26px / 900 / +0.1em uppercase mono | 900   | Lead-in line above the headline (mono)     |
-   | `h1`–`h2`     | `text-h1 leading-head tracking-tight`        | 30px / 24px                       | 900    | Page and section titles, graded by weight and stroke |
-   | `h3`–`h6`     | `text-h3`…`text-h6`                          | 22 / 20 / 18 / 16px               | 700    | Subsections; **never skip a level**        |
+   | `h1`–`h2`     | `typo-h1` / `typo-h2`                        | 30px / 24px                       | 900    | Page and section titles, graded by weight and stroke |
+   | `h3`–`h6`     | `typo-h3`…`typo-h6`                          | 22 / 20 / 18 / 16px               | 700    | Subsections; **never skip a level**        |
    | `body`        | `text-base leading-body`                     | 16px / 1.625                      | 400    | Paragraphs                                 |
    | `label`       | `text-label font-black tracking-label case-label` | 16px / 900 / +0.1em         | 900    | Control and field labels                   |
    | `overline`    | `typo-overline`                              | 12px / 900 / +0.1em uppercase mono | 900   | First-screen and section eyebrows (mono)   |

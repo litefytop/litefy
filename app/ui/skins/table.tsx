@@ -12,15 +12,17 @@ const frameClasses =
 const headClasses = "overflow-hidden";
 
 const bodyClasses =
-  "min-h-50 max-h-[calc(10*(var(--height-control)+var(--border-width-hair)))] overflow-y-auto overflow-x-clip";
+  "min-h-50 max-h-[450px] overflow-y-auto overflow-x-clip";
 
 const baseClasses = "m-0 w-full border-collapse text-sm leading-5 tabular-nums";
 
 const headRowClasses =
   "border-b-hair border-border bg-muted text-muted-fg";
 
+// 表格行高固定值，不走令牌：虚拟滚动按骨架 DEFAULT_ROW_HEIGHT（45）的像素行距舖占位行，
+// 皮肤行高必须与它一致，改行高要两处同步。
 const headCellClasses =
-  "h-control border-0 px-3 text-left text-sm/5 font-label tracking-label case-label " +
+  "h-[45px] border-0 px-3 text-left text-sm/5 font-label tracking-label case-label " +
   "data-[align=right]:text-right data-[align=center]:text-center";
 
 const headContentClasses =
@@ -36,7 +38,7 @@ const rowClasses =
   "hover:data-[zebra=odd]:bg-accent hover:data-[zebra=odd]:text-accent-fg";
 
 const cellClasses =
-  "h-control border-0 px-3 text-left align-middle break-words " +
+  "h-[45px] border-0 px-3 text-left align-middle break-words " +
   "data-[align=right]:text-right data-[align=center]:text-center";
 
 const emptyClasses = "border-0 px-3 py-6 text-center text-foreground";

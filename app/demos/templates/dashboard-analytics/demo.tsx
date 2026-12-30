@@ -106,7 +106,7 @@ export default function Demo() {
       <div className="flex w-full flex-1 flex-col gap-6 px-6 py-8">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <h2 className="m-0 text-h3 font-strong">Product analytics</h2>
+            <h2 className="m-0 typo-h3">Product analytics</h2>
             <p className="m-0 text-sm font-field typo-secondary">
               Acquisition, activation and revenue in one view.
             </p>

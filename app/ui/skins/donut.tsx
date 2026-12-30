@@ -21,7 +21,7 @@ const centerClasses =
 const centerLabelClasses =
   "max-w-20 truncate text-xs leading-4 font-label tracking-label case-label text-foreground";
 
-const centerValueClasses = "text-h3 leading-head font-strong text-foreground";
+const centerValueClasses = "typo-h3 text-foreground";
 
 const legendClasses = {
   root: chartLegendClasses,

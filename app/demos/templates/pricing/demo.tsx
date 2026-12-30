@@ -52,7 +52,7 @@ export default function Demo() {
     <div className="flex min-h-[36rem] w-full flex-col bg-background">
       <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-6 py-8">
         <header className="flex flex-col items-center gap-2 text-center">
-          <h2 className="m-0 text-h3 font-strong">Pricing that scales with you</h2>
+          <h2 className="m-0 typo-h3">Pricing that scales with you</h2>
           <p className="m-0 max-w-[36em] leading-body">
             Start free, upgrade when the product is real. Every plan ships the whole
             component library — plans only differ in service.

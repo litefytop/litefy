@@ -19,6 +19,10 @@ description: Input with a filterable dropdown — local options filtered client-
 
 <ComponentPreview name="combobox-async" />
 
+### Virtual scrolling
+
+<ComponentPreview name="combobox-virtual" />
+
 ### Disabled
 
 <ComponentPreview name="combobox-disabled" />
@@ -53,6 +57,8 @@ description: Input with a filterable dropdown — local options filtered client-
 | `invalid` | `boolean` | Invalid field state, defaults to `false` |
 | `disabled` | `boolean` | Group disable: input natively disabled, root marked `aria-disabled`, panel cannot open, defaults to `false` |
 | `empty` | `React.ReactNode` | Empty-state node, defaults to `"No data"` / `"Loading..."` |
+| `virtual` | `boolean` | Virtualizes the option panel: renders only the visible window (5 rows by default), keyboard highlight scrolls into view, bottom-reach still triggers `fetcher` pagination; row height is a fixed 45px that never varies with density, defaults to `false` |
+| `rowHeight` | `number` | Row pitch for virtual scrolling in px: a fixed value, not a token, must match the virtual row class height, defaults to `45` |
 | `pageSize` | `number` | Async page size, defaults to `20` |
 | `debounceMs` | `number` | Async search debounce, defaults to `300` |
 | `leading` | `React.ReactNode` | Prefix node inside the field, unrendered by default; with a prefix the floating label stays floated, so empty-state copy belongs to `label` |
@@ -89,6 +95,8 @@ The field base under Combobox: an input + floating panel container for custom co
 Panel keyboard wiring and highlighting are answered by the component's built-in state core; custom panels with real focusable controls can use `panelRef` to manage focus themselves (focus returns to the input on close).
 
 ## Keyboard Interactions
+
+Typing wakes the panel: while closed, typing any character (including during IME composition) opens the panel with the filtered results; clicking the input or pressing `ArrowDown` while closed also opens it, and typing again after `Escape` re-opens it.
 
 | Key | Description |
 | --- | --- |

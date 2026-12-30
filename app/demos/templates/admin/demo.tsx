@@ -93,7 +93,7 @@ function MembersSection() {
     <div className="flex min-w-0 flex-col gap-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <h3 className="m-0 text-h3 font-strong">Members</h3>
+          <h3 className="m-0 typo-h3">Members</h3>
           <p className="m-0 text-sm font-field typo-secondary">
             {rows.length} people can access this workspace.
           </p>
@@ -159,7 +159,7 @@ export default function Demo() {
             content: (
               <div className="flex min-w-0 flex-col gap-4">
                 <div className="flex flex-col gap-1">
-                  <h3 className="m-0 text-h3 font-strong">Roles</h3>
+                  <h3 className="m-0 typo-h3">Roles</h3>
                   <p className="m-0 text-sm font-field typo-secondary">
                     Permissions are additive; the highest role wins.
                   </p>
@@ -174,7 +174,7 @@ export default function Demo() {
             content: (
               <div className="flex min-w-0 flex-col gap-4">
                 <div className="flex flex-col gap-1">
-                  <h3 className="m-0 text-h3 font-strong">Audit log</h3>
+                  <h3 className="m-0 typo-h3">Audit log</h3>
                   <p className="m-0 text-sm font-field typo-secondary">
                     Administrative changes from the last 30 days.
                   </p>
