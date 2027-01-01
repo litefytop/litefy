@@ -34,7 +34,7 @@ export function PackageManagerTabs({ command }: PackageManagerTabsProps) {
   ];
 
   return (
-    <div className="not-typography flex h-full min-h-0 flex-col gap-1 overflow-y-auto overscroll-contain p-2 font-mono text-xs sm:gap-2 sm:p-4 sm:text-sm">
+    <div className="not-typography flex h-full min-h-0 flex-col gap-1 overflow-y-auto p-2 font-mono text-xs sm:gap-2 sm:p-4 sm:text-sm">
       <ul className="my-auto flex flex-col gap-1 sm:gap-2">
         {list.map((item) => (
           <li
